@@ -219,3 +219,5 @@ import EuLawLean.Regional.HistoricMeasures
 import EuLawLean.Regional.HistoricMeasuresTests
 import EuLawLean.Regional.ERDF
 import EuLawLean.Regional.ERDFTests
+import EuLawLean.Regional.EGTC
+import EuLawLean.Regional.EGTCTests
