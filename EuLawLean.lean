@@ -285,3 +285,5 @@ import EuLawLean.Tax.OldIndirect
 import EuLawLean.Tax.OldIndirectTests
 import EuLawLean.Tax.VATAdmin
 import EuLawLean.Tax.VATAdminTests
+import EuLawLean.Tax.Excise
+import EuLawLean.Tax.ExciseTests
