@@ -293,3 +293,7 @@ import EuLawLean.Energy.Governance
 import EuLawLean.Energy.GovernanceTests
 import EuLawLean.Energy.REMIT
 import EuLawLean.Energy.REMITTests
+import EuLawLean.Energy.Efficiency
+import EuLawLean.Energy.EfficiencyTests
+import EuLawLean.Energy.Statistics
+import EuLawLean.Energy.StatisticsTests
