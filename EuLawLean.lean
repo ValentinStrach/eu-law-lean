@@ -136,3 +136,8 @@ import EuLawLean.Sanctions.AssetFreeze
 import EuLawLean.Sanctions.Tests
 import EuLawLean.Social.EqualTreatment
 import EuLawLean.Social.EqualTreatmentTests
+import EuLawLean.Trade.Dumping
+import EuLawLean.Trade.Measures
+import EuLawLean.Trade.Timeline
+import EuLawLean.Trade.AntiSubsidy
+import EuLawLean.Trade.Tests
