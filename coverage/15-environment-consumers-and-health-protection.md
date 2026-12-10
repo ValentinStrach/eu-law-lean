@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 2 partial (a few articles), 118 to do (formalised in Lean: 4.1 %). Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 6 formalised (core provisions), 4 partial (a few articles), 113 to do (formalised in Lean: 8.1 %). Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -17,7 +17,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.10 Environment
 
-78 acts, 76 to do.
+78 acts, 75 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -38,7 +38,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32001L0042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0042) | Dir 2001/42 | EP+C | on the assessment of the effects of certain plans and programmes on the environment | 15 | 103/91 | to do |
 | [32002L0049](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0049) | Dir 2002/49 | EP+C | relating to the assessment and management of environmental noise - Declaration by the Commission in the... | 15 | 12/12 | to do |
 | [32003L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0035) | Dir 2003/35 | EP+C | providing for public participation in respect of the drawing up of certain plans and programmes relating... | 15 | 12/74 | to do |
-| [32003L0087](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0087) | Dir 2003/87 | EP+C | establishing a scheme for greenhouse gas emission allowance trading within the Community and amending... | 15 | 173/303 | to do |
+| [32003L0087](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0087) | Dir 2003/87 | EP+C | establishing a scheme for greenhouse gas emission allowance trading within the Community and amending... | 15 | 173/303 | formalised (core provisions): cap and linear reduction factor (Art. 9), surrender and excess emissions penalty (Arts. 12, 16, Billerud, Nordzucker), maritime phase-in (Arts. 3ga, 3gb), free allocation with CBAM factor and conditionality (Art. 10a), ETS2 postponement, cap and price measures (Arts. 30c, 30e, 30h, 30k, Reg 2026/667), with the MSR Decision 2015/1814 as amended by 2026/2402 |
 | [32004L0009](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0009) | Dir 2004/9 | EP+C | on the inspection and verification of good laboratory practice (GLP) (codified) | 15 | 2/1 | to do |
 | [32004L0010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0010) | Dir 2004/10 | EP+C | on the harmonisation of laws, regulations and administrative provisions relating to the application of the... | 15 | 11/2 | to do |
 | [32004L0042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0042) | Dir 2004/42 | EP+C | on the limitation of emissions of volatile organic compounds due to the use of organic solvents in certain... | 15 | 3/0 | to do |
@@ -102,20 +102,20 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.20 Consumers
 
-27 acts, 24 to do.
+27 acts, 21 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [31993L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993L0013) | Dir 93/13 | C | on unfair terms in consumer contracts | 15 | 30/729 | to do; cross-references checked (consumer) |
+| [31993L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993L0013) | Dir 93/13 | C | on unfair terms in consumer contracts | 15 | 30/729 | formalised (core provisions): scope, unfairness test, core-term transparency, Annex, contra proferentem, Art. 6(1) consequences with CJEU case law, ex officio review, restitution, Art. 8b penalties; cross-references checked (consumer) |
 | [31993R0315](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0315) | Reg 315/93 | C | laying down Community procedures for contaminants in food | 15 | 22/4 | to do |
 | [31998L0006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0006) | Dir 98/6 | EP+C | on consumer protection in the indication of the prices of products offered to consumers | 15 | 8/20 | to do; cross-references checked (consumer) |
-| [32002R0178](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R0178) | Reg 178/2002 | EP+C | laying down the general principles and requirements of food law, establishing the European Food Safety... | 15 | 303/173 | to do |
+| [32002R0178](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R0178) | Reg 178/2002 | EP+C | laying down the general principles and requirements of food law, establishing the European Food Safety... | 15 | 303/173 | partial (a few articles): definition of food and food business (Arts. 2, 3), precautionary principle (Art. 7), food safety and batch presumption (Art. 14), traceability (Art. 18), withdrawal and recall (Art. 19), RASFF (Art. 50); EFSA (Chapter III) not modelled |
 | [32003L0004](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0004) | Dir 2003/4 | EP+C | on public access to environmental information and repealing Council Directive 90/313/EEC | 15 | 63/86 | to do |
 | [32005L0029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0029) | Dir 2005/29 | EP+C | ‘Unfair Commercial Practices Directive’ | 15 | 35/232 | to do; cross-references checked (consumer) |
 | [32006L0114](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0114) | Dir 2006/114 | EP+C | concerning misleading and comparative advertising (codified) | 15 | 10/22 | to do |
 | [32007R0834](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0834) | Reg 834/2007 | C | on organic production and labelling of organic products and repealing Regulation (EEC) No 2092/91 | 15 | 49/50 | to do |
 | [32011L0083](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083) | Dir 2011/83 | EP+C | on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European... | 15 | 36/134 | partial (a few articles): right of withdrawal only (Arts. 9 to 16); cross-references checked (consumer) |
-| [32011R1169](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169) | Reg 1169/2011 | EP+C | on the provision of food information to consumers, amending Regulations (EC) No 1924/2006 and (EC)... | 15 | 70/62 | to do |
+| [32011R1169](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169) | Reg 1169/2011 | EP+C | on the provision of food information to consumers, amending Regulations (EC) No 1924/2006 and (EC)... | 15 | 70/62 | formalised (core provisions): mandatory particulars and omissions (Arts. 9, 16), x-height (Art. 13), allergens (Art. 21, Annex II), QUID (Art. 22, Annex VIII), net quantity (Art. 23, Annex IX), date marking (Art. 24, Annex X), nutrition declaration and exemptions (Arts. 30 to 32, Annexes V, XIII, XIV) |
 | [32013L0011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0011) | Dir 2013/11 | EP+C | Directive on consumer ADR | 15 | 22/14 | to do |
 | [32015L2302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2302) | Dir 2015/2302 | EP+C | on package travel and linked travel arrangements, amending Regulation (EC) No 2006/2004 and Directive... | 15 | 6/42 | to do; cross-references checked (consumer) |
 | [32016R0052](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0052) | Reg 2016/52 | C | laying down maximum permitted levels of radioactive contamination of food and feed following a nuclear... | 15 | 3/0 | to do |
@@ -136,12 +136,12 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.30 Health protection
 
-15 acts, 15 to do.
+15 acts, 14 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [31977L0312](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977L0312) | Dir 77/312 | C | on biological screening of the population for lead | 15 | 0/0 | to do |
-| [32000R0141](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R0141) | Reg 141/2000 | EP+C | on orphan medicinal products | 15 | 15/55 | to do |
+| [32000R0141](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R0141) | Reg 141/2000 | EP+C | on orphan medicinal products | 15 | 15/55 | partial (a few articles): orphan market exclusivity (Art. 8) |
 | [32002L0098](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0098) | Dir 2002/98 | EP+C | setting standards of quality and safety for the collection, testing, processing, storage and distribution... | 15 | 7/15 | to do |
 | [32003L0033](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0033) | Dir 2003/33 | EP+C | on the approximation of the laws, regulations and administrative provisions of the Member States relating... | 15 | 4/8 | to do |
 | [32004L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0023) | Dir 2004/23 | EP+C | on setting standards of quality and safety for the donation, procurement, testing, processing,... | 15 | 7/10 | to do |

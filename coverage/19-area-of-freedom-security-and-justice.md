@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 1 partial (a few articles), 119 to do (formalised in Lean: 0.8 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 1 partial (a few articles), 118 to do (formalised in Lean: 1.7 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -79,7 +79,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.20 Judicial cooperation in civil matters
 
-24 acts, 24 to do.
+24 acts, 23 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -94,7 +94,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R0664](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0664) | Reg 664/2009 | EP+C | establishing a procedure for the negotiation and conclusion of agreements between Member States and third... | 19 | 0/1 | to do |
 | [32010R1259](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1259) | Reg 1259/2010 | C | implementing enhanced cooperation in the area of the law applicable to divorce and legal separation | 19 | 0/17 | to do |
 | [32012R0650](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0650) | Reg 650/2012 | EP+C | on jurisdiction, applicable law, recognition and enforcement of decisions and acceptance and enforcement... | 19 | 5/79 | to do |
-| [32012R1215](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R1215) | Reg 1215/2012 | EP+C | on jurisdiction and the recognition and enforcement of judgments in civil and commercial matters (recast) | 19 | 39/409 | to do |
+| [32012R1215](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R1215) | Reg 1215/2012 | EP+C | on jurisdiction and the recognition and enforcement of judgments in civil and commercial matters (recast) | 19 | 39/409 | formalised (core provisions): Brussels Ia: scope, domicile, Art. 7(1), (2), (5), insurance, consumer and employment sections, Art. 24, choice of court, appearance, lis pendens Arts. 29 to 32, related actions, refusal grounds Art. 45 (not the enforcement procedure) |
 | [32013R0606](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0606) | Reg 606/2013 | EP+C | on mutual recognition of protection measures in civil matters | 19 | 3/2 | to do |
 | [32014R0655](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0655) | Reg 655/2014 | EP+C | establishing a European Account Preservation Order procedure to facilitate cross-border debt recovery in... | 19 | 0/15 | to do |
 | [32015R0848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0848) | Reg 2015/848 | EP+C | on insolvency proceedings (recast) | 19 | 11/53 | to do |

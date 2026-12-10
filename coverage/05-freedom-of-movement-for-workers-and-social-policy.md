@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 1 partial (a few articles), 110 to do (formalised in Lean: 4.3 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 6 formalised (core provisions), 2 partial (a few articles), 107 to do (formalised in Lean: 7.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -23,13 +23,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.10 Freedom of movement for workers
 
-12 acts, 12 to do.
+12 acts, 11 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [31962L0302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31962L0302) | Dir 62/302 | C | EAEC Council: Directive on freedom to take skilled employment in the field of nuclear energy | 05 | 0/1 | to do |
 | [31977L0486](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977L0486) | Dir 77/486 | C | on the education of the children of migrant workers | 05, 16 | 2/0 | to do |
-| [32004L0038](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0038) | Dir 2004/38 | EP+C | on the right of citizens of the Union and their family members to move and reside freely within the... | 05, 19, 20 | 77/440 | to do |
+| [32004L0038](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0038) | Dir 2004/38 | EP+C | on the right of citizens of the Union and their family members to move and reside freely within the... | 05, 19, 20 | 77/440 | formalised (core provisions): family members (Arts. 2, 3, 7(4)), residence Arts. 6 and 7, retention of worker status Art. 7(3), documents Arts. 8 to 11, divorce Art. 13, permanent residence and continuity Arts. 16, 17, 20, 21, equal treatment Art. 24, expulsion Arts. 27 to 32 |
 | [32005L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0036) | Dir 2005/36 | EP+C | on the recognition of professional qualifications | 05, 06 | 55/155 | to do |
 | [32011R0492](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0492) | Reg 492/2011 | EP+C | on freedom of movement for workers within the Union | 05 | 9/114 | to do |
 | [32014L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0036) | Dir 2014/36 | EP+C | on the conditions of entry and stay of third-country nationals for the purpose of employment as seasonal... | 05, 19 | 2/7 | to do |
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 91 to do.
+96 acts, 89 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -79,7 +79,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31999L0092](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0092) | Dir 1999/92 | EP+C | on minimum requirements for improving the safety and health protection of workers potentially at risk from... | 05 | 0/0 | to do |
 | [31999L0095](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0095) | Dir 1999/95 | EP+C | concerning the enforcement of provisions in respect of seafarers' hours of work on board ships calling at... | 05, 07 | 0/3 | to do |
 | [32000L0054](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0054) | Dir 2000/54 | EP+C | on the protection of workers from risks related to exposure to biological agents at work (seventh... | 05 | 8/6 | to do |
-| [32000L0078](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0078) | Dir 2000/78 | C | establishing a general framework for equal treatment in employment and occupation | 05 | 28/407 | to do |
+| [32000L0078](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0078) | Dir 2000/78 | C | establishing a general framework for equal treatment in employment and occupation | 05 | 28/407 | formalised (core provisions): scope, direct and indirect discrimination, harassment, Arts. 4(1), 4(2) (Egenberger), 5 (HK Danmark), 6(1) (Mangold, Age Concern), burden of proof, victimisation |
 | [32000L0079](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0079) | Dir 2000/79 | C | concerning the European Agreement on the Organisation of Working Time of Mobile Workers in Civil Aviation... | 05, 11 | 2/6 | to do |
 | [32001L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0023) | Dir 2001/23 | C | on the approximation of the laws of the Member States relating to the safeguarding of employees' rights in... | 05 | 19/125 | to do |
 | [32001L0086](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0086) | Dir 2001/86 | C | supplementing the Statute for a European company with regard to the involvement of employees | 05, 06, 10, 17 | 6/8 | to do |
@@ -132,7 +132,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32022L0993](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L0993) | Dir 2022/993 | EP+C | on the minimum level of training of seafarers (codification) | 05, 07, 16 | 4/0 | to do |
 | [32022L2041](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2041) | Dir 2022/2041 | EP+C | on adequate minimum wages in the European Union | 05 | 6/4 | to do |
 | [32022L2381](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2381) | Dir 2022/2381 | EP+C | on improving the gender balance among directors of listed companies and related measures | 05 | 4/0 | to do |
-| [32023L0970](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L0970) | Dir 2023/970 | EP+C | to strengthen the application of the principle of equal pay for equal work or work of equal value between... | 05 | 6/0 | to do |
+| [32023L0970](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L0970) | Dir 2023/970 | EP+C | to strengthen the application of the principle of equal pay for equal work or work of equal value between... | 05 | 6/0 | partial (a few articles): pay gap indicators (Art. 9(1)), reporting schedule (Art. 9(2) to (5)), joint pay assessment (Art. 10), Arts. 5(2), 6(2), 7(4), 18(2), 21(1) |
 | [32023R0955](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0955) | Reg 2023/955 | EP+C | establishing a Social Climate Fund and amending Regulation (EU) 2021/1060 | 05, 15 | 38/0 | to do |
 | [32024L1233](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1233) | Dir 2024/1233 | EP+C | on a single application procedure for a single permit for third-country nationals to reside and work in... | 05, 19 | 2/1 | to do |
 | [32024L1385](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1385) | Dir 2024/1385 | EP+C | on combating violence against women and domestic violence | 05, 19 | 7/1 | to do |

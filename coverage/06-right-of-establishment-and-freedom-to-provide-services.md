@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 2 partial (a few articles), 90 to do (formalised in Lean: 5.3 %). Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 4 partial (a few articles), 87 to do (formalised in Lean: 8.4 %). Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -21,7 +21,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.20 Sectoral application
 
-79 acts, 74 to do.
+79 acts, 72 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -60,8 +60,8 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32011L0061](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0061) | Dir 2011/61 | EP+C | on Alternative Investment Fund Managers and amending Directives 2003/41/EC and 2009/65/EC and Regulations... | 06 | 80/17 | to do |
 | [32012R0260](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0260) | Reg 260/2012 | EP+C | establishing technical and business requirements for credit transfers and direct debits in euro and... | 06, 10 | 15/6 | to do |
 | [32012R0648](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0648) | Reg 648/2012 | EP+C | on OTC derivatives, central counterparties and trade repositories | 06 | 105/16 | to do |
-| [32013L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0036) | Dir 2013/36 | EP+C | on access to the activity of credit institutions and the prudential supervision of credit institutions and... | 06 | 237/144 | to do |
-| [32013R0575](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0575) | Reg 575/2013 | EP+C | on prudential requirements for credit institutions and investment firms and amending Regulation (EU)... | 06 | 279/218 | to do |
+| [32013L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0036) | Dir 2013/36 | EP+C | on access to the activity of credit institutions and the prudential supervision of credit institutions and... | 06 | 237/144 | partial (a few articles): combined buffer requirement Arts. 128 to 140, buffer procedures, MDA and L-MDA Arts. 141 to 141b, P2R composition Art. 104a(4) |
+| [32013R0575](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0575) | Reg 575/2013 | EP+C | on prudential requirements for credit institutions and investment firms and amending Regulation (EU)... | 06 | 279/218 | partial (a few articles): own funds ratios Art. 92, output floor and phase-in Art. 465, leverage and G-SII leverage buffer, large exposures Arts. 392 and 395, LCR and NSFR thresholds, FRTB dates; risk weights not modelled |
 | [32013R1024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1024) | Reg 1024/2013 | C | conferring specific tasks on the European Central Bank concerning policies relating to the prudential... | 06 | 78/266 | to do |
 | [32014L0017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0017) | Dir 2014/17 | EP+C | on credit agreements for consumers relating to residential immovable property and amending Directives... | 06, 15 | 16/39 | to do |
 | [32014L0049](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0049) | Dir 2014/49 | EP+C | on deposit guarantee schemes (recast) | 06 | 31/70 | to do |
@@ -107,7 +107,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.30 Public contracts
 
-11 acts, 11 to do.
+11 acts, 10 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -117,7 +117,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32002R2195](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2195) | Reg 2195/2002 | EP+C | on the Common Procurement Vocabulary (CPV) | 06 | 15/7 | to do |
 | [32009L0081](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0081) | Dir 2009/81 | EP+C | on the coordination of procedures for the award of certain works contracts, supply contracts and service... | 06 | 34/20 | to do |
 | [32014L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0023) | Dir 2014/23 | EP+C | on the award of concession contracts | 06 | 48/112 | to do |
-| [32014L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0024) | Dir 2014/24 | EP+C | on public procurement and repealing Directive 2004/18/EC | 06 | 98/337 | to do |
+| [32014L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0024) | Dir 2014/24 | EP+C | on public procurement and repealing Directive 2004/18/EC | 06 | 98/337 | formalised (core provisions): thresholds 2026-2027 (Art. 4, Del. Reg. 2025/2152), estimated value and lots (Art. 5), in-house and cooperation (Art. 12), time limits (Arts. 27 to 31, 47, 53), exclusion and self-cleaning (Art. 57), award and abnormally low tenders (Arts. 67, 69), modifications (Art. 72) |
 | [32014L0025](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0025) | Dir 2014/25 | EP+C | on procurement by entities operating in the water, energy, transport and postal services sectors and... | 06 | 79/99 | to do |
 | [32022R1031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1031) | Reg 2022/1031 | EP+C | on the access of third-country economic operators, goods and services to the Union’s public procurement... | 06, 11 | 4/3 | to do |
 | [32023R2418](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2418) | Reg 2023/2418 | EP+C | on establishing an instrument for the reinforcement of the European defence industry through common... | 06, 13, 18 | 8/0 | to do |

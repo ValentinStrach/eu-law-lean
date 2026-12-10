@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-16 basic acts of the Parliament and Council or of the Council: 2 formalised (core provisions), 0 partial (a few articles), 14 to do (formalised in Lean: 12.5 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 17.
+16 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 0 partial (a few articles), 13 to do (formalised in Lean: 18.8 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 17.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -42,12 +42,12 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 08.60 State aids and other subsidies
 
-3 acts, 3 to do.
+3 acts, 2 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [32015R1588](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1588) | Reg 2015/1588 | C | on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 13/0 | to do |
-| [32015R1589](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1589) | Reg 2015/1589 | C | laying down detailed rules for the application of Article 108 of the Treaty on the Functioning of the... | 08 | 107/597 | to do |
+| [32015R1589](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1589) | Reg 2015/1589 | C | laying down detailed rules for the application of Article 108 of the Treaty on the Functioning of the... | 08 | 107/597 | formalised (core provisions): notion of aid (Art. 107(1) criteria, MEO test), existing and new aid, notification and standstill, preliminary examination, Lorenz, formal investigation, decisions, recovery with interest, limitation |
 | [32022R2586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2586) | Reg 2022/2586 | C | on the application of Articles 93, 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 0/0 | to do |
 
 ## 08.70 Intra-Community dumping practices
@@ -64,9 +64,9 @@ The 15 most cited of 17; the full list is in `tools/coverage/data/acts.tsv`.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [32004R0794](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0794) | Reg 794/2004 | COM | implementing Council Regulation (EC)No 659/1999 laying down detailed rules for the application of Article... | 08 | 214/95 | to do |
+| [32004R0794](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0794) | Reg 794/2004 | COM | implementing Council Regulation (EC)No 659/1999 laying down detailed rules for the application of Article... | 08 | 214/95 | partial (a few articles): Art. 4(1) alterations, Art. 8 time limits, Arts. 9 and 11 recovery interest |
 | [32004R0773](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0773) | Reg 773/2004 | COM | relating to the conduct of proceedings by the Commission pursuant to Articles 81 and 82 of the EC Treaty | 08 | 3/256 | to do |
-| [32014R0651](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0651) | Reg 651/2014 | COM | declaring certain categories of aid compatible with the internal market in application of Articles 107 and... | 08 | 53/66 | to do |
+| [32014R0651](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0651) | Reg 651/2014 | COM | declaring certain categories of aid compatible with the internal market in application of Articles 107 and... | 08 | 53/66 | partial (a few articles): Art. 3 exemption, a few Art. 4 notification thresholds, Art. 59 expiry |
 | [32006L0111](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0111) | Dir 2006/111 | COM | on the transparency of financial relations between Member States and public undertakings as well as on... | 08 | 45/27 | to do |
 | [32002L0077](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0077) | Dir 2002/77 | COM | on competition in the markets for electronic communications networks and services | 08, 13 | 8/31 | to do |
 | [32013R1408](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1408) | Reg 1408/2013 | COM | on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to de... | 08 | 14/10 | to do |

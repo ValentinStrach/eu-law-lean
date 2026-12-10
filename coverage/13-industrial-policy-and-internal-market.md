@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 1 partial (a few articles), 179 to do (formalised in Lean: 2.7 %). Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 5 formalised (core provisions), 5 partial (a few articles), 174 to do (formalised in Lean: 5.4 %). Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -81,7 +81,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.30 Internal market: approximation of laws
 
-121 acts, 121 to do.
+121 acts, 116 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -113,7 +113,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32000L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0036) | Dir 2000/36 | EP+C | relating to cocoa and chocolate products intended for human consumption | 13 | 2/10 | to do |
 | [32000L0053](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0053) | Dir 2000/53 | EP+C | on end-of life vehicles - Commission Statements | 13, 15 | 15/10 | to do |
 | [32001L0020](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0020) | Dir 2001/20 | EP+C | on the approximation of the laws, regulations and administrative provisions of the Member States relating... | 13, 15 | 18/3 | to do |
-| [32001L0083](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0083) | Dir 2001/83 | EP+C | on the Community code relating to medicinal products for human use | 13 | 104/448 | to do |
+| [32001L0083](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0083) | Dir 2001/83 | EP+C | on the Community code relating to medicinal products for human use | 13 | 104/448 | partial (a few articles): MA validity and renewal (Art. 24), sunset clause, generics and data and market protection (Art. 10(1)); repealed from 24 December 2028 by Dir 2026/2649 |
 | [32001L0110](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0110) | Dir 2001/110 | C | relating to honey | 13 | 10/6 | to do |
 | [32001L0111](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0111) | Dir 2001/111 | C | relating to certain sugars intended for human consumption | 13 | 5/0 | to do |
 | [32001L0113](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0113) | Dir 2001/113 | C | relating to fruit jams, jellies and marmalades and sweetened chestnut purée intended for human consumption | 13 | 4/1 | to do |
@@ -122,13 +122,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32003R2065](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R2065) | Reg 2065/2003 | EP+C | on smoke flavourings used or intended for use in or on foods | 13 | 2/3 | to do |
 | [32004L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0035) | Dir 2004/35 | EP+C | on environmental liability with regard to the prevention and remedying of environmental damage | 13, 15 | 24/46 | to do |
 | [32004R0648](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0648) | Reg 648/2004 | EP+C | on detergents | 13, 15 | 11/6 | to do |
-| [32004R0726](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0726) | Reg 726/2004 | EP+C | laying down Community procedures for the authorisation and supervision of medicinal products for human and... | 13 | 92/349 | to do |
+| [32004R0726](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0726) | Reg 726/2004 | EP+C | laying down Community procedures for the authorisation and supervision of medicinal products for human and... | 13 | 92/349 | partial (a few articles): centralised scope (Art. 3, Annex), CHMP and Commission time limits (Arts. 6, 9, 10), validity and sunset (Art. 14), data protection (Art. 14(11)) |
 | [32004R0852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0852) | Reg 852/2004 | EP+C | on the hygiene of foodstuffs | 13 | 208/27 | to do |
 | [32004R1935](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R1935) | Reg 1935/2004 | EP+C | on materials and articles intended to come into contact with food and repealing Directives 80/590/EEC and... | 13 | 45/6 | to do |
 | [32005L0064](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0064) | Dir 2005/64 | EP+C | on the type-approval of motor vehicles with regard to their reusability, recyclability and recoverability... | 13 | 2/0 | to do |
 | [32006L0042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0042) | Dir 2006/42 | EP+C | on machinery, and amending Directive 95/16/EC (recast) | 13 | 41/25 | to do |
 | [32006L0066](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0066) | Dir 2006/66 | EP+C | on batteries and accumulators and waste batteries and accumulators and repealing Directive 91/157/EEC | 13, 15 | 10/6 | to do |
-| [32006R1901](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1901) | Reg 1901/2006 | EP+C | on medicinal products for paediatric use and amending Regulation (EEC) No 1768/92, Directive 2001/20/EC,... | 13 | 5/23 | to do |
+| [32006R1901](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1901) | Reg 1901/2006 | EP+C | on medicinal products for paediatric use and amending Regulation (EEC) No 1768/92, Directive 2001/20/EC,... | 13 | 5/23 | partial (a few articles): paediatric rewards (Arts. 36, 37) |
 | [32006R1924](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1924) | Reg 1924/2006 | EP+C | on nutrition and health claims made on foods | 13, 15 | 24/67 | to do |
 | [32006R1925](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1925) | Reg 1925/2006 | EP+C | on the addition of vitamins and minerals and of certain other substances to foods | 13, 15 | 34/32 | to do |
 | [32007L0002](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007L0002) | Dir 2007/2 | EP+C | establishing an Infrastructure for Spatial Information in the European Community (INSPIRE) | 13, 16 | 63/5 | to do |
@@ -140,7 +140,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32008L0122](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0122) | Dir 2008/122 | EP+C | on the protection of consumers in respect of certain aspects of timeshare, long-term holiday product,... | 13 | 2/3 | to do |
 | [32008R0106](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0106) | Reg 106/2008 | EP+C | on a Community energy-efficiency labelling programme for office equipment (recast version) | 13, 15 | 11/0 | to do |
 | [32008R0765](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0765) | Reg 765/2008 | EP+C | setting out the requirements for accreditation and market surveillance relating to the marketing of... | 13 | 124/24 | to do |
-| [32008R1272](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1272) | Reg 1272/2008 | EP+C | on classification, labelling and packaging of substances and mixtures, amending and repealing Directives... | 13 | 263/164 | to do |
+| [32008R1272](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1272) | Reg 1272/2008 | EP+C | on classification, labelling and packaging of substances and mixtures, amending and repealing Directives... | 13 | 263/164 | formalised (core provisions): CLP: mixture classification (ATE additivity, skin/eye and aquatic summation with M-factors, CMR and 2023/707 concentration limits), pictogram precedence Art. 26, signal words Art. 20, label format Table 1.3 as amended by 2024/2865 and 2025/2439 (and Omnibus VI agreed text), fold-out and digital labels, Art. 30 relabelling |
 | [32008R1331](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1331) | Reg 1331/2008 | EP+C | establishing a common authorisation procedure for food additives, food enzymes and food flavourings | 13, 15 | 80/0 | to do |
 | [32008R1332](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1332) | Reg 1332/2008 | EP+C | on food enzymes and amending Council Directive 83/417/EEC, Council Regulation (EC) No 1493/1999, Directive... | 13 | 14/0 | to do |
 | [32008R1333](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1333) | Reg 1333/2008 | EP+C | on food additives | 13 | 60/10 | to do |
@@ -150,7 +150,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0035) | Dir 2009/35 | EP+C | on the colouring matters which may be added to medicinal products (recast) | 13 | 2/0 | to do |
 | [32009L0048](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0048) | Dir 2009/48 | EP+C | on the safety of toys | 13, 15 | 24/15 | to do |
 | [32009L0054](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0054) | Dir 2009/54 | EP+C | on the exploitation and marketing of natural mineral waters (Recast) | 13 | 6/12 | to do |
-| [32009R0469](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0469) | Reg 469/2009 | EP+C | concerning the supplementary protection certificate for medicinal products (codified) | 13 | 5/81 | to do |
+| [32009R0469](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0469) | Reg 469/2009 | EP+C | concerning the supplementary protection certificate for medicinal products (codified) | 13 | 5/81 | partial (a few articles): SPC duration (Art. 13) with C-125/10 and C-471/14 |
 | [32009R0595](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0595) | Reg 595/2009 | EP+C | on type-approval of motor vehicles and engines with respect to emissions from heavy duty vehicles (Euro... | 13, 15 | 24/0 | to do |
 | [32009R1007](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1007) | Reg 1007/2009 | EP+C | on trade in seal products | 13, 15 | 3/27 | to do |
 | [32009R1223](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1223) | Reg 1223/2009 | EP+C | on cosmetic products (recast) | 13 | 16/60 | to do |

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 0 partial (a few articles), 292 to do (formalised in Lean: 0.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 2 formalised (core provisions), 1 partial (a few articles), 289 to do (formalised in Lean: 1.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -161,7 +161,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 11.60 Commercial policy
 
-159 acts, 159 to do.
+159 acts, 156 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -313,10 +313,10 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32015R0938](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0938) | Reg 2015/938 | EP+C | on the safeguard measures provided for in the Agreement between the European Economic Community and the... | 11 | 0/0 | to do |
 | [32015R1145](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1145) | Reg 2015/1145 | EP+C | on the safeguard measures provided for in the Agreement between the European Economic Community and the... | 11 | 0/0 | to do |
 | [32015R1843](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1843) | Reg 2015/1843 | EP+C | laying down Union procedures in the field of the common commercial policy in order to ensure the exercise... | 11 | 17/0 | to do |
-| [32016R1036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1036) | Reg 2016/1036 | EP+C | on protection against dumped imports from countries not members of the European Union (codification) | 11 | 62/331 | to do |
-| [32016R1037](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1037) | Reg 2016/1037 | EP+C | on protection against subsidised imports from countries not members of the European Union (codification) | 11 | 34/67 | to do |
+| [32016R1036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1036) | Reg 2016/1036 | EP+C | on protection against dumped imports from countries not members of the European Union (codification) | 11 | 62/331 | formalised (core provisions): normal value incl. Art. 2(6a) and 2(7), export price, fair comparison, W-W margin without zeroing (C-351/04), standing, negligible imports, de minimis, lesser duty and Art. 7(2a)-(2d), sampling Art. 9(6), time limits Arts. 5(9), 6(9), 7, 19a, expiry Art. 11(2), (5) |
+| [32016R1037](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1037) | Reg 2016/1037 | EP+C | on protection against subsidised imports from countries not members of the European Union (codification) | 11 | 34/67 | partial (a few articles): benefit and per-unit amount (Arts. 6(b), 7), de minimis and negligible volumes (Art. 14), duty capped at the subsidy with Union-interest lesser duty (Arts. 12(1), 15(1)) |
 | [32019R0125](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0125) | Reg 2019/125 | EP+C | concerning trade in certain goods which could be used for capital punishment, torture or other cruel,... | 11, 18 | 6/1 | to do |
-| [32023R0956](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0956) | Reg 2023/956 | EP+C | establishing a carbon border adjustment mechanism | 11, 15 | 10/1 | to do |
+| [32023R0956](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0956) | Reg 2023/956 | EP+C | establishing a carbon border adjustment mechanism | 11, 15 | 10/1 | formalised (core provisions): de minimis 50 t (Art. 2a, Reg 2025/2083), certificates after free allocation adjustment and foreign carbon price (Arts. 6, 9, 22, 31, Regs 2025/2620 and 2026/2498), quarterly holding, deadlines, penalties (Art. 26) |
 | [32023R2675](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2675) | Reg 2023/2675 | EP+C | on the protection of the Union and its Member States from economic coercion by third countries | 11, 18 | 1/0 | to do |
 | [32024R0823](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R0823) | Reg 2024/823 | EP+C | on exceptional trade measures for countries and territories participating in or linked to the... | 11 | 0/0 | to do |
 | [32025R1153](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1153) | Reg 2025/1153 | EP+C | suspending certain provisions of Regulation (EU) 2015/478 as regards imports of Ukrainian products into... | 11 | 3/0 | to do |

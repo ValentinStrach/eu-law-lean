@@ -2,14 +2,14 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-62 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 0 partial (a few articles), 62 to do (formalised in Lean: 0.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 3.
+62 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 0 partial (a few articles), 61 to do (formalised in Lean: 1.6 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 3.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
 
 ## (no subchapter)
 
-62 acts, 62 to do.
+62 acts, 61 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -32,7 +32,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32013R0401](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0401) | Reg 401/2013 | C | concerning restrictive measures in respect of Myanmar/Burma and repealing Regulation (EC) No 194/2008 | 18 | 0/1 | to do |
 | [32014R0208](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0208) | Reg 208/2014 | C | concerning restrictive measures directed against certain persons, entities and bodies in view of the... | 18 | 0/82 | to do |
 | [32014R0224](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0224) | Reg 224/2014 | C | concerning restrictive measures in view of the situation in the Central African Republic | 18 | 0/2 | to do |
-| [32014R0269](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0269) | Reg 269/2014 | C | concerning restrictive measures in respect of actions undermining or threatening the territorial... | 18 | 33/404 | to do |
+| [32014R0269](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0269) | Reg 269/2014 | C | concerning restrictive measures in respect of actions undermining or threatening the territorial... | 18 | 33/404 | formalised (core provisions): asset freeze Art. 2 with ownership and control (Art. 1(i), (j), aggregation and chains per Commission FAQ), listing criteria Art. 3, derogations and exemptions Arts. 2a, 4 to 7, reporting Arts. 8 and 9(2), circumvention Art. 9, liability Art. 10, review and duration to 22.9.2029, scope Art. 17 |
 | [32014R0692](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0692) | Reg 692/2014 | C | concerning restrictions on the import into the Union of goods originating in Crimea or Sevastopol, in... | 18 | 11/1 | to do |
 | [32014R0747](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0747) | Reg 747/2014 | C | concerning restrictive measures in view of the situation in Sudan and repealing Regulations (EC) No... | 18 | 3/1 | to do |
 | [32014R0833](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0833) | Reg 833/2014 | C | concerning restrictive measures in view of Russia's actions destabilising the situation in Ukraine | 18 | 49/145 | to do |
