@@ -60,3 +60,7 @@ Requires [elan](https://github.com/leanprover/elan). No Mathlib dependency.
 ```bash
 lake build
 ```
+
+## License
+
+Apache License 2.0, see `LICENSE`.
