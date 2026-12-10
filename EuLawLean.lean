@@ -68,3 +68,6 @@ import EuLawLean.Agriculture.CMO.MarketingStandards
 import EuLawLean.Agriculture.CMO.Contracts
 import EuLawLean.Agriculture.CMO.ExceptionalMeasures
 import EuLawLean.Agriculture.CMO.Tests
+import EuLawLean.Agriculture.CAP.DirectPayments
+import EuLawLean.Agriculture.CAP.Conditionality
+import EuLawLean.Agriculture.CAP.Tests

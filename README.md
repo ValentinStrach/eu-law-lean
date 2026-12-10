@@ -120,6 +120,14 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `ExceptionalMeasures.lean` | Market disturbance and crisis measures (Arts. 219-222) |
 | `Tests.lean` | Concrete intervention offers, spreads, wines and contracts |
 
+### Agriculture: CAP direct payments (`EuLawLean/Agriculture/CAP/`)
+
+| File | What it models |
+|---|---|
+| `DirectPayments.lean` | CAP Strategic Plans Regulation 2021/2115 (consolidated 18 August 2026, as amended by 2024/1468 and 2025/2649): optional capping at EUR 100 000 and degressivity above EUR 60 000 with the labour cost deduction (Art. 17), active farmers, minimum requirements, small farmers up to EUR 3 000 from 2026 (Art. 28), redistributive support, young farmers. Proved: the payment never decreases as the gross amount rises, capping bounds, the first EUR 60 000 is never reduced |
+| `Conditionality.lean` | GAEC 1 to 9 and SMRs (Annex III) by claim year, exemptions (farms up to 10 ha, small farmers, organic farms, GAEC 7 up to 30 ha), penalties under Regulation 2021/2116 Art. 85 and Delegated Regulation 2022/1172 (3 % negligence, up to 10 % grave, at least 15 % intentional). Proved: exempt farms are never penalised, intentional is never lighter than negligent |
+| `Tests.lean` | About 80 checks, e.g. a 120 ha farm with EUR 150 000 of basic income support and EUR 30 000 of labour costs |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
