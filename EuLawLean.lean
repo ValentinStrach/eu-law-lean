@@ -134,3 +134,5 @@ import EuLawLean.Competition.StateAidProcedureTests
 import EuLawLean.Sanctions.Ownership
 import EuLawLean.Sanctions.AssetFreeze
 import EuLawLean.Sanctions.Tests
+import EuLawLean.Social.EqualTreatment
+import EuLawLean.Social.EqualTreatmentTests

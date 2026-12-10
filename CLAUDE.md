@@ -27,6 +27,7 @@ Lean 4 formalisation of EU law. Everything in English. No Mathlib. Build: `lake 
 - `EuLawLean/Consumer/` (unfair terms): Directive 93/13/EEC as amended by 2019/2161 (`UnfairTerms.lean`, `UnfairTermsTests.lean`).
 - `EuLawLean/Competition/` (State aid): Art. 107(1) TFEU and Procedural Regulation 2015/1589 (`StateAidProcedure.lean`, working days from `MergerProcedure`), `StateAidProcedureTests.lean`.
 - `EuLawLean/Sanctions/`: Ukraine asset freeze, Reg 269/2014 (`Ownership.lean`, `AssetFreeze.lean`, `Tests.lean`).
+- `EuLawLean/Social/` (equal treatment): Directive 2000/78/EC and Pay Transparency Directive 2023/970 (`EqualTreatment.lean`, `EqualTreatmentTests.lean`).
 - `EuLawLean/CrossRef/`: cross-reference checker and `Domain` (`Basic.lean`), generated per-domain data (`Data/Digital.lean`, `Data/Consumer.lean`, `Data/Transport.lean`, `Data/Agriculture.lean`, do not edit by hand), report formatting (`Report.lean`), per-domain checks and reports (`Report/<Domain>.lean`).
 - `tools/crossref/`: `fetch.py` (CELLAR SPARQL extraction, domains in `DOMAINS`, cache in `data/`), `overrides.json` (reviewed metadata corrections, each with reason and source), `report.sh <domain>`. New domain: add it to `DOMAINS`, run `fetch.py <domain>`, add `Report/<Domain>.lean` and its import in `EuLawLean.lean`.
 - `reports/`: public reports (index in `reports/README.md`), e.g. `2026-12-digital-law-dangling-references.md`, `2026-12-consumer-law-dangling-references.md`, `2026-12-transport-dangling-references.md`, `2026-12-agriculture-dangling-references.md`.
