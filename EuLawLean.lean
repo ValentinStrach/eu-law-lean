@@ -82,3 +82,4 @@ import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
 import EuLawLean.Institutions.PowerIndices
 import EuLawLean.Institutions.Tests
+import EuLawLean.Digital.NIS2 EuLawLean.Digital.DORA EuLawLean.Digital.NIS2DORATests EuLawLean.Digital.CRA EuLawLean.Digital.DataAct EuLawLean.Digital.CRADataTests

@@ -153,6 +153,17 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `PowerIndices.lean` | Computations: blocking coalitions of four States (2026 vs 2027), Banzhaf and Shapley-Shubik power indices |
 | `Tests.lean` | Stylised votes: around the 35 % line, enhanced cooperation with 24 participants, reinforced majority, unanimity, simple majority |
 
+### Digital: cybersecurity and data (`EuLawLean/Digital/`)
+
+| File | What it models |
+|---|---|
+| `NIS2.lean` | NIS2 Directive 2022/2555: size test, Annex I/II sectors, scope (Art. 2), essential vs important entities (Art. 3), incident reporting deadlines of 24 h, 72 h and one month (Art. 23(4), with Regulation 1182/71), fine floors (Art. 34), significant incidents under Implementing Regulation 2024/2690. Proved: every entity in scope is essential or important, never both; growing never lowers the class |
+| `DORA.lean` | DORA Regulation 2022/2554: major incident classification (Delegated Regulation 2024/1772), reporting time limits (Delegated Regulation 2025/301 Art. 5: 4 h / 24 h initial, 72 h intermediate, one-month final, weekend relief and its exclusions), with counterexamples showing the deadlines are not monotone in awareness time |
+| `NIS2DORATests.lean` | About 100 checks: classification paths, size boundaries, deadlines across weekends and holidays, fines, thresholds |
+| `CRA.lean` | Cyber Resilience Act, Regulation 2024/2847 as amended by Regulation 2025/327: product classes (Annexes III and IV), conformity routes (Art. 32), reporting in 24 h, 72 h, 14 days and one month (Art. 14), application dates, support period, fines (Art. 64). Proved: a stricter class never gets a route a weaker class could not use |
+| `DataAct.lean` | Data Act, Regulation 2023/2854: access (Art. 4), compensation cap (Art. 9), unfair terms (Art. 13), exceptional need (Chapter V), switching of cloud services (Arts. 23-31). Proved: switching charges are zero from 12 January 2027, the transition never exceeds seven months |
+| `CRADataTests.lean` | Worked cases for both |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
