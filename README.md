@@ -506,6 +506,10 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `AMLD.lean` | Anti-Money Laundering Directive 2015/849 as amended (AMLD5, 2023/1113, AMLD6 Art. 74), repealed from 10 July 2027 by Directive 2024/1640: obliged entities, due diligence thresholds and triggers, e-money derogation, beneficial ownership (25 % plus one share), politically exposed persons, enhanced due diligence, register access, retention periods, sanction floors, comparison with the AML Regulation 2024/1624. Proved: every AMLD4 trigger is also an AMLR trigger, not conversely; the general public has no register access; football clubs and agents are covered at Union level only from 10 July 2029 |
 | `AMLDTests.lean` | Status and dates, obliged entities, linked transactions, gift cards, ownership chains, former PEPs, register access, retention and sanctions |
+| `MiCA.lean` | Markets in Crypto-Assets Regulation 2023/1114 (token categories, offers and white paper exemptions, asset-referenced and e-money tokens, own funds and reserves, significance, crypto-asset service providers, market abuse, penalties, end of grandfathering on 1 July 2026) and the European single access point 2023/2859. Proved: announcing a listing removes every white paper exemption; adding a service never lowers a provider's capital requirement; no provider can still operate under grandfathering |
+| `MiCATests.lean` | Token sales, stablecoin issuers, exchanges, market abuse fines, ESAP submissions |
+| `SustainableFinance.lean` | SFDR 2019/2088 (Art. 6, 8 and 9 products, principal adverse impacts above 500 employees), Taxonomy Regulation 2020/852 (alignment with DNSH and minimum safeguards, KPIs, scope after Omnibus I) and ESG rating activities 2024/3005 (authorisation, small providers, fines, ESMA fees). Proved: harming any one objective defeats alignment; Taxonomy KPIs never exceed 100 %; the Omnibus I scope is a strict subset of the earlier one |
+| `SustainableFinanceTests.lean` | Asset manager cases, fund classifications, wind farm and gas plant alignment, ESG rating provider authorisation, fees |
 
 ### Energy (`EuLawLean/Energy/`)
 

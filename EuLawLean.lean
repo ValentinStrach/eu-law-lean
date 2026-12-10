@@ -317,3 +317,7 @@ import EuLawLean.Economy.Capital
 import EuLawLean.Economy.CapitalTests
 import EuLawLean.Economy.Assistance
 import EuLawLean.Economy.AssistanceTests
+import EuLawLean.Finance.MiCA
+import EuLawLean.Finance.MiCATests
+import EuLawLean.Finance.SustainableFinance
+import EuLawLean.Finance.SustainableFinanceTests
