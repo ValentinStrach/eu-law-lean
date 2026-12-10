@@ -52,3 +52,6 @@ import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.Quotas
 import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.Tests
+import EuLawLean.Tax.DAC.DAC6
+import EuLawLean.Tax.DAC.DAC7
+import EuLawLean.Tax.DAC.DAC8

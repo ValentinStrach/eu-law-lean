@@ -85,6 +85,14 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `Control.lean` | Logbook tolerance margins (Art. 14), point system for serious infringements (Art. 92: suspensions at 18, 36, 54, 72 points, withdrawal at 90), application dates of Regulation 2023/2842 |
 | `Tests.lean` | About 80 scenarios: deductions, flexibilities, tolerances, points |
 
+### Tax: administrative cooperation (`EuLawLean/Tax/DAC/`)
+
+| File | What it models |
+|---|---|
+| `DAC6.lean` | Directive 2011/16/EU (consolidated 1 January 2026) Art. 8ab and Annex IV: the 20 hallmarks, the main benefit test, cross-border arrangements, who files, 30-day deadlines (with and without Regulation 1182/71), and legal professional privilege in three successive regimes: DAC6, after *Orde van Vlaamse Balies* (C-694/20) and *Belgian Association of Tax Lawyers* (C-623/22), and after DAC8. Proved: hallmarks under the main benefit test are never reportable without it, hallmark C.1(a) is reportable on its own |
+| `DAC7.lean` | Platform operators (Annex V): excluded sellers (fewer than 30 sales of goods and at most EUR 2 000), reporting by 31 January. Proved: a goods seller is reportable iff at least 30 sales or more than EUR 2 000 |
+| `DAC8.lean` | Crypto-asset service providers (Annex VI): reportable assets, retail payments over USD 50 000, exchange deadline |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
