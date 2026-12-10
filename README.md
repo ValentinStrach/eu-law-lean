@@ -485,6 +485,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `ExciseCooperation.lean` | Excise administrative cooperation, Regulation 389/2012 as amended up to 2023/246: liaison offices, request time limits (3 months, 1 if the information is held), presence of officials, simultaneous controls, mandatory and spontaneous exchange, registers of economic operators (SEED), data retention, refusal grounds and statistics. Proved: a longer period never ends earlier; bank secrecy alone is never a refusal ground |
 | `ExciseCooperationTests.lean` | Deadlines on 2026 dates, exchanges and registers before and after the 2023 reform, refusals |
+| `Faster.lean` | FASTER Directive 2025/50 (applies from 2030: the 1.5 % market capitalisation test for the fast-track procedures, electronic tax residence certificate within 14 days, registers of certified financial intermediaries, reporting, relief at source and quick refund within 60 days, exclusions, late interest) and the Fiscalis programme, Regulation 2021/847 (EUR 269 million). Proved: a Member State's choice of the fast-track chapter is irrevocable over any sequence of years; payments up to EUR 100 000 are never excluded as large |
+| `FasterTests.lean` | Worked cases for both acts |
 
 ### Coverage (`COVERAGE.md`)
 

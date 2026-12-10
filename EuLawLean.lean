@@ -271,3 +271,5 @@ import EuLawLean.IP.TradeMark
 import EuLawLean.IP.TradeMarkTests
 import EuLawLean.Tax.ExciseCooperation
 import EuLawLean.Tax.ExciseCooperationTests
+import EuLawLean.Tax.Faster
+import EuLawLean.Tax.FasterTests
