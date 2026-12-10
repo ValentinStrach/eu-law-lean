@@ -93,6 +93,15 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `DAC7.lean` | Platform operators (Annex V): excluded sellers (fewer than 30 sales of goods and at most EUR 2 000), reporting by 31 January. Proved: a goods seller is reportable iff at least 30 sales or more than EUR 2 000 |
 | `DAC8.lean` | Crypto-asset service providers (Annex VI): reportable assets, retail payments over USD 50 000, exchange deadline |
 
+### Tax: VAT (`EuLawLean/Tax/VAT/`)
+
+| File | What it models |
+|---|---|
+| `Rates.lean` | VAT Directive 2006/112/EC as amended by 2022/542: standard rate at least 15 % (Art. 97), reduced rates and Annex III (Art. 98), zero rates for at most 7 points, transition dates (Arts. 105a, 105b), and the 2026 standard rates of the 27 Member States. Proved: every 2026 rate is at least 15 % |
+| `PlaceOfSupply.lean` | Arts. 44, 45, 58 and the EUR 10 000 EU-wide threshold (Art. 59c), distance sales (Art. 33), OSS and IOSS (EUR 150), platform rules (Arts. 14a, 28a) and the VAT in the Digital Age timeline (Directive 2025/516, 2025 to 2035). Proved: below the threshold B2C electronic services are taxed where the supplier is, above it where the customer is, and once crossed it stays crossed for the year |
+| `SME.lean` | Small-business exemption (Arts. 284, 288a as amended by 2020/285): national threshold at most EUR 85 000, cross-border exemption up to EUR 100 000 of EU turnover, 10 % tolerance. Proved: nobody above EUR 100 000 is ever exempt |
+| `Basic.lean`, `Tests.lean` | Member States and sources; a French e-book seller selling to German consumers, Spanish B2B consulting for an Italian client, a small Austrian business |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:

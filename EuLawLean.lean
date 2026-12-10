@@ -55,3 +55,8 @@ import EuLawLean.Fisheries.Tests
 import EuLawLean.Tax.DAC.DAC6
 import EuLawLean.Tax.DAC.DAC7
 import EuLawLean.Tax.DAC.DAC8
+import EuLawLean.Tax.VAT.Basic
+import EuLawLean.Tax.VAT.Rates
+import EuLawLean.Tax.VAT.PlaceOfSupply
+import EuLawLean.Tax.VAT.SME
+import EuLawLean.Tax.VAT.Tests
