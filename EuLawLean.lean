@@ -127,3 +127,5 @@ import EuLawLean.Customs.CN2027
 import EuLawLean.Customs.UCC
 import EuLawLean.Customs.LowValue
 import EuLawLean.Customs.Tests
+import EuLawLean.Consumer.UnfairTerms
+import EuLawLean.Consumer.UnfairTermsTests
