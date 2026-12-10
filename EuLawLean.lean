@@ -269,3 +269,5 @@ import EuLawLean.Company.Accounting
 import EuLawLean.Company.AccountingTests
 import EuLawLean.IP.TradeMark
 import EuLawLean.IP.TradeMarkTests
+import EuLawLean.Tax.ExciseCooperation
+import EuLawLean.Tax.ExciseCooperationTests
