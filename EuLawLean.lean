@@ -104,3 +104,5 @@ import EuLawLean.Environment.Natura2000
 import EuLawLean.Environment.Species
 import EuLawLean.Environment.Birds
 import EuLawLean.Environment.Tests
+import EuLawLean.Institutions.AccessToDocuments
+import EuLawLean.Institutions.AccessToDocumentsTests
