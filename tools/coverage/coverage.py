@@ -78,6 +78,10 @@ DECADES = ["3195", "3196", "3197", "3198", "3199", "3200", "3201", "3202"]
 # covered through the act they amend.
 MODELLED = {
     # celex: (status, modules, scope)
+    "32008R0452": ("formalised", "Statistics/Education", "education and lifelong learning statistics as amended by 2019/1700: domains before and after 2021 (Art. 3), actions and quality (Art. 4), micro-data (Art. 5), implementing measures, cost-benefit and derogations (Arts. 6, 7), Annex; UOE data sets, reference periods, deadlines, quality report and Annex I tables of Reg. 912/2013; derogations of Decision 2013/472; spent AES 2016 rules (Reg. 1175/2014, Decision 2014/773)"),
+    "32007R0862": ("formalised", "Statistics/Migration", "all data sets of Arts. 3 to 7 as amended by 2020/851 (periodicity, deadlines, first reference periods, breakdowns), Art. 2(1)(b), (c) migration test, Art. 4(1) consistency, Art. 7(3), Art. 10 implementing act dates, Art. 11a derogations, Arts. 9a(7) and 12 reports, deletion of Art. 3 from 2028 by 2025/2458"),
+    "32013R0912": ("formalised", "Statistics/Education", "UOE: reference periods and deadlines (Art. 3), quality report (Art. 4, Annex II), Annex I tables, ISCED ranges and breakdowns"),
+    "32012L0028": ("formalised", "Copyright/OrphanWorks", "Orphan Works Directive: beneficiaries and works covered Art. 1 (incl. broadcasters before 2003, embedded images, Art. 1(3) option), orphan and partially orphan status Art. 2, diligent search Art. 3 and Annex sources, search Member State, mutual recognition Art. 4, end of status Art. 5, permitted uses, revenue cap, attribution and fair compensation Art. 6, application in time Art. 8"),
     "32012R1215": ("formalised", "CivilJustice/", "Brussels Ia: scope, domicile, Art. 7(1), (2), (5), insurance, consumer and employment sections, Art. 24, choice of court, appearance, lis pendens Arts. 29 to 32, related actions, refusal grounds Art. 45 (not the enforcement procedure)"),
     "31971R1182": ("formalised", "Time/Reg1182_71", "Arts. 2 to 5: periods, extension, working days"),
     "32004R0261": ("formalised", "AirPassenger/", "scope, cancellation, delay (Sturgeon), compensation, rerouting, care, downgrading, extraordinary circumstances; also as amended by 2026/2202"),
@@ -97,26 +101,36 @@ MODELLED = {
     "32006R1907": ("formalised", "Chemicals/", "REACH: registration and tonnage bands, phase-in deadlines, no data no market, SVHC criteria, Arts. 7 and 33 (C-106/14), authorisation, Annex XVII entries 51, 52, 63, 78, 82"),
     "32008R1272": ("formalised", "Chemicals/CLP", "CLP: mixture classification (ATE additivity, skin/eye and aquatic summation with M-factors, CMR and 2023/707 concentration limits), pictogram precedence Art. 26, signal words Art. 20, label format Table 1.3 as amended by 2024/2865 and 2025/2439 (and Omnibus VI agreed text), fold-out and digital labels, Art. 30 relabelling"),
     "32004L0038": ("formalised", "Citizenship/", "family members (Arts. 2, 3, 7(4)), residence Arts. 6 and 7, retention of worker status Art. 7(3), documents Arts. 8 to 11, divorce Art. 13, permanent residence and continuity Arts. 16, 17, 20, 21, equal treatment Art. 24, expulsion Arts. 27 to 32"),
+    "31993L0109": ("formalised", "Citizenship/EPElections", "EP elections, as amended by 2013/1/EU (repealed by 2025/1788 from 30 Sept 2027): Art. 3 rights and nationality periods, Art. 4 single vote, Art. 5 residence equivalence, Arts. 6 and 7 deprivation and the five-working-day check, Art. 8, declarations Arts. 9 and 10, exchange Art. 13 (dual-national gap), Art. 14 derogation (20 % on 1 Jan 1993, 5 and 10 year caps); with Electoral Act Arts. 3, 7, 9 to 11"),
+    "32025L1788": ("formalised", "Citizenship/EPElections", "recast of 93/109 (applies from 30 Sept 2027): same core as 93/109 plus new declaration elements, Art. 13(1) six-week exchange start, Art. 14 means of voting, Art. 16 derogation without the 1993 date, reports Arts. 16(3), 17, 18, objection period Art. 20(6)"),
+    "32015L0637": ("formalised", "Citizenship/ConsularProtection", "unrepresented citizens Arts. 4 and 6 (honorary consuls, effectiveness, accessibility and dual nationals, recital 8), access and honorary consuls Arts. 2 and 7(1), redirection Arts. 3 and 7(3), family members Art. 5, identification Art. 8, assistance Art. 9, consultation Art. 10(2), Lead State Art. 13, undertaking and reimbursement Art. 14, crisis pro-rata and UCPM deduction Art. 15, dates Arts. 17, 18, 20; amending proposal COM(2023) 930 pending"),
+    "32019L0997": ("partial", "Citizenship/ConsularProtection", "EU ETD: application date 9.12.2025 (Art. 19), consultation and issue time limits in working days (Art. 4), objection and extreme urgency (Art. 4(4), (6)), validity (Art. 6), data retention (Art. 15(4)); form, sticker and security features not modelled"),
     "32003L0088": ("formalised", "Social/WorkingTime", "daily and weekly rest, breaks, 48-hour average, annual leave, night work (Arts. 3 to 8)"),
     "32013R1370": ("formalised", "Agriculture/CMO/Intervention", "reference thresholds, intervention prices, quantitative limits"),
     "32011L0083": ("partial", "Consumer/Dir2011_83", "right of withdrawal only (Arts. 9 to 16)"),
     "32019L0770": ("partial", "Consumer/Dir2019_770", "liability of the trader and remedies (Arts. 8, 11, 12, 14)"),
     "31993L0013": ("formalised", "Consumer/UnfairTerms", "scope, unfairness test, core-term transparency, Annex, contra proferentem, Art. 6(1) consequences with CJEU case law, ex officio review, restitution, Art. 8b penalties"),
+    "32014L0026": ("formalised", "Copyright/CollectiveManagement", "CRM Directive: CMO and IME scope Art. 2 and 3, rightholders' rights and withdrawal Art. 5, general assembly Art. 8, deductions and management fees Arts. 12, 14, 15, distribution and non-distributable amounts Art. 13, transparency report Art. 22, Title III multi-territorial licensing Arts. 24 and 27 to 32, ADR Art. 34(2)"),
+    "32014L0060": ("formalised", "Culture/ReturnOfObjects", "return of cultural objects: scope Arts. 1, 2, 14, 15, Art. 5 six-month check and IMI, Art. 6 documents, Art. 8 time limits (3, 30, 75 years, bilateral), Art. 8(2), return order Art. 9, compensation and burden of proof Art. 10, costs Arts. 11 and 12, reports Art. 17"),
     "32006L0112": ("partial", "Tax/VAT/", "definitions, place of supply, OSS, rates, SME scheme"),
     "32011L0016": ("partial", "Tax/DAC/", "DAC6, DAC7 and DAC8 reporting only"),
     "32021R2115": ("partial", "Agriculture/CAP/", "direct payments and conditionality"),
     "32021R2116": ("partial", "Agriculture/CAP/Conditionality", "conditionality controls and penalties (Arts. 83 to 86)"),
     "32013R1308": ("partial", "Agriculture/CMO/", "intervention, Art. 78 and Annex VII, contracts, exceptional measures"),
+    "32021R0817": ("formalised", "Programmes/Erasmus", "Erasmus+ 2021-2027: programme period and transition (Arts. 1, 35 to 37), envelope and additional allocation, indicative distribution with minima and pro rata split (Art. 17), cumulative financing and Seal of Excellence (Art. 32), associated and non-associated countries (Arts. 19 to 21), key actions and Jean Monnet (Arts. 3 to 14), young people and capacity presumption, evaluation and management deadlines (Arts. 15, 24, 26, 28, 33)"),
     "32013R1380": ("partial", "Fisheries/", "landing obligation and fishing opportunities (Arts. 15 to 17)"),
     "32009R1224": ("partial", "Fisheries/Control, Quotas", "logbook tolerance, point system, quota deductions"),
     "32009R0987": ("partial", "Social/SocialSecurity", "posting and unemployment implementing rules"),
     "32022R2065": ("partial", "Digital/DSA", "VLOP and VLOSE threshold, exemptions, fee, fines"),
+    "32024R0900": ("formalised", "Digital/PoliticalAdvertising", "political advertising: definition and exclusions Arts. 1(2), 1(3), 3(2), political actors Art. 3(4), Art. 5 non-discrimination and three-month sponsor rule, declarations, record keeping and 7-year retention, labels and transparency notices Arts. 11 and 12, European repository Art. 13, Arts. 14 to 17 with deadlines, targeting Art. 18, legal representative, cross-border deadlines Art. 23, sanctions Art. 25, timeline"),
     "32022R2554": ("partial", "Digital/DORA", "major ICT incidents: classification and reporting"),
     "32025R2518": ("partial", "GDPR/OneStopShop", "procedural deadlines in cross-border cases"),
     "32011R0182": ("formalised", "Institutions/Comitology", "advisory, examination and appeal committee procedures, Arts. 7, 8, 11, time limits"),
     "31992L0043": ("formalised", "Environment/Natura2000, Species", "Natura 2000 sites, Art. 6(3) and (4), Arts. 12, 14, 16 and 17, annex listings for eight species, wolf amendment 2025/1237"),
     "32009L0147": ("partial", "Environment/Birds", "SPA trigger (Art. 4), general protection and derogations (Arts. 5 and 9)"),
+    "32013R0216": ("formalised", "Institutions/OfficialJournal", "electronic OJ, all 5 articles as amended by 2018/2056 and 2024/741: authentic edition (Arts. 1, 3 old and new, Art. 3(3) transition), Art. 2(1) three wordings, Art. 2(2) to (4) removal with notice, Art. 4, Art. 5; act-by-act citations, Art. 297 TFEU entry into force, Racke, Skoma-Lux"),
     "32001R1049": ("formalised", "Institutions/AccessToDocuments", "beneficiaries, exceptions (Art. 4, with Aarhus Art. 6(1) and case law), partial access, 30 years, time limits and silence (Arts. 7, 8), sensitive documents"),
+    "31983R0354": ("formalised", "Institutions/HistoricalArchives", "historical archives as amended by 1700/2003 and 2015/496: institutions covered, 30-year rule, Art. 1(3) to (5), Art. 2 surviving exceptions (privacy with 2018/1725, commercial interests with prior information and public interest, sensitive documents), Art. 3 Euratom classification, Art. 5 reviews, Arts. 6 and 7, Art. 8 and Annex deposit at the EUI, Art. 8(10) contributions"),
     "32014R0806": ("formalised", "Banking/", "resolution conditions, FOLTF, tools, bail-in waterfall, NCWO, Fund 8 % / 5 %, MREL levels, SRF target; also as amended by 2026/808"),
     "32014L0059": ("partial", "Banking/Waterfall", "creditor hierarchy (Arts. 48, 108, also as amended by 2026/806)"),
     "32013R0575": ("partial", "Banking/Prudential", "own funds ratios Art. 92, output floor and phase-in Art. 465, leverage and G-SII leverage buffer, large exposures Arts. 392 and 395, LCR and NSFR thresholds, FRTB dates; risk weights not modelled"),
@@ -154,6 +168,9 @@ MODELLED = {
     "32000L0078": ("formalised", "Social/EqualTreatment", "scope, direct and indirect discrimination, harassment, Arts. 4(1), 4(2) (Egenberger), 5 (HK Danmark), 6(1) (Mangold, Age Concern), burden of proof, victimisation"),
     "32023L0970": ("partial", "Social/EqualTreatment", "pay gap indicators (Art. 9(1)), reporting schedule (Art. 9(2) to (5)), joint pay assessment (Art. 10), Arts. 5(2), 6(2), 7(4), 18(2), 21(1)"),
     "32016R1036": ("formalised", "Trade/Dumping, Measures, Timeline", "normal value incl. Art. 2(6a) and 2(7), export price, fair comparison, W-W margin without zeroing (C-351/04), standing, negligible imports, de minimis, lesser duty and Art. 7(2a)-(2d), sampling Art. 9(6), time limits Arts. 5(9), 6(9), 7, 19a, expiry Art. 11(2), (5)"),
+    "32021R0818": ("formalised", "Programmes/CreativeEurope", "Creative Europe 2021-2027: programme period and retroactive application (Arts. 1, 27), envelope EUR 1 842 m and EUR 600 m (2018 prices) with the indicative 33/58/9 floors and ceiling, instalment cap (Art. 8), association of third countries and AVMSD conditions with the 2026 participation table (Art. 9), eligible entities (Art. 17), public-revenue capacity presumption (Art. 13(5)), 2021 retroactive costs (Art. 16(3)), cumulative funding and Seal of Excellence (Art. 19), evaluation and delegation dates (Arts. 21, 22), transition (Art. 26); co-financing of the 2026 cooperation call and the ECoC Melina Mercouri Prize from the work programme"),
+    "32019R0788": ("formalised", "Citizenship/CitizensInitiative", "right to support and minimum age (Art. 2), validity with all versions of Annex I incl. 2024/1082 (Art. 3), organisers (Art. 5), registration and partial registration (Art. 6), collection (Art. 8), reporting, verification, submission, hearing, meeting and communication (Arts. 9 to 15), funding disclosure (Art. 17), destruction of data (Art. 19); transitional Reg 211/2011 (Art. 27)"),
+    "32021R0692": ("formalised", "Programmes/CERV", "CERV 2021-2027: strands, envelope EUR 641 705 000 and EUR 800 m (2018 prices) top-up with their splits (Art. 7(1) to (4)), minimum shares and ten-point tolerance (Art. 7(5) to (8)), retroactive cost eligibility, association of third countries (Art. 8), cumulative funding and Seal of Excellence (Art. 13), eligible entities and Equinet (Art. 14), evaluation and delegation dates (Arts. 17, 18), repeal and transition (Arts. 23 to 25); co-financing rate as a work programme parameter"),
     "32016R1037": ("partial", "Trade/AntiSubsidy", "benefit and per-unit amount (Arts. 6(b), 7), de minimis and negligible volumes (Art. 14), duty capped at the subsidy with Union-interest lesser duty (Arts. 12(1), 15(1))"),
 }
 
@@ -544,9 +561,15 @@ def write(acts, labels, repertoire, excluded, warnings):
         xs = [a for a in main if a["chapter"] == ch]
         ncom = sum(1 for a in com if a["chapter"] == ch)
         name = f"{ch} {labels.get(ch, 'Unclassified (no directory code)')}"
+        if xs and all(a["status"] != "todo" for a in xs):
+            name += " (complete)"
         w(row_counts(name, xs, f"coverage/{slug(ch, labels)}.md", [str(sum(1 for a in xs if a["xref"])), str(ncom)]))
     w(row_counts("**All chapters**", main, None, [str(sum(1 for a in main if a["xref"])), str(len(com))]))
     w("")
+    full = complete_chapters(main, labels)
+    if full:
+        w("Chapters with every act formalised in Lean (formalised or partial): " + "; ".join(full) + ".")
+        w("")
     multi = sum(1 for a in main if len({x[:2] for x in a["codes"]}) > 1)
     w(f"{multi} of the {n} acts carry directory codes in more than one chapter; each is counted "
       "once, under its primary chapter, and its other chapters are listed in the chapter files.")
@@ -727,6 +750,17 @@ def bar(n, d, width=40):
     return "[" + "#" * k + "." * (width - k) + "]"
 
 
+def complete_chapters(main, labels=None):
+    """Chapters none of whose acts is still to do."""
+    chs = sorted({a["chapter"] for a in main})
+    out = []
+    for ch in chs:
+        xs = [a for a in main if a["chapter"] == ch]
+        if xs and all(a["status"] != "todo" for a in xs):
+            out.append(f"{ch} {labels.get(ch, '')}".strip() if labels else ch)
+    return out
+
+
 def progress_svg(main, dark=False):
     """A progress card for the README (light or dark variant)."""
     n = len(main)
@@ -749,10 +783,15 @@ def progress_svg(main, dark=False):
     def num(v):
         return f"{v:,}"
     mw = 200
+    full = complete_chapters(main)
+    dy = 24 if full else 0
+    H = 350 + dy
+    extra = (f'<text x="{x0}" y="276" font-family="{sans}" font-size="14" fill="{muted}">'
+             f'Chapters complete: {", ".join(full)} (of 20 chapters of the Directory).</text>') if full else ""
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="350" viewBox="0 0 {W} 350" role="img" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         f'aria-label="{done} of {n} EU acts formalised in Lean ({pct(done, n)})">',
-        f'<rect x="1" y="1" width="{W - 2}" height="348" rx="18" fill="{bg}" stroke="{border}" stroke-width="1.5"/>',
+        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{bg}" stroke="{border}" stroke-width="1.5"/>',
         f'<text x="{x0}" y="58" font-family="{serif}" font-size="26" fill="{ink}">Progress: {num(done)} of {num(n)} EU acts formalised in Lean</text>',
         f'<text x="{x0}" y="122" font-family="{serif}" font-size="44" fill="{ink}">{100 * done / n:.1f}%</text>',
         '<defs><clipPath id="bar"><rect x="32" y="150" width="576" height="18" rx="9"/></clipPath></defs>',
@@ -766,10 +805,11 @@ def progress_svg(main, dark=False):
         f'<text x="{x0 + 332}" y="202" font-family="{sans}" font-size="16" fill="{ink}">{num(n - done)} to do</text>',
         f'<text x="{x0}" y="236" font-family="{sans}" font-size="14" fill="{muted}">Basic regulations and directives in force on {DATE}.</text>',
         f'<text x="{x0}" y="256" font-family="{sans}" font-size="14" fill="{muted}">Cross-references also checked for {xr} acts (not counted as progress).</text>',
-        f'<text x="{x0}" y="294" font-family="{sans}" font-size="16" fill="{ink}">Next milestone: '
+        extra,
+        f'<text x="{x0}" y="{294 + dy}" font-family="{sans}" font-size="16" fill="{ink}">Next milestone: '
         f'<tspan font-weight="700">{num(goal)}</tspan> acts, {num(goal - done)} to go</text>',
-        f'<rect x="{x0}" y="310" width="{mw}" height="8" rx="4" fill="{track}"/>',
-        f'<rect x="{x0}" y="310" width="{mw * done / goal:.2f}" height="8" rx="4" fill="{blue}"/>',
+        f'<rect x="{x0}" y="{310 + dy}" width="{mw}" height="8" rx="4" fill="{track}"/>',
+        f'<rect x="{x0}" y="{310 + dy}" width="{mw * done / goal:.2f}" height="8" rx="4" fill="{blue}"/>',
         "</svg>",
     ]
     return "\n".join(out) + "\n"

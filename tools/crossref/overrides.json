@@ -39,6 +39,14 @@
       "effective": "2024-03-21",
       "reason": "declared invalid by the Court of Justice in Landeshauptstadt Wiesbaden, C-61/22, 21 March 2024, with effects maintained until the replacing Council Regulation (EU) 2025/1208 entered into force; CELLAR records neither link",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0061"
+    },
+    {
+      "celex": "32011R0211",
+      "inForce": false,
+      "repealedBy": "32019R0788",
+      "effective": "2020-01-01",
+      "reason": "repealed by Art. 26 of Regulation (EU) 2019/788 with effect from 1 January 2020; the transitional Arts. 5 to 9 kept by its Art. 27 are spent since 2021 (collection capped at 24 months by Regulation 2020/1042); CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0788"
     }
   ]
 }

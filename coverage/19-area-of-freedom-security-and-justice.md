@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 1 partial (a few articles), 118 to do (formalised in Lean: 1.7 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 2 partial (a few articles), 117 to do (formalised in Lean: 2.5 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -18,7 +18,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.10 Free movement of persons
 
-54 acts, 54 to do.
+54 acts, 53 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32018R1806](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806) | Reg 2018/1806 | EP+C | listing the third countries whose nationals must be in possession of visas when crossing the external... | 19 | 12/13 | to do |
 | [32018R1860](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1860) | Reg 2018/1860 | EP+C | on the use of the Schengen Information System for the return of illegally staying third-country nationals | 19 | 22/3 | to do |
 | [32018R1861](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1861) | Reg 2018/1861 | EP+C | on the establishment, operation and use of the Schengen Information System (SIS) in the field of border... | 19 | 20/5 | to do |
-| [32019L0997](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0997) | Dir 2019/997 | C | establishing an EU Emergency Travel Document and repealing Decision 96/409/CFSP | 19, 20 | 3/1 | to do |
+| [32019L0997](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0997) | Dir 2019/997 | C | establishing an EU Emergency Travel Document and repealing Decision 96/409/CFSP | 19, 20 | 3/1 | partial (a few articles): EU ETD: application date 9.12.2025 (Art. 19), consultation and issue time limits in working days (Art. 4), objection and extreme urgency (Art. 4(4), (6)), validity (Art. 6), data retention (Art. 15(4)); form, sticker and security features not modelled |
 | [32019R0817](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0817) | Reg 2019/817 | EP+C | on establishing a framework for interoperability between EU information systems in the field of borders... | 19 | 29/2 | to do |
 | [32019R0818](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0818) | Reg 2019/818 | EP+C | on establishing a framework for interoperability between EU information systems in the field of police and... | 19 | 23/1 | to do |
 | [32019R1240](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1240) | Reg 2019/1240 | EP+C | on the creation of a European network of immigration liaison officers (recast) | 19 | 2/0 | to do |

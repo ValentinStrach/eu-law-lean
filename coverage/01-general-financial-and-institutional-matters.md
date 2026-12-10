@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 1 partial (a few articles), 175 to do (formalised in Lean: 2.2 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 1 partial (a few articles), 174 to do (formalised in Lean: 2.8 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -22,7 +22,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.10 Principles, objectives and tasks of the Treaties
 
-15 acts, 15 to do.
+15 acts, 14 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -39,7 +39,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0499](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0499) | Reg 2019/499 | EP+C | laying down provisions for the continuation of ongoing learning mobility activities under the Erasmus+... | 01, 16 | 2/0 | to do |
 | [32019R0500](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0500) | Reg 2019/500 | EP+C | establishing contingency measures in the field of social security coordination following the withdrawal of... | 01, 05 | 0/0 | to do |
 | [32020R2092](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R2092) | Reg 2020/2092 | EP+C | on a general regime of conditionality for the protection of the Union budget | 01 | 32/49 | to do |
-| [32025L1788](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025L1788) | Dir 2025/1788 | C | laying down detailed arrangements for the exercise of the right to vote and to stand as a candidate in... | 01, 20 | 1/0 | to do |
+| [32025L1788](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025L1788) | Dir 2025/1788 | C | laying down detailed arrangements for the exercise of the right to vote and to stand as a candidate in... | 01, 20 | 1/0 | formalised (core provisions): recast of 93/109 (applies from 30 Sept 2027): same core as 93/109 plus new declaration elements, Art. 13(1) six-week exchange start, Art. 14 means of voting, Art. 16 derogation without the 1993 date, reports Arts. 16(3), 17, 18, objection period Art. 20(6) |
 | [32026L1194](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L1194) | Dir 2026/1194 | C | laying down detailed arrangements for the exercise of the right to vote and to stand as a candidate in... | 01, 20 | 0/0 | to do |
 
 ## 01.20 General provisions
