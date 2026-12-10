@@ -8,3 +8,5 @@ import EuLawLean.CrossRef.Report
 import EuLawLean.Time.Calendar
 import EuLawLean.Time.Reg1182_71
 import EuLawLean.Consumer.Dir2011_83
+import EuLawLean.GDPR.Breach
+import EuLawLean.GDPR.LawfulBasis

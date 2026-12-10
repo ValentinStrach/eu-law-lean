@@ -32,6 +32,13 @@ provision; choosing the regime by scheduled departure date is an assumption.
 |---|---|
 | `Dir2011_83.lean` | Right of withdrawal under Directive 2011/83/EU (consolidated 27 September 2026): start of the 14-day period by contract type (Art. 9(2)), 30-day option (Art. 9(1a)), 12-month extension when the consumer was not informed (Art. 10), exceptions (Art. 16(a)-(m)), timely withdrawal (Arts. 11(2), 11a(5)). Proved: missing information never shortens the period, and the deadline is always a working day |
 
+### Data protection (`EuLawLean/GDPR/`)
+
+| File | What it models |
+|---|---|
+| `Breach.lean` | GDPR (Regulation (EU) 2016/679) personal data breaches: notification to the supervisory authority within 72 hours (Art. 33), computed in hours under Regulation 1182/71 (weekends count, no working-day extension), and communication to data subjects for high-risk breaches with the Art. 34(3) exemptions. Proved: higher risk never reduces obligations, and the Art. 34(3) exemptions never remove the Art. 33 notification |
+| `LawfulBasis.lean` | Lawful bases (Art. 6(1)(a)-(f)), withdrawal of consent (Art. 7(3)), child consent with the digital age of consent in all 27 Member States (Art. 8(1)), special categories (Art. 9). Proved: a public authority performing its tasks can never rely on legitimate interests alone, and every national age is between 13 and 16 |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
