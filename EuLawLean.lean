@@ -149,3 +149,7 @@ import EuLawLean.Procurement.Award
 import EuLawLean.Procurement.Modification
 import EuLawLean.Procurement.InHouse
 import EuLawLean.Procurement.Tests
+import EuLawLean.CivilJustice.Jurisdiction
+import EuLawLean.CivilJustice.LisPendens
+import EuLawLean.CivilJustice.Theorems
+import EuLawLean.CivilJustice.Tests
