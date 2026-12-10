@@ -76,6 +76,15 @@ provision; choosing the regime by scheduled departure date is an assumption.
 
 The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vigilance, PSUR every two years for IIb and III) is not adopted and is not modelled; the file headers describe what it would change.
 
+### Fisheries (`EuLawLean/Fisheries/`)
+
+| File | What it models |
+|---|---|
+| `LandingObligation.lean` | Common Fisheries Policy (Regulation 1380/2013) Art. 15: landing obligation, exemptions, de minimis up to 5 % (7 and 6 % in the transition), inter-species flexibility up to 9 % of the target quota, year-to-year flexibility of 10 %, undersize catches. Proved: de minimis discards at most 5 % after the transition, banking and borrowing within 10 % |
+| `Quotas.lean` | Allocation keys and quota exchanges (Arts. 16-17), and deductions for overfishing under the Control Regulation (1224/2009 as amended by 2023/2842) Art. 105: factors 1.0 to 2.0 by band, extra 1.5 factor, 100-tonne rule. Proved: the deduction is at least the overfishing and monotone in it |
+| `Control.lean` | Logbook tolerance margins (Art. 14), point system for serious infringements (Art. 92: suspensions at 18, 36, 54, 72 points, withdrawal at 90), application dates of Regulation 2023/2842 |
+| `Tests.lean` | About 80 scenarios: deductions, flexibilities, tolerances, points |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
