@@ -141,3 +141,11 @@ import EuLawLean.Trade.Measures
 import EuLawLean.Trade.Timeline
 import EuLawLean.Trade.AntiSubsidy
 import EuLawLean.Trade.Tests
+import EuLawLean.Procurement.Thresholds
+import EuLawLean.Procurement.Value
+import EuLawLean.Procurement.TimeLimits
+import EuLawLean.Procurement.Exclusion
+import EuLawLean.Procurement.Award
+import EuLawLean.Procurement.Modification
+import EuLawLean.Procurement.InHouse
+import EuLawLean.Procurement.Tests
