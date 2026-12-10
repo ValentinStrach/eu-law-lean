@@ -368,6 +368,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `CERV.lean` | Citizens, Equality, Rights and Values programme 2021-2027 (Regulation 2021/692): strands, the EUR 641 705 000 envelope and EUR 800 million top-up with exact splits, minimum shares and their ten-point tolerance, cost eligibility, association of third countries, cumulative funding and the Seal of Excellence, eligible entities, co-financing (a work-programme rate, not set by the Regulation), evaluation and delegated act dates |
 | `CERVTests.lean` | Budget plans, earmarking under both readings of Art. 7(7), grants at 90 %, double funding, associated countries, eligibility per strand |
+| `Erasmus.lean` | Erasmus+ 2021-2027 (Regulation 2021/817): programme period and transition, the EUR 24 574 million envelope and EUR 1 700 million additional allocation, the distribution by heading with its minimum shares and margin of flexibility, cumulative financing, associated countries (list on 10 December 2026; Switzerland and the United Kingdom assumed from 2027), participation of other third countries, capacity presumption, management deadlines. Proved: the amounts are exact with no rounding, no line can exceed its minimum plus the margin, no partial association |
+| `ErasmusTests.lean` | Work-programme reallocations, country statuses by date, third-country entities, 2021 transitional rules, time limits |
 
 ### Coverage (`COVERAGE.md`)
 

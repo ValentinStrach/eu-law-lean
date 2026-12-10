@@ -189,3 +189,5 @@ import EuLawLean.Programmes.CERV
 import EuLawLean.Programmes.CERVTests
 import EuLawLean.Institutions.HistoricalArchives
 import EuLawLean.Institutions.HistoricalArchivesTests
+import EuLawLean.Programmes.Erasmus
+import EuLawLean.Programmes.ErasmusTests
