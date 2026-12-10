@@ -263,3 +263,5 @@ import EuLawLean.Company.EEIG
 import EuLawLean.Company.EEIGTests
 import EuLawLean.Copyright.TermAndRights
 import EuLawLean.Copyright.TermAndRightsTests
+import EuLawLean.Company.CompanyLaw
+import EuLawLean.Company.CompanyLawTests

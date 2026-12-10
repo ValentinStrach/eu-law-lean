@@ -463,6 +463,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `RestructuringTests.lean` | Stays and extensions, class votes, a three-class cram-down, discharge dates |
 | `EEIG.lean` | European Economic Interest Grouping, Regulation 2137/85: purpose and prohibitions (at most 500 employees), cross-border membership, name (C-402/96), official address and transfer, registration and publication, votes and unanimity, managers, unlimited joint and several liability and its five-year limitation, withdrawal and expulsion, winding up. Proved: a single member or members in one State never qualify; every member keeps a veto on unanimity matters; a two-member grouping that loses a member must be wound up |
 | `EEIGTests.lean` | Fictitious groupings (Germany and France, Italy and Spain, a Norwegian member) with Reg. 1182/71 deadlines |
+| `CompanyLaw.lean` | Company law Directive 2017/1132 as amended by 2019/1151, 2019/2121, 2025/1 and 2025/25 (which applies from 31 July 2028): online formation in 5 or 10 working days, registers, capital maintenance (EUR 25 000 minimum, distributions, serious loss of half the capital, own shares, pre-emption), domestic and cross-border conversions, mergers and divisions with their time limits, creditor and employee protection; Single-Member Companies Directive 2009/102. Proved: under every valid national threshold, 90 % always approves a cross-border conversion and less than two thirds never does; losing half the capital always triggers the meeting |
+| `CompanyLawTests.lean` | Formation deadlines with holidays, distributions, pre-emption, cross-border timelines, national thresholds |
 
 ### Intellectual property (`EuLawLean/IP/`)
 
