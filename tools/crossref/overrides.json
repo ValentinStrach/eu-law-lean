@@ -47,6 +47,42 @@
       "effective": "2020-01-01",
       "reason": "repealed by Art. 26 of Regulation (EU) 2019/788 with effect from 1 January 2020; the transitional Arts. 5 to 9 kept by its Art. 27 are spent since 2021 (collection capped at 24 months by Regulation 2020/1042); CELLAR still flags it in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0788"
+    },
+    {
+      "celex": "31962R0017",
+      "inForce": false,
+      "repealedBy": "32003R0001",
+      "effective": "2004-05-01",
+      "reason": "repealed by Art. 43(1) of Regulation (EC) No 1/2003 from 1 May 2004 (Art. 45) except Art. 8(3), which applies only to Art. 81(3) decisions adopted before that date until their expiry; all such decisions were for a specified period (Art. 8(1)), renewal was repealed, and none is known to run in 2026, so the residual provision is spent; CELLAR still flags the Regulation in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0001"
+    },
+    {
+      "celex": "31986R0812",
+      "inForce": false,
+      "effective": "1996-01-01",
+      "reason": "spent: applies only during the transitional measures of the 1985 Act of Accession of Spain and Portugal (Art. 1; Art. 380 of the Act), and duties lapse on their expiry (Art. 12(2)); the transitional measures ended on 31.12.1992 (industry) and 31.12.1995 (agriculture), fisheries integration was brought forward to 1.1.1996 by Reg 1275/94; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R0812"
+    },
+    {
+      "celex": "31976R1506",
+      "inForce": false,
+      "effective": "1977-01-01",
+      "reason": "spent: one-off contribution to the 1976 Friuli earthquake repairs; applications only until 31 December 1976 (Art. 4(2)); it applied Reg 724/75 by analogy, and Art. 48 of Reg 1787/84 repealed that Regulation from 1 January 1985; no repealing act, CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1506"
+    },
+    {
+      "celex": "31984R0215",
+      "inForce": false,
+      "effective": "1989-04-01",
+      "reason": "spent: Art. 13 ERDF specific measure whose only operative content is a five-year special programme from the 60th day after entry into force (Art. 3(6)), i.e. 1 April 1984 to 31 March 1989; legal basis Reg 724/75 repealed by Reg 1787/84 Art. 48 (subject to Art. 45), itself repealed by Reg 4254/88 Art. 14 subject to Reg 2052/88 Art. 15; no repealing act, CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R0215"
+    },
+    {
+      "celex": "31984R0219",
+      "inForce": false,
+      "effective": "1991-02-26",
+      "reason": "spent: Art. 13 ERDF specific measure; five-year special programmes (Art. 3(6)) from 1 April 1984 to 31 March 1989 and, for the German zones added by Reg 3636/85 (its Art. 3), from 26 February 1986 to 25 February 1991; legal basis repealed by Reg 1787/84 Art. 48 and Reg 4254/88 Art. 14, subject to Reg 2052/88 Art. 15; no repealing act, CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R0219"
     }
   ]
 }

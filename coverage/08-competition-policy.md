@@ -2,35 +2,34 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-16 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 0 partial (a few articles), 13 to do (formalised in Lean: 18.8 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 17.
+14 basic acts of the Parliament and Council or of the Council: 14 formalised (core provisions), 0 partial (a few articles), 0 to do (formalised in Lean: 100.0 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 17.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
 
 ## 08.10 Competition principles
 
-10 acts, 9 to do.
+9 acts, 0 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [31962R0017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31962R0017) | Reg 17/62 | C | EEC Council: Regulation No 17: First Regulation implementing Articles 85 and 86 of the Treaty | 08 | 71/951 | to do |
-| [31965R0019](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31965R0019) | Reg 19/65 | C | Regulation No 19/65/EEC of 2 March of the Council on application of Article 85 (3) of the Treaty to... | 08 | 5/29 | to do |
-| [31971R2821](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31971R2821) | Reg 2821/71 | C | on application of Article 85 (3) of the Treaty to categories of agreements, decisions and concerted practices | 08 | 1/1 | to do |
-| [31991R1534](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R1534) | Reg 1534/91 | C | on the application of Article 85 (3) of the Treaty to certain categories of agreements, decisions and... | 08 | 1/0 | to do |
+| [31965R0019](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31965R0019) | Reg 19/65 | C | Regulation No 19/65/EEC of 2 March of the Council on application of Article 85 (3) of the Treaty to... | 08 | 5/29 | formalised (core provisions): empowerment for vertical agreements and licences (parties, levels), content, period, parallel networks, draft and consultation; BERs in force: Vertical 2022/720 (30 % with two years' grace, hardcore and excluded restrictions, non-compete 5 years), Motor vehicles 461/2010 to 2028, Technology transfer 2026/877 replacing 316/2014 (20/30 %, three years' grace, transition) |
+| [31971R2821](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31971R2821) | Reg 2821/71 | C | on application of Article 85 (3) of the Treaty to categories of agreements, decisions and concerted practices | 08 | 1/1 | formalised (core provisions): empowerment for standardisation, R&D and specialisation, content, period, draft and consultation; R&D BER 2023/1066 (access, joint exploitation, 25 % and 7-year duration with grace, hardcore and excluded restrictions) and Specialisation BER 2023/1067 (20 % incl. captive downstream, grace, hardcore list) |
+| [31991R1534](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R1534) | Reg 1534/91 | C | on the application of Article 85 (3) of the Treaty to certain categories of agreements, decisions and... | 08 | 1/0 | formalised (core provisions): insurance empowerment (categories, confidentiality of registers), content, period, draft and consultation; dormant since IBER 267/2010 expired on 31.3.2017: pools modelled for past periods |
 | [32003R0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0001) | Reg 1/2003 | C | on the implementation of the rules on competition laid down in Articles 81 and 82 of the Treaty | 08 | 48/1528 | formalised (core provisions): Arts. 1 to 3 (legal exception, burden of proof, national law), decisions Arts. 7 to 10, cooperation Art. 11, fines and periodic penalties Arts. 23 and 24 with the 2006 Fining Guidelines, Leniency and Settlement Notices, limitation Art. 25 |
-| [32009R0246](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0246) | Reg 246/2009 | C | on the application of Article 81(3) of the Treaty to certain categories of agreements, decisions and... | 08 | 0/0 | to do |
-| [32019L0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0001) | Dir 2019/1 | EP+C | to empower the competition authorities of the Member States to be more effective enforcers and to ensure... | 08 | 0/22 | to do |
-| [32019L0633](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0633) | Dir 2019/633 | EP+C | on unfair trading practices in business-to-business relationships in the agricultural and food supply chain | 08 | 6/6 | to do; cross-references checked (agriculture) |
-| [32022R2560](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2560) | Reg 2022/2560 | EP+C | on foreign subsidies distorting the internal market | 08 | 4/8 | to do |
-| [32026R0697](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0697) | Reg 2026/697 | EP+C | on cooperation among enforcement authorities responsible for the enforcement of Directive (EU) 2019/633 on... | 08 | 0/0 | to do |
+| [32009R0246](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0246) | Reg 246/2009 | C | on the application of Article 81(3) of the Treaty to certain categories of agreements, decisions and... | 08 | 0/0 | formalised (core provisions): liner consortia empowerment (price fixing excluded), five-year period, draft and consultation; dormant since CBER 906/2009 expired on 25.4.2024: thresholds with tolerance, withdrawal notice periods, hardcore list for past periods |
+| [32019L0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0001) | Dir 2019/1 | EP+C | to empower the competition authorities of the Member States to be more effective enforcers and to ensure... | 08 | 0/22 | formalised (core provisions): ECN+: independence and dismissal grounds, inspection powers (C-258/23), remedies, interim measures and commitments, fines with the 10 % floor of the national maximum, parental and association liability, periodic penalties, leniency (immunity, reduction, markers, summary applications, individuals), mutual assistance and cross-border enforcement, limitation, use of information, dates |
+| [32019L0633](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0633) | Dir 2019/633 | EP+C | on unfair trading practices in business-to-business relationships in the agricultural and food supply chain | 08 | 6/6 | formalised (core provisions): scope bands Art. 1(2) with Recommendation 2003/361 turnover aggregation, public-authority buyers, establishment, application in time Arts. 1(3), 1(4), 13 (with the textual gap), payment periods Art. 3(1)(a) with exemptions, short-notice cancellations Art. 3(1)(b), black and grey lists Art. 3(1), (2), estimates Art. 3(3), overriding mandatory Art. 3(4), complaints and standing Art. 5, powers and penalties Art. 6 with C-311/24, minimum harmonisation Art. 9, reporting and evaluation Arts. 10, 12; cross-references checked (agriculture) |
+| [32022R2560](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2560) | Reg 2022/2560 | EP+C | on foreign subsidies distorting the internal market | 08 | 4/8 | formalised (core provisions): foreign subsidy Arts. 3 and 16(3), Art. 4(2), (3) presumptions over rolling three-year periods (EUR 4 m; EUR 200 000 per third country), Art. 5 categories, decisions, fines and periodic penalties, notifiable concentrations, call-in, standstill and time limits, procurement thresholds, notifications and declarations, time limits and award, limitation Art. 38, delegated-act ranges, review and transitional dates |
+| [32026R0697](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0697) | Reg 2026/697 | EP+C | on cooperation among enforcement authorities responsible for the enforcement of Directive (EU) 2019/633 on... | 08 | 0/0 | formalised (core provisions): cross-border and widespread practices Art. 3, information and notification deadlines Arts. 7, 11 under Reg. 1182/71, enforcement of fines Art. 9, costs Art. 10, refusal grounds Art. 13, voluntary cooperation Arts. 15 to 17, languages Arts. 14, 25, coordinated actions Arts. 18 to 24, third-country operators Arts. 26, 27, delegation and reporting dates Arts. 28, 31, application Art. 33 |
 
 ## 08.20 Restrictive practices
 
-1 acts, 1 to do.
+1 acts, 0 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [32014L0104](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0104) | Dir 2014/104 | EP+C | on certain rules governing actions for damages under national law for infringements of the competition law... | 08 | 2/87 | to do |
+| [32014L0104](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0104) | Dir 2014/104 | EP+C | on certain rules governing actions for damages under national law for infringements of the competition law... | 08 | 2/87 | formalised (core provisions): scope and cartel definition (Art. 2), full compensation with interest (Art. 3), disclosure black, grey and white lists and use of file evidence (Arts. 5 to 7, RegioJet, PACCAR), effect of decisions (Art. 9), limitation start, five years and suspension (Arts. 10, 18(1), Cogeco, Volvo, Heureka), joint and several liability with SME and immunity derogations and contribution (Art. 11), passing-on and indirect purchasers (Arts. 12 to 14), cartel harm presumption and estimation (Art. 17), consensual settlements (Arts. 18, 19), temporal application (Art. 22) |
 
 ## 08.40 Concentrations
 
@@ -42,21 +41,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 08.60 State aids and other subsidies
 
-3 acts, 2 to do.
+3 acts, 0 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [32015R1588](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1588) | Reg 2015/1588 | C | on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 13/0 | to do |
+| [32015R1588](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1588) | Reg 2015/1588 | C | on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 13/0 | formalised (core provisions): State aid Enabling Regulation as amended by 2018/1911: block exemption categories, mandatory content, de minimis power, transparency, validity and adjustment, evaluation, adoption procedure and Advisory Committee; computable rules of the GBER, de minimis 2023/2831 and the ceilings of the other de minimis regulations adopted under it |
 | [32015R1589](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1589) | Reg 2015/1589 | C | laying down detailed rules for the application of Article 108 of the Treaty on the Functioning of the... | 08 | 107/597 | formalised (core provisions): notion of aid (Art. 107(1) criteria, MEO test), existing and new aid, notification and standstill, preliminary examination, Lorenz, formal investigation, decisions, recovery with interest, limitation |
-| [32022R2586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2586) | Reg 2022/2586 | C | on the application of Articles 93, 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 0/0 | to do |
-
-## 08.70 Intra-Community dumping practices
-
-1 acts, 1 to do.
-
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [31986R0812](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R0812) | Reg 812/86 | C | on protection against imports which are the subject of dumping between the Community of Ten and the new... | 08 | 1/0 | to do |
+| [32022R2586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2586) | Reg 2022/2586 | C | on the application of Articles 93, 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 0/0 | formalised (core provisions): Art. 93 TFEU empowerment for rail, inland waterway and multimodal transport: categories and PSO exclusion, transparency, transitional period, adoption procedure, evaluation; land transport block exemption 2026/562 adopted under it (thresholds, intensities, guarantees, cumulation, publication, evaluation) |
 
 ## Most cited Commission acts of this chapter
 
