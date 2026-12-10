@@ -177,3 +177,6 @@ import EuLawLean.Climate.MSR
 import EuLawLean.Climate.ETS2
 import EuLawLean.Climate.CBAM
 import EuLawLean.Climate.Tests
+import EuLawLean.Banking.Prudential
+import EuLawLean.Banking.Buffers
+import EuLawLean.Banking.PrudentialTests
