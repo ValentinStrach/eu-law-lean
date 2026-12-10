@@ -60,3 +60,6 @@ import EuLawLean.Tax.VAT.Rates
 import EuLawLean.Tax.VAT.PlaceOfSupply
 import EuLawLean.Tax.VAT.SME
 import EuLawLean.Tax.VAT.Tests
+import EuLawLean.Tax.Pillar2.TopUpTax
+import EuLawLean.Tax.Pillar2.Scope
+import EuLawLean.Tax.Pillar2.Tests

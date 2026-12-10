@@ -102,6 +102,14 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `SME.lean` | Small-business exemption (Arts. 284, 288a as amended by 2020/285): national threshold at most EUR 85 000, cross-border exemption up to EUR 100 000 of EU turnover, 10 % tolerance. Proved: nobody above EUR 100 000 is ever exempt |
 | `Basic.lean`, `Tests.lean` | Member States and sources; a French e-book seller selling to German consumers, Spanish B2B consulting for an Italian client, a small Austrian business |
 
+### Tax: global minimum tax (`EuLawLean/Tax/Pillar2/`)
+
+| File | What it models |
+|---|---|
+| `TopUpTax.lean` | Pillar Two, Directive (EU) 2022/2523 (unamended; the OECD side-by-side package of 5 January 2026 applies through Art. 32 and Commission Notice C/2026/253): effective tax rate, top-up tax percentage, substance-based income exclusion with the Art. 48 transitional rates (EU "beginning from 31 December" reading, OECD reading for comparison), qualified domestic top-up tax credit, IIR and UTPR allocation. Exact rational arithmetic, one final rounding. Proved: no top-up tax at an ETR of 15 % or more, top-up tax at most 15 % of income, decreasing in covered taxes and carve-outs, never negative after the domestic tax, UTPR shares sum to 100 % |
+| `Scope.lean` | EUR 750 million revenue test (Art. 2), excluded entities, de minimis (Art. 30), initial phase (Art. 49), delayed application (Art. 50), transitional CbCR and side-by-side safe harbours, DAC9 filing deadlines |
+| `Tests.lean` | A jurisdiction taxed at 9 % with EUR 100 million profit in 2026 (top-up tax EUR 5 656 800), a jurisdiction at 16 %, IIR at 80 % ownership, a group at EUR 700 million |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
