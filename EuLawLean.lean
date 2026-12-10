@@ -31,3 +31,7 @@ import EuLawLean.AirPassenger.Reg2026_2202.Rerouting
 import EuLawLean.AirPassenger.Reg2026_2202.Downgrading
 import EuLawLean.AirPassenger.Reg2026_2202.Tests
 import EuLawLean.AirPassenger.Reg2026_2202.Comparison
+import EuLawLean.AIAct.GPAI.Compute
+import EuLawLean.AIAct.GPAI.SystemicRisk
+import EuLawLean.AIAct.GPAI.Obligations
+import EuLawLean.AIAct.GPAI.Tests

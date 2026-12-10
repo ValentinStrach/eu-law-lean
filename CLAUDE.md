@@ -6,7 +6,7 @@ Lean 4 formalisation of EU law. Everything in English. No Mathlib. Build: `lake 
 - `EuLawLean/Time/`: Gregorian calendar (`Calendar.lean`), EU time-limit rules (`Reg1182_71.lean`); reuse these for any deadline.
 - `EuLawLean/Consumer/`: right of withdrawal, Directive 2011/83 (`Dir2011_83.lean`).
 - `EuLawLean/GDPR/`: breach notification (`Breach.lean`), lawful bases and national child-consent ages (`LawfulBasis.lean`).
-- `EuLawLean/AIAct/`: AI Act as amended by Reg 2026/1744 (`Classification.lean`, `Timeline.lean`, `Tests.lean`).
+- `EuLawLean/AIAct/`: AI Act as amended by Reg 2026/1744 (`Classification.lean`, `Timeline.lean`, `Tests.lean`); `GPAI/` has general-purpose AI models: `Compute.lean` (training compute, guidelines formulas), `SystemicRisk.lean` (Arts. 51-52, threshold as a parameter, notification deadline, modifiers), `Obligations.lean` (Arts. 53-56, 101, 111(3)), `Tests.lean`.
 - `EuLawLean/MDR/`: Medical Device Regulation 2017/745 (`Classification.lean`, `Conformity.lean`, `Transition.lean`).
 - `EuLawLean/CrossRef/`: cross-reference checker and `Domain` (`Basic.lean`), generated per-domain data (`Data/Digital.lean`, `Data/Consumer.lean`, `Data/Transport.lean`, do not edit by hand), report formatting (`Report.lean`), per-domain checks and reports (`Report/<Domain>.lean`).
 - `tools/crossref/`: `fetch.py` (CELLAR SPARQL extraction, domains in `DOMAINS`, cache in `data/`), `overrides.json` (reviewed metadata corrections, each with reason and source), `report.sh <domain>`. New domain: add it to `DOMAINS`, run `fetch.py <domain>`, add `Report/<Domain>.lean` and its import in `EuLawLean.lean`.
