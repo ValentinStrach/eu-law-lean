@@ -247,3 +247,5 @@ import EuLawLean.Competition.ForeignSubsidies
 import EuLawLean.Competition.ForeignSubsidiesTests
 import EuLawLean.Copyright.Marrakesh
 import EuLawLean.Copyright.MarrakeshTests
+import EuLawLean.Company.LatePayment
+import EuLawLean.Company.LatePaymentTests
