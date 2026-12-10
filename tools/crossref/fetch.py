@@ -258,6 +258,18 @@ def short_ids(celex):
 
 CLAUSE = re.compile(r"(construed|understood|read) as (being )?(made to|(a )?references?)", re.I)
 
+# Sentence openings of correspondence clauses: "References", "Any references", "The
+# reference(s) made to", "All references", "Citations and references", optionally after a
+# leading "With regard to ...," (territorial opt-outs, e.g. Art. 73 of Regulation (EU)
+# 2021/2303: "With regard to the Member States bound by this Regulation, references to the
+# repealed Regulation shall be construed as references to this Regulation").
+OPENING = re.compile(r"(With regard to [^,]{1,120}, )?(The |All |Any )?(citations and )?references?\b", re.I)
+
+# "References made in this Regulation to ... shall be understood as being made to those
+# Regulations as they were in force" (e.g. Art. 154(3) of Regulation (EU) 2021/2115): internal
+# references only, no redirection.
+INTERNAL = re.compile(r"\breferences? (made )?in this (Regulation|Directive|Decision)\b", re.I)
+
 
 def find_clauses(celex, repealed):
     """Correspondence clauses in act `celex` covering the acts it repealed."""
@@ -275,7 +287,7 @@ def find_clauses(celex, repealed):
             continue
         for sent in re.split(r"(?<=\.) (?=[A-Z])", line):
             sent = re.sub(r"^\(?\d+[.)] ", "", sent)
-            if not CLAUSE.search(sent) or not re.match(r"(Any )?References?\b", sent, re.I):
+            if not CLAUSE.search(sent) or not OPENING.match(sent) or INTERNAL.search(sent):
                 continue
             generic = re.search(r"\brepealed (Directives?|Regulations?|Decisions?|Framework Decisions?|acts)\b|\bacts repealed\b", sent, re.I)
             covered = [r for r in repealed

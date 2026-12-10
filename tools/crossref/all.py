@@ -16,7 +16,7 @@ and too many to hand to the Lean kernel. So this script
   2. computes the dangling references and classifies them in Python with exactly the
      semantics of `EuLaw.CrossRef.statusOf` (EuLawLean/CrossRef/Basic.lean), including the
      reviewed overrides of tools/crossref/overrides.json and the correspondence clause
-     extractor of fetch.py (`find_clauses`, same pattern);
+     extractor of fetch.py (`find_clauses`);
   3. triages the references left uncovered (see TRIAGE below), fetching the English text of
      the repealing acts on the candidate chains (capped) and then of the citing acts (capped)
      to tell recitals from operative text;
@@ -263,48 +263,6 @@ def number_patterns(celex):
     return [re.compile(r"(?<![\d/])" + re.escape(s) + r"(?![\d]|/\d)") for s in ids]
 
 
-# Sentence openings of correspondence clauses. fetch.py accepts only sentences starting with
-# "References" or "Any references"; the bulk run also accepts "The reference(s) made to",
-# "All references", "Citations and references" and a leading "With regard to ...," (opt-outs),
-# which are common in older acts and in acts with territorial opt-outs (e.g. Art. 73 of
-# Regulation (EU) 2021/2303: "With regard to the Member States bound by this Regulation,
-# references to the repealed Regulation shall be construed as references to this Regulation").
-OPENING = re.compile(r"(With regard to [^,]{1,120}, )?(The |All |Any )?(citations and )?references?\b", re.I)
-
-
-def find_clauses_ext(celex, repealed):
-    """fetch.find_clauses with the wider sentence openings of OPENING (same clause pattern,
-    same attribution of the clause to the acts repealed by `celex`)."""
-    clauses = []
-    art, para = None, None
-    for line in act_text(celex):
-        m = re.fullmatch(r"Article (\d+[a-z]?)", line)
-        if m:
-            art, para = m.group(1), None
-            continue
-        m = re.match(r"^\(?(\d+)[.)]( |$)", line)
-        if m and art:
-            para = m.group(1)
-        if art is None or not fetch.CLAUSE.search(line):
-            continue
-        for sent in re.split(r"(?<=\.) (?=[A-Z])", line):
-            sent = re.sub(r"^\(?\d+[.)] ", "", sent)
-            if not fetch.CLAUSE.search(sent) or not OPENING.match(sent):
-                continue
-            # "References made in this Regulation to ... shall be understood as being made to
-            # those Regulations as they were in force": internal references only, no redirection
-            if re.search(r"\breferences? (made )?in this (Regulation|Directive|Decision)\b", sent, re.I):
-                continue
-            generic = re.search(r"\brepealed (Directives?|Regulations?|Decisions?|Framework Decisions?|acts)\b|\bacts repealed\b", sent, re.I)
-            covered = [r for r in repealed
-                       if generic or any(re.search(r"(?<![\d/])" + re.escape(x) + r"(?!\d|/\d)", sent)
-                                         for x in fetch.short_ids(r))]
-            if covered:
-                ref = f"Art. {art}" + (f"({para})" if para else "")
-                clauses.append({"act": celex, "article": ref, "covers": covered, "text": sent})
-    return clauses
-
-
 ADOPTED = re.compile(r"(HAVE|HAS) (ADOPTED|DECIDED)|HAS ADOPTED|HAVE DECIDED|HAS DECIDED", re.I)
 FOOTNOTE = re.compile(r"^\(\s*\d+\s*\)\s*(OJ|See|Not yet|Commission|Council|Regulation|Directive|Decision|Recitals?|Implementing|Delegated)\b")
 
@@ -443,7 +401,7 @@ def main():
         if r in clause_status:
             return
         try:
-            clauses[r] = find_clauses_ext(r, sorted(repealed_of.get(r, [])))
+            clauses[r] = fetch.find_clauses(r, sorted(repealed_of.get(r, [])))
             clause_status[r] = "scanned"
         except Exception as ex:
             log(f"  no text for {r}: {ex}")

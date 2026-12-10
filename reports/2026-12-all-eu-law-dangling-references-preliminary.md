@@ -148,7 +148,7 @@ tens of thousands of requests and a Lean file of a few hundred thousand entries.
 3. **Correspondence clauses.** The texts of the repealing acts on the chains of the references
    that need a clause were fetched, most used first, up to a cap of 1 000 new texts (1 115 texts
    with the domain caches; 1 136 of the 2 251 repealers, each on few chains, were not fetched).
-   The extractor is the one of `fetch.py` with wider sentence openings ("The references made to
+   The extractor (now shared with `fetch.py`) accepts wider sentence openings ("The references made to
    the repealed Directive", "All references", "With regard to the Member States bound by this
    Regulation, references to ..."), found while checking the sample (the Schengen Borders Code
    reference to the EASO Regulation 439/2010 is covered by Art. 73 of Regulation (EU) 2021/2303,
@@ -277,9 +277,10 @@ pattern). In addition:
   class A). The class boundary between A and B is a legal judgment (spent provision, dormant
   regime), made conservatively: when in doubt, B.
 - **Clause extractor of `fetch.py`.** The wider openings and the exclusion of "references made in
-  this Regulation" are applied in `all.py` only. The per-domain datasets were generated with the
-  narrower extractor; applying the same change there would need regenerating
-  `Data/<Domain>.lean` and rereading the domain reports, which this report does not do.
+  this Regulation" were first applied in `all.py` only; `fetch.py` now has the same extractor and
+  the four domain datasets were regenerated with it. Only the agriculture dataset changed, by one
+  spurious clause (an annex footnote of Regulation (EU) 2019/6) that alters no finding; see the
+  agriculture report.
 - **Live data.** CELLAR changes daily (new acts in force appeared while the queries ran). The
   cache under `tools/crossref/data/all/` fixes the data behind this report.
 

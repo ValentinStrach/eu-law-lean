@@ -90,7 +90,7 @@ official controls (EU) 2017/625, animal health law (EU) 2016/429, deforestation-
 2023/1115, unfair trading practices Directive (EU) 2019/633. Fisheries: common fisheries policy (EU)
 No 1380/2013, control system (EC) No 1224/2009 and its reform (EU) 2023/2842, technical measures
 (EU) 2019/1241, EMFAF (EU) 2021/1139, IUU fishing (EC) No 1005/2008, fishing authorisations (EU)
-2017/2403. The crawl reaches 582 acts and 820 edges; 53 correspondence clauses were found.
+2017/2403. The crawl reaches 582 acts and 820 edges; 54 correspondence clauses were found.
 
 **Clause pattern.** The pattern now also recognises the wordings "References to the repealed acts",
 "References to those repealed acts" and "References to the acts repealed in accordance with
@@ -100,6 +100,19 @@ Art. 146(2) of the Official Controls Regulation 2017/625, Art. 270(2) of the Ani
 Health Regulation 2016/2031. Without them the checker reported 36 uncovered references instead of
 20; the 16 references they cover were checked against those clauses by hand. The change does not
 alter the digital, consumer or transport datasets (regenerated and compared byte for byte).
+
+**Extractor shared with the bulk run.** `fetch.py` now uses the clause extractor of `all.py`: it
+also accepts sentences opening with "The references", "All references", "Citations and references"
+or "With regard to ..., references", and it rejects "References made in this Regulation to ..."
+(internal references, e.g. Art. 154(3) of 2021/2115, which the narrower pattern never reached
+because the sentence opens with "The references"). Regenerating the four domains changes only this
+dataset, by one clause (53 to 54): a footnote to Annex II of the Veterinary Medicinal Products
+Regulation (EU) 2019/6 ("All references to Articles or to 'this Directive' in this Annex ... are to
+be understood as references to Directive 2001/82/EC"), attributed to Art. 160(2) because the
+extractor does not stop at annex headings. It is not a correspondence clause (it points to the
+repealed Directive, not away from it), but it changes no status: the references to Directive
+2001/82/EC are covered by Art. 149 of 2019/6 in any case. The 106 findings, the 20 uncovered ones
+and the classification below are unchanged.
 
 **Manual check.** For each finding we located the citation in the English text of the citing act
 (CELLAR), checked the latest consolidated version and the list of amending acts recorded in CELLAR
