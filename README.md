@@ -183,6 +183,14 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `StateAidDeMinimis.lean` | State aid de minimis Regulations 2023/2831 (EUR 300 000) and 2023/2832 (services of general economic interest, EUR 750 000): rolling three-year window, whole aid lost above the ceiling, no gain from splitting grants |
 | `Tests.lean` | Realistic deals, deadlines around Easter and Christmas, de minimis cases |
 
+### Social: driving and working time (`EuLawLean/Social/`)
+
+| File | What it models |
+|---|---|
+| `DrivingTime.lean` | Regulation 561/2006 as amended by 2020/1054 and 2024/1258: activity logs and a checker for driving limits (Art. 6: 9 h, 10 h twice a week, 56 h, 90 h over two weeks), breaks (Art. 7), daily and weekly rests (Art. 8: reduced, split, multi-manning, 12-day derogation, two reduced rests in international goods transport, compensation, no regular weekly rest in the cab, return home every four weeks) and Art. 12 extensions. Proved: recording driving as other work never creates an infringement |
+| `WorkingTime.lean` | Working Time Directive 2003/88/EC with on-call and stand-by time (SIMAP, Jaeger, Matzak): daily and weekly rest, breaks, 48-hour average over reference periods, night work, recording duty (CCOO), paid leave and carry-over (KHS, Neidel, Max-Planck). Proved: less work never creates an infringement of the 48-hour average |
+| `WorkTimeTests.lean` | Realistic weeks: two maximum driving weeks in a row exceed 90 hours, split breaks, international rest patterns; hospital on-call, firefighter stand-by, night shifts, leave carry-over |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
