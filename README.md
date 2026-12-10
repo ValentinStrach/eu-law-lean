@@ -172,6 +172,17 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `DSA.lean` | Digital Services Act, Regulation 2022/2065: the 45 million threshold (Art. 33, adjustment not triggered), publication dates, designation timing, obligations by section with the micro and small enterprise exemptions, supervisory fee cap (0.05 %), fines (6 %, 1 %), periodic penalties, the 28 designated platforms and search engines. Proved: exemptions never apply to very large platforms, obligations never decrease with designation or size |
 | `DMADSATests.lean` | Tests with real-world-like data |
 
+### Competition (`EuLawLean/Competition/`)
+
+| File | What it models |
+|---|---|
+| `MergerThresholds.lean` | EU Merger Regulation 139/2004 Art. 1(2) and 1(3): EU dimension thresholds and the two-thirds rule. Proved: the thresholds are monotone in turnover, but EU dimension is not (a concrete counterexample where every turnover rises and the deal loses EU dimension) |
+| `Turnover.lean` | Art. 5: turnover of ordinary undertakings, credit institutions and insurers, group aggregation, joint ventures, staggered transactions within two years |
+| `MergerProcedure.lean` | Working days under Implementing Regulation 2023/914 with the 2026-2027 Commission holidays, Phase I and Phase II deadlines (Art. 10: 25/35, 90 to 125 working days), referrals (Art. 4(5), Art. 22 after Illumina/Grail C-611/22 P), simplified procedure |
+| `DeMinimisNotice.lean` | De minimis Notice 2014/C 291/01: 10 %, 15 % and 5 % thresholds, two-year tolerance, hardcore restrictions excluded |
+| `StateAidDeMinimis.lean` | State aid de minimis Regulations 2023/2831 (EUR 300 000) and 2023/2832 (services of general economic interest, EUR 750 000): rolling three-year window, whole aid lost above the ceiling, no gain from splitting grants |
+| `Tests.lean` | Realistic deals, deadlines around Easter and Christmas, de minimis cases |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:

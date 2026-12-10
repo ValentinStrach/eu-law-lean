@@ -91,3 +91,9 @@ import EuLawLean.Digital.CRADataTests
 import EuLawLean.Digital.DMA
 import EuLawLean.Digital.DSA
 import EuLawLean.Digital.DMADSATests
+import EuLawLean.Competition.MergerThresholds
+import EuLawLean.Competition.Turnover
+import EuLawLean.Competition.MergerProcedure
+import EuLawLean.Competition.DeMinimisNotice
+import EuLawLean.Competition.StateAidDeMinimis
+import EuLawLean.Competition.Tests
