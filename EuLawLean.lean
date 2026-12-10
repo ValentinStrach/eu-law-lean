@@ -209,3 +209,5 @@ import EuLawLean.Copyright.CollectiveManagement
 import EuLawLean.Copyright.CollectiveManagementTests
 import EuLawLean.Citizenship.CitizensInitiative
 import EuLawLean.Citizenship.CitizensInitiativeTests
+import EuLawLean.Citizenship.EPElections
+import EuLawLean.Citizenship.EPElectionsTests
