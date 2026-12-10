@@ -2,18 +2,18 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 0 partial (a few articles), 176 to do (formalised in Lean: 1.7 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 1 partial (a few articles), 175 to do (formalised in Lean: 2.2 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
 
 ## 01.07 Statistics
 
-6 acts, 5 to do.
+6 acts, 4 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [31987R2658](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R2658) | Reg 2658/87 | C | on the tariff and statistical nomenclature and on the Common Customs Tariff | 01, 02 | 677/568 | to do |
+| [31987R2658](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R2658) | Reg 2658/87 | C | on the tariff and statistical nomenclature and on the Common Customs Tariff | 01, 02 | 677/568 | partial (a few articles): code structure (Art. 3), annual CN (Art. 12), GIR 1 to 6, duty rules of Annex I Part One, CN 2027 excerpt |
 | [31990R3037](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3037) | Reg 3037/90 | C | on the statistical classification of economic activities in the European Community | 01, 02 | 21/7 | to do |
 | [31993R0696](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0696) | Reg 696/93 | C | on the statistical units for the observation and analysis of the production system in the Community | 01, 13 | 18/2 | to do |
 | [32001R1049](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R1049) | Reg 1049/2001 | EP+C | regarding public access to European Parliament, Council and Commission documents | 01, 16 | 406/1434 | formalised (core provisions): beneficiaries, exceptions (Art. 4, with Aarhus Art. 6(1) and case law), partial access, 30 years, time limits and silence (Arts. 7, 8), sensitive documents |

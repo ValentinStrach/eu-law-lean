@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 0 partial (a few articles), 129 to do (formalised in Lean: 0.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
+129 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 3 partial (a few articles), 126 to do (formalised in Lean: 2.3 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -26,14 +26,14 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.10 General customs rules
 
-4 acts, 4 to do.
+4 acts, 2 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [32013R0479](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0479) | Reg 479/2013 | C | on the waiver from the requirement to submit entry and exit summary declarations for Union goods that are... | 02 | 0/0 | to do |
-| [32013R0952](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0952) | Reg 952/2013 | EP+C | laying down the Union Customs Code (recast) | 02 | 288/212 | to do |
+| [32013R0952](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0952) | Reg 952/2013 | EP+C | laying down the Union Customs Code (recast) | 02 | 288/212 | partial (a few articles): BTI validity (Arts. 33, 34), customs value (Arts. 70 to 74), customs debt on release (Arts. 77, 85) |
 | [32022R2399](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2399) | Reg 2022/2399 | EP+C | establishing the European Union Single Window Environment for Customs and amending Regulation (EU) No 952/2013 | 02 | 24/0 | to do |
-| [32026R2108](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2108) | Reg 2026/2108 | EP+C | establishing the Union Customs Code and the European Union Customs Authority, and repealing Regulation... | 02 | 3/0 | to do |
+| [32026R2108](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2108) | Reg 2026/2108 | EP+C | establishing the Union Customs Code and the European Union Customs Authority, and repealing Regulation... | 02 | 3/0 | partial (a few articles): Union handling fee (Art. 20) and application dates |
 
 ## 02.20 Basic customs instruments
 
@@ -78,7 +78,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.30 Application of the Common Customs Tariff
 
-49 acts, 49 to do.
+49 acts, 48 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32006R1532](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1532) | Reg 1532/2006 | C | on the conditions for certain import quotas of high quality beef | 02, 03 | 1/0 | to do |
 | [32007R1151](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1151) | Reg 1151/2007 | C | opening autonomous and transitional Community tariff quotas for the import of certain agricultural... | 02 | 0/0 | to do |
 | [32009R0617](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0617) | Reg 617/2009 | C | opening an autonomous tariff quota for imports of high-quality beef | 02, 03 | 6/0 | to do |
-| [32009R1186](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1186) | Reg 1186/2009 | C | setting up a Community system of reliefs from customs duty (codified) | 02 | 20/13 | to do |
+| [32009R1186](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1186) | Reg 1186/2009 | C | setting up a Community system of reliefs from customs duty (codified) | 02 | 20/13 | partial (a few articles): negligible-value relief (Arts. 23, 24), deleted by 2026/382 and replaced by the EUR 3 duty |
 | [32011R1386](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1386) | Reg 1386/2011 | C | temporarily suspending autonomous Common Customs Tariff duties on imports of certain industrial products... | 02 | 1/0 | to do |
 | [32012R1217](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R1217) | Reg 1217/2012 | EP+C | on the allocation of tariff-rate quotas applying to exports of wood from the Russian Federation to the... | 02 | 0/0 | to do |
 | [32014R0510](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0510) | Reg 510/2014 | EP+C | laying down the trade arrangements applicable to certain goods resulting from the processing of... | 02 | 6/1 | to do |

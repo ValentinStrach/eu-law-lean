@@ -115,6 +115,10 @@ MODELLED = {
     "32001R1049": ("formalised", "Institutions/AccessToDocuments", "beneficiaries, exceptions (Art. 4, with Aarhus Art. 6(1) and case law), partial access, 30 years, time limits and silence (Arts. 7, 8), sensitive documents"),
     "32014R0806": ("formalised", "Banking/", "resolution conditions, FOLTF, tools, bail-in waterfall, NCWO, Fund 8 % / 5 %, MREL levels, SRF target; also as amended by 2026/808"),
     "32014L0059": ("partial", "Banking/Waterfall", "creditor hierarchy (Arts. 48, 108, also as amended by 2026/806)"),
+    "31987R2658": ("partial", "Customs/Nomenclature, GIR, Duty, CN2027", "code structure (Art. 3), annual CN (Art. 12), GIR 1 to 6, duty rules of Annex I Part One, CN 2027 excerpt"),
+    "32013R0952": ("partial", "Customs/UCC", "BTI validity (Arts. 33, 34), customs value (Arts. 70 to 74), customs debt on release (Arts. 77, 85)"),
+    "32009R1186": ("partial", "Customs/LowValue", "negligible-value relief (Arts. 23, 24), deleted by 2026/382 and replaced by the EUR 3 duty"),
+    "32026R2108": ("partial", "Customs/LowValue, UCC", "Union handling fee (Art. 20) and application dates"),
     # Commission acts (listed apart from the main list)
     "32023R2831": ("formalised", "Competition/StateAidDeMinimis", "de minimis ceiling, cumulation, register"),
     "32023R2832": ("formalised", "Competition/StateAidDeMinimis", "SGEI de minimis ceiling"),
@@ -123,6 +127,7 @@ MODELLED = {
     "32025R0301": ("partial", "Digital/DORA", "report time limits (Art. 5)"),
     "32024R2690": ("partial", "Digital/NIS2", "significant incidents (Arts. 3 to 14)"),
     "32022R1172": ("partial", "Agriculture/CAP/Conditionality", "conditionality penalties (Arts. 9 to 11)"),
+    "32026R2152": ("formalised", "Customs/LowValue", "Union handling fee of EUR 2 per item from 1 November 2026"),
 }
 
 # Acts that CELLAR flags in force although most of their provisions are repealed: shown with a
@@ -695,6 +700,54 @@ def bar(n, d, width=40):
     return "[" + "#" * k + "." * (width - k) + "]"
 
 
+def progress_svg(main, dark=False):
+    """A progress card for the README (light or dark variant)."""
+    n = len(main)
+    c = status_counts(main)
+    f, pa = c["formalised"], c["partial"]
+    done = f + pa
+    xr = sum(1 for a in main if a["xref"])
+    step = 50 if done < 200 else 100
+    goal = (done // step + 1) * step
+    bg, border = ("#0d1117", "#30363d") if dark else ("#ffffff", "#d0d7de")
+    ink, muted, track = ("#e6edf3", "#8b949e", "#21262d") if dark else ("#1f2328", "#6e7781", "#eef1f4")
+    green, amber, blue = ("#3fb950", "#d29922", "#4493f8") if dark else ("#2f7d3a", "#c98a12", "#2457c5")
+    W, x0, bw = 640, 32, 576
+    def seg(x, w, col):
+        return f'<rect x="{x:.2f}" y="150" width="{w:.2f}" height="18" fill="{col}"/>' if w > 0 else ""
+    wf = max(bw * f / n, 3 if f else 0)
+    wp = max(bw * pa / n, 3 if pa else 0)
+    sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    serif = "Georgia, 'Times New Roman', serif"
+    def num(v):
+        return f"{v:,}"
+    mw = 200
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="350" viewBox="0 0 {W} 350" role="img" '
+        f'aria-label="{done} of {n} EU acts formalised in Lean ({pct(done, n)})">',
+        f'<rect x="1" y="1" width="{W - 2}" height="348" rx="18" fill="{bg}" stroke="{border}" stroke-width="1.5"/>',
+        f'<text x="{x0}" y="58" font-family="{serif}" font-size="26" fill="{ink}">Progress: {num(done)} of {num(n)} EU acts formalised in Lean</text>',
+        f'<text x="{x0}" y="122" font-family="{serif}" font-size="44" fill="{ink}">{100 * done / n:.1f}%</text>',
+        '<defs><clipPath id="bar"><rect x="32" y="150" width="576" height="18" rx="9"/></clipPath></defs>',
+        f'<rect x="{x0}" y="150" width="{bw}" height="18" rx="9" fill="{track}"/>',
+        f'<g clip-path="url(#bar)">{seg(x0, wf, green)}{seg(x0 + wf, wp, amber)}</g>',
+        f'<rect x="{x0}" y="190" width="13" height="13" rx="3" fill="{green}"/>',
+        f'<text x="{x0 + 22}" y="202" font-family="{sans}" font-size="16" fill="{ink}">{num(f)} formalised</text>',
+        f'<rect x="{x0 + 170}" y="190" width="13" height="13" rx="3" fill="{amber}"/>',
+        f'<text x="{x0 + 192}" y="202" font-family="{sans}" font-size="16" fill="{ink}">{num(pa)} partial</text>',
+        f'<rect x="{x0 + 310}" y="190" width="13" height="13" rx="3" fill="{track}" stroke="{border}"/>',
+        f'<text x="{x0 + 332}" y="202" font-family="{sans}" font-size="16" fill="{ink}">{num(n - done)} to do</text>',
+        f'<text x="{x0}" y="236" font-family="{sans}" font-size="14" fill="{muted}">Basic regulations and directives in force on {DATE}.</text>',
+        f'<text x="{x0}" y="256" font-family="{sans}" font-size="14" fill="{muted}">Cross-references also checked for {xr} acts (not counted as progress).</text>',
+        f'<text x="{x0}" y="294" font-family="{sans}" font-size="16" fill="{ink}">Next milestone: '
+        f'<tspan font-weight="700">{num(goal)}</tspan> acts, {num(goal - done)} to go</text>',
+        f'<rect x="{x0}" y="310" width="{mw}" height="8" rx="4" fill="{track}"/>',
+        f'<rect x="{x0}" y="310" width="{mw * done / goal:.2f}" height="8" rx="4" fill="{blue}"/>',
+        "</svg>",
+    ]
+    return "\n".join(out) + "\n"
+
+
 def write_readme_progress(main):
     """Rewrite the progress block of README.md between its two markers."""
     n = len(main)
@@ -703,14 +756,17 @@ def write_readme_progress(main):
     share = 100 * done / n if n else 0
     badge = (f"https://img.shields.io/badge/EU%20law%20formalised%20in%20Lean-"
              f"{done}%20of%20{n}%20acts%20%28{share:.1f}%25%29-blue")
+    d = os.path.join(ROOT, "docs")
+    os.makedirs(d, exist_ok=True)
+    for name, dark in (("progress.svg", False), ("progress-dark.svg", True)):
+        with open(os.path.join(d, name), "w") as fh:
+            fh.write(progress_svg(main, dark))
     block = [
         "<!-- progress:start (generated by tools/coverage/coverage.py, do not edit) -->",
-        f"[![Progress]({badge})](COVERAGE.md)",
-        "",
-        "```text",
-        f"Formalised in Lean (core or partial)  {bar(done, n)} {pct(done, n):>7}  {done} / {n}",
-        f"Formalised (core provisions only)     {bar(c['formalised'], n)} {pct(c['formalised'], n):>7}  {c['formalised']} / {n}",
-        "```",
+        "<a href=\"COVERAGE.md\"><picture>",
+        "  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/progress-dark.svg\">",
+        f"  <img alt=\"Progress: {done} of {n} EU acts formalised in Lean ({pct(done, n)})\" src=\"docs/progress.svg\" width=\"640\">",
+        "</picture></a>",
         "",
         f"Out of the {n} basic regulations and directives of the Parliament and Council or of the "
         f"Council in force on {DATE}. Only formalisation in Lean counts: acts whose cross-references "
