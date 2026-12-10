@@ -197,3 +197,5 @@ import EuLawLean.Citizenship.ConsularProtection
 import EuLawLean.Citizenship.ConsularProtectionTests
 import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
+import EuLawLean.Statistics.Education
+import EuLawLean.Statistics.EducationTests
