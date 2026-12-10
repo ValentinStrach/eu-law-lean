@@ -243,3 +243,5 @@ import EuLawLean.Competition.AidEnabling
 import EuLawLean.Competition.AidEnablingTests
 import EuLawLean.Competition.BlockExemptions
 import EuLawLean.Competition.BlockExemptionsTests
+import EuLawLean.Competition.ForeignSubsidies
+import EuLawLean.Competition.ForeignSubsidiesTests
