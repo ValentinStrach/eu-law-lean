@@ -141,6 +141,13 @@
       "effective": "1994-01-01",
       "reason": "spent: the European Monetary Cooperation Fund was dissolved and its tasks taken over by the European Monetary Institute at the start of Stage Two of EMU (Art. 109f(2) EC Treaty as amended at Maastricht); no express repeal; CELLAR still flags it in force",
       "source": "https://www.ecb.europa.eu/ecb/access_to_documents/archives/emcf/html/index.en.html"
+    },
+    {
+      "celex": "32017R0825",
+      "inForce": false,
+      "effective": "2021-01-01",
+      "reason": "spent: programme period 20 May 2017 to 31 December 2020 (Art. 1); succeeded by the Technical Support Instrument, Regulation (EU) 2021/240, whose Art. 19(1) keeps 2017/825 applicable only to actions initiated by 31 December 2020; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/eli/reg/2021/240/oj"
     }
   ]
 }

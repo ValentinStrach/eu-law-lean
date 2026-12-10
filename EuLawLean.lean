@@ -321,3 +321,5 @@ import EuLawLean.Finance.MiCA
 import EuLawLean.Finance.MiCATests
 import EuLawLean.Finance.SustainableFinance
 import EuLawLean.Finance.SustainableFinanceTests
+import EuLawLean.Programmes.Investment
+import EuLawLean.Programmes.InvestmentTests
