@@ -231,3 +231,5 @@ import EuLawLean.Competition.Damages
 import EuLawLean.Competition.DamagesTests
 import EuLawLean.Regional.NUTS
 import EuLawLean.Regional.NUTSTests
+import EuLawLean.Regional.Interreg
+import EuLawLean.Regional.InterregTests
