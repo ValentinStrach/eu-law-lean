@@ -100,3 +100,7 @@ import EuLawLean.Competition.Tests
 import EuLawLean.Social.DrivingTime
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
+import EuLawLean.Environment.Natura2000
+import EuLawLean.Environment.Species
+import EuLawLean.Environment.Birds
+import EuLawLean.Environment.Tests
