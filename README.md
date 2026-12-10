@@ -132,7 +132,7 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
 covered by a correspondence clause (e.g. GDPR Art. 94(2), NIS2 Art. 44), harmless, annulled or
-declared invalid by the Court of Justice, or not covered. Three domains, each a list of source acts
+declared invalid by the Court of Justice, or not covered. Four domains, each a list of source acts
 (`DOMAINS` in `tools/crossref/fetch.py`):
 
 | Domain | Source acts | Acts reached | Citation edges | Findings | Not covered |
@@ -140,6 +140,7 @@ declared invalid by the Court of Justice, or not covered. Three domains, each a 
 | `digital` (EU digital law) | 20 | 242 | 458 | 62 | 9 |
 | `consumer` (EU consumer law) | 14 | 123 | 197 | 35 | 6 |
 | `transport` (passenger rights) | 9 | 61 | 66 | 20 | 3 |
+| `agriculture` (CAP, food chain, fisheries) | 20 | 582 | 820 | 106 | 20 |
 
 - `tools/crossref/fetch.py` pulls metadata from the Publications Office CELLAR SPARQL endpoint and
   act texts via CELLAR content negotiation, caches them in `tools/crossref/data/`, applies the
@@ -155,8 +156,8 @@ declared invalid by the Court of Justice, or not covered. Three domains, each a 
   checks each dataset at build time (`#guard`) and prints its findings.
 
 ```bash
-python3 -I tools/crossref/fetch.py [digital|consumer|transport]   # re-extract (default: all; --refresh bypasses the cache)
-tools/crossref/report.sh [digital|consumer|transport]             # print a report (default: digital)
+python3 -I tools/crossref/fetch.py [digital|consumer|transport|agriculture]   # re-extract (default: all; --refresh bypasses the cache)
+tools/crossref/report.sh [digital|consumer|transport|agriculture]             # print a report (default: digital)
 ```
 
 Manual checks of the uncovered findings against the published texts (index:

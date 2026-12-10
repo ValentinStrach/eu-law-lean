@@ -1,5 +1,5 @@
 #!/bin/sh
-# Print the cross-reference report of a domain (digital, consumer or transport).
+# Print the cross-reference report of a domain (digital, consumer, transport or agriculture).
 # Usage: tools/crossref/report.sh [--fetch] [domain]
 #   --fetch  regenerate EuLawLean/CrossRef/Data/<Domain>.lean first (uses the cache in tools/crossref/data)
 #   domain   defaults to digital

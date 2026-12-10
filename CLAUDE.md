@@ -14,8 +14,8 @@ Lean 4 formalisation of EU law. Everything in English. No Mathlib. Build: `lake 
 - `EuLawLean/Tax/Pillar2/`: Pillar Two, Directive 2022/2523 (`TopUpTax.lean`, `Scope.lean`, `Tests.lean`).
 - `EuLawLean/Agriculture/CMO/`: CMO Regulation 1308/2013 as amended by 2026/471 and 2026/1739 (`Intervention.lean`, `MarketingStandards.lean`, `Contracts.lean`, `ExceptionalMeasures.lean`, `Tests.lean`).
 - `EuLawLean/Agriculture/CAP/`: CAP Regulation 2021/2115 as amended by 2024/1468 and 2025/2649 (`DirectPayments.lean`, `Conditionality.lean`, `Tests.lean`).
-- `EuLawLean/CrossRef/`: cross-reference checker and `Domain` (`Basic.lean`), generated per-domain data (`Data/Digital.lean`, `Data/Consumer.lean`, `Data/Transport.lean`, do not edit by hand), report formatting (`Report.lean`), per-domain checks and reports (`Report/<Domain>.lean`).
+- `EuLawLean/CrossRef/`: cross-reference checker and `Domain` (`Basic.lean`), generated per-domain data (`Data/Digital.lean`, `Data/Consumer.lean`, `Data/Transport.lean`, `Data/Agriculture.lean`, do not edit by hand), report formatting (`Report.lean`), per-domain checks and reports (`Report/<Domain>.lean`).
 - `tools/crossref/`: `fetch.py` (CELLAR SPARQL extraction, domains in `DOMAINS`, cache in `data/`), `overrides.json` (reviewed metadata corrections, each with reason and source), `report.sh <domain>`. New domain: add it to `DOMAINS`, run `fetch.py <domain>`, add `Report/<Domain>.lean` and its import in `EuLawLean.lean`.
-- `reports/`: public reports (index in `reports/README.md`), e.g. `2026-12-digital-law-dangling-references.md`, `2026-12-consumer-law-dangling-references.md`, `2026-12-transport-dangling-references.md`.
+- `reports/`: public reports (index in `reports/README.md`), e.g. `2026-12-digital-law-dangling-references.md`, `2026-12-consumer-law-dangling-references.md`, `2026-12-transport-dangling-references.md`, `2026-12-agriculture-dangling-references.md`.
 
 Gotcha: `omega` does not unfold the unit abbreviations `Km`, `Minutes`, `Euros`; unfold them or state lemmas over `Nat`.

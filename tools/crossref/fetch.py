@@ -99,11 +99,36 @@ TRANSPORT = [
     "32004R0785",  # Insurance requirements for air carriers
 ]
 
+# EU agriculture and fisheries law.
+AGRICULTURE = [
+    "32021R2115",  # CAP Strategic Plans Regulation
+    "32021R2116",  # Horizontal CAP Regulation (financing, management, monitoring)
+    "32013R1308",  # Common market organisation (CMO) Regulation
+    "32021R2117",  # CAP reform amending the CMO and quality schemes regulations
+    "32024R1468",  # CAP simplification of 2024 (amends 2021/2115 and 2021/2116)
+    "32025R2649",  # CAP simplification of 2025 (amends 2021/2115 and others)
+    "32018R0848",  # Organic production
+    "32024R1143",  # Geographical indications and quality schemes (repeals 1151/2012)
+    "32016R2031",  # Plant health
+    "32017R0625",  # Official controls
+    "32016R0429",  # Animal health law
+    "32023R1115",  # Deforestation-free products
+    "32019L0633",  # Unfair trading practices in the agricultural and food supply chain
+    "32013R1380",  # Common fisheries policy
+    "32009R1224",  # Fisheries control system
+    "32023R2842",  # Fisheries control reform (amends 1224/2009)
+    "32019R1241",  # Technical measures for fisheries
+    "32021R1139",  # European Maritime, Fisheries and Aquaculture Fund
+    "32008R1005",  # Illegal, unreported and unregulated (IUU) fishing
+    "32017R2403",  # Fishing authorisations (external fishing fleets)
+]
+
 # name -> (module name, title, seeds)
 DOMAINS = {
     "digital": ("Digital", "EU digital law", DIGITAL),
     "consumer": ("Consumer", "EU consumer law", CONSUMER),
     "transport": ("Transport", "EU passenger rights", TRANSPORT),
+    "agriculture": ("Agriculture", "EU agriculture and fisheries law", AGRICULTURE),
 }
 
 with open(os.path.join(HERE, "overrides.json")) as f:
@@ -252,7 +277,7 @@ def find_clauses(celex, repealed):
             sent = re.sub(r"^\(?\d+[.)] ", "", sent)
             if not CLAUSE.search(sent) or not re.match(r"(Any )?References?\b", sent, re.I):
                 continue
-            generic = re.search(r"\brepealed (Directives?|Regulations?|Decisions?|Framework Decisions?)\b", sent, re.I)
+            generic = re.search(r"\brepealed (Directives?|Regulations?|Decisions?|Framework Decisions?|acts)\b|\bacts repealed\b", sent, re.I)
             covered = [r for r in repealed
                        if generic or any(re.search(r"(?<![\d/])" + re.escape(s) + r"(?!\d|/\d)", sent)
                                          for s in short_ids(r))]
