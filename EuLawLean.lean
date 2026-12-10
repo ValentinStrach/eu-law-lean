@@ -129,3 +129,5 @@ import EuLawLean.Customs.LowValue
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
+import EuLawLean.Competition.StateAidProcedure
+import EuLawLean.Competition.StateAidProcedureTests
