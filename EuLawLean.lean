@@ -205,3 +205,5 @@ import EuLawLean.Programmes.CreativeEurope
 import EuLawLean.Programmes.CreativeEuropeTests
 import EuLawLean.Digital.PoliticalAdvertising
 import EuLawLean.Digital.PoliticalAdvertisingTests
+import EuLawLean.Copyright.CollectiveManagement
+import EuLawLean.Copyright.CollectiveManagementTests

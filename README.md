@@ -383,6 +383,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `OrphanWorks.lean` | Orphan Works Directive 2012/28/EU: beneficiaries and works covered (broadcasters' productions up to 2002, embedded images, unpublished works), orphan and partially orphan status, diligent search with the Annex sources and the right Member State, mutual recognition, end of status, permitted uses, revenue cap and fair compensation. Proved: a search in the wrong Member State or missing a required source is invalid, distribution of copies is never permitted, usability only shrinks over time |
 | `OrphanWorksTests.lean` | Library, film archive and public broadcaster scenarios, invalid searches, a rightholder's heir coming forward |
+| `CollectiveManagement.lean` | Collective Rights Management Directive 2014/26/EU: collecting societies and independent management entities (C-10/22 LEA v Jamendo), rightholders' withdrawal with at most six months' notice, the general assembly, management fees and deductions, distribution within nine months and non-distributable amounts, the transparency report, multi-territorial licensing of online music rights. Proved: amounts distributed plus deductions equal revenue exactly, nothing is non-distributable before 3 years; counterexample: chaining the Art. 13 periods is not the same as adding them (30 December, not 31 December) |
+| `CollectiveManagementTests.lean` | Societies and entities, withdrawal dates, fees, distribution statuses, deadlines for financial year 2025, online music licensing duties |
 
 ### Statistics (`EuLawLean/Statistics/`)
 
