@@ -302,6 +302,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `Tests.lean` | About 110 checks on dated personal histories |
 | `ConsularProtection.lean` | Consular Protection Directive 2015/637: who is unrepresented (honorary consuls do not count), access to any other Member State's embassy, redirection and urgency, family members, assistance types, the Lead State in a crisis, reimbursement and pro-rata cost sharing; the EU Emergency Travel Document Directive 2019/997 (applying since 9 December 2025): time limits, validity, retention; the pending 2023 amendment described. Proved: opening a post never makes anyone unrepresented, the citizen is never left without protection during a handover, cost shares never exceed net costs |
 | `ConsularProtectionTests.lean` | Representation scenarios in a fictional country, dual nationals, an evacuation cost split, an emergency travel document issued over Christmas 2025 |
+| `CitizensInitiative.lean` | European citizens' initiative, Regulation 2019/788: minimum age, validity thresholds under the four versions of Annex I (seats x 750, 751, 705, 720) chosen at registration, organisers, registration and partial registration (Minority SafePack), collection, verification, submission, hearing and reply time limits; the transitional regime of the repealed Regulation 211/2011. Proved: reaching every national minimum gives only 518 400 signatures, so a campaign at exactly the minimums is never valid; the "quarter of Member States" condition is redundant given the million and seven minimums |
+| `CitizensInitiativeTests.lean` | Invented campaigns and tallies, registration on 15 versus 16 July 2024, Brexit, ages by nationality, dated deadlines |
 
 ### Food law (`EuLawLean/Food/`)
 

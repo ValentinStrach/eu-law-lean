@@ -207,3 +207,5 @@ import EuLawLean.Digital.PoliticalAdvertising
 import EuLawLean.Digital.PoliticalAdvertisingTests
 import EuLawLean.Copyright.CollectiveManagement
 import EuLawLean.Copyright.CollectiveManagementTests
+import EuLawLean.Citizenship.CitizensInitiative
+import EuLawLean.Citizenship.CitizensInitiativeTests
