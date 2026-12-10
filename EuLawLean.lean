@@ -163,3 +163,10 @@ import EuLawLean.Citizenship.Tests
 import EuLawLean.Food.GeneralFoodLaw
 import EuLawLean.Food.FoodInformation
 import EuLawLean.Food.Tests
+import EuLawLean.Health.Regime
+import EuLawLean.Health.CentralisedScope
+import EuLawLean.Health.Authorisation
+import EuLawLean.Health.Protection
+import EuLawLean.Health.Orphan
+import EuLawLean.Health.SPC
+import EuLawLean.Health.Tests
