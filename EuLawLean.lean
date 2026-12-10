@@ -153,3 +153,10 @@ import EuLawLean.CivilJustice.Jurisdiction
 import EuLawLean.CivilJustice.LisPendens
 import EuLawLean.CivilJustice.Theorems
 import EuLawLean.CivilJustice.Tests
+import EuLawLean.Citizenship.FamilyMembers
+import EuLawLean.Citizenship.Continuity
+import EuLawLean.Citizenship.Residence
+import EuLawLean.Citizenship.PermanentResidence
+import EuLawLean.Citizenship.EqualTreatment
+import EuLawLean.Citizenship.Expulsion
+import EuLawLean.Citizenship.Tests
