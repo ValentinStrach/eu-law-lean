@@ -211,3 +211,5 @@ import EuLawLean.Citizenship.CitizensInitiative
 import EuLawLean.Citizenship.CitizensInitiativeTests
 import EuLawLean.Citizenship.EPElections
 import EuLawLean.Citizenship.EPElectionsTests
+import EuLawLean.Regional.BridgeForEU
+import EuLawLean.Regional.BridgeForEUTests
