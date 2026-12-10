@@ -453,6 +453,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `LatePayment.lean` | Late Payment Directive 2011/7: half-yearly ECB reference rate (real rate history), statutory interest at reference + 8 points computed day by day, payment and acceptance periods for businesses and public authorities, instalments, EUR 40 compensation, grossly unfair terms, transition from Directive 2000/35; CJEU case law (Nemec, IOS Finance, BFF, DOMUS-Software). Proved: a public authority's period is never more than 60 days; businesses have no absolute cap if expressly agreed; the EUR 40 is due per late payment |
 | `LatePaymentTests.lean` | EUR 10 000 paid 30 days late across 1 July 2026 (EUR 84.79 interest), rent instalments, the default triggers, public limits |
+| `Audit.lean` | Statutory Audit Directive 2006/43 (as amended up to Omnibus I 2026/470) and PIE Audit Regulation 537/2014: public-interest entities, firm approval, training, independence cooling-off, non-audit services cap (70 %) and fee dependence (15 %), prohibited services (including those for sustainability assurers), auditor selection, engagement duration and extensions, partner rotation, audit committee, shareholder thresholds. Proved: an auditor's tenure never exceeds 26 years; no key partner serves an eighth consecutive year; Art. 37(3) ("more than 5 %") and Art. 38(3) ("5 % or more") disagree at exactly 5 % |
+| `AuditTests.lean` | Fee cap and dependence scenarios, service bans, tenure, rotation, committee composition, deadlines |
 
 ### Coverage (`COVERAGE.md`)
 

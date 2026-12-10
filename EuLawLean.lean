@@ -249,3 +249,5 @@ import EuLawLean.Copyright.Marrakesh
 import EuLawLean.Copyright.MarrakeshTests
 import EuLawLean.Company.LatePayment
 import EuLawLean.Company.LatePaymentTests
+import EuLawLean.Company.Audit
+import EuLawLean.Company.AuditTests
