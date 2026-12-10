@@ -261,3 +261,5 @@ import EuLawLean.IP.UnitaryPatent
 import EuLawLean.IP.UnitaryPatentTests
 import EuLawLean.Company.EEIG
 import EuLawLean.Company.EEIGTests
+import EuLawLean.Copyright.TermAndRights
+import EuLawLean.Copyright.TermAndRightsTests
