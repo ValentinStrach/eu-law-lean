@@ -1,0 +1,193 @@
+import EuLawLean.Consumer.Dir2019_771
+import EuLawLean.Consumer.Dir2019_770
+
+/-!
+# Legal guarantee: national choices and tests
+
+National choices under Directive (EU) 2019/771, as in force on 10 December 2026, for contracts
+for new goods. Sources:
+* Germany: BGB §§ 438(1) no. 3 (two years), 477(1) (one-year presumption), 476(2) (second-hand
+  goods: not less than one year by agreement).
+* France: Code de la consommation, L. 217-3 (two years), L. 217-7 (24-month presumption, 12 months
+  for second-hand goods), L. 217-13 (six-month extension on repair). The bill transposing
+  Directive 2024/1799 (raising L. 217-13 to twelve months, applying to sales after its entry into
+  force) had not been adopted by the deadline of 31 July 2026; the text in force still says six
+  months. `lawful france true = false` records that gap.
+* Spain: TRLGDCU as amended by Real Decreto-ley 7/2021, from 1 January 2022: three years,
+  two-year presumption, second-hand goods not less than one year by agreement.
+* Portugal: Decreto-Lei 84/2021, Arts. 12 and 13, from 1 January 2022: three years, two-year
+  presumption, second-hand goods reducible to 18 months by agreement.
+* Sweden: Konsumentköplag (2022:260), from 1 May 2022: three years, two-year presumption; a
+  complaint within two months of discovery is always in time.
+* Ireland: Consumer Rights Act 2022, ss. 21 and 22: six years, one-year presumption.
+* Netherlands: Burgerlijk Wetboek, Art. 7:17 (conformity judged against the expected lifespan,
+  no fixed period), one-year presumption; notification within two months of discovery is timely
+  (Art. 7:23(1)).
+* Finland: Kuluttajansuojalaki ch. 5: no fixed period (expected service life), presumption
+  extended from six months to one year in 2022.
+
+Assumption: where the national rule implementing Art. 10(2a) was not verified (all except France),
+the table uses the Directive minimum of 12 months. Second-hand options are only recorded where
+verified. The French 12-month presumption for second-hand goods is not represented (one value per
+Member State).
+-/
+
+namespace EuLaw.Consumer.GuaranteeTests
+
+open EuLaw.Time EuLaw.Consumer.Dir2019_771
+
+def germany : NationalRules := { liability := some 24, presumption := 12, secondHandMin := some 12 }
+def france : NationalRules := { liability := some 24, presumption := 24, repairExtension := 6 }
+def spain : NationalRules := { liability := some 36, presumption := 24, secondHandMin := some 12 }
+def portugal : NationalRules :=
+  { liability := some 36, presumption := 24, secondHandMin := some 18 }
+def sweden : NationalRules := { liability := some 36, presumption := 24, notification := some 2 }
+def ireland : NationalRules := { liability := some 72, presumption := 12 }
+def netherlands : NationalRules := { liability := none, presumption := 12, notification := some 2 }
+def finland : NationalRules := { liability := none, presumption := 12 }
+
+/-- The table: (ISO code, rules). -/
+def table : List (String × NationalRules) :=
+  [("DE", germany), ("FR", france), ("ES", spain), ("PT", portugal), ("SE", sweden),
+   ("IE", ireland), ("NL", netherlands), ("FI", finland)]
+
+-- All Member States in the table are within the Directive for contracts before 31 July 2026.
+#guard table.all (fun e => e.2.lawful false)
+#guard directiveMinimum.lawful true
+-- After 31 July 2026, France's six-month repair extension falls short of Art. 10(2a).
+#guard !france.lawful true
+#guard (table.filter (fun e => !e.2.lawful true)).map (·.1) == ["FR"]
+-- Hypothetical unlawful choices.
+#guard !({ liability := some 12, presumption := 12 } : NationalRules).lawful false
+#guard !({ liability := some 24, presumption := 6 } : NationalRules).lawful false
+#guard !({ liability := some 24, presumption := 36 } : NationalRules).lawful false
+#guard !({ liability := some 24, presumption := 12, notification := some 1 } : NationalRules).lawful
+  false
+#guard !({ liability := some 24, presumption := 12, secondHandMin := some 6 } : NationalRules).lawful
+  false
+
+/-! ## Liability periods -/
+
+/-- A phone bought online on Tuesday 1 September 2026, delivered Thursday 3 September 2026. -/
+def phone : Contract := { concludedOn := ⟨2026, 9, 1⟩, deliveredOn := ⟨2026, 9, 3⟩ }
+
+#guard phone.amended
+#guard liabilityMonths germany phone == some 24
+#guard sellerLiable germany phone ⟨2028, 9, 3⟩
+#guard !sellerLiable germany phone ⟨2028, 9, 4⟩
+#guard sellerLiable spain phone ⟨2029, 9, 3⟩
+#guard !sellerLiable spain phone ⟨2029, 9, 4⟩
+#guard sellerLiable ireland phone ⟨2032, 9, 3⟩
+#guard sellerLiable netherlands phone ⟨2035, 1, 1⟩
+
+-- Art. 10(2a): repaired under the consumer's choice: 12 more months in Germany.
+#guard liabilityMonths germany { phone with repaired := true } == some 36
+#guard sellerLiable germany { phone with repaired := true } ⟨2029, 9, 3⟩
+-- France, under the text in force: only six months.
+#guard liabilityMonths france { phone with repaired := true } == some 30
+
+/-- The same phone bought on 30 July 2026: Art. 21 of Directive 2024/1799, no extension. -/
+def oldPhone : Contract := { phone with concludedOn := ⟨2026, 7, 30⟩, repaired := true }
+#guard !oldPhone.amended
+#guard liabilityMonths germany oldPhone == some 24
+-- Concluded on 31 July 2026 itself: amended.
+#guard ({ oldPhone with concludedOn := ⟨2026, 7, 31⟩ } : Contract).amended
+
+/-- Art. 10(6): a second-hand bike with an agreed one-year period. -/
+def bike : Contract := { phone with secondHand := true, agreedSecondHand := some 12 }
+#guard liabilityMonths germany bike == some 12
+#guard liabilityMonths spain bike == some 12
+-- Portugal: not below 18 months.
+#guard liabilityMonths portugal bike == some 18
+-- Sweden (option not recorded): the full three years.
+#guard liabilityMonths sweden bike == some 36
+-- An "agreed" period longer than the national one changes nothing.
+#guard liabilityMonths germany { bike with agreedSecondHand := some 30 } == some 24
+
+/-- A smart TV with a four-year streaming service (Art. 10(2)). -/
+def tv : Contract := { phone with digital := .continuous 48 }
+#guard digitalLiabilityMonths germany tv == some 48
+#guard digitalLiabilityMonths ireland tv == some 72
+#guard digitalLiabilityMonths germany { tv with digital := .continuous 12 } == some 24
+
+/-! ## Burden of proof and notification -/
+
+#guard presumedAtDelivery germany phone ⟨2027, 9, 3⟩
+#guard !presumedAtDelivery germany phone ⟨2027, 9, 4⟩
+#guard presumedAtDelivery france phone ⟨2028, 9, 3⟩
+-- Art. 11(3): a fault of the streaming service in month 40 stays on the seller.
+#guard presumedAtDelivery germany tv ⟨2030, 1, 3⟩ (digitalDefect := true)
+#guard !presumedAtDelivery germany tv ⟨2030, 1, 3⟩
+
+-- Art. 12: Sweden, defect detected 10 March 2027, notified 10 May 2027: in time; 11 May: late
+-- under the two-month rule (which, in Swedish law, is a safe harbour, not a bar).
+#guard notifiedInTime sweden ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩
+#guard !notifiedInTime sweden ⟨2027, 3, 10⟩ ⟨2027, 5, 11⟩
+#guard notifiedInTime germany ⟨2027, 3, 10⟩ ⟨2028, 1, 1⟩
+
+/-! ## Remedies -/
+
+-- The consumer chooses repair: repair it is.
+#guard cure { choice := .repair } == some .repair
+-- Repair disproportionate: replacement.
+#guard cure { choice := .repair, choiceUnavailable := true } == some .replacement
+-- Both disproportionate: no cure; refusal opens price reduction and termination.
+#guard cure { choice := .repair, bothUnavailable := true } == none
+#guard termination { choice := .repair, bothUnavailable := true, sellerRefused := true }
+-- Before any attempt, no second tier.
+#guard !termination { choice := .replacement }
+#guard !priceReduction { choice := .replacement }
+-- Repair failed, defect reappeared, but minor: price reduction only.
+#guard priceReduction { choice := .repair, reappeared := true, minor := true }
+#guard !termination { choice := .repair, reappeared := true, minor := true }
+-- Serious lack (Art. 13(4)(c)): immediate termination.
+#guard termination { choice := .repair, serious := true }
+-- Art. 13(2a): the information duty applies to the phone, not to the July contract.
+#guard mustInformOfChoice phone
+#guard !mustInformOfChoice oldPhone
+
+-- Conformity: an accepted deviation (Art. 7(5)) cures an objective defect, not a contractual one.
+#guard ({ normalQualities := false, deviationAccepted := true } : ConformityFacts).conforms
+#guard !({ contractFeatures := false, deviationAccepted := true } : ConformityFacts).conforms
+#guard !({ incorrectInstallation := true } : ConformityFacts).conforms
+
+/-! ## Digital Content Directive (EU) 2019/770 -/
+
+namespace DCD
+
+open EuLaw.Consumer.Dir2019_770
+
+/-- An e-book bought on 1 September 2026 (single supply), updates expected for 12 months. -/
+def ebook : Dir2019_770.Contract :=
+  { suppliedOn := ⟨2026, 9, 1⟩, supply := .single, expectedUpdateMonths := 12 }
+
+-- No national time limit: liable whenever the lack becomes apparent (if it existed at supply).
+#guard traderLiable {} ebook ⟨2035, 1, 1⟩
+-- A national two-year limit.
+#guard traderLiable { liability := some 24 } ebook ⟨2028, 9, 1⟩
+#guard !traderLiable { liability := some 24 } ebook ⟨2028, 9, 2⟩
+#guard !({ liability := some 12 } : Dir2019_770.NationalRules).lawful
+-- Burden of proof: one year.
+#guard burdenOnTrader ebook ⟨2027, 9, 1⟩ false
+#guard !burdenOnTrader ebook ⟨2027, 9, 2⟩ false
+#guard !burdenOnTrader ebook ⟨2027, 1, 1⟩ true
+
+/-- A three-year cloud storage subscription. -/
+def cloud : Dir2019_770.Contract := { suppliedOn := ⟨2026, 9, 1⟩, supply := .continuous 36 }
+#guard traderLiable { liability := some 24 } cloud ⟨2029, 9, 1⟩
+#guard !traderLiable {} cloud ⟨2029, 9, 2⟩
+#guard burdenOnTrader cloud ⟨2029, 8, 1⟩ false
+#guard updateMonths cloud == 36
+
+-- Remedies: a free social network (data only) can be left even for a minor lack.
+#guard termination { cloud with pricePaid := false } { notCured := true, minor := true }
+#guard !termination cloud { notCured := true, minor := true }
+#guard priceReduction cloud { notCured := true, minor := true }
+#guard !priceReduction { cloud with pricePaid := false } { notCured := true }
+#guard !termination cloud {}
+
+end DCD
+
+example : liabilityMonths germany { phone with repaired := true } = some 36 := by decide
+
+end EuLaw.Consumer.GuaranteeTests

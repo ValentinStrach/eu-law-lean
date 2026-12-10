@@ -1,0 +1,208 @@
+import EuLawLean.Time.Calendar
+
+/-!
+# Directive (EU) 2019/770 (Digital Content Directive): liability of the trader
+
+Contracts for the supply of digital content and digital services to consumers. The Directive
+has not been amended: the only consolidated version on EUR-Lex is the original text
+(02019L0770-20190522), <https://eur-lex.europa.eu/eli/dir/2019/770/oj/eng>. Directive
+(EU) 2024/1799 amends Directive 2019/771 only; goods with digital elements stay under
+Directive 2019/771 (Art. 3(4) of Directive 2019/770), see `Dir2019_771.lean`.
+
+Modelled:
+* Art. 8(2): updates during the supply period (continuous supply) or the period the consumer may
+  reasonably expect (single act or series of acts), with Art. 8(3) (updates not installed).
+* Art. 11(2): single act or series of acts of supply: liability for a lack of conformity existing
+  at the time of supply; if national law limits liability to a period, it is at least two years
+  from supply (without prejudice to Art. 8(2)(b)).
+* Art. 11(3): continuous supply: liability for a lack of conformity occurring or becoming
+  apparent during the supply period.
+* Art. 12(2), (3), (4): burden of proof on the trader for one year after a single supply and for
+  the whole period of a continuous supply, unless the consumer's digital environment is
+  incompatible with requirements the trader made clear before the contract.
+* Art. 14: remedies: bringing into conformity first; price reduction only where a price is paid;
+  termination not for a minor lack of conformity where a price is paid (Art. 14(6)), but
+  available where the consumer pays with personal data only.
+
+Correction to the brief: unlike Directive 2019/771, Art. 11(2) does not itself set a two-year
+liability period: the trader is liable for any lack of conformity existing at supply, and only a
+national time limit, if any, must be at least two years. That is `liability := none` below.
+Art. 12(2) sets the one-year presumption without a Member State option to extend it.
+
+Periods are counted in whole months from supply. Assumption: the period of Art. 8(2)(b) (what the
+consumer may reasonably expect) is a fact given in months.
+-/
+
+namespace EuLaw.Consumer.Dir2019_770
+
+open EuLaw.Time
+
+/-- How the digital content or service is supplied (Art. 11(2), (3)). -/
+inductive Supply where
+  /-- Single act of supply. -/
+  | single
+  /-- Series of individual acts of supply. -/
+  | series
+  /-- Continuous supply over the given number of months. -/
+  | continuous (months : Nat)
+  deriving Repr, DecidableEq
+
+/-- National rules: a time limit on liability for single or series supply, if any. -/
+structure NationalRules where
+  /-- Art. 11(2), second subparagraph: `none` if national law sets no time limit. -/
+  liability : Option Nat := none
+  deriving Repr, DecidableEq
+
+/-- Art. 11(2): a national time limit is at least two years. -/
+def NationalRules.lawful (r : NationalRules) : Bool :=
+  match r.liability with
+  | some m => 24 ≤ m
+  | none => true
+
+/-- A contract for the supply of digital content or a digital service. -/
+structure Contract where
+  suppliedOn : Date
+  supply : Supply
+  /-- Art. 3(1), Art. 14(4), (6): a price is paid (otherwise personal data are provided). -/
+  pricePaid : Bool := true
+  /-- Art. 8(2)(b): the period during which the consumer may reasonably expect updates, for a
+      single act or series of acts of supply. -/
+  expectedUpdateMonths : Nat := 0
+  deriving Repr
+
+/-- Art. 11(2), (3): the liability window in months from supply; `none` means no time limit. -/
+def liabilityMonths (r : NationalRules) (c : Contract) : Option Nat :=
+  match c.supply with
+  | .continuous d => some d
+  | _ => r.liability.map (max c.expectedUpdateMonths)
+
+/-- Art. 8(2): the period during which the trader must inform of and supply updates. -/
+def updateMonths (c : Contract) : Nat :=
+  match c.supply with
+  | .continuous d => d
+  | _ => c.expectedUpdateMonths
+
+/-- Art. 12(2), (3): number of months from supply during which the burden of proof is on the
+    trader. -/
+def burdenMonths (c : Contract) : Nat :=
+  match c.supply with
+  | .continuous d => d
+  | _ => 12
+
+/-- Art. 12(2) to (4): the trader bears the burden of proving conformity for a lack apparent on
+    `apparentOn`, unless the consumer's environment is incompatible with requirements of which
+    the trader informed the consumer before the contract. -/
+def burdenOnTrader (c : Contract) (apparentOn : Date) (incompatibleEnvironmentInformed : Bool) :
+    Bool :=
+  !incompatibleEnvironmentInformed && decide (apparentOn ≤ c.suppliedOn.addMonths (burdenMonths c))
+
+/-- Art. 11: the trader is liable for a lack apparent on `apparentOn`. -/
+def traderLiable (r : NationalRules) (c : Contract) (apparentOn : Date) : Bool :=
+  match liabilityMonths r c with
+  | some m => decide (apparentOn ≤ c.suppliedOn.addMonths m)
+  | none => true
+
+/-- Art. 11(2): under lawful national rules, liability for single or series supply lasts at
+    least two years, or has no time limit. -/
+theorem single_supply_two_years (r : NationalRules) (hl : r.lawful = true) (c : Contract)
+    (hs : c.supply = .single ∨ c.supply = .series) {m : Nat}
+    (hm : liabilityMonths r c = some m) : 24 ≤ m := by
+  unfold NationalRules.lawful at hl
+  unfold liabilityMonths at hm
+  rcases hs with hs | hs <;> rw [hs] at hm <;>
+  · cases hr : r.liability with
+    | none => rw [hr] at hm; cases hm
+    | some n =>
+      rw [hr] at hl hm
+      simp only [decide_eq_true_eq] at hl
+      simp only [Option.map_some, Option.some.injEq] at hm
+      omega
+
+/-- Art. 11(2) "without prejudice to Art. 8(2)(b)": a national time limit never cuts off
+    liability before the end of the period during which updates are expected. -/
+theorem single_supply_covers_updates (r : NationalRules) (c : Contract)
+    (hs : c.supply = .single ∨ c.supply = .series) {m : Nat}
+    (hm : liabilityMonths r c = some m) : updateMonths c ≤ m := by
+  unfold liabilityMonths at hm
+  unfold updateMonths
+  rcases hs with hs | hs <;> rw [hs] at hm ⊢ <;>
+  · cases hr : r.liability with
+    | none => rw [hr] at hm; cases hm
+    | some n =>
+      rw [hr] at hm
+      simp only [Option.map_some, Option.some.injEq] at hm
+      dsimp only
+      omega
+
+/-- Art. 11(3), Art. 8(2)(a), Art. 12(3): for continuous supply, liability, updates and the
+    burden of proof all cover the whole supply period, whatever the national rules. -/
+theorem continuous_whole_period (r : NationalRules) (c : Contract) (d : Nat)
+    (hs : c.supply = .continuous d) :
+    liabilityMonths r c = some d ∧ updateMonths c = d ∧ burdenMonths c = d := by
+  simp [liabilityMonths, updateMonths, burdenMonths, hs]
+
+/-- Art. 12(2): for a single act of supply the reversed burden lasts one year. -/
+theorem single_burden_one_year (c : Contract) (hs : c.supply = .single) : burdenMonths c = 12 := by
+  simp [burdenMonths, hs]
+
+/-- Art. 12(4): the burden is not on the trader where the incompatible environment was
+    disclosed. -/
+theorem environment_exception (c : Contract) (d : Date) : burdenOnTrader c d true = false := by
+  simp [burdenOnTrader]
+
+/-! ## Remedies (Art. 14) -/
+
+/-- Facts after a lack of conformity. -/
+structure RemedyFacts where
+  /-- Art. 14(2), (4)(a): bringing into conformity is impossible or disproportionate. -/
+  cureUnavailable : Bool := false
+  /-- Art. 14(4)(b): not brought into conformity within a reasonable time, free of charge and
+      without significant inconvenience (Art. 14(3)). -/
+  notCured : Bool := false
+  /-- Art. 14(4)(c): a lack appears despite the trader's attempt. -/
+  reappeared : Bool := false
+  /-- Art. 14(4)(d): the lack is so serious as to justify immediate reduction or termination. -/
+  serious : Bool := false
+  /-- Art. 14(4)(e): the trader will not cure in a reasonable time or without significant
+      inconvenience. -/
+  traderWillNot : Bool := false
+  /-- Art. 14(6): the lack is only minor (burden on the trader). -/
+  minor : Bool := false
+  deriving Repr, DecidableEq
+
+/-- Art. 14(4): a ground for the second tier of remedies. -/
+def secondTier (f : RemedyFacts) : Bool :=
+  f.cureUnavailable || f.notCured || f.reappeared || f.serious || f.traderWillNot
+
+/-- Art. 14(2): the consumer is entitled to have the content brought into conformity. -/
+def cureAvailable (f : RemedyFacts) : Bool := !f.cureUnavailable
+
+/-- Art. 14(4), (5): price reduction, only where a price is paid. -/
+def priceReduction (c : Contract) (f : RemedyFacts) : Bool := c.pricePaid && secondTier f
+
+/-- Art. 14(4), (6): termination; where a price is paid, not for a minor lack. -/
+def termination (c : Contract) (f : RemedyFacts) : Bool :=
+  secondTier f && (!c.pricePaid || !f.minor)
+
+/-- Art. 14(4): no reduction or termination without a ground of Art. 14(4). -/
+theorem second_tier_needs_ground (c : Contract) (f : RemedyFacts) (h : secondTier f = false) :
+    priceReduction c f = false ∧ termination c f = false := by
+  simp [priceReduction, termination, h]
+
+/-- Art. 14(6): where a price is paid, no termination for a minor lack. -/
+theorem minor_no_termination (c : Contract) (f : RemedyFacts) (hp : c.pricePaid = true)
+    (hm : f.minor = true) : termination c f = false := by
+  simp [termination, hp, hm]
+
+/-- Art. 14(6) applies only to contracts with a price: a consumer who provided personal data can
+    terminate even for a minor lack, once a ground of Art. 14(4) exists. -/
+theorem data_termination_even_if_minor (c : Contract) (f : RemedyFacts)
+    (hp : c.pricePaid = false) (h : secondTier f = true) : termination c f = true := by
+  simp [termination, hp, h]
+
+/-- Art. 14(4), (5): no price reduction without a price. -/
+theorem no_reduction_without_price (c : Contract) (f : RemedyFacts) (hp : c.pricePaid = false) :
+    priceReduction c f = false := by
+  simp [priceReduction, hp]
+
+end EuLaw.Consumer.Dir2019_770

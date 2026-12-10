@@ -128,6 +128,14 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `Conditionality.lean` | GAEC 1 to 9 and SMRs (Annex III) by claim year, exemptions (farms up to 10 ha, small farmers, organic farms, GAEC 7 up to 30 ha), penalties under Regulation 2021/2116 Art. 85 and Delegated Regulation 2022/1172 (3 % negligence, up to 10 % grave, at least 15 % intentional). Proved: exempt farms are never penalised, intentional is never lighter than negligent |
 | `Tests.lean` | About 80 checks, e.g. a 120 ha farm with EUR 150 000 of basic income support and EUR 30 000 of labour costs |
 
+### Consumer guarantees (`EuLawLean/Consumer/`)
+
+| File | What it models |
+|---|---|
+| `Dir2019_771.lean` | Sale of Goods Directive 2019/771 as amended by the Right to Repair Directive 2024/1799: conformity (Arts. 5-8), liability period with Member State options and the 12-month extension after repair (Art. 10, incl. 2a, 5a, 6, for contracts from 31 July 2026), burden of proof (Art. 11), notification (Art. 12), remedies and information duty (Art. 13). Proved: at least 2 years (1 for agreed second-hand), at least 3 years after a repair, no termination without an Art. 13(4) ground or for a minor lack of conformity |
+| `Dir2019_770.lean` | Digital Content Directive 2019/770: single and continuous supply (Art. 11), updates (Art. 8(2)), burden of proof (Art. 12), remedies (Art. 14) |
+| `GuaranteeTests.lean` | Sourced table of national choices (DE, FR, ES, PT, SE, IE, NL, FI) with lawfulness checks, dated tests for both directives |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
