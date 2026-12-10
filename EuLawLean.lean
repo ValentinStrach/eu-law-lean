@@ -180,3 +180,5 @@ import EuLawLean.Climate.Tests
 import EuLawLean.Banking.Prudential
 import EuLawLean.Banking.Buffers
 import EuLawLean.Banking.PrudentialTests
+import EuLawLean.Chemicals.CLP
+import EuLawLean.Chemicals.CLPTests
