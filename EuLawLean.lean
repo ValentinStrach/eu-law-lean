@@ -315,3 +315,5 @@ import EuLawLean.Economy.EuroSurveillance
 import EuLawLean.Economy.EuroSurveillanceTests
 import EuLawLean.Economy.Capital
 import EuLawLean.Economy.CapitalTests
+import EuLawLean.Economy.Assistance
+import EuLawLean.Economy.AssistanceTests

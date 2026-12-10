@@ -134,6 +134,13 @@
       "effective": "1985-12-31",
       "reason": "spent: one-off special energy-strategy measures introduced 'in 1984' for Germany and the United Kingdom (Art. 1), only for projects initiated after 1.1.1983 (Art. 4(4)); implemented by Commission Decisions 84/510, 84/511, 85/534, 85/535; no repealing act; CELLAR still flags it in force",
       "source": "http://publications.europa.eu/resource/celex/31984R1890"
+    },
+    {
+      "celex": "31973R0907",
+      "inForce": false,
+      "effective": "1994-01-01",
+      "reason": "spent: the European Monetary Cooperation Fund was dissolved and its tasks taken over by the European Monetary Institute at the start of Stage Two of EMU (Art. 109f(2) EC Treaty as amended at Maastricht); no express repeal; CELLAR still flags it in force",
+      "source": "https://www.ecb.europa.eu/ecb/access_to_documents/archives/emcf/html/index.en.html"
     }
   ]
 }
