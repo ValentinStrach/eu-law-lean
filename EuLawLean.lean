@@ -35,3 +35,10 @@ import EuLawLean.AIAct.GPAI.Compute
 import EuLawLean.AIAct.GPAI.SystemicRisk
 import EuLawLean.AIAct.GPAI.Obligations
 import EuLawLean.AIAct.GPAI.Tests
+import EuLawLean.GDPR.Rights
+import EuLawLean.GDPR.Fines
+import EuLawLean.GDPR.RightsFinesTests
+import EuLawLean.GDPR.Transfers
+import EuLawLean.GDPR.DPIA
+import EuLawLean.GDPR.OneStopShop
+import EuLawLean.GDPR.TransfersTests
