@@ -459,6 +459,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `AuditTests.lean` | Fee cap and dependence scenarios, service bans, tenure, rotation, committee composition, deadlines |
 | `Restructuring.lean` | Restructuring and Insolvency Directive 2019/1023: stay of enforcement (4 months, 12 at most), class voting (majorities of at most 75 %), best-interest test, confirmation, cross-class cram-down with relative and absolute priority, discharge within 3 years and disqualification, data collection with Implementing Regulation 2026/2537. Proved: equity approval alone never allows a cram-down; read literally, relative priority fails for a dissenting class that gets nothing whenever a junior class exists |
 | `RestructuringTests.lean` | Stays and extensions, class votes, a three-class cram-down, discharge dates |
+| `EEIG.lean` | European Economic Interest Grouping, Regulation 2137/85: purpose and prohibitions (at most 500 employees), cross-border membership, name (C-402/96), official address and transfer, registration and publication, votes and unanimity, managers, unlimited joint and several liability and its five-year limitation, withdrawal and expulsion, winding up. Proved: a single member or members in one State never qualify; every member keeps a veto on unanimity matters; a two-member grouping that loses a member must be wound up |
+| `EEIGTests.lean` | Fictitious groupings (Germany and France, Italy and Spain, a Norwegian member) with Reg. 1182/71 deadlines |
 
 ### Intellectual property (`EuLawLean/IP/`)
 
