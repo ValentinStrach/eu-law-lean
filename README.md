@@ -39,6 +39,14 @@ provision; choosing the regime by scheduled departure date is an assumption.
 | `Breach.lean` | GDPR (Regulation (EU) 2016/679) personal data breaches: notification to the supervisory authority within 72 hours (Art. 33), computed in hours under Regulation 1182/71 (weekends count, no working-day extension), and communication to data subjects for high-risk breaches with the Art. 34(3) exemptions. Proved: higher risk never reduces obligations, and the Art. 34(3) exemptions never remove the Art. 33 notification |
 | `LawfulBasis.lean` | Lawful bases (Art. 6(1)(a)-(f)), withdrawal of consent (Art. 7(3)), child consent with the digital age of consent in all 27 Member States (Art. 8(1)), special categories (Art. 9). Proved: a public authority performing its tasks can never rely on legitimate interests alone, and every national age is between 13 and 16 |
 
+### Artificial intelligence (`EuLawLean/AIAct/`)
+
+| File | What it models |
+|---|---|
+| `Classification.lean` | AI Act (Regulation (EU) 2024/1689, as amended by the Digital Omnibus on AI, Regulation (EU) 2026/1744): prohibited practices (Art. 5, incl. the new points (ba) and (bb)), high-risk systems (Art. 6(1)-(3), Annex III areas), transparency duties (Art. 50), general-purpose AI models and the 10^25 FLOPs systemic-risk presumption (Arts. 51-55). Proved: a prohibited practice is always classified prohibited, and profiling in an Annex III area is always high-risk |
+| `Timeline.lean` | Application dates (Art. 113) and transitional rules (Art. 111), in both the original and the amended version: high-risk rules move from 2 August 2026 to 2 December 2027 (Annex III) and 2 August 2028 (Annex I). Proved: obligations, once applicable, stay applicable |
+| `Tests.lean` | Concrete systems: social scoring, workplace emotion recognition, CV screening, chatbots, medical-device AI, GPAI models |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
