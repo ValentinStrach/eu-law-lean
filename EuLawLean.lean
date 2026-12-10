@@ -287,3 +287,5 @@ import EuLawLean.Tax.VATAdmin
 import EuLawLean.Tax.VATAdminTests
 import EuLawLean.Tax.Excise
 import EuLawLean.Tax.ExciseTests
+import EuLawLean.Energy.Nuclear
+import EuLawLean.Energy.NuclearTests
