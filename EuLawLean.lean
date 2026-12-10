@@ -265,3 +265,5 @@ import EuLawLean.Copyright.TermAndRights
 import EuLawLean.Copyright.TermAndRightsTests
 import EuLawLean.Company.CompanyLaw
 import EuLawLean.Company.CompanyLawTests
+import EuLawLean.Company.Accounting
+import EuLawLean.Company.AccountingTests
