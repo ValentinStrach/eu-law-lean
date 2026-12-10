@@ -225,3 +225,5 @@ import EuLawLean.Regional.CanaryIslands
 import EuLawLean.Regional.CanaryIslandsTests
 import EuLawLean.Competition.ECNPlus
 import EuLawLean.Competition.ECNPlusTests
+import EuLawLean.Regional.SolidarityFund
+import EuLawLean.Regional.SolidarityFundTests

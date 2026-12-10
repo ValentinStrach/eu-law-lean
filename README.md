@@ -424,6 +424,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `EGTCTests.lean` | Compositions modelled on real EGTCs, deadlines with interruptions and holidays, accession, liability shares, transitional regimes |
 | `CanaryIslands.lean` | Regulation 1911/91 on the Canary Islands as amended: status of every article in 2026 (largely spent, 11 provisions still operative), exclusion from VAT and excise with customs and VAT import classification, the APIM tax and its phase-out, phasing-in of the Common Customs Tariff, plus the AIEM tax Decisions 2002/546, 377/2014 and 2020/1792 (ceilings, Annex I, eligibility, EUR 150 million cap, authorisation to 31 December 2027). Proved: goods from the Canaries to mainland Spain are a VAT import but not a customs import; the AIEM is authorised continuously from 2002 to 2027 and not beyond |
 | `CanaryIslandsTests.lean` | Goods movements, phasing-in schedules, APIM rates, AIEM eligibility and ceilings |
+| `SolidarityFund.lean` | EU Solidarity Fund, Regulation 2012/2002 as amended by 661/2014 and 2020/461: thresholds for major natural disasters, public health emergencies, regional and neighbouring-country disasters, eligible operations, deadlines, advances, use and recovery, the Commission's 2.5 %/6 % aid method, the European Solidarity Reserve (MFF Art. 9 as amended by 2024/765). Finding: the Commission does not apply the weekend extension of Reg. 1182/71 to the 12-week deadline (Tuscany 2024) |
+| `SolidarityFundTests.lean` | Real 2024 cases from the EUSF annual report (Germany, Czechia, Tuscany, France, Austria), deadlines, advances, pro-rata |
 
 ### Coverage (`COVERAGE.md`)
 
