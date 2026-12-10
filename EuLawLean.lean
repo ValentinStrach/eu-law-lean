@@ -223,3 +223,5 @@ import EuLawLean.Regional.EGTC
 import EuLawLean.Regional.EGTCTests
 import EuLawLean.Regional.CanaryIslands
 import EuLawLean.Regional.CanaryIslandsTests
+import EuLawLean.Competition.ECNPlus
+import EuLawLean.Competition.ECNPlusTests
