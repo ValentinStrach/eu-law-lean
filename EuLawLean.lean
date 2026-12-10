@@ -221,3 +221,5 @@ import EuLawLean.Regional.ERDF
 import EuLawLean.Regional.ERDFTests
 import EuLawLean.Regional.EGTC
 import EuLawLean.Regional.EGTCTests
+import EuLawLean.Regional.CanaryIslands
+import EuLawLean.Regional.CanaryIslandsTests

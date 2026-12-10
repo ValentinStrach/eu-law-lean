@@ -420,6 +420,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `ERDFTests.lean` | Hypothetical Member State allocations, disaster deadlines, border-region programmes, fossil limits, Cohesion Fund list |
 | `EGTC.lean` | European grouping of territorial cooperation, Regulation 1082/2006 as amended by 1302/2013: members and composition (third countries, overseas countries and territories), approval procedure (six months, interruption, tacit approval, formal approval by the State of the registered office), legal personality, applicable law, convention and statutes, liability, dissolution, transitional rules. Proved: silence after the deadline means approval but silence of the office State blocks establishment; interruptions only lengthen the deadline; liability shares never exceed the shortfall |
 | `EGTCTests.lean` | Compositions modelled on real EGTCs, deadlines with interruptions and holidays, accession, liability shares, transitional regimes |
+| `CanaryIslands.lean` | Regulation 1911/91 on the Canary Islands as amended: status of every article in 2026 (largely spent, 11 provisions still operative), exclusion from VAT and excise with customs and VAT import classification, the APIM tax and its phase-out, phasing-in of the Common Customs Tariff, plus the AIEM tax Decisions 2002/546, 377/2014 and 2020/1792 (ceilings, Annex I, eligibility, EUR 150 million cap, authorisation to 31 December 2027). Proved: goods from the Canaries to mainland Spain are a VAT import but not a customs import; the AIEM is authorised continuously from 2002 to 2027 and not beyond |
+| `CanaryIslandsTests.lean` | Goods movements, phasing-in schedules, APIM rates, AIEM eligibility and ceilings |
 
 ### Coverage (`COVERAGE.md`)
 
