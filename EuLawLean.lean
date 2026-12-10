@@ -279,3 +279,5 @@ import EuLawLean.Tax.DirectTax
 import EuLawLean.Tax.DirectTaxTests
 import EuLawLean.Tax.ATAD
 import EuLawLean.Tax.ATADTests
+import EuLawLean.Finance.AMLD
+import EuLawLean.Finance.AMLDTests
