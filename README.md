@@ -218,6 +218,16 @@ What remains to formalise: all 1,997 basic regulations and directives of the Par
 | `Birds.lean` | Birds Directive 2009/147/EC: Annex I and special protection areas (Art. 4), general protection (Art. 5), derogations (Art. 9) |
 | `Tests.lean` | Wind farm near a special protection area, road through a priority habitat, wolf culls before and after the 2025 amendment, Tapiola, Tyrol, Estonian wolves, bear removal |
 
+### Chemicals: REACH (`EuLawLean/Chemicals/`)
+
+| File | What it models |
+|---|---|
+| `Registration.lean` | REACH Regulation 1907/2006 (consolidated 22 June 2026; the planned revision was dropped in April 2026): one-tonne registration duty, tonnage bands and Annex VII to X information requirements, chemical safety report from 10 tonnes, phase-in deadlines, no data no market. Proved: duties are monotone in tonnage and requirements are cumulative across bands |
+| `Articles.lean` | Substances of very high concern (Art. 57), candidate list, communication in articles above 0.1 % (Art. 33, per component after C-106/14 O5A), notification (Art. 7(2)) |
+| `Authorisation.lean` | Annex XIV entries with sunset and application dates, permission to use (Art. 56(1)) |
+| `Restrictions.lean` | Annex XVII entries 51 and 52 (phthalates), 63 (lead), 78 (microplastics, as amended in 2026), 82 (PFAS in firefighting foams) |
+| `Tests.lean` | Illustrative cases with real substances |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
