@@ -1,0 +1,723 @@
+"""Coverage of EU legislation in force by the Lean formalisation.
+
+Lists every basic (not amending) regulation and directive in force, groups it by chapter of the
+Directory of European Union legislation in force, and gives each act a status derived from the
+repository:
+
+  formalised  the act is modelled in EuLawLean/ and the modules cover its core provisions;
+  partial     the act is modelled, but only a few articles or one part of it;
+  xref        the act is a source act of a cross-reference domain of tools/crossref/fetch.py
+              (DOMAINS) and is not modelled ("cross-references checked");
+  todo        everything else.
+
+The modelled acts are the hand-reviewed table MODELLED below (with the rule used to tell
+"formalised" from "partial"). As a check, the script also scans the headings of the module
+docstrings under EuLawLean/ for act numbers and warns about any act in scope that is named in a
+heading but missing from MODELLED.
+
+Data source: the Publications Office CELLAR SPARQL endpoint
+(https://publications.europa.eu/webapi/rdf/sparql), CDM properties:
+  cdm:resource_legal_id_celex, cdm:resource_legal_in-force, cdm:resource_legal_id_sector,
+  cdm:resource_legal_type (R, L), cdm:resource_legal_repertoire (REP: basic act listed in the
+  Directory; LIE: linked, i.e. amending, act; CADUC: lapsed), cdm:work_has_resource-type
+  (REG, REG_IMPL, REG_DEL, DIR, ...), cdm:work_created_by_agent (EP, CONSIL, COM, ECB),
+  cdm:resource_legal_is_about_concept_directory-code (authority table dir-eu-legal-act),
+  cdm:resource_legal_date_end-of-validity, cdm:expression_title (English), cdm:work_cites_work
+  (incoming citations, counted per citing sector: 3 legislation, 6 case law).
+
+Queries are sequential, split by decade of the CELEX number (the endpoint refuses to sort large
+results), with a pause between requests; every response is cached (gzip) under
+tools/coverage/data/sparql, so reruns are offline. Use --refresh to ignore the cache.
+
+Outputs: COVERAGE.md and coverage/<chapter>.md at the repository root, and
+tools/coverage/data/acts.tsv (every act in scope, Commission acts included).
+
+Run from the repository root:  python3 -I tools/coverage/coverage.py [--refresh]
+Python 3 standard library only. Reads tools/crossref/fetch.py (DOMAINS, parsed, not imported) and
+tools/crossref/overrides.json; writes nothing there.
+"""
+
+import ast
+import gzip
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.join(HERE, "data")
+ENDPOINT = "https://publications.europa.eu/webapi/rdf/sparql"
+REFRESH = "--refresh" in sys.argv
+PAUSE = 1.0
+DATE = "10 December 2026"
+TODAY = "2026-12-10"
+
+PREFIX = "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\n"
+STR = "<http://www.w3.org/2001/XMLSchema#string>"
+TRUE = '"1"^^<http://www.w3.org/2001/XMLSchema#boolean>'
+CB = "http://publications.europa.eu/resource/authority/corporate-body/"
+DIR = "http://publications.europa.eu/resource/authority/dir-eu-legal-act/"
+DECADES = ["3195", "3196", "3197", "3198", "3199", "3200", "3201", "3202"]
+
+# ---------------------------------------------------------------- modelled acts (hand-reviewed)
+#
+# Rule. "formalised" (core provisions): the modules cover the mechanism that the act exists for
+# (its central rights, obligations, thresholds or procedure), across its main operative
+# chapters, so that a typical question under the act can be answered by the model.
+# "partial" (a few articles): the modules cover one chapter, one procedure or a handful of
+# articles of a larger act, and most of its operative provisions are not modelled.
+# Acts only mentioned in a docstring (context, cross-references) are not counted. Amending acts
+# whose changes are modelled (2026/2202, 2023/2842, 2024/1468, ...) are not basic acts and are
+# covered through the act they amend.
+MODELLED = {
+    # celex: (status, modules, scope)
+    "31971R1182": ("formalised", "Time/Reg1182_71", "Arts. 2 to 5: periods, extension, working days"),
+    "32004R0261": ("formalised", "AirPassenger/", "scope, cancellation, delay (Sturgeon), compensation, rerouting, care, downgrading, extraordinary circumstances; also as amended by 2026/2202"),
+    "32016R0679": ("formalised", "GDPR/", "lawful bases, rights, breaches, DPIA, fines, transfers, one-stop-shop"),
+    "32024R1689": ("formalised", "AIAct/", "prohibited and high-risk classification, timeline, GPAI models (Arts. 51 to 56)"),
+    "32017R0745": ("formalised", "MDR/", "classification, conformity, transition, PMS, vigilance, UDI, PRRC, clinical investigations"),
+    "32019L0771": ("formalised", "Consumer/Dir2019_771", "legal guarantee: conformity, liability period, burden of proof, remedies"),
+    "32022L2523": ("formalised", "Tax/Pillar2/", "scope, ETR, top-up tax, IIR and UTPR, safe harbours, filing"),
+    "32004R0883": ("formalised", "Social/SocialSecurity", "applicable legislation, posting, unemployment, telework, before and after 2026/2359"),
+    "32022L2555": ("formalised", "Digital/NIS2", "scope, essential and important entities, incident reporting, fines"),
+    "32022R1925": ("formalised", "Digital/DMA", "gatekeeper designation, presumptions, deadlines, fines"),
+    "32024R2847": ("formalised", "Digital/CRA", "product classes, conformity assessment, reporting, support period, fines"),
+    "32023R2854": ("formalised", "Digital/DataAct", "access, B2B compensation, unfair terms, exceptional need, switching"),
+    "32004R0139": ("formalised", "Competition/Merger*, Turnover", "Community dimension, turnover, time limits, referrals"),
+    "32006R0561": ("formalised", "Social/DrivingTime", "driving times, breaks, daily and weekly rest"),
+    "32003L0088": ("formalised", "Social/WorkingTime", "daily and weekly rest, breaks, 48-hour average, annual leave, night work (Arts. 3 to 8)"),
+    "32013R1370": ("formalised", "Agriculture/CMO/Intervention", "reference thresholds, intervention prices, quantitative limits"),
+    "32011L0083": ("partial", "Consumer/Dir2011_83", "right of withdrawal only (Arts. 9 to 16)"),
+    "32019L0770": ("partial", "Consumer/Dir2019_770", "liability of the trader and remedies (Arts. 8, 11, 12, 14)"),
+    "32006L0112": ("partial", "Tax/VAT/", "definitions, place of supply, OSS, rates, SME scheme"),
+    "32011L0016": ("partial", "Tax/DAC/", "DAC6, DAC7 and DAC8 reporting only"),
+    "32021R2115": ("partial", "Agriculture/CAP/", "direct payments and conditionality"),
+    "32021R2116": ("partial", "Agriculture/CAP/Conditionality", "conditionality controls and penalties (Arts. 83 to 86)"),
+    "32013R1308": ("partial", "Agriculture/CMO/", "intervention, Art. 78 and Annex VII, contracts, exceptional measures"),
+    "32013R1380": ("partial", "Fisheries/", "landing obligation and fishing opportunities (Arts. 15 to 17)"),
+    "32009R1224": ("partial", "Fisheries/Control, Quotas", "logbook tolerance, point system, quota deductions"),
+    "32009R0987": ("partial", "Social/SocialSecurity", "posting and unemployment implementing rules"),
+    "32022R2065": ("partial", "Digital/DSA", "VLOP and VLOSE threshold, exemptions, fee, fines"),
+    "32022R2554": ("partial", "Digital/DORA", "major ICT incidents: classification and reporting"),
+    "32025R2518": ("partial", "GDPR/OneStopShop", "procedural deadlines in cross-border cases"),
+    # Commission acts (listed apart from the main list)
+    "32023R2831": ("formalised", "Competition/StateAidDeMinimis", "de minimis ceiling, cumulation, register"),
+    "32023R2832": ("formalised", "Competition/StateAidDeMinimis", "SGEI de minimis ceiling"),
+    "32024R1772": ("formalised", "Digital/DORA", "classification and materiality thresholds"),
+    "32023R0914": ("partial", "Competition/MergerProcedure", "time periods and working days (Arts. 7, 8, 24)"),
+    "32025R0301": ("partial", "Digital/DORA", "report time limits (Art. 5)"),
+    "32024R2690": ("partial", "Digital/NIS2", "significant incidents (Arts. 3 to 14)"),
+    "32022R1172": ("partial", "Agriculture/CAP/Conditionality", "conditionality penalties (Arts. 9 to 11)"),
+}
+
+# Acts that CELLAR flags in force although most of their provisions are repealed: shown with a
+# note in the top list (checked by hand against the repealing acts).
+NOTES = {
+    "31962R0017": "repealed by Reg 1/2003 (Art. 43) except Art. 8(3)",
+    "31971R1408": "replaced by Reg 883/2004; still applies in a few residual cases",
+    "32013R1306": "repealed by Reg 2021/2116 from 2023, some articles still apply",
+}
+
+STATUSES = ["formalised", "partial", "xref", "todo"]
+LABEL = {"formalised": "formalised (core provisions)", "partial": "partial (a few articles)",
+         "xref": "cross-references checked", "todo": "to do"}
+
+stats = {"requests": 0}
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+# ---------------------------------------------------------------- SPARQL with cache
+
+def http_get(url, headers, tries=4):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return r.read()
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            log(f"  retry after error: {e}")
+            time.sleep(5 * (i + 1))
+
+
+def sparql(name, query):
+    key = hashlib.sha1(query.encode()).hexdigest()[:12]
+    path = os.path.join(DATA, "sparql", f"{name}-{key}.json.gz")
+    if os.path.exists(path) and not REFRESH:
+        with gzip.open(path, "rb") as f:
+            body = f.read()
+    else:
+        if stats["requests"]:
+            time.sleep(PAUSE)
+        stats["requests"] += 1
+        log(f"  query {name}")
+        url = ENDPOINT + "?" + urllib.parse.urlencode({"query": PREFIX + query})
+        body = http_get(url, {"Accept": "application/sparql-results+json"})
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with gzip.open(path, "wb") as f:
+            f.write(body)
+    rows = json.loads(body)["results"]["bindings"]
+    return [{k: v["value"] for k, v in r.items()} for r in rows]
+
+
+SCOPE = f"""?w cdm:resource_legal_in-force {TRUE} ;
+     cdm:resource_legal_id_sector "3"^^{STR} ;
+     cdm:resource_legal_repertoire "REP"^^{STR} ;
+     cdm:resource_legal_id_celex ?c ."""
+
+
+def by_decade(name, select, body, group=""):
+    rows = []
+    for dec in DECADES:
+        q = (f"SELECT DISTINCT {select} WHERE {{ {SCOPE}\n"
+             f"  FILTER(REGEX(STR(?c), \"^{dec}[0-9][RL]\"))\n  {body} }} {group}")
+        rows += sparql(f"{name}-{dec}", q)
+    return rows
+
+
+def load():
+    acts = {}
+    for r in by_decade("acts", "?c ?rt ?eov", """
+  OPTIONAL { ?w cdm:work_has_resource-type ?rt }
+  OPTIONAL { ?w cdm:resource_legal_date_end-of-validity ?eov }"""):
+        a = acts.setdefault(r["c"], {"celex": r["c"], "rt": set(), "eov": set(), "agents": set(),
+                                     "codes": set(), "title": "", "cit3": 0, "cit6": 0})
+        if "rt" in r:
+            a["rt"].add(r["rt"].rsplit("/", 1)[1])
+        if "eov" in r:
+            a["eov"].add(r["eov"][:10])
+    total = int(sparql("count", f"SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {{ {SCOPE}\n"
+                                f"  FILTER(REGEX(STR(?c), \"^3[0-9]{{4}}[RL]\")) }}")[0]["n"])
+    if total != len(acts):
+        raise RuntimeError(f"{len(acts)} acts by decade, {total} in all")
+    for r in by_decade("agents", "?c ?ag", "?w cdm:work_created_by_agent ?ag ."):
+        acts[r["c"]]["agents"].add(r["ag"].replace(CB, ""))
+    for r in by_decade("codes", "?c ?code", "?w cdm:resource_legal_is_about_concept_directory-code ?code ."):
+        acts[r["c"]]["codes"].add(r["code"].replace(DIR, ""))
+    for r in by_decade("titles", "?c ?title", """
+  ?e cdm:expression_belongs_to_work ?w ;
+     cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ;
+     cdm:expression_title ?title ."""):
+        a = acts[r["c"]]
+        if not a["title"] or len(r["title"]) < len(a["title"]):
+            a["title"] = r["title"]
+    for r in by_decade("citations", "?c ?sec (COUNT(DISTINCT ?s) AS ?n)", """
+  ?s cdm:work_cites_work ?w . ?s cdm:resource_legal_id_sector ?sec .
+  FILTER(STR(?sec) IN ("3", "6"))""", "GROUP BY ?c ?sec"):
+        acts[r["c"]]["cit" + r["sec"]] = int(r["n"])
+
+    labels = {}
+    for r in sparql("labels", f"""SELECT DISTINCT ?k ?l WHERE {{
+  ?k <http://www.w3.org/2004/02/skos/core#inScheme> <{DIR[:-1]}> ;
+     <http://www.w3.org/2004/02/skos/core#prefLabel> ?l . FILTER(LANG(?l) = "en") }}"""):
+        labels[r["k"].replace(DIR, "")] = r["l"]
+
+    repertoire = {}
+    for r in sparql("repertoire", f"""SELECT ?r (COUNT(DISTINCT ?w) AS ?n) WHERE {{
+  ?w cdm:resource_legal_in-force {TRUE} ; cdm:resource_legal_id_sector "3"^^{STR} ;
+     cdm:resource_legal_type ?t . FILTER(STR(?t) IN ("R", "L"))
+  OPTIONAL {{ ?w cdm:resource_legal_repertoire ?r }} }} GROUP BY ?r"""):
+        repertoire[r.get("r", "(none)")] = int(r["n"])
+    return acts, labels, repertoire
+
+
+# ---------------------------------------------------------------- repository
+
+def crossref_domains():
+    """Source acts of the cross-reference domains: parsed from tools/crossref/fetch.py."""
+    path = os.path.join(ROOT, "tools", "crossref", "fetch.py")
+    tree = ast.parse(open(path).read())
+    lists, domains = {}, {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            name = node.targets[0].id
+            if isinstance(node.value, ast.List):
+                try:
+                    lists[name] = ast.literal_eval(node.value)
+                except ValueError:
+                    pass
+            if name == "DOMAINS" and isinstance(node.value, ast.Dict):
+                for k, v in zip(node.value.keys, node.value.values):
+                    seeds = v.elts[2]
+                    if isinstance(seeds, ast.Name):
+                        domains[k.value] = lists.get(seeds.id, [])
+                    else:
+                        domains[k.value] = ast.literal_eval(seeds)
+    out = {}
+    for d, seeds in domains.items():
+        for c in seeds:
+            out.setdefault(c, []).append(d)
+    return out
+
+
+def overrides():
+    path = os.path.join(ROOT, "tools", "crossref", "overrides.json")
+    with open(path) as f:
+        return {o["celex"]: o for o in json.load(f)["acts"]}
+
+
+ACT_RE = re.compile(r"\b(Regulation|Directive)s?\b[^/\n]{0,30}?(No\.? )?(\d{1,4})/(\d{2,4})\b")
+
+
+def to_celex(kind, no, a, b):
+    if kind == "Directive" or not no:
+        year, num = a, b
+        if kind == "Regulation" and len(a) != 4:  # "1182/71" without "No"
+            year, num = b, a
+    else:
+        num, year = a, b
+    if len(year) == 2:
+        year = ("19" if int(year) > 30 else "20") + year
+    if len(year) != 4:
+        return None
+    return f"3{year}{'L' if kind == 'Directive' else 'R'}{int(num):04d}"
+
+
+def heading_acts():
+    """Acts named in the headings ('# ' lines) of module docstrings under EuLawLean/."""
+    found = {}
+    for d, _, files in os.walk(os.path.join(ROOT, "EuLawLean")):
+        if "CrossRef" in d:
+            continue
+        for fn in files:
+            if not fn.endswith(".lean"):
+                continue
+            path = os.path.join(d, fn)
+            for line in open(path, encoding="utf-8"):
+                if line.startswith("# "):
+                    for m in ACT_RE.finditer(line):
+                        c = to_celex(m.group(1), m.group(2), m.group(3), m.group(4))
+                        if c:
+                            found.setdefault(c, set()).add(os.path.relpath(path, ROOT))
+    return found
+
+
+# ---------------------------------------------------------------- classification
+
+def fill_agents(a):
+    """Authors missing in CELLAR: read them from the title, when it says."""
+    t = a["title"]
+    if a["agents"] & {"EP", "CONSIL", "COM", "ECB"} or not t:
+        return
+    a["agents_from_title"] = True
+    if "of the European Parliament and of the Council" in t:
+        a["agents"] |= {"EP", "CONSIL"}
+    elif re.match(r"^(Council|EEC Council)\b", t) or "of the Council of" in t:
+        a["agents"].add("CONSIL")
+    elif re.match(r"^Commission\b", t):
+        a["agents"].add("COM")
+    elif "of the European Parliament of" in t:
+        a["agents"].add("EP")
+
+
+def group_of(a):
+    ag = a["agents"]
+    if "CONSIL" in ag or "EP" in ag:
+        return "main"
+    if "COM" in ag:
+        return "commission"
+    if "ECB" in ag:
+        return "ecb"
+    return "other"
+
+
+def adopter(a):
+    ag = a["agents"]
+    if "EP" in ag and "CONSIL" in ag:
+        return "EP+C"
+    if "CONSIL" in ag:
+        return "C"
+    if "EP" in ag:
+        return "EP"
+    if "COM" in ag:
+        return {"REG_IMPL": "COM impl", "REG_DEL": "COM del", "DIR_IMPL": "COM impl",
+                "DIR_DEL": "COM del"}.get(next(iter(sorted(a["rt"])), ""), "COM")
+    return ",".join(sorted(ag)) or "?"
+
+
+AMEND_RE = re.compile(r"^(amending|correcting|repealing)\b", re.I)
+
+
+def subject(title):
+    """The part of the title after 'of <date>', without the EEA mention."""
+    t = re.sub(r"\s*\(?\s*Text with (EEA )?relevance[^)]*\)?\s*", " ", title).strip()
+    t = re.sub(r"\s*\(\s*Codified version\s*\)", " (codified)", t, flags=re.I)
+    m = re.search(r"\bof\s+\d{1,2}\s+\w+\s+\d{4},?\s+(.*)$", t)
+    return (m.group(1) if m else t).strip()
+
+
+def short_title(title):
+    s = subject(title).replace("\u2014", "-").replace("\u2013", "-")
+    m = re.search(r"\(([^()]*(Regulation|Directive|Act|Code)[^()]*)\)\s*$", s)
+    if m and len(m.group(1)) < 70:
+        return m.group(1)
+    s = s.rstrip(" .")
+    return s if len(s) <= 110 else s[:107].rsplit(" ", 1)[0] + "..."
+
+
+def act_number(c):
+    year, typ, num = c[1:5], c[5], c[6:].lstrip("0")
+    m = re.match(r"(\d+)", num)
+    n = m.group(1) if m else num
+    kind = "Dir" if typ == "L" else "Reg"
+    yy = year[2:] if int(year) < 1999 else year
+    if typ == "R" and int(year) < 2015:
+        return f"{kind} {n}/{yy}"
+    return f"{kind} {yy}/{n}"
+
+
+def primary_code(codes):
+    return min(codes) if codes else ""
+
+
+def chapter_of(a):
+    p = primary_code(a["codes"])
+    return p[:2] if p else "00"
+
+
+def subchapter_of(a):
+    p = primary_code(a["codes"])
+    return p[:4] if len(p) >= 4 else ""
+
+
+def eurlex(c):
+    return f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{c}"
+
+
+# ---------------------------------------------------------------- output
+
+def pct(n, d):
+    return f"{100 * n / d:.1f} %" if d else "-"
+
+
+def status_counts(xs):
+    return {s: sum(1 for a in xs if a["status"] == s) for s in STATUSES}
+
+
+def row_counts(name, xs, link=None, extra=()):
+    c = status_counts(xs)
+    n = len(xs)
+    done = c["formalised"] + c["partial"]
+    cells = [f"[{name}]({link})" if link else name, str(n)]
+    cells += [str(c[s]) for s in STATUSES]
+    cells.append(pct(done, n))
+    cells += list(extra)
+    return "| " + " | ".join(cells) + " |"
+
+
+def act_row(a, cols=("celex", "act", "by", "title", "cit", "status")):
+    cells = []
+    for col in cols:
+        if col == "celex":
+            cells.append(f"[{a['celex']}]({eurlex(a['celex'])})")
+        elif col == "act":
+            cells.append(act_number(a["celex"]))
+        elif col == "by":
+            cells.append(a["by"])
+        elif col == "title":
+            cells.append(a["short"].replace("|", "/"))
+        elif col == "cit":
+            cells.append(f"{a['cit3']}/{a['cit6']}")
+        elif col == "status":
+            s = LABEL[a["status"]]
+            if a["status"] in ("formalised", "partial"):
+                s += f": {MODELLED[a['celex']][2]}"
+            elif a["status"] == "xref":
+                s += f" ({', '.join(a['xref'])})"
+            cells.append(s)
+        elif col == "sub":
+            cells.append(a["subname"])
+        elif col == "chapters":
+            cells.append(", ".join(sorted({c[:2] for c in a["codes"]})))
+    return "| " + " | ".join(cells) + " |"
+
+
+def slug(ch, labels):
+    name = labels.get(ch, "Unclassified").lower()
+    name = re.sub(r"[^a-z0-9]+", "-", name).strip("-")
+    return f"{ch}-{name}"
+
+
+def write(acts, labels, repertoire, excluded, warnings):
+    main = [a for a in acts if a["group"] == "main"]
+    com = [a for a in acts if a["group"] == "commission"]
+    ecb = [a for a in acts if a["group"] == "ecb"]
+    other = [a for a in acts if a["group"] == "other"]
+    chapters = sorted({a["chapter"] for a in acts})
+    n = len(main)
+    c = status_counts(main)
+    out = []
+    w = out.append
+    w("# Coverage of EU legislation in force")
+    w("")
+    w(f"Generated by `python3 -I tools/coverage/coverage.py` on {DATE} from CELLAR metadata "
+      "(Publications Office of the EU) and the modules under `EuLawLean/`. Do not edit by hand.")
+    w("")
+    w("## Summary")
+    w("")
+    w(f"**{n} basic regulations and directives of the Parliament and Council or of the Council are in force** "
+      f"({sum(1 for a in main if a['celex'][5] == 'R')} regulations, {sum(1 for a in main if a['celex'][5] == 'L')} directives; "
+      f"{sum(1 for a in main if a['by'] == 'EP+C')} adopted by the Parliament and the Council, "
+      f"{sum(1 for a in main if a['by'] == 'C')} by the Council alone). "
+      f"Besides these, {len(com)} basic Commission acts are in force "
+      f"({sum(1 for a in com if a['by'] == 'COM impl')} implementing, {sum(1 for a in com if a['by'] == 'COM del')} delegated, "
+      f"{sum(1 for a in com if a['by'] == 'COM')} other, mostly pre-Lisbon) and {len(ecb)} ECB regulations; "
+      "they are counted separately below.")
+    w("")
+    w("| Status | Acts | Share |")
+    w("|---|---:|---:|")
+    for s in STATUSES:
+        w(f"| {LABEL[s]} | {c[s]} | {pct(c[s], n)} |")
+    w(f"| **total** | **{n}** | 100 % |")
+    w("")
+    cm = status_counts(com)
+    w(f"Commission acts: {cm['formalised']} formalised, {cm['partial']} partial, "
+      f"{cm['xref']} cross-references checked, {cm['todo']} to do (of {len(com)}).")
+    w("")
+    w("### By chapter of the Directory of EU legislation in force")
+    w("")
+    w("Primary chapter of each act (see Methodology). Columns: all acts, then formalised, partial, "
+      "cross-references checked, to do, and the share modelled (formalised or partial). The last "
+      "column counts the Commission acts of the chapter.")
+    w("")
+    w("| Chapter | Acts | Formalised | Partial | Xref | To do | Modelled | Commission acts |")
+    w("|---|---:|---:|---:|---:|---:|---:|---:|")
+    for ch in chapters:
+        xs = [a for a in main if a["chapter"] == ch]
+        ncom = sum(1 for a in com if a["chapter"] == ch)
+        name = f"{ch} {labels.get(ch, 'Unclassified (no directory code)')}"
+        w(row_counts(name, xs, f"coverage/{slug(ch, labels)}.md", [str(ncom)]))
+    w(row_counts("**All chapters**", main, None, [str(len(com))]))
+    w("")
+    multi = sum(1 for a in main if len({x[:2] for x in a["codes"]}) > 1)
+    w(f"{multi} of the {n} acts carry directory codes in more than one chapter; each is counted "
+      "once, under its primary chapter, and its other chapters are listed in the chapter files.")
+    w("")
+
+    # top 30
+    todo = sorted([a for a in main if a["status"] == "todo"], key=lambda a: (-(a["cit3"] + a["cit6"]), a["celex"]))
+    w("## Top 30 suggested next acts")
+    w("")
+    w("Acts still to do, ranked by incoming citations recorded in CELLAR (`cdm:work_cites_work`): "
+      "distinct citing acts of legislation (sector 3, in force or not) plus distinct citing documents "
+      "of case law (sector 6). Citations measure practical weight only roughly: framework acts "
+      "that many implementing acts cite rank high, and old acts have had more time to be cited.")
+    w("")
+    w("| # | CELEX | Act | By | Short title | Chapter | Cited by acts | Cited in case law | Total |")
+    w("|---:|---|---|---|---|---|---:|---:|---:|")
+    for i, a in enumerate(todo[:30], 1):
+        w(f"| {i} | [{a['celex']}]({eurlex(a['celex'])}) | {act_number(a['celex'])} | {a['by']} | "
+          f"{a['short'].replace('|', '/')}{' (' + NOTES[a['celex']] + ')' if a['celex'] in NOTES else ''} | {a['chapter']} | {a['cit3']} | {a['cit6']} | {a['cit3'] + a['cit6']} |")
+    w("")
+
+    # modelled
+    w("## Modelled acts")
+    w("")
+    w("| CELEX | Act | By | Short title | Status | Modules | Scope modelled |")
+    w("|---|---|---|---|---|---|---|")
+    for a in sorted([a for a in acts if a["status"] in ("formalised", "partial")],
+                    key=lambda a: (a["group"] != "main", STATUSES.index(a["status"]), a["celex"])):
+        st, mods, scope = MODELLED[a["celex"]]
+        w(f"| [{a['celex']}]({eurlex(a['celex'])}) | {act_number(a['celex'])} | {a['by']} | "
+          f"{a['short'].replace('|', '/')} | {LABEL[st]} | `{mods}` | {scope} |")
+    missing = sorted(set(MODELLED) - {a["celex"] for a in acts})
+    if missing:
+        w("")
+        w("Modelled acts outside the scope (not basic, not in force, or not in CELLAR's directory): "
+          + ", ".join(f"{c} ({excluded.get(c, 'not returned by CELLAR')})" for c in missing) + ".")
+    w("")
+    w("Cross-references checked (source acts of `tools/crossref/fetch.py` DOMAINS, not modelled): "
+      + ", ".join(f"{act_number(a['celex'])} ({a['short']})" for a in sorted(acts, key=lambda a: a["celex"])
+                  if a["status"] == "xref") + ".")
+    w("")
+
+    # methodology
+    w("## Methodology")
+    w("")
+    w("* **Source.** CELLAR SPARQL endpoint of the Publications Office, queried on "
+      f"{DATE} (cached under `tools/coverage/data/sparql`).")
+    w("* **In force.** `cdm:resource_legal_in-force` = true, CELEX sector 3, type R (regulations) or "
+      "L (directives). Acts whose end of validity (`cdm:resource_legal_date_end-of-validity`) is "
+      f"before {TODAY} and acts that the reviewed overrides of `tools/crossref/overrides.json` take out "
+      f"of force are excluded ({len(excluded)} acts, listed at the end).")
+    rep = ", ".join(f"{k} {v}" for k, v in sorted(repertoire.items(), key=lambda kv: -kv[1]))
+    w("* **Basic act.** `cdm:resource_legal_repertoire` = `REP`, the Publications Office's own "
+      "classification of the Directory of EU legislation in force: REP marks basic acts, LIE acts "
+      "linked to a basic act (amending acts), CADUC lapsed acts. Of all R and L acts flagged in "
+      f"force: {rep}. As a second filter, REP acts whose title subject starts with \"amending\", "
+      "\"correcting\" or \"repealing\" are treated as pure amending acts and excluded "
+      f"({sum(1 for v in excluded.values() if v.startswith('title'))} acts). Acts that amend "
+      "others and also lay down rules of their own (\"... and amending ...\") stay in.")
+    w("* **Main list.** Acts created by the Council (`cdm:work_created_by_agent` CONSIL), alone or "
+      "with the European Parliament: the legislative acts and the Council's own regulations and "
+      "directives (including its few implementing regulations, e.g. VAT Implementing Regulation "
+      "282/2011 and sanctions lists). Commission acts (implementing, delegated and the older "
+      "Commission regulations and directives) are counted apart: they are mostly technical "
+      "measures (product authorisations, register entries, tariff classifications, trade "
+      "defence) that depend on a basic act, and the CELLAR metadata gives no clean way to pick the "
+      "important ones. They appear in the per-chapter counts, in the TSV and, when modelled, in "
+      "the table above. ECB regulations are also counted apart.")
+    w(f"* **Authors.** `cdm:work_created_by_agent`; when CELLAR gives no EP, Council, Commission or "
+      f"ECB author, the title decides (\"of the European Parliament and of the Council\", \"Council "
+      f"Regulation\", ...): {sum(1 for a in acts if a.get('agents_from_title'))} acts. Acts by the "
+      "Parliament alone (Ombudsman statute) are in the main list.")
+    w("* **Domains.** `cdm:resource_legal_is_about_concept_directory-code` (authority table "
+      "`dir-eu-legal-act`); chapter = first two digits, subchapter = first four. CELLAR does not "
+      "keep the order of the codes, so the primary code is the smallest one; acts in several "
+      "chapters are listed under the primary one, with their other chapters noted.")
+    w("* **Status.** `formalised` and `partial` come from the hand-reviewed table `MODELLED` in "
+      "`tools/coverage/coverage.py`. Rule: *formalised (core provisions)* when the modules cover "
+      "the mechanism the act exists for, across its main operative chapters; *partial (a few "
+      "articles)* when they cover one chapter, one procedure or a handful of articles of a larger "
+      "act. Acts only mentioned in docstrings do not count, and amending acts are covered through "
+      "the act they amend. `cross-references checked`: source act of a domain in "
+      "`tools/crossref/fetch.py` (parsed, read-only) that is not modelled. The script also scans "
+      "the headings of module docstrings and warns about acts named there but missing from "
+      "`MODELLED`.")
+    w("* **Citations.** Distinct works whose `cdm:work_cites_work` points to the act, by sector of "
+      "the citing work (3 legislation, 6 case law). Shown as acts/case law in the chapter files.")
+    w("")
+    w("### Caveats")
+    w("")
+    w("* CELLAR metadata has errors: in-force flags lag behind repeals with deferred effect (see "
+      "`tools/crossref/overrides.json`), some acts lack directory codes or authors, and the REP/LIE "
+      "flag is sometimes wrong (a few REP acts are pure amending acts, caught by the title filter "
+      "only when the title says so). The counts are therefore approximate, to a few per cent.")
+    w("* \"In force\" in CELLAR means not repealed and not expired. It includes acts that are in "
+      "force but not yet applicable, acts whose effects are spent (e.g. one-off financial "
+      "measures), and old acts never formally repealed.")
+    w("* Directives are counted as EU acts, not national transpositions.")
+    w("* Decisions (CELEX type D), Treaty provisions and soft law are out of scope, though the "
+      "repository models some (Council voting under Art. 16(4) TEU, adequacy decisions, the de "
+      "minimis Notice).")
+    w(f"* Groups outside the main list: {len(other)} acts with no Council, Commission or ECB author in CELLAR.")
+    w("* Reference figures: the EUR-Lex statistics pages (https://eur-lex.europa.eu/statistics/) "
+      "count acts adopted, repealed and expired per year, split into basic and amending acts, but "
+      "give no total in force. Consistency checks made instead: the counts by type and author "
+      "match direct COUNT queries on CELLAR; repealed acts (Directive 95/46, 85/374, 2008/48, "
+      "2007/64, Regulation 1371/2007) are out and their successors in; the main list gains "
+      "26 to 90 acts per adoption year since 2018, in line with the 50 to 80 basic legislative "
+      "acts the EU adopts in a typical year.")
+    if warnings:
+        w("")
+        w("### Warnings from the docstring scan")
+        w("")
+        for x in warnings:
+            w(f"* {x}")
+    w("")
+    w("### Excluded acts")
+    w("")
+    w(", ".join(f"{c} ({why})" for c, why in sorted(excluded.items())) + ".")
+    w("")
+    with open(os.path.join(ROOT, "COVERAGE.md"), "w") as f:
+        f.write("\n".join(out))
+
+    # chapter files
+    d = os.path.join(ROOT, "coverage")
+    os.makedirs(d, exist_ok=True)
+    for old in os.listdir(d):
+        if old.endswith(".md"):
+            os.remove(os.path.join(d, old))
+    for ch in chapters:
+        xs = sorted([a for a in main if a["chapter"] == ch], key=lambda a: (a["subchapter"], a["celex"]))
+        cs = [a for a in com if a["chapter"] == ch]
+        title = labels.get(ch, "Unclassified (no directory code)")
+        o = [f"# {ch} {title}", "", f"[Back to COVERAGE.md](../COVERAGE.md). Generated on {DATE}; do not edit by hand.", ""]
+        k = status_counts(xs)
+        o.append(f"{len(xs)} basic acts of the Parliament and Council or of the Council: "
+                 + ", ".join(f"{k[s]} {LABEL[s]}" for s in STATUSES) + f". Commission acts in this chapter: {len(cs)}.")
+        o.append("")
+        o.append("Citations: acts/case law. Other chapters: all chapters of the act's directory codes.")
+        o.append("")
+        cur = None
+        for a in xs:
+            if a["subchapter"] != cur:
+                cur = a["subchapter"]
+                sub = [b for b in xs if b["subchapter"] == cur]
+                o += ["", f"## {cur[:2]}.{cur[2:]} {labels.get(cur, '')}".rstrip() if cur else "## (no subchapter)", "",
+                      f"{len(sub)} acts, {sum(1 for b in sub if b['status'] == 'todo')} to do.", "",
+                      "| CELEX | Act | By | Short title | Chapters | Citations | Status |",
+                      "|---|---|---|---|---|---:|---|"]
+            o.append(act_row(a, ("celex", "act", "by", "title", "chapters", "cit", "status")))
+        if cs:
+            top = sorted(cs, key=lambda a: -(a["cit3"] + a["cit6"]))[:15]
+            o += ["", "## Most cited Commission acts of this chapter", "",
+                  f"The 15 most cited of {len(cs)}; the full list is in `tools/coverage/data/acts.tsv`.", "",
+                  "| CELEX | Act | By | Short title | Chapters | Citations | Status |",
+                  "|---|---|---|---|---|---:|---|"]
+            o += [act_row(a, ("celex", "act", "by", "title", "chapters", "cit", "status")) for a in top]
+        o.append("")
+        with open(os.path.join(d, f"{slug(ch, labels)}.md"), "w") as f:
+            f.write("\n".join(o))
+
+    with open(os.path.join(DATA, "acts.tsv"), "w") as f:
+        f.write("celex\tact\tgroup\tby\tresource_type\tstatus\tprimary_code\tchapter\tcodes\tcited_by_acts\tcited_in_case_law\ttitle\n")
+        for a in sorted(acts, key=lambda a: a["celex"]):
+            f.write("\t".join([a["celex"], act_number(a["celex"]), a["group"], a["by"], ",".join(sorted(a["rt"])),
+                               a["status"], primary_code(a["codes"]), a["chapter"], ",".join(sorted(a["codes"])),
+                               str(a["cit3"]), str(a["cit6"]), a["title"].replace("\t", " ")]) + "\n")
+
+
+def main():
+    t0 = time.time()
+    raw, labels, repertoire = load()
+    ovr = overrides()
+    xref = crossref_domains()
+    excluded, acts = {}, []
+    for c, a in raw.items():
+        # CELLAR often keeps several end-of-validity dates (one per amendment); the latest counts
+        eov = max(a["eov"]) if a["eov"] else "9999-12-31"
+        if eov < TODAY:
+            excluded[c] = f"end of validity {eov}"
+            continue
+        if c in ovr and not ovr[c].get("inForce", True) and ovr[c].get("effective", "") <= TODAY:
+            excluded[c] = "override: not in force"
+            continue
+        if not re.match(r"^3\d{4}[RL]\d{4}$", c):
+            excluded[c] = "CELEX with suffix"
+            continue
+        if AMEND_RE.match(subject(a["title"])):
+            excluded[c] = "title: amending act"
+            continue
+        fill_agents(a)
+        a["group"] = group_of(a)
+        a["by"] = adopter(a)
+        a["short"] = short_title(a["title"]) if a["title"] else "(no English title)"
+        a["chapter"] = chapter_of(a)
+        a["subchapter"] = subchapter_of(a)
+        a["subname"] = labels.get(a["subchapter"], "")
+        a["xref"] = xref.get(c, [])
+        if c in MODELLED:
+            a["status"] = MODELLED[c][0]
+        elif a["xref"]:
+            a["status"] = "xref"
+        else:
+            a["status"] = "todo"
+        acts.append(a)
+    in_scope = {a["celex"] for a in acts}
+    warnings = []
+    for c, files in sorted(heading_acts().items()):
+        if c in in_scope and c not in MODELLED:
+            warnings.append(f"{c} is named in a module heading ({', '.join(sorted(files))}) but is not in MODELLED")
+    for x in warnings:
+        log("WARNING:", x)
+    runtime = (f"Run: {stats['requests']} uncached SPARQL requests, "
+               f"{time.time() - t0:.0f} s (cached reruns take a few seconds).")
+    write(acts, labels, repertoire, excluded, warnings)
+    main_acts = [a for a in acts if a["group"] == "main"]
+    log(f"{len(raw)} REP acts from CELLAR, {len(excluded)} excluded, {len(acts)} in scope, "
+        f"{len(main_acts)} in the main list; {status_counts(main_acts)}")
+    log(runtime)
+
+
+if __name__ == "__main__":
+    main()

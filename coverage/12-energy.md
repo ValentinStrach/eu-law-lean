@@ -1,0 +1,96 @@
+# 12 Energy
+
+[Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
+
+31 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 0 partial (a few articles), 0 cross-references checked, 31 to do. Commission acts in this chapter: 96.
+
+Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
+
+
+## 12.07 Statistics
+
+2 acts, 2 to do.
+
+| CELEX | Act | By | Short title | Chapters | Citations | Status |
+|---|---|---|---|---|---:|---|
+| [32008R1099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1099) | Reg 1099/2008 | EP+C | on energy statistics | 12 | 25/7 | to do |
+| [32016R1952](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1952) | Reg 2016/1952 | EP+C | on European statistics on natural gas and electricity prices and repealing Directive 2008/92/EC | 12 | 1/1 | to do |
+
+## 12.10 General principles and programmes
+
+16 acts, 16 to do.
+
+| CELEX | Act | By | Short title | Chapters | Citations | Status |
+|---|---|---|---|---|---:|---|
+| [31963R0007](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31963R0007) | Reg 7/63 | C | on rules of procedure of the Arbitration Committee provided for in Article 18 of the Treaty establishing... | 12 | 0/0 | to do |
+| [31983R0625](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R0625) | Reg 625/83 | C | establishing specific measures of Community interest relating to energy strategy | 12 | 0/0 | to do |
+| [31984R1890](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1890) | Reg 1890/84 | C | introducing special measures of Community interest relating to energy strategy | 12 | 0/0 | to do |
+| [32000L0084](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0084) | Dir 2000/84 | EP+C | on summer-time arrangements | 12 | 2/2 | to do |
+| [32009L0125](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0125) | Dir 2009/125 | EP+C | establishing a framework for the setting of ecodesign requirements for energy-related products (recast) | 12, 13 | 66/4 | to do |
+| [32011R1227](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1227) | Reg 1227/2011 | EP+C | on wholesale energy market integrity and transparency | 12 | 30/6 | to do |
+| [32017R1369](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1369) | Reg 2017/1369 | EP+C | setting a framework for energy labelling and repealing Directive 2010/30/EU | 12, 13, 15 | 26/12 | to do |
+| [32018R1999](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1999) | Reg 2018/1999 | EP+C | on the Governance of the Energy Union and Climate Action, amending Regulations (EC) No 663/2009 and (EC)... | 12 | 75/13 | to do |
+| [32020R0740](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0740) | Reg 2020/740 | EP+C | on the labelling of tyres with respect to fuel efficiency and other parameters, amending Regulation (EU)... | 12, 15 | 9/2 | to do |
+| [32022R0869](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0869) | Reg 2022/869 | EP+C | on guidelines for trans-European energy infrastructure, amending Regulations (EC) No 715/2009, (EU)... | 12, 13 | 7/1 | to do |
+| [32023L1791](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L1791) | Dir 2023/1791 | EP+C | on energy efficiency and amending Regulation (EU) 2023/955 (recast) | 12 | 39/0 | to do |
+| [32024L1275](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1275) | Dir 2024/1275 | EP+C | on the energy performance of buildings (recast) | 12, 15 | 11/0 | to do |
+| [32024L1788](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1788) | Dir 2024/1788 | EP+C | on common rules for the internal markets for renewable gas, natural gas and hydrogen, amending Directive... | 12 | 14/1 | to do |
+| [32024R1781](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1781) | Reg 2024/1781 | EP+C | establishing a framework for the setting of ecodesign requirements for sustainable products, amending... | 12, 13, 15 | 23/1 | to do |
+| [32024R1787](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1787) | Reg 2024/1787 | EP+C | on the reduction of methane emissions in the energy sector and amending Regulation (EU) 2019/942 | 12, 15 | 7/0 | to do |
+| [32024R1789](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1789) | Reg 2024/1789 | EP+C | on the internal markets for renewable gas, natural gas and hydrogen, amending Regulations (EU) No... | 12 | 4/0 | to do |
+
+## 12.30 Electricity
+
+3 acts, 3 to do.
+
+| CELEX | Act | By | Short title | Chapters | Citations | Status |
+|---|---|---|---|---|---:|---|
+| [32019L0944](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0944) | Dir 2019/944 | EP+C | on common rules for the internal market for electricity and amending Directive 2012/27/EU (recast) | 12 | 36/42 | to do |
+| [32019R0941](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0941) | Reg 2019/941 | EP+C | on risk-preparedness in the electricity sector and repealing Directive 2005/89/EC | 12, 13 | 36/3 | to do |
+| [32019R0943](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0943) | Reg 2019/943 | EP+C | on the internal market for electricity (recast) | 12, 13 | 25/60 | to do |
+
+## 12.40 Nuclear energy
+
+5 acts, 5 to do.
+
+| CELEX | Act | By | Short title | Chapters | Citations | Status |
+|---|---|---|---|---|---:|---|
+| [31993R1493](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R1493) | Reg 1493/93 | C | on shipments of radioactive substances between Member States | 12, 15 | 2/1 | to do |
+| [31999R2587](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999R2587) | Reg 2587/1999 | C | defining the investment projects to be communicated to the Commission in accordance with Article 41 of the... | 12 | 2/1 | to do |
+| [32021R0100](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0100) | Reg 2021/100 | C | establishing a dedicated financial programme for the decommissioning of nuclear facilities and the... | 12, 15 | 1/0 | to do |
+| [32021R0101](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0101) | Reg 2021/101 | C | establishing the nuclear decommissioning assistance programme of the Ignalina nuclear power plant in... | 12, 15 | 0/0 | to do |
+| [32025R1304](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1304) | Reg 2025/1304 | C | establishing the Research and Training Programme of the European Atomic Energy Community for the period... | 12 | 0/0 | to do |
+
+## 12.50 Oil and gas
+
+5 acts, 5 to do.
+
+| CELEX | Act | By | Short title | Chapters | Citations | Status |
+|---|---|---|---|---|---:|---|
+| [31994L0063](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994L0063) | Dir 94/63 | EP+C | on the control of volatile organic compound (VOC) emissions resulting from the storage of petrol and its... | 12, 15 | 3/0 | to do |
+| [31995R2964](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2964) | Reg 2964/95 | C | introducing registration for crude oil imports and deliveries in the Community | 12 | 1/0 | to do |
+| [32009L0119](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0119) | Dir 2009/119 | C | imposing an obligation on Member States to maintain minimum stocks of crude oil and/or petroleum products | 12 | 6/4 | to do |
+| [32009L0126](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0126) | Dir 2009/126 | EP+C | on Stage II petrol vapour recovery during refuelling of motor vehicles at service stations | 12, 15 | 0/0 | to do |
+| [32017R1938](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1938) | Reg 2017/1938 | EP+C | concerning measures to safeguard the security of gas supply and repealing Regulation (EU) No 994/2010 | 12 | 40/4 | to do |
+
+## Most cited Commission acts of this chapter
+
+The 15 most cited of 96; the full list is in `tools/coverage/data/acts.tsv`.
+
+| CELEX | Act | By | Short title | Chapters | Citations | Status |
+|---|---|---|---|---|---:|---|
+| [32015R1222](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1222) | Reg 2015/1222 | COM | establishing a guideline on capacity allocation and congestion management | 12 | 24/45 | to do |
+| [32017R2195](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2195) | Reg 2017/2195 | COM | establishing a guideline on electricity balancing | 12 | 5/38 | to do |
+| [32019R0807](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0807) | Reg 2019/807 | COM del | supplementing Directive (EU) 2018/2001 of the European Parliament and of the Council as regards the... | 12, 15 | 20/4 | to do |
+| [32017R1485](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1485) | Reg 2017/1485 | COM | establishing a guideline on electricity transmission system operation | 12 | 7/14 | to do |
+| [32013R0543](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0543) | Reg 543/2013 | COM | on submission and publication of data in electricity markets and amending Annex I to Regulation (EC)... | 12 | 11/6 | to do |
+| [32022R0996](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0996) | Reg 2022/996 | COM impl | on rules to verify sustainability and greenhouse gas emissions saving criteria and low indirect land-use... | 12, 15 | 13/1 | to do |
+| [32017R0459](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0459) | Reg 2017/459 | COM | establishing a network code on capacity allocation mechanisms in gas transmission systems and repealing... | 12 | 6/6 | to do |
+| [32017R0460](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0460) | Reg 2017/460 | COM | establishing a network code on harmonised transmission tariff structures for gas | 12 | 3/7 | to do |
+| [32015R1095](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1095) | Reg 2015/1095 | COM | implementing Directive 2009/125/EC of the European Parliament and of the Council with regard to ecodesign... | 12, 13 | 9/0 | to do |
+| [32019R2021](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R2021) | Reg 2019/2021 | COM | laying down ecodesign requirements for electronic displays pursuant to Directive 2009/125/EC of the... | 12, 13 | 3/6 | to do |
+| [32016R0631](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0631) | Reg 2016/631 | COM | establishing a network code on requirements for grid connection of generators | 12, 13 | 6/2 | to do |
+| [32016R1719](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1719) | Reg 2016/1719 | COM | establishing a guideline on forward capacity allocation | 12 | 8/0 | to do |
+| [32019R2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R2014) | Reg 2019/2014 | COM del | supplementing Regulation (EU) 2017/1369 of the European Parliament and of the Council with regard to... | 12, 13 | 6/2 | to do |
+| [32014R0312](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0312) | Reg 312/2014 | COM | establishing a Network Code on Gas Balancing of Transmission Networks | 12 | 7/0 | to do |
+| [32019R2017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R2017) | Reg 2019/2017 | COM del | supplementing Regulation (EU) 2017/1369 of the European Parliament and of the Council with regard to... | 12, 13 | 5/2 | to do |
