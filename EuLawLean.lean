@@ -191,3 +191,5 @@ import EuLawLean.Institutions.HistoricalArchives
 import EuLawLean.Institutions.HistoricalArchivesTests
 import EuLawLean.Programmes.Erasmus
 import EuLawLean.Programmes.ErasmusTests
+import EuLawLean.Institutions.OfficialJournal
+import EuLawLean.Institutions.OfficialJournalTests

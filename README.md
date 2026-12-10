@@ -217,6 +217,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `ComitologyTests.lean` | The 2023 glyphosate appeal committee vote (press-reported breakdown, 2026 populations) and what the withdrawn proposal would have changed, stylised votes, time limits |
 | `HistoricalArchives.lean` | Opening of the historical archives, Regulation 354/83 as amended by 1700/2003 and 2015/496: bodies covered, the 30-year rule, the exceptions that survive it (privacy, commercial interests, sensitive documents), Euratom classification, declassification reviews, 15-year transfer, deposit at the European University Institute and cost sharing. Proved: transfer always comes before opening, and the archive rule agrees with Regulation 1049/2001 after 30 years |
 | `HistoricalArchivesTests.lean` | Opening dates (including a 29 February document), review schedules, deposits, access scenarios, contribution splits |
+| `OfficialJournal.lean` | Electronic Official Journal, Regulation 216/2013 as amended by 2018/2056 and 2024/741: which edition is authentic (including disruption and the 2024 transition), signature and seal requirements by date, access on EUR-Lex and removal with notice; entry into force under Art. 297 TFEU (twentieth day and other clauses), Racke, Skoma-Lux and Heinrich; OJ references before and after act-by-act publication (1 October 2023). Proved: entry into force is never before publication; online availability never cures a missing language version |
+| `OfficialJournalTests.lean` | Entry into force of real acts from their OJ references (GDPR, AI Act and others), citation formats, disruption scenarios, removals |
 
 ### Competition: antitrust (`EuLawLean/Competition/`)
 
