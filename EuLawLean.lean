@@ -120,3 +120,10 @@ import EuLawLean.Banking.Waterfall
 import EuLawLean.Banking.Resolution
 import EuLawLean.Banking.Funding
 import EuLawLean.Banking.Tests
+import EuLawLean.Customs.Nomenclature
+import EuLawLean.Customs.GIR
+import EuLawLean.Customs.Duty
+import EuLawLean.Customs.CN2027
+import EuLawLean.Customs.UCC
+import EuLawLean.Customs.LowValue
+import EuLawLean.Customs.Tests
