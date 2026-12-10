@@ -297,3 +297,5 @@ import EuLawLean.Energy.Efficiency
 import EuLawLean.Energy.EfficiencyTests
 import EuLawLean.Energy.Statistics
 import EuLawLean.Energy.StatisticsTests
+import EuLawLean.Energy.Electricity
+import EuLawLean.Energy.ElectricityTests

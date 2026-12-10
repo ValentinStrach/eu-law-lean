@@ -521,6 +521,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `EfficiencyTests.lean` | Stylised Member States, enterprises and buildings |
 | `Statistics.lean` | Energy statistics Regulation 1099/2008 as amended up to 2024/264 (every annual, monthly and short-term deadline by version of the Annexes, hydrogen, data centres and batteries, derogations) and gas and electricity price statistics Regulation 2016/1952 (half-yearly periods, three-month transmission, consumption bands, price levels). Proved: each amendment made the deadlines earlier, never later; every consumption gets exactly one band and bands never decrease |
 | `StatisticsTests.lean` | Deadlines, bands and price levels |
+| `Electricity.lean` | Electricity Directive 2019/944 as amended by 2024/1711 (switching, fixed-price and dynamic contracts, energy sharing, supplier of last resort, disconnections, price crisis declaration, unbundling), Regulation 2019/943 as amended by 2024/1747 (balancing, gate closure, 70 % cross-zonal capacity, bidding zones, two-way contracts for difference from 17 July 2027, capacity mechanisms and the 550 g CO2/kWh limit) and Risk-Preparedness Regulation 2019/941 (crisis scenarios, plans, early warning, assistance). Proved: no price crisis can be declared below 180 EUR/MWh; a unit at or below 550 g is never excluded from capacity mechanisms; a CfD pays back everything above the strike price |
+| `ElectricityTests.lean` | Cases for the three acts |
 
 ### Coverage (`COVERAGE.md`)
 
