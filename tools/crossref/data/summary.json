@@ -1,0 +1,4582 @@
+{
+ "acts": {
+  "12007P/TXT": {
+   "celex": "12007P/TXT",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Charter of Fundamental Rights of the European Union"
+  },
+  "31958R0001": {
+   "celex": "31958R0001",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "EEC Council: Regulation No 1 determining the languages to be used by the European Economic Community"
+  },
+  "31968R0259": {
+   "celex": "31968R0259",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EEC, Euratom, ECSC) No 259/68 of the Council of 29 February 1968 laying down the Staff Regulations of Officials and the Conditions of Employment of Other Servants of the European Communities and instituting special measures temporarily applicable to officials of the Commission"
+  },
+  "31977L0249": {
+   "celex": "31977L0249",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive 77/249/EEC of 22 March 1977 to facilitate the effective exercise by lawyers of freedom to provide services"
+  },
+  "31977L0388": {
+   "celex": "31977L0388",
+   "eov": "2006-12-31",
+   "inForce": false,
+   "repealers": {
+    "32006L0112": true
+   },
+   "title": "Sixth Council Directive 77/388/EEC of 17 May 1977 on the harmonization of the laws of the Member States relating to turnover taxes - Common system of value added tax: uniform basis of assessment"
+  },
+  "31984L0450": {
+   "celex": "31984L0450",
+   "eov": "2007-12-11",
+   "inForce": false,
+   "repealers": {
+    "32006L0114": true
+   },
+   "title": "Council Directive 84/450/EEC of 10 September 1984 relating to the approximation of the laws, regulations and administrative provisions of the Member States concerning misleading advertising"
+  },
+  "31985L0374": {
+   "celex": "31985L0374",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32024L2853": true
+   },
+   "title": "Council Directive 85/374/EEC of 25 July 1985 on the approximation of the laws, regulations and administrative provisions of the Member States concerning liability for defective products"
+  },
+  "31987D0095": {
+   "celex": "31987D0095",
+   "eov": "2012-12-31",
+   "inForce": false,
+   "repealers": {
+    "32012R1025": true
+   },
+   "title": "87/95/EEC: Council Decision of 22 December 1986 on standardization in the field of information technology and telecommunications"
+  },
+  "31987D0373": {
+   "celex": "31987D0373",
+   "eov": "1999-07-17",
+   "inForce": false,
+   "repealers": {
+    "31999D0468": true
+   },
+   "title": "87/373/EEC: Council Decision of 13 July 1987 laying down the procedures for the exercise of implementing powers conferred on the Commission"
+  },
+  "31987L0102": {
+   "celex": "31987L0102",
+   "eov": "2010-06-10",
+   "inForce": false,
+   "repealers": {
+    "32008L0048": true
+   },
+   "title": "Council Directive 87/102/EEC of 22 December 1986 for the approximation of the laws, regulations and administrative provisions of the Member States concerning consumer credit"
+  },
+  "31989L0048": {
+   "celex": "31989L0048",
+   "eov": "2007-10-19",
+   "inForce": false,
+   "repealers": {
+    "32005L0036": true
+   },
+   "title": "Council Directive 89/48/EEC of 21 December 1988 on a general system for the recognition of higher-education diplomas awarded on completion of professional education and training of at least three years' duration"
+  },
+  "31989L0552": {
+   "celex": "31989L0552",
+   "eov": "2010-05-04",
+   "inForce": false,
+   "repealers": {
+    "32010L0013": true
+   },
+   "title": "Council Directive 89/552/EEC of 3 October 1989 on the coordination of certain provisions laid down by Law, Regulation or Administrative Action in Member States concerning the pursuit of television broadcasting activities"
+  },
+  "31990L0314": {
+   "celex": "31990L0314",
+   "eov": "2018-06-30",
+   "inForce": false,
+   "repealers": {
+    "32015L2302": true
+   },
+   "title": "Council Directive 90/314/EEC of 13 June 1990 on package travel, package holidays and package tours"
+  },
+  "31992L0028": {
+   "celex": "31992L0028",
+   "eov": "2001-12-17",
+   "inForce": false,
+   "repealers": {
+    "32001L0083": true
+   },
+   "title": "Council Directive 92/28/EEC of 31 March 1992 on the advertising of medicinal products for human use"
+  },
+  "31992L0059": {
+   "celex": "31992L0059",
+   "eov": "2004-01-14",
+   "inForce": false,
+   "repealers": {
+    "32001L0095": true
+   },
+   "title": "Council Directive 92/59/EEC of 29 June 1992 on general product safety"
+  },
+  "31992R3577": {
+   "celex": "31992R3577",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EEC) No 3577/92 of 7 December 1992 applying the principle of freedom to provide sevices to maritime transport within Member States (maritime cabotage)"
+  },
+  "31993L0013": {
+   "celex": "31993L0013",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive 93/13/EEC of 5 April 1993 on unfair terms in consumer contracts"
+  },
+  "31993L0022": {
+   "celex": "31993L0022",
+   "eov": "2007-10-31",
+   "inForce": false,
+   "repealers": {
+    "31997L0009": true,
+    "32004L0039": true
+   },
+   "title": "Council Directive 93/22/EEC of 10 May 1993 on investment services in the securities field"
+  },
+  "31994L0047": {
+   "celex": "31994L0047",
+   "eov": "2009-02-23",
+   "inForce": false,
+   "repealers": {
+    "32008L0122": true
+   },
+   "title": "Directive 94/47/EC of the European Parliament and the Council of 26 October 1994 on the protection of purchasers in respect of certain aspects of contracts relating to the purchase of the right to use immovable properties on a timeshare basis"
+  },
+  "31995L0046": {
+   "celex": "31995L0046",
+   "eov": "2018-05-24",
+   "inForce": false,
+   "repealers": {
+    "32016R0679": true
+   },
+   "title": "Directive 95/46/EC of the European Parliament and of the Council of 24 October 1995 on the protection of individuals with regard to the processing of personal data and on the free movement of such data"
+  },
+  "31995Y1108(01)": {
+   "celex": "31995Y1108(01)",
+   "eov": "1994-12-20",
+   "inForce": false,
+   "repealers": {},
+   "title": "Modus vivendi of 20 December 1994 between the European Parliament, the Council and the Commission concerning the implementing measures for acts adopted in accordance with the procedure laid down in Article 189b of the EC Treaty"
+  },
+  "31996L0009": {
+   "celex": "31996L0009",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases"
+  },
+  "31996R2185": {
+   "celex": "31996R2185",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (Euratom, EC) No 2185/96 of 11 November 1996 concerning on-the-spot checks and inspections carried out by the Commission in order to protect the European Communities' financial interests against fraud and other irregularities"
+  },
+  "31997L0007": {
+   "celex": "31997L0007",
+   "eov": "2014-06-13",
+   "inForce": false,
+   "repealers": {
+    "32011L0083": true
+   },
+   "title": "Directive 97/7/EC of the European Parliament and of the Council of 20 May 1997 on the protection of consumers in respect of distance contracts - Statement by the Council and the Parliament re Article 6 (1) - Statement by the Commission re Article 3 (1), first indent"
+  },
+  "31997L0013": {
+   "celex": "31997L0013",
+   "eov": "2003-07-24",
+   "inForce": false,
+   "repealers": {
+    "32002L0021": true
+   },
+   "title": "Directive 97/13/EC of the European Parliament and of the Council of 10 April 1997 on a common framework for general authorizations and individual licences in the field of telecommunications services"
+  },
+  "31997L0066": {
+   "celex": "31997L0066",
+   "eov": "2003-10-31",
+   "inForce": false,
+   "repealers": {
+    "32002L0058": true
+   },
+   "title": "Directive 97/66/EC of the European Parliament and of the Council of 15 December 1997 concerning the processing of personal data and the protection of privacy in the telecommunications sector"
+  },
+  "31997L0067": {
+   "celex": "31997L0067",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 97/67/EC of the European Parliament and of the Council of 15 December 1997 on common rules for the development of the internal market of Community postal services and the improvement of quality of service"
+  },
+  "31998L0006": {
+   "celex": "31998L0006",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 98/6/EC of the European Parliament and of the Council of 16 February 1998 on consumer protection in the indication of the prices of products offered to consumers"
+  },
+  "31998L0027": {
+   "celex": "31998L0027",
+   "eov": "2009-12-29",
+   "inForce": false,
+   "repealers": {
+    "32009L0022": true
+   },
+   "title": "Directive 98/27/EC of the European Parliament and of the Council of 19 May 1998 on injunctions for the protection of consumers' interests"
+  },
+  "31998L0034": {
+   "celex": "31998L0034",
+   "eov": "2015-10-06",
+   "inForce": false,
+   "repealers": {
+    "32015L1535": true
+   },
+   "title": "Directive 98/34/EC of the European Parliament and of the Council of 22 June 1998 laying down a procedure for the provision of information in the field of technical standards and regulations"
+  },
+  "31998L0043": {
+   "celex": "31998L0043",
+   "eov": "1998-07-30",
+   "inForce": false,
+   "repealers": {},
+   "title": "Directive 98/43/EC of the European Parliament and of the Council of 6 July 1998 on the approximation of the laws, regulations and administrative provisions of the Member States relating to the advertising and sponsorship of tobacco products"
+  },
+  "31998L0084": {
+   "celex": "31998L0084",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 98/84/EC of the European Parliament and of the Council of 20 November 1998 on the legal protection of services based on, or consisting of, conditional access"
+  },
+  "31999D0468": {
+   "celex": "31999D0468",
+   "eov": "2011-02-28",
+   "inForce": false,
+   "repealers": {
+    "32011R0182": true
+   },
+   "title": "1999/468/EC: Council Decision of 28 June 1999 laying down the procedures for the exercise of implementing powers conferred on the Commission"
+  },
+  "31999H0519": {
+   "celex": "31999H0519",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "1999/519/EC: Council Recommendation of 12 July 1999 on the limitation of exposure of the general public to electromagnetic fields (0 Hz to 300 GHz)"
+  },
+  "31999L0005": {
+   "celex": "31999L0005",
+   "eov": "2016-06-12",
+   "inForce": false,
+   "repealers": {
+    "32014L0053": true
+   },
+   "title": "Directive 1999/5/EC of the European Parliament and of the Council of 9 March 1999 on radio equipment and telecommunications terminal equipment and the mutual recognition of their conformity"
+  },
+  "31999L0044": {
+   "celex": "31999L0044",
+   "eov": "2021-12-31",
+   "inForce": false,
+   "repealers": {
+    "32019L0771": true
+   },
+   "title": "Directive 1999/44/EC of the European Parliament and of the Council of 25 May 1999 on certain aspects of the sale of consumer goods and associated guarantees"
+  },
+  "31999L0093": {
+   "celex": "31999L0093",
+   "eov": "2016-06-30",
+   "inForce": false,
+   "repealers": {
+    "32014R0910": true
+   },
+   "title": "Directive 1999/93/EC of the European Parliament and of the Council of 13 December 1999 on a Community framework for electronic signatures"
+  },
+  "31999Q0531": {
+   "celex": "31999Q0531",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Interinstitutional Agreement of 25 May 1999 between the European Parliament, the Council of the European Union and the Commission of the European Communities concerning internal investigations by the European Anti-fraud Office (OLAF)"
+  },
+  "31999Y0128(01)": {
+   "celex": "31999Y0128(01)",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Resolution of 19 January 1999 on the Consumer Dimension of the Information Society"
+  },
+  "32000L0031": {
+   "celex": "32000L0031",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32009L0022": false
+   },
+   "title": "Directive 2000/31/EC of the European Parliament and of the Council of 8 June 2000 on certain legal aspects of information society services, in particular electronic commerce, in the Internal Market ('Directive on electronic commerce')"
+  },
+  "32000X1218(01)": {
+   "celex": "32000X1218(01)",
+   "eov": "2009-11-30",
+   "inForce": false,
+   "repealers": {
+    "12007P/TXT": true
+   },
+   "title": "Charter of fundamental rights of the European Union"
+  },
+  "32001L0029": {
+   "celex": "32001L0029",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32006L0115": false,
+    "32006L0116": false
+   },
+   "title": "Directive 2001/29/EC of the European Parliament and of the Council of 22 May 2001 on the harmonisation of certain aspects of copyright and related rights in the information society"
+  },
+  "32001L0083": {
+   "celex": "32001L0083",
+   "eov": "2028-12-23",
+   "inForce": true,
+   "repealers": {
+    "32026L2649": true
+   },
+   "title": "Directive 2001/83/EC of the European Parliament and of the Council of 6 November 2001 on the Community code relating to medicinal products for human use"
+  },
+  "32001L0095": {
+   "celex": "32001L0095",
+   "eov": "2024-12-12",
+   "inForce": false,
+   "repealers": {
+    "32023R0988": true
+   },
+   "title": "Directive 2001/95/EC of the European Parliament and of the Council of 3 December 2001 on general product safety (Text with EEA relevance)"
+  },
+  "32001R0045": {
+   "celex": "32001R0045",
+   "eov": "2018-12-10",
+   "inForce": false,
+   "repealers": {
+    "32018R1725": true
+   },
+   "title": "Regulation (EC) No 45/2001 of the European Parliament and of the Council of 18 December 2000 on the protection of individuals with regard to the processing of personal data by the Community institutions and bodies and on the free movement of such data"
+  },
+  "32001R1049": {
+   "celex": "32001R1049",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 1049/2001 of the European Parliament and of the Council of 30 May 2001 regarding public access to European Parliament, Council and Commission documents"
+  },
+  "32002D0622": {
+   "celex": "32002D0622",
+   "eov": "2019-07-01",
+   "inForce": false,
+   "repealers": {
+    "32019D0612(01)": true
+   },
+   "title": "2002/622/EC: Commission Decision of 26 July 2002 establishing a Radio Spectrum Policy Group (Text with EEA relevance)"
+  },
+  "32002D0676": {
+   "celex": "32002D0676",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Decision No 676/2002/EC of the European Parliament and of the Council of 7 March 2002 on a regulatory framework for radio spectrum policy in the European Community (Radio Spectrum Decision)"
+  },
+  "32002D1247": {
+   "celex": "32002D1247",
+   "eov": "2018-12-10",
+   "inForce": false,
+   "repealers": {
+    "32018R1725": true
+   },
+   "title": "Decision No 1247/2002/EC of the European Parliament, of the Council and of the Commission of 1 July 2002 on the regulations and general conditions governing the performance of the European Data-protection Supervisor's duties"
+  },
+  "32002F0584": {
+   "celex": "32002F0584",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "2002/584/JHA: Council Framework Decision of 13 June 2002 on the European arrest warrant and the surrender procedures between Member States - Statements made by certain Member States on the adoption of the Framework Decision"
+  },
+  "32002L0014": {
+   "celex": "32002L0014",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2002/14/EC of the European Parliament and of the Council of 11 March 2002 establishing a general framework for informing and consulting employees in the European Community - Joint declaration of the European Parliament, the Council and the Commission on employee representation"
+  },
+  "32002L0019": {
+   "celex": "32002L0019",
+   "eov": "2020-12-20",
+   "inForce": false,
+   "repealers": {
+    "32018L1972": true
+   },
+   "title": "Directive 2002/19/EC of the European Parliament and of the Council of 7 March 2002 on access to, and interconnection of, electronic communications networks and associated facilities (Access Directive)"
+  },
+  "32002L0020": {
+   "celex": "32002L0020",
+   "eov": "2020-12-20",
+   "inForce": false,
+   "repealers": {
+    "32018L1972": true
+   },
+   "title": "Directive 2002/20/EC of the European Parliament and of the Council of 7 March 2002 on the authorisation of electronic communications networks and services (Authorisation Directive)"
+  },
+  "32002L0021": {
+   "celex": "32002L0021",
+   "eov": "2020-12-20",
+   "inForce": false,
+   "repealers": {
+    "32018L1972": true
+   },
+   "title": "Directive 2002/21/EC of the European Parliament and of the Council of 7 March 2002 on a common regulatory framework for electronic communications networks and services (Framework Directive)"
+  },
+  "32002L0022": {
+   "celex": "32002L0022",
+   "eov": "2020-12-20",
+   "inForce": false,
+   "repealers": {
+    "32018L1972": true
+   },
+   "title": "Directive 2002/22/EC of the European Parliament and of the Council of 7 March 2002 on universal service and users' rights relating to electronic communications networks and services (Universal Service Directive)"
+  },
+  "32002L0058": {
+   "celex": "32002L0058",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2002/58/EC of the European Parliament and of the Council of 12 July 2002 concerning the processing of personal data and the protection of privacy in the electronic communications sector (Directive on privacy and electronic communications)"
+  },
+  "32002L0077": {
+   "celex": "32002L0077",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Directive 2002/77/EC of 16 September 2002 on competition in the markets for electronic communications networks and services (Text with EEA relevance)"
+  },
+  "32002Q0328": {
+   "celex": "32002Q0328",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Interinstitutional Agreement of 28 November 2001 on a more structured use of the recasting technique for legal acts"
+  },
+  "32003H0361": {
+   "celex": "32003H0361",
+   "eov": "",
+   "inForce": false,
+   "repealers": {},
+   "title": "Commission Recommendation of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises (Text with EEA relevance) (notified under document number C(2003) 1422)"
+  },
+  "32003L0004": {
+   "celex": "32003L0004",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2003/4/EC of the European Parliament and of the Council of 28 January 2003 on public access to environmental information and repealing Council Directive 90/313/EEC"
+  },
+  "32003L0098": {
+   "celex": "32003L0098",
+   "eov": "2021-07-16",
+   "inForce": false,
+   "repealers": {
+    "32019L1024": true
+   },
+   "title": "Directive 2003/98/EC of the European Parliament and of the Council of 17 November 2003 on the re-use of public sector information"
+  },
+  "32003R0001": {
+   "celex": "32003R0001",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EC) No 1/2003 of 16 December 2002 on the implementation of the rules on competition laid down in Articles 81 and 82 of the Treaty (Text with EEA relevance)"
+  },
+  "32003R1882": {
+   "celex": "32003R1882",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32000L0076": false,
+    "32001L0095": false,
+    "32001L0112": false,
+    "32002L0083": false,
+    "32002R0417": false,
+    "32003R1567": false,
+    "32003R1568": false,
+    "32004D0280": false,
+    "32004L0009": false,
+    "32004R0273": false,
+    "32004R0552": false,
+    "32004R0683": false,
+    "32004R0852": false,
+    "32004R0882": false,
+    "32004R1935": false,
+    "32004R2240": false,
+    "32005L0036": false,
+    "32006L0012": false,
+    "32006L0126": false,
+    "32006R1638": false,
+    "32006R1717": false,
+    "32006R1905": false,
+    "32006R1907": false,
+    "32006R1921": false,
+    "32008L0050": false,
+    "32008L0057": false,
+    "32008R0110": false,
+    "32008R0177": false,
+    "32008R0450": false,
+    "32008R0451": false,
+    "32008R0762": false,
+    "32008R1008": false,
+    "32008R1101": true,
+    "32008R1165": false,
+    "32008R1272": false,
+    "32008R1333": false,
+    "32008R1334": false,
+    "32009R0217": true,
+    "32009R0223": false,
+    "32009R0471": false,
+    "32009R0543": false,
+    "32009R0767": false,
+    "32010L0030": false,
+    "32010L0075": false,
+    "32011R1169": false,
+    "32012R0528": true,
+    "32015R2283": false,
+    "32016L0802": false,
+    "32016R0425": false,
+    "32016R0679": false,
+    "32016R0792": false,
+    "32017L2397": false,
+    "32017R0745": false,
+    "32018D0853": false,
+    "32019R0516": false,
+    "32019R2152": false,
+    "32022R2379": false,
+    "32025R0040": false,
+    "32025R0941": false
+   },
+   "title": "Regulation (EC) No 1882/2003 of the European Parliament and of the Council of 29 September 2003 adapting to Council Decision 1999/468/EC the provisions relating to committees which assist the Commission in the exercise of its implementing powers laid down in instruments subject to the procedure referred to in Article 251 of the EC Treaty"
+  },
+  "32004L0039": {
+   "celex": "32004L0039",
+   "eov": "2018-01-02",
+   "inForce": false,
+   "repealers": {
+    "32014L0065": true
+   },
+   "title": "Directive 2004/39/EC of the European Parliament and of the Council of 21 April 2004 on markets in financial instruments amending Council Directives 85/611/EEC and\u00a093/6/EEC and Directive\u00a02000/12/EC of the European Parliament and of the Council and repealing Council Directive 93/22/EEC"
+  },
+  "32004L0048": {
+   "celex": "32004L0048",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2004/48/EC of the European Parliament and of the Council of  of 29 April 2004 on the enforcement of intellectual property rights (Text with EEA relevance)"
+  },
+  "32004R0139": {
+   "celex": "32004R0139",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EC) No 139/2004 of 20 January 2004 on the control of concentrations between undertakings (the EC Merger Regulation) (Text with EEA relevance)"
+  },
+  "32004R0460": {
+   "celex": "32004R0460",
+   "eov": "2013-06-18",
+   "inForce": false,
+   "repealers": {
+    "32013R0526": true
+   },
+   "title": "Regulation (EC) No 460/2004 of the European Parliament and of the Council of 10 March 2004 establishing the European Network and Information Security Agency (Text with EEA relevance)"
+  },
+  "32005E0069": {
+   "celex": "32005E0069",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Common Position 2005/69/JHA of 24 January 2005 on exchanging certain data with Interpol"
+  },
+  "32005H0698": {
+   "celex": "32005H0698",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Recommendation of 19 September 2005 on accounting separation and cost accounting systems under the regulatory framework for electronic communications   (Text with EEA relevance)"
+  },
+  "32005L0029": {
+   "celex": "32005L0029",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32006L0114": false,
+    "32009L0022": false,
+    "32011L0083": false,
+    "32017R2394": false,
+    "32023L2673": false
+   },
+   "title": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council (\u2018Unfair Commercial Practices Directive\u2019)   (Text with EEA relevance)"
+  },
+  "32005L0036": {
+   "celex": "32005L0036",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2005/36/EC of the European Parliament and of the Council of 7 September 2005 on the recognition of professional qualifications   (Text with EEA relevance)"
+  },
+  "32006L0042": {
+   "celex": "32006L0042",
+   "eov": "2027-01-19",
+   "inForce": true,
+   "repealers": {
+    "32023R1230": true
+   },
+   "title": "Directive 2006/42/EC of the European Parliament and of the Council of  17 May 2006  on machinery, and amending Directive 95/16/EC (recast)   (Text with EEA relevance)"
+  },
+  "32006L0112": {
+   "celex": "32006L0112",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive 2006/112/EC of 28\u00a0November 2006 on the common system of value added tax"
+  },
+  "32006L0114": {
+   "celex": "32006L0114",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2006/114/EC of the European Parliament and of the Council of 12 December 2006 concerning misleading and comparative advertising (codified version)   (Text with EEA relevance)"
+  },
+  "32006L0123": {
+   "celex": "32006L0123",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32009L0022": false
+   },
+   "title": "Directive 2006/123/EC of the European Parliament and of the Council of 12\u00a0December\u00a02006 on services in the internal market"
+  },
+  "32007D0533": {
+   "celex": "32007D0533",
+   "eov": "2023-03-06",
+   "inForce": false,
+   "repealers": {
+    "32018R1862": true
+   },
+   "title": "Council Decision 2007/533/JHA of 12\u00a0June 2007 on the establishment, operation and use of the second generation Schengen Information System (SIS II)"
+  },
+  "32007L0002": {
+   "celex": "32007L0002",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2007/2/EC of the European Parliament and of the Council of 14\u00a0March 2007 establishing an Infrastructure for Spatial Information in the European Community (INSPIRE)"
+  },
+  "32007R0717": {
+   "celex": "32007R0717",
+   "eov": "2012-06-30",
+   "inForce": false,
+   "repealers": {
+    "32012R0531": true,
+    "32018L1972": true
+   },
+   "title": "Regulation (EC) No 717/2007 of the European Parliament and of the Council of 27 June 2007 on roaming on public mobile telephone networks within the Community and amending Directive 2002/21/EC (Text with EEA relevance)"
+  },
+  "32007R1370": {
+   "celex": "32007R1370",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 1370/2007 of the European Parliament and of the Council of 23\u00a0October 2007 on public passenger transport services by rail and by road and repealing Council Regulations (EEC) Nos\u00a01191/69 and\u00a01107/70"
+  },
+  "32008D0615": {
+   "celex": "32008D0615",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Decision 2008/615/JHA of 23\u00a0June 2008 on the stepping up of cross-border cooperation, particularly in combating terrorism and cross-border crime"
+  },
+  "32008D0768": {
+   "celex": "32008D0768",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Decision No 768/2008/EC of the European Parliament and of the Council of 9 July 2008 on a common framework for the marketing of products, and repealing Council Decision 93/465/EEC (Text with EEA relevance)"
+  },
+  "32008F0977": {
+   "celex": "32008F0977",
+   "eov": "2018-05-05",
+   "inForce": false,
+   "repealers": {
+    "32016L0680": true
+   },
+   "title": "Council Framework Decision 2008/977/JHA of 27\u00a0November 2008 on the protection of personal data processed in the framework of police and judicial cooperation in criminal matters"
+  },
+  "32008L0048": {
+   "celex": "32008L0048",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32023L2225": true
+   },
+   "title": "Directive 2008/48/EC of the European Parliament and of the Council of 23\u00a0April 2008 on credit agreements for consumers and repealing Council Directive 87/102/EEC"
+  },
+  "32008L0052": {
+   "celex": "32008L0052",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2008/52/EC of the European Parliament and of the Council of 21 May 2008 on certain aspects of mediation in civil and commercial matters"
+  },
+  "32008L0063": {
+   "celex": "32008L0063",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Directive 2008/63/EC of 20 June 2008 on competition in the markets in telecommunications terminal equipment (Codified version) (Text with EEA relevance)"
+  },
+  "32008L0114": {
+   "celex": "32008L0114",
+   "eov": "2024-10-17",
+   "inForce": false,
+   "repealers": {
+    "32022L2557": true
+   },
+   "title": "Council Directive 2008/114/EC of 8 December 2008 on the identification and designation of European critical infrastructures and the assessment of the need to improve their protection (Text with EEA relevance)"
+  },
+  "32008L0122": {
+   "celex": "32008L0122",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2008/122/EC of the European Parliament and of the Council of 14 January 2009 on the protection of consumers in respect of certain aspects of timeshare, long-term holiday product, resale and exchange contracts (Text with EEA relevance)"
+  },
+  "32008R0300": {
+   "celex": "32008R0300",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 300/2008 of the European Parliament and of the Council of 11 March 2008 on common rules in the field of civil aviation security and repealing Regulation (EC) No 2320/2002 (Text with EEA relevance)"
+  },
+  "32008R0593": {
+   "celex": "32008R0593",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No\u00a0593/2008 of the European Parliament and of the Council of 17\u00a0June 2008 on the law applicable to contractual obligations (Rome I)"
+  },
+  "32008R0765": {
+   "celex": "32008R0765",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32023R0988": false
+   },
+   "title": "Regulation (EC) No 765/2008 of the European Parliament and of the Council of 9 July 2008 setting out the requirements for accreditation and market surveillance relating to the marketing of products and repealing Regulation (EEC) No 339/93 (Text with EEA relevance)"
+  },
+  "32008R1007": {
+   "celex": "32008R1007",
+   "eov": "2013-06-18",
+   "inForce": false,
+   "repealers": {
+    "32013R0526": true
+   },
+   "title": "Regulation (EC) No 1007/2008 of the European Parliament and of the Council of 24 September 2008 amending Regulation (EC) No 460/2004 establishing the European Network and Information Security Agency as regards its duration (Text with EEA relevance)"
+  },
+  "32008R1008": {
+   "celex": "32008R1008",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 1008/2008 of the European Parliament and of the Council of 24 September 2008 on common rules for the operation of air services in the Community (Recast) (Text with EEA relevance)"
+  },
+  "32008R1137": {
+   "celex": "32008R1137",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32000L0060": false,
+    "32006L0007": false,
+    "32006R1907": false,
+    "32008R1272": false,
+    "32010L0030": false,
+    "32010L0031": false,
+    "32010L0035": false,
+    "32010L0065": false,
+    "32010L0075": false,
+    "32011R1169": false,
+    "32017L2397": false,
+    "32019L0883": false,
+    "32019R0517": false,
+    "32019R1700": false,
+    "32019R2152": false,
+    "32023R0734": false
+   },
+   "title": "Regulation (EC) No 1137/2008 of the European Parliament and of the Council of 22\u00a0October 2008 adapting a number of instruments subject to the procedure laid down in Article\u00a0251 of the Treaty to Council Decision 1999/468/EC, with regard to the regulatory procedure with scrutiny \u2014 Adaptation to the regulatory procedure with scrutiny \u2014 Part One"
+  },
+  "32008R1338": {
+   "celex": "32008R1338",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 1338/2008 of the European Parliament and of the Council of 16 December 2008 on Community statistics on public health and health and safety at work (Text with EEA relevance)"
+  },
+  "32009D0767": {
+   "celex": "32009D0767",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "2009/767/EC: Commission Decision of 16 October 2009 setting out measures facilitating the use of procedures by electronic means through the points of single contact under Directive 2006/123/EC of the European Parliament and of the Council on services in the internal market (notified under document C(2009) 7806) (Text with EEA relevance)"
+  },
+  "32009D0917": {
+   "celex": "32009D0917",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Decision 2009/917/JHA of 30\u00a0November 2009 on the use of information technology for customs purposes"
+  },
+  "32009L0022": {
+   "celex": "32009L0022",
+   "eov": "2023-06-24",
+   "inForce": false,
+   "repealers": {
+    "32020L1828": true
+   },
+   "title": "Directive 2009/22/EC of the European Parliament and of the Council of 23\u00a0April 2009 on injunctions for the protection of consumers' interests (Codified version) Text with EEA relevance"
+  },
+  "32009L0081": {
+   "celex": "32009L0081",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2009/81/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of procedures for the award of certain works contracts, supply contracts and service contracts by contracting authorities or entities in the fields of defence and security, and amending Directives 2004/17/EC and 2004/18/EC (Text with EEA relevance)"
+  },
+  "32009L0136": {
+   "celex": "32009L0136",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32017R2394": false,
+    "32018L1972": true
+   },
+   "title": "Directive 2009/136/EC of the European Parliament and of the Council of 25 November 2009 amending Directive 2002/22/EC on universal service and users\u2019 rights relating to electronic communications networks and services, Directive 2002/58/EC concerning the processing of personal data and the protection of privacy in the electronic communications sector and Regulation (EC) No 2006/2004 on cooperation between national authorities responsible for the enforcement of consumer protection laws (Text with EEA relevance)"
+  },
+  "32009L0138": {
+   "celex": "32009L0138",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32016L2341": false
+   },
+   "title": "Directive 2009/138/EC of the European Parliament and of the Council of 25 November 2009 on the taking-up and pursuit of the business of Insurance and Reinsurance (Solvency II) (recast) (Text with EEA relevance)"
+  },
+  "32009L0140": {
+   "celex": "32009L0140",
+   "eov": "2020-12-20",
+   "inForce": false,
+   "repealers": {
+    "32018L1972": true
+   },
+   "title": "Directive 2009/140/EC of the European Parliament and of the Council of 25 November 2009 amending Directives 2002/21/EC on a common regulatory framework for electronic communications networks and services, 2002/19/EC on access to, and interconnection of, electronic communications networks and associated facilities, and 2002/20/EC on the authorisation of electronic communications networks and services (Text with EEA relevance)"
+  },
+  "32009R0223": {
+   "celex": "32009R0223",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 223/2009 of the European Parliament and of the Council of 11\u00a0March 2009 on European statistics and repealing Regulation (EC, Euratom) No\u00a01101/2008 of the European Parliament and of the Council on the transmission of data subject to statistical confidentiality to the Statistical Office of the European Communities, Council Regulation (EC) No\u00a0322/97 on Community Statistics, and Council Decision 89/382/EEC, Euratom establishing a Committee on the Statistical Programmes of the European Communities (Text with relevance for the EEA and for Switzerland)"
+  },
+  "32009R0544": {
+   "celex": "32009R0544",
+   "eov": "2020-12-20",
+   "inForce": false,
+   "repealers": {
+    "32018L1972": true
+   },
+   "title": "Regulation (EC) No 544/2009 of the European Parliament and of the Council of 18 June 2009 amending Regulation (EC) No 717/2007 on roaming on public mobile telephone networks within the Community and Directive 2002/21/EC on a common regulatory framework for electronic communications networks and services (Text with EEA relevance )"
+  },
+  "32009R0810": {
+   "celex": "32009R0810",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32016R0399": false
+   },
+   "title": "Regulation (EC) No\u00a0810/2009 of the European Parliament and of the Council of 13\u00a0July 2009 establishing a Community Code on Visas (Visa Code)"
+  },
+  "32009R1211": {
+   "celex": "32009R1211",
+   "eov": "2018-12-19",
+   "inForce": false,
+   "repealers": {
+    "32018R1971": true
+   },
+   "title": "Regulation (EC) No 1211/2009 of the European Parliament and of the Council of 25 November 2009 establishing the Body of European Regulators for Electronic Communications (BEREC) and the Office (Text with EEA relevance)"
+  },
+  "32010D0048": {
+   "celex": "32010D0048",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Decision of 26\u00a0November 2009 concerning the conclusion, by the European Community, of the United Nations Convention on the Rights of Persons with Disabilities"
+  },
+  "32010L0013": {
+   "celex": "32010L0013",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2010/13/EU of the European Parliament and of the Council of 10 March 2010 on the coordination of certain provisions laid down by law, regulation or administrative action in Member States concerning the provision of audiovisual media services (Audiovisual Media Services Directive) (Codified version) (Text with EEA relevance)"
+  },
+  "32010L0040": {
+   "celex": "32010L0040",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2010/40/EU of the European Parliament and of the Council of 7\u00a0July 2010 on the framework for the deployment of Intelligent Transport Systems in the field of road transport and for interfaces with other modes of transport  Text with EEA relevance"
+  },
+  "32011D0130": {
+   "celex": "32011D0130",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "2011/130/EU: Commission Decision of 25\u00a0February 2011 establishing minimum requirements for the cross-border processing of documents signed electronically by competent authorities under Directive 2006/123/EC of the European Parliament and of the Council on services in the internal market (notified under document C(2011) 1081)  Text with EEA relevance"
+  },
+  "32011L0024": {
+   "celex": "32011L0024",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2011/24/EU of the European Parliament and of the Council of 9\u00a0March 2011 on the application of patients\u2019 rights in cross-border healthcare"
+  },
+  "32011L0036": {
+   "celex": "32011L0036",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2011/36/EU of the European Parliament and of the Council of 5\u00a0April 2011 on preventing and combating trafficking in human beings and protecting its victims, and replacing Council Framework Decision 2002/629/JHA"
+  },
+  "32011L0083": {
+   "celex": "32011L0083",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32019L0771": false
+   },
+   "title": "Directive 2011/83/EU of the European Parliament and of the Council of 25\u00a0October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council Text with EEA relevance"
+  },
+  "32011L0093": {
+   "celex": "32011L0093",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2011/93/EU of the European Parliament and of the Council of 13\u00a0December 2011 on combating the sexual abuse and sexual exploitation of children and child pornography, and replacing Council Framework Decision 2004/68/JHA"
+  },
+  "32011R0182": {
+   "celex": "32011R0182",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No 182/2011 of the European Parliament and of the Council of 16 February 2011 laying down the rules and general principles concerning mechanisms for control by Member States of the Commission\u2019s exercise of implementing powers"
+  },
+  "32011R0580": {
+   "celex": "32011R0580",
+   "eov": "2013-06-18",
+   "inForce": false,
+   "repealers": {
+    "32013R0526": true
+   },
+   "title": "Regulation (EU) No\u00a0580/2011 of the European Parliament and of the Council of 8\u00a0June 2011 amending Regulation (EC) No\u00a0460/2004 establishing the European Network and Information Security Agency as regards its duration  Text with EEA relevance"
+  },
+  "32012D0243": {
+   "celex": "32012D0243",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32018L1972": true
+   },
+   "title": "Decision No\u00a0243/2012/EU of the European Parliament and of the Council of 14\u00a0March 2012 establishing a multiannual radio spectrum policy programme  Text with EEA relevance"
+  },
+  "32012L0019": {
+   "celex": "32012L0019",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2012/19/EU of the European Parliament and of the Council of 4\u00a0July 2012 on waste electrical and electronic equipment (WEEE) (recast)  Text with EEA relevance"
+  },
+  "32012R0531": {
+   "celex": "32012R0531",
+   "eov": "2022-06-30",
+   "inForce": false,
+   "repealers": {
+    "32022R0612": true
+   },
+   "title": "Regulation (EU) No\u00a0531/2012 of the European Parliament and of the Council of 13\u00a0June 2012 on roaming on public mobile communications networks within the Union (recast)  Text with EEA relevance"
+  },
+  "32012R1025": {
+   "celex": "32012R1025",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No\u00a01025/2012 of the European Parliament and of the Council of 25\u00a0October 2012 on European standardisation, amending Council Directives 89/686/EEC and 93/15/EEC and Directives 94/9/EC, 94/25/EC, 95/16/EC, 97/23/EC, 98/34/EC, 2004/22/EC, 2007/23/EC, 2009/23/EC and 2009/105/EC of the European Parliament and of the Council and repealing Council Decision 87/95/EEC and Decision No\u00a01673/2006/EC of the European Parliament and of the Council  Text with EEA relevance"
+  },
+  "32012R1215": {
+   "celex": "32012R1215",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No\u00a01215/2012 of the European Parliament and of the Council of 12\u00a0December 2012 on jurisdiction and the recognition and enforcement of judgments in civil and commercial matters (recast)"
+  },
+  "32013D0488": {
+   "celex": "32013D0488",
+   "eov": "2027-06-22",
+   "inForce": true,
+   "repealers": {
+    "32026D0569": true
+   },
+   "title": "2013/488/EU: Council Decision of 23\u00a0September 2013 on the security rules for protecting EU classified information"
+  },
+  "32013D1313": {
+   "celex": "32013D1313",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Decision No\u00a01313/2013/EU of the European Parliament and of the Council of 17\u00a0December 2013 on a Union Civil Protection Mechanism  Text with EEA relevance"
+  },
+  "32013H0466": {
+   "celex": "32013H0466",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "2013/466/EU: Commission Recommendation of 11\u00a0September 2013 on consistent non-discrimination obligations and costing methodologies to promote competition and enhance the broadband investment environment"
+  },
+  "32013L0011": {
+   "celex": "32013L0011",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32017R2394": false
+   },
+   "title": "Directive 2013/11/EU of the European Parliament and of the Council of 21\u00a0May 2013 on alternative dispute resolution for consumer disputes and amending Regulation (EC) No\u00a02006/2004 and Directive 2009/22/EC (Directive on consumer ADR)"
+  },
+  "32013L0032": {
+   "celex": "32013L0032",
+   "eov": "2026-06-11",
+   "inForce": false,
+   "repealers": {
+    "32024R1348": true
+   },
+   "title": "Directive 2013/32/EU of the European Parliament and of the Council of 26\u00a0June 2013 on common procedures for granting and withdrawing international protection (recast)"
+  },
+  "32013L0036": {
+   "celex": "32013L0036",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2013/36/EU of the European Parliament and of the Council of 26\u00a0June 2013 on access to the activity of credit institutions and the prudential supervision of credit institutions and investment firms, amending Directive 2002/87/EC and repealing Directives 2006/48/EC and 2006/49/EC  Text with EEA relevance"
+  },
+  "32013L0037": {
+   "celex": "32013L0037",
+   "eov": "2021-07-16",
+   "inForce": false,
+   "repealers": {
+    "32019L1024": true
+   },
+   "title": "Directive 2013/37/EU of the European Parliament and of the Council of 26\u00a0June 2013 amending Directive 2003/98/EC on the re-use of public sector information  Text with EEA relevance"
+  },
+  "32013L0040": {
+   "celex": "32013L0040",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2013/40/EU of the European Parliament and of the Council of 12\u00a0August 2013 on attacks against information systems and replacing Council Framework Decision 2005/222/JHA"
+  },
+  "32013R0167": {
+   "celex": "32013R0167",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32023R1230": false
+   },
+   "title": "Regulation (EU) No\u00a0167/2013 of the European Parliament and of the Council of 5\u00a0February 2013 on the approval and market surveillance of agricultural and forestry vehicles  Text with EEA relevance"
+  },
+  "32013R0168": {
+   "celex": "32013R0168",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No\u00a0168/2013 of the European Parliament and of the Council of 15\u00a0January 2013 on the approval and market surveillance of two- or three-wheel vehicles and quadricycles  Text with EEA relevance"
+  },
+  "32013R0305": {
+   "celex": "32013R0305",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Delegated Regulation (EU) No\u00a0305/2013 of 26\u00a0November 2012 supplementing Directive 2010/40/EU of the European Parliament and of the Council with regard to the harmonised provision for an interoperable EU-wide eCall  Text with EEA relevance"
+  },
+  "32013R0526": {
+   "celex": "32013R0526",
+   "eov": "2019-06-26",
+   "inForce": false,
+   "repealers": {
+    "32019R0881": true
+   },
+   "title": "Regulation (EU) No\u00a0526/2013 of the European Parliament and of the Council of 21\u00a0May 2013 concerning the European Union Agency for Network and Information Security (ENISA) and repealing Regulation (EC) No\u00a0460/2004 Text with EEA relevance"
+  },
+  "32013R0557": {
+   "celex": "32013R0557",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Regulation (EU) No\u00a0557/2013 of 17\u00a0June 2013 implementing Regulation (EC) No\u00a0223/2009 of the European Parliament and of the Council on European Statistics as regards access to confidential data for scientific purposes and repealing Commission Regulation (EC) No\u00a0831/2002  Text with EEA relevance"
+  },
+  "32013R0575": {
+   "celex": "32013R0575",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No\u00a0575/2013 of the European Parliament and of the Council of 26\u00a0June 2013 on prudential requirements for credit institutions and investment firms and amending Regulation (EU) No\u00a0648/2012  Text with EEA relevance"
+  },
+  "32013R0883": {
+   "celex": "32013R0883",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU, Euratom) No\u00a0883/2013 of the European Parliament and of the Council of 11\u00a0September 2013 concerning investigations conducted by the European Anti-Fraud Office (OLAF) and repealing Regulation (EC) No\u00a01073/1999 of the European Parliament and of the Council and Council Regulation (Euratom) No\u00a01074/1999"
+  },
+  "32013R1024": {
+   "celex": "32013R1024",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EU) No\u00a01024/2013 of 15\u00a0October 2013 conferring specific tasks on the European Central Bank concerning policies relating to the prudential supervision of credit institutions"
+  },
+  "32013R1271": {
+   "celex": "32013R1271",
+   "eov": "2019-12-31",
+   "inForce": false,
+   "repealers": {
+    "32019R0715": true
+   },
+   "title": "Commission Delegated Regulation (EU) No\u00a01271/2013 of 30\u00a0September 2013 on the framework financial regulation for the bodies referred to in Article 208 of Regulation (EU, Euratom) No\u00a0966/2012 of the European Parliament and of the Council"
+  },
+  "32013R1315": {
+   "celex": "32013R1315",
+   "eov": "2024-07-17",
+   "inForce": false,
+   "repealers": {
+    "32024R1679": true
+   },
+   "title": "Regulation (EU) No\u00a01315/2013 of the European Parliament and of the Council of 11\u00a0December 2013 on Union guidelines for the development of the trans-European transport network and repealing Decision No\u00a0661/2010/EU  Text with EEA relevance"
+  },
+  "32014D0886": {
+   "celex": "32014D0886",
+   "eov": "2019-12-05",
+   "inForce": false,
+   "repealers": {},
+   "title": "2014/886/EU: Decision of the European Parliament and of the Council of 4 December 2014 appointing the European Data Protection Supervisor and the Assistant Supervisor"
+  },
+  "32014L0017": {
+   "celex": "32014L0017",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32023L2225": false
+   },
+   "title": "Directive 2014/17/EU of the European Parliament and of the Council of 4\u00a0February 2014 on credit agreements for consumers relating to residential immovable property and amending Directives 2008/48/EC and 2013/36/EU and Regulation (EU) No\u00a01093/2010  Text with EEA relevance"
+  },
+  "32014L0024": {
+   "celex": "32014L0024",
+   "eov": "",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/24/EU of the European Parliament and of the Council of 26\u00a0February 2014 on public procurement and repealing Directive 2004/18/EC  Text with EEA relevance"
+  },
+  "32014L0025": {
+   "celex": "32014L0025",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/25/EU of the European Parliament and of the Council of 26\u00a0February 2014 on procurement by entities operating in the water, energy, transport and postal services sectors and repealing Directive 2004/17/EC  Text with EEA relevance"
+  },
+  "32014L0030": {
+   "celex": "32014L0030",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/30/EU of the European Parliament and of the Council of 26\u00a0February 2014 on the harmonisation of the laws of the Member States relating to electromagnetic compatibility (recast)  Text with EEA relevance"
+  },
+  "32014L0031": {
+   "celex": "32014L0031",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/31/EU of the European Parliament and of the Council of 26\u00a0February 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of non-automatic weighing instruments (recast)  Text with EEA relevance"
+  },
+  "32014L0032": {
+   "celex": "32014L0032",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/32/EU of the European Parliament and of the Council of 26\u00a0February 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of measuring instruments (recast)  Text with EEA relevance"
+  },
+  "32014L0035": {
+   "celex": "32014L0035",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/35/EU of the European Parliament and of the Council of 26\u00a0February 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of electrical equipment designed for use within certain voltage limits (recast) Text with EEA relevance"
+  },
+  "32014L0053": {
+   "celex": "32014L0053",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/53/EU of the European Parliament and of the Council of 16 April 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of radio equipment and repealing Directive 1999/5/EC  Text with EEA relevance"
+  },
+  "32014L0061": {
+   "celex": "32014L0061",
+   "eov": "2026-05-12",
+   "inForce": false,
+   "repealers": {
+    "32024R1309": true
+   },
+   "title": "Directive 2014/61/EU of the European Parliament and of the Council of 15 May 2014 on measures to reduce the cost of deploying high-speed electronic communications networks  Text with EEA relevance"
+  },
+  "32014L0065": {
+   "celex": "32014L0065",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/65/EU of the European Parliament and of the Council of 15\u00a0May 2014 on markets in financial instruments and amending Directive 2002/92/EC and Directive 2011/61/EU (recast)  Text with EEA relevance"
+  },
+  "32014L0090": {
+   "celex": "32014L0090",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2014/90/EU of the European Parliament and of the Council of 23\u00a0July 2014 on marine equipment and repealing Council Directive 96/98/EC  Text with EEA relevance"
+  },
+  "32014R0090": {
+   "celex": "32014R0090",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Implementing Regulation (EU) No\u00a090/2014 of 31\u00a0January 2014 approving decanoic acid as an existing active substance for use in biocidal products for product-types 4, 18 and 19  Text with EEA relevance"
+  },
+  "32014R0536": {
+   "celex": "32014R0536",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No 536/2014 of the European Parliament and of the Council of 16 April 2014 on clinical trials on medicinal products for human use, and repealing Directive 2001/20/EC  Text with EEA relevance"
+  },
+  "32014R0600": {
+   "celex": "32014R0600",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No\u00a0600/2014 of the European Parliament and of the Council of 15\u00a0May 2014 on markets in financial instruments and amending Regulation (EU) No\u00a0648/2012  Text with EEA relevance"
+  },
+  "32014R0910": {
+   "celex": "32014R0910",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No\u00a0910/2014 of the European Parliament and of the Council of 23\u00a0July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC"
+  },
+  "32015D0443": {
+   "celex": "32015D0443",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Decision (EU, Euratom) 2015/443 of 13 March 2015 on Security in the Commission"
+  },
+  "32015D0444": {
+   "celex": "32015D0444",
+   "eov": "2026-12-02",
+   "inForce": false,
+   "repealers": {
+    "32026D2577": true
+   },
+   "title": "Commission Decision (EU, Euratom) 2015/444 of 13 March 2015 on the security rules for protecting EU classified information"
+  },
+  "32015L0849": {
+   "celex": "32015L0849",
+   "eov": "2027-07-09",
+   "inForce": true,
+   "repealers": {
+    "32024L1640": true
+   },
+   "title": "Directive (EU) 2015/849 of the European Parliament and of the Council of 20 May 2015 on the prevention of the use of the financial system for the purposes of money laundering or terrorist financing, amending Regulation (EU) No 648/2012 of the European Parliament and of the Council, and repealing Directive 2005/60/EC of the European Parliament and of the Council and Commission Directive 2006/70/EC (Text with EEA relevance)"
+  },
+  "32015L1535": {
+   "celex": "32015L1535",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2015/1535 of the European Parliament and of the Council of 9 September 2015 laying down a procedure for the provision of information in the field of technical regulations and of rules on Information Society services (codification) (Text with EEA relevance)"
+  },
+  "32015L2302": {
+   "celex": "32015L2302",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32017R2394": false
+   },
+   "title": "Directive (EU) 2015/2302 of the European Parliament and of the Council of 25 November 2015 on package travel and linked travel arrangements, amending Regulation (EC) No 2006/2004 and Directive 2011/83/EU of the European Parliament and of the Council and repealing Council Directive 90/314/EEC"
+  },
+  "32015L2366": {
+   "celex": "32015L2366",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32023L2673": false
+   },
+   "title": "Directive (EU) 2015/2366 of the European Parliament and of the Council of 25 November 2015 on payment services in the internal market, amending Directives 2002/65/EC, 2009/110/EC and 2013/36/EU and Regulation (EU) No 1093/2010, and repealing Directive 2007/64/EC (Text with EEA relevance)"
+  },
+  "32015R0758": {
+   "celex": "32015R0758",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32018R0858": false
+   },
+   "title": "Regulation (EU) 2015/758 of the European Parliament and of the Council of 29 April 2015 concerning type-approval requirements for the deployment of the eCall in-vehicle system based on the 112 service and amending Directive 2007/46/EC"
+  },
+  "32015R0847": {
+   "celex": "32015R0847",
+   "eov": "2024-12-29",
+   "inForce": false,
+   "repealers": {
+    "32023R1113": true
+   },
+   "title": "Regulation (EU) 2015/847 of the European Parliament and of the Council of 20 May 2015 on information accompanying transfers of funds and repealing Regulation (EC) No 1781/2006 (Text with EEA relevance)"
+  },
+  "32015R2120": {
+   "celex": "32015R2120",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32018L1972": true,
+    "32022R0612": true
+   },
+   "title": "Regulation (EU) 2015/2120 of the European Parliament and of the Council of 25 November 2015 laying down measures concerning open internet access and amending Directive 2002/22/EC on universal service and users\u2019 rights relating to electronic communications networks and services and Regulation (EU) No 531/2012 on roaming on public mobile communications networks within the Union (Text with EEA relevance)"
+  },
+  "32016L0097": {
+   "celex": "32016L0097",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/97 of the European Parliament and of the Council of 20 January 2016 on insurance distribution (recast)Text with EEA relevance"
+  },
+  "32016L0680": {
+   "celex": "32016L0680",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/680 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data by competent authorities for the purposes of the prevention, investigation, detection or prosecution of criminal offences or the execution of criminal penalties, and on the free movement of such data, and repealing Council Framework Decision 2008/977/JHA"
+  },
+  "32016L0797": {
+   "celex": "32016L0797",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/797 of the European Parliament and of the Council of 11 May 2016 on the interoperability of the rail system within the European Union (recast) (Text with EEA relevance)"
+  },
+  "32016L0943": {
+   "celex": "32016L0943",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/943 of the European Parliament and of the Council of 8 June 2016 on the protection of undisclosed know-how and business information (trade secrets) against their unlawful acquisition, use and disclosure (Text with EEA relevance)"
+  },
+  "32016L1148": {
+   "celex": "32016L1148",
+   "eov": "2024-10-17",
+   "inForce": false,
+   "repealers": {
+    "32022L2555": true
+   },
+   "title": "Directive (EU) 2016/1148 of the European Parliament and of the Council of 6 July 2016 concerning measures for a high common level of security of network and information systems across the Union"
+  },
+  "32016L2102": {
+   "celex": "32016L2102",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/2102 of the European Parliament and of the Council of 26 October 2016 on the accessibility of the websites and mobile applications of public sector bodies (Text with EEA relevance )"
+  },
+  "32016Q0512(01)": {
+   "celex": "32016Q0512(01)",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Interinstitutional Agreement between the European Parliament, the Council of the European Union and the European Commission on Better Law-Making"
+  },
+  "32016R0679": {
+   "celex": "32016R0679",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (Text with EEA relevance)"
+  },
+  "32016R0794": {
+   "celex": "32016R0794",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2016/794 of the European Parliament and of the Council of 11 May 2016 on the European Union Agency for Law Enforcement Cooperation (Europol) and replacing and repealing Council Decisions 2009/371/JHA, 2009/934/JHA, 2009/935/JHA, 2009/936/JHA and 2009/968/JHA"
+  },
+  "32017D0899": {
+   "celex": "32017D0899",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Decision (EU) 2017/899 of the European Parliament and of the Council of 17 May 2017 on the use of the 470-790 MHz frequency band in the Union"
+  },
+  "32017L0541": {
+   "celex": "32017L0541",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2017/541 of the European Parliament and of the Council of 15 March 2017 on combating terrorism and replacing Council Framework Decision 2002/475/JHA and amending Council Decision 2005/671/JHA"
+  },
+  "32017L1132": {
+   "celex": "32017L1132",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2017/1132 of the European Parliament and of the Council of 14 June 2017 relating to certain aspects of company law (codification) (Text with EEA relevance. )"
+  },
+  "32017R0745": {
+   "celex": "32017R0745",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32026L2649": false
+   },
+   "title": "Regulation (EU) 2017/745 of the European Parliament and of the Council of 5 April 2017 on medical devices, amending Directive 2001/83/EC, Regulation (EC) No 178/2002 and Regulation (EC) No 1223/2009 and repealing Council Directives 90/385/EEC and 93/42/EEC (Text with EEA relevance. )"
+  },
+  "32017R0746": {
+   "celex": "32017R0746",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU (Text with EEA relevance. )"
+  },
+  "32017R1939": {
+   "celex": "32017R1939",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EU) 2017/1939 of 12 October 2017 implementing enhanced cooperation on the establishment of the European Public Prosecutor\u2019s Office (\u2018the EPPO\u2019)"
+  },
+  "32017R2394": {
+   "celex": "32017R2394",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2017/2394 of the European Parliament and of the Council of 12 December 2017 on cooperation between national authorities responsible for the enforcement of consumer protection laws and repealing Regulation (EC) No 2006/2004 (Text with EEA relevance)"
+  },
+  "32018D1993": {
+   "celex": "32018D1993",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Implementing Decision (EU) 2018/1993 of 11 December 2018 on the EU Integrated Political Crisis Response Arrangements"
+  },
+  "32018L1972": {
+   "celex": "32018L1972",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2018/1972 of the European Parliament and of the Council of 11 December 2018 establishing the European Electronic Communications Code (Recast) (Text with EEA relevance)"
+  },
+  "32018Q0113(01)": {
+   "celex": "32018Q0113(01)",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Arrangement between the European Parliament, the European Council, the Council of the European Union, the European Commission, the Court of Justice of the European Union, the European Central Bank, the European Court of Auditors, the European External Action Service, the European Economic and Social Committee, the European Committee of the Regions and the European Investment Bank on the organisation and operation of a computer emergency response team for the Union's institutions, bodies and agencies (CERT-EU)"
+  },
+  "32018R0858": {
+   "celex": "32018R0858",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32024R1257": false
+   },
+   "title": "Regulation (EU) 2018/858 of the European Parliament and of the Council of 30 May 2018 on the approval and market surveillance of motor vehicles and their trailers, and of systems, components and separate technical units intended for such vehicles, amending Regulations (EC) No 715/2007 and (EC) No 595/2009 and repealing Directive 2007/46/EC (Text with EEA relevance.)"
+  },
+  "32018R1046": {
+   "celex": "32018R1046",
+   "eov": "2024-09-29",
+   "inForce": false,
+   "repealers": {
+    "32024R2509": true
+   },
+   "title": "Regulation (EU, Euratom) 2018/1046 of the European Parliament and of the Council of 18 July 2018 on the financial rules applicable to the general budget of the Union, amending Regulations (EU) No 1296/2013, (EU) No 1301/2013, (EU) No 1303/2013, (EU) No 1304/2013, (EU) No 1309/2013, (EU) No 1316/2013, (EU) No 223/2014, (EU) No 283/2014, and Decision No 541/2014/EU and repealing Regulation (EU, Euratom) No 966/2012"
+  },
+  "32018R1139": {
+   "celex": "32018R1139",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2018/1139 of the European Parliament and of the Council of 4 July 2018 on common rules in the field of civil aviation and establishing a European Union Aviation Safety Agency, and amending Regulations (EC) No 2111/2005, (EC) No 1008/2008, (EU) No 996/2010, (EU) No 376/2014 and Directives 2014/30/EU and 2014/53/EU of the European Parliament and of the Council, and repealing Regulations (EC) No 552/2004 and (EC) No 216/2008 of the European Parliament and of the Council and Council Regulation (EEC) No 3922/91 (Text with EEA relevance.)"
+  },
+  "32018R1724": {
+   "celex": "32018R1724",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2018/1724 of the European Parliament and of the Council of 2 October 2018 establishing a single digital gateway to provide access to information, to procedures and to assistance and problem-solving services and amending Regulation (EU) No 1024/2012 (Text with EEA relevance.)"
+  },
+  "32018R1725": {
+   "celex": "32018R1725",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2018/1725 of the European Parliament and of the Council of 23 October 2018 on the protection of natural persons with regard to the processing of personal data by the Union institutions, bodies, offices and agencies and on the free movement of such data, and repealing Regulation (EC) No 45/2001 and Decision No 1247/2002/EC (Text with EEA relevance.)"
+  },
+  "32018R1807": {
+   "celex": "32018R1807",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2018/1807 of the European Parliament and of the Council of 14 November 2018 on a framework for the free flow of non-personal data in the European Union (Text with EEA relevance.)"
+  },
+  "32018R1862": {
+   "celex": "32018R1862",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2018/1862 of the European Parliament and of the Council of 28 November 2018 on the establishment, operation and use of the Schengen Information System (SIS) in the field of police cooperation and judicial cooperation in criminal matters, amending and repealing Council Decision 2007/533/JHA, and repealing Regulation (EC) No 1986/2006 of the European Parliament and of the Council and Commission Decision 2010/261/EU"
+  },
+  "32018R1971": {
+   "celex": "32018R1971",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2018/1971 of the European Parliament and of the Council of 11 December 2018 establishing the Body of European Regulators for Electronic Communications (BEREC) and the Agency for Support for BEREC (BEREC Office), amending Regulation (EU) 2015/2120 and repealing Regulation (EC) No 1211/2009 (Text with EEA relevance)"
+  },
+  "32019D0612(01)": {
+   "celex": "32019D0612(01)",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Decision of 11 June 2019 setting up the Radio Spectrum Policy Group and repealing Decision 2002/622/EC (Text with EEA relevance.)"
+  },
+  "32019L0770": {
+   "celex": "32019L0770",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2019/770 of the European Parliament and of the Council of 20 May 2019 on certain aspects concerning contracts for the supply of digital content and digital services (Text with EEA relevance.)"
+  },
+  "32019L0771": {
+   "celex": "32019L0771",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2019/771 of the European Parliament and of the Council of 20 May 2019 on certain aspects concerning contracts for the sale of goods, amending Regulation (EU) 2017/2394 and Directive 2009/22/EC, and repealing Directive 1999/44/EC (Text with EEA relevance.)"
+  },
+  "32019L0790": {
+   "celex": "32019L0790",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2019/790 of the European Parliament and of the Council of 17 April 2019 on copyright and related rights in the Digital Single Market and amending Directives 96/9/EC and 2001/29/EC (Text with EEA relevance.)"
+  },
+  "32019L0882": {
+   "celex": "32019L0882",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2019/882 of the European Parliament and of the Council of 17 April 2019 on the accessibility requirements for products and services (Text with EEA relevance)"
+  },
+  "32019L1024": {
+   "celex": "32019L1024",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2019/1024 of the European Parliament and of the Council of 20 June 2019 on open data and the re-use of public sector information (recast)"
+  },
+  "32019L1937": {
+   "celex": "32019L1937",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2019/1937 of the European Parliament and of the Council of 23 October 2019 on the protection of persons who report breaches of Union law"
+  },
+  "32019R0715": {
+   "celex": "32019R0715",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Delegated Regulation (EU) 2019/715 of 18 December 2018 on the framework financial regulation for the bodies set up under the TFEU and Euratom Treaty and referred to in Article 70 of Regulation (EU, Euratom) 2018/1046 of the European Parliament and of the Council"
+  },
+  "32019R0881": {
+   "celex": "32019R0881",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2019/881 of the European Parliament and of the Council of 17 April 2019 on ENISA (the European Union Agency for Cybersecurity) and on information and communications technology cybersecurity certification and repealing Regulation (EU) No 526/2013 (Cybersecurity Act) (Text with EEA relevance)"
+  },
+  "32019R1020": {
+   "celex": "32019R1020",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32024R3110": false
+   },
+   "title": "Regulation (EU) 2019/1020 of the European Parliament and of the Council of 20 June 2019 on market surveillance and compliance of products and amending Directive 2004/42/EC and Regulations (EC) No 765/2008 and (EU) No 305/2011 (Text with EEA relevance.)"
+  },
+  "32019R1148": {
+   "celex": "32019R1148",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2019/1148 of the European Parliament and of the Council of 20 June 2019 on the marketing and use of explosives precursors, amending Regulation (EC) No 1907/2006 and repealing Regulation (EU) No 98/2013 (Text with EEA relevance)"
+  },
+  "32019R1150": {
+   "celex": "32019R1150",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2019/1150 of the European Parliament and of the Council of 20 June 2019 on promoting fairness and transparency for business users of online intermediation services (Text with EEA relevance)"
+  },
+  "32019R1157": {
+   "celex": "32019R1157",
+   "eov": "2025-07-09",
+   "inForce": false,
+   "repealers": {},
+   "title": "Regulation (EU) 2019/1157 of the European Parliament and of the Council of 20 June 2019 on strengthening the security of identity cards of Union citizens and of residence documents issued to Union citizens and their family members exercising their right of free movement (Text with EEA relevance.)"
+  },
+  "32019R1239": {
+   "celex": "32019R1239",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2019/1239 of the European Parliament and of the Council of 20 June 2019 establishing a European Maritime Single Window environment and repealing Directive 2010/65/EU"
+  },
+  "32019R2144": {
+   "celex": "32019R2144",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2019/2144 of the European Parliament and of the Council of 27 November 2019 on type-approval requirements for motor vehicles and their trailers, and systems, components and separate technical units intended for such vehicles, as regards their general safety and the protection of vehicle occupants and vulnerable road users, amending Regulation (EU) 2018/858 of the European Parliament and of the Council and repealing Regulations (EC) No 78/2009, (EC) No 79/2009 and (EC) No 661/2009 of the European Parliament and of the Council and Commission Regulations (EC) No 631/2009, (EU) No 406/2010, (EU) No 672/2010, (EU) No 1003/2010, (EU) No 1005/2010, (EU) No 1008/2010, (EU) No 1009/2010, (EU) No 19/2011, (EU) No 109/2011, (EU) No 458/2011, (EU) No 65/2012, (EU) No 130/2012, (EU) No 347/2012, (EU) No 351/2012, (EU) No 1230/2012 and (EU) 2015/166 (Text with EEA relevance)"
+  },
+  "32020L1828": {
+   "celex": "32020L1828",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2020/1828 of the European Parliament and of the Council of 25 November 2020 on representative actions for the protection of the collective interests of consumers and repealing Directive 2009/22/EC (Text with EEA relevance)"
+  },
+  "32020R1056": {
+   "celex": "32020R1056",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2020/1056 of the European Parliament and of the Council of 15 July 2020 on electronic freight transport information (Text with EEA relevance)"
+  },
+  "32021L0514": {
+   "celex": "32021L0514",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive (EU) 2021/514 of 22\u00a0March 2021 amending Directive 2011/16/EU on administrative cooperation in the field of taxation"
+  },
+  "32021R0694": {
+   "celex": "32021R0694",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2021/694 of the European Parliament and of the Council of 29\u00a0April 2021 establishing the Digital Europe Programme and repealing Decision (EU) 2015/2240 (Text with EEA relevance)"
+  },
+  "32021R0696": {
+   "celex": "32021R0696",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU)\u00a02021/696 of the European Parliament and of the Council of 28\u00a0April 2021 establishing the Union Space Programme and the European\u00a0Union Agency for the Space Programme and repealing Regulations (EU) No\u00a0912/2010, (EU) No\u00a01285/2013 and (EU) No\u00a0377/2014 and Decision No\u00a0541/2014/EU"
+  },
+  "32021R0784": {
+   "celex": "32021R0784",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2021/784 of the European Parliament and of the Council of 29 April 2021 on addressing the dissemination of terrorist content online (Text with EEA relevance)"
+  },
+  "32021R1232": {
+   "celex": "32021R1232",
+   "eov": "2026-04-03",
+   "inForce": false,
+   "repealers": {},
+   "title": "Regulation (EU) 2021/1232 of the European Parliament and of the Council of 14\u00a0July 2021 on a temporary derogation from certain provisions of Directive 2002/58/EC as regards the use of technologies by providers of number-independent interpersonal communications services for the processing of personal and other data for the purpose of combating online child sexual abuse (Text with EEA relevance)"
+  },
+  "32022D2481": {
+   "celex": "32022D2481",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Decision (EU) 2022/2481 of the European Parliament and of the Council of 14\u00a0December 2022 establishing the Digital Decade Policy Programme 2030 (Text with EEA relevance)"
+  },
+  "32022L2555": {
+   "celex": "32022L2555",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14\u00a0December 2022 on measures for a high common level of cybersecurity across the Union, amending Regulation (EU) No\u00a0910/2014 and Directive (EU) 2018/1972, and repealing Directive (EU) 2016/1148 (NIS\u00a02 Directive) (Text with EEA relevance)"
+  },
+  "32022L2557": {
+   "celex": "32022L2557",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU)\u00a02022/2557 of the European Parliament and of the Council of 14\u00a0December 2022 on the resilience of critical entities and repealing Council Directive 2008/114/EC (Text with EEA relevance)"
+  },
+  "32022R0030": {
+   "celex": "32022R0030",
+   "eov": "2027-12-10",
+   "inForce": true,
+   "repealers": {
+    "32026R0339": true
+   },
+   "title": "Commission Delegated Regulation (EU) 2022/30 of 29\u00a0October 2021 supplementing Directive 2014/53/EU of the European Parliament and of the Council with regard to the application of the essential requirements referred to in Article\u00a03(3), points (d), (e) and (f), of that Directive (Text with EEA relevance)"
+  },
+  "32022R0612": {
+   "celex": "32022R0612",
+   "eov": "2032-06-30",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2022/612 of the European Parliament and of the Council of 6\u00a0April 2022 on roaming on public mobile communications networks within the Union (recast) (Text with EEA relevance)"
+  },
+  "32022R0868": {
+   "celex": "32022R0868",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU)\u00a02022/868 of the European Parliament and of the Council of 30\u00a0May 2022 on European data governance and amending Regulation (EU)\u00a02018/1724 (Data Governance Act) (Text with EEA relevance)"
+  },
+  "32022R1925": {
+   "celex": "32022R1925",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2022/1925 of the European Parliament and of the Council of 14\u00a0September 2022 on contestable and fair markets in the digital sector and amending Directives (EU) 2019/1937 and (EU) 2020/1828 (Digital Markets Act) (Text with EEA relevance)"
+  },
+  "32022R2065": {
+   "celex": "32022R2065",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19\u00a0October 2022 on a Single Market For Digital Services and amending Directive\u00a02000/31/EC (Digital Services Act) (Text with EEA relevance)"
+  },
+  "32022R2554": {
+   "celex": "32022R2554",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2022/2554 of the European Parliament and of the Council of 14\u00a0December 2022 on digital operational resilience for the financial sector and amending Regulations (EC) No\u00a01060/2009, (EU) No\u00a0648/2012, (EU) No\u00a0600/2014, (EU) No\u00a0909/2014 and (EU) 2016/1011 (Text with EEA relevance)"
+  },
+  "32023L1544": {
+   "celex": "32023L1544",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2023/1544 of the European Parliament and of the Council of 12 July 2023 laying down harmonised rules on the designation of designated establishments and the appointment of legal representatives for the purpose of gathering electronic evidence in criminal proceedings"
+  },
+  "32023R0988": {
+   "celex": "32023R0988",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2023/988 of the European Parliament and of the Council of 10\u00a0May 2023 on general product safety, amending Regulation (EU) No\u00a01025/2012 of the European Parliament and of the Council and Directive (EU)\u00a02020/1828 of the European Parliament and the Council, and repealing Directive\u00a02001/95/EC of the European Parliament and of the Council and Council Directive\u00a087/357/EEC (Text with EEA relevance)"
+  },
+  "32023R1113": {
+   "celex": "32023R1113",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32024L1640": false
+   },
+   "title": "Regulation (EU) 2023/1113 of the European Parliament and of the Council of 31 May 2023 on information accompanying transfers of funds and certain crypto-assets and amending Directive (EU) 2015/849 (Text with EEA relevance)"
+  },
+  "32023R1230": {
+   "celex": "32023R1230",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 on machinery and repealing Directive 2006/42/EC of the European Parliament and of the Council and Council Directive 73/361/EEC (Text with EEA relevance)"
+  },
+  "32023R1543": {
+   "celex": "32023R1543",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2023/1543 of the European Parliament and of the Council of 12 July 2023 on European Production Orders and European Preservation Orders for electronic evidence in criminal proceedings and for the execution of custodial sentences following criminal proceedings"
+  },
+  "32023R2854": {
+   "celex": "32023R2854",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13\u00a0December 2023 on harmonised rules on fair access to and use of data and amending Regulation (EU)\u00a02017/2394 and Directive (EU)\u00a02020/1828 (Data Act) (Text with EEA relevance)"
+  },
+  "32024D01459": {
+   "celex": "32024D01459",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Decision of 24\u00a0January 2024 establishing the European Artificial Intelligence Office"
+  },
+  "32024L2853": {
+   "celex": "32024L2853",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2024/2853 of the European Parliament and of the Council of 23 October 2024 on liability for defective products and repealing Council Directive 85/374/EEC (Text with EEA relevance)"
+  },
+  "32024R0482": {
+   "celex": "32024R0482",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Implementing Regulation (EU) 2024/482 of 31\u00a0January 2024 laying down rules for the application of Regulation (EU)\u00a02019/881 of the European Parliament and of the Council as regards the adoption of the European Common Criteria-based cybersecurity certification scheme (EUCC)"
+  },
+  "32024R0900": {
+   "celex": "32024R0900",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2024/900 of the European Parliament and of the Council of 13\u00a0March 2024 on the transparency and targeting of political advertising (Text with EEA relevance)"
+  },
+  "32024R1183": {
+   "celex": "32024R1183",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2024/1183 of the European Parliament and of the Council of 11 April 2024 amending Regulation (EU) No 910/2014 as regards establishing the European Digital Identity Framework"
+  },
+  "32024R1309": {
+   "celex": "32024R1309",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2024/1309 of the European Parliament and of the Council of 29 April 2024 on measures to reduce the cost of deploying gigabit electronic communications networks, amending Regulation (EU) 2015/2120 and repealing Directive 2014/61/EU (Gigabit Infrastructure Act) (Text with EEA relevance)"
+  },
+  "32024R1348": {
+   "celex": "32024R1348",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2024/1348 of the European Parliament and of the Council of 14 May 2024 establishing a common procedure for international protection in the Union and repealing Directive 2013/32/EU"
+  },
+  "32024R1679": {
+   "celex": "32024R1679",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32026R1184": false
+   },
+   "title": "Regulation (EU) 2024/1679 of the European Parliament and of the Council of 13 June 2024 on Union guidelines for the development of the trans-European transport network, amending Regulations (EU) 2021/1153 and (EU) No 913/2010 and repealing Regulation (EU) No 1315/2013 (Text with EEA relevance)"
+  },
+  "32024R1689": {
+   "celex": "32024R1689",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (Text with EEA relevance)"
+  },
+  "32024R1781": {
+   "celex": "32024R1781",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2024/1781 of the European Parliament and of the Council of 13 June 2024 establishing a framework for the setting of ecodesign requirements for sustainable products, amending Directive (EU) 2020/1828 and Regulation (EU) 2023/1542 and repealing Directive 2009/125/EC (Text with EEA relevance)"
+  },
+  "32024R2509": {
+   "celex": "32024R2509",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU, Euratom) 2024/2509 of the European Parliament and of the Council of 23 September 2024 on the financial rules applicable to the general budget of the Union (recast)"
+  },
+  "32024R2847": {
+   "celex": "32024R2847",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (Text with EEA relevance)"
+  },
+  "32026D2577": {
+   "celex": "32026D2577",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Decision (EU) 2026/2577 of 13\u00a0November 2026 on the security rules for protecting EU classified information and repealing Decision (EU, Euratom) 2015/444"
+  }
+ },
+ "clauses": [
+  {
+   "act": "32001L0083",
+   "article": "Art. 128",
+   "covers": [
+    "31992L0028"
+   ],
+   "text": "References to the repealed Directives shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex III."
+  },
+  {
+   "act": "32001L0095",
+   "article": "Art. 22",
+   "covers": [
+    "31992L0059"
+   ],
+   "text": "References to Directive 92/59/EEC shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex IV."
+  },
+  {
+   "act": "32002L0058",
+   "article": "Art. 19",
+   "covers": [
+    "31997L0066"
+   ],
+   "text": "References made to the repealed Directive shall be construed as being made to this Directive."
+  },
+  {
+   "act": "32004L0039",
+   "article": "Art. 69",
+   "covers": [
+    "31993L0022"
+   ],
+   "text": "References to Directive 93/22/EEC shall be construed as references to this Directive."
+  },
+  {
+   "act": "32004L0039",
+   "article": "Art. 69",
+   "covers": [
+    "31993L0022"
+   ],
+   "text": "References to terms defined in, or Articles of, Directive 93/22/EEC shall be construed as references to the equivalent term defined in, or Article of, this Directive."
+  },
+  {
+   "act": "32005L0036",
+   "article": "Art. 62",
+   "covers": [
+    "31989L0048"
+   ],
+   "text": "References to the repealed Directives shall be understood as references to this Directive and the acts adopted on the basis of those Directives shall not be affected by the repeal."
+  },
+  {
+   "act": "32006L0112",
+   "article": "Art. 411(2)",
+   "covers": [
+    "31977L0388"
+   ],
+   "text": "References to the repealed Directives shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex XII."
+  },
+  {
+   "act": "32006L0114",
+   "article": "Art. 10",
+   "covers": [
+    "31984L0450"
+   ],
+   "text": "References made to the repealed Directive shall be construed as being made to this Directive and should be read in accordance with the correlation table set out in Annex II."
+  },
+  {
+   "act": "32008L0122",
+   "article": "Art. 18",
+   "covers": [
+    "31994L0047"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex VI."
+  },
+  {
+   "act": "32009L0022",
+   "article": "Art. 9",
+   "covers": [
+    "31998L0027"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex III."
+  },
+  {
+   "act": "32010L0013",
+   "article": "Art. 34",
+   "covers": [
+    "31989L0552"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex II."
+  },
+  {
+   "act": "32011L0083",
+   "article": "Art. 31",
+   "covers": [
+    "31997L0007"
+   ],
+   "text": "References to the repealed Directives shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in Annex II."
+  },
+  {
+   "act": "32012R1025",
+   "article": "Art. 29",
+   "covers": [
+    "31987D0095"
+   ],
+   "text": "References to the repealed Decisions shall be construed as references to this Regulation and shall be read in accordance with the correlation table set out in Annex IV to this Regulation."
+  },
+  {
+   "act": "32013R0526",
+   "article": "Art. 35(1)",
+   "covers": [
+    "32004R0460"
+   ],
+   "text": "References to Regulation (EC) No 460/2004 and to ENISA shall be construed as references to this Regulation and to the Agency."
+  },
+  {
+   "act": "32014L0053",
+   "article": "Art. 50",
+   "covers": [
+    "31999L0005"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex VIII."
+  },
+  {
+   "act": "32014L0065",
+   "article": "Art. 94",
+   "covers": [
+    "32004L0039"
+   ],
+   "text": "References to Directive 2004/39/EC or to Directive 93/22/EEC shall be construed as references to this Directive or to Regulation (EU) No 600/2014 and shall be read in accordance with the correlation table set out in Annex IV of this Directive."
+  },
+  {
+   "act": "32014L0065",
+   "article": "Art. 94",
+   "covers": [
+    "32004L0039"
+   ],
+   "text": "References to terms defined in, or Articles of, Directive 2004/39/EC or Directive 93/22/EEC shall be construed as references to the equivalent term defined in, or Article of, this Directive."
+  },
+  {
+   "act": "32014R0910",
+   "article": "Art. 50(2)",
+   "covers": [
+    "31999L0093"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Regulation."
+  },
+  {
+   "act": "32015L1535",
+   "article": "Art. 10",
+   "covers": [
+    "31998L0034"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex IV."
+  },
+  {
+   "act": "32015L2302",
+   "article": "Art. 29",
+   "covers": [
+    "31990L0314"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in Annex III."
+  },
+  {
+   "act": "32016L0680",
+   "article": "Art. 59(2)",
+   "covers": [
+    "32008F0977"
+   ],
+   "text": "References to the repealed Decision referred to in paragraph 1 shall be construed as references to this Directive."
+  },
+  {
+   "act": "32016R0679",
+   "article": "Art. 94(2)",
+   "covers": [
+    "31995L0046"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Regulation."
+  },
+  {
+   "act": "32016R0679",
+   "article": "Art. 94(2)",
+   "covers": [
+    "31995L0046"
+   ],
+   "text": "References to the Working Party on the Protection of Individuals with regard to the Processing of Personal Data established by Article 29 of Directive 95/46/EC shall be construed as references to the European Data Protection Board established by this Regulation."
+  },
+  {
+   "act": "32018L1972",
+   "article": "Art. 125",
+   "covers": [
+    "32002L0019",
+    "32002L0020",
+    "32002L0021",
+    "32002L0022",
+    "32007R0717",
+    "32009L0140",
+    "32009R0544"
+   ],
+   "text": "References to the repealed Directives shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex XIII."
+  },
+  {
+   "act": "32018R1725",
+   "article": "Art. 99",
+   "covers": [
+    "32001R0045",
+    "32002D1247"
+   ],
+   "text": "References to the repealed Regulation and Decision shall be construed as references to this Regulation."
+  },
+  {
+   "act": "32018R1862",
+   "article": "Art. 78",
+   "covers": [
+    "32007D0533"
+   ],
+   "text": "References to the repealed Regulation (EC) No 1986/2006 and Decision 2007/533/JHA shall be construed as references to this Regulation and shall be read in accordance with the correlation tables in the Annex."
+  },
+  {
+   "act": "32018R1971",
+   "article": "Art. 51",
+   "covers": [
+    "32009R1211"
+   ],
+   "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in the Annex."
+  },
+  {
+   "act": "32019L0771",
+   "article": "Art. 23",
+   "covers": [
+    "31999L0044"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in Annex."
+  },
+  {
+   "act": "32019L1024",
+   "article": "Art. 19",
+   "covers": [
+    "32003L0098",
+    "32013L0037"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex III."
+  },
+  {
+   "act": "32019R0881",
+   "article": "Art. 68(2)",
+   "covers": [
+    "32013R0526"
+   ],
+   "text": "References to Regulation (EU) No 526/2013 and to the ENISA as established by that Regulation shall be construed as references to this Regulation and to ENISA as established by this Regulation."
+  },
+  {
+   "act": "32020L1828",
+   "article": "Art. 21",
+   "covers": [
+    "32009L0022"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex II."
+  },
+  {
+   "act": "32022L2555",
+   "article": "Art. 44",
+   "covers": [
+    "32016L1148"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in Annex III."
+  },
+  {
+   "act": "32022L2557",
+   "article": "Art. 27",
+   "covers": [
+    "32008L0114"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive."
+  },
+  {
+   "act": "32022R0612",
+   "article": "Art. 23",
+   "covers": [
+    "32012R0531"
+   ],
+   "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex II."
+  },
+  {
+   "act": "32023R0988",
+   "article": "Art. 50(2)",
+   "covers": [
+    "32001L0095"
+   ],
+   "text": "References to the repealed directives shall be construed as references to this Regulation and to Regulation (EU) No 1025/2012, and shall be read in accordance with the correlation table in the Annex to this Regulation."
+  },
+  {
+   "act": "32023R1113",
+   "article": "Art. 39",
+   "covers": [
+    "32015R0847"
+   ],
+   "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex II."
+  },
+  {
+   "act": "32024R1309",
+   "article": "Art. 18(3)",
+   "covers": [
+    "32014L0061"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Regulation and read in accordance with the correlation table in the Annex."
+  },
+  {
+   "act": "32024R1348",
+   "article": "Art. 78(2)",
+   "covers": [
+    "32013L0032"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Regulation and shall be read in accordance with the correlation table set out in the Annex."
+  },
+  {
+   "act": "32024R1348",
+   "article": "Art. 78(3)",
+   "covers": [
+    "32013L0032"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Regulation."
+  },
+  {
+   "act": "32024R1679",
+   "article": "Art. 68",
+   "covers": [
+    "32013R1315"
+   ],
+   "text": "References to the repealed Regulation (EU) No 1315/2013 shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex VII."
+  },
+  {
+   "act": "32024R2509",
+   "article": "Art. 279",
+   "covers": [
+    "32018R1046"
+   ],
+   "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex II."
+  },
+  {
+   "act": "32026D2577",
+   "article": "Art. 60(2)",
+   "covers": [
+    "32015D0444"
+   ],
+   "text": "References to the repealed Decision shall be construed as references to this Decision and shall be read in accordance with the correlation table in Annex IV."
+  }
+ ],
+ "dropped": [
+  "32017H1584",
+  "32019H0534",
+  "32021H0946",
+  "32023C0123(01)"
+ ],
+ "edges": [
+  [
+   "31995L0046",
+   "cites",
+   "31987D0373"
+  ],
+  [
+   "31995L0046",
+   "cites",
+   "31995Y1108(01)"
+  ],
+  [
+   "32000L0031",
+   "amends",
+   "31998L0027"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31977L0388"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31984L0450"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31985L0374"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31987L0102"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31989L0048"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31989L0552"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31990L0314"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31992L0028"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31992L0059"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31993L0022"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31994L0047"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31997L0007"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31997L0013"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31997L0066"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31997L0067"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31998L0006"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31998L0034"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31998L0043"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31998L0084"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31999L0044"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31999L0093"
+  ],
+  [
+   "32000L0031",
+   "cites",
+   "31999Y0128(01)"
+  ],
+  [
+   "32002L0058",
+   "cites",
+   "31987D0095"
+  ],
+  [
+   "32002L0058",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32002L0058",
+   "cites",
+   "31998L0034"
+  ],
+  [
+   "32002L0058",
+   "cites",
+   "31999L0005"
+  ],
+  [
+   "32002L0058",
+   "cites",
+   "32000L0031"
+  ],
+  [
+   "32002L0058",
+   "cites",
+   "32000X1218(01)"
+  ],
+  [
+   "32002L0058",
+   "cites",
+   "32002L0021"
+  ],
+  [
+   "32002L0058",
+   "repeals",
+   "31997L0066"
+  ],
+  [
+   "32014R0910",
+   "amends",
+   "32008R1137"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32001R0045"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32006L0123"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32008R0765"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32009D0767"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32010D0048"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32011D0130"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32011L0024"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32014R0910",
+   "cites",
+   "32014L0024"
+  ],
+  [
+   "32014R0910",
+   "repeals",
+   "31999L0093"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "31977L0249"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32001R0045"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32005E0069"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32007D0533"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32008D0615"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32011L0024"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32011L0093"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32016L0680",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32016L0680",
+   "repeals",
+   "32008F0977"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32001R0045"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32001R1049"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32002L0021"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32008L0114"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32011L0093"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32012R1025"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32013D0488"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32013L0011"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32013L0040"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32013R0526"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32014R0910"
+  ],
+  [
+   "32016L1148",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32000L0031"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32001R0045"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32001R1049"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32003L0098"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32008R0765"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32008R1338"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32009R0223"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32011L0024"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32012R1215"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32014R0536"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32016R0679",
+   "cites",
+   "32016L0680"
+  ],
+  [
+   "32016R0679",
+   "implicitlyRepeals",
+   "32003R1882"
+  ],
+  [
+   "32016R0679",
+   "repeals",
+   "31995L0046"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "31999H0519"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32000L0031"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32002D0622"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32002D0676"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32002L0077"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32002Q0328"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32003L0098"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32005H0698"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32008L0063"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32008R0593"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32009R1211"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32010L0013"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32011L0083"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32012L0019"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32012R0531"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32013H0466"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32013L0011"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32013R0305"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32013R0526"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32013R1315"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32014L0030"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32014L0035"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32014L0053"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32014L0061"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32015R0758"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32016L1148"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32017D0899"
+  ],
+  [
+   "32018L1972",
+   "cites",
+   "32018R1971"
+  ],
+  [
+   "32018L1972",
+   "implicitlyRepeals",
+   "32009L0136"
+  ],
+  [
+   "32018L1972",
+   "implicitlyRepeals",
+   "32015R2120"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32002L0019"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32002L0020"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32002L0021"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32002L0022"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32007R0717"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32009L0136"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32009L0140"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32009R0544"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32012D0243"
+  ],
+  [
+   "32018L1972",
+   "repeals",
+   "32015R2120"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "31968R0259"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32001R1049"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32008L0063"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32008R1338"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32009D0917"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32009R0223"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32014D0886"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32016L0680"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32016R0794"
+  ],
+  [
+   "32018R1725",
+   "cites",
+   "32017R1939"
+  ],
+  [
+   "32018R1725",
+   "repeals",
+   "32001R0045"
+  ],
+  [
+   "32018R1725",
+   "repeals",
+   "32002D1247"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "31992R3577"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "31996L0009"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32001L0029"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32001R0045"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32003L0004"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32007L0002"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32007R1370"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32008L0114"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32008R1008"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32010L0040"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32014L0024"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32014L0025"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32016L1148"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32016L2102"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32019L1024",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32019L1024",
+   "repeals",
+   "32003L0098"
+  ],
+  [
+   "32019L1024",
+   "repeals",
+   "32013L0037"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "31958R0001"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "31968R0259"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "31996R2185"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "31999Q0531"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32001R1049"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32004R0460"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32008R0765"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32008R1007"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32011R0580"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32012R1025"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32013R0883"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32013R1271"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32014L0024"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32014R0910"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32015D0443"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32015D0444"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32016L1148"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32018L1972"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32018Q0113(01)"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32018R1046"
+  ],
+  [
+   "32019R0881",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32019R0881",
+   "repeals",
+   "32013R0526"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32004R0139"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32008L0052"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32008R0593"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32010D0048"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32012R1215"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32016L0680"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32016L0943"
+  ],
+  [
+   "32019R1150",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32022L2555",
+   "amends",
+   "32014R0910"
+  ],
+  [
+   "32022L2555",
+   "amends",
+   "32018L1972"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "31997L0067"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32005L0029"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32008R0300"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32011L0093"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32012R1025"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32013D1313"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32013L0040"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32018D1993"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32018R1139"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32019R0881"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32019R1150"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32021R0694"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32021R0696"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32022L2557"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32022R2065"
+  ],
+  [
+   "32022L2555",
+   "cites",
+   "32022R2554"
+  ],
+  [
+   "32022L2555",
+   "repeals",
+   "32016L1148"
+  ],
+  [
+   "32022R0868",
+   "amends",
+   "32018R1724"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "31996L0009"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32000L0031"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32001L0029"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32004L0048"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32007L0002"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32009L0081"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32009R0223"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32010L0040"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32011L0024"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32013R0557"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32014R0600"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32015L0849"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32015L2366"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32016L0680"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32016L0943"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32016L2102"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32017L1132"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32018R0858"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32018R1807"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32019L0790"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32019L1024"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32019R1239"
+  ],
+  [
+   "32022R0868",
+   "cites",
+   "32020R1056"
+  ],
+  [
+   "32022R1925",
+   "amends",
+   "32019L1937"
+  ],
+  [
+   "32022R1925",
+   "amends",
+   "32020L1828"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32003R0001"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32004R0139"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32005L0029"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32010L0013"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32015L2366"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32016L1148"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32016L2102"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32018L1972"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32019L0790"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32022R1925",
+   "cites",
+   "32019R1150"
+  ],
+  [
+   "32022R2065",
+   "amends",
+   "32000L0031"
+  ],
+  [
+   "32022R2065",
+   "amends",
+   "32020L1828"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "31998L0006"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32001L0029"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32001L0095"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32004L0048"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32004R0139"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32005L0029"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32010L0013"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32011L0036"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32011L0083"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32011L0093"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32012R1215"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32013L0011"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32014R0910"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32015L1535"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32016L0943"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32016R0794"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32017L0541"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32017R2394"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32018L1972"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32018R1046"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32019L0790"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32019R1020"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32019R1148"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32019R1150"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32021L0514"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32021R0784"
+  ],
+  [
+   "32022R2065",
+   "cites",
+   "32021R1232"
+  ],
+  [
+   "32023R2854",
+   "amends",
+   "32017R2394"
+  ],
+  [
+   "32023R2854",
+   "amends",
+   "32020L1828"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "31996L0009"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "31998L0006"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32000L0031"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32001L0029"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32004L0048"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32005L0029"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32008D0768"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32008R0765"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32009R0223"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32011L0083"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32012R1025"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32015L0849"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32015R0847"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32016L0943"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32018R1807"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32019L0770"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32019L0790"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32019L1024"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32021R0784"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32022R0868"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32022R1925"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32022R2065"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32022R2554"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32023L1544"
+  ],
+  [
+   "32023R2854",
+   "cites",
+   "32023R1543"
+  ],
+  [
+   "32024R1183",
+   "amends",
+   "32014R0910"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "31999L0093"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32019R0881"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32019R1157"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32022D2481"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32022L2555"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32022R1925"
+  ],
+  [
+   "32024R1183",
+   "cites",
+   "32022R2065"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32008R0300"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32013R0167"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32013R0168"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32014R0090"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32016L0797"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32018R0858"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32018R1139"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32019R2144"
+  ],
+  [
+   "32024R1689",
+   "amends",
+   "32020L1828"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "31985L0374"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32002F0584"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32002L0014"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32005L0029"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32006L0042"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32008D0768"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32008L0048"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32008R0765"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32009L0138"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32009R0810"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32012R1025"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32013L0032"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32013L0036"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32013R0575"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32013R1024"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32014L0017"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32014L0031"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32014L0032"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32016L0097"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32016L0680"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32016L0943"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32016L2102"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32017R0745"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32017R0746"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32019L0790"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32019L1937"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32019R0881"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32019R1020"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32022L2557"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32022R0868"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32022R2065"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32023R0988"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32023R2854"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32024D01459"
+  ],
+  [
+   "32024R1689",
+   "cites",
+   "32024R0900"
+  ],
+  [
+   "32024R2847",
+   "amends",
+   "32013R0168"
+  ],
+  [
+   "32024R2847",
+   "amends",
+   "32019R1020"
+  ],
+  [
+   "32024R2847",
+   "amends",
+   "32020L1828"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32002L0058"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32003H0361"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32008D0768"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32008R0765"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32012R1025"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32014L0024"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32014L0025"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32014L0053"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32014L0090"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32014R0910"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32016L0943"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32017R0745"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32017R0746"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32018R1139"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32018R1725"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32019R0881"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32019R2144"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32022L2555"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32022R0030"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32022R2554"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32023R0988"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32023R1230"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32024L2853"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32024R0482"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32024R1689"
+  ],
+  [
+   "32024R2847",
+   "cites",
+   "32024R1781"
+  ]
+ ]
+}
