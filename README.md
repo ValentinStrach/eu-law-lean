@@ -495,6 +495,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `ATADTests.lean` | Interest limitation and carry-forward, exit tax instalments, CFC inclusion, hybrid responses, a dispute time line |
 | `OldIndirect.lean` | Seven older indirect-tax directives: five are spent (68/221 average rates, 77/82 Danish derogation, 83/648 and 86/247 Greek VAT deferments, 91/680 transitional dates); the Thirteenth VAT Directive 86/560 (refunds to non-Union taxable persons, with a refund decision procedure) and Directive 2008/7 on capital duty (prohibitions, standstill and ratchet, Fantask fees) are in force. Proved: a refund never exceeds the claim; capital duty never exceeds 1 % and never comes back once abolished; there is no gap between the end of frontier controls and the transitional VAT regime |
 | `OldIndirectTests.lean` | Status, rounding, Greek deadlines, a third-country exhibitor's refund claim, a capital duty regime |
+| `VATAdmin.lean` | VAT administration: refund Directive 2008/9 (pro rata, periods and minimums, 30 September deadline, decision and payment deadlines, interest), cooperation Regulation 904/2010 with 2025/517 and 2026/1743 (reply limits, refusal grounds, payment data in CESOP, EPPO and OLAF access from 2027), Implementing Regulation 282/2011 (fixed establishment, customer location presumptions, electronic services, platforms, OSS and IOSS procedure). Proved: a refund never exceeds the deductible VAT; the decision deadline is never under 4 months, and at least 6 once information is requested; a VAT number alone never makes a fixed establishment |
+| `VATAdminTests.lean` | Dated scenarios for the three acts, and checks over every month and quarter from 2024 to 2030 |
 
 ### Finance (`EuLawLean/Finance/`)
 
