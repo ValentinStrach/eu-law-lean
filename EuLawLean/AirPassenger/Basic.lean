@@ -1,0 +1,52 @@
+/-!
+# Air passenger rights: shared vocabulary
+
+Types shared by Regulation (EC) No 261/2004 and its recast, Regulation (EU) 2026/2202.
+
+Units: distances in kilometres, times and delays in minutes, money in whole euros.
+-/
+
+namespace EuLaw.AirPassenger
+
+/-- Great-circle distance of the flight, in kilometres (Art. 7(4) of Reg. 261/2004). -/
+abbrev Km := Nat
+
+/-- A duration in minutes. -/
+abbrev Minutes := Nat
+
+/-- An amount in euros. -/
+abbrev Euros := Nat
+
+/-- Hours to minutes. -/
+def hours (h : Nat) : Minutes := 60 * h
+
+/-- Where an airport is, for the purpose of the scope rules (Art. 3). -/
+inductive Location where
+  | memberState
+  | thirdCountry
+  deriving DecidableEq, Repr
+
+/-- The disruption suffered by the passenger. -/
+inductive Disruption where
+  /-- Arrival at the final destination later than scheduled, by `arrivalDelay` minutes. -/
+  | delay (arrivalDelay : Minutes)
+  /-- Cancellation, notified `noticeDays` days before departure. If a rerouting was offered,
+      `reroute` gives how many minutes earlier it departs and how many minutes later it arrives
+      than the original flight. -/
+  | cancellation (noticeDays : Nat) (reroute : Option (Minutes × Minutes))
+  /-- Denied boarding against the passenger's will. -/
+  | deniedBoarding
+  deriving Repr
+
+/-- The facts of a case, as far as compensation is concerned. -/
+structure Flight where
+  departure : Location
+  arrival : Location
+  /-- The operating carrier is a Community (EU) carrier. -/
+  euCarrier : Bool
+  distance : Km
+  /-- Both airports are in Member States. -/
+  intraEU : Bool := departure == .memberState && arrival == .memberState
+  deriving Repr
+
+end EuLaw.AirPassenger

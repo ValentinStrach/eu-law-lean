@@ -1,0 +1,6 @@
+name = "eu-law-lean"
+version = "0.1.0"
+defaultTargets = ["EuLawLean"]
+
+[[lean_lib]]
+name = "EuLawLean"
