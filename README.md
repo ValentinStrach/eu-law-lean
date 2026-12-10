@@ -414,6 +414,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `BridgeForEU.lean` | Border Regions' instrument BRIDGEforEU, Regulation 2025/925: scope (land and maritime borders between Member States), cross-border obstacles, coordination points, cross-border files, assessment steps, information time limits (3 or 6 months, plus at most 3), the Cross-Border Facilitation Tool and its 8-month limit, redress. Proved: there is no duty to resolve an obstacle; counterexample: an extended deadline (9 months) can fall after the Tool's 8-month limit |
 | `BridgeForEUTests.lean` | A file submitted on 15 January 2026 followed to its outcome, with weekend and holiday roll-over |
+| `HistoricMeasures.lean` | Spent ERDF measures: Friuli earthquake contribution (Reg 1506/76), Greek islands (Reg 215/84 with the Reg 2615/80 rates as amended by 214/84) and textile and other zones (Reg 219/84 as amended by 3636/85): programme periods, contribution rates, degressive aids, caps, own share, advances. Proved: every measure is spent (the last programme ended on 25 February 1991) and the programmes outlived their legal basis; counterexample: the Friuli contribution drops at the 10 million threshold. CELLAR still flags all three in force (override added) |
+| `HistoricMeasuresTests.lean` | Programme dates, Friuli rates, degressive plans, feasibility cap, advances, Greek island coverage |
 
 ### Coverage (`COVERAGE.md`)
 
