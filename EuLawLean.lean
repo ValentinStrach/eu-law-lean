@@ -199,3 +199,5 @@ import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
 import EuLawLean.Statistics.EducationTests
+import EuLawLean.Statistics.Migration
+import EuLawLean.Statistics.MigrationTests

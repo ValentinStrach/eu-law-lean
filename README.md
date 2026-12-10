@@ -388,6 +388,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `Education.lean` | Education and lifelong learning statistics, Regulation 452/2008 as amended by 2019/1700 (the Adult Education Survey moved to the IESS framework from 2021), with Commission Regulation 912/2013 (reference periods, transmission deadlines, quality reports, the 25 Annex I tables), the 2013 derogations and the spent 2016 survey rules. Proved: deadlines move strictly later with the reference year, every data set is due before the quality report, all derogations ended by 2019 |
 | `EducationTests.lean` | The 2024/25 data calendar, first transmissions, derogations in force on given dates, survey deadlines with weekend and holiday shifts |
+| `Migration.lean` | Migration and international protection statistics, Regulation 862/2007 as amended by 2020/851: the 41 data sets with periodicity, transmission deadlines, first reference periods and breakdowns; the 12-month migration test; derogations; the deletion of Art. 3 from 2028 by Regulation 2025/2458. Proved: deadlines run 2 to 12 months and a later period is never due earlier; found: 2025/2458 has no saving clause for Art. 3, so for reference year 2027 flows and acquisitions of citizenship are owed under neither act (one reading) or the population is owed under both (the other) |
+| `MigrationTests.lean` | Due dates for 2025 to 2028, the two deadline readings diverging in both directions, breakdowns, the 2028 hand-over |
 
 ### Coverage (`COVERAGE.md`)
 
