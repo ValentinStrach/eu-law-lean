@@ -1,2 +1,4 @@
 .lake/
 __pycache__/
+tools/crossref/data/all/sparql/
+tools/crossref/data/all/text/
