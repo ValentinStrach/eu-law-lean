@@ -162,6 +162,13 @@
       "effective": "2016-10-01",
       "reason": "spent: modifies ESA 95 (Reg 2223/96) only; ESA 95 no longer applied for statistics since 1.9.2014 (Art. 5 Reg 549/2013) nor for own resources since Decision 2014/335 (in force 1.10.2016); its rules are restated in ESA 2010 Annex A; not repealed by Reg 2023/734 (Annex III); CELLAR still flags it in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0734"
+    },
+    {
+      "celex": "32015R0768",
+      "inForce": false,
+      "effective": "2021-01-01",
+      "reason": "spent: extends Regulation (EU) No 331/2014 (Pericles 2020) to non-euro Member States; Regulation 331/2014 was repealed with effect from 1 January 2021 by Regulation (EU) 2021/840 Art. 15 (initiated actions continue until closure, Art. 16(1)); the successor extension is Regulation (EU) 2021/1696; CELLAR still flags it in force",
+      "source": "http://publications.europa.eu/resource/celex/32021R0840"
     }
   ]
 }

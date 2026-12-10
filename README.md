@@ -514,6 +514,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `MiCATests.lean` | Token sales, stablecoin issuers, exchanges, market abuse fines, ESAP submissions |
 | `SustainableFinance.lean` | SFDR 2019/2088 (Art. 6, 8 and 9 products, principal adverse impacts above 500 employees), Taxonomy Regulation 2020/852 (alignment with DNSH and minimum safeguards, KPIs, scope after Omnibus I) and ESG rating activities 2024/3005 (authorisation, small providers, fines, ESMA fees). Proved: harming any one objective defeats alignment; Taxonomy KPIs never exceed 100 %; the Omnibus I scope is a strict subset of the earlier one |
 | `SustainableFinanceTests.lean` | Asset manager cases, fund classifications, wind farm and gas plant alignment, ESG rating provider authorisation, fees |
+| `Markets.lean` | Financial markets: Short Selling Regulation 236/2012 (0.1 % notification and 0.5 % publication thresholds, sovereign thresholds, cover and locate, emergency measures, circuit breaker), CSDR 909/2014 as amended by 2023/2845 and 2025/2075 (T+1 from 11 October 2027, cash penalties, buy-in), the European Systemic Risk Board 1092/2010 (votes, quorums, act-or-explain), Single Resolution Fund contributions 2015/81 and the spent Pericles 2020 extension 2015/768. Proved: public disclosure always implies notification, not conversely; publishing a warning always needs the two-thirds quorum; the blended SRF contribution lies between the two methods |
+| `MarketsTests.lean` | Threshold crossings, TARGET2 deadlines, penalties, ESRB votes, SRF contributions |
 
 ### Energy (`EuLawLean/Energy/`)
 

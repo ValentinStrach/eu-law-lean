@@ -325,3 +325,5 @@ import EuLawLean.Programmes.Investment
 import EuLawLean.Programmes.InvestmentTests
 import EuLawLean.Statistics.NationalAccounts
 import EuLawLean.Statistics.NationalAccountsTests
+import EuLawLean.Finance.Markets
+import EuLawLean.Finance.MarketsTests
