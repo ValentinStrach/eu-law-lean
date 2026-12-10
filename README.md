@@ -56,6 +56,10 @@ python3 -I tools/crossref/fetch.py          # re-extract (add --refresh to bypas
 tools/crossref/report.sh                    # print the report
 ```
 
+A manual check of the 20 uncovered findings against the published texts is in
+[`reports/2026-12-digital-law-dangling-references.md`](reports/2026-12-digital-law-dangling-references.md)
+(index: [`reports/README.md`](reports/README.md)).
+
 Known limitations: CELLAR citation edges reflect acts as adopted, not consolidated texts; in-force
 flags can be wrong (Commission Recommendation 2003/361 on SMEs is flagged not in force with no
 successor); correspondence clauses are detected by text pattern.
