@@ -5,3 +5,6 @@ import EuLawLean.AirPassenger.Reg261.Tests
 import EuLawLean.AirPassenger.Reg2026_2202
 import EuLawLean.AirPassenger.Regime
 import EuLawLean.CrossRef.Report
+import EuLawLean.Time.Calendar
+import EuLawLean.Time.Reg1182_71
+import EuLawLean.Consumer.Dir2011_83

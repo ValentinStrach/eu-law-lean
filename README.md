@@ -19,6 +19,19 @@ and tooling that checks the EU statute book itself.
 Modelling assumptions are written in each file's docstring. The 2026/2202 text has no transitional
 provision; choosing the regime by scheduled departure date is an assumption.
 
+### Time limits (`EuLawLean/Time/`)
+
+| File | What it models |
+|---|---|
+| `Calendar.lean` | Gregorian dates, weekdays, adding days and months, with proofs of round-trip and monotonicity |
+| `Reg1182_71.lean` | Regulation (EEC, Euratom) No 1182/71 on periods, dates and time limits: periods in days, weeks, months and years (Art. 3(1)-(3)), extension to the next working day (Art. 3(4)), at least two working days (Art. 3(5)). Proved: a period never ends on a weekend or public holiday, and a later event never gives an earlier end |
+
+### Consumer law (`EuLawLean/Consumer/`)
+
+| File | What it models |
+|---|---|
+| `Dir2011_83.lean` | Right of withdrawal under Directive 2011/83/EU (consolidated 27 September 2026): start of the 14-day period by contract type (Art. 9(2)), 30-day option (Art. 9(1a)), 12-month extension when the consumer was not informed (Art. 10), exceptions (Art. 16(a)-(m)), timely withdrawal (Arts. 11(2), 11a(5)). Proved: missing information never shortens the period, and the deadline is always a working day |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
