@@ -307,3 +307,5 @@ import EuLawLean.Energy.Products
 import EuLawLean.Energy.ProductsTests
 import EuLawLean.Energy.OilAndMethane
 import EuLawLean.Energy.OilAndMethaneTests
+import EuLawLean.Economy.Misc
+import EuLawLean.Economy.MiscTests
