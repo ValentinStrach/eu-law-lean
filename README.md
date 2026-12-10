@@ -529,6 +529,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `GasTests.lean` | N-1 cases, storage volumes and deviations, solidarity, discounts, unbundling, dates |
 | `Products.lean` | Ecodesign Directive 2009/125 as retained by Art. 79 ESPR, energy labelling Regulation 2017/1369 (A-G scale, rescaling triggers, label changeover, EPREL), Ecodesign for Sustainable Products Regulation 2024/1781 (destruction ban for unsold apparel and footwear from 19 July 2026 with the 2026/296 derogations, disclosure, digital product passport) and tyre labelling Regulation 2020/740 (classes A-E, noise, snow and ice grip). Proved: the 30 % and 50 % rescaling triggers are independent; micro and small enterprises are never caught by the destruction ban, and preparing for reuse never counts as destruction; C3 tyre grading is stricter than C2, which is stricter than C1 |
 | `ProductsTests.lean` | Legacy product groups, review triggers, the 2021 rescaling, destruction cases, disclosure years, tyre labels |
+| `OilAndMethane.lean` | Emergency oil stocks Directive 2009/119 (crude oil equivalent methods, 90 days of imports or 61 of consumption, specific stocks, delegations, reporting), petrol vapour Stage I 94/63 and Stage II 2009/126 (85 % capture), methane Regulation 2024/1787 (leak detection and repair, venting and flaring, inactive wells, coal mines, importer equivalence, with the 2026 postponement as a comparison schedule). Proved: routine flaring is never lawful; venting is unlawful when flaring was feasible; no importer is under strict equivalence in 2026 |
+| `OilAndMethaneTests.lean` | An illustrative stock obligation, Stage I and II stations, leak repairs, venting cases, coal bans, import contracts |
 
 ### Coverage (`COVERAGE.md`)
 
