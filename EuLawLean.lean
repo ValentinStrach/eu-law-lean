@@ -170,3 +170,10 @@ import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
 import EuLawLean.Health.SPC
 import EuLawLean.Health.Tests
+import EuLawLean.Climate.Cap
+import EuLawLean.Climate.Compliance
+import EuLawLean.Climate.FreeAllocation
+import EuLawLean.Climate.MSR
+import EuLawLean.Climate.ETS2
+import EuLawLean.Climate.CBAM
+import EuLawLean.Climate.Tests
