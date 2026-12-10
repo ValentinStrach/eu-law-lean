@@ -160,3 +160,6 @@ import EuLawLean.Citizenship.PermanentResidence
 import EuLawLean.Citizenship.EqualTreatment
 import EuLawLean.Citizenship.Expulsion
 import EuLawLean.Citizenship.Tests
+import EuLawLean.Food.GeneralFoodLaw
+import EuLawLean.Food.FoodInformation
+import EuLawLean.Food.Tests
