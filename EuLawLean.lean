@@ -237,3 +237,5 @@ import EuLawLean.Regional.CPR2014
 import EuLawLean.Regional.CPR2014Tests
 import EuLawLean.Regional.Funds2014
 import EuLawLean.Regional.Funds2014Tests
+import EuLawLean.Competition.UnfairTradingPractices
+import EuLawLean.Competition.UnfairTradingPracticesTests
