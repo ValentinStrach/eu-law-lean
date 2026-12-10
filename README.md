@@ -489,6 +489,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `FasterTests.lean` | Worked cases for both acts |
 | `Exemptions.lean` | Tax exemptions for individuals: traveller allowances (Directive 2007/74: EUR 300 or 430, tobacco and alcohol limits), small gift consignments (2006/79: EUR 45), VAT exemptions on final importation (2009/132, whose EUR 10/22 small-consignment exemption ended on 1 July 2021), personal property moved between Member States (2009/55), temporary importation of means of transport (83/182: 6 months in any 12). Proved: a single item above the threshold is never exempt; a 51st cigarette in a gift parcel taxes all 51; a resident of the importing State is never exempt |
 | `ExemptionsTests.lean` | Air and land travellers, a gift parcel, moving from Japan and from Belgium, a car driven in another Member State |
+| `DirectTax.lean` | Parent-Subsidiary Directive 2011/96 (10 % holding, 2-year option after Denkavit, anti-abuse rule, exemption or credit, hybrid loans, 5 % costs), Interest and Royalties Directive 2003/49 (25 % association, beneficial ownership after the Danish cases, exclusions, spent transitional caps), Merger Directive 2009/133 (operations, 10 % cash limit, tax neutrality and carry-over, anti-abuse). Proved: no rule based only on control from outside the EU can match the abuse test (Eqiom, Deister); a merger defers the gain but never exempts it |
+| `DirectTaxTests.lean` | A Luxembourg-Germany dividend, a hybrid loan, a conduit, sister-company interest, a cross-border merger |
 
 ### Coverage (`COVERAGE.md`)
 

@@ -275,3 +275,5 @@ import EuLawLean.Tax.Faster
 import EuLawLean.Tax.FasterTests
 import EuLawLean.Tax.Exemptions
 import EuLawLean.Tax.ExemptionsTests
+import EuLawLean.Tax.DirectTax
+import EuLawLean.Tax.DirectTaxTests
