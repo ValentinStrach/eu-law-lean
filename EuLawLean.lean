@@ -245,3 +245,5 @@ import EuLawLean.Competition.BlockExemptions
 import EuLawLean.Competition.BlockExemptionsTests
 import EuLawLean.Competition.ForeignSubsidies
 import EuLawLean.Competition.ForeignSubsidiesTests
+import EuLawLean.Copyright.Marrakesh
+import EuLawLean.Copyright.MarrakeshTests

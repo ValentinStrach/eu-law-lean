@@ -403,6 +403,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `OrphanWorksTests.lean` | Library, film archive and public broadcaster scenarios, invalid searches, a rightholder's heir coming forward |
 | `CollectiveManagement.lean` | Collective Rights Management Directive 2014/26/EU: collecting societies and independent management entities (C-10/22 LEA v Jamendo), rightholders' withdrawal with at most six months' notice, the general assembly, management fees and deductions, distribution within nine months and non-distributable amounts, the transparency report, multi-territorial licensing of online music rights. Proved: amounts distributed plus deductions equal revenue exactly, nothing is non-distributable before 3 years; counterexample: chaining the Art. 13 periods is not the same as adding them (30 December, not 31 December) |
 | `CollectiveManagementTests.lean` | Societies and entities, withdrawal dates, fees, distribution statuses, deadlines for financial year 2025, online music licensing duties |
+| `Marrakesh.lean` | Marrakesh Directive 2017/1564 and Regulation 2017/1563: beneficiary persons, authorised entities, covered works, permitted uses in the Union, compensation schemes, export to and import from Treaty parties, obligations of authorised entities. Proved: no contract can override the exception; an imported copy can never be re-exported; beneficiaries never pay compensation |
+| `MarrakeshTests.lean` | Braille library lending across borders, a copy made for a dyslexic child, exports to Canada, the US and the UK, a compensation scheme |
 
 ### Statistics (`EuLawLean/Statistics/`)
 
