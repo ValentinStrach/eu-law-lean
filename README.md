@@ -67,8 +67,14 @@ provision; choosing the regime by scheduled departure date is an assumption.
 | `Classification.lean` | Medical Device Regulation (EU) 2017/745 (consolidated 9 November 2026), Annex VIII: implementing rules and classification rules 1 to 22, classes I, IIa, IIb, III and the Is/Im/Ir subtypes; the strictest applicable rule wins (Section 3.5). Proved: the class is the maximum over applicable rules, and rules 14, 15, 19 and 22 never lower it. About 35 devices checked against MDCG 2021-24 Rev.1 |
 | `Conformity.lean` | Conformity assessment routes by class (Art. 52, Annexes IX to XI), clinical evaluation consultation (Art. 54). Proved: a notified body is fully involved for every class above I |
 | `Transition.lean` | Legacy devices (Art. 120 as amended by Regulation 2023/607 and 2024/1860): placing on the market until 31 December 2027 or 2028, conditions, no sell-off date, supply interruption notice (Art. 10a) |
+| `PostMarket.lean` | Post-market surveillance (Arts. 83-86): PMS report for class I, PSUR at least every two years for IIa and annually for IIb and III, submission route. Proved: a higher class never has a longer interval |
+| `Vigilance.lean` | Serious incident reporting (Art. 87): 2 days for a serious public health threat, 10 days for death or unanticipated serious deterioration, 15 days otherwise, counted per MDCG 2023-3 with Regulation 1182/71; FSCA, trend reporting (Art. 88). Proved: the strictest applicable deadline applies, and a later awareness never gives an earlier deadline |
+| `UDI.lean` | UDI carriers on labels (2021/2023/2025 by class) and direct marking of reusable devices two years later (Art. 123(3)(f), (g)), Eudamed registration (Art. 29). Proved: a higher class is never later |
+| `PRRC.lean` | Person responsible for regulatory compliance (Art. 15): qualification routes, micro and small enterprises may have one at their disposal |
+| `ClinicalInvestigation.lean` | Clinical investigations (Arts. 70-80): validation, immediate start for class I and non-invasive IIa/IIb, 45 (+20) day authorisation, PMCF notification, substantial modifications, end-of-investigation reports |
+| `PostMarketTests.lean` | A knee brace, a class III hip incident with a death, a public health threat, UDI on 1 January 2024, a small company PRRC, a class IIb implant investigation |
 
-The targeted revision proposal COM(2025) 1023 is not adopted and is not modelled; the file headers describe what it would change.
+The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vigilance, PSUR every two years for IIb and III) is not adopted and is not modelled; the file headers describe what it would change.
 
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
