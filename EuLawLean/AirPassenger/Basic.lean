@@ -45,8 +45,10 @@ structure Flight where
   /-- The operating carrier is a Community (EU) carrier. -/
   euCarrier : Bool
   distance : Km
-  /-- Both airports are in Member States. -/
-  intraEU : Bool := departure == .memberState && arrival == .memberState
   deriving Repr
+
+/-- Both airports are in Member States (derived, so it cannot contradict the airports). -/
+def Flight.intraEU (f : Flight) : Bool :=
+  f.departure == .memberState && f.arrival == .memberState
 
 end EuLaw.AirPassenger
