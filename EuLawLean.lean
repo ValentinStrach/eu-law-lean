@@ -301,3 +301,5 @@ import EuLawLean.Energy.Electricity
 import EuLawLean.Energy.ElectricityTests
 import EuLawLean.Energy.OldRegs
 import EuLawLean.Energy.OldRegsTests
+import EuLawLean.Energy.Gas
+import EuLawLean.Energy.GasTests

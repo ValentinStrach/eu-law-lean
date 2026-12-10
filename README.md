@@ -525,6 +525,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `ElectricityTests.lean` | Cases for the three acts |
 | `OldRegs.lean` | Summer time (Directive 2000/84: switch dates for any year, clock changes, simultaneity), crude oil import registration (Regulation 2964/95), Euratom investment notification thresholds (2587/1999), Euratom Arbitration Committee procedure (7/63), and the spent 1983 and 1984 energy strategy measures for Germany and the United Kingdom (625/83, 1890/84). Proved: the switch dates are always Sundays, on day 25 to 31; summer time lasts exactly 210 or 217 days; an arbitration board can never tie |
 | `OldRegsTests.lean` | The Commission's summer-time schedules 2022 to 2031, crude oil aggregation and deadlines, threshold cases, arbitration time limits, payment schemes |
+| `Gas.lean` | Security of gas supply Regulation 2017/1938 as amended up to 2026/146 (N-1 formula, supply standard, storage targets met between 1 October and 1 December with flexibilities until 2027, crisis levels, solidarity), gas and hydrogen networks Regulation 2024/1789 (tariff discounts, hydrogen access, demand aggregation and the Russian exclusion, ENNOH) and market Directive 2024/1788 (no unabated fossil gas contracts beyond 2049, switching, price crisis, unbundling, hydrogen derogations). Proved: the storage target stays at least 70 % under every lawful deviation; the solidarity timetable is consistent (18 + 6 + 24 = 48 hours); negotiated hydrogen access ends exactly when regulated tariffs begin |
+| `GasTests.lean` | N-1 cases, storage volumes and deviations, solidarity, discounts, unbundling, dates |
 
 ### Coverage (`COVERAGE.md`)
 
