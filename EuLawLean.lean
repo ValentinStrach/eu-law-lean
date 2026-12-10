@@ -63,3 +63,8 @@ import EuLawLean.Tax.VAT.Tests
 import EuLawLean.Tax.Pillar2.TopUpTax
 import EuLawLean.Tax.Pillar2.Scope
 import EuLawLean.Tax.Pillar2.Tests
+import EuLawLean.Agriculture.CMO.Intervention
+import EuLawLean.Agriculture.CMO.MarketingStandards
+import EuLawLean.Agriculture.CMO.Contracts
+import EuLawLean.Agriculture.CMO.ExceptionalMeasures
+import EuLawLean.Agriculture.CMO.Tests

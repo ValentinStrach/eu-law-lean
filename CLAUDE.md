@@ -12,6 +12,7 @@ Lean 4 formalisation of EU law. Everything in English. No Mathlib. Build: `lake 
 - `EuLawLean/Tax/DAC/`: Directive 2011/16/EU, `DAC6.lean` (Art. 8ab, Annex IV, privilege after C-694/20, C-623/22, DAC8), `DAC7.lean` (platforms), `DAC8.lean` (crypto-assets).
 - `EuLawLean/Tax/VAT/`: VAT Directive 2006/112/EC with 2022/542, 2020/285 and ViDA 2025/516 (`Basic.lean`, `Rates.lean`, `PlaceOfSupply.lean`, `SME.lean`, `Tests.lean`).
 - `EuLawLean/Tax/Pillar2/`: Pillar Two, Directive 2022/2523 (`TopUpTax.lean`, `Scope.lean`, `Tests.lean`).
+- `EuLawLean/Agriculture/CMO/`: CMO Regulation 1308/2013 as amended by 2026/471 and 2026/1739 (`Intervention.lean`, `MarketingStandards.lean`, `Contracts.lean`, `ExceptionalMeasures.lean`, `Tests.lean`).
 - `EuLawLean/CrossRef/`: cross-reference checker and `Domain` (`Basic.lean`), generated per-domain data (`Data/Digital.lean`, `Data/Consumer.lean`, `Data/Transport.lean`, do not edit by hand), report formatting (`Report.lean`), per-domain checks and reports (`Report/<Domain>.lean`).
 - `tools/crossref/`: `fetch.py` (CELLAR SPARQL extraction, domains in `DOMAINS`, cache in `data/`), `overrides.json` (reviewed metadata corrections, each with reason and source), `report.sh <domain>`. New domain: add it to `DOMAINS`, run `fetch.py <domain>`, add `Report/<Domain>.lean` and its import in `EuLawLean.lean`.
 - `reports/`: public reports (index in `reports/README.md`), e.g. `2026-12-digital-law-dangling-references.md`, `2026-12-consumer-law-dangling-references.md`, `2026-12-transport-dangling-references.md`.

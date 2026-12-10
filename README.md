@@ -110,6 +110,16 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `Scope.lean` | EUR 750 million revenue test (Art. 2), excluded entities, de minimis (Art. 30), initial phase (Art. 49), delayed application (Art. 50), transitional CbCR and side-by-side safe harbours, DAC9 filing deadlines |
 | `Tests.lean` | A jurisdiction taxed at 9 % with EUR 100 million profit in 2026 (top-up tax EUR 5 656 800), a jurisdiction at 16 %, IIR at 80 % ownership, a group at EUR 700 million |
 
+### Agriculture: common market organisation (`EuLawLean/Agriculture/CMO/`)
+
+| File | What it models |
+|---|---|
+| `Intervention.lean` | Public intervention under Regulation 1308/2013 (consolidated 18 August 2026) with the figures of Council Regulation 1370/2013: reference thresholds (e.g. cereals EUR 101.31/t, skimmed milk powder EUR 169.80/100 kg), periods, fixed price versus tender, quantity limits (3 million t wheat, 50 000 t butter, 109 000 t SMP). Proved: no buying-in price ever exceeds the threshold, fixed-price quantities stay within the limit |
+| `MarketingStandards.lean` | Annex VII sales descriptions: spreadable fats (proved mutually exclusive), reserved milk names, wine and liqueur wine alcohol limits, and the "alcohol-free" / "reduced alcohol" terms from 19 September 2027 (Regulation 2026/471). The proofs expose a labelling gap: a partially de-alcoholised wine less than 30 % below its category minimum gets no term |
+| `Contracts.lean` | Written contracts (Arts. 148, 168), before and after 19 August 2028 (Regulation 2026/1739) |
+| `ExceptionalMeasures.lean` | Market disturbance and crisis measures (Arts. 219-222) |
+| `Tests.lean` | Concrete intervention offers, spreads, wines and contracts |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
