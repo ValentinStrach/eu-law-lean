@@ -455,6 +455,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `LatePaymentTests.lean` | EUR 10 000 paid 30 days late across 1 July 2026 (EUR 84.79 interest), rent instalments, the default triggers, public limits |
 | `Audit.lean` | Statutory Audit Directive 2006/43 (as amended up to Omnibus I 2026/470) and PIE Audit Regulation 537/2014: public-interest entities, firm approval, training, independence cooling-off, non-audit services cap (70 %) and fee dependence (15 %), prohibited services (including those for sustainability assurers), auditor selection, engagement duration and extensions, partner rotation, audit committee, shareholder thresholds. Proved: an auditor's tenure never exceeds 26 years; no key partner serves an eighth consecutive year; Art. 37(3) ("more than 5 %") and Art. 38(3) ("5 % or more") disagree at exactly 5 % |
 | `AuditTests.lean` | Fee cap and dependence scenarios, service bans, tenure, rotation, committee composition, deadlines |
+| `Restructuring.lean` | Restructuring and Insolvency Directive 2019/1023: stay of enforcement (4 months, 12 at most), class voting (majorities of at most 75 %), best-interest test, confirmation, cross-class cram-down with relative and absolute priority, discharge within 3 years and disqualification, data collection with Implementing Regulation 2026/2537. Proved: equity approval alone never allows a cram-down; read literally, relative priority fails for a dissenting class that gets nothing whenever a junior class exists |
+| `RestructuringTests.lean` | Stays and extensions, class votes, a three-class cram-down, discharge dates |
 
 ### Intellectual property (`EuLawLean/IP/`)
 

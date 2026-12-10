@@ -253,3 +253,5 @@ import EuLawLean.Company.Audit
 import EuLawLean.Company.AuditTests
 import EuLawLean.IP.Enforcement
 import EuLawLean.IP.EnforcementTests
+import EuLawLean.Company.Restructuring
+import EuLawLean.Company.RestructuringTests
