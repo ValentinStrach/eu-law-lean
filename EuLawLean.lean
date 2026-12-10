@@ -131,3 +131,6 @@ import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
 import EuLawLean.Competition.StateAidProcedure
 import EuLawLean.Competition.StateAidProcedureTests
+import EuLawLean.Sanctions.Ownership
+import EuLawLean.Sanctions.AssetFreeze
+import EuLawLean.Sanctions.Tests
