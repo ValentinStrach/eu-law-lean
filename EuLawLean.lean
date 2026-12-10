@@ -195,3 +195,5 @@ import EuLawLean.Institutions.OfficialJournal
 import EuLawLean.Institutions.OfficialJournalTests
 import EuLawLean.Citizenship.ConsularProtection
 import EuLawLean.Citizenship.ConsularProtectionTests
+import EuLawLean.Copyright.OrphanWorks
+import EuLawLean.Copyright.OrphanWorksTests
