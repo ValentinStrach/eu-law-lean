@@ -236,6 +236,15 @@ What remains to formalise: all 1,997 basic regulations and directives of the Par
 | `Restrictions.lean` | Annex XVII entries 51 and 52 (phthalates), 63 (lead), 78 (microplastics, as amended in 2026), 82 (PFAS in firefighting foams) |
 | `Tests.lean` | Illustrative cases with real substances |
 
+### Banking resolution (`EuLawLean/Banking/`)
+
+| File | What it models |
+|---|---|
+| `Waterfall.lean` | Creditor hierarchy (BRRD Arts. 48 and 108, before and after the 2026 crisis management reform, Directive 2026/806), loss waterfall, covered deposits excluded, pro rata within a class, no creditor worse off. Proved: losses are conserved and a junior class is fully used before a senior one takes any loss |
+| `Resolution.lean` | Single Resolution Mechanism Regulation 806/2014 as amended by Directive 2024/1174 and Regulation 2026/808 (from 11 May 2028): conditions for resolution (Art. 18), failing or likely to fail, public interest test before and after the reform, resolution tools (Art. 22) |
+| `Funding.lean` | Fund only after 8 % bail-in and at most 5 % of total liabilities and own funds (Art. 27(7)), deposit guarantee scheme bridge after the reform, MREL calibration and floors, Single Resolution Fund target and contribution caps |
+| `Tests.lean` | Stylised resolutions with an invented balance sheet: a sale like Banco Popular, an open-bank bail-in with compensation, the Fund blocked or capped, a mid-size bank with the deposit guarantee bridge |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:

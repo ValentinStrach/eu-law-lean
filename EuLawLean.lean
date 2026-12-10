@@ -116,3 +116,7 @@ import EuLawLean.Chemicals.Tests
 import EuLawLean.Competition.Antitrust
 import EuLawLean.Competition.Fines
 import EuLawLean.Competition.AntitrustTests
+import EuLawLean.Banking.Waterfall
+import EuLawLean.Banking.Resolution
+import EuLawLean.Banking.Funding
+import EuLawLean.Banking.Tests
