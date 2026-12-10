@@ -19,3 +19,15 @@ import EuLawLean.CrossRef.Report.Transport
 import EuLawLean.MDR.Classification
 import EuLawLean.MDR.Conformity
 import EuLawLean.MDR.Transition
+import EuLawLean.AirPassenger.Reg261.Assistance
+import EuLawLean.AirPassenger.Reg261.Rerouting
+import EuLawLean.AirPassenger.Reg261.Care
+import EuLawLean.AirPassenger.Reg261.Downgrading
+import EuLawLean.AirPassenger.Reg261.Extraordinary
+import EuLawLean.AirPassenger.Reg261.AssistanceTests
+import EuLawLean.AirPassenger.Reg2026_2202.Extraordinary
+import EuLawLean.AirPassenger.Reg2026_2202.Care
+import EuLawLean.AirPassenger.Reg2026_2202.Rerouting
+import EuLawLean.AirPassenger.Reg2026_2202.Downgrading
+import EuLawLean.AirPassenger.Reg2026_2202.Tests
+import EuLawLean.AirPassenger.Reg2026_2202.Comparison

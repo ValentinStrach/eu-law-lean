@@ -15,6 +15,9 @@ and tooling that checks the EU statute book itself.
 | `Reg261/Tests.lean` | Concrete cases checked at build time |
 | `Reg2026_2202.lean` | Regulation (EU) 2026/2202 amending 261/2004 (OJ 2 October 2026, applies from 23 October 2027): delay must *exceed* 3 hours, new cancellation rules, non-exhaustive list of extraordinary circumstances (Annex I), optional 50 % reduction of the 600 euro band (Art. 7(2)) |
 | `Regime.lean` | Which regulation applies by scheduled departure date, and theorems comparing the two regimes (e.g. a delay of exactly 3 hours: 250 euros before, 0 after) |
+| `Reg261/Rerouting.lean`, `Care.lean`, `Downgrading.lean` | Reg 261/2004 Arts. 8, 9, 10: refund or rerouting, care (meals, hotel) by delay and distance, downgrading refunds of 30/50/75 % (price per *Mennens*, C-255/15) |
+| `Reg261/Extraordinary.lean` | Art. 5(3) with CJEU case law (Wallentin-Hermann, McDonagh, van der Lans, Pešková, Krüsemann, Moens, Germanwings, LE v TAP, Airhelp, KU v SATA), each with its ECLI. Proved: the defence never removes care or rerouting |
+| `Reg2026_2202/` | The same rights as amended by 2026/2202: care every 2 hours of waiting, hotel capped at 3 nights in extraordinary circumstances (Art. 9(6)), self-rerouting with up to 400 % reimbursement (Art. 8(3)), the Annex list of extraordinary circumstances; `Comparison.lean` proves what changes, e.g. the Annex gives the same answer as the case law on every cause the Court has ruled on |
 
 Modelling assumptions are written in each file's docstring. The 2026/2202 text has no transitional
 provision; choosing the regime by scheduled departure date is an assumption.
