@@ -83,6 +83,43 @@
       "effective": "1991-02-26",
       "reason": "spent: Art. 13 ERDF specific measure; five-year special programmes (Art. 3(6)) from 1 April 1984 to 31 March 1989 and, for the German zones added by Reg 3636/85 (its Art. 3), from 26 February 1986 to 25 February 1991; legal basis repealed by Reg 1787/84 Art. 48 and Reg 4254/88 Art. 14, subject to Reg 2052/88 Art. 15; no repealing act, CELLAR still flags it in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R0219"
+    },
+    {
+      "celex": "31968L0221",
+      "inForce": false,
+      "effective": "1999-05-01",
+      "reason": "spent: implements Art. 97 EEC (average rates under cumulative turnover taxes), repealed by the Treaty of Amsterdam; all Member States apply VAT since 1 January 1987; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968L0221"
+    },
+    {
+      "celex": "31977L0082",
+      "inForce": false,
+      "effective": "1978-01-01",
+      "reason": "spent: the Danish derogation of Art. 1 ran up to and including 31 December 1977; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977L0082"
+    },
+    {
+      "celex": "31983L0648",
+      "inForce": false,
+      "repealedBy": "31986L0247",
+      "effective": "1986-01-01",
+      "reason": "spent: deferred Greek VAT to 1 January 1986; replaced by Directive 86/247 (effect 1 January 1986, Art. 2); Greece introduced VAT on 1 January 1987",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986L0247"
+    },
+    {
+      "celex": "31986L0247",
+      "inForce": false,
+      "effective": "1987-01-01",
+      "reason": "spent: deferred Greek VAT to 1 January 1987, when Greece introduced it; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986L0247"
+    },
+    {
+      "celex": "31991L0680",
+      "inForce": false,
+      "repealedBy": "32006L0112",
+      "effective": "2007-01-01",
+      "reason": "Art. 1 amended Directive 77/388, repealed with its amendments by Art. 411(1) of Directive 2006/112 (Annex XI Part A: 91/680 except Art. 2); Art. 2 operated on 31 December 1992 and Art. 3 on 1 January 1993; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0112"
     }
   ]
 }
