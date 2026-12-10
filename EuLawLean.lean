@@ -183,3 +183,5 @@ import EuLawLean.Banking.PrudentialTests
 import EuLawLean.Chemicals.CLP
 import EuLawLean.Chemicals.CLPTests
 import EuLawLean.CrossRef.Report.All
+import EuLawLean.Culture.ReturnOfObjects
+import EuLawLean.Culture.ReturnOfObjectsTests
