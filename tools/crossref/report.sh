@@ -1,11 +1,15 @@
 #!/bin/sh
-# Print the cross-reference report for EU digital law.
-# Usage: tools/crossref/report.sh [--fetch]
-#   --fetch  regenerate EuLawLean/CrossRef/Data.lean first (uses the cache in tools/crossref/data)
+# Print the cross-reference report of a domain (digital, consumer or transport).
+# Usage: tools/crossref/report.sh [--fetch] [domain]
+#   --fetch  regenerate EuLawLean/CrossRef/Data/<Domain>.lean first (uses the cache in tools/crossref/data)
+#   domain   defaults to digital
 set -e
 cd "$(dirname "$0")/../.."
 if [ "$1" = "--fetch" ]; then
-  python3 -I tools/crossref/fetch.py
+  shift
+  python3 -I tools/crossref/fetch.py ${1:-digital}
 fi
-lake build EuLawLean.CrossRef.Data >/dev/null
-lake env lean EuLawLean/CrossRef/Report.lean
+domain=${1:-digital}
+module=$(printf '%s' "$domain" | awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }')
+lake build "EuLawLean.CrossRef.Data.$module" >/dev/null
+lake env lean "EuLawLean/CrossRef/Report/$module.lean"

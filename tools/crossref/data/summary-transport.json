@@ -1,0 +1,877 @@
+{
+ "acts": {
+  "12007P/TXT": {
+   "celex": "12007P/TXT",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Charter of Fundamental Rights of the European Union"
+  },
+  "31986R4056": {
+   "celex": "31986R4056",
+   "eov": "2006-10-17",
+   "inForce": false,
+   "repealers": {
+    "32006R1419": true
+   },
+   "title": "Council Regulation (EEC) No 4056/86 of 22 December 1986 laying down detailed rules for the application of Articles 85 and 86 of the Treaty to maritime transport"
+  },
+  "31990L0314": {
+   "celex": "31990L0314",
+   "eov": "2018-06-30",
+   "inForce": false,
+   "repealers": {
+    "32015L2302": true
+   },
+   "title": "Council Directive 90/314/EEC of 13 June 1990 on package travel, package holidays and package tours"
+  },
+  "31991L0440": {
+   "celex": "31991L0440",
+   "eov": "2015-06-16",
+   "inForce": false,
+   "repealers": {
+    "32012L0034": true
+   },
+   "title": "Council Directive 91/440/EEC of 29 July 1991 on the development of the Community's railways"
+  },
+  "31991R0295": {
+   "celex": "31991R0295",
+   "eov": "2005-02-16",
+   "inForce": false,
+   "repealers": {
+    "32004R0261": true
+   },
+   "title": "Council Regulation (EEC) No 295/91 of 4 February 1991 establishing common rules for a denied-boarding compensation system in scheduled air transport"
+  },
+  "31992R2407": {
+   "celex": "31992R2407",
+   "eov": "2008-10-31",
+   "inForce": false,
+   "repealers": {
+    "32008R1008": true
+   },
+   "title": "Council Regulation (EEC) No 2407/92 of 23 July 1992 on licensing of air carriers"
+  },
+  "31992R2408": {
+   "celex": "31992R2408",
+   "eov": "2008-10-31",
+   "inForce": false,
+   "repealers": {
+    "32008R1008": true
+   },
+   "title": "Council Regulation (EEC) No 2408/92 of 23 July 1992 on access for Community air carriers to intra-Community air routes"
+  },
+  "31992R3577": {
+   "celex": "31992R3577",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EEC) No 3577/92 of 7 December 1992 applying the principle of freedom to provide sevices to maritime transport within Member States (maritime cabotage)"
+  },
+  "31993L0013": {
+   "celex": "31993L0013",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive 93/13/EEC of 5 April 1993 on unfair terms in consumer contracts"
+  },
+  "31995L0018": {
+   "celex": "31995L0018",
+   "eov": "2015-06-16",
+   "inForce": false,
+   "repealers": {
+    "32012L0034": true
+   },
+   "title": "Council Directive 95/18/EC of 19 June 1995 on the licensing of railway undertakings"
+  },
+  "31995L0046": {
+   "celex": "31995L0046",
+   "eov": "2018-05-24",
+   "inForce": false,
+   "repealers": {
+    "32016R0679": true
+   },
+   "title": "Directive 95/46/EC of the European Parliament and of the Council of 24 October 1995 on the protection of individuals with regard to the processing of personal data and on the free movement of such data"
+  },
+  "31996L0067": {
+   "celex": "31996L0067",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive 96/67/EC of 15 October 1996 on access to the groundhandling market at Community airports"
+  },
+  "31997R2027": {
+   "celex": "31997R2027",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EC) No 2027/97 of 9 October 1997 on air carrier liability in the event of accidents"
+  },
+  "31999D0468": {
+   "celex": "31999D0468",
+   "eov": "2011-02-28",
+   "inForce": false,
+   "repealers": {
+    "32011R0182": true
+   },
+   "title": "1999/468/EC: Council Decision of 28 June 1999 laying down the procedures for the exercise of implementing powers conferred on the Commission"
+  },
+  "32000L0043": {
+   "celex": "32000L0043",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive 2000/43/EC of 29 June 2000 implementing the principle of equal treatment between persons irrespective of racial or ethnic origin"
+  },
+  "32000X1218(01)": {
+   "celex": "32000X1218(01)",
+   "eov": "2009-11-30",
+   "inForce": false,
+   "repealers": {
+    "12007P/TXT": true
+   },
+   "title": "Charter of fundamental rights of the European Union"
+  },
+  "32001D0539": {
+   "celex": "32001D0539",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "2001/539/EC: Council Decision of 5 April 2001 on the conclusion by the European Community of the Convention for the Unification of Certain Rules for International Carriage by Air (the Montreal Convention)"
+  },
+  "32001L0014": {
+   "celex": "32001L0014",
+   "eov": "2015-06-16",
+   "inForce": false,
+   "repealers": {
+    "32012L0034": true
+   },
+   "title": "Directive 2001/14/EC of the European Parliament and of the Council of 26 February 2001 on the allocation of railway infrastructure capacity and the levying of charges for the use of railway infrastructure and safety certification"
+  },
+  "32001L0016": {
+   "celex": "32001L0016",
+   "eov": "2010-07-18",
+   "inForce": false,
+   "repealers": {
+    "32008L0057": true
+   },
+   "title": "Directive 2001/16/EC of the European Parliament and of the Council of 19 March 2001 on the interoperability of the trans-European conventional rail system"
+  },
+  "32003L0059": {
+   "celex": "32003L0059",
+   "eov": "2023-01-11",
+   "inForce": false,
+   "repealers": {
+    "32022L2561": true
+   },
+   "title": "Directive 2003/59/EC of the European Parliament and of the Council of 15 July 2003 on the initial qualification and periodic training of drivers of certain road vehicles for the carriage of goods or passengers, amending Council Regulation (EEC) No 3820/85 and Council Directive 91/439/EEC and repealing Council Directive 76/914/EEC"
+  },
+  "32004L0113": {
+   "celex": "32004L0113",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Directive 2004/113/EC of 13 December 2004 implementing the principle of equal treatment between men and women in the access to and supply of goods and services"
+  },
+  "32004R0261": {
+   "celex": "32004R0261",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 261/2004 of the European Parliament and of the Council of 11 February 2004 establishing common rules on compensation and assistance to passengers in the event of denied boarding and of cancellation or long delay of flights, and repealing Regulation (EEC) No 295/91 (Text with EEA relevance) - Commission Statement"
+  },
+  "32004R0785": {
+   "celex": "32004R0785",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 785/2004 of the European Parliament and of the Council of 21 April 2004 on insurance requirements for air carriers and aircraft operators"
+  },
+  "32004R2006": {
+   "celex": "32004R2006",
+   "eov": "2020-01-16",
+   "inForce": false,
+   "repealers": {
+    "32017R2394": true
+   },
+   "title": "Regulation (EC) No\u00a02006/2004 of the European Parliament and of the Council of 27\u00a0October\u00a02004 on cooperation between national authorities responsible for the enforcement of consumer protection laws (the Regulation on consumer protection cooperation) (Text with EEA relevance)"
+  },
+  "32005R2111": {
+   "celex": "32005R2111",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 2111/2005 of the European Parliament and of the Council of  14 December 2005  on the establishment of a Community list of air carriers subject to an operating ban within the Community and on informing air transport passengers of the identity of the operating air carrier, and repealing Article 9 of Directive 2004/36/EC   (Text with EEA relevance)"
+  },
+  "32006L0087": {
+   "celex": "32006L0087",
+   "eov": "2018-10-06",
+   "inForce": false,
+   "repealers": {
+    "32016L1629": true
+   },
+   "title": "2006/87/EC Directive of the European Parliament and of the Council of 12 December 2006 laying down technical requirements for inland waterway vessels and repealing Council\u00a0Directive\u00a082/714/EEC"
+  },
+  "32006R1107": {
+   "celex": "32006R1107",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 1107/2006 of the European Parliament and of the Council of  5 July 2006  concerning the rights of disabled persons and persons with reduced mobility when travelling by air   (Text with EEA relevance)"
+  },
+  "32006R1419": {
+   "celex": "32006R1419",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EC) No 1419/2006 of 25 September 2006 repealing Regulation (EEC) No 4056/86 laying down detailed rules for the application of Articles 85 and 86 of the Treaty to maritime transport, and amending Regulation (EC) No 1/2003 as regards the extension of its scope to include cabotage and international tramp services   (Text with EEA relevance)"
+  },
+  "32007R0864": {
+   "celex": "32007R0864",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 864/2007 of the European Parliament and of the Council of 11\u00a0July 2007 on the law applicable to non-contractual obligations (Rome II)"
+  },
+  "32007R1370": {
+   "celex": "32007R1370",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 1370/2007 of the European Parliament and of the Council of 23\u00a0October 2007 on public passenger transport services by rail and by road and repealing Council Regulations (EEC) Nos\u00a01191/69 and\u00a01107/70"
+  },
+  "32007R1371": {
+   "celex": "32007R1371",
+   "eov": "2023-06-06",
+   "inForce": false,
+   "repealers": {
+    "32021R0782": true
+   },
+   "title": "Regulation (EC) No 1371/2007 of the European Parliament and of the Council of 23\u00a0October 2007 on rail passengers\u2019 rights and obligations"
+  },
+  "32008L0057": {
+   "celex": "32008L0057",
+   "eov": "2020-10-30",
+   "inForce": false,
+   "repealers": {
+    "32016L0797": true,
+    "32016L0798": true
+   },
+   "title": "Directive 2008/57/EC of the European Parliament and of the Council of 17 June 2008 on the interoperability of the rail system within the Community (Recast) (Text with EEA relevance)"
+  },
+  "32008R0300": {
+   "celex": "32008R0300",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 300/2008 of the European Parliament and of the Council of 11 March 2008 on common rules in the field of civil aviation security and repealing Regulation (EC) No 2320/2002 (Text with EEA relevance)"
+  },
+  "32008R0593": {
+   "celex": "32008R0593",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No\u00a0593/2008 of the European Parliament and of the Council of 17\u00a0June 2008 on the law applicable to contractual obligations (Rome I)"
+  },
+  "32008R1008": {
+   "celex": "32008R1008",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 1008/2008 of the European Parliament and of the Council of 24 September 2008 on common rules for the operation of air services in the Community (Recast) (Text with EEA relevance)"
+  },
+  "32009L0012": {
+   "celex": "32009L0012",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2009/12/EC of the European Parliament and of the Council of 11 March 2009 on airport charges (Text with EEA relevance)"
+  },
+  "32009L0045": {
+   "celex": "32009L0045",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2009/45/EC of the European Parliament and of the Council of 6 May 2009 on safety rules and standards for passenger ships (Recast) (Text with EEA relevance )"
+  },
+  "32009L0103": {
+   "celex": "32009L0103",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2009/103/EC of the European Parliament and of the Council of 16 September 2009 relating to insurance against civil liability in respect of the use of motor vehicles, and the enforcement of the obligation to insure against such liability (Codified version) (Text with EEA relevance)"
+  },
+  "32009R0392": {
+   "celex": "32009R0392",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EC) No 392/2009 of the European Parliament and of the Council of 23 April 2009 on the liability of carriers of passengers by sea in the event of accidents (Text with EEA relevance)"
+  },
+  "32010R1177": {
+   "celex": "32010R1177",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32017R2394": false
+   },
+   "title": "Regulation (EU) No\u00a01177/2010 of the European Parliament and of the Council of 24\u00a0November 2010 concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation (EC) No\u00a02006/2004  Text with EEA relevance"
+  },
+  "32011R0181": {
+   "celex": "32011R0181",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32017R2394": false
+   },
+   "title": "Regulation (EU) No\u00a0181/2011 of the European Parliament and of the Council of 16\u00a0February 2011 concerning the rights of passengers in bus and coach transport and amending Regulation (EC) No\u00a02006/2004  Text with EEA relevance"
+  },
+  "32011R0182": {
+   "celex": "32011R0182",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) No 182/2011 of the European Parliament and of the Council of 16 February 2011 laying down the rules and general principles concerning mechanisms for control by Member States of the Commission\u2019s exercise of implementing powers"
+  },
+  "32011R0454": {
+   "celex": "32011R0454",
+   "eov": "2026-03-01",
+   "inForce": false,
+   "repealers": {
+    "32026R0253": true
+   },
+   "title": "Commission Regulation (EU) No\u00a0454/2011 of 5\u00a0May 2011 on the technical specification for interoperability relating to the subsystem \u2018telematics applications for passenger services\u2019 of the trans-European rail system  Text with EEA relevance"
+  },
+  "32012L0034": {
+   "celex": "32012L0034",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive 2012/34/EU of the European Parliament and of the Council of 21\u00a0November 2012 establishing a single European railway area (recast)  Text with EEA relevance"
+  },
+  "32013L0011": {
+   "celex": "32013L0011",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32017R2394": false
+   },
+   "title": "Directive 2013/11/EU of the European Parliament and of the Council of 21\u00a0May 2013 on alternative dispute resolution for consumer disputes and amending Regulation (EC) No\u00a02006/2004 and Directive 2009/22/EC (Directive on consumer ADR)"
+  },
+  "32014R1300": {
+   "celex": "32014R1300",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Regulation (EU) No 1300/2014 of 18 November 2014 on the technical specifications for interoperability relating to accessibility of the Union's rail system for persons with disabilities and persons with reduced mobility  Text with EEA relevance"
+  },
+  "32015L2302": {
+   "celex": "32015L2302",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {
+    "32017R2394": false
+   },
+   "title": "Directive (EU) 2015/2302 of the European Parliament and of the Council of 25 November 2015 on package travel and linked travel arrangements, amending Regulation (EC) No 2006/2004 and Directive 2011/83/EU of the European Parliament and of the Council and repealing Council Directive 90/314/EEC"
+  },
+  "32015R1998": {
+   "celex": "32015R1998",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Implementing Regulation (EU) 2015/1998 of 5 November 2015 laying down detailed measures for the implementation of the common basic standards on aviation security (Text with EEA relevance)"
+  },
+  "32016L0797": {
+   "celex": "32016L0797",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/797 of the European Parliament and of the Council of 11 May 2016 on the interoperability of the rail system within the European Union (recast) (Text with EEA relevance)"
+  },
+  "32016L0798": {
+   "celex": "32016L0798",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/798 of the European Parliament and of the Council of 11 May 2016 on railway safety (recast) (Text with EEA relevance)"
+  },
+  "32016L1629": {
+   "celex": "32016L1629",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2016/1629 of the European Parliament and of the Council of 14 September 2016 laying down technical requirements for inland waterway vessels, amending Directive 2009/100/EC and repealing Directive 2006/87/EC"
+  },
+  "32016Q0512(01)": {
+   "celex": "32016Q0512(01)",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Interinstitutional Agreement between the European Parliament, the Council of the European Union and the European Commission on Better Law-Making"
+  },
+  "32016R0679": {
+   "celex": "32016R0679",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (Text with EEA relevance)"
+  },
+  "32017R1926": {
+   "celex": "32017R1926",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Delegated Regulation (EU) 2017/1926 of 31 May 2017 supplementing Directive 2010/40/EU of the European Parliament and of the Council with regard to the provision of EU-wide multimodal travel information services (Text with EEA relevance. )"
+  },
+  "32017R2394": {
+   "celex": "32017R2394",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2017/2394 of the European Parliament and of the Council of 12 December 2017 on cooperation between national authorities responsible for the enforcement of consumer protection laws and repealing Regulation (EC) No 2006/2004 (Text with EEA relevance)"
+  },
+  "32019L0882": {
+   "celex": "32019L0882",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2019/882 of the European Parliament and of the Council of 17 April 2019 on the accessibility requirements for products and services (Text with EEA relevance)"
+  },
+  "32021R0782": {
+   "celex": "32021R0782",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2021/782 of the European Parliament and of the Council of 29 April 2021 on rail passengers\u2019 rights and obligations (recast) (Text with EEA relevance)"
+  },
+  "32022L2561": {
+   "celex": "32022L2561",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2022/2561 of the European Parliament and of the Council of 14\u00a0December 2022 on the initial qualification and periodic training of drivers of certain road vehicles for the carriage of goods or passengers (codification) (Text with EEA relevance)"
+  },
+  "32023R2405": {
+   "celex": "32023R2405",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2023/2405 of the European Parliament and of the Council of 18\u00a0October 2023 on ensuring a level playing field for sustainable air transport (ReFuelEU Aviation) (Text with EEA relevance)"
+  },
+  "32026R0253": {
+   "celex": "32026R0253",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Commission Implementing Regulation (EU) 2026/253 of 6\u00a0February 2026 on a technical specification relating to the telematics subsystem of the rail system in the European Union for interoperability of data sharing in rail transport (TEL TSI) and repealing Regulations (EU) No\u00a0454/2011 (TAP TSI) and (EU) No\u00a01305/2014 (TAF TSI)"
+  },
+  "32026R2202": {
+   "celex": "32026R2202",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Regulation (EU) 2026/2202 of the European Parliament and of the Council of 16 September 2026 amending Regulation (EC) No 261/2004 of the European Parliament and of the Council establishing common rules on compensation and assistance to passengers in the event of denied boarding and of cancellation or long delay of flights and Council Regulation (EC) No 2027/97 on air carrier liability in respect of the carriage of passengers and their baggage by air (Text with EEA relevance)"
+  }
+ },
+ "clauses": [
+  {
+   "act": "32008R1008",
+   "article": "Art. 27",
+   "covers": [
+    "31992R2407",
+    "31992R2408"
+   ],
+   "text": "References to the repealed Regulations shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex II."
+  },
+  {
+   "act": "32015L2302",
+   "article": "Art. 29",
+   "covers": [
+    "31990L0314"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in Annex III."
+  },
+  {
+   "act": "32016L1629",
+   "article": "Art. 38",
+   "covers": [
+    "32006L0087"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in Annex VII."
+  },
+  {
+   "act": "32016R0679",
+   "article": "Art. 94(2)",
+   "covers": [
+    "31995L0046"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Regulation."
+  },
+  {
+   "act": "32016R0679",
+   "article": "Art. 94(2)",
+   "covers": [
+    "31995L0046"
+   ],
+   "text": "References to the Working Party on the Protection of Individuals with regard to the Processing of Personal Data established by Article 29 of Directive 95/46/EC shall be construed as references to the European Data Protection Board established by this Regulation."
+  },
+  {
+   "act": "32021R0782",
+   "article": "Art. 40",
+   "covers": [
+    "32007R1371"
+   ],
+   "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex IV."
+  },
+  {
+   "act": "32022L2561",
+   "article": "Art. 14",
+   "covers": [
+    "32003L0059"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex V."
+  },
+  {
+   "act": "32026R0253",
+   "article": "Art. 25(2)",
+   "covers": [
+    "32011R0454"
+   ],
+   "text": "References to the repealed Regulations shall be construed as references to this Regulation."
+  }
+ ],
+ "dropped": [],
+ "edges": [
+  [
+   "31997R2027",
+   "cites",
+   "31992R2407"
+  ],
+  [
+   "32004R0261",
+   "cites",
+   "31990L0314"
+  ],
+  [
+   "32004R0261",
+   "cites",
+   "31992R2407"
+  ],
+  [
+   "32004R0261",
+   "repeals",
+   "31991R0295"
+  ],
+  [
+   "32004R0785",
+   "cites",
+   "31992R2407"
+  ],
+  [
+   "32004R0785",
+   "cites",
+   "31992R2408"
+  ],
+  [
+   "32004R0785",
+   "cites",
+   "31999D0468"
+  ],
+  [
+   "32004R0785",
+   "cites",
+   "32001D0539"
+  ],
+  [
+   "32006R1107",
+   "cites",
+   "31990L0314"
+  ],
+  [
+   "32006R1107",
+   "cites",
+   "31992R2407"
+  ],
+  [
+   "32006R1107",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32006R1107",
+   "cites",
+   "31996L0067"
+  ],
+  [
+   "32006R1107",
+   "cites",
+   "32000X1218(01)"
+  ],
+  [
+   "32006R1107",
+   "cites",
+   "32004R0261"
+  ],
+  [
+   "32007R1371",
+   "cites",
+   "31990L0314"
+  ],
+  [
+   "32007R1371",
+   "cites",
+   "31991L0440"
+  ],
+  [
+   "32007R1371",
+   "cites",
+   "31995L0018"
+  ],
+  [
+   "32007R1371",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32007R1371",
+   "cites",
+   "31999D0468"
+  ],
+  [
+   "32007R1371",
+   "cites",
+   "32001L0014"
+  ],
+  [
+   "32007R1371",
+   "cites",
+   "32001L0016"
+  ],
+  [
+   "32010R1177",
+   "amends",
+   "32004R2006"
+  ],
+  [
+   "32010R1177",
+   "cites",
+   "31986R4056"
+  ],
+  [
+   "32010R1177",
+   "cites",
+   "31990L0314"
+  ],
+  [
+   "32010R1177",
+   "cites",
+   "31992R3577"
+  ],
+  [
+   "32010R1177",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32010R1177",
+   "cites",
+   "32006L0087"
+  ],
+  [
+   "32010R1177",
+   "cites",
+   "32009L0045"
+  ],
+  [
+   "32010R1177",
+   "cites",
+   "32009R0392"
+  ],
+  [
+   "32011R0181",
+   "amends",
+   "32004R2006"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "31990L0314"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "31995L0046"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "32000L0043"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "32003L0059"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "32004L0113"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "32007R0864"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "32008R0593"
+  ],
+  [
+   "32011R0181",
+   "cites",
+   "32009L0103"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32007R1370"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32011R0454"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32012L0034"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32013L0011"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32014R1300"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32015L2302"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32016L0797"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32016Q0512(01)"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32016R0679"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32017R1926"
+  ],
+  [
+   "32021R0782",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32021R0782",
+   "repeals",
+   "32007R1371"
+  ],
+  [
+   "32026R2202",
+   "amends",
+   "31997R2027"
+  ],
+  [
+   "32026R2202",
+   "amends",
+   "32004R0261"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "31993L0013"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "31996L0067"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32004R0785"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32005R2111"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32006R1107"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32008R0300"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32008R1008"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32009L0012"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32011R0182"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32015L2302"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32015R1998"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32019L0882"
+  ],
+  [
+   "32026R2202",
+   "cites",
+   "32023R2405"
+  ]
+ ],
+ "suspect": []
+}

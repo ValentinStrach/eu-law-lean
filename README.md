@@ -50,27 +50,44 @@ provision; choosing the regime by scheduled departure date is an assumption.
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
-covered by a correspondence clause (e.g. GDPR Art. 94(2), NIS2 Art. 44), harmless, or not covered.
-Pilot domain: EU digital law (20 acts, 240 acts reached, 458 citation edges).
+covered by a correspondence clause (e.g. GDPR Art. 94(2), NIS2 Art. 44), harmless, annulled or
+declared invalid by the Court of Justice, or not covered. Three domains, each a list of source acts
+(`DOMAINS` in `tools/crossref/fetch.py`):
+
+| Domain | Source acts | Acts reached | Citation edges | Findings | Not covered |
+|---|---|---|---|---|---|
+| `digital` (EU digital law) | 20 | 242 | 458 | 62 | 9 |
+| `consumer` (EU consumer law) | 14 | 123 | 197 | 35 | 6 |
+| `transport` (passenger rights) | 9 | 61 | 66 | 20 | 3 |
 
 - `tools/crossref/fetch.py` pulls metadata from the Publications Office CELLAR SPARQL endpoint and
-  act texts via CELLAR content negotiation, caches them in `tools/crossref/data/`, and generates
-  `EuLawLean/CrossRef/Data.lean`.
-- `EuLawLean/CrossRef/Basic.lean` defines the checker and proves its soundness.
-- `EuLawLean/CrossRef/Report.lean` prints the findings.
+  act texts via CELLAR content negotiation, caches them in `tools/crossref/data/`, applies the
+  reviewed corrections of `tools/crossref/overrides.json`, and generates
+  `EuLawLean/CrossRef/Data/<Domain>.lean`.
+- `tools/crossref/overrides.json` corrects known CELLAR errors (in-force flags, repeals not yet
+  reflected in the flag, annulments by the Court of Justice). Each entry has a reason and a source
+  URL. The script also prints acts flagged in force although CELLAR records an explicit repeal of
+  them, as candidates for review (most are partial repeals).
+- `EuLawLean/CrossRef/Basic.lean` defines the checker and the `Domain` structure and proves their
+  soundness (the theorems are generic, so they hold for every domain).
+- `EuLawLean/CrossRef/Report.lean` formats a report; `EuLawLean/CrossRef/Report/<Domain>.lean`
+  checks each dataset at build time (`#guard`) and prints its findings.
 
 ```bash
-python3 -I tools/crossref/fetch.py          # re-extract (add --refresh to bypass the cache)
-tools/crossref/report.sh                    # print the report
+python3 -I tools/crossref/fetch.py [digital|consumer|transport]   # re-extract (default: all; --refresh bypasses the cache)
+tools/crossref/report.sh [digital|consumer|transport]             # print a report (default: digital)
 ```
 
-A manual check of the 20 uncovered findings against the published texts is in
-[`reports/2026-12-digital-law-dangling-references.md`](reports/2026-12-digital-law-dangling-references.md)
-(index: [`reports/README.md`](reports/README.md)).
+Manual checks of the uncovered findings against the published texts (index:
+[`reports/README.md`](reports/README.md)):
+[digital law](reports/2026-12-digital-law-dangling-references.md),
+[consumer law](reports/2026-12-consumer-law-dangling-references.md),
+[passenger rights](reports/2026-12-transport-dangling-references.md).
 
-Known limitations: CELLAR citation edges reflect acts as adopted, not consolidated texts; in-force
-flags can be wrong (Commission Recommendation 2003/361 on SMEs is flagged not in force with no
-successor); correspondence clauses are detected by text pattern.
+Known limitations: CELLAR citation edges reflect acts as adopted, not consolidated texts, and
+largely omit annexes; in-force flags can be wrong (known errors are corrected by overrides);
+correspondence clauses are detected by text pattern, so horizontal rules such as Art. 13 of
+Regulation 182/2011 are missed.
 
 ## Build
 

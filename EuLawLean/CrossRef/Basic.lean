@@ -22,8 +22,12 @@ structure Act where
   celex : Celex
   title : String
   inForce : Bool
-  /-- The act that repealed this one, when known. -/
+  /-- The act that repealed this one, when known. For an act annulled or declared invalid by
+  the Court of Justice, the act adopted to replace it. -/
   repealedBy : Option Celex
+  /-- The Court of Justice case that annulled the act or declared it invalid, when known
+  (e.g. `"C-376/98"`). -/
+  invalidatedBy : Option String := none
   deriving DecidableEq, Repr
 
 /-- How the source act refers to the target act. -/
@@ -116,6 +120,10 @@ inductive Status where
   | replacedWithoutClause (by_ : Celex)
   /-- No successor is recorded: the target expired or was repealed without replacement. -/
   | noSuccessor
+  /-- The Court of Justice annulled the target or declared it invalid in the given case. No
+  correspondence clause can redirect such a reference; the replacing act, if any, is the end
+  of the repeal chain. -/
+  | invalidated (case : String)
   deriving DecidableEq, Repr
 
 /-- A dangling reference with the replacement act (end of the repeal chain), when known,
@@ -129,6 +137,9 @@ structure Finding where
 /-- The classification of one reference. -/
 def statusOf (acts : List Act) (clauses : List CorrespondenceClause) (c : Citation) : Status :=
   if c.kind = .amends then .spentAmendment else
+  match (findAct acts c.target).bind (·.invalidatedBy) with
+  | some k => .invalidated k
+  | none =>
   let ch := chain acts c.target
   match ch.getLast? with
   | none => .noSuccessor
@@ -154,6 +165,23 @@ def Finding.isCovered (f : Finding) : Bool :=
   match f.status with
   | .covered .. | .spentAmendment | .supersededBySource => true
   | _ => false
+
+/-! ## Domains
+
+A domain is a set of pilot acts (the seeds) together with the dataset reached from them.
+-/
+
+/-- A checked domain, e.g. EU digital law or consumer law. -/
+structure Domain where
+  name : String
+  seeds : List Celex
+  acts : List Act
+  citations : List Citation
+  clauses : List CorrespondenceClause
+
+/-- The classified dangling references of a domain. -/
+def Domain.findings (d : Domain) : List Finding :=
+  CrossRef.findings d.acts d.clauses d.citations
 
 /-! ## Soundness -/
 
@@ -218,6 +246,8 @@ theorem covered_sound {acts : List Act} {clauses : List CorrespondenceClause} {c
   unfold statusOf at h
   split at h
   · simp at h
+  split at h
+  · simp at h
   · simp only at h
     split at h
     · simp at h
@@ -240,6 +270,16 @@ theorem covered_sound {acts : List Act} {clauses : List CorrespondenceClause} {c
         · simp at h
       · simp at h
 
+/-- Soundness for a whole domain: every finding is a citation of the domain's dataset, not a
+repeal, whose source is flagged in force and whose target is not. -/
+theorem Domain.findings_sound {d : Domain} {f : Finding} (h : f ∈ d.findings) :
+    f.citation ∈ d.citations ∧ f.citation.kind.isRepeal = false ∧
+    (∃ s ∈ d.acts, s.celex = f.citation.source ∧ s.inForce = true) ∧
+    (∃ t ∈ d.acts, t.celex = f.citation.target ∧ t.inForce = false) := by
+  apply danglingReferences_sound
+  rw [← findings_citations d.acts d.clauses]
+  exact List.mem_map_of_mem (f := (·.citation)) h
+
 /-! ## Dataset consistency -/
 
 /-- Boolean duplicate check on CELEX numbers. -/
@@ -248,7 +288,8 @@ def nodupCelex : List Celex → Bool
   | x :: xs => !xs.contains x && nodupCelex xs
 
 /-- Checks that a dataset is well formed: CELEX numbers are unique; every citation endpoint,
-repealer and clause act is in the dataset; repealed acts are not in force; repeal chains are
+repealer and clause act is in the dataset; repealed and invalidated acts are not in force;
+repeal chains are
 acyclic (so `chain` never runs out of fuel); and each clause only covers acts repealed by
 the act containing it. -/
 def consistent (acts : List Act) (cs : List Citation) (clauses : List CorrespondenceClause) :
@@ -259,6 +300,7 @@ def consistent (acts : List Act) (cs : List Citation) (clauses : List Correspond
   acts.all (fun a => match a.repealedBy with
     | some r => known r && !a.inForce
     | none => true) &&
+  acts.all (fun a => a.invalidatedBy.isNone || !a.inForce) &&
   acts.all (fun a => (successors acts (acts.length + 1) a.celex).length ≤ acts.length) &&
   clauses.all (fun cl => known cl.act &&
     cl.covers.all (fun x => (findAct acts x).bind (·.repealedBy) == some cl.act))

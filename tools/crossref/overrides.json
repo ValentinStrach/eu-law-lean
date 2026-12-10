@@ -1,0 +1,44 @@
+{
+  "_comment": "Reviewed corrections of CELLAR metadata, applied by fetch.py to every domain. Each entry replaces the in-force flag of one act and, where given, its successor (repealedBy) and the Court of Justice case that annulled it or declared it invalid (invalidatedBy). Every entry needs a reason and a source; add one only after checking the published texts.",
+  "acts": [
+    {
+      "celex": "32003H0361",
+      "inForce": true,
+      "reason": "CELLAR flags the SME Recommendation not in force with no end of validity and no repealing or replacing act; EUR-Lex lists none, and acts of 2025 and 2026 still cite it",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32003H0361"
+    },
+    {
+      "celex": "32008L0048",
+      "inForce": false,
+      "repealedBy": "32023L2225",
+      "effective": "2026-11-20",
+      "reason": "repealed by Art. 47 of Directive (EU) 2023/2225 with effect from 20 November 2026; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L2225"
+    },
+    {
+      "celex": "31985L0374",
+      "inForce": false,
+      "repealedBy": "32024L2853",
+      "effective": "2026-12-09",
+      "reason": "repealed by Art. 21 of Directive (EU) 2024/2853 with effect from 9 December 2026; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853"
+    },
+    {
+      "celex": "31998L0043",
+      "inForce": false,
+      "invalidatedBy": "C-376/98",
+      "effective": "2000-10-05",
+      "reason": "annulled by the Court of Justice in Germany v Parliament and Council, C-376/98, 5 October 2000; CELLAR records no link to the judgment",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61998CJ0376"
+    },
+    {
+      "celex": "32019R1157",
+      "inForce": false,
+      "invalidatedBy": "C-61/22",
+      "repealedBy": "32025R1208",
+      "effective": "2024-03-21",
+      "reason": "declared invalid by the Court of Justice in Landeshauptstadt Wiesbaden, C-61/22, 21 March 2024, with effects maintained until the replacing Council Regulation (EU) 2025/1208 entered into force; CELLAR records neither link",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0061"
+    }
+  ]
+}

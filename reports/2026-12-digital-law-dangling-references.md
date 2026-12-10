@@ -49,6 +49,36 @@ successor acts are obvious. They are drafting and maintenance defects, worth rep
 they sit in operative provisions of a flagship act (A) and because the same tooling flags them
 automatically.
 
+## Update: effect of the metadata overrides
+
+After this report was written, the metadata errors listed under "Metadata issues" were corrected in
+the pipeline by reviewed overrides (`tools/crossref/overrides.json`, each with a reason and a source
+URL): Recommendation 2003/361/EC is treated as in force; Directives 2008/48/EC and 85/374/EEC as
+repealed by Directives (EU) 2023/2225 and (EU) 2024/2853; Directive 98/43/EC as annulled in
+C-376/98; Regulation (EU) 2019/1157 as declared invalid in C-61/22 and replaced by Regulation (EU)
+2025/1208. The tables below describe the run without overrides. With them,
+`tools/crossref/report.sh digital` gives:
+
+| | Without overrides | With overrides |
+|---|---|---|
+| Acts in the dataset | 240 | 242 (adds 2023/2225 and 2025/1208) |
+| Correspondence clauses | 42 | 44 (adds Art. 47 of 2023/2225 and Art. 21 of 2024/2853) |
+| References to acts no longer in force | 70 | 62 |
+| Not covered | 20 | 9 |
+| Covered or spent amendments | 50 | 53 |
+
+- The 11 references to Recommendation 2003/361/EC (findings 5 to 15, class C) disappear.
+- Three references that were false negatives are now found and classified as covered: E-Commerce
+  Directive and AI Act to Directive 85/374/EEC (Art. 21 of 2024/2853), AI Act to Directive
+  2008/48/EC (Art. 47 of 2023/2225).
+- Findings 3 and 20 are now reported as "annulled or declared invalid by the Court of Justice"
+  (C-376/98, no replacing act; C-61/22, replaced by 2025/1208) instead of "no successor recorded".
+- Finding 1 now shows the end of the repeal chain, Directive (EU) 2023/2225; it stays uncovered
+  because Directive 2008/48/EC has no clause for references to 87/102/EEC.
+
+The 9 remaining findings are findings 1 to 4 and 16 to 20 above: class A **2**, class B **6**,
+class C **1** (the Charter). The class A and B cases and their assessment are unchanged.
+
 ## Method
 
 **Data source.** All data comes from the Publications Office of the European Union:
@@ -66,7 +96,8 @@ Data Act, NIS2, eIDAS and its 2024 amendment, E-Commerce, DGA, Cybersecurity Act
 Directive, Regulation 2018/1725, EECC, Open Data Directive, P2B Regulation, Cyber Resilience Act,
 plus the repealed Data Protection and NIS Directives). It collects their outgoing edges (240 acts,
 458 edges), loads metadata for every target and every repealer along repeal chains, extracts 42
-correspondence clauses from the repealing acts, and generates `EuLawLean/CrossRef/Data.lean`.
+correspondence clauses from the repealing acts, and generates `EuLawLean/CrossRef/Data.lean`
+(now `EuLawLean/CrossRef/Data/Digital.lean`).
 Raw responses are cached in `tools/crossref/data/` so the run is reproducible offline.
 
 **Checker and soundness.** `EuLawLean/CrossRef/Basic.lean` defines the checker in Lean 4 and proves:
@@ -177,7 +208,8 @@ Directive (deleting Arts. 12 to 15) in 2022 and left Art. 4(2) as it was.
   act (eIDAS).
 - **The in-force flag is trusted as is.** Errors in it produce false positives (item 1 above) and
   false negatives (item 2). The checker does not use end-of-validity dates, which are themselves
-  inconsistent (several values per act).
+  inconsistent (several values per act). The known errors are now corrected by reviewed overrides
+  (see "Update" above); unknown ones still pass through.
 - **Coverage.** Only the 20 seed acts are sources; references made by delegated and implementing
   acts, or by acts outside the digital field, are not checked. References in the text that CELLAR
   did not record as `cites` edges are invisible to the checker.
@@ -195,9 +227,9 @@ Directive (deleting Arts. 12 to 15) in 2022 and left Art. 4(2) as it was.
 
 ```bash
 lake build                                  # builds the checker, the data and the proofs
-tools/crossref/report.sh                    # prints the 70 findings (20 not covered)
-python3 -I tools/crossref/fetch.py          # regenerates Data.lean from the cache
-python3 -I tools/crossref/fetch.py --refresh   # re-queries CELLAR (results may change)
+tools/crossref/report.sh digital            # prints the findings (62, 9 not covered, with overrides)
+python3 -I tools/crossref/fetch.py digital  # regenerates Data/Digital.lean from the cache
+python3 -I tools/crossref/fetch.py --refresh digital   # re-queries CELLAR (results may change)
 ```
 
 To check a citation by hand, fetch the English text of an act from CELLAR:

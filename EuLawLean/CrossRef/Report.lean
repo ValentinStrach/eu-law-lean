@@ -1,34 +1,20 @@
-import EuLawLean.CrossRef.Data
+import EuLawLean.CrossRef.Basic
 
 /-!
-# Cross-reference report for EU digital law
+# Cross-reference report
 
-Runs the checker of `EuLawLean.CrossRef.Basic` on the generated dataset and prints the
+Formats the findings of the checker of `EuLawLean.CrossRef.Basic` for one domain: the
 dangling references, split into those redirected by a correspondence clause and the rest.
-Print it with `lake env lean EuLawLean/CrossRef/Report.lean` or `tools/crossref/report.sh`.
+The domain reports are in `EuLawLean/CrossRef/Report/`; print one with
+`tools/crossref/report.sh <domain>`.
 -/
 
 namespace EuLaw.CrossRef.Report
 
-open EuLaw.CrossRef Data
+open EuLaw.CrossRef
 
-/-! ## Dataset consistency checks -/
-
-#guard consistent acts citations clauses
-#guard seeds.all (fun c => (findAct acts c).isSome)
--- the two repeals named in the pilot scope are in the data
-#guard (findAct acts ⟨"31995L0046"⟩).bind (·.repealedBy) == some ⟨"32016R0679"⟩
-#guard (findAct acts ⟨"32016L1148"⟩).bind (·.repealedBy) == some ⟨"32022L2555"⟩
--- GDPR Art. 94(2) and NIS2 Art. 44 were found in the text
-#guard clauses.any (fun cl => cl.act == ⟨"32016R0679"⟩ && cl.article == "Art. 94(2)")
-#guard clauses.any (fun cl => cl.act == ⟨"32022L2555"⟩ && cl.article == "Art. 44")
-
-/-! ## Report -/
-
-def allFindings : List Finding := findings acts clauses citations
-
-def name (c : Celex) : String :=
-  match findAct acts c with
+def name (d : Domain) (c : Celex) : String :=
+  match findAct d.acts c with
   | some a =>
     let t := a.title
     -- "Regulation (EU) 2016/679 of the European Parliament ..." -> "Regulation (EU) 2016/679"
@@ -42,30 +28,39 @@ def kindStr : CitationKind → String
   | .repeals => "repeals"
   | .implicitlyRepeals => "implicitly repeals"
 
-def line (f : Finding) : String :=
+def line (d : Domain) (f : Finding) : String :=
   let c := f.citation
   let tail := match f.status with
     | .spentAmendment => "spent amending provision"
     | .supersededBySource => "its repeal chain ends at the citing act itself"
     | .covered steps =>
       "covered by " ++ ", then ".intercalate (steps.map fun (cl : CorrespondenceClause) => s!"{cl.article} of {cl.act}")
-    | .replacedWithoutClause r => s!"now {name r}, no correspondence clause on the repeal chain"
+    | .replacedWithoutClause r => s!"now {name d r}, no correspondence clause on the repeal chain"
     | .noSuccessor => "no successor recorded"
-  s!"  {name c.source} {kindStr c.kind} {name c.target}\n      -> {tail}"
+    | .invalidated k =>
+      s!"annulled or declared invalid by the Court of Justice in {k}" ++
+        match f.replacement with
+        | some r => s!"; replaced by {name d r}"
+        | none => "; no replacing act"
+  s!"  {name d c.source} {kindStr c.kind} {name d c.target}\n      -> {tail}"
 
-def report : String := Id.run do
-  let covered := allFindings.filter (·.isCovered)
-  let rest := allFindings.filter (!·.isCovered)
-  let mut out := s!"EU digital law cross-reference check\n"
-  out := out ++ s!"{acts.length} acts, {citations.length} citation edges, " ++
-    s!"{clauses.length} correspondence clauses\n"
-  out := out ++ s!"{allFindings.length} references from in-force acts to acts no longer in force\n\n"
+def report (d : Domain) : String := Id.run do
+  let all := d.findings
+  let covered := all.filter (·.isCovered)
+  let rest := all.filter (!·.isCovered)
+  let mut out := s!"{d.name} cross-reference check\n"
+  out := out ++ s!"{d.seeds.length} source acts, {d.acts.length} acts, " ++
+    s!"{d.citations.length} citation edges, {d.clauses.length} correspondence clauses\n"
+  out := out ++ s!"{all.length} references from in-force acts to acts no longer in force\n\n"
   out := out ++ s!"Not covered by a correspondence clause ({rest.length}):\n"
-  for f in rest do out := out ++ line f ++ "\n"
+  for f in rest do out := out ++ line d f ++ "\n"
   out := out ++ s!"\nCovered by correspondence clauses, or spent amendments ({covered.length}):\n"
-  for f in covered do out := out ++ line f ++ "\n"
+  for f in covered do out := out ++ line d f ++ "\n"
   return out
 
-#eval IO.println report
+/-- The basic checks every domain must pass: the dataset is consistent and contains its
+source acts. -/
+def wellFormed (d : Domain) : Bool :=
+  consistent d.acts d.citations d.clauses && d.seeds.all (fun c => (findAct d.acts c).isSome)
 
 end EuLaw.CrossRef.Report

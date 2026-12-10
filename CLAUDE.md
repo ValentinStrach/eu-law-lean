@@ -7,8 +7,8 @@ Lean 4 formalisation of EU law. Everything in English. No Mathlib. Build: `lake 
 - `EuLawLean/Consumer/`: right of withdrawal, Directive 2011/83 (`Dir2011_83.lean`).
 - `EuLawLean/GDPR/`: breach notification (`Breach.lean`), lawful bases and national child-consent ages (`LawfulBasis.lean`).
 - `EuLawLean/AIAct/`: AI Act as amended by Reg 2026/1744 (`Classification.lean`, `Timeline.lean`, `Tests.lean`).
-- `EuLawLean/CrossRef/`: cross-reference checker (`Basic.lean`), generated data (`Data.lean`, do not edit by hand), report (`Report.lean`).
-- `tools/crossref/`: `fetch.py` (CELLAR SPARQL extraction, cache in `data/`), `report.sh`.
-- `reports/`: public reports (index in `reports/README.md`), e.g. `2026-12-digital-law-dangling-references.md`.
+- `EuLawLean/CrossRef/`: cross-reference checker and `Domain` (`Basic.lean`), generated per-domain data (`Data/Digital.lean`, `Data/Consumer.lean`, `Data/Transport.lean`, do not edit by hand), report formatting (`Report.lean`), per-domain checks and reports (`Report/<Domain>.lean`).
+- `tools/crossref/`: `fetch.py` (CELLAR SPARQL extraction, domains in `DOMAINS`, cache in `data/`), `overrides.json` (reviewed metadata corrections, each with reason and source), `report.sh <domain>`. New domain: add it to `DOMAINS`, run `fetch.py <domain>`, add `Report/<Domain>.lean` and its import in `EuLawLean.lean`.
+- `reports/`: public reports (index in `reports/README.md`), e.g. `2026-12-digital-law-dangling-references.md`, `2026-12-consumer-law-dangling-references.md`, `2026-12-transport-dangling-references.md`.
 
 Gotcha: `omega` does not unfold the unit abbreviations `Km`, `Minutes`, `Euros`; unfold them or state lemmas over `Nat`.

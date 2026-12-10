@@ -49,10 +49,17 @@
   "31985L0374": {
    "celex": "31985L0374",
    "eov": "9999-12-31",
-   "inForce": true,
+   "inForce": false,
+   "invalidatedBy": null,
+   "override": {
+    "effective": "2026-12-09",
+    "reason": "repealed by Art. 21 of Directive (EU) 2024/2853 with effect from 9 December 2026; CELLAR still flags it in force",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853"
+   },
    "repealers": {
     "32024L2853": true
    },
+   "successor": "32024L2853",
    "title": "Council Directive 85/374/EEC of 25 July 1985 on the approximation of the laws, regulations and administrative provisions of the Member States concerning liability for defective products"
   },
   "31987D0095": {
@@ -253,7 +260,14 @@
    "celex": "31998L0043",
    "eov": "1998-07-30",
    "inForce": false,
+   "invalidatedBy": "C-376/98",
+   "override": {
+    "effective": "2000-10-05",
+    "reason": "annulled by the Court of Justice in Germany v Parliament and Council, C-376/98, 5 October 2000; CELLAR records no link to the judgment",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61998CJ0376"
+   },
    "repealers": {},
+   "successor": null,
    "title": "Directive 98/43/EC of the European Parliament and of the Council of 6 July 1998 on the approximation of the laws, regulations and administrative provisions of the Member States relating to the advertising and sponsorship of tobacco products"
   },
   "31998L0084": {
@@ -481,8 +495,14 @@
   "32003H0361": {
    "celex": "32003H0361",
    "eov": "",
-   "inForce": false,
+   "inForce": true,
+   "invalidatedBy": null,
+   "override": {
+    "reason": "CELLAR flags the SME Recommendation not in force with no end of validity and no repealing or replacing act; EUR-Lex lists none, and acts of 2025 and 2026 still cite it",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32003H0361"
+   },
    "repealers": {},
+   "successor": null,
    "title": "Commission Recommendation of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises (Text with EEA relevance) (notified under document number C(2003) 1422)"
   },
   "32003L0004": {
@@ -732,10 +752,17 @@
   "32008L0048": {
    "celex": "32008L0048",
    "eov": "9999-12-31",
-   "inForce": true,
+   "inForce": false,
+   "invalidatedBy": null,
+   "override": {
+    "effective": "2026-11-20",
+    "reason": "repealed by Art. 47 of Directive (EU) 2023/2225 with effect from 20 November 2026; CELLAR still flags it in force",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L2225"
+   },
    "repealers": {
     "32023L2225": true
    },
+   "successor": "32023L2225",
    "title": "Directive 2008/48/EC of the European Parliament and of the Council of 23\u00a0April 2008 on credit agreements for consumers and repealing Council Directive 87/102/EEC"
   },
   "32008L0052": {
@@ -1666,7 +1693,14 @@
    "celex": "32019R1157",
    "eov": "2025-07-09",
    "inForce": false,
+   "invalidatedBy": "C-61/22",
+   "override": {
+    "effective": "2024-03-21",
+    "reason": "declared invalid by the Court of Justice in Landeshauptstadt Wiesbaden, C-61/22, 21 March 2024, with effects maintained until the replacing Council Regulation (EU) 2025/1208 entered into force; CELLAR records neither link",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0061"
+   },
    "repealers": {},
+   "successor": "32025R1208",
    "title": "Regulation (EU) 2019/1157 of the European Parliament and of the Council of 20 June 2019 on strengthening the security of identity cards of Union citizens and of residence documents issued to Union citizens and their family members exercising their right of free movement (Text with EEA relevance.)"
   },
   "32019R1239": {
@@ -1804,6 +1838,13 @@
    "repealers": {},
    "title": "Directive (EU) 2023/1544 of the European Parliament and of the Council of 12 July 2023 laying down harmonised rules on the designation of designated establishments and the appointment of legal representatives for the purpose of gathering electronic evidence in criminal proceedings"
   },
+  "32023L2225": {
+   "celex": "32023L2225",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Directive (EU) 2023/2225 of the European Parliament and of the Council of 18\u00a0October 2023 on credit agreements for consumers and repealing Directive\u00a02008/48/EC"
+  },
   "32023R0988": {
    "celex": "32023R0988",
    "eov": "9999-12-31",
@@ -1926,6 +1967,13 @@
    "inForce": true,
    "repealers": {},
    "title": "Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (Text with EEA relevance)"
+  },
+  "32025R1208": {
+   "celex": "32025R1208",
+   "eov": "9999-12-31",
+   "inForce": true,
+   "repealers": {},
+   "title": "Council Regulation (EU) 2025/1208 of 12 June 2025 on strengthening the security of identity cards of Union citizens and of residence documents issued to Union citizens and their family members exercising their right of free movement (Text with EEA relevance)"
   },
   "32026D2577": {
    "celex": "32026D2577",
@@ -2217,6 +2265,14 @@
    "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex II."
   },
   {
+   "act": "32023L2225",
+   "article": "Art. 47",
+   "covers": [
+    "32008L0048"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in Annex IV."
+  },
+  {
    "act": "32023R0988",
    "article": "Art. 50(2)",
    "covers": [
@@ -2231,6 +2287,14 @@
     "32015R0847"
    ],
    "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex II."
+  },
+  {
+   "act": "32024L2853",
+   "article": "Art. 21",
+   "covers": [
+    "31985L0374"
+   ],
+   "text": "References to the repealed Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table set out in the Annex."
   },
   {
    "act": "32024R1309",
@@ -4578,5 +4642,16 @@
    "cites",
    "32024R1781"
   ]
+ ],
+ "suspect": [
+  "32001L0083",
+  "32003R1882",
+  "32006L0042",
+  "32009L0136",
+  "32012D0243",
+  "32013D0488",
+  "32015L0849",
+  "32015R2120",
+  "32022R0030"
  ]
 }

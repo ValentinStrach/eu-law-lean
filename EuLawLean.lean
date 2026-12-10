@@ -13,3 +13,6 @@ import EuLawLean.GDPR.LawfulBasis
 import EuLawLean.AIAct.Classification
 import EuLawLean.AIAct.Timeline
 import EuLawLean.AIAct.Tests
+import EuLawLean.CrossRef.Report.Digital
+import EuLawLean.CrossRef.Report.Consumer
+import EuLawLean.CrossRef.Report.Transport

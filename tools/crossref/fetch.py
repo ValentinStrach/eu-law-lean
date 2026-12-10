@@ -1,4 +1,4 @@
-"""Fetch cross-reference metadata for EU digital law from the Publications Office.
+"""Fetch cross-reference metadata for EU law domains from the Publications Office.
 
 Data sources (both from the Publications Office of the EU):
   * CELLAR SPARQL endpoint, https://publications.europa.eu/webapi/rdf/sparql
@@ -16,9 +16,13 @@ Data sources (both from the Publications Office of the EU):
     correspondence clauses
     ("references to the repealed ... shall be construed as references to ...").
 
+Known metadata errors are corrected by the reviewed overrides in
+tools/crossref/overrides.json (each with a reason and a source URL).
+
 Every raw response is cached under tools/crossref/data/ so reruns are offline.
-Run from the repository root:   python3 -I tools/crossref/fetch.py
-Use --refresh to ignore the cache.  Output: EuLawLean/CrossRef/Data.lean
+Run from the repository root:   python3 -I tools/crossref/fetch.py [domain ...]
+(default: every domain in DOMAINS). Use --refresh to ignore the cache.
+Output: EuLawLean/CrossRef/Data/<Domain>.lean and tools/crossref/data/summary-<domain>.json
 Python 3 standard library only.
 """
 
@@ -36,12 +40,12 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(HERE, "data")
-OUT = os.path.join(ROOT, "EuLawLean", "CrossRef", "Data.lean")
+OUT_DIR = os.path.join(ROOT, "EuLawLean", "CrossRef", "Data")
 ENDPOINT = "https://publications.europa.eu/webapi/rdf/sparql"
 REFRESH = "--refresh" in sys.argv
 
-# Pilot domain: EU digital law. CELEX numbers of the source acts.
-SEEDS = [
+# EU digital law. CELEX numbers of the source acts.
+DIGITAL = [
     "32016R0679",  # GDPR
     "31995L0046",  # Data Protection Directive (repealed by the GDPR)
     "32002L0058",  # ePrivacy Directive
@@ -63,6 +67,47 @@ SEEDS = [
     "32019R1150",  # Platform-to-business Regulation
     "32024R2847",  # Cyber Resilience Act
 ]
+
+# EU consumer law.
+CONSUMER = [
+    "32011L0083",  # Consumer Rights Directive
+    "32019L0770",  # Digital Content Directive
+    "32019L0771",  # Sale of Goods Directive
+    "32005L0029",  # Unfair Commercial Practices Directive
+    "31993L0013",  # Unfair Contract Terms Directive
+    "31998L0006",  # Price Indication Directive
+    "32023L2225",  # Consumer Credit Directive (repeals 2008/48 from 20 Nov 2026)
+    "32024L2853",  # Product Liability Directive (repeals 85/374 from 9 Dec 2026)
+    "32019L2161",  # Omnibus Directive (better enforcement and modernisation)
+    "32017R2394",  # Consumer Protection Cooperation Regulation
+    "32020L1828",  # Representative Actions Directive
+    "32015L2302",  # Package Travel Directive
+    "32002L0065",  # Distance marketing of financial services (repealed by 2023/2673)
+    "32023L2673",  # Financial services contracts concluded at a distance (amends 2011/83)
+]
+
+# EU passenger rights and carrier liability.
+TRANSPORT = [
+    "32004R0261",  # Air passenger rights
+    "32026R2202",  # Amendment of 261/2004
+    "32007R1371",  # Rail passenger rights (repealed by 2021/782)
+    "32021R0782",  # Rail passenger rights (recast)
+    "32010R1177",  # Sea and inland waterway passenger rights
+    "32011R0181",  # Bus and coach passenger rights
+    "32006R1107",  # Air passengers with reduced mobility
+    "31997R2027",  # Air carrier liability in the event of accidents
+    "32004R0785",  # Insurance requirements for air carriers
+]
+
+# name -> (module name, title, seeds)
+DOMAINS = {
+    "digital": ("Digital", "EU digital law", DIGITAL),
+    "consumer": ("Consumer", "EU consumer law", CONSUMER),
+    "transport": ("Transport", "EU passenger rights", TRANSPORT),
+}
+
+with open(os.path.join(HERE, "overrides.json")) as f:
+    OVERRIDES = {o["celex"]: o for o in json.load(f)["acts"]}
 
 CDM = "http://publications.europa.eu/ontology/cdm#"
 XSD_STRING = "<http://www.w3.org/2001/XMLSchema#string>"
@@ -186,7 +231,7 @@ def short_ids(celex):
     return [f"{year}/{num}", f"{yy}/{num}", f"{num}/{year}", f"{num}/{yy}"]
 
 
-CLAUSE = re.compile(r"(construed|understood|read) as (being )?(made to|references?)", re.I)
+CLAUSE = re.compile(r"(construed|understood|read) as (being )?(made to|(a )?references?)", re.I)
 
 
 def find_clauses(celex, repealed):
@@ -205,7 +250,7 @@ def find_clauses(celex, repealed):
             continue
         for sent in re.split(r"(?<=\.) (?=[A-Z])", line):
             sent = re.sub(r"^\(?\d+[.)] ", "", sent)
-            if not CLAUSE.search(sent) or not re.match(r"References?\b", sent, re.I):
+            if not CLAUSE.search(sent) or not re.match(r"(Any )?References?\b", sent, re.I):
                 continue
             generic = re.search(r"\brepealed (Directives?|Regulations?|Decisions?|Framework Decisions?)\b", sent, re.I)
             covered = [r for r in repealed
@@ -226,15 +271,26 @@ def short_title(t):
     return t if len(t) <= 160 else t[:157].rstrip() + "..."
 
 
-def main():
+def apply_override(a):
+    """Correct the metadata of `a` with its reviewed override, if any."""
+    o = OVERRIDES.get(a["celex"])
+    if o:
+        a["inForce"] = o["inForce"]
+        a["successor"] = o.get("repealedBy")
+        a["invalidatedBy"] = o.get("invalidatedBy")
+        a["override"] = {k: o[k] for k in ("reason", "source", "effective") if k in o}
+
+
+def run(domain):
+    module, title, seeds = DOMAINS[domain]
     edges = []
-    for c in SEEDS:
+    for c in seeds:
         print(f"edges of {c}", file=sys.stderr)
         edges += [(c, k, t) for k, t in outgoing(c)]
     # keep secondary legislation (sector 3), drop treaties and preparatory acts
     edges = sorted({e for e in edges if e[2].startswith("3") and e[2] != e[0]})
 
-    universe = sorted(set(SEEDS) | {t for _, _, t in edges})
+    universe = sorted(set(seeds) | {t for _, _, t in edges})
     acts = {}
 
     def load(celexes):
@@ -251,6 +307,9 @@ def main():
                 if "rc" in r:
                     explicit = r["rp"] == CDM + "resource_legal_repeals_resource_legal"
                     a["repealers"][r["rc"]] = a["repealers"].get(r["rc"], False) or explicit
+            for c in batch:
+                if c in acts:
+                    apply_override(acts[c])
 
     load(universe)
     # acts unknown to CELLAR, or without an in-force flag (some recommendations and
@@ -263,6 +322,8 @@ def main():
     edges = [e for e in edges if e[0] in acts and e[2] in acts]
 
     def repealed_by(a):
+        if a.get("successor"):
+            return a["successor"]
         if a["inForce"] or not a["repealers"]:
             return None
         explicit = sorted(r for r, ex in a["repealers"].items() if ex)
@@ -276,6 +337,15 @@ def main():
         if not missing:
             break
         load(missing)
+
+    # acts flagged in force although CELLAR records an explicit repeal of them: the flag
+    # may be stale (e.g. a repeal that took effect after publication); review and add an
+    # override if so
+    suspect = sorted(c for c, a in acts.items() if a["inForce"] and "override" not in a
+                     and any(a["repealers"].values()))
+    for c in suspect:
+        print(f"check: {c} flagged in force but repealed by "
+              f"{' '.join(r for r, ex in acts[c]['repealers'].items() if ex)}", file=sys.stderr)
 
     # correspondence clauses: look into every act along the repeal chain of each
     # no-longer-in-force act that an in-force seed cites
@@ -295,35 +365,43 @@ def main():
         except Exception as e:
             print(f"  no text for {r}: {e}", file=sys.stderr)
 
-    with open(os.path.join(DATA, "summary.json"), "w") as f:
-        json.dump({"acts": acts, "edges": edges, "clauses": clauses, "dropped": unknown}, f, indent=1, sort_keys=True)
+    with open(os.path.join(DATA, f"summary-{domain}.json"), "w") as f:
+        json.dump({"acts": acts, "edges": edges, "clauses": clauses, "dropped": unknown,
+                   "suspect": suspect}, f, indent=1, sort_keys=True)
 
     out = ["import EuLawLean.CrossRef.Basic",
            "",
            "/-!",
-           "# Cross-reference data for EU digital law (generated)",
+           f"# Cross-reference data for {title} (generated)",
            "",
            "Generated by `tools/crossref/fetch.py` from the CELLAR SPARQL endpoint of the",
            "Publications Office (metadata and citation edges) and from the English XHTML of",
-           "the repealing acts (correspondence clauses). Do not edit by hand.",
+           "the repealing acts (correspondence clauses), with the reviewed corrections of",
+           "`tools/crossref/overrides.json`. Do not edit by hand.",
            "-/",
            "",
-           "namespace EuLaw.CrossRef.Data",
+           f"namespace EuLaw.CrossRef.Data.{module}",
            "",
-           "/-- Source acts of the pilot domain (EU digital law). -/",
-           "def seeds : List Celex := [" + ", ".join(f"⟨{lean_str(c)}⟩" for c in SEEDS) + "]",
+           f"/-- Source acts of the domain ({title}). -/",
+           "def seeds : List Celex := [" + ", ".join(f"⟨{lean_str(c)}⟩" for c in seeds) + "]",
            "",
-           "/-- Acts: the pilot acts, every act they cite, and the repealers of those acts. -/",
+           "/-- Acts: the source acts, every act they cite, and the repealers of those acts. -/",
            "def acts : List Act := ["]
     rows = []
     for c in sorted(acts):
         a = acts[c]
         rb = repealed_by(a)
-        rows.append(f"  {{ celex := ⟨{lean_str(c)}⟩, title := {lean_str(short_title(a['title']))},\n"
-                    f"    inForce := {'true' if a['inForce'] else 'false'}, "
-                    f"repealedBy := {f'some ⟨{lean_str(rb)}⟩' if rb else 'none'} }}")
+        row = ""
+        if "override" in a:
+            o = a["override"]
+            row += f"  -- override: {o['reason']} ({o['source']})\n"
+        inv = f", invalidatedBy := some {lean_str(a['invalidatedBy'])}" if a.get("invalidatedBy") else ""
+        row += (f"  {{ celex := ⟨{lean_str(c)}⟩, title := {lean_str(short_title(a['title']))},\n"
+                f"    inForce := {'true' if a['inForce'] else 'false'}, "
+                f"repealedBy := {f'some ⟨{lean_str(rb)}⟩' if rb else 'none'}{inv} }}")
+        rows.append(row)
     out.append(",\n".join(rows))
-    out += ["]", "", "/-- Citation edges whose source is a pilot act. -/",
+    out += ["]", "", "/-- Citation edges whose source is a source act. -/",
             "def citations : List Citation := ["]
     out.append(",\n".join(f"  ⟨⟨{lean_str(s)}⟩, ⟨{lean_str(t)}⟩, .{k}⟩" for s, k, t in edges))
     out += ["]", "",
@@ -333,10 +411,21 @@ def main():
         f"  {{ act := ⟨{lean_str(cl['act'])}⟩, article := {lean_str(cl['article'])},\n"
         f"    covers := [{', '.join(f'⟨{lean_str(x)}⟩' for x in cl['covers'])}],\n"
         f"    text := {lean_str(cl['text'])} }}" for cl in clauses))
-    out += ["]", "", "end EuLaw.CrossRef.Data", ""]
-    with open(OUT, "w") as f:
+    out += ["]", "",
+            f"def domain : Domain := ⟨{lean_str(title)}, seeds, acts, citations, clauses⟩",
+            "", f"end EuLaw.CrossRef.Data.{module}", ""]
+    os.makedirs(OUT_DIR, exist_ok=True)
+    path = os.path.join(OUT_DIR, f"{module}.lean")
+    with open(path, "w") as f:
         f.write("\n".join(out))
-    print(f"{len(acts)} acts, {len(edges)} edges, {len(clauses)} clauses -> {OUT}", file=sys.stderr)
+    print(f"{domain}: {len(acts)} acts, {len(edges)} edges, {len(clauses)} clauses -> {path}",
+          file=sys.stderr)
+
+
+def main():
+    names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(DOMAINS)
+    for d in names:
+        run(d)
 
 
 if __name__ == "__main__":
