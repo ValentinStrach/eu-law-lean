@@ -466,6 +466,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `Enforcement.lean` | IP Enforcement Directive 2004/48 (evidence, right of information, provisional measures, damages, costs, publication) and Trade Secrets Directive 2016/943 (definition, lawful and unlawful acquisition, exceptions including whistleblowing, 6-year limitation cap, confidentiality, damages). Proved: without public holidays, 20 working days always end within 28 calendar days, so the 31-day limb always governs; a counterexample over the Austrian Christmas holidays shows the working-day limb winning |
 | `EnforcementTests.lean` | Constantin Film, Coty, OTK, Liffers, United Video, whistleblowing, a good-faith acquirer |
+| `UnitaryPatent.lean` | European patent with unitary effect, Regulations 1257/2012 and 1260/2012 with the EPO implementing and fee rules: covered states frozen at registration (18 since Romania joined on 1 September 2024), effects, exhaustion, property law, the request for unitary effect, translations (transitional period lapsing in 2035), compensation scheme, renewal fees (EUR 35 555 over 20 years), grace period, lapse. Proved: registering later never covers fewer states; Spain, Croatia and Poland are never covered; the transitional period can only be shortened |
+| `UnitaryPatentTests.lean` | Romania's entry, request deadlines, translations, compensation, property law, renewal windows and lapse |
 
 ### Coverage (`COVERAGE.md`)
 

@@ -257,3 +257,5 @@ import EuLawLean.Company.Restructuring
 import EuLawLean.Company.RestructuringTests
 import EuLawLean.Copyright.InfoSoc
 import EuLawLean.Copyright.InfoSocTests
+import EuLawLean.IP.UnitaryPatent
+import EuLawLean.IP.UnitaryPatentTests
