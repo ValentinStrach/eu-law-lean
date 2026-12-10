@@ -538,6 +538,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `Misc.lean` | European Energy Programme for Recovery, Regulation 663/2009 (EUR 3 980 million, Annex I projects, eligibility, aid ceilings, the financing facility invested until 31 March 2034) and Regulation 55/2013, which applies the euro-cash transport rules between a Member State's euro-adoption decision and its changeover. Proved: each Annex I part sums to its envelope; a CCS power plant under 250 MW is never eligible; the 55/2013 window never applied to Latvia and covers no Member State on 10 December 2026 |
 | `MiscTests.lean` | Estlink 2, CCS Belchatow and Florange, facility technical assistance, the Lithuanian, Croatian, Bulgarian and Latvian windows |
+| `FiscalRules.lean` | EU fiscal rules: preventive arm Regulation 2024/1263 (reference trajectory, 4 to 7-year adjustment, debt and deficit safeguards, control account, escape clauses including the 2025 defence activation), corrective arm 1467/97 as amended by 2024/1264 (excessive deficit triggers, deadlines, 0.5 % benchmark, abrogation, fines of 0.05 % of GDP per six months) and the macroeconomic imbalance procedure 1176/2011. Proved: the required debt decline is zero at or below 60 % of GDP and never decreases with debt; the adjustment period always lasts 4 to 7 years; an escape-clause year leaves the control account unchanged; a closed imbalance procedure stays closed |
+| `FiscalRulesTests.lean` | Debt safeguard paths, the control account, the 2024 spring deficit round, fines, scoreboard crossings, imbalance procedure runs |
 
 ### Coverage (`COVERAGE.md`)
 
