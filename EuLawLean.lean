@@ -88,3 +88,6 @@ import EuLawLean.Digital.NIS2DORATests
 import EuLawLean.Digital.CRA
 import EuLawLean.Digital.DataAct
 import EuLawLean.Digital.CRADataTests
+import EuLawLean.Digital.DMA
+import EuLawLean.Digital.DSA
+import EuLawLean.Digital.DMADSATests

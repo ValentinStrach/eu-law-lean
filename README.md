@@ -164,6 +164,14 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `DataAct.lean` | Data Act, Regulation 2023/2854: access (Art. 4), compensation cap (Art. 9), unfair terms (Art. 13), exceptional need (Chapter V), switching of cloud services (Arts. 23-31). Proved: switching charges are zero from 12 January 2027, the transition never exceeds seven months |
 | `CRADataTests.lean` | Worked cases for both |
 
+### Digital: markets and services (`EuLawLean/Digital/`)
+
+| File | What it models |
+|---|---|
+| `DMA.lean` | Digital Markets Act, Regulation 2022/1925: gatekeeper presumptions (Art. 3(2)), averaging of user numbers (Annex), notification, designation (45 working days), compliance and review deadlines, fine caps (Art. 30: 10 %, 20 % for a repeat within 8 years, 1 %), periodic penalties (Art. 31), the 23 designated core platform services of 7 gatekeepers. Proved: the presumption is monotone in every metric, fine caps |
+| `DSA.lean` | Digital Services Act, Regulation 2022/2065: the 45 million threshold (Art. 33, adjustment not triggered), publication dates, designation timing, obligations by section with the micro and small enterprise exemptions, supervisory fee cap (0.05 %), fines (6 %, 1 %), periodic penalties, the 28 designated platforms and search engines. Proved: exemptions never apply to very large platforms, obligations never decrease with designation or size |
+| `DMADSATests.lean` | Tests with real-world-like data |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:
