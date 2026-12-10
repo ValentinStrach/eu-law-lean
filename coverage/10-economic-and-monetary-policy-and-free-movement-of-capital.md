@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-51 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 1 partial (a few articles), 50 to do (formalised in Lean: 2.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 107.
+51 basic acts of the Parliament and Council or of the Council: 5 formalised (core provisions), 1 partial (a few articles), 45 to do (formalised in Lean: 11.8 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 107.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -19,7 +19,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 10.20 Monetary policy
 
-6 acts, 6 to do.
+6 acts, 5 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -27,26 +27,26 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32002R0332](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R0332) | Reg 332/2002 | C | establishing a facility providing medium-term financial assistance for Member States' balances of payments | 10 | 21/3 | to do |
 | [32010R0407](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0407) | Reg 407/2010 | C | establishing a European financial stabilisation mechanism | 10 | 23/15 | to do |
 | [32011R1214](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1214) | Reg 1214/2011 | EP+C | on the professional cross-border transport of euro cash by road between euro-area Member States | 10 | 2/0 | to do |
-| [32013R0055](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0055) | Reg 55/2013 | C | concerning the extension of the scope of Regulation (EU) No 1214/2011 of the European Parliament and of... | 10 | 0/0 | to do |
+| [32013R0055](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0055) | Reg 55/2013 | C | concerning the extension of the scope of Regulation (EU) No 1214/2011 of the European Parliament and of... | 10 | 0/0 | formalised (core provisions): extension of the euro-cash transport Regulation 1214/2011 between the euro-adoption decision and the changeover: entry into force, windows for Latvia (never applied), Lithuania, Croatia, Bulgaria |
 | [32016R0792](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0792) | Reg 2016/792 | EP+C | on harmonised indices of consumer prices and the house price index, and repealing Council Regulation (EC)... | 10 | 6/3 | to do |
 
 ## 10.30 Economic policy
 
-35 acts, 34 to do.
+35 acts, 30 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [31993R3603](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R3603) | Reg 3603/93 | C | specifying definitions for the application of the prohibitions referred to in Articles 104 and 104b (1) of... | 10 | 10/8 | to do |
 | [31993R3604](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R3604) | Reg 3604/93 | C | specifying definitions for the application of the prohibition of privileged access referred to in Article... | 10 | 3/5 | to do |
 | [31997R1103](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R1103) | Reg 1103/97 | C | on certain provisions relating to the introduction of the euro | 10 | 94/51 | to do |
-| [31997R1467](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R1467) | Reg 1467/97 | C | on speeding up and clarifying the implementation of the excessive deficit procedure | 10 | 297/9 | to do |
+| [31997R1467](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R1467) | Reg 1467/97 | C | on speeding up and clarifying the implementation of the excessive deficit procedure | 10 | 297/9 | formalised (core provisions): excessive deficit procedure as amended by 2024/1264: exceptional and temporary excess, debt criterion, relevant factors, time limits, effective action, 0.5 % structural benchmark, corrective path, notice, sanctions, abeyance, abrogation, fines |
 | [31998R0974](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998R0974) | Reg 974/98 | C | on the introduction of the euro | 10 | 58/14 | to do |
 | [31998R2866](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998R2866) | Reg 2866/98 | C | on the conversion rates between the euro and the currencies of the Member States adopting the euro | 10 | 12/3 | to do |
 | [32004R2182](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R2182) | Reg 2182/2004 | C | concerning medals and tokens similar to euro coins | 10 | 3/0 | to do |
 | [32007R1445](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1445) | Reg 1445/2007 | EP+C | establishing common rules for the provision of basic information on Purchasing Power Parities and for... | 10, 14 | 0/4 | to do |
-| [32009R0663](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0663) | Reg 663/2009 | EP+C | establishing a programme to aid economic recovery by granting Community financial assistance to projects... | 10, 12 | 4/0 | to do |
+| [32009R0663](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0663) | Reg 663/2009 | EP+C | establishing a programme to aid economic recovery by granting Community financial assistance to projects... | 10, 12 | 4/0 | formalised (core provisions): European Energy Programme for Recovery as amended by 1233/2010 and 2018/1999: envelope and split, Annex I project amounts, eligibility, CCS conditions, aid ceilings, deadlines, financing facility caps and access conditions; award criteria not modelled |
 | [32010R1092](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1092) | Reg 1092/2010 | EP+C | on European Union macro-prudential oversight of the financial system and establishing a European Systemic... | 10 | 25/5 | to do |
-| [32011R1176](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1176) | Reg 1176/2011 | EP+C | on the prevention and correction of macroeconomic imbalances | 10 | 203/1 | to do |
+| [32011R1176](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1176) | Reg 1176/2011 | EP+C | on the prevention and correction of macroeconomic imbalances | 10 | 203/1 | formalised (core provisions): macroeconomic imbalance procedure: alert mechanism with the Commission's scoreboard thresholds, in-depth review as input, excessive imbalance procedure and corrective action plans, time limits, reverse qualified majority, review dates |
 | [32012R0236](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0236) | Reg 236/2012 | EP+C | on short selling and certain aspects of credit default swaps | 10 | 12/4 | to do |
 | [32012R0651](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0651) | Reg 651/2012 | EP+C | on the issuance of euro coins | 10 | 6/1 | to do |
 | [32013R0472](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0472) | Reg 472/2013 | EP+C | on the strengthening of economic and budgetary surveillance of Member States in the euro area experiencing... | 10 | 41/5 | to do |
@@ -67,7 +67,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32021R0840](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0840) | Reg 2021/840 | EP+C | establishing an exchange, assistance and training programme for the protection of the euro against... | 10 | 0/0 | to do |
 | [32021R1229](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1229) | Reg 2021/1229 | EP+C | on the public sector loan facility under the Just Transition Mechanism | 10 | 2/1 | to do |
 | [32021R1696](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1696) | Reg 2021/1696 | C | extending to the non-participating Member States the application of Regulation (EU) 2021/840 of the... | 10 | 0/0 | to do |
-| [32024R1263](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1263) | Reg 2024/1263 | EP+C | on the effective coordination of economic policies and on multilateral budgetary surveillance and... | 10 | 39/2 | to do |
+| [32024R1263](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1263) | Reg 2024/1263 | EP+C | on the effective coordination of economic policies and on multilateral budgetary surveillance and... | 10 | 39/2 | formalised (core provisions): preventive arm: reference trajectory and technical information, plan and adjustment periods (4 to 7 years), debt sustainability and deficit resilience safeguards, plan cycle and time limits, non-compliance, control account, general and national escape clauses including the 2025 defence activation, fiscal institution opinions, reviews; debt sustainability methodology not modelled |
 | [32024R1449](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1449) | Reg 2024/1449 | EP+C | on establishing the Reform and Growth Facility for the Western Balkans | 10, 11 | 2/0 | to do |
 | [32024R3005](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R3005) | Reg 2024/3005 | EP+C | on the transparency and integrity of Environmental, Social and Governance (ESG) rating activities, and... | 10 | 0/0 | to do |
 | [32025R0535](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0535) | Reg 2025/535 | EP+C | establishing the Reform and Growth Facility for the Republic of Moldova | 10, 11 | 0/0 | to do |

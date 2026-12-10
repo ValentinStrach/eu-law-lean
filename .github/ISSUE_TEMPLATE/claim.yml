@@ -1,0 +1,23 @@
+name: Claim a chapter or act
+description: Reserve a chapter or an act of COVERAGE.md before formalising it.
+title: "Claim: "
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [`tools/coverage/claims.json`](https://github.com/ValentinStrach/eu-law-lean/blob/main/tools/coverage/claims.json) first: claimed chapters and acts are taken. A claim lapses after 30 days without an open pull request. See [CONTRIBUTING.md](https://github.com/ValentinStrach/eu-law-lean/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: target
+    attributes:
+      label: Chapter or act
+      description: A two-digit chapter of the Directory (for example 07) or one or more CELEX numbers (for example 32013R1315).
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: Which acts, in what order, and roughly when you expect the first pull request.
+    validations:
+      required: false

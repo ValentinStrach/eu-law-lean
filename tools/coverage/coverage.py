@@ -79,6 +79,11 @@ DECADES = ["3195", "3196", "3197", "3198", "3199", "3200", "3201", "3202"]
 MODELLED = {
     "32021R1058": ("formalised", "Regional/ERDF", "ERDF and Cohesion Fund as amended by 2024/795, 2024/3236 and 2025/1914: all specific objectives and their dates (Art. 3), dedicated priorities, exceptional pre-financing and co-financing derogations (Art. 3(1a) to (1c)), natural disaster rules, thematic concentration by GNI group or category of region with Art. 4(7) to (12) counting rules, scope Arts. 5 and 6 (large enterprises, InvestEU), exclusions and fossil fuel limits Art. 7, mid-term review Art. 7a (pre-financing, 10 % threshold, 2030 extension, border uplift, climate transfer), indicators Art. 8 and Annex II, 8 % urban Art. 11, EUI, I3, outermost regions Art. 14, delegation; CPR Cohesion Fund eligibility list and Art. 110 amounts; Annex I indicators only in part"),
     # celex: (status, modules, scope)
+    "32024R1263": ("formalised", "Economy/FiscalRules", "preventive arm: reference trajectory and technical information, plan and adjustment periods (4 to 7 years), debt sustainability and deficit resilience safeguards, plan cycle and time limits, non-compliance, control account, general and national escape clauses including the 2025 defence activation, fiscal institution opinions, reviews; debt sustainability methodology not modelled"),
+    "31997R1467": ("formalised", "Economy/FiscalRules", "excessive deficit procedure as amended by 2024/1264: exceptional and temporary excess, debt criterion, relevant factors, time limits, effective action, 0.5 % structural benchmark, corrective path, notice, sanctions, abeyance, abrogation, fines"),
+    "32011R1176": ("formalised", "Economy/FiscalRules", "macroeconomic imbalance procedure: alert mechanism with the Commission's scoreboard thresholds, in-depth review as input, excessive imbalance procedure and corrective action plans, time limits, reverse qualified majority, review dates"),
+    "32009R0663": ("formalised", "Economy/Misc", "European Energy Programme for Recovery as amended by 1233/2010 and 2018/1999: envelope and split, Annex I project amounts, eligibility, CCS conditions, aid ceilings, deadlines, financing facility caps and access conditions; award criteria not modelled"),
+    "32013R0055": ("formalised", "Economy/Misc", "extension of the euro-cash transport Regulation 1214/2011 between the euro-adoption decision and the changeover: entry into force, windows for Latvia (never applied), Lithuania, Croatia, Bulgaria"),
     "32009L0119": ("formalised", "Energy/OilAndMethane", "emergency oil stocks as amended by 2018/1581 and 2018/1999: crude oil equivalent methods, 90-day and 61-day obligation, reference year, countable stocks, specific stocks, central stockholding entities and delegation, reporting deadlines; the 2026 repeal proposal is described only"),
     "31994L0063": ("formalised", "Energy/OilAndMethane", "Stage I petrol VOC: phase-in timetable (spent 2004) with derogations, small terminal and station exclusions, target reference values, Annex limits and measurement, loading conditions"),
     "32009L0126": ("formalised", "Energy/OilAndMethane", "Stage II petrol vapour recovery as amended by 2014/99: which stations are covered and when, size thresholds, 85 % capture efficiency, vapour/petrol ratio, tests and automatic monitoring"),
@@ -428,6 +433,23 @@ def overrides():
         return {o["celex"]: o for o in json.load(f)["acts"]}
 
 
+def claims():
+    """Chapters ("07") and acts (CELEX) claimed by contributors, from tools/coverage/claims.json."""
+    path = os.path.join(ROOT, "tools", "coverage", "claims.json")
+    with open(path) as f:
+        return {c["target"]: c for c in json.load(f)["claims"]}
+
+
+CLAIMS = claims()
+
+
+def claim_note(key):
+    c = CLAIMS.get(key)
+    if not c:
+        return ""
+    return f"claimed by {c['by']}" + (f" ([issue]({c['issue']}))" if c.get("issue") else "")
+
+
 ACT_RE = re.compile(r"\b(Regulation|Directive)s?\b[^/\n]{0,30}?(No\.? )?(\d{1,4})/(\d{2,4})\b")
 
 
@@ -596,6 +618,8 @@ def act_row(a, cols=("celex", "act", "by", "title", "cit", "status")):
                 s += f": {MODELLED[a['celex']][2]}"
             if a["xref"]:
                 s += f"; cross-references checked ({', '.join(a['xref'])})"
+            if a["status"] == "todo" and a["celex"] in CLAIMS:
+                s += f"; {claim_note(a['celex'])}"
             cells.append(s)
         elif col == "sub":
             cells.append(a["subname"])
@@ -667,6 +691,8 @@ def write(acts, labels, repertoire, excluded, warnings):
         name = f"{ch} {labels.get(ch, 'Unclassified (no directory code)')}"
         if xs and all(a["status"] != "todo" for a in xs):
             name += " (complete)"
+        elif ch in CLAIMS:
+            name += f" ({claim_note(ch)})"
         w(row_counts(name, xs, f"coverage/{slug(ch, labels)}.md", [str(sum(1 for a in xs if a["xref"])), str(ncom)]))
     w(row_counts("**All chapters**", main, None, [str(sum(1 for a in main if a["xref"])), str(len(com))]))
     w("")
@@ -674,6 +700,9 @@ def write(acts, labels, repertoire, excluded, warnings):
     if full:
         w("Chapters with every act formalised in Lean (formalised or partial): " + "; ".join(full) + ".")
         w("")
+    w("Chapters and acts marked \"claimed\" are reserved by a contributor (`tools/coverage/claims.json`); "
+      "see [CONTRIBUTING.md](CONTRIBUTING.md) to claim one.")
+    w("")
     multi = sum(1 for a in main if len({x[:2] for x in a["codes"]}) > 1)
     w(f"{multi} of the {n} acts carry directory codes in more than one chapter; each is counted "
       "once, under its primary chapter, and its other chapters are listed in the chapter files.")

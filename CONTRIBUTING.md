@@ -1,0 +1,79 @@
+# Contributing
+
+Contributions are welcome: the goal is to formalise every EU regulation and directive in force,
+and [COVERAGE.md](COVERAGE.md) lists what is left. The work splits naturally into one act at a
+time, so many people can help in parallel.
+
+## 1. Claim a chapter or an act
+
+1. Pick a chapter or an act marked "to do" in [COVERAGE.md](COVERAGE.md) that nobody has
+   claimed. Claims are listed in [`tools/coverage/claims.json`](tools/coverage/claims.json) and
+   shown in COVERAGE.md as "claimed by".
+2. Open an issue with the [Claim a chapter or act](../../issues/new?template=claim.yml)
+   template. A maintainer records the claim in `claims.json`, usually within a day. Wait for it
+   before starting on a whole chapter.
+3. A claim lapses after 30 days without an open pull request. Close the issue if you stop.
+
+Small chapters (a handful of acts) are good first claims. For a big chapter, claim one
+subchapter or a few acts at a time.
+
+## 2. One pull request per act
+
+Each pull request formalises one act (or a few acts that only make sense together, such as a
+directive and its implementing regulation). It contains:
+
+- `EuLawLean/<Area>/<Module>.lean`: the model, with theorems;
+- `EuLawLean/<Area>/<Module>Tests.lean`: concrete cases checked with `#guard` or `by decide`;
+- the two import lines appended to `EuLawLean.lean`;
+- one line for the act in the `MODELLED` table of `tools/coverage/coverage.py`;
+- a row in the table of the right section of `README.md` (or a new section).
+
+Then regenerate the coverage files and commit them with the rest:
+
+```bash
+python3 -I tools/coverage/coverage.py
+```
+
+The script reads cached CELLAR data from `tools/coverage/data/`, so it needs no network.
+
+## 3. Get the law right first
+
+- Work from the law **in force today**: the latest consolidated text in
+  [EUR-Lex](https://eur-lex.europa.eu), plus amendments not yet consolidated. Mention pending
+  proposals in a docstring, but do not model them.
+- **Cite the source of every rule.** The module docstring gives the act's ELI
+  (`https://eur-lex.europa.eu/eli/reg/2016/679/oj`) and the consolidated version used. Each
+  definition and theorem docstring cites its article, paragraph and point, for example
+  "Art. 83(5)(a)". Where case law of the Court of Justice shapes a rule, cite the case number.
+- Check every number (thresholds, amounts, time limits) against the text. When the text is
+  ambiguous, pick a reading, state it in the docstring as an assumption, and, where it helps,
+  prove what the other reading would give.
+- If CELLAR says an act is in force but it is in fact repealed or spent, add an entry to
+  `tools/crossref/overrides.json` with the repealing article and a source, and still model what
+  remains (transitional rules, dates).
+
+## 4. Lean conventions
+
+- Lean 4 (see `lean-toolchain`), **no Mathlib**. `lake build` must pass with **no `sorry`** and
+  no warnings. CI checks every pull request.
+- Reuse what exists: dates and calendars in `EuLawLean/Time/`, EU time limits (Regulation
+  1182/71) in `EuLawLean/Time/Reg1182_71.lean`, Member States in `EuLawLean/Institutions/`.
+- Exact arithmetic on natural numbers: amounts in cents, rates in basis points, rounding
+  documented. Proofs by `decide`, `omega` and `simp` are usually enough. `omega` does not unfold
+  abbreviations: unfold them first or state lemmas over `Nat`.
+- Theorems should say something legal: bounds, monotonicity, exclusivity of cases, deadlines in
+  order, and counterexamples when a natural property fails. Tests should use realistic cases.
+- Everything in English. No em dash character in code, comments or docs.
+
+## 5. Coverage status
+
+In `MODELLED`, mark an act `formalised` only if the modules cover the mechanism the act exists
+for, across its main operative chapters. Otherwise mark it `partial` and say in the scope what
+is left out. The rule is stated at the top of the table in `tools/coverage/coverage.py`.
+
+## 6. Commits and review
+
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), for
+  example `feat(energy): add the Gas Storage Regulation`.
+- A maintainer reviews the legal reading as well as the code. Expect questions on assumptions.
+- By contributing you agree that your work is released under the Apache License 2.0.
