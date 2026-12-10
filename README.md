@@ -143,6 +143,16 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `SocialSecurity.lean` | Regulations 883/2004 and 987/2009 as amended by Regulation 2026/2359 (both versions, chosen by date; the posting and unemployment changes apply from 2 November 2028): applicable legislation (Arts. 11 to 13 and 16, the 25 % indicator of Art. 14(8) of 987/2009, the cross-border telework Framework Agreement), aggregation (Art. 6), pro rata pensions (Art. 52) and the one-year rule (Art. 57), export of unemployment benefits (Art. 64) and frontier workers (Art. 65). Proved: exactly one applicable legislation, postings up to 24 months keep the sending State, pro rata amount never above the theoretical amount |
 | `SocialSecurityTests.lean` | French resident working 30/70 for a German employer, telework below 50 %, multiple employers, postings (18, 24, 30 months, 2028 rules), Italy/Spain pro rata pension with a short Austrian period, Belgium/Netherlands and Luxembourg frontier workers |
 
+### Institutions: Council voting (`EuLawLean/Institutions/`)
+
+| File | What it models |
+|---|---|
+| `Voting.lean` | Council voting rules: qualified majority (Art. 16(4) TEU), Art. 238(1)-(4) TFEU (reinforced qualified majority, partial participation with the blocking minority of 35 % plus one member, simple majority, unanimity with abstentions), Ioannina compromise (Decision 2009/857/EC Art. 4). Proved: adding a vote in favour never turns adoption into rejection |
+| `Population2026.lean` | The 27 Member States and the Council population figures for 2026 (Decision 2025/2427) and 2027 (Decision 2026/2607) |
+| `Theorems.lean` | The 15-State condition is redundant with 27 members, three States can never block, Germany, France and Italy together cannot block, smallest blocking coalitions, Ioannina triggers |
+| `PowerIndices.lean` | Computations: blocking coalitions of four States (2026 vs 2027), Banzhaf and Shapley-Shubik power indices |
+| `Tests.lean` | Stylised votes: around the 35 % line, enhanced cooperation with 24 participants, reinforced majority, unanimity, simple majority |
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:

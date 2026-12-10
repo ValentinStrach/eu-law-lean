@@ -77,3 +77,8 @@ import EuLawLean.Consumer.Dir2019_770
 import EuLawLean.Consumer.GuaranteeTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
+import EuLawLean.Institutions.Voting
+import EuLawLean.Institutions.Population2026
+import EuLawLean.Institutions.Theorems
+import EuLawLean.Institutions.PowerIndices
+import EuLawLean.Institutions.Tests
