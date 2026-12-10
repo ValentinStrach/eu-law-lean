@@ -201,3 +201,5 @@ import EuLawLean.Statistics.Education
 import EuLawLean.Statistics.EducationTests
 import EuLawLean.Statistics.Migration
 import EuLawLean.Statistics.MigrationTests
+import EuLawLean.Programmes.CreativeEurope
+import EuLawLean.Programmes.CreativeEuropeTests
