@@ -227,3 +227,5 @@ import EuLawLean.Competition.ECNPlus
 import EuLawLean.Competition.ECNPlusTests
 import EuLawLean.Regional.SolidarityFund
 import EuLawLean.Regional.SolidarityFundTests
+import EuLawLean.Competition.Damages
+import EuLawLean.Competition.DamagesTests

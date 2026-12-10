@@ -245,6 +245,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `Reg17TransitionTests.lean` | Stylised exemption decisions across 1 May 2004, revocations, notifications, immunity; 812/86 duties and their lapse |
 | `ECNPlus.lean` | ECN+ Directive 2019/1: independence of national competition authorities, inspection powers (C-258/23), remedies, interim measures, commitments, fines (the national maximum must be at least 10 % of worldwide turnover), parental and association liability, periodic penalties, leniency (immunity, reduction, markers, summary applications, protection of individuals), cross-border enforcement of fines, limitation. Proved: any fixed-euro ceiling breaks Art. 15 for some turnover; a coercer can never get immunity |
 | `ECNPlusTests.lean` | Compliant and non-compliant national fine regimes, a leniency queue with marker and summary application, cross-border enforcement, limitation |
+| `Damages.lean` | Antitrust Damages Directive 2014/104: full compensation and interest, disclosure (black and grey lists, RegioJet, PACCAR), effect of decisions, limitation and suspensions (Cogeco, Volvo and DAF Trucks, Heureka), joint and several liability with SME and immunity derogations, passing-on and indirect purchasers, cartel harm presumption, consensual settlements, temporal application. Proved: leniency statements can never be ordered disclosed; the claimant always keeps at least one year after the decision becomes final; losses along the supply chain add up exactly to the overcharge |
+| `DamagesTests.lean` | The Cogeco, Volvo and DAF Trucks and Heureka timelines, plus invented scenarios |
 
 ### Sanctions: asset freeze (`EuLawLean/Sanctions/`)
 
