@@ -106,3 +106,5 @@ import EuLawLean.Environment.Birds
 import EuLawLean.Environment.Tests
 import EuLawLean.Institutions.AccessToDocuments
 import EuLawLean.Institutions.AccessToDocumentsTests
+import EuLawLean.Institutions.Comitology
+import EuLawLean.Institutions.ComitologyTests
