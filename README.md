@@ -300,6 +300,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `EqualTreatment.lean` | Social assistance and student aid (Art. 24(2); Vatsouras, Brey, Dano, Alimanovic, García-Nieto, Förster) |
 | `Expulsion.lean` | The three levels of protection against expulsion and the 10-year rule (Tsakouridis, B and Vomero). Proved: protection rises with residence; counterexample: it is not monotone in age (a minor loses protection at 18) |
 | `Tests.lean` | About 110 checks on dated personal histories |
+| `ConsularProtection.lean` | Consular Protection Directive 2015/637: who is unrepresented (honorary consuls do not count), access to any other Member State's embassy, redirection and urgency, family members, assistance types, the Lead State in a crisis, reimbursement and pro-rata cost sharing; the EU Emergency Travel Document Directive 2019/997 (applying since 9 December 2025): time limits, validity, retention; the pending 2023 amendment described. Proved: opening a post never makes anyone unrepresented, the citizen is never left without protection during a handover, cost shares never exceed net costs |
+| `ConsularProtectionTests.lean` | Representation scenarios in a fictional country, dual nationals, an evacuation cost split, an emergency travel document issued over Christmas 2025 |
 
 ### Food law (`EuLawLean/Food/`)
 

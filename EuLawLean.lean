@@ -193,3 +193,5 @@ import EuLawLean.Programmes.Erasmus
 import EuLawLean.Programmes.ErasmusTests
 import EuLawLean.Institutions.OfficialJournal
 import EuLawLean.Institutions.OfficialJournalTests
+import EuLawLean.Citizenship.ConsularProtection
+import EuLawLean.Citizenship.ConsularProtectionTests
