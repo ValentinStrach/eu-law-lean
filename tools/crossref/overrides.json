@@ -148,6 +148,20 @@
       "effective": "2021-01-01",
       "reason": "spent: programme period 20 May 2017 to 31 December 2020 (Art. 1); succeeded by the Technical Support Instrument, Regulation (EU) 2021/240, whose Art. 19(1) keeps 2017/825 applicable only to actions initiated by 31 December 2020; no repealing act; CELLAR still flags it in force",
       "source": "https://eur-lex.europa.eu/eli/reg/2021/240/oj"
+    },
+    {
+      "celex": "31998R0448",
+      "inForce": false,
+      "effective": "2016-10-01",
+      "reason": "spent: completes ESA 95 (Reg 2223/96); ESA 95 no longer applied for statistics since 1.9.2014 (Art. 5 Reg 549/2013) nor for own resources since Decision 2014/335 entered into force on 1.10.2016; FISIM now in ESA 2010 Annex A ch. 14; not in the repeal list of Reg 2023/734 (Annex III), whose recital 10 calls ESA 95 acts no longer relevant; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014D0335"
+    },
+    {
+      "celex": "32000R2516",
+      "inForce": false,
+      "effective": "2016-10-01",
+      "reason": "spent: modifies ESA 95 (Reg 2223/96) only; ESA 95 no longer applied for statistics since 1.9.2014 (Art. 5 Reg 549/2013) nor for own resources since Decision 2014/335 (in force 1.10.2016); its rules are restated in ESA 2010 Annex A; not repealed by Reg 2023/734 (Annex III); CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0734"
     }
   ]
 }
