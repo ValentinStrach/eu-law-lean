@@ -215,6 +215,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 |---|---|
 | `Comitology.lean` | Comitology Regulation 182/2011 (never amended; the 2017 reform proposal was withdrawn in 2025): advisory procedure, examination procedure with weighted qualified majority for and against (reusing `Voting.lean`), "no opinion" rules (Art. 5(4), 5(5)), appeal committee, exceptional and immediately applicable acts, scrutiny, time limits. Proved: no adoption after a negative opinion without the appeal committee, "no opinion" is exactly the gap between a qualified majority for and against, outcomes are monotone in the votes |
 | `ComitologyTests.lean` | The 2023 glyphosate appeal committee vote (press-reported breakdown, 2026 populations) and what the withdrawn proposal would have changed, stylised votes, time limits |
+| `HistoricalArchives.lean` | Opening of the historical archives, Regulation 354/83 as amended by 1700/2003 and 2015/496: bodies covered, the 30-year rule, the exceptions that survive it (privacy, commercial interests, sensitive documents), Euratom classification, declassification reviews, 15-year transfer, deposit at the European University Institute and cost sharing. Proved: transfer always comes before opening, and the archive rule agrees with Regulation 1049/2001 after 30 years |
+| `HistoricalArchivesTests.lean` | Opening dates (including a 29 February document), review schedules, deposits, access scenarios, contribution splits |
 
 ### Competition: antitrust (`EuLawLean/Competition/`)
 

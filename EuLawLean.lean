@@ -187,3 +187,5 @@ import EuLawLean.Culture.ReturnOfObjects
 import EuLawLean.Culture.ReturnOfObjectsTests
 import EuLawLean.Programmes.CERV
 import EuLawLean.Programmes.CERVTests
+import EuLawLean.Institutions.HistoricalArchives
+import EuLawLean.Institutions.HistoricalArchivesTests
