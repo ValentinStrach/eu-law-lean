@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-16 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 0 partial (a few articles), 1 cross-references checked, 14 to do. Commission acts in this chapter: 17.
+16 basic acts of the Parliament and Council or of the Council: 2 formalised (core provisions), 0 partial (a few articles), 14 to do (formalised in Lean: 12.5 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 17.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -17,10 +17,10 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31965R0019](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31965R0019) | Reg 19/65 | C | Regulation No 19/65/EEC of 2 March of the Council on application of Article 85 (3) of the Treaty to... | 08 | 5/29 | to do |
 | [31971R2821](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31971R2821) | Reg 2821/71 | C | on application of Article 85 (3) of the Treaty to categories of agreements, decisions and concerted practices | 08 | 1/1 | to do |
 | [31991R1534](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R1534) | Reg 1534/91 | C | on the application of Article 85 (3) of the Treaty to certain categories of agreements, decisions and... | 08 | 1/0 | to do |
-| [32003R0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0001) | Reg 1/2003 | C | on the implementation of the rules on competition laid down in Articles 81 and 82 of the Treaty | 08 | 48/1528 | to do |
+| [32003R0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0001) | Reg 1/2003 | C | on the implementation of the rules on competition laid down in Articles 81 and 82 of the Treaty | 08 | 48/1528 | formalised (core provisions): Arts. 1 to 3 (legal exception, burden of proof, national law), decisions Arts. 7 to 10, cooperation Art. 11, fines and periodic penalties Arts. 23 and 24 with the 2006 Fining Guidelines, Leniency and Settlement Notices, limitation Art. 25 |
 | [32009R0246](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0246) | Reg 246/2009 | C | on the application of Article 81(3) of the Treaty to certain categories of agreements, decisions and... | 08 | 0/0 | to do |
 | [32019L0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0001) | Dir 2019/1 | EP+C | to empower the competition authorities of the Member States to be more effective enforcers and to ensure... | 08 | 0/22 | to do |
-| [32019L0633](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0633) | Dir 2019/633 | EP+C | on unfair trading practices in business-to-business relationships in the agricultural and food supply chain | 08 | 6/6 | cross-references checked (agriculture) |
+| [32019L0633](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0633) | Dir 2019/633 | EP+C | on unfair trading practices in business-to-business relationships in the agricultural and food supply chain | 08 | 6/6 | to do; cross-references checked (agriculture) |
 | [32022R2560](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2560) | Reg 2022/2560 | EP+C | on foreign subsidies distorting the internal market | 08 | 4/8 | to do |
 | [32026R0697](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0697) | Reg 2026/697 | EP+C | on cooperation among enforcement authorities responsible for the enforcement of Directive (EU) 2019/633 on... | 08 | 0/0 | to do |
 

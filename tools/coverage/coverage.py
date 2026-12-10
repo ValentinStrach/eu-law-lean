@@ -6,9 +6,11 @@ repository:
 
   formalised  the act is modelled in EuLawLean/ and the modules cover its core provisions;
   partial     the act is modelled, but only a few articles or one part of it;
-  xref        the act is a source act of a cross-reference domain of tools/crossref/fetch.py
-              (DOMAINS) and is not modelled ("cross-references checked");
   todo        everything else.
+
+Separately, and not counted as coverage, each act is flagged when it is a source act of a
+cross-reference domain of tools/crossref/fetch.py (DOMAINS): its references to other acts have
+been checked, but its rules are not formalised.
 
 The modelled acts are the hand-reviewed table MODELLED below (with the rule used to tell
 "formalised" from "partial"). As a check, the script also scans the headings of the module
@@ -89,7 +91,9 @@ MODELLED = {
     "32024R2847": ("formalised", "Digital/CRA", "product classes, conformity assessment, reporting, support period, fines"),
     "32023R2854": ("formalised", "Digital/DataAct", "access, B2B compensation, unfair terms, exceptional need, switching"),
     "32004R0139": ("formalised", "Competition/Merger*, Turnover", "Community dimension, turnover, time limits, referrals"),
+    "32003R0001": ("formalised", "Competition/Antitrust, Fines", "Arts. 1 to 3 (legal exception, burden of proof, national law), decisions Arts. 7 to 10, cooperation Art. 11, fines and periodic penalties Arts. 23 and 24 with the 2006 Fining Guidelines, Leniency and Settlement Notices, limitation Art. 25"),
     "32006R0561": ("formalised", "Social/DrivingTime", "driving times, breaks, daily and weekly rest"),
+    "32006R1907": ("formalised", "Chemicals/", "REACH: registration and tonnage bands, phase-in deadlines, no data no market, SVHC criteria, Arts. 7 and 33 (C-106/14), authorisation, Annex XVII entries 51, 52, 63, 78, 82"),
     "32003L0088": ("formalised", "Social/WorkingTime", "daily and weekly rest, breaks, 48-hour average, annual leave, night work (Arts. 3 to 8)"),
     "32013R1370": ("formalised", "Agriculture/CMO/Intervention", "reference thresholds, intervention prices, quantitative limits"),
     "32011L0083": ("partial", "Consumer/Dir2011_83", "right of withdrawal only (Arts. 9 to 16)"),
@@ -105,6 +109,12 @@ MODELLED = {
     "32022R2065": ("partial", "Digital/DSA", "VLOP and VLOSE threshold, exemptions, fee, fines"),
     "32022R2554": ("partial", "Digital/DORA", "major ICT incidents: classification and reporting"),
     "32025R2518": ("partial", "GDPR/OneStopShop", "procedural deadlines in cross-border cases"),
+    "32011R0182": ("formalised", "Institutions/Comitology", "advisory, examination and appeal committee procedures, Arts. 7, 8, 11, time limits"),
+    "31992L0043": ("formalised", "Environment/Natura2000, Species", "Natura 2000 sites, Art. 6(3) and (4), Arts. 12, 14, 16 and 17, annex listings for eight species, wolf amendment 2025/1237"),
+    "32009L0147": ("partial", "Environment/Birds", "SPA trigger (Art. 4), general protection and derogations (Arts. 5 and 9)"),
+    "32001R1049": ("formalised", "Institutions/AccessToDocuments", "beneficiaries, exceptions (Art. 4, with Aarhus Art. 6(1) and case law), partial access, 30 years, time limits and silence (Arts. 7, 8), sensitive documents"),
+    "32014R0806": ("formalised", "Banking/", "resolution conditions, FOLTF, tools, bail-in waterfall, NCWO, Fund 8 % / 5 %, MREL levels, SRF target; also as amended by 2026/808"),
+    "32014L0059": ("partial", "Banking/Waterfall", "creditor hierarchy (Arts. 48, 108, also as amended by 2026/806)"),
     # Commission acts (listed apart from the main list)
     "32023R2831": ("formalised", "Competition/StateAidDeMinimis", "de minimis ceiling, cumulation, register"),
     "32023R2832": ("formalised", "Competition/StateAidDeMinimis", "SGEI de minimis ceiling"),
@@ -123,9 +133,9 @@ NOTES = {
     "32013R1306": "repealed by Reg 2021/2116 from 2023, some articles still apply",
 }
 
-STATUSES = ["formalised", "partial", "xref", "todo"]
+STATUSES = ["formalised", "partial", "todo"]
 LABEL = {"formalised": "formalised (core provisions)", "partial": "partial (a few articles)",
-         "xref": "cross-references checked", "todo": "to do"}
+         "todo": "to do"}
 
 stats = {"requests": 0}
 
@@ -431,8 +441,8 @@ def act_row(a, cols=("celex", "act", "by", "title", "cit", "status")):
             s = LABEL[a["status"]]
             if a["status"] in ("formalised", "partial"):
                 s += f": {MODELLED[a['celex']][2]}"
-            elif a["status"] == "xref":
-                s += f" ({', '.join(a['xref'])})"
+            if a["xref"]:
+                s += f"; cross-references checked ({', '.join(a['xref'])})"
             cells.append(s)
         elif col == "sub":
             cells.append(a["subname"])
@@ -479,24 +489,31 @@ def write(acts, labels, repertoire, excluded, warnings):
         w(f"| {LABEL[s]} | {c[s]} | {pct(c[s], n)} |")
     w(f"| **total** | **{n}** | 100 % |")
     w("")
+    xr = [a for a in main if a["xref"]]
+    w(f"Only formalisation in Lean counts as coverage above. Separately, the cross-reference checker "
+      f"(`tools/crossref/`) has checked the references made by {len(xr)} of these acts "
+      f"({pct(len(xr), n)}), {sum(1 for a in xr if a['status'] == 'todo')} of which are not formalised; "
+      "checking an act's references says nothing about its rules, so those acts stay \"to do\".")
+    w("")
     cm = status_counts(com)
     w(f"Commission acts: {cm['formalised']} formalised, {cm['partial']} partial, "
-      f"{cm['xref']} cross-references checked, {cm['todo']} to do (of {len(com)}).")
+      f"{cm['todo']} to do (of {len(com)}).")
     w("")
     w("### By chapter of the Directory of EU legislation in force")
     w("")
     w("Primary chapter of each act (see Methodology). Columns: all acts, then formalised, partial, "
-      "cross-references checked, to do, and the share modelled (formalised or partial). The last "
-      "column counts the Commission acts of the chapter.")
+      "to do, and the share formalised in Lean (formalised or partial). The last two columns give "
+      "the acts whose cross-references were checked (not counted as coverage) and the Commission "
+      "acts of the chapter.")
     w("")
-    w("| Chapter | Acts | Formalised | Partial | Xref | To do | Modelled | Commission acts |")
+    w("| Chapter | Acts | Formalised | Partial | To do | Formalised in Lean | Cross-refs checked | Commission acts |")
     w("|---|---:|---:|---:|---:|---:|---:|---:|")
     for ch in chapters:
         xs = [a for a in main if a["chapter"] == ch]
         ncom = sum(1 for a in com if a["chapter"] == ch)
         name = f"{ch} {labels.get(ch, 'Unclassified (no directory code)')}"
-        w(row_counts(name, xs, f"coverage/{slug(ch, labels)}.md", [str(ncom)]))
-    w(row_counts("**All chapters**", main, None, [str(len(com))]))
+        w(row_counts(name, xs, f"coverage/{slug(ch, labels)}.md", [str(sum(1 for a in xs if a["xref"])), str(ncom)]))
+    w(row_counts("**All chapters**", main, None, [str(sum(1 for a in main if a["xref"])), str(len(com))]))
     w("")
     multi = sum(1 for a in main if len({x[:2] for x in a["codes"]}) > 1)
     w(f"{multi} of the {n} acts carry directory codes in more than one chapter; each is counted "
@@ -535,9 +552,10 @@ def write(acts, labels, repertoire, excluded, warnings):
         w("Modelled acts outside the scope (not basic, not in force, or not in CELLAR's directory): "
           + ", ".join(f"{c} ({excluded.get(c, 'not returned by CELLAR')})" for c in missing) + ".")
     w("")
-    w("Cross-references checked (source acts of `tools/crossref/fetch.py` DOMAINS, not modelled): "
+    w("Cross-references checked but rules not formalised, counted as to do (source acts of "
+      "`tools/crossref/fetch.py` DOMAINS): "
       + ", ".join(f"{act_number(a['celex'])} ({a['short']})" for a in sorted(acts, key=lambda a: a["celex"])
-                  if a["status"] == "xref") + ".")
+                  if a["xref"] and a["status"] == "todo") + ".")
     w("")
 
     # methodology
@@ -579,8 +597,9 @@ def write(acts, labels, repertoire, excluded, warnings):
       "the mechanism the act exists for, across its main operative chapters; *partial (a few "
       "articles)* when they cover one chapter, one procedure or a handful of articles of a larger "
       "act. Acts only mentioned in docstrings do not count, and amending acts are covered through "
-      "the act they amend. `cross-references checked`: source act of a domain in "
-      "`tools/crossref/fetch.py` (parsed, read-only) that is not modelled. The script also scans "
+      "the act they amend. Acts that are source acts of a domain in `tools/crossref/fetch.py` "
+      "(parsed, read-only) are flagged \"cross-references checked\" but this is not coverage: "
+      "they count as to do unless modelled. The script also scans "
       "the headings of module docstrings and warns about acts named there but missing from "
       "`MODELLED`.")
     w("* **Citations.** Distinct works whose `cdm:work_cites_work` points to the act, by sector of "
@@ -634,7 +653,9 @@ def write(acts, labels, repertoire, excluded, warnings):
         o = [f"# {ch} {title}", "", f"[Back to COVERAGE.md](../COVERAGE.md). Generated on {DATE}; do not edit by hand.", ""]
         k = status_counts(xs)
         o.append(f"{len(xs)} basic acts of the Parliament and Council or of the Council: "
-                 + ", ".join(f"{k[s]} {LABEL[s]}" for s in STATUSES) + f". Commission acts in this chapter: {len(cs)}.")
+                 + ", ".join(f"{k[s]} {LABEL[s]}" for s in STATUSES) + f" (formalised in Lean: {pct(k['formalised'] + k['partial'], len(xs))}). "
+                 + f"Cross-references checked, not counted as coverage: {sum(1 for a in xs if a['xref'])}. "
+                 + f"Commission acts in this chapter: {len(cs)}.")
         o.append("")
         o.append("Citations: acts/case law. Other chapters: all chapters of the act's directory codes.")
         o.append("")
@@ -698,8 +719,6 @@ def main():
         a["xref"] = xref.get(c, [])
         if c in MODELLED:
             a["status"] = MODELLED[c][0]
-        elif a["xref"]:
-            a["status"] = "xref"
         else:
             a["status"] = "todo"
         acts.append(a)

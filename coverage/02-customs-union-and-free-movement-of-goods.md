@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 0 partial (a few articles), 0 cross-references checked, 129 to do. Commission acts in this chapter: 841.
+129 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 0 partial (a few articles), 129 to do (formalised in Lean: 0.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 

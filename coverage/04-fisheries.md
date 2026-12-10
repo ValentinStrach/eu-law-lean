@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 2 partial (a few articles), 4 cross-references checked, 221 to do. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 2 partial (a few articles), 225 to do (formalised in Lean: 0.9 %). Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -28,7 +28,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.10 Common fisheries policy
 
-108 acts, 102 to do.
+108 acts, 106 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -62,12 +62,12 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32008R0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0040) | Reg 40/2008 | C | fixing for 2008 the fishing opportunities and associated conditions for certain fish stocks and groups of... | 04 | 69/5 | to do |
 | [32008R0734](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0734) | Reg 734/2008 | C | on the protection of vulnerable marine ecosystems in the high seas from the adverse impacts of bottom... | 04, 15 | 2/2 | to do |
 | [32008R0744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0744) | Reg 744/2008 | C | instituting a temporary specific action aiming to promote the restructuring of the European Community... | 04 | 1/0 | to do |
-| [32008R1005](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1005) | Reg 1005/2008 | C | establishing a Community system to prevent, deter and eliminate illegal, unreported and unregulated... | 04 | 86/5 | cross-references checked (agriculture) |
+| [32008R1005](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1005) | Reg 1005/2008 | C | establishing a Community system to prevent, deter and eliminate illegal, unreported and unregulated... | 04 | 86/5 | to do; cross-references checked (agriculture) |
 | [32008R1139](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1139) | Reg 1139/2008 | C | fixing the fishing opportunities and the conditions relating thereto for certain fish stocks applicable in... | 04 | 4/0 | to do |
 | [32008R1322](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1322) | Reg 1322/2008 | C | fixing the fishing opportunities and associated conditions for certain fish stocks and groups of fish... | 04 | 5/0 | to do |
 | [32008R1359](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1359) | Reg 1359/2008 | C | fixing for 2009 and 2010 the fishing opportunities for Community fishing vessels for certain deep-sea fish... | 04 | 21/0 | to do |
 | [32009R0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0043) | Reg 43/2009 | C | fixing for 2009 the fishing opportunities and associated conditions for certain fish stocks and groups of... | 04 | 55/0 | to do |
-| [32009R1224](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1224) | Reg 1224/2009 | C | establishing a Community control system for ensuring compliance with the rules of the common fisheries... | 04 | 206/37 | partial (a few articles): logbook tolerance, point system, quota deductions |
+| [32009R1224](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1224) | Reg 1224/2009 | C | establishing a Community control system for ensuring compliance with the rules of the common fisheries... | 04 | 206/37 | partial (a few articles): logbook tolerance, point system, quota deductions; cross-references checked (agriculture) |
 | [32009R1226](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1226) | Reg 1226/2009 | C | fixing the fishing opportunities and associated conditions for certain fish stocks and groups of fish... | 04 | 7/0 | to do |
 | [32009R1287](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1287) | Reg 1287/2009 | C | fixing the fishing opportunities and the conditions relating thereto for certain fish stocks applicable in... | 04 | 3/0 | to do |
 | [32010R0053](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0053) | Reg 53/2010 | C | fixing for 2010 the fishing opportunities for certain fish stocks and groups of fish stocks, applicable in... | 04 | 44/0 | to do |
@@ -92,7 +92,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32013R0713](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0713) | Reg 713/2013 | C | establishing the fishing opportunities for anchovy in the Bay of Biscay for the 2013/14 fishing season | 04 | 2/0 | to do |
 | [32013R1180](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1180) | Reg 1180/2013 | C | fixing for 2014 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 7/0 | to do |
 | [32013R1379](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1379) | Reg 1379/2013 | EP+C | on the common organisation of the markets in fishery and aquaculture products, amending Council... | 04 | 32/10 | to do |
-| [32013R1380](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1380) | Reg 1380/2013 | EP+C | on the Common Fisheries Policy, amending Council Regulations (EC) No 1954/2003 and (EC) No 1224/2009 and... | 04 | 306/50 | partial (a few articles): landing obligation and fishing opportunities (Arts. 15 to 17) |
+| [32013R1380](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1380) | Reg 1380/2013 | EP+C | on the Common Fisheries Policy, amending Council Regulations (EC) No 1954/2003 and (EC) No 1224/2009 and... | 04 | 306/50 | partial (a few articles): landing obligation and fishing opportunities (Arts. 15 to 17); cross-references checked (agriculture) |
 | [32014R0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0024) | Reg 24/2014 | C | fixing for 2014 the fishing opportunities for certain fish stocks and groups of fish stocks in the Black Sea | 04 | 6/0 | to do |
 | [32014R0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0043) | Reg 43/2014 | C | fixing for 2014 the fishing opportunities for certain fish stocks and groups of fish stocks, applicable in... | 04 | 90/1 | to do |
 | [32014R0508](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0508) | Reg 508/2014 | EP+C | on the European Maritime and Fisheries Fund and repealing Council Regulations (EC) No 2328/2003, (EC)... | 04 | 1/10 | to do |
@@ -114,7 +114,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32017R1130](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1130) | Reg 2017/1130 | EP+C | defining characteristics for fishing vessels (recast) | 04 | 3/0 | to do |
 | [32017R1970](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1970) | Reg 2017/1970 | C | fixing for 2018 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 8/0 | to do |
 | [32017R2360](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2360) | Reg 2017/2360 | C | fixing for 2018 the fishing opportunities for certain fish stocks and groups of fish stocks in the Black Sea | 04 | 6/0 | to do |
-| [32017R2403](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2403) | Reg 2017/2403 | EP+C | on the sustainable management of external fishing fleets, and repealing Council Regulation (EC) No 1006/2008 | 04 | 58/1 | cross-references checked (agriculture) |
+| [32017R2403](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2403) | Reg 2017/2403 | EP+C | on the sustainable management of external fishing fleets, and repealing Council Regulation (EC) No 1006/2008 | 04 | 58/1 | to do; cross-references checked (agriculture) |
 | [32018R0120](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0120) | Reg 2018/120 | C | fixing for 2018 the fishing opportunities for certain fish stocks and groups of fish stocks, applicable in... | 04 | 50/5 | to do |
 | [32018R0973](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0973) | Reg 2018/973 | EP+C | establishing a multiannual plan for demersal stocks in the North Sea and the fisheries exploiting those... | 04 | 16/3 | to do |
 | [32018R1628](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1628) | Reg 2018/1628 | C | fixing for 2019 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 8/0 | to do |
@@ -124,9 +124,9 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0472](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0472) | Reg 2019/472 | EP+C | establishing a multiannual plan for stocks fished in the Western Waters and adjacent waters, and for... | 04 | 22/10 | to do |
 | [32019R1022](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1022) | Reg 2019/1022 | EP+C | establishing a multiannual plan for the fisheries exploiting demersal stocks in the western Mediterranean... | 04 | 15/3 | to do |
 | [32019R1154](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1154) | Reg 2019/1154 | EP+C | on a multiannual recovery plan for Mediterranean swordfish and amending Council Regulation (EC) No... | 04 | 3/0 | to do |
-| [32019R1241](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1241) | Reg 2019/1241 | EP+C | on the conservation of fisheries resources and the protection of marine ecosystems through technical... | 04 | 59/9 | cross-references checked (agriculture) |
+| [32019R1241](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1241) | Reg 2019/1241 | EP+C | on the conservation of fisheries resources and the protection of marine ecosystems through technical... | 04 | 59/9 | to do; cross-references checked (agriculture) |
 | [32019R2236](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R2236) | Reg 2019/2236 | C | fixing for 2020 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 7/0 | to do |
-| [32021R1139](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1139) | Reg 2021/1139 | EP+C | establishing the European Maritime, Fisheries and Aquaculture Fund and amending Regulation (EU) 2017/1004 | 04 | 11/3 | cross-references checked (agriculture) |
+| [32021R1139](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1139) | Reg 2021/1139 | EP+C | establishing the European Maritime, Fisheries and Aquaculture Fund and amending Regulation (EU) 2017/1004 | 04 | 11/3 | to do; cross-references checked (agriculture) |
 | [32022R0109](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0109) | Reg 2022/109 | C | fixing for 2022 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 17/6 | to do |
 | [32022R0110](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0110) | Reg 2022/110 | C | fixing for 2022 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 11/2 | to do |
 | [32022R2343](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2343) | Reg 2022/2343 | EP+C | laying down management, conservation and control measures applicable in the Indian Ocean Tuna Commission... | 04 | 2/0 | to do |

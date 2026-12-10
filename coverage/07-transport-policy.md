@@ -2,18 +2,18 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 0 partial (a few articles), 6 cross-references checked, 122 to do. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 0 partial (a few articles), 128 to do (formalised in Lean: 0.8 %). Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
 
 ## 07.05 General
 
-4 acts, 3 to do.
+4 acts, 4 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [32006R1107](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1107) | Reg 1107/2006 | EP+C | concerning the rights of disabled persons and persons with reduced mobility when travelling by air | 07 | 9/3 | cross-references checked (transport) |
+| [32006R1107](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1107) | Reg 1107/2006 | EP+C | concerning the rights of disabled persons and persons with reduced mobility when travelling by air | 07 | 9/3 | to do; cross-references checked (transport) |
 | [32006R1692](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1692) | Reg 1692/2006 | EP+C | establishing the second Marco Polo programme for the granting of Community financial assistance to improve... | 07, 15 | 2/1 | to do |
 | [32009L0033](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0033) | Dir 2009/33 | EP+C | on the promotion of clean and energy-efficient road transport vehicles | 07, 15 | 9/3 | to do |
 | [32020R1056](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R1056) | Reg 2020/1056 | EP+C | on electronic freight transport information | 07, 13 | 7/0 | to do |
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.20 Inland transport
 
-49 acts, 47 to do.
+49 acts, 49 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -88,7 +88,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R1072](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1072) | Reg 1072/2009 | EP+C | on common rules for access to the international road haulage market (recast) | 07 | 17/37 | to do |
 | [32010L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0035) | Dir 2010/35 | EP+C | on transportable pressure equipment and repealing Council Directives 76/767/EEC, 84/525/EEC, 84/526/EEC,... | 07 | 3/0 | to do |
 | [32010L0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0040) | Dir 2010/40 | EP+C | on the framework for the deployment of Intelligent Transport Systems in the field of road transport and... | 07 | 12/7 | to do |
-| [32011R0181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0181) | Reg 181/2011 | EP+C | concerning the rights of passengers in bus and coach transport and amending Regulation (EC) No 2006/2004 | 07, 15 | 10/7 | cross-references checked (transport) |
+| [32011R0181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0181) | Reg 181/2011 | EP+C | concerning the rights of passengers in bus and coach transport and amending Regulation (EC) No 2006/2004 | 07, 15 | 10/7 | to do; cross-references checked (transport) |
 | [32012L0034](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0034) | Dir 2012/34 | EP+C | establishing a single European railway area (recast) | 07 | 1/60 | to do |
 | [32014L0045](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0045) | Dir 2014/45 | EP+C | on periodic roadworthiness tests for motor vehicles and their trailers and repealing Directive 2009/40/EC | 07, 13 | 17/7 | to do |
 | [32014L0047](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0047) | Dir 2014/47 | EP+C | on the technical roadside inspection of the roadworthiness of commercial vehicles circulating in the Union... | 07, 13 | 1/0 | to do |
@@ -102,7 +102,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0503) | Reg 2019/503 | EP+C | on certain aspects of railway safety and connectivity with regard to the withdrawal of the United Kingdom... | 07 | 0/0 | to do |
 | [32020R0698](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0698) | Reg 2020/698 | EP+C | laying down specific and temporary measures in view of the COVID‐19 outbreak concerning the renewal or... | 07 | 3/4 | to do |
 | [32021R0267](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0267) | Reg 2021/267 | EP+C | laying down specific and temporary measures in view of the persistence of the COVID-19 crisis concerning... | 07 | 0/2 | to do |
-| [32021R0782](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0782) | Reg 2021/782 | EP+C | on rail passengers’ rights and obligations (recast) | 07 | 5/1 | cross-references checked (transport) |
+| [32021R0782](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0782) | Reg 2021/782 | EP+C | on rail passengers’ rights and obligations (recast) | 07 | 5/1 | to do; cross-references checked (transport) |
 | [32022L1999](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L1999) | Dir 2022/1999 | EP+C | on uniform procedures for checks on the transport of dangerous goods by road (codification) | 07 | 0/0 | to do |
 | [32022L2561](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2561) | Dir 2022/2561 | EP+C | on the initial qualification and periodic training of drivers of certain road vehicles for the carriage of... | 07, 16 | 1/1 | to do |
 | [32022R1280](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1280) | Reg 2022/1280 | EP+C | laying down specific and temporary measures, in view of Russia’s invasion of Ukraine, concerning driver... | 07 | 0/0 | to do |
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.30 Shipping
 
-33 acts, 32 to do.
+33 acts, 33 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -139,7 +139,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009L0045](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0045) | Dir 2009/45 | EP+C | on safety rules and standards for passenger ships (Recast) | 07 | 26/1 | to do |
 | [32009R0391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0391) | Reg 391/2009 | EP+C | on common rules and standards for ship inspection and survey organisations (recast) | 07 | 19/2 | to do |
 | [32009R0392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0392) | Reg 392/2009 | EP+C | on the liability of carriers of passengers by sea in the event of accidents | 07 | 5/3 | to do |
-| [32010R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1177) | Reg 1177/2010 | EP+C | concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation... | 07, 15 | 7/12 | cross-references checked (transport) |
+| [32010R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1177) | Reg 1177/2010 | EP+C | concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation... | 07, 15 | 7/12 | to do; cross-references checked (transport) |
 | [32014L0090](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0090) | Dir 2014/90 | EP+C | on marine equipment and repealing Council Directive 96/98/EC | 07 | 14/1 | to do |
 | [32015R0757](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0757) | Reg 2015/757 | EP+C | on the monitoring, reporting and verification of carbon dioxide emissions from maritime transport, and... | 07, 15 | 18/1 | to do |
 | [32016R1035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1035) | Reg 2016/1035 | EP+C | on protection against injurious pricing of vessels (codification) | 07, 11, 13 | 3/0 | to do |
@@ -150,16 +150,16 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.40 Air transport
 
-23 acts, 20 to do.
+23 acts, 22 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [31991R3922](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3922) | Reg 3922/91 | C | on the harmonization of technical requirements and administrative procedures in the field of civil aviation | 07 | 55/10 | to do |
 | [31993R0095](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0095) | Reg 95/93 | C | on common rules for the allocation of slots at Community airports | 07 | 32/28 | to do |
 | [31996L0067](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0067) | Dir 96/67 | C | on access to the groundhandling market at Community airports | 07 | 19/25 | to do |
-| [31997R2027](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R2027) | Reg 2027/97 | C | on air carrier liability in the event of accidents | 07 | 1/39 | cross-references checked (transport) |
-| [32004R0261](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261) | Reg 261/2004 | EP+C | establishing common rules on compensation and assistance to passengers in the event of denied boarding and... | 07, 15 | 10/259 | formalised (core provisions): scope, cancellation, delay (Sturgeon), compensation, rerouting, care, downgrading, extraordinary circumstances; also as amended by 2026/2202 |
-| [32004R0785](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0785) | Reg 785/2004 | EP+C | on insurance requirements for air carriers and aircraft operators | 07 | 2/9 | cross-references checked (transport) |
+| [31997R2027](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R2027) | Reg 2027/97 | C | on air carrier liability in the event of accidents | 07 | 1/39 | to do; cross-references checked (transport) |
+| [32004R0261](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261) | Reg 261/2004 | EP+C | establishing common rules on compensation and assistance to passengers in the event of denied boarding and... | 07, 15 | 10/259 | formalised (core provisions): scope, cancellation, delay (Sturgeon), compensation, rerouting, care, downgrading, extraordinary circumstances; also as amended by 2026/2202; cross-references checked (transport) |
+| [32004R0785](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0785) | Reg 785/2004 | EP+C | on insurance requirements for air carriers and aircraft operators | 07 | 2/9 | to do; cross-references checked (transport) |
 | [32004R0847](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0847) | Reg 847/2004 | EP+C | REGULATION (EC) NO 847/2004 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL OF 29 APRIL 2004 ON THE... | 07, 11 | 2/9 | to do |
 | [32005R2111](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R2111) | Reg 2111/2005 | EP+C | on the establishment of a Community list of air carriers subject to an operating ban within the Community... | 07 | 17/3 | to do |
 | [32006L0093](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0093) | Dir 2006/93 | EP+C | on the regulation of the operation of aeroplanes covered by Part II, Chapter 3 , Volume 1 of Annex 16 to... | 07, 15 | 2/1 | to do |

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 1 partial (a few articles), 7 cross-references checked, 172 to do. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 1 partial (a few articles), 179 to do (formalised in Lean: 2.7 %). Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -33,46 +33,46 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32023R0588](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0588) | Reg 2023/588 | EP+C | establishing the Union Secure Connectivity Programme for the period 2023-2027 | 13 | 9/0 | to do |
 | [32023R1781](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1781) | Reg 2023/1781 | EP+C | Chips Act | 13 | 5/0 | to do |
 | [32024R1252](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1252) | Reg 2024/1252 | EP+C | establishing a framework for ensuring a secure and sustainable supply of critical raw materials and... | 13, 15 | 13/4 | to do |
-| [32024R1689](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689) | Reg 2024/1689 | EP+C | Artificial Intelligence Act | 13 | 18/2 | formalised (core provisions): prohibited and high-risk classification, timeline, GPAI models (Arts. 51 to 56) |
+| [32024R1689](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689) | Reg 2024/1689 | EP+C | Artificial Intelligence Act | 13 | 18/2 | formalised (core provisions): prohibited and high-risk classification, timeline, GPAI models (Arts. 51 to 56); cross-references checked (digital) |
 
 ## 13.20 Industrial policy: sectoral operations
 
-37 acts, 26 to do.
+37 acts, 33 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [31979R2914](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31979R2914) | Reg 2914/79 | C | on Community aid for industrial restructuring and conversion operations in the man-made fibres sector | 13 | 0/0 | to do |
 | [31987L0372](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987L0372) | Dir 87/372 | C | on the frequency bands to be reserved for the coordinated introduction of public pan-European cellular... | 13 | 9/1 | to do |
 | [31991L0287](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0287) | Dir 91/287 | C | on the frequency band to be designated for the coordinated introduction of digital European cordless... | 13 | 2/1 | to do |
-| [32000L0031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031) | Dir 2000/31 | EP+C | 'Directive on electronic commerce' | 13 | 58/189 | cross-references checked (digital) |
-| [32002L0058](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058) | Dir 2002/58 | EP+C | Directive on privacy and electronic communications | 13, 15 | 192/127 | cross-references checked (digital) |
+| [32000L0031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031) | Dir 2000/31 | EP+C | 'Directive on electronic commerce' | 13 | 58/189 | to do; cross-references checked (digital) |
+| [32002L0058](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058) | Dir 2002/58 | EP+C | Directive on privacy and electronic communications | 13, 15 | 192/127 | to do; cross-references checked (digital) |
 | [32009L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0043) | Dir 2009/43 | EP+C | simplifying terms and conditions of transfers of defence-related products within the Community | 13 | 22/1 | to do |
 | [32013L0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0040) | Dir 2013/40 | EP+C | on attacks against information systems and replacing Council Framework Decision 2005/222/JHA | 13, 19 | 16/3 | to do |
 | [32014L0053](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0053) | Dir 2014/53 | EP+C | on the harmonisation of the laws of the Member States relating to the making available on the market of... | 13 | 50/4 | to do |
-| [32014R0910](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910) | Reg 910/2014 | EP+C | on electronic identification and trust services for electronic transactions in the internal market and... | 13 | 101/10 | cross-references checked (digital) |
+| [32014R0910](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910) | Reg 910/2014 | EP+C | on electronic identification and trust services for electronic transactions in the internal market and... | 13 | 101/10 | to do; cross-references checked (digital) |
 | [32015R2120](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2120) | Reg 2015/2120 | EP+C | laying down measures concerning open internet access and amending Directive 2002/22/EC on universal... | 13 | 8/27 | to do |
-| [32018L1972](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L1972) | Dir 2018/1972 | EP+C | establishing the European Electronic Communications Code (Recast) | 13 | 44/55 | cross-references checked (digital) |
+| [32018L1972](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L1972) | Dir 2018/1972 | EP+C | establishing the European Electronic Communications Code (Recast) | 13 | 44/55 | to do; cross-references checked (digital) |
 | [32018R1724](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1724) | Reg 2018/1724 | EP+C | establishing a single digital gateway to provide access to information, to procedures and to assistance... | 13 | 27/2 | to do |
-| [32018R1725](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1725) | Reg 2018/1725 | EP+C | on the protection of natural persons with regard to the processing of personal data by the Union... | 13, 15 | 1/202 | cross-references checked (digital) |
+| [32018R1725](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1725) | Reg 2018/1725 | EP+C | on the protection of natural persons with regard to the processing of personal data by the Union... | 13, 15 | 1/202 | to do; cross-references checked (digital) |
 | [32018R1807](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1807) | Reg 2018/1807 | EP+C | on a framework for the free flow of non-personal data in the European Union | 13 | 6/1 | to do |
-| [32019L0770](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770) | Dir 2019/770 | EP+C | on certain aspects concerning contracts for the supply of digital content and digital services | 13, 15 | 6/6 | partial (a few articles): liability of the trader and remedies (Arts. 8, 11, 12, 14) |
+| [32019L0770](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770) | Dir 2019/770 | EP+C | on certain aspects concerning contracts for the supply of digital content and digital services | 13, 15 | 6/6 | partial (a few articles): liability of the trader and remedies (Arts. 8, 11, 12, 14); cross-references checked (consumer) |
 | [32019L0789](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0789) | Dir 2019/789 | EP+C | laying down rules on the exercise of copyright and related rights applicable to certain online... | 13, 17 | 1/8 | to do |
 | [32019L0790](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0790) | Dir 2019/790 | EP+C | on copyright and related rights in the Digital Single Market and amending Directives 96/9/EC and 2001/29/EC | 13, 17 | 16/30 | to do |
-| [32019L1024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1024) | Dir 2019/1024 | EP+C | on open data and the re-use of public sector information (recast) | 13 | 31/16 | cross-references checked (digital) |
+| [32019L1024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1024) | Dir 2019/1024 | EP+C | on open data and the re-use of public sector information (recast) | 13 | 31/16 | to do; cross-references checked (digital) |
 | [32019R0517](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0517) | Reg 2019/517 | EP+C | on the implementation and functioning of the .eu top-level domain name and amending and repealing... | 13, 16 | 1/0 | to do |
 | [32021R0694](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0694) | Reg 2021/694 | EP+C | establishing the Digital Europe Programme and repealing Decision (EU) 2015/2240 | 13 | 30/3 | to do |
 | [32021R0784](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0784) | Reg 2021/784 | EP+C | on addressing the dissemination of terrorist content online | 13, 16 | 4/6 | to do |
 | [32021R1173](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1173) | Reg 2021/1173 | C | on establishing the European High Performance Computing Joint Undertaking and repealing Regulation (EU)... | 13 | 0/1 | to do |
-| [32022L2555](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555) | Dir 2022/2555 | EP+C | NIS 2 Directive | 13, 19 | 41/0 | formalised (core provisions): scope, essential and important entities, incident reporting, fines |
+| [32022L2555](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555) | Dir 2022/2555 | EP+C | NIS 2 Directive | 13, 19 | 41/0 | formalised (core provisions): scope, essential and important entities, incident reporting, fines; cross-references checked (digital) |
 | [32022R0612](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0612) | Reg 2022/612 | EP+C | on roaming on public mobile communications networks within the Union (recast) | 13 | 5/0 | to do |
-| [32022R0868](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0868) | Reg 2022/868 | EP+C | Data Governance Act | 13 | 10/0 | cross-references checked (digital) |
+| [32022R0868](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0868) | Reg 2022/868 | EP+C | Data Governance Act | 13 | 10/0 | to do; cross-references checked (digital) |
 | [32023L1544](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L1544) | Dir 2023/1544 | EP+C | laying down harmonised rules on the designation of designated establishments and the appointment of legal... | 13, 19 | 2/0 | to do |
 | [32023R1543](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1543) | Reg 2023/1543 | EP+C | on European Production Orders and European Preservation Orders for electronic evidence in criminal... | 13, 19 | 3/1 | to do |
-| [32023R2854](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854) | Reg 2023/2854 | EP+C | Data Act | 13 | 8/2 | formalised (core provisions): access, B2B compensation, unfair terms, exceptional need, switching |
+| [32023R2854](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854) | Reg 2023/2854 | EP+C | Data Act | 13 | 8/2 | formalised (core provisions): access, B2B compensation, unfair terms, exceptional need, switching; cross-references checked (digital) |
 | [32024R0903](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R0903) | Reg 2024/903 | EP+C | Interoperable Europe Act | 13 | 25/0 | to do |
 | [32024R1309](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1309) | Reg 2024/1309 | EP+C | Gigabit Infrastructure Act | 13 | 0/1 | to do |
 | [32024R1735](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1735) | Reg 2024/1735 | EP+C | on establishing a framework of measures for strengthening Europe’s net-zero technology manufacturing... | 13 | 10/1 | to do |
-| [32024R2847](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R2847) | Reg 2024/2847 | EP+C | Cyber Resilience Act | 13 | 12/0 | formalised (core provisions): product classes, conformity assessment, reporting, support period, fines |
+| [32024R2847](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R2847) | Reg 2024/2847 | EP+C | Cyber Resilience Act | 13 | 12/0 | formalised (core provisions): product classes, conformity assessment, reporting, support period, fines; cross-references checked (digital) |
 | [32025R0038](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0038) | Reg 2025/38 | EP+C | Cyber Solidarity Act | 13 | 3/0 | to do |
 | [32025R0327](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0327) | Reg 2025/327 | EP+C | on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847 | 13, 15 | 3/0 | to do |
 | [32025R2643](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2643) | Reg 2025/2643 | EP+C | ‘EDIP Regulation’ | 13, 18, 19 | 7/0 | to do |

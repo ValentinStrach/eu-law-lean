@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 1 partial (a few articles), 1 cross-references checked, 118 to do. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 1 partial (a few articles), 119 to do (formalised in Lean: 0.8 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.30 Police and judicial cooperation in criminal and customs matters
 
-37 acts, 35 to do.
+37 acts, 36 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -130,7 +130,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014L0062](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0062) | Dir 2014/62 | EP+C | on the protection of the euro and other currencies against counterfeiting by criminal law, and replacing... | 19 | 4/0 | to do |
 | [32014R0513](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0513) | Reg 513/2014 | EP+C | establishing, as part of the Internal Security Fund, the instrument for financial support for police... | 19 | 12/1 | to do |
 | [32016L0343](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0343) | Dir 2016/343 | EP+C | on the strengthening of certain aspects of the presumption of innocence and of the right to be present at... | 19 | 13/122 | to do |
-| [32016L0680](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0680) | Dir 2016/680 | EP+C | on the protection of natural persons with regard to the processing of personal data by competent... | 19 | 151/58 | cross-references checked (digital) |
+| [32016L0680](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0680) | Dir 2016/680 | EP+C | on the protection of natural persons with regard to the processing of personal data by competent... | 19 | 151/58 | to do; cross-references checked (digital) |
 | [32016L0681](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0681) | Dir 2016/681 | EP+C | on the use of passenger name record (PNR) data for the prevention, detection, investigation and... | 19 | 20/8 | to do |
 | [32016L1919](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L1919) | Dir 2016/1919 | EP+C | on legal aid for suspects and accused persons in criminal proceedings and for requested persons in... | 19 | 13/12 | to do |
 | [32017L0541](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L0541) | Dir 2017/541 | EP+C | on combating terrorism and replacing Council Framework Decision 2002/475/JHA and amending Council Decision... | 19 | 39/8 | to do |

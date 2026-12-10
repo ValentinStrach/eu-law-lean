@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 2 formalised (core provisions), 1 partial (a few articles), 11 cross-references checked, 109 to do. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 2 partial (a few articles), 118 to do (formalised in Lean: 4.1 %). Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -17,7 +17,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.10 Environment
 
-78 acts, 78 to do.
+78 acts, 76 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -26,7 +26,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31986L0278](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986L0278) | Dir 86/278 | C | on the protection of the environment, and in particular of the soil, when sewage sludge is used in agriculture | 15 | 9/11 | to do |
 | [31991L0271](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0271) | Dir 91/271 | C | concerning urban waste-water treatment | 15 | 20/130 | to do |
 | [31991L0676](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0676) | Dir 91/676 | C | concerning the protection of waters against pollution caused by nitrates from agricultural sources | 15 | 34/86 | to do |
-| [31992L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0043) | Dir 92/43 | C | on the conservation of natural habitats and of wild fauna and flora | 15 | 221/400 | to do |
+| [31992L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0043) | Dir 92/43 | C | on the conservation of natural habitats and of wild fauna and flora | 15 | 221/400 | formalised (core provisions): Natura 2000 sites, Art. 6(3) and (4), Arts. 12, 14, 16 and 17, annex listings for eight species, wolf amendment 2025/1237 |
 | [31996L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0059) | Dir 96/59 | C | on the disposal of polychlorinated biphenyls and polychlorinated terphenyls (PCB/PCT) | 15 | 6/17 | to do |
 | [31997R0338](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0338) | Reg 338/97 | C | on the protection of species of wild fauna and flora by regulating trade therein | 15 | 32/25 | to do |
 | [31999L0022](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0022) | Dir 1999/22 | C | relating to the keeping of wild animals in zoos | 15 | 5/1 | to do |
@@ -58,7 +58,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32008L0105](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0105) | Dir 2008/105 | EP+C | on environmental quality standards in the field of water policy, amending and subsequently repealing... | 15 | 9/3 | to do |
 | [32009L0031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0031) | Dir 2009/31 | EP+C | on the geological storage of carbon dioxide and amending Council Directive 85/337/EEC, European Parliament... | 15 | 23/2 | to do |
 | [32009L0041](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0041) | Dir 2009/41 | EP+C | on the contained use of genetically modified micro-organisms (Recast) | 15 | 6/4 | to do |
-| [32009L0147](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0147) | Dir 2009/147 | EP+C | on the conservation of wild birds (codified) | 15 | 77/108 | to do |
+| [32009L0147](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0147) | Dir 2009/147 | EP+C | on the conservation of wild birds (codified) | 15 | 77/108 | partial (a few articles): SPA trigger (Art. 4), general protection and derogations (Arts. 5 and 9) |
 | [32009R0401](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0401) | Reg 401/2009 | EP+C | on the European Environment Agency and the European Environment Information and Observation Network (codified) | 15 | 15/2 | to do |
 | [32010L0075](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0075) | Dir 2010/75 | EP+C | on industrial emissions (integrated pollution prevention and control) (recast) | 15 | 77/68 | to do |
 | [32010R0066](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0066) | Reg 66/2010 | EP+C | on the EU Ecolabel | 15 | 6/6 | to do |
@@ -102,37 +102,37 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.20 Consumers
 
-27 acts, 13 to do.
+27 acts, 24 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [31993L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993L0013) | Dir 93/13 | C | on unfair terms in consumer contracts | 15 | 30/729 | cross-references checked (consumer) |
+| [31993L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993L0013) | Dir 93/13 | C | on unfair terms in consumer contracts | 15 | 30/729 | to do; cross-references checked (consumer) |
 | [31993R0315](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0315) | Reg 315/93 | C | laying down Community procedures for contaminants in food | 15 | 22/4 | to do |
-| [31998L0006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0006) | Dir 98/6 | EP+C | on consumer protection in the indication of the prices of products offered to consumers | 15 | 8/20 | cross-references checked (consumer) |
+| [31998L0006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0006) | Dir 98/6 | EP+C | on consumer protection in the indication of the prices of products offered to consumers | 15 | 8/20 | to do; cross-references checked (consumer) |
 | [32002R0178](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R0178) | Reg 178/2002 | EP+C | laying down the general principles and requirements of food law, establishing the European Food Safety... | 15 | 303/173 | to do |
 | [32003L0004](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0004) | Dir 2003/4 | EP+C | on public access to environmental information and repealing Council Directive 90/313/EEC | 15 | 63/86 | to do |
-| [32005L0029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0029) | Dir 2005/29 | EP+C | ‘Unfair Commercial Practices Directive’ | 15 | 35/232 | cross-references checked (consumer) |
+| [32005L0029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0029) | Dir 2005/29 | EP+C | ‘Unfair Commercial Practices Directive’ | 15 | 35/232 | to do; cross-references checked (consumer) |
 | [32006L0114](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0114) | Dir 2006/114 | EP+C | concerning misleading and comparative advertising (codified) | 15 | 10/22 | to do |
 | [32007R0834](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0834) | Reg 834/2007 | C | on organic production and labelling of organic products and repealing Regulation (EEC) No 2092/91 | 15 | 49/50 | to do |
-| [32011L0083](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083) | Dir 2011/83 | EP+C | on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European... | 15 | 36/134 | partial (a few articles): right of withdrawal only (Arts. 9 to 16) |
+| [32011L0083](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083) | Dir 2011/83 | EP+C | on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European... | 15 | 36/134 | partial (a few articles): right of withdrawal only (Arts. 9 to 16); cross-references checked (consumer) |
 | [32011R1169](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169) | Reg 1169/2011 | EP+C | on the provision of food information to consumers, amending Regulations (EC) No 1924/2006 and (EC)... | 15 | 70/62 | to do |
 | [32013L0011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0011) | Dir 2013/11 | EP+C | Directive on consumer ADR | 15 | 22/14 | to do |
-| [32015L2302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2302) | Dir 2015/2302 | EP+C | on package travel and linked travel arrangements, amending Regulation (EC) No 2006/2004 and Directive... | 15 | 6/42 | cross-references checked (consumer) |
+| [32015L2302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2302) | Dir 2015/2302 | EP+C | on package travel and linked travel arrangements, amending Regulation (EC) No 2006/2004 and Directive... | 15 | 6/42 | to do; cross-references checked (consumer) |
 | [32016R0052](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0052) | Reg 2016/52 | C | laying down maximum permitted levels of radioactive contamination of food and feed following a nuclear... | 15 | 3/0 | to do |
-| [32016R0679](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679) | Reg 2016/679 | EP+C | General Data Protection Regulation | 15, 19 | 1/379 | formalised (core provisions): lawful bases, rights, breaches, DPIA, fines, transfers, one-stop-shop |
-| [32017R0625](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0625) | Reg 2017/625 | EP+C | Official Controls Regulation | 15 | 101/9 | cross-references checked (agriculture) |
+| [32016R0679](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679) | Reg 2016/679 | EP+C | General Data Protection Regulation | 15, 19 | 1/379 | formalised (core provisions): lawful bases, rights, breaches, DPIA, fines, transfers, one-stop-shop; cross-references checked (digital) |
+| [32017R0625](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0625) | Reg 2017/625 | EP+C | Official Controls Regulation | 15 | 101/9 | to do; cross-references checked (agriculture) |
 | [32017R0745](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0745) | Reg 2017/745 | EP+C | on medical devices, amending Directive 2001/83/EC, Regulation (EC) No 178/2002 and Regulation (EC) No... | 15 | 63/28 | formalised (core provisions): classification, conformity, transition, PMS, vigilance, UDI, PRRC, clinical investigations |
 | [32017R0746](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746) | Reg 2017/746 | EP+C | on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU | 15 | 49/0 | to do |
-| [32017R2394](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2394) | Reg 2017/2394 | EP+C | on cooperation between national authorities responsible for the enforcement of consumer protection laws... | 15 | 6/7 | cross-references checked (consumer) |
+| [32017R2394](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2394) | Reg 2017/2394 | EP+C | on cooperation between national authorities responsible for the enforcement of consumer protection laws... | 15 | 6/7 | to do; cross-references checked (consumer) |
 | [32018R0302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0302) | Reg 2018/302 | EP+C | on addressing unjustified geo-blocking and other forms of discrimination based on customers' nationality,... | 15 | 4/7 | to do |
-| [32018R0848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0848) | Reg 2018/848 | EP+C | on organic production and labelling of organic products and repealing Council Regulation (EC) No 834/2007 | 15 | 29/24 | cross-references checked (agriculture) |
+| [32018R0848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0848) | Reg 2018/848 | EP+C | on organic production and labelling of organic products and repealing Council Regulation (EC) No 834/2007 | 15 | 29/24 | to do; cross-references checked (agriculture) |
 | [32019L0713](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0713) | Dir 2019/713 | EP+C | on combating fraud and counterfeiting of non-cash means of payment and replacing Council Framework... | 15, 19 | 5/2 | to do |
-| [32020L1828](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L1828) | Dir 2020/1828 | EP+C | on representative actions for the protection of the collective interests of consumers and repealing... | 15 | 5/13 | cross-references checked (consumer) |
-| [32023L2225](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L2225) | Dir 2023/2225 | EP+C | on credit agreements for consumers and repealing Directive 2008/48/EC | 15 | 2/1 | cross-references checked (consumer) |
+| [32020L1828](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L1828) | Dir 2020/1828 | EP+C | on representative actions for the protection of the collective interests of consumers and repealing... | 15 | 5/13 | to do; cross-references checked (consumer) |
+| [32023L2225](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L2225) | Dir 2023/2225 | EP+C | on credit agreements for consumers and repealing Directive 2008/48/EC | 15 | 2/1 | to do; cross-references checked (consumer) |
 | [32023R0988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988) | Reg 2023/988 | EP+C | on general product safety, amending Regulation (EU) No 1025/2012 of the European Parliament and of the... | 15 | 17/1 | to do |
 | [32024L1799](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1799) | Dir 2024/1799 | EP+C | on common rules promoting the repair of goods and amending Regulation (EU) 2017/2394 and Directives (EU)... | 15 | 0/0 | to do |
-| [32024L2853](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853) | Dir 2024/2853 | EP+C | on liability for defective products and repealing Council Directive 85/374/EEC | 15 | 3/3 | cross-references checked (consumer) |
-| [32024R1143](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1143) | Reg 2024/1143 | EP+C | on geographical indications for wine, spirit drinks and agricultural products, as well as traditional... | 15 | 67/4 | cross-references checked (agriculture) |
+| [32024L2853](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853) | Dir 2024/2853 | EP+C | on liability for defective products and repealing Council Directive 85/374/EEC | 15 | 3/3 | to do; cross-references checked (consumer) |
+| [32024R1143](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1143) | Reg 2024/1143 | EP+C | on geographical indications for wine, spirit drinks and agricultural products, as well as traditional... | 15 | 67/4 | to do; cross-references checked (agriculture) |
 
 ## 15.30 Health protection
 

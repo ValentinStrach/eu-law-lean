@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 3 partial (a few articles), 3 cross-references checked, 153 to do. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 3 partial (a few articles), 156 to do (formalised in Lean: 2.5 %). Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -55,11 +55,11 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32013R1305](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1305) | Reg 1305/2013 | EP+C | on support for rural development by the European Agricultural Fund for Rural Development (EAFRD) and... | 03 | 103/64 | to do |
 | [32013R1310](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1310) | Reg 1310/2013 | EP+C | laying down certain transitional provisions on support for rural development by the European Agricultural... | 03 | 6/2 | to do |
 | [32020R2220](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R2220) | Reg 2020/2220 | EP+C | laying down certain transitional provisions for support from the European Agricultural Fund for Rural... | 03 | 11/1 | to do |
-| [32021R2115](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2115) | Reg 2021/2115 | EP+C | establishing rules on support for strategic plans to be drawn up by Member States under the common... | 03 | 69/32 | partial (a few articles): direct payments and conditionality |
+| [32021R2115](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2115) | Reg 2021/2115 | EP+C | establishing rules on support for strategic plans to be drawn up by Member States under the common... | 03 | 69/32 | partial (a few articles): direct payments and conditionality; cross-references checked (agriculture) |
 
 ## 03.30 Agricultural structures
 
-41 acts, 39 to do.
+41 acts, 40 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -101,13 +101,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32013R1306](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1306) | Reg 1306/2013 | EP+C | on the financing, management and monitoring of the common agricultural policy and repealing Council... | 03 | 95/277 | to do |
 | [32015R1146](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1146) | Reg 2015/1146 | EP+C | fixing the adjustment rate provided for in Regulation (EU) No 1306/2013 for direct payments in respect of... | 03 | 1/0 | to do |
 | [32021R1873](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1873) | Reg 2021/1873 | EP+C | on the extension of the term of the Community plant variety rights for varieties of the species Asparagus... | 03, 17 | 0/0 | to do |
-| [32021R2116](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2116) | Reg 2021/2116 | EP+C | on the financing, management and monitoring of the common agricultural policy and repealing Regulation... | 03 | 43/13 | partial (a few articles): conditionality controls and penalties (Arts. 83 to 86) |
-| [32023R1115](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1115) | Reg 2023/1115 | EP+C | on the making available on the Union market and the export from the Union of certain commodities and... | 03, 13, 15 | 8/2 | cross-references checked (agriculture) |
+| [32021R2116](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2116) | Reg 2021/2116 | EP+C | on the financing, management and monitoring of the common agricultural policy and repealing Regulation... | 03 | 43/13 | partial (a few articles): conditionality controls and penalties (Arts. 83 to 86); cross-references checked (agriculture) |
+| [32023R1115](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1115) | Reg 2023/1115 | EP+C | on the making available on the Union market and the export from the Union of certain commodities and... | 03, 13, 15 | 8/2 | to do; cross-references checked (agriculture) |
 | [32026R1392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1392) | Reg 2026/1392 | EP+C | FRM Regulation | 03 | 0/0 | to do |
 
 ## 03.50 Approximation of laws and health measures
 
-55 acts, 53 to do.
+55 acts, 55 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -156,9 +156,9 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R1099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1099) | Reg 1099/2009 | C | on the protection of animals at the time of killing | 03, 15 | 15/9 | to do |
 | [32009R1107](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1107) | Reg 1107/2009 | EP+C | concerning the placing of plant protection products on the market and repealing Council Directives... | 03 | 140/219 | to do |
 | [32012R0528](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0528) | Reg 528/2012 | EP+C | concerning the making available on the market and use of biocidal products | 03, 13 | 69/116 | to do |
-| [32016R0429](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0429) | Reg 2016/429 | EP+C | on transmissible animal diseases and amending and repealing certain acts in the area of animal health... | 03 | 83/4 | cross-references checked (agriculture) |
+| [32016R0429](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0429) | Reg 2016/429 | EP+C | on transmissible animal diseases and amending and repealing certain acts in the area of animal health... | 03 | 83/4 | to do; cross-references checked (agriculture) |
 | [32016R1012](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1012) | Reg 2016/1012 | EP+C | ‘Animal Breeding Regulation’ | 03 | 11/3 | to do |
-| [32016R2031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R2031) | Reg 2016/2031 | EP+C | on protective measures against pests of plants, amending Regulations (EU) No 228/2013, (EU) No 652/2014... | 03 | 40/2 | cross-references checked (agriculture) |
+| [32016R2031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R2031) | Reg 2016/2031 | EP+C | on protective measures against pests of plants, amending Regulations (EU) No 228/2013, (EU) No 652/2014... | 03 | 40/2 | to do; cross-references checked (agriculture) |
 | [32019R0004](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0004) | Reg 2019/4 | EP+C | on the manufacture, placing on the market and use of medicated feed, amending Regulation (EC) No 183/2005... | 03 | 5/0 | to do |
 | [32019R0006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0006) | Reg 2019/6 | EP+C | on veterinary medicinal products and repealing Directive 2001/82/EC | 03, 13 | 39/3 | to do |
 | [32020R0672](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0672) | Reg 2020/672 | C | on the establishment of a European instrument for temporary support to mitigate unemployment risks in an... | 03, 05 | 11/0 | to do |
@@ -198,7 +198,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32006R1667](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1667) | Reg 1667/2006 | C | on glucose and lactose (codified) | 03 | 8/0 | to do |
 | [32007L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007L0043) | Dir 2007/43 | C | laying down minimum rules for the protection of chickens kept for meat production | 03 | 3/0 | to do |
 | [32011L0064](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0064) | Dir 2011/64 | C | on the structure and rates of excise duty applied to manufactured tobacco (codification) | 03, 09 | 8/27 | to do |
-| [32013R1308](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1308) | Reg 1308/2013 | EP+C | establishing a common organisation of the markets in agricultural products and repealing Council... | 03 | 208/150 | partial (a few articles): intervention, Art. 78 and Annex VII, contracts, exceptional measures |
+| [32013R1308](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1308) | Reg 1308/2013 | EP+C | establishing a common organisation of the markets in agricultural products and repealing Council... | 03 | 208/150 | partial (a few articles): intervention, Art. 78 and Annex VII, contracts, exceptional measures; cross-references checked (agriculture) |
 | [32013R1360](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1360) | Reg 1360/2013 | C | fixing the production levies in the sugar sector for the 2001/2002, 2002/2003, 2003/2004, 2004/2005 and... | 03 | 0/8 | to do |
 | [32013R1370](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1370) | Reg 1370/2013 | C | determining measures on fixing certain aids and refunds related to the common organisation of the markets... | 03 | 8/3 | formalised (core provisions): reference thresholds, intervention prices, quantitative limits |
 | [32014L0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0040) | Dir 2014/40 | EP+C | on the approximation of the laws, regulations and administrative provisions of the Member States... | 03, 15 | 11/83 | to do |

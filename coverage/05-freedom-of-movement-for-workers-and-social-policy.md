@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 1 partial (a few articles), 0 cross-references checked, 111 to do. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 1 partial (a few articles), 110 to do (formalised in Lean: 4.3 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 92 to do.
+96 acts, 91 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -98,7 +98,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32006L0025](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0025) | Dir 2006/25 | EP+C | on the minimum health and safety requirements regarding the exposure of workers to risks arising from... | 05 | 0/1 | to do |
 | [32006L0054](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0054) | Dir 2006/54 | EP+C | on the implementation of the principle of equal opportunities and equal treatment of men and women in... | 05 | 13/159 | to do |
 | [32006R0561](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R0561) | Reg 561/2006 | EP+C | on the harmonisation of certain social legislation relating to road transport and amending Council... | 05, 07 | 30/73 | formalised (core provisions): driving times, breaks, daily and weekly rest |
-| [32006R1907](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1907) | Reg 1907/2006 | EP+C | concerning the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH), establishing... | 05, 13, 15 | 285/386 | to do |
+| [32006R1907](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1907) | Reg 1907/2006 | EP+C | concerning the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH), establishing... | 05, 13, 15 | 285/386 | formalised (core provisions): REACH: registration and tonnage bands, phase-in deadlines, no data no market, SVHC criteria, Arts. 7 and 33 (C-106/14), authorisation, Annex XVII entries 51, 52, 63, 78, 82 |
 | [32007R0458](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0458) | Reg 458/2007 | EP+C | on the European system of integrated social protection statistics (ESSPROS) | 05 | 0/0 | to do |
 | [32008L0094](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0094) | Dir 2008/94 | EP+C | on the protection of employees in the event of the insolvency of their employer (codified) | 05 | 4/63 | to do |
 | [32008L0104](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0104) | Dir 2008/104 | EP+C | on temporary agency work | 05 | 8/39 | to do |

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-51 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 0 partial (a few articles), 0 cross-references checked, 51 to do. Commission acts in this chapter: 107.
+51 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 1 partial (a few articles), 50 to do (formalised in Lean: 2.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 107.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -32,7 +32,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 10.30 Economic policy
 
-35 acts, 35 to do.
+35 acts, 34 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -52,7 +52,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32013R0472](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0472) | Reg 472/2013 | EP+C | on the strengthening of economic and budgetary surveillance of Member States in the euro area experiencing... | 10 | 41/5 | to do |
 | [32013R0473](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0473) | Reg 473/2013 | EP+C | on common provisions for monitoring and assessing draft budgetary plans and ensuring the correction of... | 10 | 51/4 | to do |
 | [32013R0549](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0549) | Reg 549/2013 | EP+C | on the European system of national and regional accounts in the European Union | 10 | 90/15 | to do |
-| [32014L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0059) | Dir 2014/59 | EP+C | establishing a framework for the recovery and resolution of credit institutions and investment firms and... | 10 | 70/307 | to do |
+| [32014L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0059) | Dir 2014/59 | EP+C | establishing a framework for the recovery and resolution of credit institutions and investment firms and... | 10 | 70/307 | partial (a few articles): creditor hierarchy (Arts. 48, 108, also as amended by 2026/806) |
 | [32014R0729](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0729) | Reg 729/2014 | C | on denominations and technical specifications of euro coins intended for circulation (Recast) | 10 | 5/0 | to do |
 | [32014R0909](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0909) | Reg 909/2014 | EP+C | on improving securities settlement in the European Union and on central securities depositories and... | 10 | 57/5 | to do |
 | [32015R0081](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0081) | Reg 2015/81 | C | specifying uniform conditions of application of Regulation (EU) No 806/2014 of the European Parliament and... | 10 | 1/267 | to do |

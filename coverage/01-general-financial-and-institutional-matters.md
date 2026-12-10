@@ -2,21 +2,21 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 1 formalised (core provisions), 0 partial (a few articles), 1 cross-references checked, 177 to do. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 0 partial (a few articles), 176 to do (formalised in Lean: 1.7 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
 
 ## 01.07 Statistics
 
-6 acts, 6 to do.
+6 acts, 5 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
 | [31987R2658](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R2658) | Reg 2658/87 | C | on the tariff and statistical nomenclature and on the Common Customs Tariff | 01, 02 | 677/568 | to do |
 | [31990R3037](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3037) | Reg 3037/90 | C | on the statistical classification of economic activities in the European Community | 01, 02 | 21/7 | to do |
 | [31993R0696](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0696) | Reg 696/93 | C | on the statistical units for the observation and analysis of the production system in the Community | 01, 13 | 18/2 | to do |
-| [32001R1049](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R1049) | Reg 1049/2001 | EP+C | regarding public access to European Parliament, Council and Commission documents | 01, 16 | 406/1434 | to do |
+| [32001R1049](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R1049) | Reg 1049/2001 | EP+C | regarding public access to European Parliament, Council and Commission documents | 01, 16 | 406/1434 | formalised (core provisions): beneficiaries, exceptions (Art. 4, with Aarhus Art. 6(1) and case law), partial access, 30 years, time limits and silence (Arts. 7, 8), sensitive documents |
 | [32008R0451](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0451) | Reg 451/2008 | EP+C | establishing a new statistical classification of products by activity (CPA) and repealing Council... | 01, 13 | 7/1 | to do |
 | [32008R0763](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0763) | Reg 763/2008 | EP+C | on population and housing censuses | 01, 16 | 3/0 | to do |
 
@@ -91,7 +91,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R1295](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1295) | Reg 1295/2009 | C | adjusting with effect from 1 July 2009 the rate of contribution to the pension scheme of officials and... | 01 | 0/0 | to do |
 | [32009R1296](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1296) | Reg 1296/2009 | C | adjusting with effect from 1 July 2009 the remuneration and pensions of officials and other servants of... | 01 | 5/28 | to do |
 | [32010R1096](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1096) | Reg 1096/2010 | C | conferring specific tasks upon the European Central Bank concerning the functioning of the European... | 01, 10 | 6/0 | to do |
-| [32011R0182](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0182) | Reg 182/2011 | EP+C | laying down the rules and general principles concerning mechanisms for control by Member States of the... | 01 | 787/84 | to do |
+| [32011R0182](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0182) | Reg 182/2011 | EP+C | laying down the rules and general principles concerning mechanisms for control by Member States of the... | 01 | 787/84 | formalised (core provisions): advisory, examination and appeal committee procedures, Arts. 7, 8, 11, time limits |
 | [32013R0883](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0883) | Reg 883/2013 | EP+C | concerning investigations conducted by the European Anti-Fraud Office (OLAF) and repealing Regulation (EC)... | 01 | 191/121 | to do |
 | [32014L0055](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0055) | Dir 2014/55 | EP+C | on electronic invoicing in public procurement | 01, 13 | 4/0 | to do |
 | [32015R2219](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2219) | Reg 2015/2219 | EP+C | on the European Union Agency for Law Enforcement Training (CEPOL) and replacing and repealing Council... | 01, 19 | 7/1 | to do |
@@ -105,7 +105,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0127](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0127) | Reg 2019/127 | EP+C | establishing the European Foundation for the improvement of living and working conditions (Eurofound), and... | 01, 05 | 2/1 | to do |
 | [32019R0128](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0128) | Reg 2019/128 | EP+C | establishing a European Centre for the Development of Vocational Training (Cedefop) and repealing Council... | 01, 16 | 1/2 | to do |
 | [32019R0473](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0473) | Reg 2019/473 | EP+C | on the European Fisheries Control Agency (codification) | 01, 04 | 11/0 | to do |
-| [32019R0881](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0881) | Reg 2019/881 | EP+C | Cybersecurity Act | 01, 13 | 25/2 | cross-references checked (digital) |
+| [32019R0881](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0881) | Reg 2019/881 | EP+C | Cybersecurity Act | 01, 13 | 25/2 | to do; cross-references checked (digital) |
 | [32019R0942](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0942) | Reg 2019/942 | EP+C | establishing a European Union Agency for the Cooperation of Energy Regulators (recast) | 01, 12 | 12/45 | to do |
 | [32019R1149](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1149) | Reg 2019/1149 | EP+C | establishing a European Labour Authority, amending Regulations (EC) No 883/2004, (EU) No 492/2011, and... | 01, 05 | 8/5 | to do |
 | [32019R1896](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1896) | Reg 2019/1896 | EP+C | on the European Border and Coast Guard and repealing Regulations (EU) No 1052/2013 and (EU) 2016/1624 | 01, 19 | 48/21 | to do |
