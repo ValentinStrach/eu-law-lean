@@ -217,3 +217,5 @@ import EuLawLean.Competition.Reg17Transition
 import EuLawLean.Competition.Reg17TransitionTests
 import EuLawLean.Regional.HistoricMeasures
 import EuLawLean.Regional.HistoricMeasuresTests
+import EuLawLean.Regional.ERDF
+import EuLawLean.Regional.ERDFTests
