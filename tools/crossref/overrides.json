@@ -120,6 +120,20 @@
       "effective": "2007-01-01",
       "reason": "Art. 1 amended Directive 77/388, repealed with its amendments by Art. 411(1) of Directive 2006/112 (Annex XI Part A: 91/680 except Art. 2); Art. 2 operated on 31 December 1992 and Art. 3 on 1 January 1993; CELLAR still flags it in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0112"
+    },
+    {
+      "celex": "31983R0625",
+      "inForce": false,
+      "effective": "1984-12-31",
+      "reason": "spent: one-off specific energy-strategy measures established 'in 1983' for Germany and the United Kingdom (Art. 1), part of the UK budget compensation (Reg 2744/80 as amended by 624/83); implemented by Commission Decisions 83/122, 83/123, 84/6, 84/7, 84/431; no repealing act; CELLAR still flags it in force",
+      "source": "http://publications.europa.eu/resource/celex/31983R0625"
+    },
+    {
+      "celex": "31984R1890",
+      "inForce": false,
+      "effective": "1985-12-31",
+      "reason": "spent: one-off special energy-strategy measures introduced 'in 1984' for Germany and the United Kingdom (Art. 1), only for projects initiated after 1.1.1983 (Art. 4(4)); implemented by Commission Decisions 84/510, 84/511, 85/534, 85/535; no repealing act; CELLAR still flags it in force",
+      "source": "http://publications.europa.eu/resource/celex/31984R1890"
     }
   ]
 }

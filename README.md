@@ -523,6 +523,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `StatisticsTests.lean` | Deadlines, bands and price levels |
 | `Electricity.lean` | Electricity Directive 2019/944 as amended by 2024/1711 (switching, fixed-price and dynamic contracts, energy sharing, supplier of last resort, disconnections, price crisis declaration, unbundling), Regulation 2019/943 as amended by 2024/1747 (balancing, gate closure, 70 % cross-zonal capacity, bidding zones, two-way contracts for difference from 17 July 2027, capacity mechanisms and the 550 g CO2/kWh limit) and Risk-Preparedness Regulation 2019/941 (crisis scenarios, plans, early warning, assistance). Proved: no price crisis can be declared below 180 EUR/MWh; a unit at or below 550 g is never excluded from capacity mechanisms; a CfD pays back everything above the strike price |
 | `ElectricityTests.lean` | Cases for the three acts |
+| `OldRegs.lean` | Summer time (Directive 2000/84: switch dates for any year, clock changes, simultaneity), crude oil import registration (Regulation 2964/95), Euratom investment notification thresholds (2587/1999), Euratom Arbitration Committee procedure (7/63), and the spent 1983 and 1984 energy strategy measures for Germany and the United Kingdom (625/83, 1890/84). Proved: the switch dates are always Sundays, on day 25 to 31; summer time lasts exactly 210 or 217 days; an arbitration board can never tie |
+| `OldRegsTests.lean` | The Commission's summer-time schedules 2022 to 2031, crude oil aggregation and deadlines, threshold cases, arbitration time limits, payment schemes |
 
 ### Coverage (`COVERAGE.md`)
 
