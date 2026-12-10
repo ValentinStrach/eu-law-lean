@@ -213,3 +213,5 @@ import EuLawLean.Citizenship.EPElections
 import EuLawLean.Citizenship.EPElectionsTests
 import EuLawLean.Regional.BridgeForEU
 import EuLawLean.Regional.BridgeForEUTests
+import EuLawLean.Competition.Reg17Transition
+import EuLawLean.Competition.Reg17TransitionTests
