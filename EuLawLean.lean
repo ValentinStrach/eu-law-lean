@@ -251,3 +251,5 @@ import EuLawLean.Company.LatePayment
 import EuLawLean.Company.LatePaymentTests
 import EuLawLean.Company.Audit
 import EuLawLean.Company.AuditTests
+import EuLawLean.IP.Enforcement
+import EuLawLean.IP.EnforcementTests
