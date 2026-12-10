@@ -405,6 +405,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `CollectiveManagementTests.lean` | Societies and entities, withdrawal dates, fees, distribution statuses, deadlines for financial year 2025, online music licensing duties |
 | `Marrakesh.lean` | Marrakesh Directive 2017/1564 and Regulation 2017/1563: beneficiary persons, authorised entities, covered works, permitted uses in the Union, compensation schemes, export to and import from Treaty parties, obligations of authorised entities. Proved: no contract can override the exception; an imported copy can never be re-exported; beneficiaries never pay compensation |
 | `MarrakeshTests.lean` | Braille library lending across borders, a copy made for a dyslexic child, exports to Canada, the US and the UK, a compensation scheme |
+| `InfoSoc.lean` | InfoSoc Directive 2001/29 (as amended by 2017/1564 and 2019/790): rights, communication to the public with the CJEU test and hyperlinks, distribution and exhaustion, the closed list of exceptions with the three-step test, technological measures, rights management information; Satellite and Cable Directive 93/83: country of origin, extended licences, mandatory collective management for cable retransmission, mediation. Proved: exhaustion is Union-only and never digital; only authors hold the communication and distribution rights; pastiche is not a catch-all |
+| `InfoSocTests.lean` | Leading CJEU cases (SGAE, Svensson, GS Media, TVCatchup, Laserdisken, Tom Kabinet, Infopaq, Padawan, Deckmyn, Pelham I and II, Nintendo) and satellite and cable scenarios |
 
 ### Statistics (`EuLawLean/Statistics/`)
 

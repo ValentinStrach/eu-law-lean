@@ -255,3 +255,5 @@ import EuLawLean.IP.Enforcement
 import EuLawLean.IP.EnforcementTests
 import EuLawLean.Company.Restructuring
 import EuLawLean.Company.RestructuringTests
+import EuLawLean.Copyright.InfoSoc
+import EuLawLean.Copyright.InfoSocTests
