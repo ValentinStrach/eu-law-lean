@@ -113,3 +113,6 @@ import EuLawLean.Chemicals.Articles
 import EuLawLean.Chemicals.Authorisation
 import EuLawLean.Chemicals.Restrictions
 import EuLawLean.Chemicals.Tests
+import EuLawLean.Competition.Antitrust
+import EuLawLean.Competition.Fines
+import EuLawLean.Competition.AntitrustTests
