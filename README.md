@@ -513,6 +513,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 |---|---|
 | `Nuclear.lean` | Euratom and nuclear acts: shipments of radioactive substances (Regulation 1493/93: declarations, validity, quarterly returns), decommissioning programmes 2021-2027 for Kozloduy, Bohunice and the JRC (2021/100) and Ignalina (2021/101), and the Euratom Research and Training Programme 2026-2027 (2025/1304, EUR 598 million). Proved: each budget split sums exactly to its envelope; Bulgaria and Slovakia bear at least as much as the Union; Lithuania bears at least 14 % |
 | `NuclearTests.lean` | Declaration validity, return deadlines, co-financing, redistribution, association, audits |
+| `Governance.lean` | Governance of the Energy Union, Regulation 2018/1999 as amended (national energy and climate plan cycle, progress reports, renewable reference points, gap-filling, recommendations) and TEN-E Regulation 2022/869 (corridors, criteria and thresholds for projects of common interest, Union list, permit granting, cross-border cost allocation, CEF eligibility). Proved: permit procedures last at most 51 months without exceptional circumstances; a valid cost allocation covers exactly the cost; read literally, Art. 34(2)(b) can send a Member State's answer to a year with no progress report |
+| `GovernanceTests.lean` | Plan and reporting dates, trajectories and gaps, project thresholds, permit timelines, cost allocation and funding |
 
 ### Coverage (`COVERAGE.md`)
 

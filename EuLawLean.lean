@@ -289,3 +289,5 @@ import EuLawLean.Tax.Excise
 import EuLawLean.Tax.ExciseTests
 import EuLawLean.Energy.Nuclear
 import EuLawLean.Energy.NuclearTests
+import EuLawLean.Energy.Governance
+import EuLawLean.Energy.GovernanceTests
