@@ -428,6 +428,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `CanaryIslandsTests.lean` | Goods movements, phasing-in schedules, APIM rates, AIEM eligibility and ceilings |
 | `SolidarityFund.lean` | EU Solidarity Fund, Regulation 2012/2002 as amended by 661/2014 and 2020/461: thresholds for major natural disasters, public health emergencies, regional and neighbouring-country disasters, eligible operations, deadlines, advances, use and recovery, the Commission's 2.5 %/6 % aid method, the European Solidarity Reserve (MFF Art. 9 as amended by 2024/765). Finding: the Commission does not apply the weekend extension of Reg. 1182/71 to the 12-week deadline (Tuscany 2024) |
 | `SolidarityFundTests.lean` | Real 2024 cases from the EUSF annual report (Germany, Czechia, Tuscany, France, Austria), deadlines, advances, pro-rata |
+| `NUTS.lean` | NUTS Regulation 1059/2003 as amended, with NUTS 2024 (2023/674) and NUTS 2027 (2026/195, applies from 1 January 2027): population thresholds per level and the small Member State rule, deviations, codes and names, the 1 % and standard deviation tests for amendments, amendment timing and application dates, time series, the delegation calendar, territorial typologies. Proved: the three threshold ranges join with no gap and overlap only at exactly 800 000 and 3 million; read literally as three full years between adoptions, the three-year rule would make NUTS 2021 untimely, so practice counts calendar years |
+| `NUTSTests.lean` | Thresholds (Malta, Gozo, Cyprus, Slovenia, Länder), codes, LAU dates, revision timing, version applying on a date, typologies |
 
 ### Coverage (`COVERAGE.md`)
 

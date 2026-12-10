@@ -229,3 +229,5 @@ import EuLawLean.Regional.SolidarityFund
 import EuLawLean.Regional.SolidarityFundTests
 import EuLawLean.Competition.Damages
 import EuLawLean.Competition.DamagesTests
+import EuLawLean.Regional.NUTS
+import EuLawLean.Regional.NUTSTests
