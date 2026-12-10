@@ -47,6 +47,16 @@ provision; choosing the regime by scheduled departure date is an assumption.
 | `Timeline.lean` | Application dates (Art. 113) and transitional rules (Art. 111), in both the original and the amended version: high-risk rules move from 2 August 2026 to 2 December 2027 (Annex III) and 2 August 2028 (Annex I). Proved: obligations, once applicable, stay applicable |
 | `Tests.lean` | Concrete systems: social scoring, workplace emotion recognition, CV screening, chatbots, medical-device AI, GPAI models |
 
+### Medical devices (`EuLawLean/MDR/`)
+
+| File | What it models |
+|---|---|
+| `Classification.lean` | Medical Device Regulation (EU) 2017/745 (consolidated 9 November 2026), Annex VIII: implementing rules and classification rules 1 to 22, classes I, IIa, IIb, III and the Is/Im/Ir subtypes; the strictest applicable rule wins (Section 3.5). Proved: the class is the maximum over applicable rules, and rules 14, 15, 19 and 22 never lower it. About 35 devices checked against MDCG 2021-24 Rev.1 |
+| `Conformity.lean` | Conformity assessment routes by class (Art. 52, Annexes IX to XI), clinical evaluation consultation (Art. 54). Proved: a notified body is fully involved for every class above I |
+| `Transition.lean` | Legacy devices (Art. 120 as amended by Regulation 2023/607 and 2024/1860): placing on the market until 31 December 2027 or 2028, conditions, no sell-off date, supply interruption notice (Art. 10a) |
+
+The targeted revision proposal COM(2025) 1023 is not adopted and is not modelled; the file headers describe what it would change.
+
 ### Cross-reference checker (`EuLawLean/CrossRef/`, `tools/crossref/`)
 
 Finds references in acts in force that point to acts no longer in force, and classifies them:

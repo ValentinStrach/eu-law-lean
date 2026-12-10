@@ -16,3 +16,6 @@ import EuLawLean.AIAct.Tests
 import EuLawLean.CrossRef.Report.Digital
 import EuLawLean.CrossRef.Report.Consumer
 import EuLawLean.CrossRef.Report.Transport
+import EuLawLean.MDR.Classification
+import EuLawLean.MDR.Conformity
+import EuLawLean.MDR.Transition
