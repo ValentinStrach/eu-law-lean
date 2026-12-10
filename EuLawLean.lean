@@ -311,3 +311,7 @@ import EuLawLean.Economy.Misc
 import EuLawLean.Economy.MiscTests
 import EuLawLean.Economy.FiscalRules
 import EuLawLean.Economy.FiscalRulesTests
+import EuLawLean.Economy.EuroSurveillance
+import EuLawLean.Economy.EuroSurveillanceTests
+import EuLawLean.Economy.Capital
+import EuLawLean.Economy.CapitalTests
