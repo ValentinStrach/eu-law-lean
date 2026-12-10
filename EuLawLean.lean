@@ -241,3 +241,5 @@ import EuLawLean.Competition.UnfairTradingPractices
 import EuLawLean.Competition.UnfairTradingPracticesTests
 import EuLawLean.Competition.AidEnabling
 import EuLawLean.Competition.AidEnablingTests
+import EuLawLean.Competition.BlockExemptions
+import EuLawLean.Competition.BlockExemptionsTests
