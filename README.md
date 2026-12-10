@@ -487,6 +487,8 @@ The raw cache of the bulk run (`tools/crossref/data/all/sparql/`, `text/`, 48 MB
 | `ExciseCooperationTests.lean` | Deadlines on 2026 dates, exchanges and registers before and after the 2023 reform, refusals |
 | `Faster.lean` | FASTER Directive 2025/50 (applies from 2030: the 1.5 % market capitalisation test for the fast-track procedures, electronic tax residence certificate within 14 days, registers of certified financial intermediaries, reporting, relief at source and quick refund within 60 days, exclusions, late interest) and the Fiscalis programme, Regulation 2021/847 (EUR 269 million). Proved: a Member State's choice of the fast-track chapter is irrevocable over any sequence of years; payments up to EUR 100 000 are never excluded as large |
 | `FasterTests.lean` | Worked cases for both acts |
+| `Exemptions.lean` | Tax exemptions for individuals: traveller allowances (Directive 2007/74: EUR 300 or 430, tobacco and alcohol limits), small gift consignments (2006/79: EUR 45), VAT exemptions on final importation (2009/132, whose EUR 10/22 small-consignment exemption ended on 1 July 2021), personal property moved between Member States (2009/55), temporary importation of means of transport (83/182: 6 months in any 12). Proved: a single item above the threshold is never exempt; a 51st cigarette in a gift parcel taxes all 51; a resident of the importing State is never exempt |
+| `ExemptionsTests.lean` | Air and land travellers, a gift parcel, moving from Japan and from Belgium, a car driven in another Member State |
 
 ### Coverage (`COVERAGE.md`)
 
