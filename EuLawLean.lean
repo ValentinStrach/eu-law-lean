@@ -104,6 +104,8 @@ import EuLawLean.InternalMarket.Accreditation
 import EuLawLean.InternalMarket.AccreditationTests
 import EuLawLean.InternalMarket.LawyersEstablishment
 import EuLawLean.InternalMarket.LawyersEstablishmentTests
+import EuLawLean.InternalMarket.LawyersServices
+import EuLawLean.InternalMarket.LawyersServicesTests
 import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
 import EuLawLean.InternalMarket.TechnicalRegulations
