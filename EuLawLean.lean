@@ -294,6 +294,8 @@ import EuLawLean.CivilJustice.Tests
 import EuLawLean.Citizenship.FamilyMembers
 import EuLawLean.Citizenship.Continuity
 import EuLawLean.Citizenship.Residence
+import EuLawLean.Citizenship.ResidencePermitFormat
+import EuLawLean.Citizenship.ResidencePermitFormatTests
 import EuLawLean.Citizenship.PermanentResidence
 import EuLawLean.Citizenship.EqualTreatment
 import EuLawLean.Citizenship.Expulsion
