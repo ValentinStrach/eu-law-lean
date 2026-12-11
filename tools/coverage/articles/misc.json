@@ -12042,6 +12042,62 @@
     ],
     "note": "Amounts in EUR million at 2018 prices as in the text (toCents converts). Qualitative conditions (unforeseen circumstances, other means sought, last resort, full offset) are Boolean inputs; the own resources ceiling and GNI are inputs. Only the consolidated text 02020R2093-20260424 is modelled."
   },
+  "32021L0555": {
+    "version": "32021L0555",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "covered": [
+      "2",
+      "4",
+      "5",
+      "6",
+      "9",
+      "10",
+      "11",
+      "13",
+      "16",
+      "17",
+      "24",
+      "27"
+    ],
+    "partly": [
+      "1",
+      "8",
+      "12",
+      "14",
+      "15",
+      "21"
+    ],
+    "note": "Original text, never amended; Annex I point B6 read as centre-fire semi-automatic long firearms of at most three rounds"
+  },
   "32005R0111": {
     "version": "02005R0111-20260918",
     "articles": [
