@@ -87,6 +87,8 @@ import EuLawLean.Digital.DORA
 import EuLawLean.Digital.NIS2DORATests
 import EuLawLean.Digital.CRA
 import EuLawLean.Digital.DataAct
+import EuLawLean.Digital.ECommerce
+import EuLawLean.Digital.ECommerceTests
 import EuLawLean.Digital.CRADataTests
 import EuLawLean.Digital.DMA
 import EuLawLean.Digital.DSA
