@@ -397,3 +397,5 @@ import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
 import EuLawLean.Social.YoungWorkers
 import EuLawLean.Social.YoungWorkersTests
+import EuLawLean.Social.WorkingConditions
+import EuLawLean.Social.WorkingConditionsTests
