@@ -533,6 +533,8 @@ import EuLawLean.Regional.Interreg
 import EuLawLean.Regional.InterregTests
 import EuLawLean.Regional.CPR2014
 import EuLawLean.Regional.CPR2014Tests
+import EuLawLean.Regional.CPR2021
+import EuLawLean.Regional.CPR2021Tests
 import EuLawLean.Regional.Funds2014
 import EuLawLean.Regional.Funds2014Tests
 import EuLawLean.Competition.UnfairTradingPractices
