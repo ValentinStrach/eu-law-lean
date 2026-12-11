@@ -13,7 +13,7 @@ The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside thi
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
 Full national transposition and substantive environmental findings are outside the coverage.
-Original consultation, decision and review duties and amended Arts. 2(2)-(3), 6 and 11 are represented at
+Original consultation and decision duties, amended Arts. 2(2)-(3) and 6, and Art. 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -1029,14 +1029,18 @@ structure ReviewClaim where
   maintainsImpairmentOfRight : Bool := false
   deriving Repr
 
-/-- Art. 11(1), (3): qualifying NGOs are deemed to have sufficient interest and rights
-    capable of impairment. The latter rule concerns the rights limb of standing. -/
-def ReviewClaim.hasStanding (c : ReviewClaim) (test : StandingTest) : Bool :=
-  c.challengeSubjectToPublicParticipationProvisions &&
-    (c.otherwiseMemberOfPublicConcerned || c.qualifyingEnvironmentalNGO) &&
+/-- Art. 11(1), (3): apply the national standing criteria to the public concerned.
+    A qualifying NGO relying on the impairment route still alleges an impairment. -/
+def ReviewClaim.meetsStandingCriteria (c : ReviewClaim) (test : StandingTest) : Bool :=
+  (c.otherwiseMemberOfPublicConcerned || c.qualifyingEnvironmentalNGO) &&
     (match test with
     | .sufficientInterest => c.sufficientInterestEstablished || c.qualifyingEnvironmentalNGO
     | .maintainingImpairmentOfRight => c.maintainsImpairmentOfRight)
+
+/-- Art. 11(1), (3): standing to challenge a decision, act or omission subject to
+    public participation. Qualifying NGOs are deemed to have rights capable of impairment. -/
+def ReviewClaim.hasStanding (c : ReviewClaim) (test : StandingTest) : Bool :=
+  c.challengeSubjectToPublicParticipationProvisions && c.meetsStandingCriteria test
 
 /-- Art. 11(1), (3): on a sufficient-interest test, a qualifying NGO need not
     separately establish an interest in an act subject to public participation provisions. -/
@@ -1044,7 +1048,7 @@ theorem qualifyingNGOHasSufficientInterest (c : ReviewClaim)
     (h : c.qualifyingEnvironmentalNGO = true)
     (ha : c.challengeSubjectToPublicParticipationProvisions = true) :
     c.hasStanding .sufficientInterest = true := by
-  simp [ReviewClaim.hasStanding, h, ha]
+  simp [ReviewClaim.hasStanding, ReviewClaim.meetsStandingCriteria, h, ha]
 
 /-- Arts. 1(2)(e) and 11(3): whether a claimant has rights capable of impairment
     for standing purposes. An NGO is deemed to hold such rights, distinct from maintaining
@@ -1074,6 +1078,99 @@ def ReviewProcedure.safeguardsMet (r : ReviewProcedure) : Bool :=
 def reviewClaimReady (c : ReviewClaim) (test : StandingTest) (r : ReviewProcedure) : Bool :=
   c.hasStanding test && r.nationalStageReached &&
     (!r.exhaustionRequiredByNationalLaw || r.priorAdministrativeReviewExhausted)
+
+/-- Art. 11(1)-(3); Gruber, C-570/13, paras. 39-46 and 51
+    (<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62013CJ0570>).
+    Available routes to contest the screening decision itself, including within a
+    challenge to subsequent development consent. -/
+structure NegativeScreeningReview where
+  directChallengeAvailable : Bool := false
+  screeningReviewOnConsentChallengeAvailable : Bool := false
+  /-- Binding effect preventing the consent reviewer from revisiting the screening. -/
+  screeningDecisionBindsClaimant : Bool := false
+  deriving Repr
+
+/-- Gruber, paras. 44-46 and 51: Article 11 requires a route for eligible claimants.
+    Binding effect cannot substitute for a chance to contest the screening decision. -/
+def NegativeScreeningReview.safeguardsMet (r : NegativeScreeningReview)
+    (claim : ReviewClaim) (test : StandingTest) : Bool :=
+  !claim.meetsStandingCriteria test || r.directChallengeAvailable ||
+    (r.screeningReviewOnConsentChallengeAvailable && !r.screeningDecisionBindsClaimant)
+
+/-- Art. 11(1)-(3); Gruber, C-570/13, paras. 44-46 and 51: where a direct
+    challenge is unavailable, an eligible claimant cannot be bound at consent review. -/
+theorem bindingNegativeScreeningWithoutDirectReviewFails (r : NegativeScreeningReview)
+    (claim : ReviewClaim) (test : StandingTest)
+    (eligible : claim.meetsStandingCriteria test = true)
+    (noDirectReview : r.directChallengeAvailable = false)
+    (binding : r.screeningDecisionBindsClaimant = true) :
+    r.safeguardsMet claim test = false := by
+  simp [NegativeScreeningReview.safeguardsMet, eligible, noDirectReview, binding]
+
+/-- Art. 11(3); Trianel, C-115/09, paras. 44-48 and 59
+    (<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62009CJ0115>).
+    A ground may allege breach of domestic law implementing EU environmental law
+    or of a directly effective EU environmental rule. -/
+inductive EnvironmentalReviewGround where
+  | nationalRuleImplementingEUEnvironmentalLaw
+  | directlyEffectiveEUEnvironmentalRule
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 11(3): on a challenge within Article 11, a qualifying NGO may rely on
+    either Trianel ground even when the rule only protects the public interest. -/
+def ReviewClaim.ngoGroundProtected (c : ReviewClaim) (ground : EnvironmentalReviewGround) : Bool :=
+  c.challengeSubjectToPublicParticipationProvisions && c.qualifyingEnvironmentalNGO &&
+    (match ground with
+    | .nationalRuleImplementingEUEnvironmentalLaw | .directlyEffectiveEUEnvironmentalRule => true
+    | .other => false)
+
+/-- Art. 11(1), (3), (4); Commission v Germany, C-137/14, paras. 46-62 and 75-81
+    (<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0137>).
+    Review of deficient assessments and screening is required as well as review
+    of omissions. National procedural rules may still address abuse or bad faith. -/
+structure ReviewGroundsRules where
+  defectsInCompletedAssessmentReviewable : Bool := false
+  defectsInCompletedScreeningReviewable : Bool := false
+  groundsLimitedToThoseRaisedAdministratively : Bool := false
+  applicantMustProveDefectAffectedDecision : Bool := false
+  deriving Repr
+
+/-- Art. 11(1), (3), (4): assess limits on review and the burden of proof, without
+    determining the remedy for a particular procedural defect. -/
+def ReviewGroundsRules.safeguardsMet (r : ReviewGroundsRules) : Bool :=
+  r.defectsInCompletedAssessmentReviewable && r.defectsInCompletedScreeningReviewable &&
+    !r.groundsLimitedToThoseRaisedAdministratively && !r.applicantMustProveDefectAffectedDecision
+
+/-- Art. 11(4); Edwards and Pallikaropoulos, C-260/11, paras. 35-46
+    (<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62011CJ0260>).
+    The findings concern all relevant costs, allowing for legal aid and costs
+    protection, with the same test at first instance and on appeal. -/
+structure ReviewCostAssessment where
+  costsWithinClaimantResources : Bool := false
+  costsObjectivelyReasonable : Bool := false
+  deriving Repr
+
+/-- Art. 11(4): both the claimant-specific and objective cost limits must hold. -/
+def ReviewCostAssessment.notProhibitivelyExpensive (costs : ReviewCostAssessment) : Bool :=
+  costs.costsWithinClaimantResources && costs.costsObjectivelyReasonable
+
+/-- Art. 11(4); Edwards and Pallikaropoulos, C-260/11, para. 40: costs
+    within the claimant's resources can still fail the objective test. -/
+theorem objectivelyUnreasonableReviewCostsFail (costs : ReviewCostAssessment)
+    (unreasonable : costs.costsObjectivelyReasonable = false) :
+    costs.notProhibitivelyExpensive = false := by
+  simp [ReviewCostAssessment.notProhibitivelyExpensive, unreasonable]
+
+/-- Art. 11(1)-(5): evaluate the review safeguards with explicit findings on
+    the national standing rules, judicial grounds and costs. Whether a claimant
+    has standing, has reached the national stage and has exhausted any required
+    prior administrative review is checked separately by reviewClaimReady. -/
+def ReviewProcedure.legalSafeguardsMet (r : ReviewProcedure)
+    (nationalStandingRulesAllowWideAccess : Bool)
+    (grounds : ReviewGroundsRules) (costs : ReviewCostAssessment) : Bool :=
+  r.safeguardsMet && nationalStandingRulesAllowWideAccess &&
+    grounds.safeguardsMet && costs.notProhibitivelyExpensive
 
 /-- Directive 2014/52/EU, Art. 3: procedural dates distinguish absence from missing evidence. -/
 inductive ProceduralEvent where
