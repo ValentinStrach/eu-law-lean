@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 7 formalised, 14 partial (a few articles), 99 to do (formalised in Lean: 17.5 %). Articles: 221 of 940 covered (23.5 %), 197 partly, in the 21 of 21 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 7 formalised, 15 partial (a few articles), 98 to do (formalised in Lean: 18.3 %). Articles: 242 of 973 covered (24.9 %), 202 partly, in the 22 of 22 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -79,13 +79,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.20 Judicial cooperation in civil matters
 
-24 acts, 19 to do.
+24 acts, 18 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [32001R1206](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R1206) | Reg 1206/2001 | C | on cooperation between the courts of the Member States in the taking of evidence in civil or commercial... | 19 | 9/22 |  | to do |
 | [32003L0008](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0008) | Dir 2003/8 | C | to improve access to justice in cross-border disputes by establishing minimum common rules relating to... | 19 | 4/10 |  | to do |
-| [32004R0805](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0805) | Reg 805/2004 | EP+C | creating a European Enforcement Order for uncontested claims | 19 | 3/61 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/149)) |
+| [32004R0805](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0805) | Reg 805/2004 | EP+C | creating a European Enforcement Order for uncontested claims | 19 | 3/61 | 21/33, 5 partly | partial: European Enforcement Order Regulation, consolidated 02004R0805-20250501: scope and Denmark (Art. 2), uncontested claims (Art. 3(1)(a) to (d)), pecuniary claim (Art. 4(2)), certification of judgments (Art. 6(1), including the consumer debtor's domicile and C-300/14 on certification by a judge), costs and partial certificates (Arts. 7, 8), rectification and withdrawal (Art. 10), effect (Art. 11), minimum standards for claims uncontested under Art. 3(1)(b) and (c): service with and without proof of receipt, information, cure and review (Arts. 12 to 19), enforcement documents and no security (Art. 20(2), (3)), refusal for irreconcilable judgments (Art. 21), stay or limitation (Art. 23), court settlements and authentic instruments (Arts. 24, 25), transitional rule and dates (Arts. 26, 33), the Brussels Ia route (Art. 27), delegation dates (Art. 31a), replacement in maintenance matters by Reg 4/2009 Art. 68(2). Not modelled: Arts. 6(2), 6(3), 9, 12(2), 20(1), 22, 28 to 31, the Annexes. |
 | [32006R1896](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1896) | Reg 1896/2006 | EP+C | creating a European order for payment procedure | 19 | 3/59 | 6/33, 14 partly | partial: European order for payment procedure: scope and Denmark's non-participation (Art. 2), cross-border cases (Art. 3), due pecuniary claims (Art. 4), consumer defendants sued only at their domicile (Art. 6(2)), examination, rectification, partial proposal and rejection (Arts. 8 to 11), issue target and opposition deadline under Reg 1182/71 (Arts. 12 and 16), effect of opposition (Art. 17), enforceability and abolition of exequatur (Arts. 18 and 19), review (Art. 20), refusal and stay of enforcement (Arts. 22 and 23), no mandatory representation (Art. 24); not modelled: service (Arts. 13 to 15), enforcement documents (Art. 21), court fees (Art. 25), Member State information and final provisions (Arts. 26 to 32), standard forms |
 | [32007R0861](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0861) | Reg 861/2007 | EP+C | establishing a European Small Claims Procedure | 19 | 4/22 |  | to do |
 | [32007R1393](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1393) | Reg 1393/2007 | EP+C | on the service in the Member States of judicial and extrajudicial documents in civil or commercial matters... | 19 | 9/63 |  | to do |

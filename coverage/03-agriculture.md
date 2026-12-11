@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 1 formalised, 9 partial (a few articles), 150 to do (formalised in Lean: 6.2 %). Articles: 63 of 846 covered (7.4 %), 96 partly, in the 10 of 10 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 1 formalised, 10 partial (a few articles), 149 to do (formalised in Lean: 6.9 %). Articles: 72 of 859 covered (8.4 %), 99 partly, in the 11 of 11 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -18,11 +18,11 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.07 Statistics
 
-3 acts, 3 to do.
+3 acts, 2 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32000R1760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R1760) | Reg 1760/2000 | EP+C | establishing a system for the identification and registration of bovine animals and regarding the... | 03 | 55/44 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/149)) |
+| [32000R1760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R1760) | Reg 1760/2000 | EP+C | establishing a system for the identification and registration of bovine animals and regarding the... | 03 | 55/44 | 9/13, 3 partly | partial: Beef labelling (Title II and Title III; Title I on identification and registration deleted by Reg 2016/429 from 21 April 2021): definitions and CN scope (Art. 12), compulsory labelling with reference number, slaughterhouse and cutting hall, birth, rearing and slaughter, 'Origin: X' only where born, raised and slaughtered in X (Art. 13), minced beef derogation (Art. 14), third-country beef 'Origin: non-EU' (Art. 15), voluntary information (Art. 15a), penalties and market measures (Art. 22), competent authorities (Art. 22a), delegation periods and objection (Art. 22b), committee procedure (Art. 23), reports (Art. 23a), entry into force and application (Art. 25); not modelled: group size and simplified presentation rules in Commission acts under Art. 13(6), delegated acts under Arts. 14 and 15a, Art. 24 (repeal of Reg 820/97) |
 | [32018R1091](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1091) | Reg 2018/1091 | EP+C | on integrated farm statistics and repealing Regulations (EC) No 1166/2008 and (EU) No 1337/2011 | 03 | 5/0 |  | to do |
 | [32022R2379](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2379) | Reg 2022/2379 | EP+C | on statistics on agricultural input and output, amending Commission Regulation (EC) No 617/2008 and... | 03 | 4/0 |  | to do |
 
