@@ -649,6 +649,8 @@ import EuLawLean.Energy.Statistics
 import EuLawLean.Energy.StatisticsTests
 import EuLawLean.Environment.AnimalsInScience
 import EuLawLean.Environment.AnimalsInScienceTests
+import EuLawLean.Environment.BathingWater
+import EuLawLean.Environment.BathingWaterTests
 import EuLawLean.Energy.Electricity
 import EuLawLean.Energy.ElectricityTests
 import EuLawLean.Energy.FuelQuality
