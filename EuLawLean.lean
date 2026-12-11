@@ -154,6 +154,8 @@ import EuLawLean.Agriculture.VegetableSeed
 import EuLawLean.Agriculture.VegetableSeedTests
 import EuLawLean.Agriculture.Organic
 import EuLawLean.Agriculture.OrganicTests
+import EuLawLean.Agriculture.PlantHealth
+import EuLawLean.Agriculture.PlantHealthTests
 import EuLawLean.Agriculture.CAP.DirectPayments
 import EuLawLean.Agriculture.CAP.Conditionality
 import EuLawLean.Agriculture.CAP.Tests
