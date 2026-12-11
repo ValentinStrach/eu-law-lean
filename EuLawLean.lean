@@ -148,6 +148,8 @@ import EuLawLean.Agriculture.FodderSeed
 import EuLawLean.Agriculture.FodderSeedTests
 import EuLawLean.Agriculture.LayingHens
 import EuLawLean.Agriculture.LayingHensTests
+import EuLawLean.Agriculture.OilFibreSeed
+import EuLawLean.Agriculture.OilFibreSeedTests
 import EuLawLean.Agriculture.CerealSeed
 import EuLawLean.Agriculture.CerealSeedTests
 import EuLawLean.Agriculture.VarietiesCatalogue
