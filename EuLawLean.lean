@@ -365,3 +365,5 @@ import EuLawLean.Nuclear.Waste
 import EuLawLean.Nuclear.WasteTests
 import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
+import EuLawLean.Environment.EIA
+import EuLawLean.Environment.EIATests

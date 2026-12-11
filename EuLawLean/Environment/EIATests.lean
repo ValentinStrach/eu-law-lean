@@ -1,0 +1,302 @@
+import EuLawLean.Environment.EIA
+
+namespace EuLaw.Environment.EIA
+
+open EuLaw.Time
+
+private def reactor : ReactorFacts := {
+  powerStationOrOtherReactor := .yes
+  qualifyingResearchPurpose := .no
+  allFuelPermanentlyRemoved := .no
+}
+
+private def research (watts : Rat) (h : 0 ≤ watts) : ReactorFacts :=
+  { reactor with qualifyingResearchPurpose := .yes, maxContinuousThermalWatts := some ⟨watts, h⟩ }
+
+-- Annex I(2)(b): the cap is inclusive, uses thermal load, and only applies to the listed purpose.
+#guard reactor.annexI2b == .yes
+#guard (research 999 (by decide)).annexI2b == .no
+#guard (research 1000 (by decide)).annexI2b == .no
+#guard (research (Rat.mk' 2001 2) (by decide)).annexI2b == .yes
+#guard ({ research 1000 (by decide) with qualifyingResearchPurpose := .no }).annexI2b == .yes
+#guard ({ research 1000 (by decide) with qualifyingResearchPurpose := .unknown }).annexI2b == .unknown
+#guard ({ reactor with qualifyingResearchPurpose := .yes }).annexI2b == .unknown
+
+-- A shut-down reactor undergoing dismantling, followed by two stages of material removal.
+#guard ({ reactor with
+  allFuelPermanentlyRemoved := .yes,
+  allOtherContaminatedElementsPermanentlyRemoved := .no }).annexI2b == .yes
+#guard ({ reactor with allFuelPermanentlyRemoved := .yes }).annexI2b == .unknown
+#guard ({ reactor with
+  allFuelPermanentlyRemoved := .yes,
+  allOtherContaminatedElementsPermanentlyRemoved := .yes }).annexI2b == .no
+
+private def storage : StorageFacts := {
+  solelyStorageOfIrradiatedFuelOrRadioactiveWaste := .yes
+  distinctFromProductionSite := .yes
+  plannedStart := some ⟨2027, 6, 1⟩
+  plannedEnd := some ⟨2037, 6, 1⟩
+}
+
+-- Annex I(3)(b)(v): strict calendar boundary, distinct location and sole storage purpose.
+#guard storage.annexI3bv == .no
+#guard ({ storage with plannedEnd := some ⟨2037, 6, 2⟩ }).annexI3bv == .yes
+#guard ({ storage with
+  distinctFromProductionSite := .no,
+  plannedEnd := some ⟨2057, 6, 1⟩ }).annexI3bv == .no
+#guard ({ storage with
+  solelyStorageOfIrradiatedFuelOrRadioactiveWaste := .no,
+  plannedEnd := some ⟨2057, 6, 1⟩ }).annexI3bv == .no
+#guard ({ storage with plannedEnd := none }).annexI3bv == .unknown
+#guard ({ storage with plannedEnd := some ⟨2037, 2, 30⟩ }).annexI3bv == .unknown
+#guard ({ storage with plannedEnd := some ⟨2026, 6, 1⟩ }).annexI3bv == .unknown
+#guard ({ storage with
+  plannedStart := some ⟨2028, 2, 29⟩,
+  plannedEnd := some ⟨2038, 2, 28⟩ }).annexI3bv == .no
+
+#guard ({ reprocessingIrradiatedFuel := .yes } : FuelCycleFacts).annexI3 == .yes
+#guard ({ productionOrEnrichmentOfFuel := .yes } : FuelCycleFacts).annexI3 == .yes
+#guard ({ processingIrradiatedFuelOrHighLevelWaste := .yes } : FuelCycleFacts).annexI3 == .yes
+#guard ({ finalDisposalOfIrradiatedFuel := .yes } : FuelCycleFacts).annexI3 == .yes
+#guard ({ solelyFinalDisposalOfRadioactiveWaste := .yes } : FuelCycleFacts).annexI3 == .yes
+
+private def noOtherNuclearHeading : NuclearFacts := {
+  reactor := { powerStationOrOtherReactor := .no }
+  fuelCycle := {
+    reprocessingIrradiatedFuel := .no
+    productionOrEnrichmentOfFuel := .no
+    processingIrradiatedFuelOrHighLevelWaste := .no
+    finalDisposalOfIrradiatedFuel := .no
+    solelyFinalDisposalOfRadioactiveWaste := .no
+    storage := { solelyStorageOfIrradiatedFuelOrRadioactiveWaste := .no }
+  }
+  change := { changeOrExtension := .no }
+  pilot := { exclusivelyOrMainlyDevelopingAndTestingNewMethodsOrProducts := .no }
+  deepDrillingForNuclearWasteStorage := .no
+  industrialElectricitySteamOrHotWater := .no
+  radioactiveWasteFacilityUnderAnnexII3g := .no
+  testBenchForNuclearReactors := .no
+}
+
+-- A radioactive-waste store outside Annex I(3)(b)(v) can fall under Annex II(3)(g).
+private def tenYearWasteStore : NuclearFacts := {
+  noOtherNuclearHeading with
+  fuelCycle := { noOtherNuclearHeading.fuelCycle with storage }
+  radioactiveWasteFacilityUnderAnnexII3g := .yes
+}
+#guard tenYearWasteStore.annexRoute == .annexII
+#guard ({ tenYearWasteStore with fuelCycle :=
+  { tenYearWasteStore.fuelCycle with storage := { storage with plannedEnd := none } } }).annexRoute ==
+    .unresolved
+#guard ({ noOtherNuclearHeading with deepDrillingForNuclearWasteStorage := .yes }).annexRoute == .annexII
+#guard ({ noOtherNuclearHeading with industrialElectricitySteamOrHotWater := .yes }).annexRoute ==
+  .annexII
+#guard ({ noOtherNuclearHeading with testBenchForNuclearReactors := .yes }).annexRoute == .annexII
+#guard noOtherNuclearHeading.annexRoute == .noModelledHeading
+
+-- Annex I(24) versus Annex II(13)(a), given separately established legal findings.
+private def significantChange : ChangeFacts := {
+  changeOrExtension := .yes
+  underlyingAnnexIProject := .yes
+  changeItselfQualifiesUnderAnnexI24 := .no
+  alreadyAuthorisedExecutedOrUnderExecution := .yes
+  mayHaveSignificantAdverseEffects := .yes
+}
+private def upgrade : NuclearFacts := { noOtherNuclearHeading with change := significantChange }
+#guard upgrade.annexRoute == .annexII
+#guard ({ upgrade with change := { significantChange with changeItselfQualifiesUnderAnnexI24 :=
+  .unknown } }).annexRoute == .unresolved
+#guard ({ upgrade with change := { significantChange with alreadyAuthorisedExecutedOrUnderExecution :=
+  .no } }).annexRoute == .noModelledHeading
+
+-- A Doel-like combined project with major inseparably linked works and a positive point (24)
+-- finding. These are scenario inputs, not an assessment of an actual plant.
+private def comparableUpgrade : NuclearFacts :=
+  { upgrade with change := { significantChange with changeItselfQualifiesUnderAnnexI24 := .yes } }
+#guard comparableUpgrade.annexRoute == .annexI
+#guard (comparableUpgrade.change.annexII13a .yes) == .no
+
+-- Annex II(13)(b) is a separate pilot-project provision.
+#guard ({ noOtherNuclearHeading with reactor, pilot := {
+  exclusivelyOrMainlyDevelopingAndTestingNewMethodsOrProducts := .yes
+  useDoesNotExceedTwoYears := .yes } }).annexRoute == .annexII
+#guard ({ noOtherNuclearHeading with reactor, pilot := {
+  exclusivelyOrMainlyDevelopingAndTestingNewMethodsOrProducts := .yes
+  useDoesNotExceedTwoYears := .no } }).annexRoute == .annexI
+
+private def works : ProjectFacts := { constructionOrPhysicalWorks := .yes }
+
+-- Annex I is not put through Annex II screening. A renewal without either statutory limb
+-- does not constitute a project on the facts supplied. Missing facts leave it unresolved.
+#guard assessmentRoute works comparableUpgrade.annexRoute {} {} .determination
+  .assessmentNotRequired == .assessmentRequired
+#guard assessmentRoute {
+  constructionOrPhysicalWorks := .no,
+  interventionInNaturalSurroundingsOrLandscape := .no } .annexI {} {} .undetermined
+  .pending == .notAProject
+#guard assessmentRoute {} .annexI {} {} .undetermined .pending == .unresolved
+#guard assessmentRoute works .noModelledHeading {} {} .excludedByCriteria .pending ==
+  .noModelledHeading
+#guard assessmentRoute works tenYearWasteStore.annexRoute {} {} .determination .pending ==
+  .screeningRequired
+#guard assessmentRoute works .annexII {} {} .determination .assessmentRequired == .assessmentRequired
+#guard assessmentRoute works .annexII {} {} .determination .assessmentNotRequired == .screenedOut
+#guard assessmentRoute works .annexII {} {} .assessmentByCriteria .pending == .assessmentRequired
+#guard assessmentRoute works .annexII {} {} .excludedByCriteria .pending == .screenedOut
+
+private def purposeExclusion : PurposeExclusion := {
+  caseSpecificDecision := true, providedUnderNationalLaw := true,
+  soleDefenceOrCivilEmergencyResponse := true, authorityFindsApplicationAdverseToThatPurpose := true
+}
+#guard assessmentRoute works .annexI purposeExclusion {} .undetermined .pending == .excludedUnderArt1_3
+#guard assessmentRoute works .annexI { purposeExclusion with
+  soleDefenceOrCivilEmergencyResponse := false } {} .undetermined .pending == .assessmentRequired
+
+private def exceptional : ExceptionalExemption := {
+  caseSpecificDecision := true, coversOrdinaryAssessment := true, exceptionalCase := true,
+  applicationWouldAdverselyAffectProjectPurpose := true, directiveObjectivesMet := true,
+  alternativeAssessmentConsidered := true,
+  publicInformedOfDecisionReasonsAndAnyAlternativeAssessment := true,
+  commissionInformedOfReasonsAndApplicableInformationBeforeConsent := true
+}
+#guard assessmentRoute works .annexI {} exceptional .undetermined .pending == .exemptUnderArt2_4
+#guard assessmentRoute works .annexII {} exceptional .determination .pending == .screeningRequired
+#guard assessmentRoute works .annexI {} { exceptional with directiveObjectivesMet := false }
+  .undetermined .pending == .assessmentRequired
+#guard assessmentRoute works .annexI {} { exceptional with
+  commissionInformedOfReasonsAndApplicableInformationBeforeConsent := false }
+  .undetermined .pending == .assessmentRequired
+
+-- Annexes IIA and III: omitting assessed cumulative effects or relevant demolition fails.
+#guard !annexIIICriteriaConsidered [.impactCumulation, .humanHealth] [.humanHealth]
+#guard !screeningInformationCovered
+  [.wholeProjectPhysicalCharacteristics, .locationAndSensitivity, .environmentalAspects]
+  true false false true [.sizeAndDesign] [.sizeAndDesign]
+#guard screeningInformationCovered
+  [.wholeProjectPhysicalCharacteristics, .locationAndSensitivity, .environmentalAspects,
+    .naturalResourceEffects]
+  false false true true [.sizeAndDesign] [.sizeAndDesign, .humanHealth]
+#guard screeningWithinTime 90 true {}
+#guard !screeningWithinTime 91 true {}
+#guard !screeningWithinTime 45 false {}
+#guard screeningWithinTime 100 true {
+  exceptionalCircumstances := true,
+  writtenReasonsGivenToDeveloper := true, expectedDateGivenToDeveloper := true }
+#guard !screeningWithinTime 100 true {
+  exceptionalCircumstances := true,
+  expectedDateGivenToDeveloper := true }
+#guard !screeningDecisionDocumented .assessmentNotRequired true true true true false
+#guard screeningDecisionDocumented .assessmentNotRequired true true true true true
+#guard !screeningDecisionDocumented .assessmentRequired false true true false false
+
+#guard coordinatedOrJointProcedureRequired true true true
+#guard !coordinatedOrJointProcedureRequired true true false
+
+private def factors : List EnvironmentalFactor :=
+  [.populationAndHumanHealth, .biodiversity, .landSoilWaterAirAndClimate,
+    .materialAssetsCulturalHeritageAndLandscape, .interactions]
+#guard !impactAssessmentCovered factors factors true false
+#guard impactAssessmentCovered factors factors true true
+
+private def report : List ReportItem :=
+  [.projectDescription, .likelySignificantEffects, .mitigationAndPossibleOffset,
+    .reasonableAlternativesAndReasons, .nonTechnicalSummary, .accidentDisasterVulnerabilityAndResponse]
+#guard reportHeadingsCovered [.accidentDisasterVulnerabilityAndResponse] report
+#guard !reportHeadingsCovered [.forecastingMethodsAndUncertainty] report
+
+private def reportProcedure : ReportProcedure := {
+  developerRequestsScopingOpinion := true, scopingOpinionIssued := true,
+  authoritiesConsultedBeforeOpinion := true, reportBasedOnOpinion := true,
+  includesReasonablyRequiredInformation := true, relevantPriorAssessmentsUsed := true,
+  preparedByCompetentExperts := true, authorityHasAccessToSufficientExpertise := true,
+  supplementaryInformationSoughtWhenNecessary := true,
+  relevantAuthorityInformationMadeAvailableWhenNecessary := true
+}
+#guard reportProcedure.safeguardsMet
+#guard !({ reportProcedure with authoritiesConsultedBeforeOpinion := false }).safeguardsMet
+
+private def domestic : DomesticConsultation := {
+  authoritiesGivenOpportunity := true, article5InformationForwardedToAuthorities := true,
+  publicInformedEarlyElectronicallyAndByAppropriateOtherMeans := true,
+  publicNoticeIncludesArt6_2Information := true, informationMadeAvailableWithElectronicAccess := true,
+  publicParticipationEffectiveBeforeDecisionWithOptionsOpen := true,
+  reasonableTimeForAuthorities := true, reasonableTimeForPublic := true, reportConsultationDays := 30
+}
+private def waiver : LegislativeWaiver := {
+  projectAdoptedBySpecificNationalLegislativeAct := true,
+  stateDecidedToWaivePublicConsultation := true, directiveObjectivesMet := true
+}
+private def neighbouringRequest : TransboundaryFacts := {
+  originStateAwareOfLikelySignificantEffects := .unknown
+  requestByStateLikelyToBeSignificantlyAffected := .yes
+}
+private def neighbourParticipates : TransboundaryConsultation := {
+  descriptionAndAvailableImpactSent := true, natureOfPotentialDecisionSent := true,
+  sentAsSoonAsPossibleAndNoLaterThanDomesticNoticeIfAny := true,
+  reasonableTimeToIndicateParticipation := true, participation := .yes,
+  article6InformationSentWhenParticipationChosen := true,
+  informationAvailableInAffectedState := true, affectedAuthoritiesAndPublicCanCommentBeforeConsent := true,
+  consultedOnEffectsAndMitigationWithAgreedReasonablePeriod := true,
+  arrangementsEnableEffectiveParticipation := true
+}
+#guard domestic.safeguardsMet {}
+#guard !({ domestic with reportConsultationDays := 29 }).safeguardsMet {}
+#guard ({ domestic with reportConsultationDays := 0 }).safeguardsMet waiver
+#guard !({ domestic with authoritiesGivenOpportunity := false }).safeguardsMet waiver
+#guard neighbouringRequest.notificationRequired == .yes
+#guard !consultationSafeguardsMet domestic waiver [(neighbouringRequest, {})]
+#guard consultationSafeguardsMet domestic waiver [(neighbouringRequest, neighbourParticipates)]
+#guard !consultationSafeguardsMet domestic waiver [(neighbouringRequest,
+  { neighbourParticipates with affectedAuthoritiesAndPublicCanCommentBeforeConsent := false })]
+#guard !exceptionalRouteSafeguardsMet
+  (assessmentRoute works .annexI {} exceptional .undetermined .pending) [(neighbouringRequest, {})]
+#guard exceptionalRouteSafeguardsMet
+  (assessmentRoute works .annexI {} exceptional .undetermined .pending)
+  [(neighbouringRequest, neighbourParticipates)]
+
+private def examined : AuthorityExamination := {
+  informationAndConsultationResultsDulyTakenIntoAccount := true,
+  reasonedConclusionOnSignificantEffectsReached := true,
+  examinationAndConclusionPrecedeGrantOfConsent := true
+}
+private def decision : ConsentGrant := {
+  incorporatesReasonedConclusion := true, statesConditionsAndProjectFeaturesAndMeasures := true,
+  describesMonitoringMeasuresWhereAppropriate := true, authoritySatisfiedConclusionStillCurrent := true
+}
+#guard grantSafeguardsMet examined decision true
+#guard !grantSafeguardsMet { examined with examinationAndConclusionPrecedeGrantOfConsent := false }
+  decision true
+#guard !grantSafeguardsMet examined { decision with authoritySatisfiedConclusionStillCurrent :=
+  false } true
+#guard !grantSafeguardsMet examined { decision with alternativeProcedureUsed := true } true
+#guard refusalSafeguardsMet true true true false false
+#guard !refusalSafeguardsMet true false true false false
+#guard !implementationSafeguardsMet true true true false .reuseExisting
+#guard implementationSafeguardsMet true true true true .reuseExisting
+#guard !decisionDisclosureMet true true true true false
+#guard decisionDisclosureMet true true true true true
+
+private def ngo : ReviewClaim := {
+  challengeSubjectToPublicParticipationProvisions := true, qualifyingEnvironmentalNGO := true
+}
+#guard ngo.hasStanding .sufficientInterest
+#guard !ngo.hasStanding .maintainingImpairmentOfRight
+#guard ({ ngo with maintainsImpairmentOfRight := true }).hasStanding .maintainingImpairmentOfRight
+#guard ngo.hasRightsCapableOfImpairment false
+#guard !reviewClaimReady ngo .sufficientInterest {
+  nationalStageReached := true,
+  exhaustionRequiredByNationalLaw := true }
+#guard reviewClaimReady ngo .sufficientInterest {
+  nationalStageReached := true,
+  exhaustionRequiredByNationalLaw := true, priorAdministrativeReviewExhausted := true }
+
+-- The two transitional tests are independent and the cutoff is exclusive.
+#guard screeningVersion (.occurredOn ⟨2017, 5, 15⟩) == .original
+#guard screeningVersion (.occurredOn ⟨2017, 5, 16⟩) == .amended
+#guard assessmentVersion .didNotOccur (.occurredOn ⟨2017, 5, 16⟩) == .amended
+#guard assessmentVersion .unknown (.occurredOn ⟨2017, 5, 15⟩) == .original
+#guard assessmentVersion (.occurredOn ⟨2017, 5, 15⟩) .unknown == .original
+#guard assessmentVersion .unknown (.occurredOn ⟨2017, 5, 16⟩) == .unresolved
+#guard assessmentVersion .didNotOccur (.occurredOn ⟨2017, 2, 30⟩) == .unresolved
+
+end EuLaw.Environment.EIA

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 11 formalised, 5 partial (a few articles), 107 to do (formalised in Lean: 13.0 %). Articles: 142 of 745 covered (19.1 %), 65 partly, in the 16 of 16 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 11 formalised, 6 partial (a few articles), 106 to do (formalised in Lean: 13.8 %). Articles: 143 of 764 covered (18.7 %), 75 partly, in the 17 of 17 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -17,7 +17,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.10 Environment
 
-78 acts, 72 to do.
+78 acts, 71 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -64,7 +64,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32010R0066](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0066) | Reg 66/2010 | EP+C | on the EU Ecolabel | 15 | 6/6 |  | to do |
 | [32011L0065](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0065) | Dir 2011/65 | EP+C | on the restriction of the use of certain hazardous substances in electrical and electronic equipment (recast) | 15 | 21/1 |  | to do |
 | [32011L0070](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0070) | Dir 2011/70 | C | establishing a Community framework for the responsible and safe management of spent fuel and radioactive waste | 15 | 14/3 | 10/17, 2 partly | core provisions: spent fuel and radioactive waste: scope, ultimate responsibility, disposal abroad and export conditions with exceptions, national framework and programme contents, regulator independence, licensing, funding, transparency, reports every 3 years, self-assessment and peer review at least every 10 years, transposition |
-| [32011L0092](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0092) | Dir 2011/92 | EP+C | on the assessment of the effects of certain public and private projects on the environment (codification) | 15 | 1/147 |  | to do; claimed by @normant05 ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/3)) |
+| [32011L0092](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0092) | Dir 2011/92 | EP+C | on the assessment of the effects of certain public and private projects on the environment (codification) | 15 | 1/147 | 1/19, 10 partly | partial: Environmental impact assessment: nuclear Annex I and II headings, changes and pilot projects, screening, exemptions, report and consultation safeguards, decision and monitoring, review and transitional dates; omits non-nuclear headings, the historical procedure, detailed national implementation and Arts. 9a, 10, 10a and 12-16 |
 | [32011R0333](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0333) | Reg 333/2011 | C | establishing criteria determining when certain types of scrap metal cease to be waste under Directive... | 15 | 1/2 |  | to do |
 | [32011R0691](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0691) | Reg 691/2011 | EP+C | on European environmental economic accounts | 15 | 6/0 |  | to do |
 | [32012L0018](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0018) | Dir 2012/18 | EP+C | on the control of major-accident hazards involving dangerous substances, amending and subsequently... | 15 | 15/12 |  | to do |

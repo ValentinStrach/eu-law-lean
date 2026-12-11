@@ -762,12 +762,12 @@
   }
  },
  "case_law": {
-  "distinct": 395,
+  "distinct": 396,
   "by_court": {
-   "Court of Justice": 386,
+   "Court of Justice": 387,
    "General Court": 9
   },
-  "files": 95,
+  "files": 96,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1718,6 +1718,9 @@
    ],
    "C-323/17": [
     "EuLawLean/Environment/Natura2000.lean"
+   ],
+   "C-411/17": [
+    "EuLawLean/Environment/EIA.lean"
    ],
    "C-469/17": [
     "EuLawLean/Copyright/InfoSoc.lean"
@@ -2698,6 +2701,9 @@
    ],
    "EuLawLean/CrossRef/Report/Digital.lean": [
     "C-376/98"
+   ],
+   "EuLawLean/Environment/EIA.lean": [
+    "C-411/17"
    ],
    "EuLawLean/Finance/Markets.lean": [
     "C-270/12"

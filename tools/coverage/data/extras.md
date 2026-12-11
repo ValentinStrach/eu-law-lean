@@ -152,7 +152,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**395 distinct cases** (386 Court of Justice, 9 General Court) are cited in 95 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**396 distinct cases** (387 Court of Justice, 9 General Court) are cited in 96 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
 Cases cited in more than one file (88):
 
@@ -247,7 +247,7 @@ Cases cited in more than one file (88):
 | C-713/23 | `Citizenship/FamilyMembers.lean`, `Citizenship/Tests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
 
-<details><summary>Cases per file (95 files)</summary>
+<details><summary>Cases per file (96 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -334,6 +334,7 @@ Cases cited in more than one file (88):
 | `Copyright/OrphanWorks.lean` | 1 |
 | `CrossRef/Basic.lean` | 1 |
 | `CrossRef/Report/Digital.lean` | 1 |
+| `Environment/EIA.lean` | 1 |
 | `Finance/Markets.lean` | 1 |
 | `Health/Protection.lean` | 1 |
 | `Health/Tests.lean` | 1 |
