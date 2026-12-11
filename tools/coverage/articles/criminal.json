@@ -142,48 +142,6 @@
     ],
     "note": "Version 02014L0041-20220313; Art. 11 of Directive 2023/2843 (Arts. 5a, 7, 15(2), 16) read, applicable only after an implementing act under Reg 2023/2844 (date not checked); no CJEU case cited"
   },
-  "32014L0042": {
-    "version": "02014L0042-20140519",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "partly": [
-      "1",
-      "8",
-      "9",
-      "10",
-      "11"
-    ],
-    "note": "Arts. 8 to 11 as Boolean inputs; replaced by Directive 2024/1260 from 23 November 2026 except for Ireland."
-  },
   "32010L0064": {
     "version": "32010L0064",
     "articles": [
@@ -297,5 +255,47 @@
       "28"
     ],
     "note": "2012 wording modelled: amendments by Directive 2026/1472 apply from 2 July 2028 (Art. 26b from 2 July 2030); amended articles are partly at most."
+  },
+  "32014L0042": {
+    "version": "02014L0042-20140519",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "partly": [
+      "1",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "note": "Arts. 8 to 11 as Boolean inputs; replaced by Directive 2024/1260 from 23 November 2026 except for Ireland."
   }
 }

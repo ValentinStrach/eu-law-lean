@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 24 formalised, 5 partial (a few articles), 86 to do (formalised in Lean: 25.2 %). Articles: 285 of 898 covered (31.7 %), 65 partly, in the 29 of 29 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 24 formalised, 6 partial (a few articles), 85 to do (formalised in Lean: 26.1 %). Articles: 294 of 924 covered (31.8 %), 77 partly, in the 30 of 30 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -23,7 +23,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.10 Freedom of movement for workers
 
-12 acts, 7 to do.
+12 acts, 6 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -36,7 +36,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014L0050](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0050) | Dir 2014/50 | EP+C | on minimum requirements for enhancing worker mobility between Member States by improving the acquisition... | 05 | 1/1 | 8/11, 1 partly | core provisions: scope and exclusions (Art. 2), definitions (Art. 3), three-year cap on waiting plus vesting periods and vesting age of 21 (Art. 4(1)(a), (b)), refund of contributions or investment value (Art. 4(1)(c)), collective agreements (Arts. 4(2), 5(4)), dormant rights and their fair treatment (Art. 5(1), (2)), small benefits paid as a capital sum (Art. 5(3)), information on request (Art. 6), more favourable rules (Art. 7(1)), dates (Arts. 8 to 10); not modelled: non-regression (Art. 7(2)), Art. 6(5) |
 | [32014L0054](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0054) | Dir 2014/54 | EP+C | on measures facilitating the exercise of rights conferred on workers in the context of freedom of movement... | 05 | 3/8 |  | to do |
 | [32014L0066](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0066) | Dir 2014/66 | EP+C | on the conditions of entry and residence of third-country nationals in the framework of an intra-corporate... | 05 | 6/7 |  | to do |
-| [32014L0067](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0067) | Dir 2014/67 | EP+C |  ‘the IMI Regulation’  | 05 | 8/28 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/160)) |
+| [32014L0067](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0067) | Dir 2014/67 | EP+C |  ‘the IMI Regulation’  | 05 | 8/28 | 9/26, 12 partly | partial: Enforcement Directive 2014/67/EU on the posting of workers (no amendment recorded by CELLAR), reusing the Directive 96/71 model: genuine posting as an overall assessment where no element is decisive (Art. 4), information duties (Art. 5), reply time limits of two working days in urgent register checks and 25 working days otherwise (Art. 6(6)), host responsibility for inspections (Art. 7), control measures and the declaration at the latest at the commencement of the service (Art. 9), risk-based inspections (Art. 10), back-payments (Art. 11(6)), subcontracting liability of the direct contractor for building work and the national options (Art. 12), cross-border recovery and notification of penalties, grounds for refusal including the EUR 350 threshold, suspension, disputes and costs (Arts. 13 and 15 to 19), penalties with C-64/18 and C-33/17 as Art. 56 TFEU context (Arts. 9 and 20), dates (Arts. 23 to 25); not modelled: designation of authorities (Arts. 3 and 14), general cooperation principles (Art. 6(1) to (5)), accompanying measures (Art. 8), complaints and standing (Art. 11(1) to (5)), contents of the uniform instrument (Art. 16(1), (2)), bilateral agreements (Art. 21(2), (3)), the IMI amendment (Art. 22), the road transport regime of Directive 2020/1057 and the pending e-declaration proposal COM(2024) 531. |
 | [32016R0589](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0589) | Reg 2016/589 | EP+C | on a European network of employment services (EURES), workers' access to mobility services and the further... | 05 | 9/1 |  | to do |
 | [32018L0958](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L0958) | Dir 2018/958 | EP+C | on a proportionality test before adoption of new regulation of professions | 05, 06 | 3/6 |  | to do |
 

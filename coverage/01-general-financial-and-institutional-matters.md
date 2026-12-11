@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 9 formalised, 12 partial (a few articles), 158 to do (formalised in Lean: 11.7 %). Articles: 165 of 805 covered (20.5 %), 97 partly, in the 21 of 21 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 9 formalised, 13 partial (a few articles), 157 to do (formalised in Lean: 12.3 %). Articles: 167 of 852 covered (19.6 %), 122 partly, in the 22 of 22 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -65,7 +65,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.40 Provisions governing the institutions
 
-51 acts, 46 to do.
+51 acts, 45 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -106,7 +106,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0128](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0128) | Reg 2019/128 | EP+C | establishing a European Centre for the Development of Vocational Training (Cedefop) and repealing Council... | 01, 16 | 1/2 |  | to do |
 | [32019R0473](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0473) | Reg 2019/473 | EP+C | on the European Fisheries Control Agency (codification) | 01, 04 | 11/0 |  | to do |
 | [32019R0881](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0881) | Reg 2019/881 | EP+C | Cybersecurity Act | 01, 13 | 25/2 |  | to do; cross-references checked (digital) |
-| [32019R0942](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0942) | Reg 2019/942 | EP+C | establishing a European Union Agency for the Cooperation of Energy Regulators (recast) | 01, 12 | 12/45 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/160)) |
+| [32019R0942](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0942) | Reg 2019/942 | EP+C | establishing a European Union Agency for the Cooperation of Energy Regulators (recast) | 01, 12 | 12/45 | 2/47, 25 partly | partial: ACER Regulation 2019/942 (consolidated 5.2.2025, with 2022/869, 2024/1106, 2024/1747, 2024/1787, 2024/1789): types of act and individual decisions (Art. 2), information decisions (Art. 3(2)), compliance deadlines (Art. 4(7), (8)), routing of terms and conditions or methodologies (Art. 5(2) to (6)), the six-month fallback, extensions, four-month cases and the 60 % rule for delegated acts (Art. 6(10)), ACER's decision deadline (Art. 6(12)), opinion deadlines (Art. 6(6), (7)), TEN-E cost allocation (Art. 11(d)), procedural safeguards (Art. 14), seat and bodies (Arts. 16, 17), Administrative Board composition, terms and two-thirds majorities (Arts. 18 to 20), Board of Regulators votes and Parliament information (Arts. 21, 22), Director term, extension, assessment, removal (Art. 23), favourable opinion requirement (Art. 24(2)), Board of Appeal composition, majority, exclusion, appeal and decision deadlines, admissibility and outcomes (Arts. 25 to 28), Court actions after exhaustion of the appeal (Art. 29), budget, fees and accounts calendar (Arts. 31 to 33, 35), review clauses (Arts. 5(5), 6(3), 45), entry into force (Art. 47); not modelled: the content of ACER's opinions and monitoring tasks (Arts. 1, 7 to 10, 12, 13, 15), working groups (Art. 30), staff, liability, privileges, security, cooperation and language rules (Arts. 36 to 44), repeal and correlation table (Art. 46). |
 | [32019R1149](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1149) | Reg 2019/1149 | EP+C | establishing a European Labour Authority, amending Regulations (EC) No 883/2004, (EU) No 492/2011, and... | 01, 05 | 8/5 |  | to do |
 | [32019R1896](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1896) | Reg 2019/1896 | EP+C | on the European Border and Coast Guard and repealing Regulations (EU) No 1052/2013 and (EU) 2016/1624 | 01, 19 | 48/21 |  | to do |
 | [32021R0697](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0697) | Reg 2021/697 | EP+C | establishing the European Defence Fund and repealing Regulation (EU) 2018/1092 | 01, 19 | 14/7 |  | to do |
