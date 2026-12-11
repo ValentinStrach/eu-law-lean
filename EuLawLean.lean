@@ -1099,6 +1099,8 @@ import EuLawLean.Environment.EnvironmentalInformation
 import EuLawLean.Environment.EnvironmentalInformationTests
 import EuLawLean.Environment.EnvironmentalLiability
 import EuLawLean.Environment.EnvironmentalLiabilityTests
+import EuLawLean.Environment.FLEGT
+import EuLawLean.Environment.FLEGTTests
 import EuLawLean.Environment.Floods
 import EuLawLean.Environment.FloodsTests
 import EuLawLean.Environment.Landfill
