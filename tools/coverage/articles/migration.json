@@ -1,4 +1,30 @@
 {
+  "31995R1683": {
+    "version": "01995R1683-20231227",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "8"
+    ],
+    "partly": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "note": "Sticker regime in force; digital regime of Regulation 2023/2685 behind the Commission start date (parameter). Art. 4(2) reference to boxes 6 to 12 and Art. 8 reference to point 2a look stale after the 2017 Annex."
+  },
   "32003L0086": {
     "version": "32003L0086",
     "articles": [
