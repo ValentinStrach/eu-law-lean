@@ -904,4 +904,69 @@ private def amendedDisclosure : AmendedDecisionDisclosure := {
 #guard !({ amendedDisclosure with consultedStates := [⟨true, true⟩, ⟨false, true⟩] }).safeguardsMet
 #guard !({ amendedDisclosure with consultedStates := [⟨true, false⟩] }).safeguardsMet
 
+-- Amended Art. 5 and Annex IV: each relevant item is checked separately.
+private def relevantAmendedReportDetails : List AnnexIVReportDetail :=
+  [.wholeProjectPhysicalCharacteristics, .relevantDemolitionWorks,
+   .currentEnvironmentalBaseline, .likelyNoProjectEvolutionWithinReasonableEffort,
+   .reasonsIncludingEnvironmentalComparison, .cumulationWithExistingOrApprovedProjects,
+   .transboundaryEffects, .forecastingMethodsOrEvidence, .mainUncertainties,
+   .majorAccidentOrDisasterVulnerabilityEffects, .emergencyPreparednessAndResponse, .referenceListForDescriptionsAndAssessments]
+
+private def completeAmendedReport : AmendedReportRecord := {
+  minimumHeadings := report
+  relevantAnnexIV := relevantAmendedReportDetails
+  suppliedAnnexIV := relevantAmendedReportDetails
+  procedure := reportProcedure
+  developerProjectAndImpactInformationConsideredForOpinion := true
+  currentKnowledgeAndMethodsAccountedForInReport := true
+}
+
+#guard completeAmendedReport.safeguardsMet
+#guard !({ completeAmendedReport with
+  minimumHeadings := report.filter (· != ReportItem.nonTechnicalSummary) }).safeguardsMet
+#guard !({ completeAmendedReport with
+  suppliedAnnexIV := relevantAmendedReportDetails.filter
+    (· != AnnexIVReportDetail.likelyNoProjectEvolutionWithinReasonableEffort) }).safeguardsMet
+#guard !({ completeAmendedReport with
+  suppliedAnnexIV := relevantAmendedReportDetails.filter
+    (· != AnnexIVReportDetail.mainUncertainties) }).safeguardsMet
+#guard !({ completeAmendedReport with
+  suppliedAnnexIV := relevantAmendedReportDetails.filter
+    (· != AnnexIVReportDetail.emergencyPreparednessAndResponse) }).safeguardsMet
+#guard !({ completeAmendedReport with
+  suppliedAnnexIV := relevantAmendedReportDetails.filter
+    (· != AnnexIVReportDetail.reasonsIncludingEnvironmentalComparison) }).safeguardsMet
+#guard !({ completeAmendedReport with
+  suppliedAnnexIV := relevantAmendedReportDetails.filter
+    (· != AnnexIVReportDetail.transboundaryEffects) }).safeguardsMet
+#guard ({ completeAmendedReport with
+  relevantAnnexIV := [.referenceListForDescriptionsAndAssessments]
+  suppliedAnnexIV := [.referenceListForDescriptionsAndAssessments] }).safeguardsMet
+
+-- A report can contain all headings while failing a quality or procedure duty.
+#guard !({ completeAmendedReport with
+  developerProjectAndImpactInformationConsideredForOpinion := false }).safeguardsMet
+#guard !({ completeAmendedReport with
+  currentKnowledgeAndMethodsAccountedForInReport := false }).safeguardsMet
+#guard !({ completeAmendedReport with
+  procedure := { reportProcedure with preparedByCompetentExperts := false } }).safeguardsMet
+#guard !({ completeAmendedReport with
+  procedure := { reportProcedure with authorityHasAccessToSufficientExpertise := false } }).safeguardsMet
+#guard !({ completeAmendedReport with
+  procedure := { reportProcedure with supplementaryInformationSoughtWhenNecessary := false } }).safeguardsMet
+#guard !({ completeAmendedReport with supplementaryInformationRequested := true }).safeguardsMet
+#guard ({ completeAmendedReport with
+  supplementaryInformationRequested := true
+  requestConsistentWithAnnexIVAndDirectlyRelevantToConclusion := true }).safeguardsMet
+#guard !({ completeAmendedReport with externalRiskAssessmentReused := true }).safeguardsMet
+#guard ({ completeAmendedReport with
+  externalRiskAssessmentReused := true
+  reusedRiskInformationMeetsDirectiveRequirements := true }).safeguardsMet
+#guard ({ completeAmendedReport with
+  procedure := { reportProcedure with
+    developerRequestsScopingOpinion := false
+    scopingOpinionIssued := false }
+  developerProjectAndImpactInformationConsideredForOpinion := false
+  currentKnowledgeAndMethodsAccountedForInReport := false }).safeguardsMet
+
 end EuLaw.Environment.EIA
