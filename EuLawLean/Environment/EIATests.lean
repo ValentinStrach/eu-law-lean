@@ -753,4 +753,64 @@ private def originalElectricityExemption : ExceptionalExemption := {
 #guard legislativeWaiverReportComplete [1, 2] [2, 1]
 #guard !legislativeWaiverReportComplete [1, 2] [1]
 
+-- Arts. 1(2)(c) and 2(1), C-411/17 and C-201/02: distinguish later identification
+-- from uncertainty, and test the stage by which the assessment must be complete.
+#guard effectsAssessmentStage .yes .yes == .principalDecision
+#guard effectsAssessmentStage .yes .unknown == .principalDecision
+#guard effectsAssessmentStage .no .yes == .implementingDecision
+#guard effectsAssessmentStage .no .no == .unresolved
+#guard effectsAssessmentStage .unknown .yes == .unresolved
+#guard stagedAssessmentTimingMet .yes .yes true false == .yes
+#guard stagedAssessmentTimingMet .yes .yes false true == .no
+#guard stagedAssessmentTimingMet .no .yes false false == .no
+#guard stagedAssessmentTimingMet .no .yes false true == .yes
+#guard stagedAssessmentTimingMet .unknown .yes false true == .unknown
+
+-- C-411/17: identifiable work inextricably linked to the extension is included
+-- in the assessment of the whole project before the principal decision.
+private def identifiableLinkedWork : LinkedWorkAssessment := {
+  inextricablyLinkedToProject := .yes
+  natureIdentifiableAtPrincipalStage := .yes
+  effectsIdentifiableAtPrincipalStage := .yes
+}
+
+#guard identifiableLinkedWork.principalInclusionMet == .no
+#guard ({ identifiableLinkedWork with
+  assessedWithProjectBeforePrincipalDecision := true }).principalInclusionMet == .yes
+#guard ({ identifiableLinkedWork with
+  effectsIdentifiableAtPrincipalStage := .no }).principalInclusionMet == .yes
+#guard ({ identifiableLinkedWork with
+  effectsIdentifiableAtPrincipalStage := .unknown }).principalInclusionMet == .unknown
+#guard ({ identifiableLinkedWork with inextricablyLinkedToProject := .no }).principalInclusionMet == .yes
+
+-- Original Art. 1(3)-(4): the defence decision has distinct conditions from
+-- the exclusion of projects definitively adopted by a specific legislative act.
+#guard originalDefenceExclusionApplies true true true true
+#guard !originalDefenceExclusionApplies false true true true
+#guard !originalDefenceExclusionApplies true false true true
+#guard !originalDefenceExclusionApplies true true false true
+#guard !originalDefenceExclusionApplies true true true false
+
+private def originalDetailedLegislativeConsent : OriginalLegislativeConsent := {
+  specificLegislativeAct := true
+  actEntitlesDeveloperToProceed := true
+  relevantProjectDetailsConsideredAndDefinitivelyAdopted := true
+  directiveObjectivesAchievedThroughLegislativeProcess := true
+  wholeProjectInformationBeforeAdoption := originalMinimumReport
+}
+
+#guard originalDetailedLegislativeConsent.exclusionApplies
+#guard !({ originalDetailedLegislativeConsent with specificLegislativeAct := false }).exclusionApplies
+#guard !({ originalDetailedLegislativeConsent with actEntitlesDeveloperToProceed := false }).exclusionApplies
+#guard !({ originalDetailedLegislativeConsent with
+  relevantProjectDetailsConsideredAndDefinitivelyAdopted := false }).exclusionApplies
+#guard !({ originalDetailedLegislativeConsent with
+  furtherDecisionsNeededToEntitleDeveloperToProceed := true }).exclusionApplies
+#guard !({ originalDetailedLegislativeConsent with
+  directiveObjectivesAchievedThroughLegislativeProcess := false }).exclusionApplies
+#guard !({ originalDetailedLegislativeConsent with
+  wholeProjectInformationBeforeAdoption :=
+    originalMinimumReport.filter (· != OriginalReportItem.mainAlternativesStudiedAndReasons)
+  }).exclusionApplies
+
 end EuLaw.Environment.EIA
