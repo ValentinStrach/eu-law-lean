@@ -679,3 +679,5 @@ import EuLawLean.Procurement.Utilities
 import EuLawLean.Procurement.UtilitiesTests
 import EuLawLean.Procurement.UtilitiesRemedies
 import EuLawLean.Procurement.UtilitiesRemediesTests
+import EuLawLean.Climate.ClimateLaw
+import EuLawLean.Climate.ClimateLawTests
