@@ -869,6 +869,8 @@ import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
 import EuLawLean.Budget.FinancialRegulation
 import EuLawLean.Budget.FinancialRegulationTests
+import EuLawLean.Budget.MFF
+import EuLawLean.Budget.MFFTests
 import EuLawLean.Budget.OLAF
 import EuLawLean.Budget.OLAFTests
 import EuLawLean.Budget.OnTheSpotChecks
