@@ -335,3 +335,5 @@ import EuLawLean.Sanctions.AfricaB
 import EuLawLean.Sanctions.AfricaBTests
 import EuLawLean.Sanctions.RussiaRegimes
 import EuLawLean.Sanctions.RussiaRegimesTests
+import EuLawLean.Sanctions.Levant
+import EuLawLean.Sanctions.LevantTests
