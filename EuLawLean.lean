@@ -410,6 +410,8 @@ import EuLawLean.Procurement.CPV
 import EuLawLean.Procurement.CPVTests
 import EuLawLean.Procurement.Modification
 import EuLawLean.Procurement.InHouse
+import EuLawLean.Procurement.InternationalProcurement
+import EuLawLean.Procurement.InternationalProcurementTests
 import EuLawLean.Procurement.Tests
 import EuLawLean.Procurement.Remedies
 import EuLawLean.Procurement.RemediesTests
