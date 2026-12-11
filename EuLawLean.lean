@@ -320,6 +320,8 @@ import EuLawLean.Citizenship.PermanentResidence
 import EuLawLean.Citizenship.EqualTreatment
 import EuLawLean.Citizenship.Expulsion
 import EuLawLean.Citizenship.Tests
+import EuLawLean.CivilJustice.BrusselsIIb
+import EuLawLean.CivilJustice.BrusselsIIbTests
 import EuLawLean.CivilJustice.EnforcementOrder
 import EuLawLean.CivilJustice.EnforcementOrderTests
 import EuLawLean.CivilJustice.Insolvency
