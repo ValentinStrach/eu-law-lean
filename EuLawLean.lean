@@ -725,3 +725,5 @@ import EuLawLean.Procurement.UtilitiesRemedies
 import EuLawLean.Procurement.UtilitiesRemediesTests
 import EuLawLean.Climate.ClimateLaw
 import EuLawLean.Climate.ClimateLawTests
+import EuLawLean.Economy.BudgetaryFrameworks
+import EuLawLean.Economy.BudgetaryFrameworksTests
