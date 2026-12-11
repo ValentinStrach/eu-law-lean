@@ -811,7 +811,9 @@
     "207": [
      "EuLawLean/Nuclear/FoodWater.lean",
      "EuLawLean/Trade/AntiCoercion.lean",
-     "EuLawLean/Trade/ImportRules.lean"
+     "EuLawLean/Trade/ImportRules.lean",
+     "EuLawLean/Trade/TradeBarriers.lean",
+     "EuLawLean/Trade/TradeBarriersTests.lean"
     ],
     "215": [
      "EuLawLean/Culture/CulturalGoodsImport.lean",
@@ -1098,6 +1100,8 @@
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Trade/ImportRules.lean",
     "EuLawLean/Trade/SealProducts.lean",
+    "EuLawLean/Trade/TradeBarriers.lean",
+    "EuLawLean/Trade/TradeBarriersTests.lean",
     "EuLawLean/Transport/CoachBus.lean",
     "EuLawLean/Transport/CrossBorderTrafficOffences.lean",
     "EuLawLean/Transport/FuelEUMaritime.lean",
@@ -1410,13 +1414,13 @@
   }
  },
  "case_law": {
-  "distinct": 977,
+  "distinct": 980,
   "by_court": {
-   "Court of Justice": 961,
+   "Court of Justice": 964,
    "General Court": 14,
    "Civil Service Tribunal": 2
   },
-  "files": 528,
+  "files": 532,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1717,6 +1721,10 @@
    ],
    "C-47/01": [
     "EuLawLean/Environment/PCB.lean"
+   ],
+   "C-135/01": [
+    "EuLawLean/Agriculture/OrnamentalPlants.lean",
+    "EuLawLean/Agriculture/OrnamentalPlantsTests.lean"
    ],
    "C-177/01": [
     "EuLawLean/Environment/PCB.lean"
@@ -3240,6 +3248,9 @@
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
    ],
+   "C-513/15": [
+    "EuLawLean/Transport/Tractors.lean"
+   ],
    "C-518/15": [
     "EuLawLean/Social/WorkingTime.lean"
    ],
@@ -3758,6 +3769,9 @@
    ],
    "C-592/18": [
     "EuLawLean/Chemicals/Detergents.lean"
+   ],
+   "C-641/18": [
+    "EuLawLean/Transport/RecognisedOrganisations.lean"
    ],
    "C-682/18": [
     "EuLawLean/Copyright/InfoSoc.lean"
@@ -6761,6 +6775,12 @@
    "EuLawLean/Agriculture/OrganicTests.lean": [
     "C-240/23"
    ],
+   "EuLawLean/Agriculture/OrnamentalPlants.lean": [
+    "C-135/01"
+   ],
+   "EuLawLean/Agriculture/OrnamentalPlantsTests.lean": [
+    "C-135/01"
+   ],
    "EuLawLean/Agriculture/VegetableSeed.lean": [
     "C-59/11"
    ],
@@ -7364,6 +7384,9 @@
    "EuLawLean/Transport/RailPassengers.lean": [
     "C-509/11"
    ],
+   "EuLawLean/Transport/RecognisedOrganisations.lean": [
+    "C-641/18"
+   ],
    "EuLawLean/Transport/RoadCharging.lean": [
     "C-321/19"
    ],
@@ -7381,6 +7404,9 @@
    ],
    "EuLawLean/Transport/ShipSecurity.lean": [
     "C-45/07"
+   ],
+   "EuLawLean/Transport/Tractors.lean": [
+    "C-513/15"
    ],
    "EuLawLean/Transport/TrainDrivers.lean": [
     "C-796/19"
@@ -7524,6 +7550,10 @@
    "C-46/01": [
     "EuLawLean/Environment/PCB.lean",
     "EuLawLean/Environment/PCBTests.lean"
+   ],
+   "C-135/01": [
+    "EuLawLean/Agriculture/OrnamentalPlants.lean",
+    "EuLawLean/Agriculture/OrnamentalPlantsTests.lean"
    ],
    "C-363/01": [
     "EuLawLean/Aviation/GroundHandling.lean",
