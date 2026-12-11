@@ -613,6 +613,8 @@ import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
 import EuLawLean.Transport.CoachBus
 import EuLawLean.Transport.CoachBusTests
+import EuLawLean.Transport.DangerousGoods
+import EuLawLean.Transport.DangerousGoodsTests
 import EuLawLean.Transport.DrivingLicences
 import EuLawLean.Transport.DrivingLicencesTests
 import EuLawLean.Transport.MaritimeCabotage
