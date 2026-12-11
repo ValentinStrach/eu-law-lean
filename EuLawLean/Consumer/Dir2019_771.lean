@@ -65,7 +65,24 @@ open EuLaw.Time
 
 /-! ## Conformity (Arts. 5 to 8) -/
 
-/-- Facts on the goods relevant to conformity. Each field is `true` when the requirement is met. -/
+/-- Art. 7(5): one particular departure from an objective requirement of Art. 7(1) or (3).
+    Both findings concern this characteristic at the time the sales contract was concluded.
+    See [Art. 7](https://eur-lex.europa.eu/eli/dir/2019/771/2026-07-31/eng#art_7). -/
+structure ObjectiveDeviation where
+  characteristic : String
+  specificallyInformed : Bool
+  expresslyAndSeparatelyAccepted : Bool
+  deriving Repr, DecidableEq
+
+/-- Art. 7(5): the consumer received specific information and expressly and separately
+    accepted this deviation at the conclusion of the sales contract. -/
+def ObjectiveDeviation.accepted (d : ObjectiveDeviation) : Bool :=
+  d.specificallyInformed && d.expresslyAndSeparatelyAccepted
+
+/-- Facts on the goods relevant to conformity. Record each particular deviation to be assessed
+    under Art. 7(5) in `deviations`. The objective requirement flags describe the remaining
+    characteristics. For example, an agreed scratch goes in the list and missing instructions
+    can be recorded by setting `expectedAccessories` to false. -/
 structure ConformityFacts where
   /-- Art. 6(a): description, type, quantity, quality, functionality, compatibility,
       interoperability and other features required by the contract. -/
@@ -89,12 +106,12 @@ structure ConformityFacts where
   /-- Art. 7(3): goods with digital elements receive the updates needed to stay in
       conformity. -/
   necessaryUpdates : Bool := true
-  /-- Art. 7(5): the consumer was specifically informed of a deviation from the objective
-      requirements and expressly and separately accepted it. -/
-  deviationAccepted : Bool := false
-  /-- Art. 7(4): the only defect results from an update the consumer failed to install in a
-      reasonable time, after being informed of it and its consequences, with adequate
-      instructions. -/
+  /-- Art. 7(5): a separate record for each particular deviation, including deviations
+      within the same objective requirement. -/
+  deviations : List ObjectiveDeviation := []
+  /-- Art. 7(4): any remaining lack of conformity is solely due to the consumer's failure
+      to install an update in a reasonable time, after being informed of the update and the
+      consequences, with adequate instructions. -/
   onlyUninstalledUpdate : Bool := false
   /-- Art. 8: incorrect installation by the seller, or by the consumer because of shortcomings
       in the instructions. -/
@@ -105,12 +122,14 @@ structure ConformityFacts where
 def ConformityFacts.subjective (f : ConformityFacts) : Bool :=
   f.contractFeatures && f.particularPurpose && f.contractAccessories && f.contractUpdates
 
-/-- Art. 7(1) and (3): objective requirements met, or the deviation accepted under Art. 7(5),
-    or the defect due only to an update not installed (Art. 7(4)). -/
+/-- Art. 7(1), (3) to (5): each listed deviation needs its own acceptance. The remaining
+    characteristics must meet the objective requirements, subject to the exclusion for a
+    defect caused solely by the failure to install an update under Art. 7(4). -/
 def ConformityFacts.objective (f : ConformityFacts) : Bool :=
-  f.deviationAccepted || f.onlyUninstalledUpdate ||
-    (f.normalPurpose && f.sample && f.expectedAccessories && f.normalQualities &&
-      f.necessaryUpdates)
+  f.deviations.all ObjectiveDeviation.accepted &&
+    (f.onlyUninstalledUpdate ||
+      (f.normalPurpose && f.sample && f.expectedAccessories && f.normalQualities &&
+        f.necessaryUpdates))
 
 /-- Art. 5: the goods conform, Art. 8 counting incorrect installation as lack of conformity. -/
 def ConformityFacts.conforms (f : ConformityFacts) : Bool :=
@@ -122,12 +141,12 @@ theorem subjective_breach_not_cured (f : ConformityFacts) (h : f.subjective = fa
     f.conforms = false := by
   simp [ConformityFacts.conforms, h]
 
-/-- Art. 7(5): a deviation accepted expressly and separately is not a lack of conformity under
-    Art. 7(1) or (3). -/
-theorem accepted_deviation (f : ConformityFacts) (hs : f.subjective = true)
-    (ha : f.deviationAccepted = true) (hi : f.incorrectInstallation = false) :
-    f.conforms = true := by
-  simp [ConformityFacts.conforms, ConformityFacts.objective, hs, ha, hi]
+/-- Art. 7(5): adding a properly disclosed and accepted deviation leaves the assessment
+    of every other characteristic in place, including another deviation of the same kind. -/
+theorem accepted_deviation (f : ConformityFacts) (d : ObjectiveDeviation)
+    (ha : d.accepted = true) :
+    ({ f with deviations := d :: f.deviations }).conforms = f.conforms := by
+  simp [ConformityFacts.conforms, ConformityFacts.subjective, ConformityFacts.objective, ha]
 
 /-- Art. 8: incorrect installation attributable to the seller is a lack of conformity. -/
 theorem installation_is_nonconformity (f : ConformityFacts) (h : f.incorrectInstallation = true) :

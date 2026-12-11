@@ -146,9 +146,22 @@ def tv : Contract := { phone with digital := .continuous 48 }
 #guard mustInformOfChoice phone
 #guard !mustInformOfChoice oldPhone
 
--- Conformity: an accepted deviation (Art. 7(5)) cures an objective defect, not a contractual one.
-#guard ({ normalQualities := false, deviationAccepted := true } : ConformityFacts).conforms
-#guard !({ contractFeatures := false, deviationAccepted := true } : ConformityFacts).conforms
+/-- Art. 7(1)(d), (5): at the sale of a display dishwasher, the consumer was specifically
+    informed of a scratch and expressly and separately accepted that scratch. -/
+private def scratchedPanel : ObjectiveDeviation := ⟨"scratched front panel", true, true⟩
+
+#guard ({ deviations := [scratchedPanel] } : ConformityFacts).conforms
+-- Art. 7(1)(c), (5): the installation instructions reasonably expected with this appliance
+-- are also missing. Accepting the scratch leaves this separate defect outstanding.
+#guard !({ deviations := [scratchedPanel], expectedAccessories := false } : ConformityFacts).conforms
+-- Art. 7(1)(d), (5): a second cosmetic defect in the same category was disclosed but the
+-- buyer did not expressly and separately accept it.
+#guard !({ deviations := [scratchedPanel, ⟨"chipped door finish", true, false⟩] } :
+  ConformityFacts).conforms
+-- Art. 7(5): assent without specific information about the particular deviation is insufficient.
+#guard !({ deviations := [{ scratchedPanel with specificallyInformed := false }] } :
+  ConformityFacts).conforms
+#guard !({ contractFeatures := false, deviations := [scratchedPanel] } : ConformityFacts).conforms
 #guard !({ incorrectInstallation := true } : ConformityFacts).conforms
 
 /-! ## Digital Content Directive (EU) 2019/770 -/
