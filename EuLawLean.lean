@@ -759,6 +759,8 @@ import EuLawLean.Migration.TemporaryProtection
 import EuLawLean.Migration.TemporaryProtectionTests
 import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
+import EuLawLean.Migration.IntraCorporateTransfer
+import EuLawLean.Migration.IntraCorporateTransferTests
 import EuLawLean.Social.FreeMovementWorkers
 import EuLawLean.Social.FreeMovementWorkersTests
 import EuLawLean.CivilJustice.RomeII
