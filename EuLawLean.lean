@@ -121,6 +121,8 @@ import EuLawLean.Institutions.ComitologyTests
 import EuLawLean.Chemicals.Registration
 import EuLawLean.Chemicals.Articles
 import EuLawLean.Chemicals.Authorisation
+import EuLawLean.Chemicals.Biocides
+import EuLawLean.Chemicals.BiocidesTests
 import EuLawLean.Chemicals.Restrictions
 import EuLawLean.Chemicals.Tests
 import EuLawLean.Competition.Antitrust
