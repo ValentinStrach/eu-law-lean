@@ -553,6 +553,8 @@ import EuLawLean.Social.EqualTreatmentSocialSecurity
 import EuLawLean.Social.EqualTreatmentSocialSecurityTests
 import EuLawLean.Social.GenderEquality
 import EuLawLean.Social.GenderEqualityTests
+import EuLawLean.Social.InformationConsultation
+import EuLawLean.Social.InformationConsultationTests
 import EuLawLean.Migration.FamilyReunification
 import EuLawLean.Migration.FamilyReunificationTests
 import EuLawLean.Migration.Return
