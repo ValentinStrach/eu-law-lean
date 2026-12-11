@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 6 formalised (core provisions), 2 partial (a few articles), 107 to do (formalised in Lean: 7.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 7 formalised (core provisions), 2 partial (a few articles), 106 to do (formalised in Lean: 7.8 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -23,11 +23,11 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.10 Freedom of movement for workers
 
-12 acts, 11 to do.
+12 acts, 10 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
-| [31962L0302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31962L0302) | Dir 62/302 | C | EAEC Council: Directive on freedom to take skilled employment in the field of nuclear energy | 05 | 0/1 | to do; claimed by @ValentinStrach ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/2)) |
+| [31962L0302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31962L0302) | Dir 62/302 | C | EAEC Council: Directive on freedom to take skilled employment in the field of nuclear energy | 05 | 0/1 | formalised (core provisions): skilled employment in nuclear energy: definition, Annex list of jobs, authorisation without nationality conditions |
 | [31977L0486](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977L0486) | Dir 77/486 | C | on the education of the children of migrant workers | 05, 16 | 2/0 | to do |
 | [32004L0038](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0038) | Dir 2004/38 | EP+C | on the right of citizens of the Union and their family members to move and reside freely within the... | 05, 19, 20 | 77/440 | formalised (core provisions): family members (Arts. 2, 3, 7(4)), residence Arts. 6 and 7, retention of worker status Art. 7(3), documents Arts. 8 to 11, divorce Art. 13, permanent residence and continuity Arts. 16, 17, 20, 21, equal treatment Art. 24, expulsion Arts. 27 to 32 |
 | [32005L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0036) | Dir 2005/36 | EP+C | on the recognition of professional qualifications | 05, 06 | 55/155 | to do |

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 4 formalised (core provisions), 1 partial (a few articles), 174 to do (formalised in Lean: 2.8 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 5 formalised (core provisions), 1 partial (a few articles), 173 to do (formalised in Lean: 3.4 %). Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -65,7 +65,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.40 Provisions governing the institutions
 
-51 acts, 50 to do.
+51 acts, 49 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -86,7 +86,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32008R1103](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1103) | Reg 1103/2008 | EP+C | adapting a number of instruments subject to the procedure laid down in Article 251 of the Treaty to... | 01 | 0/2 | to do |
 | [32008R1137](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1137) | Reg 1137/2008 | EP+C | adapting a number of instruments subject to the procedure laid down in Article 251 of the Treaty to... | 01 | 0/24 | to do |
 | [32008R1339](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1339) | Reg 1339/2008 | EP+C | establishing a European Training Foundation (recast) | 01, 11, 16 | 0/1 | to do |
-| [32009L0071](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0071) | Dir 2009/71 | C | establishing a Community framework for the nuclear safety of nuclear installations | 01, 15 | 16/1 | to do; claimed by @ValentinStrach ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/2)) |
+| [32009L0071](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0071) | Dir 2009/71 | C | establishing a Community framework for the nuclear safety of nuclear installations | 01, 15 | 16/1 | formalised (core provisions): Nuclear Safety Directive as amended by 2014/87: scope, accidents and incidents, national framework, regulator independence and tasks, non-delegable licence holder responsibility, emergency arrangements, transparency, safety objective, defence in depth, periodic safety reviews, self-assessments and peer reviews, reports, transposition and waiver |
 | [32009R0219](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0219) | Reg 219/2009 | EP+C | adapting a number of instruments subject to the procedure referred to in Article 251 of the Treaty to... | 01 | 5/6 | to do |
 | [32009R1295](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1295) | Reg 1295/2009 | C | adjusting with effect from 1 July 2009 the rate of contribution to the pension scheme of officials and... | 01 | 0/0 | to do |
 | [32009R1296](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1296) | Reg 1296/2009 | C | adjusting with effect from 1 July 2009 the remuneration and pensions of officials and other servants of... | 01 | 5/28 | to do |

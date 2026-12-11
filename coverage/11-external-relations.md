@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 2 formalised (core provisions), 1 partial (a few articles), 289 to do (formalised in Lean: 1.0 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 3 formalised (core provisions), 1 partial (a few articles), 288 to do (formalised in Lean: 1.4 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -161,7 +161,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 11.60 Commercial policy
 
-159 acts, 156 to do.
+159 acts, 155 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -191,7 +191,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31988R4281](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R4281) | Reg 4281/88 | C | concerning the safeguard measure laid down in Article 2 of Decision No 5/88 of the EEC-Sweden Joint... | 11 | 0/0 | to do |
 | [31988R4282](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R4282) | Reg 4282/88 | C | concerning the safeguard measure laid down in Article 2 of Decision No 5/88 of the EEC-Switzerland Joint... | 11 | 0/0 | to do |
 | [31989R0451](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R0451) | Reg 451/89 | C | concerning the procedure to be applied to certain agricultural products originating in various... | 11 | 15/1 | to do |
-| [31989R2219](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2219) | Reg 2219/89 | C | on the special conditions for exporting foodstuffs and feedingstuffs following a nuclear accident or any... | 11, 15 | 0/0 | to do; claimed by @ValentinStrach ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/2)) |
+| [31989R2219](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2219) | Reg 2219/89 | C | on the special conditions for exporting foodstuffs and feedingstuffs following a nuclear accident or any... | 11, 15 | 0/0 | formalised (core provisions): export ban on food and feed above the maximum permitted levels, read with Reg 2016/52; definition of feedingstuffs; entry into force |
 | [31990R1434](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R1434) | Reg 1434/90 | C | implementing certain provisions of the Agreement between the European Economic Community and the European... | 11 | 1/0 | to do |
 | [31990R3704](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3704) | Reg 3704/90 | C | extending the arrangements applicable to trade with Malta beyond the expiry date of the first stage of the... | 11 | 0/0 | to do |
 | [31991R1134](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R1134) | Reg 1134/91 | C | on the tariff arrangements applicable to imports into the Community of products originating in the... | 11 | 5/0 | to do |

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 5 formalised (core provisions), 5 partial (a few articles), 174 to do (formalised in Lean: 5.4 %). Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 6 formalised (core provisions), 5 partial (a few articles), 173 to do (formalised in Lean: 6.0 %). Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
 
@@ -81,7 +81,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.30 Internal market: approximation of laws
 
-121 acts, 116 to do.
+121 acts, 115 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Status |
 |---|---|---|---|---|---:|---|
@@ -107,7 +107,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31998L0070](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0070) | Dir 98/70 | EP+C | relating to the quality of petrol and diesel fuels and amending Council Directive 93/12/EEC | 13, 15 | 26/16 | to do |
 | [31998L0071](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0071) | Dir 98/71 | EP+C | on the legal protection of designs | 13, 17 | 5/46 | to do |
 | [31999L0002](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0002) | Dir 1999/2 | EP+C | on the approximation of the laws of the Member States concerning foods and food ingredients treated with... | 13 | 3/0 | to do |
-| [31999L0003](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0003) | Dir 1999/3 | EP+C | on the establishment of a Community list of foods and food ingredients treated with ionising radiation | 13 | 1/0 | to do; claimed by @ValentinStrach ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/2)) |
+| [31999L0003](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0003) | Dir 1999/3 | EP+C | on the establishment of a Community list of foods and food ingredients treated with ionising radiation | 13 | 1/0 | formalised (core provisions): Community list of foods treated with ionising radiation (dried herbs, spices and vegetable seasonings up to 10 kGy), free movement, dates |
 | [31999L0004](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0004) | Dir 1999/4 | EP+C | relating to coffee extracts and chicory extracts | 13 | 1/3 | to do |
 | [32000L0014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0014) | Dir 2000/14 | EP+C | on the approximation of the laws of the Member States relating to the noise emission in the environment by... | 13, 15 | 9/1 | to do |
 | [32000L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0036) | Dir 2000/36 | EP+C | relating to cocoa and chocolate products intended for human consumption | 13 | 2/10 | to do |
