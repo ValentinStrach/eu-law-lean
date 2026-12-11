@@ -30,6 +30,30 @@
       "by": "@fchihe",
       "since": "2026-12-11",
       "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/10"
+    },
+    {
+      "target": "32021R0782",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/14"
+    },
+    {
+      "target": "32011R0181",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/14"
+    },
+    {
+      "target": "32010R1177",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/14"
+    },
+    {
+      "target": "32019L1158",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/14"
     }
   ]
 }
