@@ -4097,6 +4097,48 @@
     ],
     "version": "02008R0593-20080724"
   },
+  "32009L0038": {
+    "version": "02009L0038-20151009",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "7",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "13",
+      "14"
+    ],
+    "note": "Status partial: Arts. 8 to 12 (confidentiality, cooperation, protection of representatives, enforcement, links with national bodies) are not modelled; Arts. 4(4) and 6(2) are Boolean inputs. Directive 2025/2450 read on CELLAR and modelled as a regime; not yet consolidated."
+  },
   "32005L0036": {
     "articles": [
       "1",
