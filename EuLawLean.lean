@@ -273,6 +273,8 @@ import EuLawLean.CivilJustice.Jurisdiction
 import EuLawLean.CivilJustice.LisPendens
 import EuLawLean.CivilJustice.Maintenance
 import EuLawLean.CivilJustice.MaintenanceTests
+import EuLawLean.CivilJustice.Mediation
+import EuLawLean.CivilJustice.MediationTests
 import EuLawLean.CivilJustice.OrderForPayment
 import EuLawLean.CivilJustice.OrderForPaymentTests
 import EuLawLean.CivilJustice.Theorems
