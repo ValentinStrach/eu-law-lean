@@ -108,6 +108,8 @@ import EuLawLean.InternalMarket.LawyersServices
 import EuLawLean.InternalMarket.LawyersServicesTests
 import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
+import EuLawLean.InternalMarket.Standardisation
+import EuLawLean.InternalMarket.StandardisationTests
 import EuLawLean.InternalMarket.TechnicalRegulations
 import EuLawLean.InternalMarket.TechnicalRegulationsTests
 import EuLawLean.Institutions.Population2026
