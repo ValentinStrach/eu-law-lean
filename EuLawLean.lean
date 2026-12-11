@@ -479,6 +479,8 @@ import EuLawLean.Programmes.EDFFinancial
 import EuLawLean.Programmes.EDFFinancialTests
 import EuLawLean.Digital.PoliticalAdvertising
 import EuLawLean.Digital.PoliticalAdvertisingTests
+import EuLawLean.Digital.RadioEquipment
+import EuLawLean.Digital.RadioEquipmentTests
 import EuLawLean.Copyright.CollectiveManagement
 import EuLawLean.Copyright.CollectiveManagementTests
 import EuLawLean.Copyright.Databases
