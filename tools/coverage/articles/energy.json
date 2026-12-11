@@ -71,44 +71,6 @@
     ],
     "note": "partly spent: no longer applies to radioactive waste from 1 January 1994 (Art. 11(2))"
   },
-  "31994L0022": {
-    "version": "01994L0022-20181224",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "7",
-      "10",
-      "11",
-      "13",
-      "14",
-      "15"
-    ],
-    "partly": [
-      "1",
-      "4",
-      "5",
-      "6",
-      "8"
-    ],
-    "note": "Arts. 4 to 6 take the factual assessments (justified area, necessary duration, extent of justification) as inputs."
-  },
   "31994L0063": {
     "version": "01994L0063-20190726",
     "articles": [
@@ -1821,5 +1783,43 @@
       "10a"
     ],
     "note": "Arts. 7a to 7e and the Annexes after Annex III deleted by Directive 2023/2413; Art. 14 deleted by Directive 2009/30; Annex II FAME maximum 10 % since 2023/2413."
+  },
+  "31994L0022": {
+    "version": "01994L0022-20181224",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "7",
+      "10",
+      "11",
+      "13",
+      "14",
+      "15"
+    ],
+    "partly": [
+      "1",
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "note": "Arts. 4 to 6 take the factual assessments (justified area, necessary duration, extent of justification) as inputs."
   }
 }

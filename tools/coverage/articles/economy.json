@@ -97,50 +97,6 @@
     ],
     "version": "01996R2271-20180807"
   },
-  "31997L0009": {
-    "version": "31997L0009",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18"
-    ],
-    "covered": [
-      "3",
-      "4",
-      "6",
-      "8",
-      "9",
-      "12",
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "partly": [
-      "1",
-      "2",
-      "5",
-      "7",
-      "10",
-      "11"
-    ],
-    "note": "No amending act recorded by CELLAR; original text used. ECU amounts converted one to one (Reg 1103/97 Art. 2(1)). Case law: C-671/13 points 2 and 3, C-688/15 point 2."
-  },
   "31997R1103": {
     "version": "01997R1103-20010101",
     "articles": [
@@ -3356,6 +3312,50 @@
       "59"
     ],
     "note": "Critical and significant are exclusive under Art. 24(1); the Art. 20(1) total value and the Art. 24(1)(a) six-month Union average are separate inputs. Qualitative criteria are Boolean inputs. Art. 51(5) second subparagraph read as withdrawing the transitional allowance from relocated administrators; cut-off taken from the consolidated text (31 December 2023); the Art. 54(7) extension was not checked. Application of 2025/914 from 1 January 2026 inferred from the consolidation date. Art. 17(2) still refers to the deleted Art. 26 (doubt)."
+  },
+  "31997L0009": {
+    "version": "31997L0009",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "9",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "5",
+      "7",
+      "10",
+      "11"
+    ],
+    "note": "No amending act recorded by CELLAR; original text used. ECU amounts converted one to one (Reg 1103/97 Art. 2(1)). Case law: C-671/13 points 2 and 3, C-688/15 point 2."
   },
   "32017R1129": {
     "version": "02017R1129-20260605",

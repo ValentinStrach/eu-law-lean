@@ -239,46 +239,6 @@
       "11"
     ]
   },
-  "32008L0068": {
-    "version": "02008L0068-20260512",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "8a",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "7",
-      "8a",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14"
-    ],
-    "partly": [
-      "3",
-      "4",
-      "5",
-      "6",
-      "8",
-      "9"
-    ],
-    "note": "consolidated 02008L0068-20260512; Delegated Directive 2026/2154 (in force 27.12.2026, 2027 editions of ADR/RID/ADN) read and modelled as the referenced edition; ADR/RID/ADN compliance is a Boolean input; Annex derogation lists sampled"
-  },
   "32008R1008": {
     "version": "02008R1008-20201218",
     "articles": [
@@ -499,38 +459,6 @@
     ],
     "note": "Version 01986R4055-19901217 (with Reg 3573/90). Every transitional date is spent."
   },
-  "31992L0106": {
-    "version": "01992L0106-20130701",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
-    "covered": [
-      "2",
-      "4",
-      "7",
-      "8",
-      "9"
-    ],
-    "partly": [
-      "1",
-      "3",
-      "5",
-      "6",
-      "10"
-    ],
-    "note": "Version 01992L0106-20130701; the 100 km condition of Art. 1 is read as applying to every non-road mode (the maritime-only reading is modelled as an alternative)"
-  },
   "32009R1071": {
     "version": "02009R1071-20220221",
     "articles": [
@@ -663,48 +591,6 @@
       "12"
     ],
     "note": "consolidated 01999L0062-20251224; Directive 2026/2610 (in force 17.12.2026) read and modelled only for the Art. 7ga(1) low-emission caps and Art. 8(3); Annex IIIc class 1 cells merged in the source and not encoded; Annex I top band read as inclusive"
-  },
-  "32005L0035": {
-    "version": "02005L0035-20250105",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "6",
-      "7",
-      "8",
-      "8d",
-      "9",
-      "10",
-      "10a",
-      "10b",
-      "10c",
-      "10d",
-      "12a",
-      "13",
-      "16",
-      "17",
-      "18"
-    ],
-    "covered": [
-      "3",
-      "16",
-      "17"
-    ],
-    "partly": [
-      "2",
-      "4",
-      "6",
-      "7",
-      "8",
-      "8d",
-      "9",
-      "10",
-      "10a",
-      "12a"
-    ],
-    "note": "Consolidated version 02005L0035-20250105 includes Directive 2024/3101 (in force 5 January 2025, transposition by 6 July 2027), which deleted Arts. 5, 5a, 5b, 8a to 8c, 11, 12, 14 and 15; the Art. 4(1) exceptions are modelled with Marpol conditions as findings"
   },
   "32012L0034": {
     "version": "02012L0034-20190101",
@@ -918,6 +804,46 @@
     ],
     "note": "Montreal limits are parameters; the 2026/2202 amendments (from 23.10.2027) are modelled as a second wording"
   },
+  "32008L0068": {
+    "version": "02008L0068-20260512",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "7",
+      "8a",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "note": "consolidated 02008L0068-20260512; Delegated Directive 2026/2154 (in force 27.12.2026, 2027 editions of ADR/RID/ADN) read and modelled as the referenced edition; ADR/RID/ADN compliance is a Boolean input; Annex derogation lists sampled"
+  },
   "31999L0037": {
     "version": "01999L0037-20220324",
     "articles": [
@@ -949,5 +875,79 @@
       "9"
     ],
     "note": "Annex I codes are a sample of 33; Art. 5(1), 5(3) and 3a(2) options are Boolean inputs; Art. 5(2) month periods under Reg 1182/71"
+  },
+  "31992L0106": {
+    "version": "01992L0106-20130701",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "2",
+      "4",
+      "7",
+      "8",
+      "9"
+    ],
+    "partly": [
+      "1",
+      "3",
+      "5",
+      "6",
+      "10"
+    ],
+    "note": "Version 01992L0106-20130701; the 100 km condition of Art. 1 is read as applying to every non-road mode (the maritime-only reading is modelled as an alternative)"
+  },
+  "32005L0035": {
+    "version": "02005L0035-20250105",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "8d",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "10c",
+      "10d",
+      "12a",
+      "13",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "3",
+      "16",
+      "17"
+    ],
+    "partly": [
+      "2",
+      "4",
+      "6",
+      "7",
+      "8",
+      "8d",
+      "9",
+      "10",
+      "10a",
+      "12a"
+    ],
+    "note": "Consolidated version 02005L0035-20250105 includes Directive 2024/3101 (in force 5 January 2025, transposition by 6 July 2027), which deleted Arts. 5, 5a, 5b, 8a to 8c, 11, 12, 14 and 15; the Art. 4(1) exceptions are modelled with Marpol conditions as findings"
   }
 }

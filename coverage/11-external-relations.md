@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 3 formalised, 1 partial (a few articles), 288 to do (formalised in Lean: 1.4 %). Articles: 13 of 113 covered (11.5 %), 12 partly, in the 4 of 4 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 3 formalised, 2 partial (a few articles), 287 to do (formalised in Lean: 1.7 %). Articles: 23 of 140 covered (16.4 %), 24 partly, in the 5 of 5 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -161,7 +161,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 11.60 Commercial policy
 
-159 acts, 155 to do.
+159 acts, 154 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -306,7 +306,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014R0912](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0912) | Reg 912/2014 | EP+C | establishing a framework for managing financial responsibility linked to investor-to-state dispute... | 11 | 1/2 |  | to do |
 | [32015R0476](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0476) | Reg 2015/476 | EP+C | on the measures that the Union may take following a report adopted by the WTO Dispute Settlement Body... | 11 | 1/8 |  | to do |
 | [32015R0477](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0477) | Reg 2015/477 | EP+C | on measures that the Union may take in relation to the combined effect of anti-dumping or anti-subsidy... | 11 | 4/3 |  | to do |
-| [32015R0478](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0478) | Reg 2015/478 | EP+C | on common rules for imports (codification) | 11 | 25/16 |  | to do |
+| [32015R0478](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0478) | Reg 2015/478 | EP+C | on common rules for imports (codification) | 11 | 25/16 | 10/27, 12 partly | partial: Common rules for imports (safeguard regulation), Regulation (EU) 2015/478 (codification, never amended): scope and free importation with the Art. 24(2) national grounds and C-399/22 (Arts. 1, 24), Committee on Safeguards and written procedure thresholds (Art. 3), investigation time limits with Reg 1182/71: initiation within 1 month, decision within 9 months extendable by 2, termination, hearings, access to the file, confidentiality (Arts. 4 to 6, 8), provisional measures of at most 200 days as duty increases with refund (Art. 7), surveillance validity, documents within 5 working days with 3 working days deemed receipt, 5 % tolerance, regional surveillance, use only while liberalised and within the validity period, monthly reporting (Arts. 10 to 14), investigation before definitive measures (Art. 4(1)), safeguard conditions with the WTO test, quota floor, proportional allocation, goods en route, 5-working-day decisions (Arts. 15, 16), developing country 3 % and 9 % exemption (Art. 18), duration of 4 years including provisional measures, extension conditions, progressive liberalisation and the 8-year cap with proofs (Art. 19), mid-point review (Art. 20(1)), re-application gap of the previous duration and at least 2 years with the 180-day exception, with proofs (Art. 21), agricultural carve-outs (Art. 25), repeal and entry into force (Arts. 26, 27); not modelled: Art. 2 (information by Member States), Art. 9 injury factors (inputs), Annex I forms (Art. 11(2), (8) to (10)), regional measures (Art. 17), Art. 22 beyond its procedure, Art. 23 (annual report). |
 | [32015R0479](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0479) | Reg 2015/479 | EP+C | on common rules for exports (codification) | 11 | 8/2 |  | to do |
 | [32015R0755](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0755) | Reg 2015/755 | EP+C | on common rules for imports from certain third countries (recast) | 11 | 123/2 |  | to do |
 | [32015R0936](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0936) | Reg 2015/936 | EP+C | on common rules for imports of textile products from certain third countries not covered by bilateral... | 11 | 0/0 |  | to do |

@@ -56,18 +56,18 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 | Treaty | Articles cited | Numbered articles | Share | Files |
 |---|---:|---:|---:|---:|
 | TEU | 12 | 55 | 21.8 % | 17 |
-| TFEU | 72 | 358 | 20.1 % | 84 |
-| Charter | 15 | 54 | 27.8 % | 18 |
+| TFEU | 72 | 358 | 20.1 % | 87 |
+| Charter | 15 | 54 | 27.8 % | 19 |
 | Euratom | 7 | 136 | 5.1 % | 4 |
-| Protocols (counted per protocol) | 5 | 37 | 13.5 % | 13 |
+| Protocols (counted per protocol) | 5 | 37 | 13.5 % | 19 |
 
 Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55; TFEU: Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358; Charter: Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54; Euratom: Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136; Protocols: Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol.
 
 - **TEU** (article: number of files): 2 (1), 4 (1), 6 (2), 7 (1), 13 (3), 16 (9), 21 (1), 31 (1), 42 (1), 43 (1), 44 (1), 48 (1).
-- **TFEU** (article: number of files): 4 (1), 7 (1), 15 (2), 19 (1), 20 (4), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 36 (2), 43 (1), 45 (4), 46 (1), 48 (1), 49 (3), 50 (1), 51 (2), 52 (2), 53 (1), 54 (1), 55 (1), 56 (5), 57 (1), 62 (1), 63 (2), 64 (2), 65 (2), 66 (2), 79 (2), 86 (1), 93 (2), 101 (11), 102 (9), 107 (4), 108 (4), 110 (1), 114 (1), 115 (1), 118 (1), 121 (1), 122 (2), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (3), 191 (1), 192 (1), 193 (1), 207 (1), 215 (7), 218 (2), 223 (1), 228 (1), 238 (6), 239 (1), 258 (1), 263 (4), 267 (1), 290 (1), 291 (2), 297 (3), 325 (2), 331 (1), 346 (2), 349 (9), 352 (4), 354 (2), 355 (1).
-- **Charter** (article: number of files): 1 (1), 7 (5), 8 (1), 11 (2), 20 (1), 21 (4), 23 (1), 24 (1), 27 (1), 39 (1), 42 (1), 46 (1), 47 (5), 49 (1), 52 (1).
+- **TFEU** (article: number of files): 4 (1), 7 (1), 15 (2), 19 (1), 20 (4), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 36 (2), 43 (1), 45 (4), 46 (1), 48 (1), 49 (3), 50 (1), 51 (2), 52 (2), 53 (1), 54 (1), 55 (1), 56 (5), 57 (1), 62 (1), 63 (2), 64 (2), 65 (2), 66 (2), 79 (2), 86 (1), 93 (2), 101 (11), 102 (9), 107 (4), 108 (4), 110 (1), 114 (2), 115 (1), 118 (1), 121 (1), 122 (2), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (3), 191 (1), 192 (1), 193 (1), 207 (2), 215 (7), 218 (2), 223 (1), 228 (1), 238 (6), 239 (1), 258 (1), 263 (5), 267 (1), 290 (1), 291 (2), 297 (3), 325 (2), 331 (1), 346 (2), 349 (9), 352 (4), 354 (2), 355 (1).
+- **Charter** (article: number of files): 1 (1), 7 (6), 8 (1), 11 (2), 20 (1), 21 (4), 23 (1), 24 (2), 27 (1), 39 (1), 42 (1), 46 (1), 47 (5), 49 (1), 52 (2).
 - **Euratom** (article: number of files): 7 (1), 18 (1), 41 (1), 42 (2), 43 (1), 96 (1), 197 (1).
-- **Protocols** (article: number of files): No 9 (1), No 12 (2), No 12, Art. 1 (1), No 21 (7), No 21, Art. 3 (1), No 21, Art. 4 (1), No 22 (7), No 36 (2), No 36, Art. 3 (1).
+- **Protocols** (article: number of files): No 9 (1), No 12 (4), No 12, Art. 1 (1), No 21 (10), No 21, Art. 3 (1), No 21, Art. 4 (1), No 22 (10), No 36 (2), No 36, Art. 3 (1).
 
 <details><summary>Files citing each article</summary>
 
@@ -120,7 +120,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 107: `Competition/AidEnabling.lean`, `Competition/StateAidDeMinimis.lean`, `Competition/StateAidProcedure.lean`, `Procurement/Award.lean`
 - TFEU 108: `Competition/AidEnabling.lean`, `Competition/StateAidDeMinimis.lean`, `Competition/StateAidProcedure.lean`, `Transport/PublicServiceContracts.lean`
 - TFEU 110: `Regional/CanaryIslands.lean`
-- TFEU 114: `Banking/ESMA.lean`
+- TFEU 114: `Banking/ESMA.lean`, `InternalMarket/Fertilisers.lean`
 - TFEU 115: `Tax/DirectTax.lean`
 - TFEU 118: `IP/PlantVariety.lean`
 - TFEU 121: `Economy/FiscalRules.lean`
@@ -135,7 +135,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 191: `Institutions/Aarhus.lean`
 - TFEU 192: `Institutions/Aarhus.lean`
 - TFEU 193: `Environment/Species.lean`
-- TFEU 207: `Nuclear/FoodWater.lean`
+- TFEU 207: `Nuclear/FoodWater.lean`, `Trade/ImportRules.lean`
 - TFEU 215: `Finance/AIFMD.lean`, `Sanctions/AfricaA.lean`, `Sanctions/AfricaB.lean`, `Sanctions/Americas.lean`, `Sanctions/EuropeAsia.lean`, `Sanctions/IranYemenLibya.lean`, `Sanctions/RussiaRegimes.lean`
 - TFEU 218: `GDPR/EUDPR.lean`, `Security/Europol.lean`
 - TFEU 223: `Citizenship/EPElections.lean`
@@ -143,7 +143,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 238: `Economy/EuroSurveillance.lean`, `Institutions/Comitology.lean`, `Institutions/ComitologyTests.lean`, `Institutions/Tests.lean`, `Institutions/Theorems.lean`, `Institutions/Voting.lean`
 - TFEU 239: `Institutions/Voting.lean`
 - TFEU 258: `Procurement/Concessions.lean`
-- TFEU 263: `Banking/EBA.lean`, `Energy/ACER.lean`, `Institutions/Aarhus.lean`, `Institutions/AccessToDocuments.lean`
+- TFEU 263: `Banking/EBA.lean`, `Energy/ACER.lean`, `Institutions/Aarhus.lean`, `Institutions/AccessToDocuments.lean`, `Trade/SealProducts.lean`
 - TFEU 267: `Banking/EBA.lean`
 - TFEU 290: `Banking/EBA.lean`
 - TFEU 291: `Banking/EBA.lean`, `Institutions/Comitology.lean`
@@ -156,20 +156,20 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 354: `Institutions/Tests.lean`, `Institutions/Voting.lean`
 - TFEU 355: `Regional/CanaryIslands.lean`
 - Charter 1: `Citizenship/EqualTreatment.lean`
-- Charter 7: `Citizenship/EqualTreatment.lean`, `Citizenship/FamilyMembers.lean`, `Digital/EPrivacy.lean`, `Sanctions/AfricaB.lean`, `Tax/DAC/DAC6.lean`
+- Charter 7: `Citizenship/EqualTreatment.lean`, `Citizenship/FamilyMembers.lean`, `CriminalProcedure/Facilitation.lean`, `Digital/EPrivacy.lean`, `Sanctions/AfricaB.lean`, `Tax/DAC/DAC6.lean`
 - Charter 8: `Digital/EPrivacy.lean`
 - Charter 11: `Copyright/DigitalSingleMarket.lean`, `Digital/EPrivacy.lean`
 - Charter 20: `Tax/DAC/DAC6.lean`
 - Charter 21: `Citizenship/FamilyMembers.lean`, `Health/CrossBorderHealthcare.lean`, `Social/GenderGoodsServices.lean`, `Tax/DAC/DAC6.lean`
 - Charter 23: `Social/GenderGoodsServices.lean`
-- Charter 24: `Citizenship/EqualTreatment.lean`
+- Charter 24: `Citizenship/EqualTreatment.lean`, `CriminalProcedure/Facilitation.lean`
 - Charter 27: `Social/InformationConsultation.lean`
 - Charter 39: `Citizenship/EPElections.lean`
 - Charter 42: `Institutions/AccessToDocuments.lean`
 - Charter 46: `Citizenship/ConsularProtection.lean`
 - Charter 47: `CriminalProcedure/Confiscation.lean`, `Migration/StudentsResearchers.lean`, `Migration/TemporaryProtection.lean`, `Migration/VisaCode.lean`, `Tax/RecoveryAssistance.lean`
 - Charter 49: `Competition/Reg17Transition.lean`
-- Charter 52: `Digital/EPrivacy.lean`
+- Charter 52: `CriminalProcedure/Facilitation.lean`, `Digital/EPrivacy.lean`
 - Euratom 7: `Energy/Nuclear.lean`
 - Euratom 18: `Energy/OldRegs.lean`
 - Euratom 41: `Energy/OldRegs.lean`
@@ -178,12 +178,12 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - Euratom 96: `Nuclear/Safety.lean`
 - Euratom 197: `Energy/Nuclear.lean`
 - Protocols No 9: `Institutions/Voting.lean`
-- Protocols No 12: `Economy/FiscalRules.lean`, `Statistics/NationalAccounts.lean`
+- Protocols No 12: `Economy/BudgetaryFrameworks.lean`, `Economy/BudgetaryFrameworksTests.lean`, `Economy/FiscalRules.lean`, `Statistics/NationalAccounts.lean`
 - Protocols No 12, Art. 1: `Statistics/NationalAccounts.lean`
-- Protocols No 21: `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/VictimsRights.lean`, `CriminalProcedure/VictimsRightsTests.lean`
+- Protocols No 21: `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/ChildSuspects.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/Terrorism.lean`, `CriminalProcedure/Trafficking.lean`, `CriminalProcedure/VictimsRights.lean`, `CriminalProcedure/VictimsRightsTests.lean`
 - Protocols No 21, Art. 3: `CriminalProcedure/Interpretation.lean`
 - Protocols No 21, Art. 4: `CriminalProcedure/PresumptionOfInnocence.lean`
-- Protocols No 22: `Budget/EPPO.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/VictimsRights.lean`
+- Protocols No 22: `Budget/EPPO.lean`, `CivilJustice/SmallClaims.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/ChildSuspects.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/Terrorism.lean`, `CriminalProcedure/VictimsRights.lean`
 - Protocols No 36: `Banking/EIOPA.lean`, `Institutions/Comitology.lean`
 - Protocols No 36, Art. 3: `Banking/EIOPA.lean`
 
@@ -191,9 +191,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**693 distinct cases** (682 Court of Justice, 11 General Court) are cited in 297 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 67 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**746 distinct cases** (734 Court of Justice, 12 General Court) are cited in 333 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 67 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (294):
+Cases cited in more than one file (327):
 
 | Case | Files |
 |---|---|
@@ -215,7 +215,9 @@ Cases cited in more than one file (294):
 | C-381/98 | `Company/CommercialAgents.lean`, `Company/CommercialAgentsTests.lean` |
 | C-443/98 | `InternalMarket/TechnicalRegulations.lean`, `InternalMarket/TechnicalRegulationsTests.lean` |
 | C-112/99 | `Consumer/MisleadingAdvertising.lean`, `Consumer/MisleadingAdvertisingTests.lean` |
+| C-258/99 | `IP/PlantProtectionSPC.lean`, `IP/PlantProtectionSPCTests.lean` |
 | C-299/99 | `IP/TradeMark.lean`, `IP/TradeMarkTests.lean` |
+| C-444/99 | `Transport/CombinedTransport.lean`, `Transport/CombinedTransportTests.lean` |
 | C-5/00 | `Social/OccupationalSafety.lean`, `Social/OccupationalSafetyTests.lean` |
 | C-9/00 | `Environment/Waste.lean`, `Environment/WasteTests.lean` |
 | C-49/00 | `Social/OccupationalSafety.lean`, `Social/OccupationalSafetyTests.lean` |
@@ -242,6 +244,7 @@ Cases cited in more than one file (294):
 | C-381/05 | `Consumer/MisleadingAdvertising.lean`, `Consumer/MisleadingAdvertisingTests.lean` |
 | C-385/05 | `Social/InformationConsultation.lean`, `Social/InformationConsultationTests.lean` |
 | C-411/05 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
+| C-48/06 | `CriminalProcedure/Facilitation.lean`, `CriminalProcedure/FacilitationTests.lean` |
 | C-268/06 | `Social/FixedTermWork.lean`, `Social/FixedTermWorkTests.lean` |
 | C-393/06 | `Procurement/Utilities.lean`, `Procurement/UtilitiesTests.lean` |
 | C-460/06 | `Social/PregnantWorkers.lean`, `Social/PregnantWorkersTests.lean` |
@@ -255,6 +258,7 @@ Cases cited in more than one file (294):
 | C-279/07 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-280/07 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-388/07 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
+| C-482/07 | `IP/PlantProtectionSPC.lean`, `IP/PlantProtectionSPCTests.lean` |
 | C-487/07 | `Consumer/MisleadingAdvertising.lean`, `Consumer/MisleadingAdvertisingTests.lean` |
 | C-5/08 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-75/08 | `Environment/EIA.lean`, `Environment/EIATests.lean` |
@@ -269,11 +273,13 @@ Cases cited in more than one file (294):
 | C-144/09 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
 | C-159/09 | `Consumer/MisleadingAdvertising.lean`, `Consumer/MisleadingAdvertisingTests.lean` |
 | C-162/09 | `Citizenship/Continuity.lean`, `Citizenship/PermanentResidence.lean` |
+| C-229/09 | `IP/PlantProtectionSPC.lean`, `IP/PlantProtectionSPCTests.lean` |
 | C-236/09 | `Social/GenderGoodsServices.lean`, `Social/GenderGoodsServicesTests.lean` |
 | C-325/09 | `Citizenship/Continuity.lean`, `Citizenship/PermanentResidence.lean` |
 | C-348/09 | `Citizenship/Expulsion.lean`, `CriminalProcedure/ChildSexualAbuse.lean` |
 | C-357/09 | `Migration/Return.lean`, `Migration/ReturnTests.lean` |
 | C-367/09 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
+| C-421/09 | `Health/Blood.lean`, `Health/BloodTests.lean` |
 | C-442/09 | `Food/GMFoodFeed.lean`, `Food/GMFoodFeedTests.lean` |
 | C-447/09 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
 | C-509/09 | `CivilJustice/Jurisdiction.lean`, `Digital/ECommerce.lean` |
@@ -295,6 +301,7 @@ Cases cited in more than one file (294):
 | C-19/11 | `Energy/REMIT.lean`, `Finance/MarketAbuse.lean` |
 | C-36/11 | `Agriculture/VarietiesCatalogue.lean`, `Agriculture/VarietiesCatalogueTests.lean` |
 | C-72/11 | `Sanctions/AfricaA.lean`, `Sanctions/AfricaB.lean`, `Sanctions/Americas.lean`, `Sanctions/AssetFreeze.lean`, `Sanctions/EuropeAsia.lean`, `Sanctions/IranYemenLibya.lean`, `Sanctions/Levant.lean`, `Sanctions/RussiaRegimes.lean`, `Sanctions/Terrorism.lean` |
+| C-150/11 | `Transport/RegistrationDocuments.lean`, `Transport/RegistrationDocumentsTests.lean` |
 | C-154/11 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
 | C-335/11 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
 | C-435/11 | `Consumer/UnfairCommercialPractices.lean`, `Consumer/UnfairCommercialPracticesTests.lean` |
@@ -302,15 +309,19 @@ Cases cited in more than one file (294):
 | C-607/11 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-657/11 | `Consumer/MisleadingAdvertising.lean`, `Consumer/MisleadingAdvertisingTests.lean` |
 | C-64/12 | `CivilJustice/RomeI.lean`, `CivilJustice/RomeITests.lean` |
+| C-83/12 | `CriminalProcedure/Facilitation.lean`, `CriminalProcedure/FacilitationTests.lean` |
 | C-84/12 | `Migration/VisaCode.lean`, `Migration/VisaCodeTests.lean` |
 | C-85/12 | `Banking/WindingUp.lean`, `Banking/WindingUpTests.lean` |
 | C-176/12 | `Social/InformationConsultation.lean`, `Social/InformationConsultationTests.lean` |
+| C-210/12 | `IP/PlantProtectionSPC.lean`, `IP/PlantProtectionSPCTests.lean` |
 | C-244/12 | `Environment/EIA.lean`, `Environment/EIATests.lean` |
 | C-270/12 | `Banking/ESMA.lean`, `Finance/Markets.lean` |
 | C-355/12 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-378/12 | `Citizenship/Continuity.lean`, `Citizenship/PermanentResidence.lean` |
 | C-438/12 | `CivilJustice/LisPendens.lean`, `CivilJustice/Tests.lean` |
 | C-487/12 | `Aviation/AirServices.lean`, `Aviation/AirServicesTests.lean` |
+| C-512/12 | `Health/Blood.lean`, `Health/BloodTests.lean` |
+| C-11/13 | `IP/PlantProtectionSPC.lean`, `IP/PlantProtectionSPCTests.lean` |
 | C-52/13 | `Consumer/MisleadingAdvertising.lean`, `Consumer/MisleadingAdvertisingTests.lean` |
 | C-201/13 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-333/13 | `Citizenship/EqualTreatment.lean`, `Citizenship/Residence.lean` |
@@ -323,6 +334,7 @@ Cases cited in more than one file (294):
 | C-573/13 | `Aviation/AirServices.lean`, `Aviation/AirServicesTests.lean` |
 | C-580/13 | `IP/Enforcement.lean`, `IP/EnforcementTests.lean` |
 | C-628/13 | `Energy/REMIT.lean`, `Finance/MarketAbuse.lean` |
+| C-671/13 | `Finance/InvestorCompensation.lean`, `Finance/InvestorCompensationTests.lean` |
 | C-673/13 | `Institutions/Aarhus.lean`, `Institutions/AarhusTests.lean` |
 | C-691/13 | `Health/MedicinePricing.lean`, `Health/MedicinePricingTests.lean` |
 | C-52/14 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
@@ -342,11 +354,14 @@ Cases cited in more than one file (294):
 | C-526/14 | `Banking/WindingUp.lean`, `Banking/WindingUpTests.lean` |
 | C-555/14 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
 | C-592/14 | `Health/Cosmetics.lean`, `Health/CosmeticsTests.lean` |
+| C-601/14 | `CriminalProcedure/VictimCompensation.lean`, `CriminalProcedure/VictimCompensationTests.lean` |
 | C-613/14 | `InternalMarket/Standardisation.lean`, `InternalMarket/StandardisationTests.lean` |
 | C-57/15 | `IP/Enforcement.lean`, `IP/EnforcementTests.lean` |
 | C-67/15 | `InternalMarket/ServicesDirective.lean`, `InternalMarket/ServicesDirectiveTests.lean`, `Procurement/Concessions.lean` |
 | C-117/15 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-135/15 | `CivilJustice/RomeI.lean`, `CivilJustice/RomeITests.lean` |
+| C-147/15 | `Environment/MiningWaste.lean`, `Environment/MiningWasteTests.lean` |
+| C-218/15 | `CriminalProcedure/Facilitation.lean`, `CriminalProcedure/FacilitationTests.lean` |
 | C-245/15 | `Transport/CoachBus.lean`, `Transport/CoachBusTests.lean` |
 | C-255/15 | `AirPassenger/Reg2026_2202/Downgrading.lean`, `AirPassenger/Reg261/Downgrading.lean` |
 | C-256/15 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
@@ -358,6 +373,7 @@ Cases cited in more than one file (294):
 | C-584/15 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-610/15 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-668/15 | `Social/RaceEquality.lean`, `Social/RaceEqualityTests.lean` |
+| C-688/15 | `Finance/InvestorCompensation.lean`, `Finance/InvestorCompensationTests.lean` |
 | C-31/16 | `InternalMarket/ServicesDirective.lean`, `InternalMarket/ServicesDirectiveTests.lean` |
 | C-57/16 | `Institutions/Aarhus.lean`, `Institutions/AarhusTests.lean`, `Institutions/AccessToDocuments.lean`, `Institutions/AccessToDocumentsTests.lean` |
 | C-75/16 | `CivilJustice/Mediation.lean`, `CivilJustice/MediationTests.lean`, `Consumer/ADR.lean`, `Consumer/ADRTests.lean` |
@@ -373,20 +389,25 @@ Cases cited in more than one file (294):
 | C-306/16 | `Social/WorkTimeTests.lean`, `Social/WorkingTime.lean` |
 | C-403/16 | `Migration/VisaCode.lean`, `Migration/VisaCodeTests.lean` |
 | C-414/16 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
+| C-492/16 | `IP/PlantProtectionSPC.lean`, `IP/PlantProtectionSPCTests.lean` |
 | C-528/16 | `Agriculture/VarietiesCatalogue.lean`, `Agriculture/VarietiesCatalogueTests.lean`, `Environment/GMO.lean`, `Environment/GMOTests.lean` |
 | C-558/16 | `CivilJustice/Succession.lean`, `CivilJustice/SuccessionTests.lean` |
 | C-684/16 | `Social/WorkTimeTests.lean`, `Social/WorkingTime.lean` |
+| C-15/17 | `Transport/ShipPollution.lean`, `Transport/ShipPollutionTests.lean` |
 | C-34/17 | `Tax/RecoveryAssistance.lean`, `Tax/RecoveryAssistanceTests.lean` |
 | C-68/17 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
 | C-161/17 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-266/17 | `Transport/PublicServiceContracts.lean`, `Transport/PublicServiceContractsTests.lean` |
 | C-287/17 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
+| C-326/17 | `Transport/RegistrationDocuments.lean`, `Transport/RegistrationDocumentsTests.lean` |
 | C-393/17 | `InternalMarket/ServicesDirective.lean`, `InternalMarket/ServicesDirectiveTests.lean` |
 | C-411/17 | `Environment/EIA.lean`, `Environment/EIATests.lean` |
 | C-431/17 | `InternalMarket/LawyersEstablishment.lean`, `InternalMarket/LawyersEstablishmentTests.lean` |
 | C-476/17 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-516/17 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
+| C-554/17 | `CivilJustice/SmallClaims.lean`, `CivilJustice/SmallClaimsTests.lean` |
 | C-616/17 | `Chemicals/PlantProtectionProducts.lean`, `Chemicals/PlantProtectionProductsTests.lean` |
+| C-627/17 | `CivilJustice/SmallClaims.lean`, `CivilJustice/SmallClaimsTests.lean` |
 | C-637/17 | `Competition/Damages.lean`, `Competition/DamagesTests.lean` |
 | C-673/17 | `Digital/EPrivacy.lean`, `Digital/EPrivacyTests.lean` |
 | C-674/17 | `Environment/Species.lean`, `Environment/Tests.lean` |
@@ -398,6 +419,7 @@ Cases cited in more than one file (294):
 | C-172/18 | `IP/TradeMark.lean`, `IP/TradeMarkTests.lean` |
 | C-176/18 | `IP/PlantVariety.lean`, `IP/PlantVarietyTests.lean` |
 | C-197/18 | `Environment/Nitrates.lean`, `Environment/NitratesTests.lean` |
+| C-364/18 | `Energy/Hydrocarbons.lean`, `Energy/HydrocarbonsTests.lean` |
 | C-390/18 | `Digital/ECommerce.lean`, `Digital/ECommerceTests.lean` |
 | C-511/18 | `Digital/EPrivacy.lean`, `Digital/EPrivacyTests.lean` |
 | C-532/18 | `Aviation/CarrierLiability.lean`, `Aviation/CarrierLiabilityTests.lean` |
@@ -407,6 +429,8 @@ Cases cited in more than one file (294):
 | C-39/19 | `Digital/OpenInternet.lean`, `Digital/OpenInternetTests.lean` |
 | C-80/19 | `CivilJustice/Succession.lean`, `CivilJustice/SuccessionTests.lean` |
 | C-86/19 | `Aviation/CarrierLiability.lean`, `Aviation/CarrierLiabilityTests.lean` |
+| C-120/19 | `Transport/DangerousGoods.lean`, `Transport/DangerousGoodsTests.lean` |
+| C-129/19 | `CriminalProcedure/VictimCompensation.lean`, `CriminalProcedure/VictimCompensationTests.lean` |
 | C-199/19 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
 | C-243/19 | `Health/CrossBorderHealthcare.lean`, `Health/CrossBorderHealthcareTests.lean` |
 | C-253/19 | `CivilJustice/Insolvency.lean`, `CivilJustice/InsolvencyTests.lean` |
@@ -422,6 +446,8 @@ Cases cited in more than one file (294):
 | C-949/19 | `Migration/StudentsResearchers.lean`, `Migration/StudentsResearchersTests.lean` |
 | C-5/20 | `Digital/OpenInternet.lean`, `Digital/OpenInternetTests.lean` |
 | C-34/20 | `Digital/OpenInternet.lean`, `Digital/OpenInternetTests.lean` |
+| C-96/20 | `Health/Blood.lean`, `Health/BloodTests.lean` |
+| C-110/20 | `Energy/Hydrocarbons.lean`, `Energy/HydrocarbonsTests.lean` |
 | C-142/20 | `InternalMarket/Accreditation.lean`, `InternalMarket/AccreditationTests.lean` |
 | C-144/20 | `Transport/RailwayArea.lean`, `Transport/RailwayAreaTests.lean` |
 | C-251/20 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
@@ -448,6 +474,7 @@ Cases cited in more than one file (294):
 | C-633/20 | `Finance/InsuranceDistribution.lean`, `Finance/InsuranceDistributionTests.lean` |
 | C-669/20 | `Procurement/DefenceProcurement.lean`, `Procurement/DefenceProcurementTests.lean` |
 | C-673/20 | `Citizenship/EPElections.lean`, `Citizenship/EPElectionsTests.lean` |
+| C-683/20 | `Environment/Noise.lean`, `Environment/NoiseTests.lean` |
 | C-45/21 | `Banking/WindingUp.lean`, `Banking/WindingUpTests.lean` |
 | C-205/21 | `GDPR/LawEnforcement.lean`, `GDPR/LawEnforcementTests.lean` |
 | C-362/21 | `Digital/EIDAS.lean`, `Digital/EIDASTests.lean` |
@@ -462,6 +489,7 @@ Cases cited in more than one file (294):
 | C-755/21 | `Security/Europol.lean`, `Security/EuropolTests.lean` |
 | C-10/22 | `Copyright/CollectiveManagement.lean`, `Copyright/CollectiveManagementTests.lean` |
 | C-20/22 | `Health/MedicinePricing.lean`, `Health/MedicinePricingTests.lean` |
+| C-246/22 | `Transport/CombinedTransport.lean`, `Transport/CombinedTransportTests.lean` |
 | C-281/22 | `Budget/EPPO.lean`, `Budget/EPPOTests.lean` |
 | C-339/22 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
 | C-376/22 | `Digital/ECommerce.lean`, `Digital/ECommerceTests.lean` |
@@ -470,16 +498,20 @@ Cases cited in more than one file (294):
 | C-498/22 | `Banking/WindingUp.lean`, `Banking/WindingUpTests.lean` |
 | C-582/22 | `Transport/RailwayArea.lean`, `Transport/RailwayAreaTests.lean` |
 | C-601/22 | `Environment/Species.lean`, `Environment/Tests.lean` |
+| C-603/22 | `CriminalProcedure/ChildSuspects.lean`, `CriminalProcedure/ChildSuspectsTests.lean` |
 | C-661/22 | `Finance/EMoney.lean`, `Finance/EMoneyTests.lean` |
 | C-662/22 | `Digital/PlatformToBusiness.lean`, `Digital/PlatformToBusinessTests.lean` |
 | C-663/22 | `Digital/PlatformToBusiness.lean`, `Digital/PlatformToBusinessTests.lean` |
 | C-14/23 | `Migration/StudentsResearchers.lean`, `Migration/StudentsResearchersTests.lean` |
+| C-126/23 | `CriminalProcedure/VictimCompensation.lean`, `CriminalProcedure/VictimCompensationTests.lean` |
 | C-240/23 | `Agriculture/Organic.lean`, `Agriculture/OrganicTests.lean` |
 | C-299/23 | `Migration/StudentsResearchers.lean`, `Migration/StudentsResearchersTests.lean` |
 | C-330/23 | `Consumer/PriceIndication.lean`, `Consumer/PriceIndicationTests.lean` |
 | C-336/23 | `Digital/OpenData.lean`, `Digital/OpenDataTests.lean` |
+| C-460/23 | `CriminalProcedure/Facilitation.lean`, `CriminalProcedure/FacilitationTests.lean` |
 | C-482/23 | `Transport/CoachBus.lean`, `Transport/CoachBusTests.lean` |
 | C-525/23 | `Migration/StudentsResearchers.lean`, `Migration/StudentsResearchersTests.lean` |
+| C-530/23 | `CriminalProcedure/LegalAid.lean`, `CriminalProcedure/LegalAidTests.lean` |
 | C-538/23 | `Transport/RailwayArea.lean`, `Transport/RailwayAreaTests.lean` |
 | C-590/23 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-629/23 | `Environment/Species.lean`, `Environment/Tests.lean` |
@@ -488,11 +520,12 @@ Cases cited in more than one file (294):
 | C-753/23 | `Migration/TemporaryProtection.lean`, `Migration/TemporaryProtectionTests.lean` |
 | C-136/24 | `Migration/Frontex.lean`, `Migration/FrontexTests.lean` |
 | C-218/24 | `Aviation/CarrierLiability.lean`, `Aviation/CarrierLiabilityTests.lean` |
+| C-284/24 | `CriminalProcedure/VictimCompensation.lean`, `CriminalProcedure/VictimCompensationTests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
 | C-575/24 | `Digital/OpenData.lean`, `Digital/OpenDataTests.lean` |
 | C-62/25 | `Consumer/PriceIndication.lean`, `Consumer/PriceIndicationTests.lean` |
 
-<details><summary>Cases per file (297 files)</summary>
+<details><summary>Cases per file (333 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -534,8 +567,11 @@ Cases cited in more than one file (294):
 | `Competition/ECNPlus.lean` | 6 |
 | `Digital/EPrivacy.lean` | 6 |
 | `Digital/OpenInternet.lean` | 6 |
+| `Environment/Noise.lean` | 6 |
 | `Environment/Species.lean` | 6 |
 | `IP/EnforcementTests.lean` | 6 |
+| `IP/PlantProtectionSPC.lean` | 6 |
+| `IP/PlantProtectionSPCTests.lean` | 6 |
 | `Sanctions/Terrorism.lean` | 6 |
 | `Social/WorkTimeTests.lean` | 6 |
 | `Banking/WindingUp.lean` | 5 |
@@ -561,8 +597,13 @@ Cases cited in more than one file (294):
 | `Consumer/PriceIndication.lean` | 4 |
 | `Consumer/PriceIndicationTests.lean` | 4 |
 | `CriminalProcedure/Confiscation.lean` | 4 |
+| `CriminalProcedure/Facilitation.lean` | 4 |
+| `CriminalProcedure/FacilitationTests.lean` | 4 |
+| `CriminalProcedure/VictimCompensation.lean` | 4 |
+| `CriminalProcedure/VictimCompensationTests.lean` | 4 |
 | `Digital/ECommerce.lean` | 4 |
 | `Digital/PlatformToBusiness.lean` | 4 |
+| `Environment/MiningWaste.lean` | 4 |
 | `Environment/Natura2000.lean` | 4 |
 | `Environment/Tests.lean` | 4 |
 | `Food/GeneralFoodLaw.lean` | 4 |
@@ -589,7 +630,10 @@ Cases cited in more than one file (294):
 | `Consumer/UnfairCommercialPracticesTests.lean` | 3 |
 | `Digital/EIDAS.lean` | 3 |
 | `Environment/Waste.lean` | 3 |
+| `Finance/InvestorCompensation.lean` | 3 |
 | `Food/Additives.lean` | 3 |
+| `Health/Blood.lean` | 3 |
+| `Health/BloodTests.lean` | 3 |
 | `Health/CrossBorderHealthcare.lean` | 3 |
 | `IP/BiotechInventionsTests.lean` | 3 |
 | `IP/Designs.lean` | 3 |
@@ -607,6 +651,7 @@ Cases cited in more than one file (294):
 | `Social/RoadTransportEnforcement.lean` | 3 |
 | `Tax/DirectTaxTests.lean` | 3 |
 | `Tax/RecoveryAssistance.lean` | 3 |
+| `Trade/SealProducts.lean` | 3 |
 | `Transport/PublicServiceContracts.lean` | 3 |
 | `Transport/RailwayAreaTests.lean` | 3 |
 | `Agriculture/VarietiesCatalogueTests.lean` | 2 |
@@ -622,6 +667,8 @@ Cases cited in more than one file (294):
 | `CivilJustice/RomeII.lean` | 2 |
 | `CivilJustice/RomeIITests.lean` | 2 |
 | `CivilJustice/RomeITests.lean` | 2 |
+| `CivilJustice/SmallClaims.lean` | 2 |
+| `CivilJustice/SmallClaimsTests.lean` | 2 |
 | `Climate/Compliance.lean` | 2 |
 | `Company/IASRegulation.lean` | 2 |
 | `Competition/AntitrustProcedure.lean` | 2 |
@@ -640,6 +687,8 @@ Cases cited in more than one file (294):
 | `Digital/PlatformToBusinessTests.lean` | 2 |
 | `Economy/EuroSurveillance.lean` | 2 |
 | `Energy/FuelQuality.lean` | 2 |
+| `Energy/Hydrocarbons.lean` | 2 |
+| `Energy/HydrocarbonsTests.lean` | 2 |
 | `Energy/REMIT.lean` | 2 |
 | `Environment/GMO.lean` | 2 |
 | `Environment/GMOTests.lean` | 2 |
@@ -650,8 +699,10 @@ Cases cited in more than one file (294):
 | `Finance/AMLD.lean` | 2 |
 | `Finance/Conglomerates.lean` | 2 |
 | `Finance/EMoney.lean` | 2 |
+| `Finance/InvestorCompensationTests.lean` | 2 |
 | `Finance/MarketAbuse.lean` | 2 |
 | `Finance/PaymentServices.lean` | 2 |
+| `Finance/Prospectus.lean` | 2 |
 | `Food/TSE.lean` | 2 |
 | `Health/CrossBorderHealthcareTests.lean` | 2 |
 | `Health/SPC.lean` | 2 |
@@ -692,8 +743,14 @@ Cases cited in more than one file (294):
 | `Social/PregnantWorkersTests.lean` | 2 |
 | `Social/ProfessionalQualifications.lean` | 2 |
 | `Tax/DAC/DAC6.lean` | 2 |
+| `Trade/ImportRules.lean` | 2 |
 | `Transport/CoachBusTests.lean` | 2 |
+| `Transport/CombinedTransport.lean` | 2 |
+| `Transport/CombinedTransportTests.lean` | 2 |
 | `Transport/MaritimeCabotage.lean` | 2 |
+| `Transport/RegistrationDocuments.lean` | 2 |
+| `Transport/RegistrationDocumentsTests.lean` | 2 |
+| `Transport/ShipPollution.lean` | 2 |
 | `Agriculture/AnimalTransport.lean` | 1 |
 | `Agriculture/AnimalTransportTests.lean` | 1 |
 | `Agriculture/Organic.lean` | 1 |
@@ -732,9 +789,16 @@ Cases cited in more than one file (294):
 | `Copyright/DigitalSingleMarket.lean` | 1 |
 | `Copyright/OrphanWorks.lean` | 1 |
 | `CriminalProcedure/ChildSexualAbuse.lean` | 1 |
+| `CriminalProcedure/ChildSuspects.lean` | 1 |
+| `CriminalProcedure/ChildSuspectsTests.lean` | 1 |
+| `CriminalProcedure/LegalAid.lean` | 1 |
+| `CriminalProcedure/LegalAidTests.lean` | 1 |
+| `CriminalProcedure/Terrorism.lean` | 1 |
 | `CrossRef/Basic.lean` | 1 |
 | `CrossRef/Report/Digital.lean` | 1 |
 | `Environment/MarineStrategyTests.lean` | 1 |
+| `Environment/MiningWasteTests.lean` | 1 |
+| `Environment/NoiseTests.lean` | 1 |
 | `Environment/WaterFramework.lean` | 1 |
 | `Environment/WaterFrameworkTests.lean` | 1 |
 | `Environment/WildlifeTrade.lean` | 1 |
@@ -753,6 +817,7 @@ Cases cited in more than one file (294):
 | `Food/TSETests.lean` | 1 |
 | `GDPR/LawEnforcement.lean` | 1 |
 | `GDPR/LawEnforcementTests.lean` | 1 |
+| `Health/AdvancedTherapies.lean` | 1 |
 | `Health/Cosmetics.lean` | 1 |
 | `Health/CosmeticsTests.lean` | 1 |
 | `Health/Protection.lean` | 1 |
@@ -760,6 +825,7 @@ Cases cited in more than one file (294):
 | `IP/DesignsTests.lean` | 1 |
 | `InternalMarket/Accreditation.lean` | 1 |
 | `InternalMarket/AccreditationTests.lean` | 1 |
+| `InternalMarket/Fertilisers.lean` | 1 |
 | `InternalMarket/LawyersServicesTests.lean` | 1 |
 | `Migration/FrontexTests.lean` | 1 |
 | `Migration/ReturnTests.lean` | 1 |
@@ -787,12 +853,15 @@ Cases cited in more than one file (294):
 | `Tax/RecoveryAssistanceTests.lean` | 1 |
 | `Trade/Dumping.lean` | 1 |
 | `Trade/Tests.lean` | 1 |
+| `Transport/DangerousGoods.lean` | 1 |
+| `Transport/DangerousGoodsTests.lean` | 1 |
 | `Transport/MaritimeCabotageTests.lean` | 1 |
 | `Transport/PublicServiceContractsTests.lean` | 1 |
 | `Transport/RailPassengers.lean` | 1 |
 | `Transport/RoadCharging.lean` | 1 |
 | `Transport/RoadChargingTests.lean` | 1 |
 | `Transport/RoadOperatorsTests.lean` | 1 |
+| `Transport/ShipPollutionTests.lean` | 1 |
 
 </details>
 

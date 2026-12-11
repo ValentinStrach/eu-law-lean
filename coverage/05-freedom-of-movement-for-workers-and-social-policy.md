@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 24 formalised, 8 partial (a few articles), 83 to do (formalised in Lean: 27.8 %). Articles: 304 of 956 covered (31.8 %), 92 partly, in the 32 of 32 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 24 formalised, 9 partial (a few articles), 82 to do (formalised in Lean: 28.7 %). Articles: 316 of 983 covered (32.1 %), 103 partly, in the 33 of 33 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 70 to do.
+96 acts, 69 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -117,7 +117,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32013R1304](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1304) | Reg 1304/2013 | EP+C | on the European Social Fund and repealing Council Regulation (EC) No 1081/2006 | 05 | 22/0 |  | to do |
 | [32014L0112](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0112) | Dir 2014/112 | C | implementing the European Agreement concerning certain aspects of the organisation of working time in... | 05 | 1/4 |  | to do |
 | [32014R0223](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0223) | Reg 223/2014 | EP+C | on the Fund for European Aid to the Most Deprived | 05 | 13/0 |  | to do |
-| [32016L0800](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0800) | Dir 2016/800 | EP+C | on procedural safeguards for children who are suspects or accused persons in criminal proceedings | 05, 19 | 12/14 |  | to do |
+| [32016L0800](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0800) | Dir 2016/800 | EP+C | on procedural safeguards for children who are suspects or accused persons in criminal proceedings | 05, 19 | 12/14 | 12/27, 11 partly | partial: Directive (EU) 2016/800 on procedural safeguards for children who are suspects or accused persons: scope with minor offences, EAW proceedings and persons who reach 18 with the 21-year option (Arts. 2, 17), presumption of childhood where age is uncertain with a proof that a presumed child gets every child-specific right (Art. 3), information timing groups and the Letter of Rights (Art. 4), information to and accompaniment by the holder of parental responsibility or another adult (Arts. 5, 15), lawyer: earliest-trigger rule, listed acts, derogations of Art. 6(6) and 6(8), postponement (Art. 6), timing of the individual assessment (Art. 7), medical examination requests (Art. 8), audiovisual recording (Art. 9), detention as last resort with periodic review (Arts. 10, 11), separation from adults and measures in detention (Art. 12), privacy of hearings and records (Art. 14), new trial (Art. 16), legal aid (Art. 18), remedies after C-603/22 (Art. 19), costs (Art. 22), dates (Arts. 21, 24 to 26), addressees (Art. 27); not modelled: Arts. 1, 13, 20, 23, the content of Art. 6(4)(a) and (b), Art. 7(1) to (4) and (7), Art. 12(6). |
 | [32016L2341](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L2341) | Dir 2016/2341 | EP+C | on the activities and supervision of institutions for occupational retirement provision (IORPs) (recast) | 05 | 23/2 |  | to do |
 | [32016R0425](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0425) | Reg 2016/425 | EP+C | on personal protective equipment and repealing Council Directive 89/686/EEC | 05, 13 | 25/1 |  | to do |
 | [32017L2397](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L2397) | Dir 2017/2397 | EP+C | on the recognition of professional qualifications in inland navigation and repealing Council Directives... | 05, 07 | 5/3 |  | to do |
