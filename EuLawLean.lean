@@ -281,6 +281,8 @@ import EuLawLean.Digital.PoliticalAdvertising
 import EuLawLean.Digital.PoliticalAdvertisingTests
 import EuLawLean.Copyright.CollectiveManagement
 import EuLawLean.Copyright.CollectiveManagementTests
+import EuLawLean.Copyright.Databases
+import EuLawLean.Copyright.DatabasesTests
 import EuLawLean.Citizenship.CitizensInitiative
 import EuLawLean.Citizenship.CitizensInitiativeTests
 import EuLawLean.Citizenship.EPElections
