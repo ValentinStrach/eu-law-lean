@@ -36,6 +36,8 @@ import EuLawLean.GDPR.Breach
 import EuLawLean.GDPR.LawfulBasis
 import EuLawLean.AIAct.Classification
 import EuLawLean.AIAct.Timeline
+import EuLawLean.Agriculture.AnimalBreeding
+import EuLawLean.Agriculture.AnimalBreedingTests
 import EuLawLean.Agriculture.AnimalHealth
 import EuLawLean.Agriculture.AnimalHealthTests
 import EuLawLean.Agriculture.AnimalKilling
