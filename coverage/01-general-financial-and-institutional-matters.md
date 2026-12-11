@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 9 formalised, 14 partial (a few articles), 156 to do (formalised in Lean: 12.8 %). Articles: 176 of 976 covered (18.0 %), 132 partly, in the 23 of 23 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 9 formalised, 15 partial (a few articles), 155 to do (formalised in Lean: 13.4 %). Articles: 182 of 994 covered (18.3 %), 139 partly, in the 24 of 24 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -22,14 +22,14 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.10 Principles, objectives and tasks of the Treaties
 
-15 acts, 11 to do.
+15 acts, 10 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31994L0080](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994L0080) | Dir 94/80 | C | laying down detailed arrangements for the exercise of the right to vote and to stand as a candidate in... | 01, 20 | 1/8 |  | to do |
 | [31998R2679](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998R2679) | Reg 2679/98 | C | on the functioning of the internal market in relation to the free movement of goods among the Member States | 01, 02 | 0/4 |  | to do |
 | [32000L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0043) | Dir 2000/43 | C | implementing the principle of equal treatment between persons irrespective of racial or ethnic origin | 01, 20 | 25/81 | 7/18, 5 partly | partial: Race Equality Directive as amended by Directive 2024/1499: direct and indirect discrimination with objective justification, harassment and instruction (Art. 2), scope and the nationality exclusion (Art. 3), occupational requirements (Art. 4), burden of proof (Art. 8), entry into force and transposition (Arts. 16 and 18), with Feryn (C-54/07), CHEZ (C-83/14) and Jyske Finans (C-668/15); positive action (Art. 5), standing (Arts. 6(1) and 7), victimisation (Art. 9) and sanctions (Art. 15) as Boolean inputs; Art. 13 deleted from 19 June 2026, only the switch to Directive 2024/1499 is modelled; not modelled: Arts. 6(2), 7(3), 8(2), 10 to 12, 14, 17 and 19 |
-| [32004L0113](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0113) | Dir 2004/113 | C | implementing the principle of equal treatment between men and women in the access to and supply of goods... | 01, 05 | 12/19 |  | to do |
+| [32004L0113](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0113) | Dir 2004/113 | C | implementing the principle of equal treatment between men and women in the access to and supply of goods... | 01, 05 | 12/19 | 6/18, 7 partly | partial: Gender Goods and Services Directive 2004/113/EC: purpose (Art. 1), direct and indirect discrimination, harassment and sexual harassment (Art. 2), scope with the exclusions of media and advertising content, education, employment and covered self-employment and the freedom to choose a contractual partner (Art. 3), equal treatment, pregnancy and maternity, instruction and single-sex provisions justified by a legitimate aim (Art. 4), actuarial factors with the Art. 5(2) derogation invalid from 21 December 2012 (C-236/09 Test-Achats) and pregnancy costs (Art. 5), positive action (Art. 6), standing of associations and compensation caps (Art. 8), burden of proof (Art. 9), victimisation (Art. 10), the deleted Art. 12 equality bodies until 19 June 2026 (Directive 2024/1499), penalties and dates (Arts. 14, 16 to 18); not modelled: Art. 7 non-regression, Art. 11 dialogue, Art. 13 compliance, Art. 15 dissemination, the standards of Directive 2024/1499 |
 | [32004R0866](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0866) | Reg 866/2004 | C | on a regime under Article 2 of Protocol No 10 of the Act of Accession | 01 | 5/1 |  | to do |
 | [32004R2252](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R2252) | Reg 2252/2004 | C | on standards for security features and biometrics in passports and travel documents issued by Member States | 01, 19, 20 | 8/19 |  | to do |
 | [32006R1922](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1922) | Reg 1922/2006 | EP+C | on establishing a European Institute for Gender Equality | 01, 05 | 3/7 |  | to do |

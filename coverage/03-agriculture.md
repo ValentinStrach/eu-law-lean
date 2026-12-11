@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 1 formalised, 15 partial (a few articles), 144 to do (formalised in Lean: 10.0 %). Articles: 98 of 1,042 covered (9.4 %), 159 partly, in the 16 of 16 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 1 formalised, 16 partial (a few articles), 143 to do (formalised in Lean: 10.6 %). Articles: 107 of 1,061 covered (10.1 %), 165 partly, in the 17 of 17 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -107,7 +107,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.50 Approximation of laws and health measures
 
-55 acts, 46 to do.
+55 acts, 45 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -119,7 +119,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31989L0384](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0384) | Dir 89/384 | C | establishing the detailed procedures for carrying out checks to ensure that the freezing point of... | 03 | 1/0 |  | to do |
 | [31990L0428](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990L0428) | Dir 90/428 | C | on trade in equidae intended for competitions and laying down the conditions for participation therein | 03 | 2/1 |  | to do |
 | [31991L0498](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0498) | Dir 91/498 | C | on the conditions for granting temporary and limited derogations from specific Community health rules on... | 03 | 2/0 |  | to do |
-| [31996L0022](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0022) | Dir 96/22 | C | concerning the prohibition on the use in stockfarming of certain substances having a hormonal or... | 03 | 35/17 |  | to do |
+| [31996L0022](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0022) | Dir 96/22 | C | concerning the prohibition on the use in stockfarming of certain substances having a hormonal or... | 03 | 35/17 | 9/19, 6 partly | partial: Directive 96/22/EC on hormones, thyrostatics and beta-agonists in stockfarming, as amended by 2003/74 and 2008/97: farm animals and therapeutic and zootechnical treatment (Art. 1), Annex II Lists A and B and Annex III, the Art. 2 marketing ban (food-producing animals only), the Art. 3 bans on administering, holding, marketing, slaughter and meat, the Art. 4 therapeutic and Art. 5 zootechnical derogations (substances, species, purposes, routes, who administers, identification, registration, production animals), Art. 6(2) product limits (15 and 28 days withdrawal), Art. 7 trade, stamp and withdrawal before slaughter, Art. 14a and former Art. 5a oestradiol 17beta dates, Art. 15 entry into force; proofs that no derogation allows growth promotion and that List A is never authorised, with counterexamples; reuses Regulation 178/2002 Art. 14. Partly: controls and confiscation (Art. 8), third countries and imports (Art. 11(1) to (3); not (4)), repeal date (Art. 13(1); not the correlation table), undertakings' registers (Art. 9), mutual assistance (Art. 10), transposition (Art. 14). Not modelled: Arts. 11a, 11b, 12, 16. |
 | [31996R1610](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R1610) | Reg 1610/96 | EP+C | concerning the creation of a supplementary protection certificate for plant protection products | 03, 13, 17 | 5/27 |  | to do |
 | [31997R1255](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R1255) | Reg 1255/97 | C | concerning Community criteria for staging points and amending the route plan referred to in the Annex to... | 03 | 15/5 |  | to do |
 | [31998L0056](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0056) | Dir 98/56 | C | on the marketing of propagating material of ornamental plants | 03, 13 | 13/3 |  | to do |

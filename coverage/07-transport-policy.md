@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 5 formalised, 9 partial (a few articles), 115 to do (formalised in Lean: 10.9 %). Articles: 121 of 428 covered (28.3 %), 127 partly, in the 14 of 14 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 5 formalised, 10 partial (a few articles), 114 to do (formalised in Lean: 11.6 %). Articles: 139 of 459 covered (30.3 %), 136 partly, in the 15 of 15 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -150,7 +150,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.40 Air transport
 
-23 acts, 19 to do.
+23 acts, 18 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -168,7 +168,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009L0012](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0012) | Dir 2009/12 | EP+C | on airport charges | 07 | 7/12 |  | to do |
 | [32009R0080](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0080) | Reg 80/2009 | EP+C | on a Code of Conduct for computerised reservation systems and repealing Council Regulation (EEC) No 2299/89 | 07 | 2/1 |  | to do |
 | [32009R0487](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0487) | Reg 487/2009 | C | on the application of Article 81(3) of the Treaty to certain categories of agreements and concerted... | 07, 08 | 0/0 |  | to do |
-| [32009R1073](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1073) | Reg 1073/2009 | EP+C | on common rules for access to the international market for coach and bus services, and amending Regulation... | 07 | 16/20 |  | to do |
+| [32009R1073](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1073) | Reg 1073/2009 | EP+C | on common rules for access to the international market for coach and bus services, and amending Regulation... | 07 | 16/20 | 18/31, 9 partly | partial: Consolidated version 02009R1073-20130701. Scope (Art. 1, more than nine persons, third-country segments), international carriage and the types of service (Art. 2: regular, special regular, occasional, own-account, cabotage), conditions of Art. 3 reusing Reg 1071/2009, Community licence (Art. 4: up to 10 years, copies per vehicle, Annex I security features; withdrawal Art. 21), access regimes and control documents (Arts. 5 and 12), authorisations (Art. 6: at most 5 years, particulars, additional vehicles), authorising procedure (Art. 8: agreement of pick-up and set-down States, 2-month deemed agreement, 4-month decision, grounds (a) to (e) including public service contracts, 6 months' notice, referral to the Commission), renewal and alteration (Art. 9), lapse and notice (Art. 10), local excursions (Art. 13), cabotage (Arts. 14 to 17, with the optional national time window upheld in C-482/23), tickets and inspections (Arts. 18 and 19), penalties with the 6-week communication and 2-year register retention (Arts. 22 to 24), reporting (Art. 28), the 12-day derogation as inserted into Reg 561/2006 (Art. 29), repeals and dates (Arts. 30 and 31); C-245/15 on own-account special regular services. Not modelled: driving schedules in applications (Art. 7), mutual assistance (Art. 20), agreements between Member States (Art. 25), committee (Art. 26), Commission formats and Annexes II and III. |
 | [32010R0996](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0996) | Reg 996/2010 | EP+C | on the investigation and prevention of accidents and incidents in civil aviation and repealing Directive... | 07 | 9/4 |  | to do |
 | [32014R0376](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0376) | Reg 376/2014 | EP+C | on the reporting, analysis and follow-up of occurrences in civil aviation, amending Regulation (EU) No... | 07 | 18/5 |  | to do |
 | [32014R0598](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0598) | Reg 598/2014 | EP+C | on the establishment of rules and procedures with regard to the introduction of noise-related operating... | 07, 15 | 2/1 |  | to do |
