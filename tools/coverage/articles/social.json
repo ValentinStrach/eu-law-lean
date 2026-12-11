@@ -179,6 +179,30 @@
     ],
     "version": "01993L0109-20130127"
   },
+  "31996L0071": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7",
+      "8"
+    ],
+    "note": "Art. 3(9), 3(10) and the website rules of Art. 3(1) not modelled; Arts. 4 (cooperation) and 5 (enforcement) not modelled",
+    "partly": [],
+    "version": "01996L0071-20200730"
+  },
   "32000L0078": {
     "articles": [
       "1",
