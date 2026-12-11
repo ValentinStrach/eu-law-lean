@@ -92,6 +92,8 @@ import EuLawLean.Food.Additives
 import EuLawLean.Food.AdditivesTests
 import EuLawLean.Food.AnimalByProducts
 import EuLawLean.Food.AnimalByProductsTests
+import EuLawLean.Food.Flavourings
+import EuLawLean.Food.FlavouringsTests
 import EuLawLean.Food.FoodContactMaterials
 import EuLawLean.Food.FoodContactMaterialsTests
 import EuLawLean.Food.FoodHygiene
