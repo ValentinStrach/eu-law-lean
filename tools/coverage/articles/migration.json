@@ -740,6 +740,62 @@
     ],
     "note": "Qualitative assessments (persecution, real risk, effectiveness of protection, internal protection factors) are Boolean inputs; the content of protection (Arts. 26 to 35) is not modelled."
   },
+  "32024R1356": {
+    "version": "02024R1356-20240522",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "covered": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "14",
+      "15",
+      "17",
+      "18",
+      "19",
+      "24",
+      "25"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "4",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "16",
+      "22"
+    ],
+    "note": "Start dates of the EU information systems are parameters; the Art. 8 periods are read without the Reg 1182/71 Art. 3(4) roll-over; the start of the four-day period is an input."
+  },
   "32021R2303": {
     "version": "32021R2303",
     "articles": [
