@@ -190,7 +190,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 **565 distinct cases** (555 Court of Justice, 10 General Court) are cited in 223 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 62 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (217):
+Cases cited in more than one file (218):
 
 | Case | Files |
 |---|---|
@@ -347,6 +347,7 @@ Cases cited in more than one file (217):
 | C-266/17 | `Transport/PublicServiceContracts.lean`, `Transport/PublicServiceContractsTests.lean` |
 | C-287/17 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
 | C-393/17 | `InternalMarket/ServicesDirective.lean`, `InternalMarket/ServicesDirectiveTests.lean` |
+| C-411/17 | `Environment/EIA.lean`, `Environment/EIATests.lean` |
 | C-431/17 | `InternalMarket/LawyersEstablishment.lean`, `InternalMarket/LawyersEstablishmentTests.lean` |
 | C-476/17 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-516/17 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
@@ -467,6 +468,7 @@ Cases cited in more than one file (217):
 | `Competition/DamagesTests.lean` | 4 |
 | `Digital/ECommerce.lean` | 4 |
 | `Environment/EIA.lean` | 4 |
+| `Environment/EIATests.lean` | 4 |
 | `Environment/Natura2000.lean` | 4 |
 | `Environment/Tests.lean` | 4 |
 | `Food/GeneralFoodLaw.lean` | 4 |
@@ -486,7 +488,6 @@ Cases cited in more than one file (217):
 | `Competition/MergerProcedure.lean` | 3 |
 | `Consumer/UnfairCommercialPractices.lean` | 3 |
 | `Consumer/UnfairCommercialPracticesTests.lean` | 3 |
-| `Environment/EIATests.lean` | 3 |
 | `Environment/Waste.lean` | 3 |
 | `Institutions/Aarhus.lean` | 3 |
 | `InternalMarket/LawyersEstablishment.lean` | 3 |

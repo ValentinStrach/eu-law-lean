@@ -2367,7 +2367,8 @@
     "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
    ],
    "C-411/17": [
-    "EuLawLean/Environment/EIA.lean"
+    "EuLawLean/Environment/EIA.lean",
+    "EuLawLean/Environment/EIATests.lean"
    ],
    "C-431/17": [
     "EuLawLean/InternalMarket/LawyersEstablishment.lean",
@@ -3489,6 +3490,12 @@
     "C-50/09",
     "C-75/08"
    ],
+   "EuLawLean/Environment/EIATests.lean": [
+    "C-244/12",
+    "C-411/17",
+    "C-50/09",
+    "C-75/08"
+   ],
    "EuLawLean/Environment/Natura2000.lean": [
     "C-117/03",
     "C-127/02",
@@ -3593,11 +3600,6 @@
     "C-122/10",
     "C-261/07",
     "C-435/11"
-   ],
-   "EuLawLean/Environment/EIATests.lean": [
-    "C-244/12",
-    "C-50/09",
-    "C-75/08"
    ],
    "EuLawLean/Environment/Waste.lean": [
     "C-129/96",
@@ -4770,6 +4772,10 @@
    "C-393/17": [
     "EuLawLean/InternalMarket/ServicesDirective.lean",
     "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
+   ],
+   "C-411/17": [
+    "EuLawLean/Environment/EIA.lean",
+    "EuLawLean/Environment/EIATests.lean"
    ],
    "C-431/17": [
     "EuLawLean/InternalMarket/LawyersEstablishment.lean",
