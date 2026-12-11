@@ -152,9 +152,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**408 distinct cases** (399 Court of Justice, 9 General Court) are cited in 103 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**423 distinct cases** (414 Court of Justice, 9 General Court) are cited in 107 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 61 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (92):
+Cases cited in more than one file (106):
 
 | Case | Files |
 |---|---|
@@ -167,14 +167,20 @@ Cases cited in more than one file (92):
 | C-292/00 | `IP/TradeMark.lean`, `IP/TradeMarkTests.lean` |
 | C-40/01 | `IP/TradeMark.lean`, `IP/TradeMarkTests.lean` |
 | C-116/02 | `CivilJustice/LisPendens.lean`, `CivilJustice/Tests.lean` |
+| C-295/02 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-144/04 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
+| C-212/04 | `Social/FixedTermWork.lean`, `Social/FixedTermWorkTests.lean` |
 | C-351/04 | `Trade/Dumping.lean`, `Trade/Tests.lean` |
 | C-306/05 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-411/05 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
+| C-268/06 | `Social/FixedTermWork.lean`, `Social/FixedTermWorkTests.lean` |
 | C-460/06 | `Social/PregnantWorkers.lean`, `Social/PregnantWorkersTests.lean` |
 | C-463/06 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
 | C-48/07 | `Tax/DirectTax.lean`, `Tax/DirectTaxTests.lean` |
 | C-139/07 | `Institutions/AccessToDocuments.lean`, `Institutions/AccessToDocumentsTests.lean` |
+| C-278/07 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
+| C-279/07 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
+| C-280/07 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-388/07 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
 | C-5/08 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-204/08 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
@@ -182,13 +188,17 @@ Cases cited in more than one file (92):
 | C-144/09 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
 | C-162/09 | `Citizenship/Continuity.lean`, `Citizenship/PermanentResidence.lean` |
 | C-325/09 | `Citizenship/Continuity.lean`, `Citizenship/PermanentResidence.lean` |
+| C-367/09 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-447/09 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
 | C-70/10 | `IP/Enforcement.lean`, `IP/EnforcementTests.lean` |
 | C-125/10 | `Health/SPC.lean`, `Health/Tests.lean` |
 | C-135/10 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean`, `Copyright/TermAndRights.lean` |
+| C-201/10 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
+| C-202/10 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-214/10 | `Social/WorkTimeTests.lean`, `Social/WorkingTime.lean` |
 | C-337/10 | `Social/WorkTimeTests.lean`, `Social/WorkingTime.lean` |
 | C-424/10 | `Citizenship/Continuity.lean`, `Citizenship/PermanentResidence.lean` |
+| C-465/10 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-12/11 | `AirPassenger/Reg2026_2202/Comparison.lean`, `AirPassenger/Reg261/Care.lean`, `AirPassenger/Reg261/Extraordinary.lean` |
 | C-72/11 | `Sanctions/AfricaA.lean`, `Sanctions/AfricaB.lean`, `Sanctions/Americas.lean`, `Sanctions/AssetFreeze.lean`, `Sanctions/EuropeAsia.lean`, `Sanctions/IranYemenLibya.lean`, `Sanctions/Levant.lean`, `Sanctions/RussiaRegimes.lean`, `Sanctions/Terrorism.lean` |
 | C-154/11 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
@@ -201,6 +211,8 @@ Cases cited in more than one file (92):
 | C-333/13 | `Citizenship/EqualTreatment.lean`, `Citizenship/Residence.lean` |
 | C-360/13 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-580/13 | `IP/Enforcement.lean`, `IP/EnforcementTests.lean` |
+| C-52/14 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
+| C-59/14 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-67/14 | `Citizenship/EqualTreatment.lean`, `Citizenship/Residence.lean` |
 | C-106/14 | `Chemicals/Articles.lean`, `Chemicals/Tests.lean` |
 | C-555/14 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
@@ -208,8 +220,10 @@ Cases cited in more than one file (92):
 | C-117/15 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-255/15 | `AirPassenger/Reg2026_2202/Downgrading.lean`, `AirPassenger/Reg261/Downgrading.lean` |
 | C-256/15 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
+| C-436/15 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-494/15 | `IP/Enforcement.lean`, `IP/EnforcementTests.lean` |
 | C-527/15 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
+| C-584/15 | `Budget/FinancialInterests.lean`, `Budget/FinancialInterestsTests.lean` |
 | C-610/15 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-57/16 | `Institutions/AccessToDocuments.lean`, `Institutions/AccessToDocumentsTests.lean` |
 | C-103/16 | `Social/PregnantWorkers.lean`, `Social/PregnantWorkersTests.lean` |
@@ -251,7 +265,7 @@ Cases cited in more than one file (92):
 | C-713/23 | `Citizenship/FamilyMembers.lean`, `Citizenship/Tests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
 
-<details><summary>Cases per file (103 files)</summary>
+<details><summary>Cases per file (107 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -265,7 +279,9 @@ Cases cited in more than one file (92):
 | `IP/TradeMark.lean` | 15 |
 | `Competition/StateAidProcedure.lean` | 14 |
 | `Social/WorkingTime.lean` | 14 |
+| `Budget/FinancialInterests.lean` | 13 |
 | `CivilJustice/Tests.lean` | 13 |
+| `Budget/FinancialInterestsTests.lean` | 12 |
 | `IP/Enforcement.lean` | 12 |
 | `AirPassenger/Reg261/Extraordinary.lean` | 10 |
 | `Social/EqualTreatment.lean` | 9 |
@@ -319,6 +335,8 @@ Cases cited in more than one file (92):
 | `Procurement/Value.lean` | 2 |
 | `Sanctions/Levant.lean` | 2 |
 | `Sanctions/RussiaRegimes.lean` | 2 |
+| `Social/FixedTermWork.lean` | 2 |
+| `Social/FixedTermWorkTests.lean` | 2 |
 | `Social/PregnantWorkers.lean` | 2 |
 | `Social/PregnantWorkersTests.lean` | 2 |
 | `Tax/DAC/DAC6.lean` | 2 |

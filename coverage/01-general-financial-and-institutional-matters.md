@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 5 formalised, 1 partial (a few articles), 173 to do (formalised in Lean: 3.4 %). Articles: 37 of 95 covered (38.9 %), 12 partly, in the 6 of 6 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 7 formalised, 1 partial (a few articles), 171 to do (formalised in Lean: 4.5 %). Articles: 54 of 114 covered (47.4 %), 13 partly, in the 8 of 8 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -65,11 +65,11 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.40 Provisions governing the institutions
 
-51 acts, 49 to do.
+51 acts, 48 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [31958R0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31958R0001) | Reg 1/58 | C | EEC Council: Regulation No 1 determining the languages to be used by the European Economic Community | 01 | 108/223 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/28)) |
+| [31958R0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31958R0001) | Reg 1/58 | C | EEC Council: Regulation No 1 determining the languages to be used by the European Economic Community | 01 | 108/223 | 8/8 | complete: all 8 articles: Art. 1 official languages by date (24 on 11 December 2026, monotone), Art. 2 choice of language and reply in the same language, Art. 3 language of the State, Arts. 4 and 5 all official languages with the Irish derogation of 920/2005, 1257/2010 and 2015/2264 (Annex timetable, ended 1 January 2022), Arts. 6 and 7 rules of procedure as parameters, Art. 8 national choice; accession dates taken from the Treaties, not from the text |
 | [31967R0423](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31967R0423) | Reg 423/67 | C | determining the emoluments of members of the EEC and EAEC Commissions and of the High Authority who have... | 01 | 0/0 |  | to do |
 | [31981R3245](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R3245) | Reg 3245/81 | C | setting up a European Agency for Cooperation | 01, 11 | 1/6 |  | to do |
 | [31994R2965](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R2965) | Reg 2965/94 | C | setting up a Translation Centre for bodies of the European Union | 01 | 23/7 |  | to do |
@@ -199,13 +199,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.60 Financial and budgetary provisions
 
-31 acts, 31 to do.
+31 acts, 30 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31980R3308](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3308) | Reg 3308/80 | C | on the replacement of the European unit of account by the ECU in Community legal instruments | 01 | 24/1 |  | to do |
 | [31989R1553](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R1553) | Reg 1553/89 | C | on the definitive uniform arrangements for the collection of own resources accruing from value added tax | 01, 10 | 46/19 |  | to do |
-| [31995R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2988) | Reg 2988/95 | C | on the protection of the European Communities financial interests | 01, 09 | 178/247 |  | to do; claimed by @pdaures ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/21)) |
+| [31995R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2988) | Reg 2988/95 | C | on the protection of the European Communities financial interests | 01, 09 | 178/247 | 9/11, 1 partly | core provisions: protection of the financial interests (never amended; corrigendum of 1998 to Art. 7): definition of an irregularity (Art. 1(2)), legal basis prior to the irregularity and less severe penalty (Art. 2(2), C-295/02, C-367/09), limitation in proceedings: four years or a sectoral period of at least three, start on the later of the conduct and the prejudice or when a continuous or repeated irregularity ceases, repeated irregularities less than four years apart, interruption by a notified and precise act of the competent authority, absolute limit of twice the period not interrupted, suspension under Art. 6(1) with both readings of the exception, multiannual programmes (Art. 3(1), C-279/05, C-278/07, C-52/14, C-59/14, C-584/15, C-436/15), three years to implement a penalty decision (Art. 3(2)), longer national periods and the 30-year bar (Art. 3(3), C-201/10, C-465/10), measures limited to the advantage plus interest, artificial conditions (Art. 4), penalties and fault (Art. 5), criminal proceedings (Art. 6), persons concerned (Art. 7), Commission checks (Art. 9), Reg 2185/96 (Art. 10), entry into force 26.12.1995 (Art. 11); not Art. 8 |
 | [31996R2185](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2185) | Reg 2185/96 | C | concerning on-the-spot checks and inspections carried out by the Commission in order to protect the... | 01, 09 | 258/39 |  | to do |
 | [31996R2223](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2223) | Reg 2223/96 | C | on the European system of national and regional accounts in the Community | 01, 10, 14 | 61/8 |  | to do |
 | [32005R0257](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0257) | Reg 257/2005 | C | laying down the weightings applicable from 1 July 2004 to the remuneration of officials, contract staff... | 01 | 2/0 |  | to do |
