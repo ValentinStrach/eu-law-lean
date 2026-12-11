@@ -135,6 +135,8 @@ import EuLawLean.Institutions.Tests
 import EuLawLean.Digital.NIS2
 import EuLawLean.Digital.DORA
 import EuLawLean.Digital.NIS2DORATests
+import EuLawLean.Digital.OpenData
+import EuLawLean.Digital.OpenDataTests
 import EuLawLean.Digital.CRA
 import EuLawLean.Digital.DataAct
 import EuLawLean.Digital.ECommerce
