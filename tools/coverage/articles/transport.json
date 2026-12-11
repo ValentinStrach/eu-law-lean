@@ -345,6 +345,40 @@
     ],
     "note": "Consolidated version 02006L0126-20201101; repealed by Directive (EU) 2025/2205 with effect from 26 November 2029 (Art. 6(4)(c) from 26 November 2027), so fully applicable on 11 December 2026"
   },
+  "32007R0715": {
+    "version": "02007R0715-20200901",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "2",
+      "10",
+      "12",
+      "18"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "11",
+      "13",
+      "17"
+    ],
+    "note": "Consolidated version 02007R0715-20200901 (last amendment Regulation 2018/858, which deleted Arts. 6 to 9); no later amending act on CELLAR. Repealed by Regulation 2024/1257 with effect from 1 July 2030 (OJ text read). Annex I Tables 1 to 4 transcribed; defeat devices with the CJEU case law; qualitative duties as Boolean inputs, hence partial."
+  },
   "31992R3577": {
     "version": "01992R3577-20130701",
     "articles": [
