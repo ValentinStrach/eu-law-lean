@@ -3875,6 +3875,46 @@
     "note": "Art. 1 puts the annexed framework agreement into effect; its Clauses 2 to 8 are modelled under Art. 1 (Clause 1 purpose, Clause 8(2) and (4) to (6) not modelled); Art. 4 (addressees) not modelled",
     "version": "01999L0070-19990710"
   },
+  "32000L0043": {
+    "version": "02000L0043-20260619",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "8",
+      "16",
+      "18"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "7",
+      "9",
+      "15"
+    ],
+    "note": "Art. 13 deleted by Directive 2024/1499 (Art. 23, applicable from 19 June 2026)"
+  },
   "31979L0007": {
     "articles": [
       "1",
