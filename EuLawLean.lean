@@ -285,6 +285,8 @@ import EuLawLean.Company.EEIG
 import EuLawLean.Company.EEIGTests
 import EuLawLean.Copyright.TermAndRights
 import EuLawLean.Copyright.TermAndRightsTests
+import EuLawLean.CriminalProcedure.RightToInformation
+import EuLawLean.CriminalProcedure.RightToInformationTests
 import EuLawLean.Company.CompanyLaw
 import EuLawLean.Company.CompanyLawTests
 import EuLawLean.Company.Accounting
