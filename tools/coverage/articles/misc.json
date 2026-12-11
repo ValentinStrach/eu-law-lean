@@ -20632,6 +20632,61 @@
     ],
     "note": "Kazakhstan treated as removed from 19 May 2017 (consolidated version date, twentieth day after publication of 2017/749); serious injury, greatly increased quantities, clear foreseeability, critical situation and regional appropriateness are Boolean inputs; no duration cap for safeguard measures, regional measures must have a fixed end. Classes mirror the 2015/478 entry."
   },
+  "32015R0757": {
+    "version": "02015R0757-20250101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "22a",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "2",
+      "18",
+      "26"
+    ],
+    "partly": [
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "13",
+      "17",
+      "20",
+      "21",
+      "23"
+    ],
+    "note": "Annex I Part A formulae are images absent from the consolidated text: only the emission factors and the CO2-equivalent definition are modelled, GWPs (Delegated Reg 2020/1044) are inputs. Art. 10(c)-(e) read as disjoint voyage kinds. The 40/70/100 % phase-in is Art. 3gb of Directive 2003/87, reused from Climate/Compliance. The ETS amount takes MRV data already limited to the ships and gases of the Directive."
+  },
   "31994R2965": {
     "version": "01994R2965-20031001",
     "articles": [
