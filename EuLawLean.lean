@@ -599,6 +599,8 @@ import EuLawLean.Consumer.ADR
 import EuLawLean.Consumer.ADRTests
 import EuLawLean.Consumer.Accessibility
 import EuLawLean.Consumer.AccessibilityTests
+import EuLawLean.Consumer.CPC
+import EuLawLean.Consumer.CPCTests
 import EuLawLean.Competition.AidEnabling
 import EuLawLean.Competition.AidEnablingTests
 import EuLawLean.Competition.BlockExemptions
