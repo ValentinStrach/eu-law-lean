@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 5 formalised, 1 partial (a few articles), 173 to do (formalised in Lean: 3.4 %). Articles: 37 of 95 covered (38.9 %), 12 partly, in the 6 of 6 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 6 formalised, 1 partial (a few articles), 172 to do (formalised in Lean: 3.9 %). Articles: 46 of 106 covered (43.4 %), 13 partly, in the 7 of 7 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -199,13 +199,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.60 Financial and budgetary provisions
 
-31 acts, 31 to do.
+31 acts, 30 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31980R3308](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3308) | Reg 3308/80 | C | on the replacement of the European unit of account by the ECU in Community legal instruments | 01 | 24/1 |  | to do |
 | [31989R1553](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R1553) | Reg 1553/89 | C | on the definitive uniform arrangements for the collection of own resources accruing from value added tax | 01, 10 | 46/19 |  | to do |
-| [31995R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2988) | Reg 2988/95 | C | on the protection of the European Communities financial interests | 01, 09 | 178/247 |  | to do |
+| [31995R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2988) | Reg 2988/95 | C | on the protection of the European Communities financial interests | 01, 09 | 178/247 | 9/11, 1 partly | core provisions: protection of the financial interests (never amended; corrigendum of 1998 to Art. 7): definition of an irregularity (Art. 1(2)), legal basis prior to the irregularity and less severe penalty (Art. 2(2), C-295/02, C-367/09), limitation in proceedings: four years or a sectoral period of at least three, start on the later of the conduct and the prejudice or when a continuous or repeated irregularity ceases, repeated irregularities less than four years apart, interruption by a notified and precise act of the competent authority, absolute limit of twice the period not interrupted, suspension under Art. 6(1) with both readings of the exception, multiannual programmes (Art. 3(1), C-279/05, C-278/07, C-52/14, C-59/14, C-584/15, C-436/15), three years to implement a penalty decision (Art. 3(2)), longer national periods and the 30-year bar (Art. 3(3), C-201/10, C-465/10), measures limited to the advantage plus interest, artificial conditions (Art. 4), penalties and fault (Art. 5), criminal proceedings (Art. 6), persons concerned (Art. 7), Commission checks (Art. 9), Reg 2185/96 (Art. 10), entry into force 26.12.1995 (Art. 11); not Art. 8 |
 | [31996R2185](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2185) | Reg 2185/96 | C | concerning on-the-spot checks and inspections carried out by the Commission in order to protect the... | 01, 09 | 258/39 |  | to do |
 | [31996R2223](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2223) | Reg 2223/96 | C | on the European system of national and regional accounts in the Community | 01, 10, 14 | 61/8 |  | to do |
 | [32005R0257](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0257) | Reg 257/2005 | C | laying down the weightings applicable from 1 July 2004 to the remuneration of officials, contract staff... | 01 | 2/0 |  | to do |
