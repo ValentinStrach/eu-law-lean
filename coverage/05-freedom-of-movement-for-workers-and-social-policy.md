@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 12 formalised, 2 partial (a few articles), 101 to do (formalised in Lean: 12.2 %). Articles: 114 of 585 covered (19.5 %), 33 partly, in the 14 of 14 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 13 formalised, 2 partial (a few articles), 100 to do (formalised in Lean: 13.0 %). Articles: 125 of 607 covered (20.6 %), 38 partly, in the 15 of 15 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 85 to do.
+96 acts, 84 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -123,7 +123,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32017L2397](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L2397) | Dir 2017/2397 | EP+C | on the recognition of professional qualifications in inland navigation and repealing Council Directives... | 05, 07 | 5/3 |  | to do |
 | [32018L0131](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L0131) | Dir 2018/131 | C | implementing the Agreement concluded by the European Community Shipowners' Associations (ECSA) and the... | 05, 07 | 0/1 |  | to do |
 | [32019L1152](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1152) | Dir 2019/1152 | EP+C | on transparent and predictable working conditions in the European Union | 05 | 7/5 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/19)) |
-| [32019L1158](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1158) | Dir 2019/1158 | EP+C | on work-life balance for parents and carers and repealing Council Directive 2010/18/EU | 05 | 6/12 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/14)) |
+| [32019L1158](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1158) | Dir 2019/1158 | EP+C | on work-life balance for parents and carers and repealing Council Directive 2010/18/EU | 05 | 6/12 | 11/22, 5 partly | core provisions: paternity, parental and carers' leave, force majeure, pay with the Art. 20(2) and 20(7) rules, flexible working, Arts. 10 to 12 protections, dates (Arts. 2 to 12, 16, 18 to 21); not Arts. 13 to 15 and 17 |
 | [32019R1238](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1238) | Reg 2019/1238 | EP+C | on a pan-European Personal Pension Product (PEPP) | 05 | 5/0 |  | to do |
 | [32020L1057](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L1057) | Dir 2020/1057 | EP+C | laying down specific rules with respect to Directive 96/71/EC and Directive 2014/67/EU for posting drivers... | 05, 07 | 5/11 |  | to do |
 | [32021R0691](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0691) | Reg 2021/691 | EP+C | on the European Globalisation Adjustment Fund for Displaced Workers (EGF) and repealing Regulation (EU)... | 05 | 7/0 |  | to do |
