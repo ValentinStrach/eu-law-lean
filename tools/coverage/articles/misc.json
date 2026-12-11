@@ -4143,6 +4143,42 @@
     ],
     "note": "Ukraine protection (72 months to 4 March 2028) exceeds the literal 36-month cap of Art. 4; both readings modelled. Chapter III duties are Boolean inputs."
   },
+  "32001L0110": {
+    "version": "02001L0110-20260614",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "4b",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "4b",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "partly": [
+      "3",
+      "4a",
+      "6"
+    ],
+    "note": "Art. 6 still refers to Art. 4(2), replaced by 2024/1438; Art. 4a feasibility studies and Art. 6(3) revocation not modelled; Art. 3 is a Boolean input."
+  },
   "32009R0004": {
     "version": "02009R0004-20260716",
     "articles": [
