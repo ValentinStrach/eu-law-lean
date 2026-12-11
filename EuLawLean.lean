@@ -923,6 +923,8 @@ import EuLawLean.Finance.MoneyMarketFunds
 import EuLawLean.Finance.MoneyMarketFundsTests
 import EuLawLean.Finance.MotorInsurance
 import EuLawLean.Finance.MotorInsuranceTests
+import EuLawLean.Finance.PEPP
+import EuLawLean.Finance.PEPPTests
 import EuLawLean.Finance.PRIIPs
 import EuLawLean.Finance.PRIIPsTests
 import EuLawLean.Finance.PaymentAccounts
