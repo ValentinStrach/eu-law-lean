@@ -8856,6 +8856,38 @@
     ],
     "note": "Category 1 always requires a licence (any actor and quantity, on every date the entry is listed), also at product level after the Art. 2(a) exclusions; Art. 6 lifts only Arts. 3 to 5 for Category 2, labelling and notification remain; Annex I checked against the delegated acts 2018/729 to 2026/314 read on CELLAR; C-627/13, C-369/13 and C-806/21 operative parts read and modelled."
   },
+  "32004R0785": {
+    "version": "02004R0785-20200730",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "6",
+      "7",
+      "8a",
+      "11"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "8",
+      "10"
+    ],
+    "note": "Art. 6(2) and (3) as amended by Delegated Regulation 2020/1118 (1 288 SDR, 22 SDR per kg); Art. 2(2)(g) read as a war and terrorism carve-out only; Art. 7 amounts read as per accident; Art. 3(g) with C-6/14."
+  },
   "32016L2284": {
     "version": "02016L2284-20240206",
     "articles": [
