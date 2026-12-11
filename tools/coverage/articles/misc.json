@@ -6125,6 +6125,45 @@
     ],
     "note": "Version used: original text (never amended). Facts behind legal qualifications are Boolean inputs; Art. 2(16) return read as a share of the overall charge (income <= costs / (1 - rate))."
   },
+  "32019R0452": {
+    "version": "02019R0452-20211223",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "2",
+      "6",
+      "7",
+      "17"
+    ],
+    "partly": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "8",
+      "9",
+      "15",
+      "16"
+    ],
+    "note": "Repealed by Regulation (EU) 2026/1386 with effect from 17 January 2028; Annex replaced by Delegated Regulation 2026/2565 from 7 December 2026 (modelled). Calendar-day periods computed with Reg 1182/71."
+  },
   "32002R1606": {
     "version": "02002R1606-20080410",
     "articles": [
