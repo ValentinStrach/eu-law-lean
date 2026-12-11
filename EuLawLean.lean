@@ -1193,6 +1193,8 @@ import EuLawLean.Finance.CrossBorderPayments
 import EuLawLean.Finance.CrossBorderPaymentsTests
 import EuLawLean.Finance.DLTPilot
 import EuLawLean.Finance.DLTPilotTests
+import EuLawLean.Finance.ELTIF
+import EuLawLean.Finance.ELTIFTests
 import EuLawLean.Finance.Crowdfunding
 import EuLawLean.Finance.CrowdfundingTests
 import EuLawLean.Finance.EMIR
