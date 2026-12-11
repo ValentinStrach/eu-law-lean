@@ -25,17 +25,17 @@ directive and its implementing regulation). It contains:
 - `EuLawLean/<Area>/<Module>.lean`: the model, with theorems;
 - `EuLawLean/<Area>/<Module>Tests.lean`: concrete cases checked with `#guard` or `by decide`;
 - the two import lines appended to `EuLawLean.lean`;
-- one line for the act in the `MODELLED` table of `tools/coverage/coverage.py`;
+- one line for the act in the `MODELLED` table of `tools/coverage/coverage.py`: its status, its
+  modules and a description of what is modelled, which is what [MODULES.md](MODULES.md) shows;
 - the act's entry in `tools/coverage/articles/<batch>.json` (added, or updated when the pull
   request extends an act already modelled): the articles in force, and those covered or partly
   covered, following [`tools/coverage/articles/README.md`](tools/coverage/articles/README.md).
   Every covered or partly covered article must be cited ("Art. N") in the act's modules, and
   `python3 -I tools/coverage/check_articles.py` must pass (CI runs it), and so must
   `lake env lean verify/Axioms.lean` (no `sorry`, no `native_decide`, no new axioms);
-- a row in the table of the right section of `README.md` (or a new section).
 
 Do **not** commit the files that `tools/coverage/coverage.py` generates: `COVERAGE.md`,
-`coverage/*.md`, `docs/progress*.svg`, the progress block at the top of `README.md`,
+`coverage/*.md`, `MODULES.md`, `docs/progress*.svg`, the progress block at the top of `README.md`,
 `tools/coverage/data/acts.tsv` and `tools/coverage/data/extras.*`. Every merged pull request
 changes them, so committing them makes parallel pull requests conflict. A maintainer regenerates
 them on `main` after each merge. You can still run the script locally to see your act appear,
