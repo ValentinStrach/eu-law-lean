@@ -293,6 +293,8 @@ import EuLawLean.Environment.Pesticides
 import EuLawLean.Environment.PesticidesTests
 import EuLawLean.Environment.PublicParticipation
 import EuLawLean.Environment.PublicParticipationTests
+import EuLawLean.Environment.RoHS
+import EuLawLean.Environment.RoHSTests
 import EuLawLean.Environment.Seveso
 import EuLawLean.Environment.SevesoTests
 import EuLawLean.Environment.SewageSludge
