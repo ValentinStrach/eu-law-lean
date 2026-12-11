@@ -1229,6 +1229,8 @@ import EuLawLean.Transport.RailSafety
 import EuLawLean.Transport.RailSafetyTests
 import EuLawLean.Transport.RailwayArea
 import EuLawLean.Transport.RailwayAreaTests
+import EuLawLean.Transport.RecognisedOrganisations
+import EuLawLean.Transport.RecognisedOrganisationsTests
 import EuLawLean.Transport.RegistrationDocuments
 import EuLawLean.Transport.RegistrationDocumentsTests
 import EuLawLean.Transport.RoadHaulage
