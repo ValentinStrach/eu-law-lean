@@ -4220,6 +4220,42 @@
     ],
     "note": "Jurisdiction, applicable law and recognition core; secondary proceedings, registers, cooperation and group coordination only in part; qualitative tests are Boolean inputs."
   },
+  "32015R2120": {
+    "version": "02015R2120-20240515",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "6",
+      "7",
+      "6b",
+      "6c",
+      "6d",
+      "6e",
+      "6f",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5a",
+      "5b",
+      "9"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "10"
+    ],
+    "note": "Arts. 6b to 6f in the CELLAR list are Arts. 6b to 6f of Regulation 531/2012 inserted by Art. 7 (roaming, recast by Regulation 2022/612); not modelled."
+  },
   "32014L0017": {
     "version": "02014L0017-20231230",
     "articles": [
