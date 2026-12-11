@@ -192,6 +192,8 @@ import EuLawLean.InternalMarket.ConstructionProducts
 import EuLawLean.InternalMarket.ConstructionProductsTests
 import EuLawLean.InternalMarket.AerosolDispensers
 import EuLawLean.InternalMarket.AerosolDispensersTests
+import EuLawLean.InternalMarket.ChipsAct
+import EuLawLean.InternalMarket.ChipsActTests
 import EuLawLean.InternalMarket.Fertilisers
 import EuLawLean.InternalMarket.FertilisersTests
 import EuLawLean.InternalMarket.IMI
