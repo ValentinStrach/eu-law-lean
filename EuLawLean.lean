@@ -80,6 +80,8 @@ import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.MarketOrganisation
 import EuLawLean.Fisheries.MarketOrganisationTests
 import EuLawLean.Fisheries.Quotas
+import EuLawLean.Fisheries.TACManagement
+import EuLawLean.Fisheries.TACManagementTests
 import EuLawLean.Fisheries.TechnicalMeasures
 import EuLawLean.Fisheries.TechnicalMeasuresTests
 import EuLawLean.Fisheries.Control
