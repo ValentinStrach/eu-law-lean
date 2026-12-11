@@ -5784,6 +5784,51 @@
     ],
     "note": "Original text plus amending acts read on CELLAR; consolidated 02005R0396-20260819 not retrievable. Arts. 26, 27, 30 (2017/625) and 36, 37 (652/2014) are deleted but still in the cached article list."
   },
+  "32006L0007": {
+    "version": "02006L0007-20140101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "19"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7",
+      "8",
+      "9",
+      "12",
+      "13",
+      "14",
+      "17",
+      "18"
+    ],
+    "note": "Percentile values are inputs (log10 formula of Annex II footnote 15 not computed). Annex II points 1 and 3 overlap (good on column C, poor on column D); classification read cumulatively. Arts. 7 to 9 only as Boolean triggers."
+  },
   "32009R1069": {
     "version": "02009R1069-20191214",
     "articles": [
