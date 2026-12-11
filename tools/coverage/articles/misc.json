@@ -2083,6 +2083,53 @@
     ],
     "note": "Scope, contracting entities, thresholds, exclusions, exposure to competition, procedures, time limits and modification; selection, award and techniques not modelled."
   },
+  "32014L0049": {
+    "version": "02014L0049-20140702",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "covered": [
+      "5",
+      "10"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "11",
+      "12",
+      "13",
+      "14",
+      "16",
+      "19"
+    ],
+    "note": "Original text applies until 10 May 2028; Directive 2026/804 (CMDI) modelled only for Arts. 5, 6(2) and 8 from 11 May 2028. Temporary high balance amount and duration are national parameters (the original Art. 6(2) fixes no amount). Art. 13 risk weight is an input."
+  },
   "32006L0123": {
     "version": "32006L0123",
     "articles": [
