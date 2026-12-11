@@ -152,6 +152,51 @@
     ],
     "version": "01993L0109-20130127"
   },
+  "31994L0033": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "15a",
+      "16",
+      "17",
+      "17a",
+      "18"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "note": "Art. 9(3) (health assessment before night work), Arts. 14, 15, 16, 17a, 18 not modelled; Art. 15a: delegation and objection dates only; Art. 17: transposition and United Kingdom dates only",
+    "partly": [
+      "15a",
+      "17"
+    ],
+    "version": "01994L0033-20190726"
+  },
   "32000L0078": {
     "articles": [
       "1",
