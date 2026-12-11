@@ -1114,54 +1114,59 @@ def progress_svg(main, dark=False):
     c = status_counts(main)
     f, pa = c["formalised"], c["partial"]
     done = f + pa
+    st = art_stats(main)
+    comp = st["complete"]
+    core = f - comp
     xr = sum(1 for a in main if a["xref"])
     step = 50 if done < 200 else 100
     goal = (done // step + 1) * step
     bg, border = ("#0d1117", "#30363d") if dark else ("#ffffff", "#d0d7de")
     ink, muted, track = ("#e6edf3", "#8b949e", "#21262d") if dark else ("#1f2328", "#6e7781", "#eef1f4")
-    green, amber, blue = ("#3fb950", "#d29922", "#4493f8") if dark else ("#2f7d3a", "#c98a12", "#2457c5")
+    dgreen, green, amber, blue = (("#2ea043", "#7ee787", "#d29922", "#4493f8") if dark
+                                  else ("#1a5e2a", "#7cc68a", "#c98a12", "#2457c5"))
     W, x0, bw = 640, 32, 576
-    def seg(x, w, col):
-        return f'<rect x="{x:.2f}" y="150" width="{w:.2f}" height="18" fill="{col}"/>' if w > 0 else ""
-    wf = max(bw * f / n, 3 if f else 0)
-    wp = max(bw * pa / n, 3 if pa else 0)
     sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
     serif = "Georgia, 'Times New Roman', serif"
     def num(v):
         return f"{v:,}"
-    mw = 200
+    def seg(x, w, col):
+        return f'<rect x="{x:.2f}" y="176" width="{w:.2f}" height="18" fill="{col}"/>' if w > 0 else ""
+    ws = [max(bw * k / n, 3 if k else 0) for k in (comp, core, pa)]
+    xs = [x0, x0 + ws[0], x0 + ws[0] + ws[1]]
     full = complete_chapters(main)
-    st = art_stats(main)
-    notes = [f"Articles: {num(st['covered'])} of {num(st['total'])} in modelled acts covered "
-             f"({pct(st['covered'], st['total'])}); {st['complete']} acts complete."]
+    notes = [f"Basic regulations and directives in force on {DATE}.",
+             "Articles: covered articles of the started acts, from their consolidated texts.",
+             f"Cross-references also checked for {xr} acts (not counted as progress)."]
     if full:
-        notes.append(f'Chapters complete: {", ".join(full)} (of 20 chapters of the Directory).')
-    dy = 20 * len(notes) + 2
-    H = 350 + dy
-    extra = "".join(f'<text x="{x0}" y="{276 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
-                    for i, t in enumerate(notes))
+        notes.append(f'Chapters with every act started: {", ".join(full)} (of 20).')
+    H = 350 + 20 * len(notes)
+    legend = [(dgreen, f"{num(comp)} complete", 0), (green, f"{num(core)} core provisions", 130),
+              (amber, f"{num(pa)} partial", 310), (track, f"{num(n - done)} to do", 430)]
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="{done} of {n} EU acts formalised in Lean ({pct(done, n)}); {alt_articles(main)}">',
+        f'aria-label="{done} of {n} EU acts started in Lean ({pct(done, n)}), {comp} complete; {alt_articles(main)}">',
         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{bg}" stroke="{border}" stroke-width="1.5"/>',
-        f'<text x="{x0}" y="58" font-family="{serif}" font-size="26" fill="{ink}">Progress: {num(done)} of {num(n)} EU acts formalised in Lean</text>',
-        f'<text x="{x0}" y="122" font-family="{serif}" font-size="44" fill="{ink}">{100 * done / n:.1f}%</text>',
-        '<defs><clipPath id="bar"><rect x="32" y="150" width="576" height="18" rx="9"/></clipPath></defs>',
-        f'<rect x="{x0}" y="150" width="{bw}" height="18" rx="9" fill="{track}"/>',
-        f'<g clip-path="url(#bar)">{seg(x0, wf, green)}{seg(x0 + wf, wp, amber)}</g>',
-        f'<rect x="{x0}" y="190" width="13" height="13" rx="3" fill="{green}"/>',
-        f'<text x="{x0 + 22}" y="202" font-family="{sans}" font-size="16" fill="{ink}">{num(f)} formalised</text>',
-        f'<rect x="{x0 + 170}" y="190" width="13" height="13" rx="3" fill="{amber}"/>',
-        f'<text x="{x0 + 192}" y="202" font-family="{sans}" font-size="16" fill="{ink}">{num(pa)} partial</text>',
-        f'<rect x="{x0 + 310}" y="190" width="13" height="13" rx="3" fill="{track}" stroke="{border}"/>',
-        f'<text x="{x0 + 332}" y="202" font-family="{sans}" font-size="16" fill="{ink}">{num(n - done)} to do</text>',
-        f'<text x="{x0}" y="236" font-family="{sans}" font-size="14" fill="{muted}">Basic regulations and directives in force on {DATE}.</text>',
-        f'<text x="{x0}" y="256" font-family="{sans}" font-size="14" fill="{muted}">Cross-references also checked for {xr} acts (not counted as progress).</text>',
-        extra,
-        f'<text x="{x0}" y="{294 + dy}" font-family="{sans}" font-size="16" fill="{ink}">Next milestone: '
-        f'<tspan font-weight="700">{num(goal)}</tspan> acts, {num(goal - done)} to go</text>',
-        f'<rect x="{x0}" y="{310 + dy}" width="{mw}" height="8" rx="4" fill="{track}"/>',
-        f'<rect x="{x0}" y="{310 + dy}" width="{mw * done / goal:.2f}" height="8" rx="4" fill="{blue}"/>',
+        f'<text x="{x0}" y="56" font-family="{serif}" font-size="26" fill="{ink}">EU law in Lean: {num(n)} acts in force</text>',
+        f'<text x="{x0}" y="118" font-family="{serif}" font-size="44" fill="{ink}">{100 * done / n:.1f}%</text>',
+        f'<text x="{x0}" y="146" font-family="{sans}" font-size="15" fill="{muted}">acts started ({num(done)} of {num(n)})</text>',
+        f'<text x="{x0 + 300}" y="118" font-family="{serif}" font-size="44" fill="{ink}">{100 * st["covered"] / st["total"]:.1f}%</text>',
+        f'<text x="{x0 + 300}" y="146" font-family="{sans}" font-size="15" fill="{muted}">of their articles covered ({num(st["covered"])} of {num(st["total"])})</text>',
+        '<defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath></defs>',
+        f'<rect x="{x0}" y="176" width="{bw}" height="18" rx="9" fill="{track}"/>',
+        f'<g clip-path="url(#bar)">{seg(xs[0], ws[0], dgreen)}{seg(xs[1], ws[1], green)}{seg(xs[2], ws[2], amber)}</g>',
+    ]
+    for col, label, dx in legend:
+        stroke = f' stroke="{border}"' if col == track else ""
+        out.append(f'<rect x="{x0 + dx}" y="214" width="13" height="13" rx="3" fill="{col}"{stroke}/>')
+        out.append(f'<text x="{x0 + dx + 20}" y="226" font-family="{sans}" font-size="15" fill="{ink}">{label}</text>')
+    out += [f'<text x="{x0}" y="{262 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
+            for i, t in enumerate(notes)]
+    y = 262 + 20 * len(notes) + 18
+    out += [
+        f'<text x="{x0}" y="{y}" font-family="{sans}" font-size="16" fill="{ink}">Next milestone: '
+        f'<tspan font-weight="700">{num(goal)}</tspan> acts started, {num(goal - done)} to go</text>',
+        f'<rect x="{x0}" y="{y + 16}" width="200" height="8" rx="4" fill="{track}"/>',
+        f'<rect x="{x0}" y="{y + 16}" width="{200 * done / goal:.2f}" height="8" rx="4" fill="{blue}"/>',
         "</svg>",
     ]
     return "\n".join(out) + "\n"
@@ -1190,7 +1195,7 @@ def write_readme_progress(main):
         "<!-- progress:start (generated by tools/coverage/coverage.py, do not edit) -->",
         "<a href=\"COVERAGE.md\"><picture>",
         "  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/progress-dark.svg\">",
-        f"  <img alt=\"Progress: {done} of {n} EU acts formalised in Lean ({pct(done, n)}); {alt_articles(main)}\" src=\"docs/progress.svg\" width=\"640\">",
+        f"  <img alt=\"Progress: {done} of {n} EU acts started in Lean ({pct(done, n)}); {alt_articles(main)}\" src=\"docs/progress.svg\" width=\"640\">",
         "</picture></a>",
         "",
         f"Out of the {n} basic regulations and directives of the Parliament and Council or of the "
