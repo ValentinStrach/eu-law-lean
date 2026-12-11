@@ -441,6 +441,8 @@ import EuLawLean.Social.PregnantWorkers
 import EuLawLean.Social.PregnantWorkersTests
 import EuLawLean.Social.ProfessionalQualifications
 import EuLawLean.Social.ProfessionalQualificationsTests
+import EuLawLean.Social.RaceEquality
+import EuLawLean.Social.RaceEqualityTests
 import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
 import EuLawLean.Social.YoungWorkers
