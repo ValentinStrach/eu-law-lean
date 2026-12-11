@@ -395,6 +395,8 @@ import EuLawLean.Food.GMFoodFeedTests
 import EuLawLean.Food.GMOTraceability
 import EuLawLean.Food.GMOTraceabilityTests
 import EuLawLean.Food.Tests
+import EuLawLean.Food.Zoonoses
+import EuLawLean.Food.ZoonosesTests
 import EuLawLean.Health.Regime
 import EuLawLean.Health.CentralisedScope
 import EuLawLean.Health.ClinicalTrials
