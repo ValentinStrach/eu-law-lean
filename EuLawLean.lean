@@ -4,6 +4,8 @@ import EuLawLean.AirPassenger.Reg261.Theorems
 import EuLawLean.AirPassenger.Reg261.Tests
 import EuLawLean.AirPassenger.Reg2026_2202
 import EuLawLean.AirPassenger.Regime
+import EuLawLean.Aviation.AirCarrierInsurance
+import EuLawLean.Aviation.AirCarrierInsuranceTests
 import EuLawLean.Aviation.AirServices
 import EuLawLean.Aviation.AirServicesTests
 import EuLawLean.Aviation.AirportCharges
