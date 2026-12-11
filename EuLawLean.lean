@@ -783,6 +783,8 @@ import EuLawLean.Migration.TemporaryProtection
 import EuLawLean.Migration.TemporaryProtectionTests
 import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
+import EuLawLean.Migration.SeasonalWorkers
+import EuLawLean.Migration.SeasonalWorkersTests
 import EuLawLean.Migration.IntraCorporateTransfer
 import EuLawLean.Migration.IntraCorporateTransferTests
 import EuLawLean.Social.FreeMovementWorkers
