@@ -275,6 +275,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `AfricaATests.lean` | Committee periods in working days, DR Congo annexes, prior judgments, the gold cut-off, the cyanide wind-down, charcoal, mining explosives |
 | `Thematic.lean` | Thematic regimes on a shared skeleton: chemical weapons (2018/1542), cyber-attacks (2019/796, with its field of application and significant-effect factors) and global human rights (2020/1998), with each regime's humanitarian exemption; and the sanctions crimes Directive 2024/1226 (offences, EUR 10 000 threshold with aggregation, prison floors, fines by turnover, limitation, jurisdiction). Proved: prison floors are monotone in value and never above 5 years; the two fine tiers break even at EUR 800 million turnover and neither method dominates |
 | `ThematicTests.lean` | Cyber incidents, humanitarian exemptions with the asterisk carve-out, derogation timing, aggregated transfers, fine floors, limitation |
+| `Americas.lean` | Venezuela (2017/2063, with the equipment and services measures), Nicaragua (2019/1716), Haiti (2022/2309, UN and Council lists, arms embargo) and Guatemala (2024/287) on a shared skeleton. Proved: the Venezuela Regulation does not itself ban exporting military goods, only related services and financing; brokering repression equipment can never be authorised; a Union judgment given after listing works for Haiti's Council list but not its UN list; every autonomous regime here lapses in 2027 unless renewed |
+| `AmericasTests.lean` | Committee working days, information and reporting periods, derogations, exemptions, ownership, trade cases |
 
 ### Social: equal treatment and pay transparency (`EuLawLean/Social/`)
 
