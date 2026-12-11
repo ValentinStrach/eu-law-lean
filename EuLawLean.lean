@@ -146,6 +146,8 @@ import EuLawLean.Social.TransferOfUndertakings
 import EuLawLean.Social.TransferOfUndertakingsTests
 import EuLawLean.Social.TemporaryAgencyWork
 import EuLawLean.Social.TemporaryAgencyWorkTests
+import EuLawLean.Social.PostingOfWorkers
+import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
 import EuLawLean.Trade.Measures
 import EuLawLean.Trade.Timeline
