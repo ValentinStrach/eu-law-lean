@@ -1209,6 +1209,8 @@ import EuLawLean.Social.WorkLifeBalance
 import EuLawLean.Social.WorkLifeBalanceTests
 import EuLawLean.Transport.SeaPassengers
 import EuLawLean.Transport.SeaPassengersTests
+import EuLawLean.Transport.SeatBelts
+import EuLawLean.Transport.SeatBeltsTests
 import EuLawLean.Transport.ShipPollution
 import EuLawLean.Transport.ShipPollutionTests
 import EuLawLean.Transport.ShipSecurity
