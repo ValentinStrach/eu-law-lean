@@ -447,6 +447,8 @@ import EuLawLean.Environment.Landfill
 import EuLawLean.Environment.LandfillTests
 import EuLawLean.Environment.GMO
 import EuLawLean.Environment.GMOTests
+import EuLawLean.Environment.IndustrialEmissions
+import EuLawLean.Environment.IndustrialEmissionsTests
 import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
 import EuLawLean.Social.Insolvency
