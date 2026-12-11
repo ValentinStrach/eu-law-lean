@@ -205,6 +205,8 @@ import EuLawLean.Competition.AntitrustProcedureTests
 import EuLawLean.Competition.Fines
 import EuLawLean.Competition.AntitrustTests
 import EuLawLean.Banking.Waterfall
+import EuLawLean.Banking.WindingUp
+import EuLawLean.Banking.WindingUpTests
 import EuLawLean.Budget.Conditionality
 import EuLawLean.Budget.ConditionalityTests
 import EuLawLean.Budget.EPPO
