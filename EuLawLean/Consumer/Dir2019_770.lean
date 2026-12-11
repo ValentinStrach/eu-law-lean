@@ -23,6 +23,9 @@ Modelled:
 * Art. 14: remedies: bringing into conformity first; price reduction only where a price is paid;
   termination not for a minor lack of conformity where a price is paid (Art. 14(6)), but
   available where the consumer pays with personal data only.
+* Art. 16(3) and (4): after termination, continued use by the trader and retrieval on request of
+  non-personal content provided or created by the consumer. Art. 16(2) refers personal data to
+  the GDPR. The content rules below concern individual items after termination.
 
 Correction to the brief: unlike Directive 2019/771, Art. 11(2) does not itself set a two-year
 liability period: the trader is liable for any lack of conformity existing at supply, and only a
@@ -204,5 +207,76 @@ theorem data_termination_even_if_minor (c : Contract) (f : RemedyFacts)
 theorem no_reduction_without_price (c : Contract) (f : RemedyFacts) (hp : c.pricePaid = false) :
     priceReduction c f = false := by
   simp [priceReduction, hp]
+
+/-! ## Consumer content after termination (Art. 16(3) and (4)) -/
+
+/-- Art. 16(3)(c): whether the trader aggregated the content with other data and, if so,
+    what it would take to separate it. -/
+inductive Aggregation where
+  | none
+  | separable
+  | disproportionateEffort
+  | inseparable
+  deriving DecidableEq, Repr
+
+/-- Art. 16(3) and (4): one item of non-personal content provided or created by the consumer
+    through use of the digital content or service. The contract has been terminated. -/
+structure ConsumerContent where
+  /-- Art. 16(3)(a): the item has no utility outside the supplied content or service. -/
+  noOutsideUtility : Bool := false
+  /-- Art. 16(3)(b): the item relates only to the consumer's activity in the supplied
+      content or service. -/
+  solelyUsageActivity : Bool := false
+  aggregation : Aggregation := .none
+  /-- Art. 16(3)(d): the consumer and others generated the item together. -/
+  jointlyGenerated : Bool := false
+  /-- Art. 16(3)(d): other consumers can continue to use this item. -/
+  othersCanStillUse : Bool := false
+  deriving Repr
+
+/-- Art. 16(4), first subparagraph: only the exceptions in Art. 16(3)(a) to (c)
+    exclude the item from the consumer's retrieval right. -/
+def ConsumerContent.retrievable (c : ConsumerContent) : Bool :=
+  !(c.noOutsideUtility || c.solelyUsageActivity ||
+    c.aggregation == .disproportionateEffort || c.aggregation == .inseparable)
+
+/-- Art. 16(3)(a) to (d): whether the trader must refrain from using the item. -/
+def ConsumerContent.traderMustRefrain (c : ConsumerContent) : Bool :=
+  c.retrievable && !(c.jointlyGenerated && c.othersCanStillUse)
+
+/-- Art. 16(4), first subparagraph: the trader's duty to make the item available arises
+    on the consumer's request. -/
+def ConsumerContent.mustMakeAvailable (c : ConsumerContent) (requested : Bool) : Bool :=
+  requested && c.retrievable
+
+/-- Art. 16(4), second subparagraph: terms on which the consumer can retrieve the item.
+    The charge is for retrieval, excluding the consumer's own connection costs (recital 71).
+    A reasonable time is assessed on the facts of the case. -/
+structure Retrieval where
+  chargeCents : Nat
+  withoutTraderHindrance : Bool
+  withinReasonableTime : Bool
+  commonlyUsedFormat : Bool
+  machineReadableFormat : Bool
+  deriving Repr
+
+/-- Art. 16(4), second subparagraph: the five requirements for retrieval are cumulative. -/
+def Retrieval.complies (r : Retrieval) : Bool :=
+  r.chargeCents == 0 && r.withoutTraderHindrance && r.withinReasonableTime &&
+    r.commonlyUsedFormat && r.machineReadableFormat
+
+/-- Art. 16(3) and (4): whenever the trader must stop using an item, a consumer who requests
+    it is entitled to have it made available. -/
+theorem retrievable_on_request_of_restricted_use (c : ConsumerContent)
+    (h : c.traderMustRefrain = true) : c.mustMakeAvailable true = true := by
+  cases hr : c.retrievable <;> simp_all [ConsumerContent.traderMustRefrain,
+    ConsumerContent.mustMakeAvailable]
+
+/-- Art. 16(3)(d) and (4): a retrievable joint work still usable by others falls under the
+    continued-use exception and must still be made available to the requesting consumer. -/
+theorem joint_content_on_request (c : ConsumerContent) (hr : c.retrievable = true)
+    (hj : c.jointlyGenerated = true) (hu : c.othersCanStillUse = true) :
+    c.traderMustRefrain = false ∧ c.mustMakeAvailable true = true := by
+  simp [ConsumerContent.traderMustRefrain, ConsumerContent.mustMakeAvailable, hr, hj, hu]
 
 end EuLaw.Consumer.Dir2019_770

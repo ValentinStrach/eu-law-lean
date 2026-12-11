@@ -186,6 +186,31 @@ def cloud : Dir2019_770.Contract := { suppliedOn := ⟨2026, 9, 1⟩, supply := 
 #guard !priceReduction { cloud with pricePaid := false } { notCured := true }
 #guard !termination cloud {}
 
+-- A collaboratively made non-personal game map can also be played outside the service.
+private def sharedMap : ConsumerContent := { jointlyGenerated := true, othersCanStillUse := true }
+
+-- Art. 16(3)(d) and (4): other players may keep using the map. Its creator can request a copy.
+#guard !sharedMap.traderMustRefrain && sharedMap.mustMakeAvailable true
+#guard !sharedMap.mustMakeAvailable false
+#guard { sharedMap with othersCanStillUse := false }.traderMustRefrain
+#guard { sharedMap with jointlyGenerated := false }.traderMustRefrain
+
+-- Art. 16(3)(a) to (c): an exception shared by the two rules also excludes retrieval of a joint work.
+#guard !{ sharedMap with noOutsideUtility := true }.mustMakeAvailable true
+#guard !({ solelyUsageActivity := true } : ConsumerContent).traderMustRefrain
+#guard !({ aggregation := .inseparable } : ConsumerContent).mustMakeAvailable true
+#guard !({ aggregation := .disproportionateEffort } : ConsumerContent).mustMakeAvailable true
+#guard ({ aggregation := .separable } : ConsumerContent).mustMakeAvailable true
+
+-- Art. 16(4): a timely and unhindered download in a common machine-readable format.
+private def mapDownload : Retrieval := ⟨0, true, true, true, true⟩
+#guard mapDownload.complies
+#guard !{ mapDownload with chargeCents := 1 }.complies
+#guard !{ mapDownload with withoutTraderHindrance := false }.complies
+#guard !{ mapDownload with withinReasonableTime := false }.complies
+#guard !{ mapDownload with commonlyUsedFormat := false }.complies
+#guard !{ mapDownload with machineReadableFormat := false }.complies
+
 end DCD
 
 example : liabilityMonths germany { phone with repaired := true } = some 36 := by decide
