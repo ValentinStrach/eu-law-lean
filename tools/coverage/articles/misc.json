@@ -1459,6 +1459,53 @@
     ],
     "note": "Classification (Annex VIII) is fully modelled under Art. 51; most other chapters not modelled."
   },
+  "32019L1024": {
+    "version": "32019L1024",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "12",
+      "17",
+      "19",
+      "20"
+    ],
+    "partly": [
+      "5",
+      "10",
+      "11",
+      "13",
+      "14",
+      "15",
+      "18"
+    ],
+    "note": "Version used: original text (never amended). Facts behind legal qualifications are Boolean inputs; Art. 2(16) return read as a share of the overall charge (income <= costs / (1 - rate))."
+  },
   "32019R1715": {
     "version": "02019R1715-20211201",
     "articles": [
