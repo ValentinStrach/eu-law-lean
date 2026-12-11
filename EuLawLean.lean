@@ -667,6 +667,8 @@ import EuLawLean.Environment.MiningWaste
 import EuLawLean.Environment.MiningWasteTests
 import EuLawLean.Environment.GMO
 import EuLawLean.Environment.GMOTests
+import EuLawLean.Environment.Groundwater
+import EuLawLean.Environment.GroundwaterTests
 import EuLawLean.Environment.IndustrialEmissions
 import EuLawLean.Environment.IndustrialEmissionsTests
 import EuLawLean.Transport.BusPassengers
