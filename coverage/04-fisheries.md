@@ -24,7 +24,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32006R1921](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1921) | Reg 1921/2006 | EP+C | on the submission of statistical data on landings of fishery products in Member States and repealing... | 04 | 2/0 |  | to do |
 | [32009R0216](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0216) | Reg 216/2009 | EP+C | on the submission of nominal catch statistics by Member States fishing in certain areas other than those... | 04 | 30/0 |  | to do |
 | [32009R0217](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0217) | Reg 217/2009 | EP+C | on the submission of catch and activity statistics by Member States fishing in the north-west Atlantic... | 04 | 18/0 |  | to do |
-| [32009R0218](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0218) | Reg 218/2009 | EP+C | on the submission of nominal catch statistics by Member States fishing in the north-east Atlantic (recast) | 04 | 49/0 |  | to do |
+| [32009R0218](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0218) | Reg 218/2009 | EP+C | on the submission of nominal catch statistics by Member States fishing in the north-east Atlantic (recast) | 04 | 49/0 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/538)) |
 
 ## 04.10 Common fisheries policy
 
