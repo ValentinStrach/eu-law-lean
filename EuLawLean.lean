@@ -811,6 +811,8 @@ import EuLawLean.Finance.Transparency
 import EuLawLean.Finance.TransparencyTests
 import EuLawLean.Finance.UCITS
 import EuLawLean.Finance.UCITSTests
+import EuLawLean.Fisheries.Baltic
+import EuLawLean.Fisheries.BalticTests
 import EuLawLean.Programmes.Investment
 import EuLawLean.Programmes.InvestmentTests
 import EuLawLean.Programmes.SpaceProgramme
