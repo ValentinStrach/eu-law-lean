@@ -6,6 +6,8 @@ import EuLawLean.AirPassenger.Reg2026_2202
 import EuLawLean.AirPassenger.Regime
 import EuLawLean.Aviation.AirServices
 import EuLawLean.Aviation.AirServicesTests
+import EuLawLean.Aviation.AirportCharges
+import EuLawLean.Aviation.AirportChargesTests
 import EuLawLean.Aviation.CarrierLiability
 import EuLawLean.Aviation.CarrierLiabilityTests
 import EuLawLean.Aviation.GroundHandling
