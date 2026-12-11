@@ -361,3 +361,5 @@ import EuLawLean.Nuclear.Safety
 import EuLawLean.Nuclear.SafetyTests
 import EuLawLean.Nuclear.FoodWater
 import EuLawLean.Nuclear.FoodWaterTests
+import EuLawLean.Nuclear.Waste
+import EuLawLean.Nuclear.WasteTests
