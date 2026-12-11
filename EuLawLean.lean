@@ -659,6 +659,8 @@ import EuLawLean.Programmes.EuroHPC
 import EuLawLean.Programmes.EuroHPCTests
 import EuLawLean.Programmes.HorizonEurope
 import EuLawLean.Programmes.HorizonEuropeTests
+import EuLawLean.Programmes.HumanitarianAid
+import EuLawLean.Programmes.HumanitarianAidTests
 import EuLawLean.Programmes.IRIS
 import EuLawLean.Programmes.IRISTests
 import EuLawLean.Institutions.OfficialJournal
