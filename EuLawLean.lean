@@ -380,6 +380,8 @@ import EuLawLean.Food.FoodSupplements
 import EuLawLean.Food.FoodSupplementsTests
 import EuLawLean.Food.GMFoodFeed
 import EuLawLean.Food.GMFoodFeedTests
+import EuLawLean.Food.GMOTraceability
+import EuLawLean.Food.GMOTraceabilityTests
 import EuLawLean.Food.Tests
 import EuLawLean.Health.Regime
 import EuLawLean.Health.CentralisedScope
