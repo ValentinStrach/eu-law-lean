@@ -1025,6 +1025,8 @@ import EuLawLean.Programmes.UkraineFacility
 import EuLawLean.Programmes.UkraineFacilityTests
 import EuLawLean.Statistics.NationalAccounts
 import EuLawLean.Statistics.NationalAccountsTests
+import EuLawLean.Statistics.WasteStatistics
+import EuLawLean.Statistics.WasteStatisticsTests
 import EuLawLean.Finance.Markets
 import EuLawLean.Finance.MarketsTests
 import EuLawLean.Economy.Euro
