@@ -677,6 +677,8 @@ import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
 import EuLawLean.Transport.RailwayArea
 import EuLawLean.Transport.RailwayAreaTests
+import EuLawLean.Transport.RegistrationDocuments
+import EuLawLean.Transport.RegistrationDocumentsTests
 import EuLawLean.Transport.RoadHaulage
 import EuLawLean.Transport.RoadHaulageTests
 import EuLawLean.Transport.RoadOperators
