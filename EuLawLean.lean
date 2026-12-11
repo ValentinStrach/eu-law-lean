@@ -108,6 +108,8 @@ import EuLawLean.Fisheries.ExternalFleetTests
 import EuLawLean.Fisheries.IUU
 import EuLawLean.Fisheries.IUUTests
 import EuLawLean.Fisheries.Tests
+import EuLawLean.Fisheries.WesternMediterranean
+import EuLawLean.Fisheries.WesternMediterraneanTests
 import EuLawLean.Fisheries.WesternWaters
 import EuLawLean.Fisheries.WesternWatersTests
 import EuLawLean.Food.AddedNutrients
