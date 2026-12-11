@@ -7,13 +7,13 @@ Source: <https://eur-lex.europa.eu/eli/dir/2011/92/oj>, consolidated text
 02011L0092-20140515 (<https://eur-lex.europa.eu/eli/dir/2011/92/2014-05-15/eng>).
 The version selectors implement Directive 2014/52/EU, Art. 3
 (<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The original procedure sections use the
-2011 text as published (CELEX 32011L0092, Arts. 3 to 5 and Annexes III and IV).
+2011 text as published (CELEX 32011L0092, Arts. 3 to 11 and Annexes III and IV).
 The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside this model.
 
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
-Full national transposition, substantive environmental findings and the original consultation,
-decision and review procedures are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
+Full national transposition and substantive environmental findings are outside the coverage.
+Original consultation, decision and review duties and amended Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -1430,6 +1430,15 @@ inductive InformationExchange where
   | domestic | transmissionUnderArt7 | receiptUnderArt7
   deriving DecidableEq, Repr
 
+/-- Original Art. 10: select the established limitation. Both legs of an Art. 7
+    exchange use the project State's limitations. This states only the rule in
+    Art. 10 and does not resolve obligations under other Union legislation. -/
+def originalInformationRestrictionApplies (exchange : InformationExchange)
+    (domesticLimitation projectStateLimitation : Finding) : Finding :=
+  match exchange with
+  | .domestic => domesticLimitation
+  | .transmissionUnderArt7 | .receiptUnderArt7 => projectStateLimitation
+
 /-- Art. 10: apply established confidentiality or public-interest limitations, including
     commercial and industrial confidentiality and intellectual property. In Art. 7 exchanges
     use the limitations of the project State for transmission and receipt. The effect of
@@ -1438,10 +1447,8 @@ inductive InformationExchange where
 def informationRestrictionApplies (exchange : InformationExchange)
     (domesticLimitation projectStateLimitation compatibleWithDirective2003_4 : Finding) :
     Finding :=
-  let limitation := match exchange with
-    | .domestic => domesticLimitation
-    | .transmissionUnderArt7 | .receiptUnderArt7 => projectStateLimitation
-  limitation.and compatibleWithDirective2003_4
+  (originalInformationRestrictionApplies exchange domesticLimitation projectStateLimitation).and
+    compatibleWithDirective2003_4
 
 /-- Art. 10: sending and receiving within Art. 7 are subject to the same source
     of limitations, even if the two States' own rules differ. -/
@@ -1449,6 +1456,138 @@ theorem transboundaryTransmissionAndReceiptAgree (domestic origin access : Findi
     informationRestrictionApplies .transmissionUnderArt7 domestic origin access =
     informationRestrictionApplies .receiptUnderArt7 domestic origin access := by
   rfl
+
+/-! ## Original consultation, decision and review -/
+
+/-- Original Art. 6(2)(a)-(g): matters covered by the public notice. The
+    notice about Art. 7 is required when that article applies. -/
+inductive OriginalPublicNoticeItem where
+  | applicationForDevelopmentConsent | assessmentProcedure | applicabilityOfArt7
+  | competentAuthoritiesContactsAndResponseSchedule | possibleOrDraftDecision
+  | availabilityOfArticle5Information | informationAccessTimesPlacesAndMeans
+  | publicParticipationArrangements
+  deriving DecidableEq, Repr
+
+/-- Original Art. 6(1)-(6): evidence of the domestic procedure for a project
+    subject to ordinary consultation. The information duties in paragraph 3(b)-(c)
+    are evaluated under the applicable national law and Directive 2003/4/EC. -/
+structure OriginalDomesticConsultation where
+  designatedAuthoritiesCanCommentOnInformationAndApplication : Bool := false
+  article5InformationForwardedToAuthorities : Bool := false
+  publicInformedEarlyByAppropriateMeans : Bool := false
+  publicNoticeItems : List OriginalPublicNoticeItem := []
+  article5InformationAvailableToPublicConcerned : Bool := false
+  mainReportsAndAdviceAvailableAsRequired : Bool := false
+  laterDecisionRelevantInformationAvailableAsRequired : Bool := false
+  informationAvailableWithinReasonableTime : Bool := false
+  effectiveParticipationWithOptionsOpenAndBeforeDecision : Bool := false
+  nationalNotificationAndConsultationArrangementsFollowed : Bool := false
+  reasonableTimeToInformPrepareAndParticipate : Bool := false
+
+/-- Original Art. 6(1)-(6): duties to inform, give access and consult. Dates are
+    tested against the original reasonable-time requirement. The amended edition's
+    electronic access duty and fixed 30-day minimum are separate. -/
+def OriginalDomesticConsultation.safeguardsMet
+    (record : OriginalDomesticConsultation) (article7Applies : Bool) : Bool :=
+  let required : List OriginalPublicNoticeItem :=
+    [.applicationForDevelopmentConsent, .assessmentProcedure,
+     .competentAuthoritiesContactsAndResponseSchedule, .possibleOrDraftDecision,
+     .availabilityOfArticle5Information, .informationAccessTimesPlacesAndMeans,
+     .publicParticipationArrangements]
+  record.designatedAuthoritiesCanCommentOnInformationAndApplication &&
+    record.article5InformationForwardedToAuthorities &&
+    record.publicInformedEarlyByAppropriateMeans &&
+    allPresent required record.publicNoticeItems &&
+    (!article7Applies || record.publicNoticeItems.contains .applicabilityOfArt7) &&
+    record.article5InformationAvailableToPublicConcerned &&
+    record.mainReportsAndAdviceAvailableAsRequired &&
+    record.laterDecisionRelevantInformationAvailableAsRequired &&
+    record.informationAvailableWithinReasonableTime &&
+    record.effectiveParticipationWithOptionsOpenAndBeforeDecision &&
+    record.nationalNotificationAndConsultationArrangementsFollowed &&
+    record.reasonableTimeToInformPrepareAndParticipate
+
+/-- Original Art. 9(2): notification and forwarding to one consulted State,
+    followed by availability to the public concerned there. -/
+structure OriginalConsultedStateDisclosure where
+  informedAndArticle9InformationForwarded : Bool
+  appropriatelyAvailableToPublicConcerned : Bool
+
+/-- Original Art. 9(1)-(2): disclosure after a grant or refusal. The supplied
+    list must represent every State consulted under Art. 7. -/
+structure OriginalDecisionDisclosure where
+  publicInformedUnderAppropriateProcedures : Bool := false
+  decisionContentAndAnyConditionsAvailable : Bool := false
+  concernsAndOpinionsOfPublicConcernedExamined : Bool := false
+  mainReasonsConsiderationsAndParticipationProcessAvailable : Bool := false
+  descriptionOfMainMitigationMeasuresNecessary : Bool := false
+  descriptionOfMainMitigationMeasuresAvailable : Bool := false
+  consultedStates : List OriginalConsultedStateDisclosure := []
+
+/-- Original Art. 9(1)-(2): the public disclosure includes the mitigation
+    description where necessary, and the notification duties apply for each
+    consulted State. -/
+def OriginalDecisionDisclosure.safeguardsMet (record : OriginalDecisionDisclosure) : Bool :=
+  record.publicInformedUnderAppropriateProcedures &&
+    record.decisionContentAndAnyConditionsAvailable &&
+    record.concernsAndOpinionsOfPublicConcernedExamined &&
+    record.mainReasonsConsiderationsAndParticipationProcessAvailable &&
+    (!record.descriptionOfMainMitigationMeasuresNecessary ||
+      record.descriptionOfMainMitigationMeasuresAvailable) &&
+    record.consultedStates.all (fun state =>
+      state.informedAndArticle9InformationForwarded && state.appropriatelyAvailableToPublicConcerned)
+
+/-- Original Arts. 6 to 9 and 11: evidence for an assessment with a completed
+    consent decision. The Art. 7 record must include every potentially affected
+    State, and it uses the original Arts. 6 and 7 time and notice requirements.
+    Art. 11 uses the same safeguards in both versions. -/
+structure OriginalPostAssessmentRecord where
+  domestic : OriginalDomesticConsultation
+  otherStates : List (TransboundaryFacts × TransboundaryConsultation) := []
+  article5To7InformationAndConsultationResultsTakenIntoConsideration : Bool := false
+  disclosure : OriginalDecisionDisclosure
+  review : ReviewProcedure
+
+/-- Directive 2014/52/EU, Art. 3(2): distinguish original procedural results
+    from a case under the amended rules or a case with unresolved applicable law. -/
+inductive OriginalPostAssessmentReview where
+  | original (consultationMet consentConsiderationMet disclosureMet reviewSafeguardsMet : Bool)
+  | amended
+  | unresolvedVersion
+  deriving DecidableEq, Repr
+
+/-- Directive 2014/52/EU, Art. 3(2), and original Arts. 6 to 9 and 11: apply the
+    historical consultation, consent and review safeguards when the original
+    assessment regime governs. Art. 7 reuses the notification and cooperation
+    duties common to the two editions, with the original reasonable-time inputs.
+    Art. 8 requires taking information and consultation results into consideration
+    in the consent process. Art. 10 restrictions are checked for each exchange. -/
+def reviewOriginalPostAssessment (scopingInitiated informationProvided : ProceduralEvent)
+    (record : OriginalPostAssessmentRecord) : OriginalPostAssessmentReview :=
+  match assessmentVersion scopingInitiated informationProvided with
+  | .original =>
+    let article7Applies := record.otherStates.any (fun state => state.1.notificationRequired == .yes)
+    .original
+      (record.domestic.safeguardsMet article7Applies && transboundarySafeguardsMet record.otherStates)
+      record.article5To7InformationAndConsultationResultsTakenIntoConsideration
+      record.disclosure.safeguardsMet
+      record.review.safeguardsMet
+  | .amended => .amended
+  | .unresolved => .unresolvedVersion
+
+/-- Original Art. 6(2)(b): when Art. 7 applies, the public notice must say so. -/
+theorem missingOriginalTransboundaryNoticeFails (record : OriginalDomesticConsultation)
+    (h : OriginalPublicNoticeItem.applicabilityOfArt7 ∉ record.publicNoticeItems) :
+    record.safeguardsMet true = false := by
+  simp [OriginalDomesticConsultation.safeguardsMet, h]
+
+/-- Original Art. 9(1)(c): missing a necessary mitigation description prevents
+    complete disclosure. -/
+theorem missingOriginalMitigationDescriptionFails (record : OriginalDecisionDisclosure)
+    (hn : record.descriptionOfMainMitigationMeasuresNecessary = true)
+    (ha : record.descriptionOfMainMitigationMeasuresAvailable = false) :
+    record.safeguardsMet = false := by
+  simp [OriginalDecisionDisclosure.safeguardsMet, hn, ha]
 
 /-- Art. 10a: national penalty rules must apply to infringements of national provisions
     adopted pursuant to the Directive. The qualities of the penalties are legal findings. -/

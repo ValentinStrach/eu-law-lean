@@ -565,4 +565,112 @@ private def originalReportWithOpinion : OriginalReportRecord := {
 #guard reviewOriginalAssessment .didNotOccur (.occurredOn ⟨2017, 2, 30⟩)
   completedOriginalAssessment completedOriginalReport == .unresolvedVersion
 
+-- Original Art. 6: early public notice, access to later material and participation
+-- while options are still open. An Art. 7 notice is conditional.
+private def originalDomesticNotice : List OriginalPublicNoticeItem :=
+  [.applicationForDevelopmentConsent, .assessmentProcedure,
+   .competentAuthoritiesContactsAndResponseSchedule, .possibleOrDraftDecision,
+   .availabilityOfArticle5Information, .informationAccessTimesPlacesAndMeans,
+   .publicParticipationArrangements]
+
+private def completeOriginalDomestic : OriginalDomesticConsultation := {
+  designatedAuthoritiesCanCommentOnInformationAndApplication := true
+  article5InformationForwardedToAuthorities := true
+  publicInformedEarlyByAppropriateMeans := true
+  publicNoticeItems := originalDomesticNotice
+  article5InformationAvailableToPublicConcerned := true
+  mainReportsAndAdviceAvailableAsRequired := true
+  laterDecisionRelevantInformationAvailableAsRequired := true
+  informationAvailableWithinReasonableTime := true
+  effectiveParticipationWithOptionsOpenAndBeforeDecision := true
+  nationalNotificationAndConsultationArrangementsFollowed := true
+  reasonableTimeToInformPrepareAndParticipate := true
+}
+
+#guard completeOriginalDomestic.safeguardsMet false
+#guard !completeOriginalDomestic.safeguardsMet true
+#guard ({ completeOriginalDomestic with
+  publicNoticeItems := .applicabilityOfArt7 :: originalDomesticNotice }).safeguardsMet true
+#guard !({ completeOriginalDomestic with
+  publicNoticeItems := originalDomesticNotice.filter (· != OriginalPublicNoticeItem.possibleOrDraftDecision)
+  }).safeguardsMet false
+#guard !({ completeOriginalDomestic with
+  laterDecisionRelevantInformationAvailableAsRequired := false }).safeguardsMet false
+#guard !({ completeOriginalDomestic with
+  effectiveParticipationWithOptionsOpenAndBeforeDecision := false }).safeguardsMet false
+#guard !({ completeOriginalDomestic with
+  reasonableTimeToInformPrepareAndParticipate := false }).safeguardsMet false
+
+-- Original Art. 9: public reasons, the necessary mitigation description and
+-- onward disclosure in every consulted State.
+private def completeOriginalDisclosure : OriginalDecisionDisclosure := {
+  publicInformedUnderAppropriateProcedures := true
+  decisionContentAndAnyConditionsAvailable := true
+  concernsAndOpinionsOfPublicConcernedExamined := true
+  mainReasonsConsiderationsAndParticipationProcessAvailable := true
+}
+
+#guard completeOriginalDisclosure.safeguardsMet
+#guard !({ completeOriginalDisclosure with
+  concernsAndOpinionsOfPublicConcernedExamined := false }).safeguardsMet
+#guard !({ completeOriginalDisclosure with
+  descriptionOfMainMitigationMeasuresNecessary := true }).safeguardsMet
+#guard ({ completeOriginalDisclosure with
+  descriptionOfMainMitigationMeasuresNecessary := true
+  descriptionOfMainMitigationMeasuresAvailable := true }).safeguardsMet
+#guard ({ completeOriginalDisclosure with consultedStates := [⟨true, true⟩] }).safeguardsMet
+#guard !({ completeOriginalDisclosure with
+  consultedStates := [⟨true, true⟩, ⟨true, false⟩] }).safeguardsMet
+
+-- Original Art. 10: both exchange legs use project-State limitations.
+#guard originalInformationRestrictionApplies .domestic .no .yes == .no
+#guard originalInformationRestrictionApplies .transmissionUnderArt7 .no .yes == .yes
+#guard originalInformationRestrictionApplies .receiptUnderArt7 .yes .no == .no
+#guard originalInformationRestrictionApplies .receiptUnderArt7 .yes .unknown == .unknown
+
+-- Original Arts. 6 to 9 and 11: keep consideration during consent and
+-- available review distinct from notice after the decision.
+private def originalPostAssessment : OriginalPostAssessmentRecord := {
+  domestic := completeOriginalDomestic
+  article5To7InformationAndConsultationResultsTakenIntoConsideration := true
+  disclosure := completeOriginalDisclosure
+  review := {
+    independentImpartialBodyEstablishedByLaw := true
+    substantiveAndProceduralLegalityReviewable := true
+    fairEquitableTimelyAndNotProhibitivelyExpensive := true
+    practicalAccessInformationPublic := true
+  }
+}
+
+private def originalOpinionProcedure : ProceduralEvent := .occurredOn ⟨2017, 5, 15⟩
+
+#guard reviewOriginalPostAssessment originalOpinionProcedure .unknown originalPostAssessment ==
+  .original true true true true
+#guard reviewOriginalPostAssessment originalOpinionProcedure .unknown
+  { originalPostAssessment with
+    article5To7InformationAndConsultationResultsTakenIntoConsideration := false } ==
+  .original true false true true
+#guard reviewOriginalPostAssessment originalOpinionProcedure .unknown
+  { originalPostAssessment with review := {} } == .original true true true false
+#guard reviewOriginalPostAssessment originalOpinionProcedure .unknown
+  { originalPostAssessment with
+    otherStates := [({ originStateAwareOfLikelySignificantEffects := .yes }, {})] } ==
+  .original false true true true
+#guard reviewOriginalPostAssessment originalOpinionProcedure .unknown
+  { originalPostAssessment with
+    domestic := { completeOriginalDomestic with
+      publicNoticeItems := .applicabilityOfArt7 :: originalDomesticNotice }
+    otherStates := [({ originStateAwareOfLikelySignificantEffects := .yes }, neighbourParticipates)]
+    disclosure := { completeOriginalDisclosure with consultedStates := [⟨true, true⟩] } } ==
+  .original true true true true
+#guard reviewOriginalPostAssessment originalOpinionProcedure .unknown
+  { originalPostAssessment with
+    otherStates := [({ originStateAwareOfLikelySignificantEffects := .yes }, neighbourParticipates)]
+    disclosure := { completeOriginalDisclosure with consultedStates := [⟨true, true⟩] } } ==
+  .original false true true true
+#guard reviewOriginalPostAssessment (.occurredOn ⟨2017, 5, 16⟩) .didNotOccur
+  originalPostAssessment == .amended
+#guard reviewOriginalPostAssessment .unknown .didNotOccur originalPostAssessment ==
+  .unresolvedVersion
+
 end EuLaw.Environment.EIA
