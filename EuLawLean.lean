@@ -605,6 +605,8 @@ import EuLawLean.Environment.Landfill
 import EuLawLean.Environment.LandfillTests
 import EuLawLean.Environment.MarineStrategy
 import EuLawLean.Environment.MarineStrategyTests
+import EuLawLean.Environment.MiningWaste
+import EuLawLean.Environment.MiningWasteTests
 import EuLawLean.Environment.GMO
 import EuLawLean.Environment.GMOTests
 import EuLawLean.Environment.IndustrialEmissions
