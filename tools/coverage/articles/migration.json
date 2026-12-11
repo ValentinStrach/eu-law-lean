@@ -444,6 +444,53 @@
     ],
     "note": "never amended; Art. 5(1)(b) to (e) and the Art. 7 facts are Boolean inputs; Art. 9(3), (4), (6), Art. 11(3), (6), Art. 15(1), (4) to (7), Art. 21(2), (4), (5), (10) and Art. 23(3) to (5) beyond the reply period not modelled"
   },
+  "32024L1233": {
+    "version": "32024L1233",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "8",
+      "11",
+      "12",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "partly": [
+      "2",
+      "6",
+      "7",
+      "10",
+      "13",
+      "14"
+    ],
+    "note": "Recast of Directive 2011/98; Ireland and Denmark not bound; qualitative duties of Arts. 6 to 8, 13 and 14 are Boolean inputs"
+  },
   "32014L0036": {
     "version": "32014L0036",
     "articles": [
