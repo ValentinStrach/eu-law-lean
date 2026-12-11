@@ -121,6 +121,8 @@ import EuLawLean.Social.RoadTransportWorkingTimeTests
 import EuLawLean.Environment.Natura2000
 import EuLawLean.Environment.Nitrates
 import EuLawLean.Environment.NitratesTests
+import EuLawLean.Environment.PublicParticipation
+import EuLawLean.Environment.PublicParticipationTests
 import EuLawLean.Environment.Species
 import EuLawLean.Environment.StrategicAssessment
 import EuLawLean.Environment.StrategicAssessmentTests
