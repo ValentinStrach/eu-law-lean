@@ -6344,6 +6344,58 @@
     ],
     "note": "Version used: original text (never amended). Facts behind legal qualifications are Boolean inputs; Art. 2(16) return read as a share of the overall charge (income <= costs / (1 - rate))."
   },
+  "32019R0472": {
+    "version": "02019R0472-20190814",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "8",
+      "12",
+      "13",
+      "16",
+      "17",
+      "18",
+      "22",
+      "23"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "9",
+      "10",
+      "11",
+      "14",
+      "19"
+    ],
+    "note": "Art. 8(1) read as the proportional ICES rule F = FMSY x SSB / MSY Btrigger (assumption)."
+  },
   "32002R1606": {
     "version": "02002R1606-20080410",
     "articles": [
