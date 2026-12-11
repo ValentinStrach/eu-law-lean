@@ -351,6 +351,7 @@ MODELLED = {
     "32022R2554": ("partial", "Digital/DORA", "major ICT incidents: classification and reporting"),
     "32025R2518": ("partial", "GDPR/OneStopShop", "procedural deadlines in cross-border cases"),
     "32011R0182": ("formalised", "Institutions/Comitology", "advisory, examination and appeal committee procedures, Arts. 7, 8, 11, time limits"),
+    "32011L0092": ("partial", "Environment/EIA", "Environmental impact assessment: nuclear Annex I and II headings, changes and pilot projects, screening, exemptions, report and consultation safeguards, decision and monitoring, review and transitional dates; omits non-nuclear headings, the historical procedure, detailed national implementation and Arts. 9a, 10, 10a and 12-16"),
     "31992L0043": ("formalised", "Environment/Natura2000, Species", "Natura 2000 sites, Art. 6(3) and (4), Arts. 12, 14, 16 and 17, annex listings for eight species, wolf amendment 2025/1237"),
     "32009L0147": ("partial", "Environment/Birds", "SPA trigger (Art. 4), general protection and derogations (Arts. 5 and 9)"),
     "32013R0216": ("formalised", "Institutions/OfficialJournal", "electronic OJ, all 5 articles as amended by 2018/2056 and 2024/741: authentic edition (Arts. 1, 3 old and new, Art. 3(3) transition), Art. 2(1) three wordings, Art. 2(2) to (4) removal with notice, Art. 4, Art. 5; act-by-act citations, Art. 297 TFEU entry into force, Racke, Skoma-Lux"),
