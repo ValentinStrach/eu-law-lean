@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 5 formalised, 3 partial (a few articles), 121 to do (formalised in Lean: 6.2 %). Articles: 84 of 199 covered (42.2 %), 49 partly, in the 8 of 8 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 5 formalised, 5 partial (a few articles), 119 to do (formalised in Lean: 7.8 %). Articles: 88 of 268 covered (32.8 %), 67 partly, in the 10 of 10 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.20 Inland transport
 
-49 acts, 44 to do.
+49 acts, 43 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -92,7 +92,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32012L0034](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0034) | Dir 2012/34 | EP+C | establishing a single European railway area (recast) | 07 | 1/60 |  | to do |
 | [32014L0045](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0045) | Dir 2014/45 | EP+C | on periodic roadworthiness tests for motor vehicles and their trailers and repealing Directive 2009/40/EC | 07, 13 | 17/7 |  | to do |
 | [32014L0047](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0047) | Dir 2014/47 | EP+C | on the technical roadside inspection of the roadworthiness of commercial vehicles circulating in the Union... | 07, 13 | 1/0 |  | to do |
-| [32014R0165](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0165) | Reg 165/2014 | EP+C | on tachographs in road transport, repealing Council Regulation (EEC) No 3821/85 on recording equipment in... | 07 | 27/27 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/138)) |
+| [32014R0165](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0165) | Reg 165/2014 | EP+C | on tachographs in road transport, repealing Council Regulation (EEC) No 3821/85 on recording equipment in... | 07 | 27/27 | 2/48, 10 partly | partial: Tachographs in road transport, as amended by 2020/1054 and 2024/1230: scope and Member State exemptions with the light goods vehicle rule of 561/2006 from 1 July 2026 (Art. 3(1) to (3), (5)), retrofit deadlines for analogue, digital and version 1 smart tachographs computed from Implementing Regulation 2021/1228 (Art. 3(4), (4a)), position records every three hours of driving and version 2 border and load records over a 561/2006 log (Art. 8), seal replacement (Art. 22(5)), two-yearly inspections and report retention (Art. 23), driver card issue, validity, temporary cards and one valid card per driver (Arts. 26, 27), replacement and driving without a card (Art. 29(4), (5)), retention by undertakings (Art. 33(2)), signs, manual entries and border symbols (Art. 34), card failure printouts (Art. 35(2)), records to carry, 28 then 56 days from 31 December 2024 (Art. 36); not modelled: type-approval (Arts. 12 to 21), remote detection and ITS interface (Arts. 9, 10), data protection (Art. 7), workshops (Arts. 24, 25), renewal (Art. 28), malfunctioning equipment (Art. 37), enforcement and sanctions (Arts. 38 to 45). |
 | [32015L0413](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L0413) | Dir 2015/413 | EP+C | facilitating cross-border exchange of information on road-safety-related traffic offences | 07 | 4/6 |  | to do |
 | [32016L0797](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0797) | Dir 2016/797 | EP+C | on the interoperability of the rail system within the European Union (recast) | 07 | 36/0 |  | to do |
 | [32016L0798](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0798) | Dir 2016/798 | EP+C | on railway safety (recast) | 07 | 27/0 |  | to do |
@@ -150,12 +150,12 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.40 Air transport
 
-23 acts, 21 to do.
+23 acts, 20 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31991R3922](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3922) | Reg 3922/91 | C | on the harmonization of technical requirements and administrative procedures in the field of civil aviation | 07 | 55/10 |  | to do |
-| [31993R0095](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0095) | Reg 95/93 | C | on common rules for the allocation of slots at Community airports | 07 | 32/28 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/138)) |
+| [31993R0095](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0095) | Reg 95/93 | C | on common rules for the allocation of slots at Community airports | 07 | 32/28 | 2/21, 8 partly | partial: airport slots Regulation as amended up to Regulation 2022/2038, with the COVID-19 relief of 2020/459, 2020/1477, 2021/250, 2021/1889 and 2022/255 as dated data: new entrant (fewer than five slots at the airport or on an intra-Union or regional service, 5 % and 4 % exclusion) and its COVID-19 variant (seven and nine slots, 10 % group share), scheduling periods, cut-off dates and series of slots (Art. 2); designation of coordinated airports and the six-month capacity analysis (Art. 3); coordinator independence (Art. 4); historical precedence at 80 % use, requested in time (Art. 8(2), Art. 10(2)); slot mobility and the two-period lock for new entrants (Art. 8a); slots returned before the cut-off, justified non-use counted as use, the Ukraine 16-week rule, the COVID-19 justification window and the bar for sanctioned carriers (Art. 10(3) to (4c)); 50 % of the pool to new entrants, preference and loss of status after refusing an offer within one hour (Art. 10(6), (7)); deemed operated slots of 2020 and 2021, use rates of 50 %, 50 %, 64 % and 75 % and the 80 % fallback for withheld slots (Art. 10a); end of the delegation (Art. 12a(2)); withdrawal without a licence, withdrawal of exchanged slots not used as intended, loss of status for misuse after a single warning, withdrawal when 80 % is out of reach and mandatory pooling after 20 % of the validity unused (Art. 14); entry into force (Art. 15); not modelled: scope and Gibraltar (Art. 1), coordination committee (Art. 5), coordination parameters (Art. 6), information (Art. 7), preference, re-timing, local guidelines, reasons and short-notice slots (Art. 8(3) to (7)), compensation (Art. 8b), public service obligations (Art. 9), Art. 10(4d), (5), (8) and (9), delegated powers (Art. 10a(5), (5a), (6)), complaints (Art. 11), third countries (Art. 12), urgency procedure (Art. 12b), Art. 13, Art. 14(1) and (5), report (Art. 14a) |
 | [31996L0067](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0067) | Dir 96/67 | C | on access to the groundhandling market at Community airports | 07 | 19/25 |  | to do |
 | [31997R2027](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R2027) | Reg 2027/97 | C | on air carrier liability in the event of accidents | 07 | 1/39 |  | to do; cross-references checked (transport) |
 | [32004R0261](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261) | Reg 261/2004 | EP+C | establishing common rules on compensation and assistance to passengers in the event of denied boarding and... | 07, 15 | 10/259 | 8/19 | core provisions: scope, cancellation, delay (Sturgeon), compensation, rerouting, care, downgrading, extraordinary circumstances; also as amended by 2026/2202; cross-references checked (transport) |

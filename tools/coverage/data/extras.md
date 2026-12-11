@@ -56,18 +56,18 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 | Treaty | Articles cited | Numbered articles | Share | Files |
 |---|---:|---:|---:|---:|
 | TEU | 12 | 55 | 21.8 % | 17 |
-| TFEU | 70 | 358 | 19.6 % | 75 |
-| Charter | 13 | 54 | 24.1 % | 11 |
+| TFEU | 70 | 358 | 19.6 % | 76 |
+| Charter | 14 | 54 | 25.9 % | 13 |
 | Euratom | 7 | 136 | 5.1 % | 4 |
-| Protocols (counted per protocol) | 5 | 37 | 13.5 % | 9 |
+| Protocols (counted per protocol) | 5 | 37 | 13.5 % | 11 |
 
 Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55; TFEU: Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358; Charter: Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54; Euratom: Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136; Protocols: Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol.
 
 - **TEU** (article: number of files): 2 (1), 4 (1), 6 (2), 7 (1), 13 (3), 16 (9), 21 (1), 31 (1), 42 (1), 43 (1), 44 (1), 48 (1).
-- **TFEU** (article: number of files): 4 (1), 7 (1), 15 (2), 19 (1), 20 (3), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 36 (1), 43 (1), 45 (4), 46 (1), 48 (1), 49 (2), 50 (1), 51 (1), 52 (1), 53 (1), 54 (1), 55 (1), 56 (3), 57 (1), 63 (2), 64 (2), 65 (2), 66 (2), 79 (1), 86 (1), 93 (2), 101 (11), 102 (9), 107 (4), 108 (4), 110 (1), 114 (1), 115 (1), 118 (1), 121 (1), 122 (2), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (3), 191 (1), 192 (1), 193 (1), 207 (1), 215 (6), 218 (1), 223 (1), 228 (1), 238 (6), 239 (1), 258 (1), 263 (3), 267 (1), 290 (1), 291 (2), 297 (2), 325 (2), 331 (1), 349 (9), 352 (4), 354 (2), 355 (1).
-- **Charter** (article: number of files): 1 (1), 7 (5), 8 (1), 11 (1), 20 (1), 21 (2), 24 (1), 39 (1), 42 (1), 46 (1), 47 (2), 49 (1), 52 (1).
+- **TFEU** (article: number of files): 4 (1), 7 (1), 15 (2), 19 (1), 20 (3), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 36 (1), 43 (1), 45 (4), 46 (1), 48 (1), 49 (2), 50 (1), 51 (1), 52 (1), 53 (1), 54 (1), 55 (1), 56 (3), 57 (1), 63 (2), 64 (2), 65 (2), 66 (2), 79 (1), 86 (1), 93 (2), 101 (11), 102 (9), 107 (4), 108 (4), 110 (1), 114 (1), 115 (1), 118 (1), 121 (1), 122 (2), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (3), 191 (1), 192 (1), 193 (1), 207 (1), 215 (7), 218 (1), 223 (1), 228 (1), 238 (6), 239 (1), 258 (1), 263 (3), 267 (1), 290 (1), 291 (2), 297 (2), 325 (2), 331 (1), 349 (9), 352 (4), 354 (2), 355 (1).
+- **Charter** (article: number of files): 1 (1), 7 (5), 8 (1), 11 (2), 20 (1), 21 (2), 24 (1), 27 (1), 39 (1), 42 (1), 46 (1), 47 (2), 49 (1), 52 (1).
 - **Euratom** (article: number of files): 7 (1), 18 (1), 41 (1), 42 (2), 43 (1), 96 (1), 197 (1).
-- **Protocols** (article: number of files): No 9 (1), No 12 (2), No 12, Art. 1 (1), No 21 (3), No 21, Art. 3 (1), No 21, Art. 4 (1), No 22 (4), No 36 (2), No 36, Art. 3 (1).
+- **Protocols** (article: number of files): No 9 (1), No 12 (2), No 12, Art. 1 (1), No 21 (5), No 21, Art. 3 (1), No 21, Art. 4 (1), No 22 (5), No 36 (2), No 36, Art. 3 (1).
 
 <details><summary>Files citing each article</summary>
 
@@ -135,7 +135,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 192: `Institutions/Aarhus.lean`
 - TFEU 193: `Environment/Species.lean`
 - TFEU 207: `Nuclear/FoodWater.lean`
-- TFEU 215: `Sanctions/AfricaA.lean`, `Sanctions/AfricaB.lean`, `Sanctions/Americas.lean`, `Sanctions/EuropeAsia.lean`, `Sanctions/IranYemenLibya.lean`, `Sanctions/RussiaRegimes.lean`
+- TFEU 215: `Finance/AIFMD.lean`, `Sanctions/AfricaA.lean`, `Sanctions/AfricaB.lean`, `Sanctions/Americas.lean`, `Sanctions/EuropeAsia.lean`, `Sanctions/IranYemenLibya.lean`, `Sanctions/RussiaRegimes.lean`
 - TFEU 218: `GDPR/EUDPR.lean`
 - TFEU 223: `Citizenship/EPElections.lean`
 - TFEU 228: `Institutions/AccessToDocuments.lean`
@@ -156,10 +156,11 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - Charter 1: `Citizenship/EqualTreatment.lean`
 - Charter 7: `Citizenship/EqualTreatment.lean`, `Citizenship/FamilyMembers.lean`, `Digital/EPrivacy.lean`, `Sanctions/AfricaB.lean`, `Tax/DAC/DAC6.lean`
 - Charter 8: `Digital/EPrivacy.lean`
-- Charter 11: `Digital/EPrivacy.lean`
+- Charter 11: `Copyright/DigitalSingleMarket.lean`, `Digital/EPrivacy.lean`
 - Charter 20: `Tax/DAC/DAC6.lean`
 - Charter 21: `Citizenship/FamilyMembers.lean`, `Tax/DAC/DAC6.lean`
 - Charter 24: `Citizenship/EqualTreatment.lean`
+- Charter 27: `Social/InformationConsultation.lean`
 - Charter 39: `Citizenship/EPElections.lean`
 - Charter 42: `Institutions/AccessToDocuments.lean`
 - Charter 46: `Citizenship/ConsularProtection.lean`
@@ -176,10 +177,10 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - Protocols No 9: `Institutions/Voting.lean`
 - Protocols No 12: `Economy/FiscalRules.lean`, `Statistics/NationalAccounts.lean`
 - Protocols No 12, Art. 1: `Statistics/NationalAccounts.lean`
-- Protocols No 21: `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`
+- Protocols No 21: `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/VictimsRights.lean`, `CriminalProcedure/VictimsRightsTests.lean`
 - Protocols No 21, Art. 3: `CriminalProcedure/Interpretation.lean`
 - Protocols No 21, Art. 4: `CriminalProcedure/PresumptionOfInnocence.lean`
-- Protocols No 22: `Budget/EPPO.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`
+- Protocols No 22: `Budget/EPPO.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/VictimsRights.lean`
 - Protocols No 36: `Banking/EIOPA.lean`, `Institutions/Comitology.lean`
 - Protocols No 36, Art. 3: `Banking/EIOPA.lean`
 
@@ -187,9 +188,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**534 distinct cases** (524 Court of Justice, 10 General Court) are cited in 203 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 62 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**538 distinct cases** (528 Court of Justice, 10 General Court) are cited in 208 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 62 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (190):
+Cases cited in more than one file (193):
 
 | Case | Files |
 |---|---|
@@ -225,6 +226,7 @@ Cases cited in more than one file (190):
 | C-341/04 | `CivilJustice/Insolvency.lean`, `CivilJustice/InsolvencyTests.lean` |
 | C-351/04 | `Trade/Dumping.lean`, `Trade/Tests.lean` |
 | C-306/05 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
+| C-385/05 | `Social/InformationConsultation.lean`, `Social/InformationConsultationTests.lean` |
 | C-411/05 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
 | C-268/06 | `Social/FixedTermWork.lean`, `Social/FixedTermWorkTests.lean` |
 | C-393/06 | `Procurement/Utilities.lean`, `Procurement/UtilitiesTests.lean` |
@@ -276,6 +278,7 @@ Cases cited in more than one file (190):
 | C-607/11 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-64/12 | `CivilJustice/RomeI.lean`, `CivilJustice/RomeITests.lean` |
 | C-84/12 | `Migration/VisaCode.lean`, `Migration/VisaCodeTests.lean` |
+| C-176/12 | `Social/InformationConsultation.lean`, `Social/InformationConsultationTests.lean` |
 | C-244/12 | `Environment/EIA.lean`, `Environment/EIATests.lean` |
 | C-270/12 | `Banking/ESMA.lean`, `Finance/Markets.lean` |
 | C-355/12 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
@@ -359,6 +362,7 @@ Cases cited in more than one file (190):
 | C-264/19 | `IP/Enforcement.lean`, `IP/EnforcementTests.lean` |
 | C-287/19 | `Finance/PaymentServices.lean`, `Finance/PaymentServicesTests.lean` |
 | C-911/19 | `Banking/EBA.lean`, `Banking/EBATests.lean` |
+| C-142/20 | `InternalMarket/Accreditation.lean`, `InternalMarket/AccreditationTests.lean` |
 | C-251/20 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
 | C-267/20 | `Competition/Damages.lean`, `Competition/DamagesTests.lean` |
 | C-368/20 | `Migration/SchengenBorders.lean`, `Migration/SchengenBordersTests.lean` |
@@ -384,7 +388,7 @@ Cases cited in more than one file (190):
 | C-753/23 | `Migration/TemporaryProtection.lean`, `Migration/TemporaryProtectionTests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
 
-<details><summary>Cases per file (203 files)</summary>
+<details><summary>Cases per file (208 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -517,6 +521,8 @@ Cases cited in more than one file (190):
 | `Social/FreeMovementWorkers.lean` | 2 |
 | `Social/FreeMovementWorkersTests.lean` | 2 |
 | `Social/GenderEquality.lean` | 2 |
+| `Social/InformationConsultation.lean` | 2 |
+| `Social/InformationConsultationTests.lean` | 2 |
 | `Social/PostingOfWorkers.lean` | 2 |
 | `Social/PregnantWorkers.lean` | 2 |
 | `Social/PregnantWorkersTests.lean` | 2 |
@@ -550,6 +556,7 @@ Cases cited in more than one file (190):
 | `Competition/UnfairTradingPractices.lean` | 1 |
 | `Competition/UnfairTradingPracticesTests.lean` | 1 |
 | `Copyright/CollectiveManagementTests.lean` | 1 |
+| `Copyright/DigitalSingleMarket.lean` | 1 |
 | `Copyright/OrphanWorks.lean` | 1 |
 | `CrossRef/Basic.lean` | 1 |
 | `CrossRef/Report/Digital.lean` | 1 |
@@ -569,6 +576,8 @@ Cases cited in more than one file (190):
 | `Health/CosmeticsTests.lean` | 1 |
 | `Health/Protection.lean` | 1 |
 | `Health/Tests.lean` | 1 |
+| `InternalMarket/Accreditation.lean` | 1 |
+| `InternalMarket/AccreditationTests.lean` | 1 |
 | `Migration/ReturnTests.lean` | 1 |
 | `Migration/SchengenBordersTests.lean` | 1 |
 | `Migration/TemporaryProtectionTests.lean` | 1 |

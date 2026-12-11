@@ -627,6 +627,7 @@
      "EuLawLean/Nuclear/FoodWater.lean"
     ],
     "215": [
+     "EuLawLean/Finance/AIFMD.lean",
      "EuLawLean/Sanctions/AfricaA.lean",
      "EuLawLean/Sanctions/AfricaB.lean",
      "EuLawLean/Sanctions/Americas.lean",
@@ -745,6 +746,7 @@
     "EuLawLean/Environment/Landfill.lean",
     "EuLawLean/Environment/Species.lean",
     "EuLawLean/Environment/WaterFramework.lean",
+    "EuLawLean/Finance/AIFMD.lean",
     "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/GDPR/Fines.lean",
     "EuLawLean/IP/PlantVariety.lean",
@@ -789,8 +791,8 @@
   "Charter": {
    "total": 54,
    "source": "Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54",
-   "cited": 13,
-   "share": "24.1 %",
+   "cited": 14,
+   "share": "25.9 %",
    "out_of_range": [],
    "articles": {
     "1": [
@@ -807,6 +809,7 @@
      "EuLawLean/Digital/EPrivacy.lean"
     ],
     "11": [
+     "EuLawLean/Copyright/DigitalSingleMarket.lean",
      "EuLawLean/Digital/EPrivacy.lean"
     ],
     "20": [
@@ -818,6 +821,9 @@
     ],
     "24": [
      "EuLawLean/Citizenship/EqualTreatment.lean"
+    ],
+    "27": [
+     "EuLawLean/Social/InformationConsultation.lean"
     ],
     "39": [
      "EuLawLean/Citizenship/EPElections.lean"
@@ -845,11 +851,13 @@
     "EuLawLean/Citizenship/EqualTreatment.lean",
     "EuLawLean/Citizenship/FamilyMembers.lean",
     "EuLawLean/Competition/Reg17Transition.lean",
+    "EuLawLean/Copyright/DigitalSingleMarket.lean",
     "EuLawLean/Digital/EPrivacy.lean",
     "EuLawLean/Institutions/AccessToDocuments.lean",
     "EuLawLean/Migration/TemporaryProtection.lean",
     "EuLawLean/Migration/VisaCode.lean",
     "EuLawLean/Sanctions/AfricaB.lean",
+    "EuLawLean/Social/InformationConsultation.lean",
     "EuLawLean/Tax/DAC/DAC6.lean"
    ]
   },
@@ -910,7 +918,9 @@
     "No 21": [
      "EuLawLean/CriminalProcedure/AccessToLawyer.lean",
      "EuLawLean/CriminalProcedure/Interpretation.lean",
-     "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean"
+     "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean",
+     "EuLawLean/CriminalProcedure/VictimsRights.lean",
+     "EuLawLean/CriminalProcedure/VictimsRightsTests.lean"
     ],
     "No 21, Art. 3": [
      "EuLawLean/CriminalProcedure/Interpretation.lean"
@@ -922,7 +932,8 @@
      "EuLawLean/Budget/EPPO.lean",
      "EuLawLean/CriminalProcedure/AccessToLawyer.lean",
      "EuLawLean/CriminalProcedure/Interpretation.lean",
-     "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean"
+     "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean",
+     "EuLawLean/CriminalProcedure/VictimsRights.lean"
     ],
     "No 36": [
      "EuLawLean/Banking/EIOPA.lean",
@@ -938,6 +949,8 @@
     "EuLawLean/CriminalProcedure/AccessToLawyer.lean",
     "EuLawLean/CriminalProcedure/Interpretation.lean",
     "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean",
+    "EuLawLean/CriminalProcedure/VictimsRights.lean",
+    "EuLawLean/CriminalProcedure/VictimsRightsTests.lean",
     "EuLawLean/Economy/FiscalRules.lean",
     "EuLawLean/Institutions/Comitology.lean",
     "EuLawLean/Institutions/Voting.lean",
@@ -946,12 +959,12 @@
   }
  },
  "case_law": {
-  "distinct": 534,
+  "distinct": 538,
   "by_court": {
-   "Court of Justice": 524,
+   "Court of Justice": 528,
    "General Court": 10
   },
-  "files": 203,
+  "files": 208,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1294,6 +1307,10 @@
    ],
    "C-342/05": [
     "EuLawLean/Environment/Species.lean"
+   ],
+   "C-385/05": [
+    "EuLawLean/Social/InformationConsultation.lean",
+    "EuLawLean/Social/InformationConsultationTests.lean"
    ],
    "C-386/05": [
     "EuLawLean/CivilJustice/Jurisdiction.lean"
@@ -1774,6 +1791,10 @@
    ],
    "C-140/12": [
     "EuLawLean/Citizenship/EqualTreatment.lean"
+   ],
+   "C-176/12": [
+    "EuLawLean/Social/InformationConsultation.lean",
+    "EuLawLean/Social/InformationConsultationTests.lean"
    ],
    "C-203/12": [
     "EuLawLean/Climate/Compliance.lean"
@@ -2498,6 +2519,9 @@
    "C-392/19": [
     "EuLawLean/Copyright/InfoSoc.lean"
    ],
+   "C-401/19": [
+    "EuLawLean/Copyright/DigitalSingleMarket.lean"
+   ],
    "C-502/19": [
     "EuLawLean/Citizenship/EPElections.lean"
    ],
@@ -2531,6 +2555,10 @@
    ],
    "C-124/20": [
     "EuLawLean/Economy/Capital.lean"
+   ],
+   "C-142/20": [
+    "EuLawLean/InternalMarket/Accreditation.lean",
+    "EuLawLean/InternalMarket/AccreditationTests.lean"
    ],
    "C-251/20": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
@@ -3680,6 +3708,14 @@
     "109/88",
     "262/88"
    ],
+   "EuLawLean/Social/InformationConsultation.lean": [
+    "C-176/12",
+    "C-385/05"
+   ],
+   "EuLawLean/Social/InformationConsultationTests.lean": [
+    "C-176/12",
+    "C-385/05"
+   ],
    "EuLawLean/Social/PostingOfWorkers.lean": [
     "C-341/05",
     "C-396/13"
@@ -3784,6 +3820,9 @@
    "EuLawLean/Copyright/CollectiveManagementTests.lean": [
     "C-10/22"
    ],
+   "EuLawLean/Copyright/DigitalSingleMarket.lean": [
+    "C-401/19"
+   ],
    "EuLawLean/Copyright/OrphanWorks.lean": [
     "C-301/15"
    ],
@@ -3840,6 +3879,12 @@
    ],
    "EuLawLean/Health/Tests.lean": [
     "C-125/10"
+   ],
+   "EuLawLean/InternalMarket/Accreditation.lean": [
+    "C-142/20"
+   ],
+   "EuLawLean/InternalMarket/AccreditationTests.lean": [
+    "C-142/20"
    ],
    "EuLawLean/Migration/ReturnTests.lean": [
     "C-357/09"
@@ -4037,6 +4082,10 @@
    "C-306/05": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-385/05": [
+    "EuLawLean/Social/InformationConsultation.lean",
+    "EuLawLean/Social/InformationConsultationTests.lean"
    ],
    "C-411/05": [
     "EuLawLean/Social/EqualTreatment.lean",
@@ -4250,6 +4299,10 @@
    "C-84/12": [
     "EuLawLean/Migration/VisaCode.lean",
     "EuLawLean/Migration/VisaCodeTests.lean"
+   ],
+   "C-176/12": [
+    "EuLawLean/Social/InformationConsultation.lean",
+    "EuLawLean/Social/InformationConsultationTests.lean"
    ],
    "C-244/12": [
     "EuLawLean/Environment/EIA.lean",
@@ -4587,6 +4640,10 @@
    "C-911/19": [
     "EuLawLean/Banking/EBA.lean",
     "EuLawLean/Banking/EBATests.lean"
+   ],
+   "C-142/20": [
+    "EuLawLean/InternalMarket/Accreditation.lean",
+    "EuLawLean/InternalMarket/AccreditationTests.lean"
    ],
    "C-251/20": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
