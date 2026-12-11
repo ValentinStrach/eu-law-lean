@@ -139,6 +139,8 @@ import EuLawLean.Digital.CRA
 import EuLawLean.Digital.DataAct
 import EuLawLean.Digital.ECommerce
 import EuLawLean.Digital.ECommerceTests
+import EuLawLean.Digital.EIDAS
+import EuLawLean.Digital.EIDASTests
 import EuLawLean.Digital.CRADataTests
 import EuLawLean.Digital.DMA
 import EuLawLean.Digital.DSA
