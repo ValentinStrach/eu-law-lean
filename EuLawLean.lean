@@ -1159,6 +1159,8 @@ import EuLawLean.Migration.ReceptionConditions
 import EuLawLean.Migration.ReceptionConditionsTests
 import EuLawLean.Migration.SeasonalWorkers
 import EuLawLean.Migration.SeasonalWorkersTests
+import EuLawLean.Migration.SinglePermit
+import EuLawLean.Migration.SinglePermitTests
 import EuLawLean.Migration.IntraCorporateTransfer
 import EuLawLean.Migration.IntraCorporateTransferTests
 import EuLawLean.Migration.BlueCard
