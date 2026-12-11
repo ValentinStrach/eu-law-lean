@@ -18,6 +18,8 @@ import EuLawLean.Aviation.AviationWorkingTime
 import EuLawLean.Aviation.AviationWorkingTimeTests
 import EuLawLean.Aviation.CarrierLiability
 import EuLawLean.Aviation.CarrierLiabilityTests
+import EuLawLean.Aviation.Drones
+import EuLawLean.Aviation.DronesTests
 import EuLawLean.Aviation.GroundHandling
 import EuLawLean.Aviation.GroundHandlingTests
 import EuLawLean.Aviation.ReducedMobility
