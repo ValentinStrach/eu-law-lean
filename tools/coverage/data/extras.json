@@ -463,6 +463,7 @@
      "EuLawLean/Competition/DeMinimisNotice.lean",
      "EuLawLean/Competition/ECNPlus.lean",
      "EuLawLean/Competition/Fines.lean",
+     "EuLawLean/Competition/Reg2988_74.lean",
      "EuLawLean/Copyright/CollectiveManagement.lean",
      "EuLawLean/GDPR/Fines.lean",
      "EuLawLean/Institutions/AccessToDocuments.lean"
@@ -473,6 +474,7 @@
      "EuLawLean/Competition/ECNPlus.lean",
      "EuLawLean/Competition/Fines.lean",
      "EuLawLean/Competition/MergerProcedure.lean",
+     "EuLawLean/Competition/Reg2988_74.lean",
      "EuLawLean/Copyright/CollectiveManagement.lean",
      "EuLawLean/GDPR/Fines.lean"
     ],
@@ -605,6 +607,7 @@
     "EuLawLean/Competition/ECNPlus.lean",
     "EuLawLean/Competition/Fines.lean",
     "EuLawLean/Competition/MergerProcedure.lean",
+    "EuLawLean/Competition/Reg2988_74.lean",
     "EuLawLean/Competition/StateAidDeMinimis.lean",
     "EuLawLean/Competition/StateAidProcedure.lean",
     "EuLawLean/Copyright/CollectiveManagement.lean",

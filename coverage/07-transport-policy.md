@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 1 formalised, 0 partial (a few articles), 128 to do (formalised in Lean: 0.8 %). Articles: 8 of 19 covered (42.1 %), 0 partly, in the 1 of 1 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 2 formalised, 0 partial (a few articles), 127 to do (formalised in Lean: 1.6 %). Articles: 17 of 28 covered (60.7 %), 0 partly, in the 2 of 2 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -54,13 +54,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.20 Inland transport
 
-49 acts, 49 to do.
+49 acts, 48 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31960R0011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31960R0011) | Reg 11/60 | C | EEC Council: Regulation No 11 concerning the abolition of discrimination in transport rates and... | 07 | 3/3 |  | to do |
 | [31968L0297](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968L0297) | Dir 68/297 | C | on the standardisation of provisions regarding the duty-free admission of fuel contained in the fuel tanks... | 07 | 0/5 |  | to do |
-| [31974R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R2988) | Reg 2988/74 | C | concerning limitation periods in proceedings and the enforcement of sanctions under the rules of the... | 07, 08 | 18/58 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/7)) |
+| [31974R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R2988) | Reg 2988/74 | C | concerning limitation periods in proceedings and the enforcement of sanctions under the rules of the... | 07, 08 | 18/58 | 9/9 | complete: limitation in proceedings: three or five years and start for continuing infringements (Art. 1), interruption on notification to one participant, for all, fresh start, absolute limit of twice the period (Art. 2), suspension before the Court (Art. 3), proved equal to Art. 25 of Reg 1/2003; enforcement: five years from the final decision (Art. 4), interruption with no absolute limit (Art. 5), suspension for time to pay and by the Court (Art. 6); infringements before entry into force (Art. 7), exclusion of Reg 1/2003 measures (Art. 7a), entry into force 1.1.1975 (Art. 8) |
 | [31983R0056](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R0056) | Reg 56/83 | C | concerning the implementation of the Agreement on the international carriage of passengers by road by... | 07, 11 | 0/0 |  | to do |
 | [31985R2919](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R2919) | Reg 2919/85 | C | laying down the conditions for access to the arrangements under the Revised Convention for the navigation... | 07 | 2/1 |  | to do |
 | [31989L0459](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0459) | Dir 89/459 | C | on the approximation of the laws of the Member States relating to the tread depth of tyres of certain... | 07, 13 | 0/0 |  | to do |
