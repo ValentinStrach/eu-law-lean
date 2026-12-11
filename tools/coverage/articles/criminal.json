@@ -1,4 +1,38 @@
 {
+  "32010L0064": {
+    "version": "32010L0064",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "7",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "note": "Arts. 5, 6 and 8 are Boolean inputs or a numeric protection level; Art. 9(2) and (3) are not modelled."
+  },
   "32016L0343": {
     "articles": [
       "1",
