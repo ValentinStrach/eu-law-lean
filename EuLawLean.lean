@@ -1285,6 +1285,8 @@ import EuLawLean.Consumer.UnfairCommercialPractices
 import EuLawLean.Consumer.UnfairCommercialPracticesTests
 import EuLawLean.Transport.PublicServiceContracts
 import EuLawLean.Transport.PublicServiceContractsTests
+import EuLawLean.Transport.RailInteroperability
+import EuLawLean.Transport.RailInteroperabilityTests
 import EuLawLean.CivilJustice.RomeI
 import EuLawLean.CivilJustice.RomeITests
 import EuLawLean.CivilJustice.ServiceOfDocuments
