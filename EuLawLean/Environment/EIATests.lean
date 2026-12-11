@@ -536,6 +536,43 @@ private def originalAirportDetermination : OriginalScreeningRecord := {
 
 -- Original Arts. 2(1) and 3, C-50/09: test the authority's own investigation,
 -- indirect interactions, timing and divided responsibilities.
+-- Art. 3: both pathways, protected biodiversity and vulnerability to relevant risks.
+private def effectWorkComplete : OriginalEffectWork := ⟨true, true, true⟩
+private def effectsDescribedOnly : OriginalEffectWork := ⟨true, true, false⟩
+
+private def riverCrossingAssessment : AmendedAuthorityAssessment := {
+  direct := fun _ => effectWorkComplete
+  indirect := fun _ => effectWorkComplete
+  majorAccident := ⟨false, fun _ => effectsDescribedOnly⟩
+  disaster := ⟨true, fun _ => effectWorkComplete⟩
+  appropriateToIndividualCase := true
+  particularAttentionToProtectedSpeciesAndHabitats := true
+  authorityExaminedEffects := true
+}
+
+#guard riverCrossingAssessment.safeguardsMet
+#guard !({ riverCrossingAssessment with authorityExaminedEffects := false }).safeguardsMet
+#guard !({ riverCrossingAssessment with appropriateToIndividualCase := false }).safeguardsMet
+#guard !({ riverCrossingAssessment with
+  particularAttentionToProtectedSpeciesAndHabitats := false }).safeguardsMet
+#guard !({ riverCrossingAssessment with
+  direct := fun factor => if factor == AmendedEnvironmentalFactor.water then effectsDescribedOnly else effectWorkComplete
+}).safeguardsMet
+#guard !({ riverCrossingAssessment with
+  indirect := fun factor =>
+    if factor == AmendedEnvironmentalFactor.interactions then effectsDescribedOnly else effectWorkComplete
+}).safeguardsMet
+#guard !({ riverCrossingAssessment with
+  disaster := ⟨true, fun factor =>
+    if factor == AmendedEnvironmentalFactor.humanHealth then effectsDescribedOnly else effectWorkComplete⟩
+}).safeguardsMet
+#guard !({ riverCrossingAssessment with
+  majorAccident := { riverCrossingAssessment.majorAccident with riskRelevantToProject := true }
+}).safeguardsMet
+#guard ({ riverCrossingAssessment with
+  majorAccident := ⟨true, fun _ => effectWorkComplete⟩
+}).safeguardsMet
+
 private def completedOriginalAssessment : OriginalAuthorityAssessment := {
   direct := fun _ => ⟨true, true, true⟩
   indirect := fun _ => ⟨true, true, true⟩
