@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 10 formalised, 2 partial (a few articles), 103 to do (formalised in Lean: 10.4 %). Articles: 87 of 551 covered (15.8 %), 31 partly, in the 12 of 12 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 11 formalised, 2 partial (a few articles), 102 to do (formalised in Lean: 11.3 %). Articles: 96 of 567 covered (16.9 %), 33 partly, in the 13 of 13 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 87 to do.
+96 acts, 86 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -84,7 +84,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32001L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0023) | Dir 2001/23 | C | on the approximation of the laws of the Member States relating to the safeguarding of employees' rights in... | 05 | 19/125 | 10/14 | core provisions: Transfer of Undertakings Directive as amended by 2015/1794: scope (identity of the economic entity, public administrations, seagoing vessels), employees and Art. 2(2) exclusions, automatic transfer and optional joint liability, failure to notify, collective agreements with the one-year floor, supplementary pensions, dismissal and the ETO exception, termination for substantial change, insolvency and serious crisis (Art. 5(1) to (3)), representation, information and consultation with the Art. 7(3), (5) options and the Art. 7(6) fallback, dates; not Art. 5(4) misuse, Arts. 8, 9, 11 |
 | [32001L0086](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0086) | Dir 2001/86 | C | supplementing the Statute for a European company with regard to the involvement of employees | 05, 06, 10, 17 | 6/8 |  | to do |
 | [32002L0014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0014) | Dir 2002/14 | EP+C | establishing a general framework for informing and consulting employees in the European Community - Joint... | 05 | 13/39 |  | to do |
-| [32002L0015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015) | Dir 2002/15 | EP+C | on the organisation of the working time of persons performing mobile road transport activities | 05, 07 | 16/20 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/10)) |
+| [32002L0015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015) | Dir 2002/15 | EP+C | on the organisation of the working time of persons performing mobile road transport activities | 05, 07 | 16/20 | 9/16, 2 partly | core provisions: road transport working time: scope with self-employed drivers from 23.3.2009 and false self-employment (Arts. 2, 3(e)), working time, availability and waiting (Art. 3(a), (b)), 60-hour weekly maximum and 48-hour average over four months, six months by derogation (Arts. 4, 8), several employers (Art. 4(b)), six consecutive hours and 30/45-minute breaks in 15-minute parts (Art. 5), rests through Reg 561/2006 (Art. 6), ten hours with night work (Art. 7), records kept two years (Art. 9), stricter national rules (Art. 10), dates (Arts. 14, 15); not modelled: Art. 4(a) third sentence, Arts. 11 to 13 |
 | [32002L0044](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0044) | Dir 2002/44 | EP+C | on the minimum health and safety requirements regarding the exposure of workers to the risks arising from... | 05 | 3/1 |  | to do |
 | [32003L0010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0010) | Dir 2003/10 | EP+C | on the minimum health and safety requirements regarding the exposure of workers to the risks arising from... | 05 | 5/2 |  | to do |
 | [32003L0072](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0072) | Dir 2003/72 | C | supplementing the Statute for a European Cooperative Society with regard to the involvement of employees | 05, 17 | 2/6 |  | to do |
