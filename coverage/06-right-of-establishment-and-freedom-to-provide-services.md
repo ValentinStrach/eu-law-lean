@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 5 formalised, 4 partial (a few articles), 86 to do (formalised in Lean: 9.5 %). Articles: 52 of 1,395 covered (3.7 %), 39 partly, in the 9 of 9 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 6 formalised, 4 partial (a few articles), 85 to do (formalised in Lean: 10.5 %). Articles: 68 of 1,411 covered (4.8 %), 39 partly, in the 10 of 10 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -21,7 +21,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.20 Sectoral application
 
-79 acts, 71 to do.
+79 acts, 70 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -93,7 +93,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32020R1503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R1503) | Reg 2020/1503 | EP+C | on European crowdfunding service providers for business, and amending Regulation (EU) 2017/1129 and... | 06 | 7/0 |  | to do |
 | [32021L2167](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021L2167) | Dir 2021/2167 | EP+C | on credit servicers and credit purchasers and amending Directives 2008/48/EC and 2014/17/EU | 06 | 2/6 |  | to do |
 | [32021R0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0023) | Reg 2021/23 | EP+C | on a framework for the recovery and resolution of central counterparties and amending Regulations (EU) No... | 06 | 7/0 |  | to do |
-| [32021R1230](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1230) | Reg 2021/1230 | EP+C | on cross-border payments in the Union (codification) | 06, 10 | 1/0 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/9)) |
+| [32021R1230](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1230) | Reg 2021/1230 | EP+C | on cross-border payments in the Union (codification) | 06, 10 | 1/0 | 16/16 | complete: Cross-border payments Regulation (codification of 924/2009) as amended by 2024/886: scope in euro and opted-in currencies with the 14-day extension, equal charges for cross-border and national payments, the instant credit transfer exception of Art. 3(5) from 9 January 2027, currency conversion mark-up over ECB reference rates in basis points, ATM and point-of-sale disclosures, monthly electronic messages with opt-out, online credit transfer estimates, IBAN and BIC and the charges for payments without IBAN, balance of payments reporting, redress and penalties, correlation table, dates |
 | [32022R0858](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0858) | Reg 2022/858 | EP+C | on a pilot regime for market infrastructures based on distributed ledger technology, and amending... | 06, 13 | 2/0 |  | to do |
 | [32022R1925](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1925) | Reg 2022/1925 | EP+C | Digital Markets Act | 06, 13, 15 | 8/31 | 2/54, 3 partly | core provisions: gatekeeper designation, presumptions, deadlines, fines; cross-references checked (digital) |
 | [32022R2065](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065) | Reg 2022/2065 | EP+C | Digital Services Act | 06, 13 | 42/58 | 4/93, 4 partly | partial: VLOP and VLOSE threshold, exemptions, fee, fines; cross-references checked (digital) |

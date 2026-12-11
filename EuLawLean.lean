@@ -383,3 +383,5 @@ import EuLawLean.Social.Insolvency
 import EuLawLean.Social.InsolvencyTests
 import EuLawLean.Finance.InterchangeFees
 import EuLawLean.Finance.InterchangeFeesTests
+import EuLawLean.Finance.CrossBorderPayments
+import EuLawLean.Finance.CrossBorderPaymentsTests
