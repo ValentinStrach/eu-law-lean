@@ -333,6 +333,8 @@ import EuLawLean.Trade.Measures
 import EuLawLean.Trade.SealProducts
 import EuLawLean.Trade.SealProductsTests
 import EuLawLean.Trade.Timeline
+import EuLawLean.Transport.AviationHarmonisation
+import EuLawLean.Transport.AviationHarmonisationTests
 import EuLawLean.Trade.AntiSubsidy
 import EuLawLean.Trade.Tests
 import EuLawLean.Procurement.Thresholds
