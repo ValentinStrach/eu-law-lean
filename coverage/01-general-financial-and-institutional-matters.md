@@ -205,7 +205,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 |---|---|---|---|---|---:|---|---|
 | [31980R3308](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3308) | Reg 3308/80 | C | on the replacement of the European unit of account by the ECU in Community legal instruments | 01 | 24/1 |  | to do |
 | [31989R1553](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R1553) | Reg 1553/89 | C | on the definitive uniform arrangements for the collection of own resources accruing from value added tax | 01, 10 | 46/19 |  | to do |
-| [31995R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2988) | Reg 2988/95 | C | on the protection of the European Communities financial interests | 01, 09 | 178/247 |  | to do |
+| [31995R2988](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2988) | Reg 2988/95 | C | on the protection of the European Communities financial interests | 01, 09 | 178/247 |  | to do; claimed by @pdaures ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/21)) |
 | [31996R2185](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2185) | Reg 2185/96 | C | concerning on-the-spot checks and inspections carried out by the Commission in order to protect the... | 01, 09 | 258/39 |  | to do |
 | [31996R2223](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2223) | Reg 2223/96 | C | on the European system of national and regional accounts in the Community | 01, 10, 14 | 61/8 |  | to do |
 | [32005R0257](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0257) | Reg 257/2005 | C | laying down the weightings applicable from 1 July 2004 to the remuneration of officials, contract staff... | 01 | 2/0 |  | to do |

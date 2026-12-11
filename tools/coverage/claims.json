@@ -78,6 +78,12 @@
       "by": "@fchihe",
       "since": "2026-12-11",
       "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/19"
+    },
+    {
+      "target": "31995R2988",
+      "by": "@pdaures",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/21"
     }
   ]
 }
