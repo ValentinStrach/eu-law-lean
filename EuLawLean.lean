@@ -366,6 +366,8 @@ import EuLawLean.Sanctions.AssetFreeze
 import EuLawLean.Sanctions.Tests
 import EuLawLean.Social.EqualTreatment
 import EuLawLean.Social.EqualTreatmentTests
+import EuLawLean.Social.EqualityBodies
+import EuLawLean.Social.EqualityBodiesTests
 import EuLawLean.Social.EuropeanWorksCouncils
 import EuLawLean.Social.EuropeanWorksCouncilsTests
 import EuLawLean.Social.SelfEmployedEquality
