@@ -885,6 +885,8 @@ import EuLawLean.Transport.MaritimeServices
 import EuLawLean.Transport.MaritimeServicesTests
 import EuLawLean.Transport.OccurrenceReporting
 import EuLawLean.Transport.OccurrenceReportingTests
+import EuLawLean.Transport.PortSecurity
+import EuLawLean.Transport.PortSecurityTests
 import EuLawLean.Transport.PortServices
 import EuLawLean.Transport.PortServicesTests
 import EuLawLean.Transport.PortStateControl
