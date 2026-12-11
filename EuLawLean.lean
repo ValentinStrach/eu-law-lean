@@ -303,6 +303,8 @@ import EuLawLean.Copyright.CollectiveManagement
 import EuLawLean.Copyright.CollectiveManagementTests
 import EuLawLean.Copyright.Databases
 import EuLawLean.Copyright.DatabasesTests
+import EuLawLean.Copyright.DigitalSingleMarket
+import EuLawLean.Copyright.DigitalSingleMarketTests
 import EuLawLean.Citizenship.CitizensInitiative
 import EuLawLean.Citizenship.CitizensInitiativeTests
 import EuLawLean.Citizenship.EPElections
