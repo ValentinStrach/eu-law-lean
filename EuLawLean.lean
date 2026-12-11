@@ -399,6 +399,8 @@ import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
 import EuLawLean.Environment.EIA
 import EuLawLean.Environment.EIATests
+import EuLawLean.Environment.EnvironmentalLiability
+import EuLawLean.Environment.EnvironmentalLiabilityTests
 import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
 import EuLawLean.Social.Insolvency
