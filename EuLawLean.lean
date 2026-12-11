@@ -969,6 +969,8 @@ import EuLawLean.Social.GenderGoodsServices
 import EuLawLean.Social.GenderGoodsServicesTests
 import EuLawLean.Social.InformationConsultation
 import EuLawLean.Social.InformationConsultationTests
+import EuLawLean.Social.InlandWaterwaysWorkingTime
+import EuLawLean.Social.InlandWaterwaysWorkingTimeTests
 import EuLawLean.Migration.FamilyReunification
 import EuLawLean.Migration.FamilyReunificationTests
 import EuLawLean.Migration.Frontex

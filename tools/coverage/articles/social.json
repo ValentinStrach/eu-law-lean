@@ -4909,6 +4909,28 @@
     ],
     "note": "Qualitative duties (Arts. 4, 5, 9 to 11, 20) are Boolean inputs; Art. 4 assessment is an input constrained by Art. 4(4)."
   },
+  "32014L0112": {
+    "version": "32014L0112",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [
+      "2",
+      "3"
+    ],
+    "note": "Operative rules in the Annex (Agreement Paras. 1 to 17); Paras. 11, 13 and 14 partly as Boolean inputs, Paras. 15 and 16 not modelled."
+  },
   "32004L0113": {
     "version": "02004L0113-20260619",
     "articles": [
