@@ -761,6 +761,8 @@ import EuLawLean.Transport.RoadHaulage
 import EuLawLean.Transport.RoadHaulageTests
 import EuLawLean.Transport.RoadOperators
 import EuLawLean.Transport.RoadOperatorsTests
+import EuLawLean.Transport.Roadworthiness
+import EuLawLean.Transport.RoadworthinessTests
 import EuLawLean.Transport.RoadCharging
 import EuLawLean.Transport.RoadChargingTests
 import EuLawLean.Social.YoungWorkers
