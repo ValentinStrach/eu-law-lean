@@ -333,3 +333,5 @@ import EuLawLean.Sanctions.Terrorism
 import EuLawLean.Sanctions.TerrorismTests
 import EuLawLean.Sanctions.AfricaB
 import EuLawLean.Sanctions.AfricaBTests
+import EuLawLean.Sanctions.RussiaRegimes
+import EuLawLean.Sanctions.RussiaRegimesTests
