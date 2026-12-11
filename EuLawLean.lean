@@ -260,6 +260,8 @@ import EuLawLean.CriminalProcedure.Eurojust
 import EuLawLean.CriminalProcedure.EurojustTests
 import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
+import EuLawLean.Institutions.TranslationCentre
+import EuLawLean.Institutions.TranslationCentreTests
 import EuLawLean.Institutions.PowerIndices
 import EuLawLean.Institutions.StaffRegulations
 import EuLawLean.Institutions.StaffRegulationsTests
