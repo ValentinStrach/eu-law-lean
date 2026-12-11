@@ -43,8 +43,7 @@
       "5",
       "6",
       "7",
-      "8",
-      "9"
+      "8"
     ],
     "note": "Never amended. Art. 9 (entry into force 1.1.1994) not modelled.",
     "partly": [],
@@ -62,8 +61,7 @@
       "1",
       "2",
       "3",
-      "4",
-      "5"
+      "4"
     ],
     "note": "Original text (consolidation 01993R3604-19940101 not served). Art. 5 (entry into force) not modelled.",
     "partly": [],
@@ -204,8 +202,7 @@
       "2"
     ],
     "covered": [
-      "1",
-      "2"
+      "1"
     ],
     "partly": []
   },
@@ -1184,28 +1181,6 @@
       "26"
     ],
     "version": "32020R0852"
-  },
-  "32020R2094": {
-    "version": "32020R2094",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "4",
-      "5",
-      "6"
-    ],
-    "partly": [
-      "1"
-    ],
-    "note": "Art. 1 partly: the purpose and the list of measures are qualitative (Boolean inputs). The 60 % rule of Art. 3(4) is compared in the same price basis (the text does not say which)."
   },
   "32021R0241": {
     "articles": [
@@ -5135,5 +5110,27 @@
       "73"
     ],
     "note": "Date of application 22 March 2022 computed from Art. 74 with the delegated acts taken as published on 22 March 2021 (not read in this run). Art. 42(1) allows up to six investment options. Registration is decided by the national competent authorities; EIOPA only registers within five working days."
+  },
+  "32020R2094": {
+    "version": "32020R2094",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [
+      "1"
+    ],
+    "note": "Art. 1 partly: the purpose and the list of measures are qualitative (Boolean inputs). The 60 % rule of Art. 3(4) is compared in the same price basis (the text does not say which)."
   }
 }
