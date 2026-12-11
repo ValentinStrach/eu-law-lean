@@ -542,6 +542,99 @@ theorem lateScreeningWithoutWrittenReasons (days : Nat) (prompt : Bool)
   simp [screeningWithinTime, Nat.not_le_of_lt hd, hr]
 
 
+/-- Arts. 2(1) and 4(2)-(3), Annex III and C-244/12, paras. 29-34: evidence
+    for national thresholds or criteria. The optional finding is supplied for
+    a scheme that excludes a whole class in advance and concerns that class
+    as a whole. C-244/12 interpreted the corresponding earlier provisions. -/
+structure AmendedScreeningThreshold where
+  relevantCriteria : List ScreeningCriterion
+  consideredWhenSettingThreshold : List ScreeningCriterion
+  excludedClassUnlikelyToHaveSignificantEffects : Option Finding := none
+
+/-- Art. 4(3), Annex III and C-244/12: the national rule must reflect all relevant
+    selection criteria and justify any advance exclusion of an entire class. -/
+def AmendedScreeningThreshold.safeguardsMet (rules : AmendedScreeningThreshold) : Finding :=
+  if annexIIICriteriaConsidered rules.relevantCriteria rules.consideredWhenSettingThreshold then
+    rules.excludedClassUnlikelyToHaveSignificantEffects.getD .yes
+  else .no
+
+/-- Arts. 2(1) and 4(3), second subparagraph: apply the safeguards where national
+    criteria set an outcome directly without an individual determination. An
+    advance exclusion also requires a finding against likely significant effects
+    of the project concerned. The route and effects are independent inputs. -/
+def AmendedScreeningThreshold.directOutcomeMet (rules : AmendedScreeningThreshold)
+    (route : ScreeningRoute) (likelySignificantEffects : Finding) : Finding :=
+  rules.safeguardsMet.and
+    (match route with
+    | .assessmentByCriteria => .yes
+    | .excludedByCriteria => likelySignificantEffects.neg
+    | .determination | .undetermined => .unknown)
+
+/-- Art. 4(2)-(6), Annexes IIA and III: ordinary individual screening. The
+    threshold record is supplied when both methods apply. Developer inputs and
+    the authority's examination are checked independently. Elapsed days run
+    from submission of all the required information. The effects finding accounts
+    for any avoidance or prevention features or measures relied upon. -/
+structure AmendedScreeningRecord where
+  thresholdsAlsoUsed : Option AmendedScreeningThreshold := none
+  outcome : Determination
+  likelySignificantEffects : Finding := .unknown
+  relevantCriteria : List ScreeningCriterion
+  developerCriteriaConsidered : List ScreeningCriterion
+  authorityCriteriaConsidered : List ScreeningCriterion
+  developerInformation : List ScreeningItem
+  demolitionRelevant : Bool := false
+  emissionsInformationAvailable : Bool := false
+  resourceInformationAvailable : Bool := false
+  developerTookAccountOfAvailableRelevantUnionResults : Bool
+  authorityUsedDeveloperInformationAndRelevantUnionResults : Bool
+  madeAvailableToPublic : Bool
+  mainReasonsReferToRelevantAnnexIII : Bool
+  avoidanceOrPreventionProposed : Bool := false
+  proposalsRecorded : Bool := false
+  elapsedDaysFromCompleteSubmission : Option Nat := none
+  asSoonAsPossible : Bool
+  extension : ScreeningExtension := {}
+
+/-- Arts. 2(1) and 4(2)-(6): a completed individual determination needs the
+    required information, a timely and public reasoned decision, and regard
+    to the relevant criteria. An adverse effects finding blocks a negative
+    outcome. An assessment may be required under stricter national rules. -/
+def AmendedScreeningRecord.safeguardsMet (record : AmendedScreeningRecord) : Finding :=
+  let thresholds := (record.thresholdsAlsoUsed.map AmendedScreeningThreshold.safeguardsMet).getD .yes
+  let determinationCheck :=
+    match record.outcome with
+    | .pending => .unknown
+    | .assessmentRequired | .assessmentNotRequired =>
+      let informationMet := screeningInformationCovered record.developerInformation
+        record.demolitionRelevant record.emissionsInformationAvailable record.resourceInformationAvailable
+        record.developerTookAccountOfAvailableRelevantUnionResults
+        record.relevantCriteria record.developerCriteriaConsidered
+      let authorityMet := annexIIICriteriaConsidered record.relevantCriteria
+        record.authorityCriteriaConsidered &&
+        screeningDecisionDocumented record.outcome record.madeAvailableToPublic
+          record.mainReasonsReferToRelevantAnnexIII
+          record.authorityUsedDeveloperInformationAndRelevantUnionResults
+          record.avoidanceOrPreventionProposed record.proposalsRecorded
+      if informationMet && authorityMet then
+        let timing :=
+          if record.asSoonAsPossible then
+            checkFact record.elapsedDaysFromCompleteSubmission
+              (fun days => screeningWithinTime days true record.extension)
+          else .no
+        let effects := if record.outcome == .assessmentNotRequired then
+          record.likelySignificantEffects.neg else .yes
+        timing.and effects
+      else .no
+  thresholds.and determinationCheck
+
+/-- Arts. 2(1) and 4(3), C-244/12: a likely significant effect defeats
+    applying an advance exclusion, irrespective of how the threshold was set. -/
+theorem significantEffectsDefeatAmendedThresholdExclusion (rules : AmendedScreeningThreshold) :
+    rules.directOutcomeMet .excludedByCriteria .yes = .no := by
+  cases h : rules.safeguardsMet <;>
+    simp [AmendedScreeningThreshold.directOutcomeMet, h, Finding.neg, Finding.and]
+
 /-- Art. 2(3): the coordination duty for concurrent Habitats or Birds assessments
     applies where coordination or a joint procedure is appropriate. -/
 def coordinatedOrJointProcedureRequired
@@ -1332,6 +1425,23 @@ def reviewOriginalScreening (initiated : ProceduralEvent) (record : OriginalScre
   match screeningVersion initiated with
   | .original => .original record.safeguardsMet
   | .amended => .amended
+  | .unresolved => .unresolvedVersion
+
+/-- Directive 2014/52/EU, Art. 3(1): result of applying the version of Art. 4
+    that governs an individual determination. -/
+inductive IndividualScreeningReview where
+  | original (safeguardsMet : Finding)
+  | amended (safeguardsMet : Finding)
+  | unresolvedVersion
+  deriving DecidableEq, Repr
+
+/-- Directive 2014/52/EU, Art. 3(1), and Directive 2011/92/EU, Art. 4:
+    choose the individual screening record using the date of initiation. -/
+def reviewIndividualScreening (initiated : ProceduralEvent) (original : OriginalScreeningRecord)
+    (amended : AmendedScreeningRecord) : IndividualScreeningReview :=
+  match screeningVersion initiated with
+  | .original => .original original.safeguardsMet
+  | .amended => .amended amended.safeguardsMet
   | .unresolved => .unresolvedVersion
 
 /-- Original Art. 4(4), C-75/08: sending reasons in response to a request cannot
