@@ -9035,6 +9035,38 @@
     ],
     "note": "Assessment aspects, consent conditions and Part II compliance are Boolean inputs; substantial modifications, Annexes and Chapters VIII to XIX are not modelled."
   },
+  "32014R0654": {
+    "version": "02014R0654-20210213",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "7",
+      "8",
+      "12"
+    ],
+    "partly": [
+      "2",
+      "4",
+      "5",
+      "6",
+      "9",
+      "10"
+    ],
+    "note": "Consolidated text 02014R0654-20210213 (M1 2015/1843, M2 2021/167, corrigendum OJ L 243, 18.9.2015). Art. 11 deleted by 2015/1843. Action necessary, Art. 4(3) criteria, Art. 9 notice and confidentiality and the Art. 5(1a) availability of measures are Boolean inputs; substantial equivalence uses a tolerance parameter. Art. 7(1) cites 'Article 3(1)(a) and (b)', read as Art. 3(a) and (b)."
+  },
   "32012R0978": {
     "version": "02012R0978-20250101",
     "articles": [
