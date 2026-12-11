@@ -326,6 +326,8 @@ import EuLawLean.Competition.Tests
 import EuLawLean.Social.DrivingTime
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
+import EuLawLean.Social.WorkersFreeMovement
+import EuLawLean.Social.WorkersFreeMovementTests
 import EuLawLean.Social.RoadTransportWorkingTime
 import EuLawLean.Social.RoadTransportWorkingTimeTests
 import EuLawLean.Social.SeafarersWorkingTime
