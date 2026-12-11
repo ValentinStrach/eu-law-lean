@@ -421,6 +421,8 @@ import EuLawLean.Finance.MiCA
 import EuLawLean.Finance.MiCATests
 import EuLawLean.Finance.MiFID
 import EuLawLean.Finance.MiFIDTests
+import EuLawLean.Finance.MotorInsurance
+import EuLawLean.Finance.MotorInsuranceTests
 import EuLawLean.Finance.PaymentServices
 import EuLawLean.Finance.PaymentServicesTests
 import EuLawLean.Finance.SolvencyII
