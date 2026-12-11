@@ -483,6 +483,8 @@ import EuLawLean.Trade.ImportRegime
 import EuLawLean.Trade.ImportRegimeTests
 import EuLawLean.Trade.ImportRules
 import EuLawLean.Trade.ImportRulesTests
+import EuLawLean.Trade.Kimberley
+import EuLawLean.Trade.KimberleyTests
 import EuLawLean.Trade.Measures
 import EuLawLean.Trade.SealProducts
 import EuLawLean.Trade.SealProductsTests
