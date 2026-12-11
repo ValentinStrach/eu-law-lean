@@ -534,6 +534,89 @@ private def originalAirportDetermination : OriginalScreeningRecord := {
   .unresolvedVersion
 #guard reviewOriginalScreening .unknown originalAirportDetermination == .unresolvedVersion
 
+-- Amended Art. 4: a sensitive location matters even below a numerical threshold.
+private def airportCriteria : List ScreeningCriterion :=
+  [.sizeAndDesign, .impactCumulation, .populationDensity]
+
+private def airportThreshold : AmendedScreeningThreshold := {
+  relevantCriteria := airportCriteria
+  consideredWhenSettingThreshold := airportCriteria
+  excludedClassUnlikelyToHaveSignificantEffects := some .yes
+}
+
+private def airportDetermination : AmendedScreeningRecord := {
+  thresholdsAlsoUsed := some airportThreshold
+  outcome := .assessmentNotRequired
+  likelySignificantEffects := .no
+  relevantCriteria := airportCriteria
+  developerCriteriaConsidered := airportCriteria
+  authorityCriteriaConsidered := airportCriteria
+  developerInformation := [.wholeProjectPhysicalCharacteristics, .locationAndSensitivity,
+    .environmentalAspects]
+  developerTookAccountOfAvailableRelevantUnionResults := true
+  authorityUsedDeveloperInformationAndRelevantUnionResults := true
+  madeAvailableToPublic := true
+  mainReasonsReferToRelevantAnnexIII := true
+  avoidanceOrPreventionProposed := true
+  proposalsRecorded := true
+  elapsedDaysFromCompleteSubmission := some 90
+  asSoonAsPossible := true
+}
+
+#guard airportThreshold.directOutcomeMet .excludedByCriteria .no == .yes
+#guard airportThreshold.directOutcomeMet .excludedByCriteria .yes == .no
+#guard airportThreshold.directOutcomeMet .excludedByCriteria .unknown == .unknown
+#guard airportThreshold.directOutcomeMet .assessmentByCriteria .unknown == .yes
+#guard ({ airportThreshold with
+  excludedClassUnlikelyToHaveSignificantEffects := some .unknown }).safeguardsMet == .unknown
+#guard ({ airportThreshold with consideredWhenSettingThreshold := [.sizeAndDesign]
+  }).safeguardsMet == .no
+
+#guard airportDetermination.safeguardsMet == .yes
+#guard ({ airportDetermination with thresholdsAlsoUsed := none }).safeguardsMet == .yes
+#guard ({ airportDetermination with
+  thresholdsAlsoUsed := some { airportThreshold with consideredWhenSettingThreshold := [.sizeAndDesign] }
+}).safeguardsMet == .no
+#guard ({ airportDetermination with
+  developerCriteriaConsidered := [.sizeAndDesign] }).safeguardsMet == .no
+#guard ({ airportDetermination with
+  authorityCriteriaConsidered := [.sizeAndDesign] }).safeguardsMet == .no
+#guard ({ airportDetermination with
+  authorityUsedDeveloperInformationAndRelevantUnionResults := false }).safeguardsMet == .no
+#guard ({ airportDetermination with madeAvailableToPublic := false }).safeguardsMet == .no
+#guard ({ airportDetermination with mainReasonsReferToRelevantAnnexIII := false
+  }).safeguardsMet == .no
+#guard ({ airportDetermination with proposalsRecorded := false }).safeguardsMet == .no
+#guard ({ airportDetermination with
+  proposalsRecorded := false
+  outcome := .assessmentRequired
+}).safeguardsMet == .yes
+#guard ({ airportDetermination with outcome := .pending }).safeguardsMet == .unknown
+#guard ({ airportDetermination with elapsedDaysFromCompleteSubmission := none
+  }).safeguardsMet == .unknown
+#guard ({ airportDetermination with elapsedDaysFromCompleteSubmission := some 91
+  }).safeguardsMet == .no
+#guard ({ airportDetermination with
+  elapsedDaysFromCompleteSubmission := some 91
+  extension := ⟨true, true, true⟩
+}).safeguardsMet == .yes
+#guard ({ airportDetermination with
+  elapsedDaysFromCompleteSubmission := none
+  asSoonAsPossible := false
+}).safeguardsMet == .no
+#guard ({ airportDetermination with likelySignificantEffects := .yes }).safeguardsMet == .no
+#guard ({ airportDetermination with likelySignificantEffects := .unknown }).safeguardsMet == .unknown
+
+private def lateAirportDetermination : AmendedScreeningRecord :=
+  { airportDetermination with elapsedDaysFromCompleteSubmission := some 91 }
+
+#guard reviewIndividualScreening (.occurredOn ⟨2017, 5, 15⟩) originalAirportDetermination
+  lateAirportDetermination == .original .yes
+#guard reviewIndividualScreening (.occurredOn ⟨2017, 5, 16⟩) originalAirportDetermination
+  lateAirportDetermination == .amended .no
+#guard reviewIndividualScreening .unknown originalAirportDetermination airportDetermination ==
+  .unresolvedVersion
+
 -- Original Arts. 2(1) and 3, C-50/09: test the authority's own investigation,
 -- indirect interactions, timing and divided responsibilities.
 -- Art. 3: both pathways, protected biodiversity and vulnerability to relevant risks.
