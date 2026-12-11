@@ -575,6 +575,8 @@ import EuLawLean.Food.PesticideResidues
 import EuLawLean.Food.PesticideResiduesTests
 import EuLawLean.Food.SpecificGroups
 import EuLawLean.Food.SpecificGroupsTests
+import EuLawLean.Food.SpiritDrinks
+import EuLawLean.Food.SpiritDrinksTests
 import EuLawLean.Food.TSE
 import EuLawLean.Food.TSETests
 import EuLawLean.Food.FoodInformation
