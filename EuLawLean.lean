@@ -105,6 +105,8 @@ import EuLawLean.Fisheries.TechnicalMeasuresTests
 import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.ExternalFleet
 import EuLawLean.Fisheries.ExternalFleetTests
+import EuLawLean.Fisheries.EMFAF
+import EuLawLean.Fisheries.EMFAFTests
 import EuLawLean.Fisheries.IUU
 import EuLawLean.Fisheries.IUUTests
 import EuLawLean.Fisheries.Tests
