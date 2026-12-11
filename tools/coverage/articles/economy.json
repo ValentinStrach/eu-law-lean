@@ -1327,6 +1327,50 @@
     "partly": [],
     "note": "Arts. 8 to 12 as checks on the national framework; Art. 13 notifications are an input. Art. 2 points (13) to (15) (direct debit) are not used by any operative provision."
   },
+  "32022R0858": {
+    "version": "32022R0858",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "3",
+      "6",
+      "19"
+    ],
+    "partly": [
+      "2",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "14",
+      "15",
+      "18"
+    ],
+    "note": "Original text (no amending act recorded by CELLAR). Qualitative conditions of Arts. 4, 5 and 7 and the refusal grounds are Boolean inputs; withdrawal grounds (d) and (e) read literally as strictly above the Art. 3(2) and 3(3) thresholds (an admission that exactly reaches EUR 6 billion breaches Art. 3(2) without ground (d))."
+  },
   "32023R1114": {
     "articles": [
       "1",
