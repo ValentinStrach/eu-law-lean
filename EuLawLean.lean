@@ -1236,6 +1236,8 @@ import EuLawLean.Citizenship.Expulsion
 import EuLawLean.Citizenship.Tests
 import EuLawLean.Citizenship.VisaFormat
 import EuLawLean.Citizenship.VisaFormatTests
+import EuLawLean.Citizenship.IdentityCards
+import EuLawLean.Citizenship.IdentityCardsTests
 import EuLawLean.CivilJustice.AccountPreservation
 import EuLawLean.CivilJustice.AccountPreservationTests
 import EuLawLean.CivilJustice.AntiSLAPP
