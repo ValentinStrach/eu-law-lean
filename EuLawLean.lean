@@ -1065,6 +1065,8 @@ import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
 import EuLawLean.Environment.EIA
 import EuLawLean.Environment.EIATests
+import EuLawLean.Environment.EMAS
+import EuLawLean.Environment.EMASTests
 import EuLawLean.Environment.Ecolabel
 import EuLawLean.Environment.EcolabelTests
 import EuLawLean.Environment.EmissionCeilings
