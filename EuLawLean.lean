@@ -589,6 +589,8 @@ import EuLawLean.CriminalProcedure.Confiscation
 import EuLawLean.CriminalProcedure.ConfiscationTests
 import EuLawLean.CriminalProcedure.Facilitation
 import EuLawLean.CriminalProcedure.FacilitationTests
+import EuLawLean.CriminalProcedure.InformationSystemsAttacks
+import EuLawLean.CriminalProcedure.InformationSystemsAttacksTests
 import EuLawLean.CriminalProcedure.Interpretation
 import EuLawLean.CriminalProcedure.InterpretationTests
 import EuLawLean.CriminalProcedure.InvestigationOrder
