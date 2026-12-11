@@ -401,6 +401,8 @@ import EuLawLean.Banking.InvestmentFirmsDirective
 import EuLawLean.Banking.InvestmentFirmsDirectiveTests
 import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
+import EuLawLean.Customs.SingleWindow
+import EuLawLean.Customs.SingleWindowTests
 import EuLawLean.Customs.GIR
 import EuLawLean.Customs.IPEnforcement
 import EuLawLean.Customs.IPEnforcementTests
