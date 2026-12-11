@@ -425,3 +425,5 @@ import EuLawLean.Social.FreeMovementWorkers
 import EuLawLean.Social.FreeMovementWorkersTests
 import EuLawLean.CivilJustice.RomeII
 import EuLawLean.CivilJustice.RomeIITests
+import EuLawLean.Procurement.Concessions
+import EuLawLean.Procurement.ConcessionsTests
