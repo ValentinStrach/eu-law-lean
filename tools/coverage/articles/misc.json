@@ -7218,6 +7218,55 @@
     ],
     "note": "Annexes sampled; Art. 2(2) defines an EU fertilising product as CE marked, so the 'never an EU fertilising product' theorem is proved as never conforming, never CE-markable and never available (literal_reading_fails shows the gap). C-754/24 linked by CELLAR but its text could not be retrieved."
   },
+  "32019R1021": {
+    "version": "02019R1021-20260930",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "21a",
+      "21b",
+      "22"
+    ],
+    "covered": [
+      "21a",
+      "22"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10",
+      "13",
+      "14",
+      "18",
+      "19",
+      "21"
+    ],
+    "note": "Representative Annex I and IV entries; qualitative conditions of Arts. 4(3) and 7(4)(b) are inputs."
+  },
   "32011L0036": {
     "version": "02011L0036-20240714",
     "articles": [
