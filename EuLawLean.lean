@@ -279,6 +279,8 @@ import EuLawLean.Environment.Seveso
 import EuLawLean.Environment.SevesoTests
 import EuLawLean.Environment.SewageSludge
 import EuLawLean.Environment.SewageSludgeTests
+import EuLawLean.Environment.ShipRecycling
+import EuLawLean.Environment.ShipRecyclingTests
 import EuLawLean.Environment.SingleUsePlastics
 import EuLawLean.Environment.SingleUsePlasticsTests
 import EuLawLean.Environment.Species
