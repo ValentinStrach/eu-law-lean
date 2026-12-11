@@ -611,6 +611,8 @@ import EuLawLean.Climate.CBAM
 import EuLawLean.Climate.Tests
 import EuLawLean.Banking.Prudential
 import EuLawLean.Banking.Buffers
+import EuLawLean.Banking.CoveredBonds
+import EuLawLean.Banking.CoveredBondsTests
 import EuLawLean.Banking.DepositGuarantee
 import EuLawLean.Banking.DepositGuaranteeTests
 import EuLawLean.Banking.EBA
