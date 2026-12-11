@@ -4219,6 +4219,50 @@
     ],
     "note": "Jurisdiction, applicable law and recognition core; secondary proceedings, registers, cooperation and group coordination only in part; qualitative tests are Boolean inputs."
   },
+  "32015R1843": {
+    "version": "32015R1843",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "12",
+      "13",
+      "14",
+      "17",
+      "18"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "9",
+      "10",
+      "11",
+      "16"
+    ],
+    "note": "Original text 32015R1843; CELLAR records no amending act or corrigendum and links no judgment. Sufficiency of evidence, the Union interest, injury, adverse trade effects, 'major proportion', confidentiality and complexity are Boolean inputs; Arts. 8 and 15 and Art. 9(2), (3) are not modelled."
+  },
   "32014L0017": {
     "version": "02014L0017-20231230",
     "articles": [

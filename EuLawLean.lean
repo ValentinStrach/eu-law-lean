@@ -475,6 +475,8 @@ import EuLawLean.Trade.Measures
 import EuLawLean.Trade.SealProducts
 import EuLawLean.Trade.SealProductsTests
 import EuLawLean.Trade.Timeline
+import EuLawLean.Trade.TradeBarriers
+import EuLawLean.Trade.TradeBarriersTests
 import EuLawLean.Transport.AFIR
 import EuLawLean.Transport.AFIRTests
 import EuLawLean.Transport.AviationHarmonisation
