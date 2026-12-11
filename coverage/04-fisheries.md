@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 1 formalised, 11 partial (a few articles), 215 to do (formalised in Lean: 5.3 %). Articles: 111 of 548 covered (20.3 %), 105 partly, in the 12 of 12 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 1 formalised, 12 partial (a few articles), 214 to do (formalised in Lean: 5.7 %). Articles: 117 of 556 covered (21.0 %), 107 partly, in the 13 of 13 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -17,14 +17,14 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.07 Statistics
 
-4 acts, 4 to do.
+4 acts, 3 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [32006R1921](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1921) | Reg 1921/2006 | EP+C | on the submission of statistical data on landings of fishery products in Member States and repealing... | 04 | 2/0 |  | to do |
 | [32009R0216](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0216) | Reg 216/2009 | EP+C | on the submission of nominal catch statistics by Member States fishing in certain areas other than those... | 04 | 30/0 |  | to do |
 | [32009R0217](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0217) | Reg 217/2009 | EP+C | on the submission of catch and activity statistics by Member States fishing in the north-west Atlantic... | 04 | 18/0 |  | to do |
-| [32009R0218](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0218) | Reg 218/2009 | EP+C | on the submission of nominal catch statistics by Member States fishing in the north-east Atlantic (recast) | 04 | 49/0 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/538)) |
+| [32009R0218](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0218) | Reg 218/2009 | EP+C | on the submission of nominal catch statistics by Member States fishing in the north-east Atlantic (recast) | 04 | 49/0 | 6/8, 2 partly | partial: Regulation (EC) No 218/2009 on nominal catch statistics for the north-east Atlantic, as amended by Regulations 517/2013 and 1350/2013: scope by registration or flag in FAO area 27 and the content of nominal catches (Art. 1), species and regions to report, the six-month deadline under Regulation 1182/71, the 10 % monthly ceiling for the aggregated item of minor species and the delegated acts on the Annexes (Art. 2), sampling (Art. 3), formats with the Annex IV fixed records and Annex V colon records (Art. 4), the delegation of power with its periods, revocation and objection period (Art. 5), methodological reports and the three-month modification deadline (Art. 6), repeal of Regulation 3880/91 with the Annex VII correlation table (Art. 7) and entry into force (Art. 8); Annex II in full (66 regions) and the 76 asterisk species of Annex I. Not modelled: the coordinates of Annex III, the other optional species of Annex I, the magnetic media specifications and the transmission method of Annex V, part B. |
 
 ## 04.10 Common fisheries policy
 

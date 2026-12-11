@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 10 formalised, 36 partial (a few articles), 83 to do (formalised in Lean: 35.7 %). Articles: 347 of 1,257 covered (27.6 %), 422 partly, in the 46 of 46 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 10 formalised, 37 partial (a few articles), 82 to do (formalised in Lean: 36.4 %). Articles: 352 of 1,269 covered (27.7 %), 429 partly, in the 47 of 47 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.30 Shipping
 
-33 acts, 23 to do.
+33 acts, 22 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -121,7 +121,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31998L0041](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0041) | Dir 98/41 | C | on the registration of persons sailing on board passenger ships operating to or from ports of the Member... | 07 | 3/0 |  | to do |
 | [32001L0096](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0096) | Dir 2001/96 | EP+C | establishing harmonised requirements and procedures for the safe loading and unloading of bulk carriers | 07 | 3/0 |  | to do |
 | [32002L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0059) | Dir 2002/59 | EP+C | establishing a Community vessel traffic monitoring and information system and repealing Council Directive... | 07 | 1/2 |  | to do |
-| [32002R2099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2099) | Reg 2099/2002 | EP+C | establishing a Committee on Safe Seas and the Prevention of Pollution from Ships (COSS) and amending the... | 07, 15 | 44/0 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/538)) |
+| [32002R2099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2099) | Reg 2099/2002 | EP+C | establishing a Committee on Safe Seas and the Prevention of Pollution from Ships (COSS) and amending the... | 07, 15 | 44/0 | 5/12, 7 partly | partial: COSS Regulation 2099/2002 as amended up to Regulation 2019/1243: purposes (Art. 1), international instruments and the 25 acts of the Community maritime legislation with their OJ references (Art. 2), COSS under the regulatory procedure read as the examination procedure with no opinion barring adoption, reusing Comitology (Art. 3), dynamic reference to international instruments (Art. 4), conformity checking procedure: manifest-risk exclusion test, COSS vote, time limit of one month before tacit acceptance or entry into force, Member State standstill (Art. 5), publication for information (Art. 6), delegated acts adding acts to Art. 2(2) and the delegation (Arts. 7 and 7a), Art. 5(6) periods and repeal status of the Regulations amended by Arts. 8 to 10, entry into force (Art. 12); not modelled: the content of the Commission's evaluation (Boolean inputs), the cooperation duty of Art. 5(1) beyond a flag, the provisions inserted into Regulations 613/91, 2978/94 and 3051/95 beyond their periods. |
 | [32003L0025](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0025) | Dir 2003/25 | EP+C | on specific stability requirements for ro-ro passenger ships | 07 | 11/0 |  | to do |
 | [32003R0782](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0782) | Reg 782/2003 | EP+C | on the prohibition of organotin compounds on ships | 07, 15 | 3/0 |  | to do |
 | [32004R0725](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0725) | Reg 725/2004 | EP+C | on enhancing ship and port facility security | 07 | 14/4 |  | to do |
