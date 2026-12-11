@@ -923,6 +923,8 @@ import EuLawLean.Transport.FlagState
 import EuLawLean.Transport.FlagStateTests
 import EuLawLean.Transport.ElectronicTolling
 import EuLawLean.Transport.ElectronicTollingTests
+import EuLawLean.Transport.Euro7
+import EuLawLean.Transport.Euro7Tests
 import EuLawLean.Transport.IntelligentTransport
 import EuLawLean.Transport.IntelligentTransportTests
 import EuLawLean.Transport.MarineAccidents
