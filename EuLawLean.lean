@@ -387,6 +387,8 @@ import EuLawLean.Food.NovelFoods
 import EuLawLean.Food.NovelFoodsTests
 import EuLawLean.Food.NutritionHealthClaims
 import EuLawLean.Food.NutritionHealthClaimsTests
+import EuLawLean.Food.OfficialControls
+import EuLawLean.Food.OfficialControlsTests
 import EuLawLean.Food.PesticideResidues
 import EuLawLean.Food.PesticideResiduesTests
 import EuLawLean.Food.SpecificGroups
