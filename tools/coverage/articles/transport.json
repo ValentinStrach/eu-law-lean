@@ -305,6 +305,54 @@
     ],
     "note": "latest consolidated version; COVID-19 rules of 2020/696, 2020/2114 and 2020/2115 modelled as spent dated windows"
   },
+  "32009R1072": {
+    "version": "02009R1072-20220221",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "14b",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "3",
+      "8",
+      "19"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "10",
+      "10a",
+      "12",
+      "13",
+      "14",
+      "14b",
+      "17"
+    ],
+    "note": "Consolidated version 02009R1072-20220221; Art. 8(2a) upheld in Cases C-541/20 to C-555/20 (4 October 2024), which annulled only Art. 5(1)(b) of Reg 1071/2009"
+  },
   "32006L0126": {
     "version": "02006L0126-20201101",
     "articles": [
