@@ -337,6 +337,8 @@ import EuLawLean.CivilJustice.Jurisdiction
 import EuLawLean.CivilJustice.LisPendens
 import EuLawLean.CivilJustice.Maintenance
 import EuLawLean.CivilJustice.MaintenanceTests
+import EuLawLean.CivilJustice.MatrimonialProperty
+import EuLawLean.CivilJustice.MatrimonialPropertyTests
 import EuLawLean.CivilJustice.Mediation
 import EuLawLean.CivilJustice.MediationTests
 import EuLawLean.CivilJustice.OrderForPayment
