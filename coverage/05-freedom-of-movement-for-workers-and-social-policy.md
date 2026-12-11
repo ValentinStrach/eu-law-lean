@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 10 formalised, 2 partial (a few articles), 103 to do (formalised in Lean: 10.4 %). Articles: 87 of 551 covered (15.8 %), 31 partly, in the 12 of 12 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 11 formalised, 2 partial (a few articles), 102 to do (formalised in Lean: 11.3 %). Articles: 105 of 569 covered (18.5 %), 31 partly, in the 13 of 13 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 87 to do.
+96 acts, 86 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -100,7 +100,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32006R0561](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R0561) | Reg 561/2006 | EP+C | on the harmonisation of certain social legislation relating to road transport and amending Council... | 05, 07 | 30/73 | 3/33, 2 partly | core provisions: driving times, breaks, daily and weekly rest |
 | [32006R1907](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1907) | Reg 1907/2006 | EP+C | concerning the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH), establishing... | 05, 13, 15 | 285/386 | 9/136, 5 partly | core provisions: REACH: registration and tonnage bands, phase-in deadlines, no data no market, SVHC criteria, Arts. 7 and 33 (C-106/14), authorisation, Annex XVII entries 51, 52, 63, 78, 82 |
 | [32007R0458](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0458) | Reg 458/2007 | EP+C | on the European system of integrated social protection statistics (ESSPROS) | 05 | 0/0 |  | to do |
-| [32008L0094](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0094) | Dir 2008/94 | EP+C | on the protection of employees in the event of the insolvency of their employer (codified) | 05 | 4/63 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/9)) |
+| [32008L0094](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0094) | Dir 2008/94 | EP+C | on the protection of employees in the event of the insolvency of their employer (codified) | 05 | 4/63 | 18/18 | complete: Insolvency Directive (codified, as amended by 2015/1794): scope and exclusions Arts. 1 and 2 (Tümer), state of insolvency and national extensions, guarantee of outstanding pay and severance Art. 3, limitations Art. 4 (three months, six-month and 18-month reference periods, most favourable eight weeks, ceilings), financing Art. 5, social security and pensions Arts. 6 to 8 (Robins, Hogan, Hampshire, C-168/18), competent institution and information Arts. 9 and 10 (Holmqvist), non-regression and abuse Arts. 11 and 12 (Walcher), final provisions Arts. 13 to 18 |
 | [32008L0104](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0104) | Dir 2008/104 | EP+C | on temporary agency work | 05 | 8/39 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/19)) |
 | [32008R0453](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0453) | Reg 453/2008 | EP+C | on quarterly statistics on Community job vacancies | 05 | 2/0 |  | to do |
 | [32008R1338](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1338) | Reg 1338/2008 | EP+C | on Community statistics on public health and health and safety at work | 05 | 8/0 |  | to do |

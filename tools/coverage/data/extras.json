@@ -767,12 +767,12 @@
   }
  },
  "case_law": {
-  "distinct": 396,
+  "distinct": 404,
   "by_court": {
-   "Court of Justice": 387,
+   "Court of Justice": 395,
    "General Court": 9
   },
-  "files": 96,
+  "files": 98,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -902,6 +902,9 @@
     "EuLawLean/IP/TradeMark.lean",
     "EuLawLean/IP/TradeMarkTests.lean"
    ],
+   "C-201/01": [
+    "EuLawLean/Social/Insolvency.lean"
+   ],
    "C-236/01": [
     "EuLawLean/Food/GeneralFoodLaw.lean"
    ],
@@ -992,6 +995,9 @@
    "C-242/05": [
     "EuLawLean/Tax/Exemptions.lean"
    ],
+   "C-278/05": [
+    "EuLawLean/Social/Insolvency.lean"
+   ],
    "C-306/05": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
@@ -1062,6 +1068,9 @@
    ],
    "C-252/07": [
     "EuLawLean/IP/TradeMark.lean"
+   ],
+   "C-310/07": [
+    "EuLawLean/Social/Insolvency.lean"
    ],
    "C-388/07": [
     "EuLawLean/Social/EqualTreatment.lean",
@@ -1333,6 +1342,9 @@
    "C-337/11": [
     "EuLawLean/Social/EqualTreatment.lean"
    ],
+   "C-398/11": [
+    "EuLawLean/Social/Insolvency.lean"
+   ],
    "C-415/11": [
     "EuLawLean/Consumer/UnfairTerms.lean"
    ],
@@ -1357,6 +1369,9 @@
    ],
    "C-218/12": [
     "EuLawLean/CivilJustice/Jurisdiction.lean"
+   ],
+   "C-247/12": [
+    "EuLawLean/Social/Insolvency.lean"
    ],
    "C-270/12": [
     "EuLawLean/Finance/Markets.lean"
@@ -1418,6 +1433,9 @@
    "C-201/13": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-311/13": [
+    "EuLawLean/Social/Insolvency.lean"
    ],
    "C-333/13": [
     "EuLawLean/Citizenship/EqualTreatment.lean",
@@ -1694,6 +1712,9 @@
     "EuLawLean/Social/WorkTimeTests.lean",
     "EuLawLean/Social/WorkingTime.lean"
    ],
+   "C-17/17": [
+    "EuLawLean/Social/Insolvency.lean"
+   ],
    "C-68/17": [
     "EuLawLean/Social/EqualTreatment.lean",
     "EuLawLean/Social/EqualTreatmentTests.lean"
@@ -1771,6 +1792,10 @@
    ],
    "C-159/18": [
     "EuLawLean/AirPassenger/Reg261/Extraordinary.lean"
+   ],
+   "C-168/18": [
+    "EuLawLean/Social/Insolvency.lean",
+    "EuLawLean/Social/InsolvencyTests.lean"
    ],
    "C-172/18": [
     "EuLawLean/IP/TradeMark.lean",
@@ -2379,6 +2404,16 @@
     "C-447/09",
     "C-68/17"
    ],
+   "EuLawLean/Social/Insolvency.lean": [
+    "C-168/18",
+    "C-17/17",
+    "C-201/01",
+    "C-247/12",
+    "C-278/05",
+    "C-310/07",
+    "C-311/13",
+    "C-398/11"
+   ],
    "EuLawLean/IP/TradeMarkTests.lean": [
     "C-172/18",
     "C-292/00",
@@ -2737,6 +2772,9 @@
    "EuLawLean/Sanctions/IranYemenLibya.lean": [
     "C-72/11"
    ],
+   "EuLawLean/Social/InsolvencyTests.lean": [
+    "C-168/18"
+   ],
    "EuLawLean/Tax/ATAD.lean": [
     "C-196/04"
    ],
@@ -3028,6 +3066,10 @@
    "C-55/18": [
     "EuLawLean/Social/WorkTimeTests.lean",
     "EuLawLean/Social/WorkingTime.lean"
+   ],
+   "C-168/18": [
+    "EuLawLean/Social/Insolvency.lean",
+    "EuLawLean/Social/InsolvencyTests.lean"
    ],
    "C-172/18": [
     "EuLawLean/IP/TradeMark.lean",

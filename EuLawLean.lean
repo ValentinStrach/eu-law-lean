@@ -375,3 +375,5 @@ import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
 import EuLawLean.Environment.EIA
 import EuLawLean.Environment.EIATests
+import EuLawLean.Social.Insolvency
+import EuLawLean.Social.InsolvencyTests

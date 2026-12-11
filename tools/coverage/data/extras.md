@@ -152,9 +152,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**396 distinct cases** (387 Court of Justice, 9 General Court) are cited in 96 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**404 distinct cases** (395 Court of Justice, 9 General Court) are cited in 98 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (88):
+Cases cited in more than one file (89):
 
 | Case | Files |
 |---|---|
@@ -226,6 +226,7 @@ Cases cited in more than one file (88):
 | C-674/17 | `Environment/Species.lean`, `Environment/Tests.lean` |
 | C-688/17 | `IP/Enforcement.lean`, `IP/EnforcementTests.lean` |
 | C-55/18 | `Social/WorkTimeTests.lean`, `Social/WorkingTime.lean` |
+| C-168/18 | `Social/Insolvency.lean`, `Social/InsolvencyTests.lean` |
 | C-172/18 | `IP/TradeMark.lean`, `IP/TradeMarkTests.lean` |
 | C-753/18 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-199/19 | `Company/LatePayment.lean`, `Company/LatePaymentTests.lean` |
@@ -247,7 +248,7 @@ Cases cited in more than one file (88):
 | C-713/23 | `Citizenship/FamilyMembers.lean`, `Citizenship/Tests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
 
-<details><summary>Cases per file (96 files)</summary>
+<details><summary>Cases per file (98 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -270,6 +271,7 @@ Cases cited in more than one file (88):
 | `Company/LatePayment.lean` | 8 |
 | `Economy/Capital.lean` | 8 |
 | `Social/EqualTreatmentTests.lean` | 8 |
+| `Social/Insolvency.lean` | 8 |
 | `IP/TradeMarkTests.lean` | 7 |
 | `Procurement/InHouse.lean` | 7 |
 | `Tax/Exemptions.lean` | 7 |
@@ -344,6 +346,7 @@ Cases cited in more than one file (88):
 | `Sanctions/Americas.lean` | 1 |
 | `Sanctions/EuropeAsia.lean` | 1 |
 | `Sanctions/IranYemenLibya.lean` | 1 |
+| `Social/InsolvencyTests.lean` | 1 |
 | `Tax/ATAD.lean` | 1 |
 | `Trade/Dumping.lean` | 1 |
 | `Trade/Tests.lean` | 1 |
