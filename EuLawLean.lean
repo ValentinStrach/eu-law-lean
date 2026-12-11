@@ -687,6 +687,8 @@ import EuLawLean.Consumer.Accessibility
 import EuLawLean.Consumer.AccessibilityTests
 import EuLawLean.Consumer.CPC
 import EuLawLean.Consumer.CPCTests
+import EuLawLean.Consumer.ConsumerCredit
+import EuLawLean.Consumer.ConsumerCreditTests
 import EuLawLean.Competition.AidEnabling
 import EuLawLean.Competition.AidEnablingTests
 import EuLawLean.Competition.BlockExemptions
