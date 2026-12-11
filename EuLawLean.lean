@@ -679,6 +679,8 @@ import EuLawLean.Social.WorkLifeBalance
 import EuLawLean.Social.WorkLifeBalanceTests
 import EuLawLean.Transport.SeaPassengers
 import EuLawLean.Transport.SeaPassengersTests
+import EuLawLean.Transport.ShipPollution
+import EuLawLean.Transport.ShipPollutionTests
 import EuLawLean.Social.PregnantWorkers
 import EuLawLean.Social.PregnantWorkersTests
 import EuLawLean.Social.ProfessionalQualifications

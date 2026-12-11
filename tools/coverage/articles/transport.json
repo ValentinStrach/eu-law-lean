@@ -664,6 +664,48 @@
     ],
     "note": "consolidated 01999L0062-20251224; Directive 2026/2610 (in force 17.12.2026) read and modelled only for the Art. 7ga(1) low-emission caps and Art. 8(3); Annex IIIc class 1 cells merged in the source and not encoded; Annex I top band read as inclusive"
   },
+  "32005L0035": {
+    "version": "02005L0035-20250105",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "8d",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "10c",
+      "10d",
+      "12a",
+      "13",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "3",
+      "16",
+      "17"
+    ],
+    "partly": [
+      "2",
+      "4",
+      "6",
+      "7",
+      "8",
+      "8d",
+      "9",
+      "10",
+      "10a",
+      "12a"
+    ],
+    "note": "Consolidated version 02005L0035-20250105 includes Directive 2024/3101 (in force 5 January 2025, transposition by 6 July 2027), which deleted Arts. 5, 5a, 5b, 8a to 8c, 11, 12, 14 and 15; the Art. 4(1) exceptions are modelled with Marpol conditions as findings"
+  },
   "32012L0034": {
     "version": "02012L0034-20190101",
     "articles": [
