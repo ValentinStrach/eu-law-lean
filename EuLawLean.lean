@@ -122,6 +122,8 @@ import EuLawLean.Agriculture.CMO.ExceptionalMeasures
 import EuLawLean.Agriculture.CMO.Tests
 import EuLawLean.Agriculture.FeedAdditives
 import EuLawLean.Agriculture.FeedAdditivesTests
+import EuLawLean.Agriculture.LayingHens
+import EuLawLean.Agriculture.LayingHensTests
 import EuLawLean.Agriculture.CerealSeed
 import EuLawLean.Agriculture.CerealSeedTests
 import EuLawLean.Agriculture.VarietiesCatalogue

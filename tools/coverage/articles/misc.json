@@ -9150,6 +9150,41 @@
     ],
     "note": "Art. 5(1) qualities (effective, dissuasive, proportionate) and the appropriateness of disposal are Boolean inputs. The scope of 'for commercial purposes' in Art. 4(a) is ambiguous; both readings are modelled."
   },
+  "31999L0074": {
+    "version": "01999L0074-20191214",
+    "articles": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "10",
+      "12",
+      "14"
+    ],
+    "partly": [
+      "7",
+      "8",
+      "11",
+      "13"
+    ],
+    "note": "Art. 1 (scope) is modelled but missing from the CELLAR article list because the consolidated text heads it 'Article l'."
+  },
   "32004R1935": {
     "version": "02004R1935-20210327",
     "articles": [
