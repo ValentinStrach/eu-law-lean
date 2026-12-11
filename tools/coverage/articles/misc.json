@@ -7720,6 +7720,41 @@
     ],
     "note": "Qualitative findings (serious injury, Art. 9 factors, necessity, adjustment, confidentiality) are inputs; Art. 15(1)(a) and (b) measure types, Art. 20(2) and the Annex I forms only in part or not at all."
   },
+  "32015R0479": {
+    "version": "32015R0479",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "5",
+      "12",
+      "13"
+    ],
+    "partly": [
+      "2",
+      "4",
+      "6",
+      "7",
+      "8",
+      "10",
+      "11"
+    ],
+    "note": "Original text 32015R0479 (no amending act recorded). Reuses ImportRules (national grounds, procedures, five working days), Comitology Art. 8 and addWorkingDays. Qualitative assessments are inputs."
+  },
   "31996L0059": {
     "version": "01996L0059-20090807",
     "articles": [
