@@ -593,6 +593,8 @@ import EuLawLean.Finance.CrossBorderPayments
 import EuLawLean.Finance.CrossBorderPaymentsTests
 import EuLawLean.Finance.EMIR
 import EuLawLean.Finance.EMIRTests
+import EuLawLean.Finance.InsuranceDistribution
+import EuLawLean.Finance.InsuranceDistributionTests
 import EuLawLean.Social.WorkLifeBalance
 import EuLawLean.Social.WorkLifeBalanceTests
 import EuLawLean.Transport.SeaPassengers
