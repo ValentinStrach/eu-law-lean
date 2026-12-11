@@ -305,6 +305,50 @@
     ],
     "note": "latest consolidated version; COVID-19 rules of 2020/696, 2020/2114 and 2020/2115 modelled as spent dated windows"
   },
+  "32009L0015": {
+    "version": "02009L0015-20190726",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "6",
+      "9",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "partly": [
+      "1",
+      "7",
+      "8",
+      "10",
+      "11",
+      "12"
+    ],
+    "note": "Arts. 1, 7, 8, 10, 11 and 12 partly: subject matter, ratification arrangements, the Art. 8 assessment, the Art. 10 seriousness test, Art. 11(1), (3) and the Commission's biennial information are Boolean inputs or not modelled."
+  },
   "32006L0126": {
     "version": "02006L0126-20201101",
     "articles": [
