@@ -357,3 +357,5 @@ import EuLawLean.Sanctions.Belarus2
 import EuLawLean.Sanctions.Belarus2Tests
 import EuLawLean.Sanctions.Russia833B
 import EuLawLean.Sanctions.Russia833BTests
+import EuLawLean.Nuclear.Safety
+import EuLawLean.Nuclear.SafetyTests
