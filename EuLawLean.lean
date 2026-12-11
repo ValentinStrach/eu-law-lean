@@ -585,6 +585,8 @@ import EuLawLean.Health.DrugPrecursors
 import EuLawLean.Health.DrugPrecursorsTests
 import EuLawLean.Health.DrugPrecursorsTrade
 import EuLawLean.Health.DrugPrecursorsTradeTests
+import EuLawLean.Health.ECDC
+import EuLawLean.Health.ECDCTests
 import EuLawLean.Health.HTA
 import EuLawLean.Health.HTATests
 import EuLawLean.Health.EMAMandate
