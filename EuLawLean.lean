@@ -177,6 +177,8 @@ import EuLawLean.Environment.Nitrates
 import EuLawLean.Environment.NitratesTests
 import EuLawLean.Environment.PublicParticipation
 import EuLawLean.Environment.PublicParticipationTests
+import EuLawLean.Environment.Seveso
+import EuLawLean.Environment.SevesoTests
 import EuLawLean.Environment.Species
 import EuLawLean.Environment.StrategicAssessment
 import EuLawLean.Environment.StrategicAssessmentTests
