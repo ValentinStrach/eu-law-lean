@@ -565,6 +565,8 @@ import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
 import EuLawLean.Transport.RoadHaulage
 import EuLawLean.Transport.RoadHaulageTests
+import EuLawLean.Transport.RoadOperators
+import EuLawLean.Transport.RoadOperatorsTests
 import EuLawLean.Social.YoungWorkers
 import EuLawLean.Social.YoungWorkersTests
 import EuLawLean.Social.WorkingConditions
