@@ -1059,6 +1059,8 @@ import EuLawLean.Digital.EPrivacy
 import EuLawLean.Digital.EPrivacyTests
 import EuLawLean.Digital.ElectronicCommunications
 import EuLawLean.Digital.ElectronicCommunicationsTests
+import EuLawLean.Digital.InteroperableEurope
+import EuLawLean.Digital.InteroperableEuropeTests
 import EuLawLean.Consumer.UnfairCommercialPractices
 import EuLawLean.Consumer.UnfairCommercialPracticesTests
 import EuLawLean.Transport.PublicServiceContracts
