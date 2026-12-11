@@ -925,6 +925,8 @@ import EuLawLean.Transport.ElectronicTolling
 import EuLawLean.Transport.ElectronicTollingTests
 import EuLawLean.Transport.IntelligentTransport
 import EuLawLean.Transport.IntelligentTransportTests
+import EuLawLean.Transport.LCategoryVehicles
+import EuLawLean.Transport.LCategoryVehiclesTests
 import EuLawLean.Transport.MarineAccidents
 import EuLawLean.Transport.MarineAccidentsTests
 import EuLawLean.Transport.MaritimeCabotage
