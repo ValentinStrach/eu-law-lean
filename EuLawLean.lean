@@ -94,6 +94,8 @@ import EuLawLean.Migration.AsylumMigrationManagement
 import EuLawLean.Migration.AsylumMigrationManagementTests
 import EuLawLean.Migration.ExpulsionRecognition
 import EuLawLean.Migration.ExpulsionRecognitionTests
+import EuLawLean.Migration.CarrierLiability
+import EuLawLean.Migration.CarrierLiabilityTests
 import EuLawLean.MDR.UDI
 import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation
