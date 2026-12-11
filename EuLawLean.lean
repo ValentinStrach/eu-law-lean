@@ -321,6 +321,8 @@ import EuLawLean.Climate.Compliance
 import EuLawLean.Climate.FreeAllocation
 import EuLawLean.Climate.MSR
 import EuLawLean.Climate.ETS2
+import EuLawLean.Climate.EffortSharing
+import EuLawLean.Climate.EffortSharingTests
 import EuLawLean.Climate.CBAM
 import EuLawLean.Climate.Tests
 import EuLawLean.Banking.Prudential
