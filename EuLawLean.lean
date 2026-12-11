@@ -230,6 +230,8 @@ import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
 import EuLawLean.Social.RoadTransportWorkingTime
 import EuLawLean.Social.RoadTransportWorkingTimeTests
+import EuLawLean.Social.SeafarersWorkingTime
+import EuLawLean.Social.SeafarersWorkingTimeTests
 import EuLawLean.Environment.Natura2000
 import EuLawLean.Environment.Nitrates
 import EuLawLean.Environment.NitratesTests
