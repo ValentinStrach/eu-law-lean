@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 8 formalised, 2 partial (a few articles), 105 to do (formalised in Lean: 8.7 %). Articles: 69 of 526 covered (13.1 %), 30 partly, in the 10 of 10 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 9 formalised, 2 partial (a few articles), 104 to do (formalised in Lean: 9.6 %). Articles: 77 of 537 covered (14.3 %), 31 partly, in the 11 of 11 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -23,7 +23,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.10 Freedom of movement for workers
 
-12 acts, 10 to do.
+12 acts, 9 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -33,7 +33,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32005L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0036) | Dir 2005/36 | EP+C | on the recognition of professional qualifications | 05, 06 | 55/155 |  | to do |
 | [32011R0492](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0492) | Reg 492/2011 | EP+C | on freedom of movement for workers within the Union | 05 | 9/114 |  | to do |
 | [32014L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0036) | Dir 2014/36 | EP+C | on the conditions of entry and stay of third-country nationals for the purpose of employment as seasonal... | 05, 19 | 2/7 |  | to do |
-| [32014L0050](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0050) | Dir 2014/50 | EP+C | on minimum requirements for enhancing worker mobility between Member States by improving the acquisition... | 05 | 1/1 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/10)) |
+| [32014L0050](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0050) | Dir 2014/50 | EP+C | on minimum requirements for enhancing worker mobility between Member States by improving the acquisition... | 05 | 1/1 | 8/11, 1 partly | core provisions: scope and exclusions (Art. 2), definitions (Art. 3), three-year cap on waiting plus vesting periods and vesting age of 21 (Art. 4(1)(a), (b)), refund of contributions or investment value (Art. 4(1)(c)), collective agreements (Arts. 4(2), 5(4)), dormant rights and their fair treatment (Art. 5(1), (2)), small benefits paid as a capital sum (Art. 5(3)), information on request (Art. 6), more favourable rules (Art. 7(1)), dates (Arts. 8 to 10); not modelled: non-regression (Art. 7(2)), Art. 6(5) |
 | [32014L0054](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0054) | Dir 2014/54 | EP+C | on measures facilitating the exercise of rights conferred on workers in the context of freedom of movement... | 05 | 3/8 |  | to do |
 | [32014L0066](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0066) | Dir 2014/66 | EP+C | on the conditions of entry and residence of third-country nationals in the framework of an intra-corporate... | 05 | 6/7 |  | to do |
 | [32014L0067](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0067) | Dir 2014/67 | EP+C |  ‘the IMI Regulation’  | 05 | 8/28 |  | to do |
