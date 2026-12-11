@@ -13,7 +13,7 @@ The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside thi
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
 Full national transposition and substantive environmental findings are outside the coverage.
-Original consultation, decision and review duties and amended Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
+Original consultation, decision and review duties and amended Arts. 2(2)-(3), 5, 6 and 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -826,6 +826,39 @@ def grantSafeguardsMet (e : AuthorityExamination) (g : ConsentGrant)
     (!g.alternativeProcedureUsed || g.alternativeProcedureHasCurrencyMechanism) &&
     decisionWithinReasonableTime
 
+/-- Art. 8a(6): a Member State may specify a validity period for the reasoned
+    conclusion or the decision used under Art. 8a(3). A last valid day, when
+    supplied, is inclusive by definition. -/
+inductive NationalConsentValidity where
+  | noFixedLimit | validThrough (lastValidDay : Date) | unresolved
+
+/-- Art. 8a(6): evaluate the national time-frame separately from the authority's
+    finding of substantive currency. Dates establish calendar order only. An
+    invalid date or a limit before issuance cannot certify validity. -/
+def consentBasisValidityAtGrant (basisIssued grantDate : Date)
+    (nationalValidity : NationalConsentValidity) : Finding :=
+  if basisIssued.Valid ∧ grantDate.Valid then
+    if grantDate < basisIssued then .no
+    else
+      match nationalValidity with
+      | .noFixedLimit => .yes
+      | .unresolved => .unknown
+      | .validThrough lastValidDay =>
+        if lastValidDay.Valid ∧ basisIssued ≤ lastValidDay then
+          if grantDate ≤ lastValidDay then .yes else .no
+        else .unknown
+  else .unknown
+
+/-- Arts. 2(1), 8 and 8a(1), (3), (5)-(6): the prior assessment, decision
+    requirements and finding of substantive currency must all be satisfied.
+    Separately check any national limit on the applicable conclusion or decision. -/
+def grantSafeguardsWithValidityMet (e : AuthorityExamination) (g : ConsentGrant)
+    (decisionWithinReasonableTime : Bool) (basisIssued grantDate : Date)
+    (nationalValidity : NationalConsentValidity) : Finding :=
+  let decisionMet := if grantSafeguardsMet e g decisionWithinReasonableTime then
+    Finding.yes else .no
+  decisionMet.and (consentBasisValidityAtGrant basisIssued grantDate nationalValidity)
+
 /-- Arts. 8 and 8a(2)-(3), (5): the refusal must state its main reasons, including when
     made under an alternative procedure. Art. 8a(3) also calls for a mechanism to give
     effect to paragraph 6 in that alternative procedure. -/
@@ -854,6 +887,28 @@ def implementationSafeguardsMet (featuresAndMeasuresImplemented monitoringRequir
         | .reuseExisting => reuseAppropriate
         | .absent => false)))
 
+/-- Art. 8a(4): evidence that the developer implemented the applicable features
+    and measures and that the Member State determined the monitoring procedure
+    for significant adverse effects where monitoring is required. Parameter type
+    and duration are tested independently against the nature, location and size
+    of the project and the significance of its effects. -/
+structure PostConsentMonitoring where
+  applicableFeaturesAndMeasuresImplemented : Bool := false
+  monitoringRequired : Bool := false
+  memberStateDeterminedMonitoringProcedure : Bool := false
+  parameterTypesProportionate : Bool := false
+  durationProportionate : Bool := false
+  reuseAppropriateToAvoidDuplication : Bool := false
+  route : MonitoringRoute := .absent
+
+/-- Art. 8a(4): proportionality and reuse cannot substitute for determining the
+    monitoring procedure or implementing the applicable features and measures. -/
+def PostConsentMonitoring.safeguardsMet (record : PostConsentMonitoring) : Bool :=
+  (!record.monitoringRequired || record.memberStateDeterminedMonitoringProcedure) &&
+    implementationSafeguardsMet record.applicableFeaturesAndMeasuresImplemented record.monitoringRequired
+      (record.parameterTypesProportionate && record.durationProportionate)
+      record.reuseAppropriateToAvoidDuplication record.route
+
 /-- Art. 9(1)-(2): public and authority notification following either decision, and
     onward disclosure to consulted Member States and their concerned publics. -/
 def decisionDisclosureMet (publicAndAuthoritiesPromptlyInformed contentAndConditionsAvailable
@@ -869,6 +924,15 @@ theorem staleConclusionBlocksGrant (e : AuthorityExamination) (g : ConsentGrant)
     (h : g.authoritySatisfiedConclusionStillCurrent = false) :
     grantSafeguardsMet e g prompt = false := by
   simp [grantSafeguardsMet, h]
+
+/-- Art. 8a(6): satisfaction about substantive currency cannot override an
+    applicable national validity limit. -/
+theorem invalidConsentBasisBlocksGrant (e : AuthorityExamination) (g : ConsentGrant)
+    (prompt : Bool) (basisIssued grantDate : Date) (nationalValidity : NationalConsentValidity)
+    (h : consentBasisValidityAtGrant basisIssued grantDate nationalValidity = .no) :
+    grantSafeguardsWithValidityMet e g prompt basisIssued grantDate nationalValidity = .no := by
+  cases hg : grantSafeguardsMet e g prompt <;>
+    simp [grantSafeguardsWithValidityMet, hg, h, Finding.and]
 
 /-- Art. 11(1), (3): national standing routes. -/
 inductive StandingTest where
@@ -1719,11 +1783,55 @@ def OriginalDomesticConsultation.safeguardsMet
     record.nationalNotificationAndConsultationArrangementsFollowed &&
     record.reasonableTimeToInformPrepareAndParticipate
 
-/-- Original Art. 9(2): notification and forwarding to one consulted State,
+/-- Art. 9(2), unchanged from the original text: notification and forwarding to one consulted State,
     followed by availability to the public concerned there. -/
 structure OriginalConsultedStateDisclosure where
   informedAndArticle9InformationForwarded : Bool
   appropriatelyAvailableToPublicConcerned : Bool
+
+/-- Art. 9(2): notification and forwarding must be followed by appropriate
+    availability to the public concerned in the consulted State. -/
+def OriginalConsultedStateDisclosure.complete (state : OriginalConsultedStateDisclosure) : Bool :=
+  state.informedAndArticle9InformationForwarded && state.appropriatelyAvailableToPublicConcerned
+
+/-- Amended Art. 9(1)(a)-(b): decision information provided to the public and
+    to the designated authorities. Each item is a separate finding of actual
+    disclosure of the indicated content. -/
+inductive AmendedDecisionInformation where
+  | decisionContentAndAnyConditions | mainReasonsAndConsiderations | publicParticipationProcess
+  | consultationResultsAndArticle5To7InformationSummary
+  | howResultsAndInformationIncorporatedOrAddressed | howAffectedStateCommentsAddressed
+  deriving DecidableEq, Repr
+
+/-- Amended Art. 9(1)-(2): evidence of notice and disclosure after either a
+    grant or refusal. Each consulted State is represented in the list. -/
+structure AmendedDecisionDisclosure where
+  publicPromptlyInformed : Bool := false
+  designatedAuthoritiesPromptlyInformed : Bool := false
+  nationalNotificationProceduresFollowed : Bool := false
+  publicInformation : List AmendedDecisionInformation := []
+  designatedAuthoritiesInformation : List AmendedDecisionInformation := []
+  commentsFromAffectedStateReceived : Bool := false
+  alternativeProcedureDecisionRelevant : Bool := false
+  alternativeProcedureDecisionTakenIntoAccount : Bool := false
+  consultedStates : List OriginalConsultedStateDisclosure := []
+
+/-- Amended Art. 9(1)-(2): both recipients must have the minimum information,
+    including how results were addressed and, if received, how affected-State
+    comments were addressed. Relevant alternative-procedure decisions must be
+    taken into account, and the onward duties apply to each consulted State. -/
+def AmendedDecisionDisclosure.safeguardsMet (record : AmendedDecisionDisclosure) : Bool :=
+  let minimum : List AmendedDecisionInformation :=
+    [.decisionContentAndAnyConditions, .mainReasonsAndConsiderations, .publicParticipationProcess,
+     .consultationResultsAndArticle5To7InformationSummary, .howResultsAndInformationIncorporatedOrAddressed]
+  let required := if record.commentsFromAffectedStateReceived then
+    .howAffectedStateCommentsAddressed :: minimum else minimum
+  record.publicPromptlyInformed && record.designatedAuthoritiesPromptlyInformed &&
+    record.nationalNotificationProceduresFollowed &&
+    allPresent required record.publicInformation &&
+    allPresent required record.designatedAuthoritiesInformation &&
+    (!record.alternativeProcedureDecisionRelevant || record.alternativeProcedureDecisionTakenIntoAccount) &&
+    record.consultedStates.all OriginalConsultedStateDisclosure.complete
 
 /-- Original Art. 9(1)-(2): disclosure after a grant or refusal. The supplied
     list must represent every State consulted under Art. 7. -/
@@ -1746,8 +1854,7 @@ def OriginalDecisionDisclosure.safeguardsMet (record : OriginalDecisionDisclosur
     record.mainReasonsConsiderationsAndParticipationProcessAvailable &&
     (!record.descriptionOfMainMitigationMeasuresNecessary ||
       record.descriptionOfMainMitigationMeasuresAvailable) &&
-    record.consultedStates.all (fun state =>
-      state.informedAndArticle9InformationForwarded && state.appropriatelyAvailableToPublicConcerned)
+    record.consultedStates.all OriginalConsultedStateDisclosure.complete
 
 /-- Original Arts. 6 to 9 and 11: evidence for an assessment with a completed
     consent decision. The Art. 7 record must include every potentially affected
