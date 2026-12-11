@@ -14440,6 +14440,53 @@
     ],
     "note": "Art. 9 partly: 9(3), (6), (7), (10) and (12) are not modelled; Art. 6 covers only paragraphs 5 to 7; Arts. 7, 8 and 14 only their dates; Art. 10 only paragraph 5; Annexes I, III and IV modelled in part."
   },
+  "32010R0995": {
+    "version": "02010R0995-20200101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "15",
+      "17",
+      "21"
+    ],
+    "partly": [
+      "3",
+      "6",
+      "7",
+      "8",
+      "10",
+      "11",
+      "18",
+      "19",
+      "20"
+    ],
+    "note": "FLEGT and CITES conditions, the Art. 6(1)(a) information items, mitigation adequacy and the Art. 8(2) requirements are Boolean inputs. C-370/23 and C-117/24 are modelled. Repeal from 30 December 2026 and transition to 31 December 2029 per Art. 37 of Regulation (EU) 2023/1115 (consolidated 02023R1115-20260918); the two regimes overlap on 31 December 2029 as read. Only amending act 2019/1010 is included."
+  },
   "32019R0006": {
     "version": "02019R0006-20220128",
     "articles": [

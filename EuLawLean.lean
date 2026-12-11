@@ -326,6 +326,8 @@ import EuLawLean.Environment.DrinkingWaterTests
 import EuLawLean.Environment.EEA
 import EuLawLean.Environment.EEATests
 import EuLawLean.Environment.Tests
+import EuLawLean.Environment.Timber
+import EuLawLean.Environment.TimberTests
 import EuLawLean.Environment.UrbanWasteWater
 import EuLawLean.Environment.UrbanWasteWaterTests
 import EuLawLean.Environment.UrbanWastewaterRecast
