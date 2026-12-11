@@ -811,6 +811,8 @@ import EuLawLean.IP.PlantVariety
 import EuLawLean.IP.PlantVarietyTests
 import EuLawLean.Company.Restructuring
 import EuLawLean.Company.RestructuringTests
+import EuLawLean.Company.SCE
+import EuLawLean.Company.SCETests
 import EuLawLean.Company.SEEmployeeInvolvement
 import EuLawLean.Company.SEEmployeeInvolvementTests
 import EuLawLean.Company.ShareholderRights
