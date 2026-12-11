@@ -625,6 +625,8 @@ import EuLawLean.Social.OccupationalSafety
 import EuLawLean.Social.OccupationalSafetyTests
 import EuLawLean.Finance.InterchangeFees
 import EuLawLean.Finance.InterchangeFeesTests
+import EuLawLean.Finance.InvestorCompensation
+import EuLawLean.Finance.InvestorCompensationTests
 import EuLawLean.Finance.MarketAbuse
 import EuLawLean.Finance.MarketAbuseTests
 import EuLawLean.Finance.CrossBorderPayments
