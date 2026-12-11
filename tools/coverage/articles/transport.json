@@ -1341,6 +1341,35 @@
     ],
     "note": "Risk profile, inspection windows, Priority I/II selection, annual commitment, detention and refusal of access modelled; qualitative duties are Boolean inputs."
   },
+  "32009L0033": {
+    "version": "02009L0033-20240520",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "11",
+      "12"
+    ],
+    "partly": [
+      "9",
+      "10"
+    ],
+    "note": "consolidated version 02009L0033-20240520 (Directive 2019/1161, Decision 2024/1254); the Annex still lists the United Kingdom; alternative-fuel and ILUC status are inputs"
+  },
   "31991R3922": {
     "version": "01991R3922-20120408",
     "articles": [
