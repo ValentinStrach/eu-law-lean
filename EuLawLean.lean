@@ -435,6 +435,8 @@ import EuLawLean.Company.CommercialAgents
 import EuLawLean.Company.CommercialAgentsTests
 import EuLawLean.IP.Enforcement
 import EuLawLean.IP.EnforcementTests
+import EuLawLean.IP.PlantProtectionSPC
+import EuLawLean.IP.PlantProtectionSPCTests
 import EuLawLean.IP.PlantVariety
 import EuLawLean.IP.PlantVarietyTests
 import EuLawLean.Company.Restructuring
