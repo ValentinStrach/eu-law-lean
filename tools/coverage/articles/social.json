@@ -3715,5 +3715,51 @@
     "partly": [],
     "note": "Art. 1 puts the annexed framework agreement into effect; its Clauses 2 to 8 are modelled under Art. 1 (Clause 1 purpose, Clause 8(2) and (4) to (6) not modelled); Art. 4 (addressees) not modelled",
     "version": "01999L0070-19990710"
+  },
+  "32011R0492": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "13",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "35",
+      "36",
+      "37",
+      "39",
+      "40",
+      "41",
+      "42"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "42"
+    ],
+    "note": "Chapter II deleted by Regulation 2016/589 (EURES) and Chapter III Section 2 by Regulation 2019/1149; Art. 13 is an empty heading; the Advisory Committee (Arts. 21 to 28, 35, 39), Arts. 36, 37 and 41 not modelled",
+    "partly": [],
+    "version": "02011R0492-20210801"
   }
 }
