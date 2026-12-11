@@ -555,6 +555,8 @@ import EuLawLean.Institutions.HistoricalArchives
 import EuLawLean.Institutions.HistoricalArchivesTests
 import EuLawLean.Programmes.Erasmus
 import EuLawLean.Programmes.ErasmusTests
+import EuLawLean.Programmes.EuroHPC
+import EuLawLean.Programmes.EuroHPCTests
 import EuLawLean.Programmes.HorizonEurope
 import EuLawLean.Programmes.HorizonEuropeTests
 import EuLawLean.Institutions.OfficialJournal
