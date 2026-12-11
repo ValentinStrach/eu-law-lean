@@ -265,6 +265,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `Tests.lean` | Stylised corporate structures with placeholder listed persons and invented companies, derogation requests and deadlines |
 | `Terrorism.lean` | Counter-terrorism regimes on one shared skeleton: the EU terrorist list 2580/2001 as rewritten in 2026 (with its spent list acts 2016/1127 and 2023/2765), the UN ISIL/Al-Qaida list 881/2002 (Sanctions Committee time limits, Kadi review), the autonomous ISIL/Al-Qaeda regime 2016/1686, Hamas and Palestinian Islamic Jihad 2024/386 and the UN Taliban list 753/2011. Proved: Annex Ia of 881/2002 is frozen but outside the making-available ban; an objection within 3 working days blocks a release; under Kadi II one substantiated reason suffices; the 2580 humanitarian exemption ends on 22 February 2027 |
 | `TerrorismTests.lean` | Freeze cases, Committee timing, the humanitarian sunset, deemed grants, listing and Kadi cases |
+| `AfricaB.lean` | Six African asset-freeze regimes on a shared skeleton: South Sudan 2015/735 (with the arms-related services ban and Sanctions Committee conditions), Burundi 2015/1755, Mali 2017/1770, Niger 2023/2406, Guinea-Bissau 377/2012 and Tunisia 101/2011 (deceased persons). Proved: the regimes with empty lists (Burundi, Niger, Guinea-Bissau) are still in force; nobody is frozen after an end date; the Guinea-Bissau prior-decision rule is stricter than the standard one; South Sudan derogations need the Committee |
+| `AfricaBTests.lean` | Derogation requests, humanitarian authorisations, end dates, Tunisian deceased persons |
 
 ### Social: equal treatment and pay transparency (`EuLawLean/Social/`)
 
