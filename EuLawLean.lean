@@ -224,6 +224,8 @@ import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
 import EuLawLean.Health.SPC
 import EuLawLean.Health.Tests
+import EuLawLean.Health.TobaccoProducts
+import EuLawLean.Health.TobaccoProductsTests
 import EuLawLean.Climate.Cap
 import EuLawLean.Climate.Compliance
 import EuLawLean.Climate.FreeAllocation
