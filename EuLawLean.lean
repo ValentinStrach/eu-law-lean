@@ -89,6 +89,8 @@ import EuLawLean.Consumer.PackageTravel
 import EuLawLean.Consumer.PackageTravelTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
+import EuLawLean.Social.Tachographs
+import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
 import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
