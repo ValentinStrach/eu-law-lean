@@ -4672,34 +4672,6 @@
     ],
     "note": "Version 01993R0095-20221026, the last consolidation; CELLAR records no amendment after 2022/2038. COVID-19 percentages read in the amending acts 2020/459, 2020/1477, 2021/250, 2021/1889 and 2022/255. Season dates follow the industry convention (last Sunday of March and October), checked against every boundary named in the amending acts."
   },
-  "31993R0315": {
-    "version": "01993R0315-20090807",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "covered": [
-      "1",
-      "4",
-      "5",
-      "7",
-      "8",
-      "9"
-    ],
-    "partly": [
-      "2",
-      "3",
-      "6"
-    ],
-    "note": "Art. 2(1) toxicological unacceptability and Art. 2(2) ALARA, Art. 3 consultation and Art. 6 annual report only as inputs or constants; no maximum level modelled."
-  },
   "31998L0005": {
     "version": "01998L0005-20130701",
     "articles": [
@@ -4812,83 +4784,6 @@
       "31a"
     ],
     "note": "Consolidated 02004R0805-20250501 (M1 1869/2005, M2 1103/2008, M3 2022/2040, M4 2023/2844). Brussels Ia Art. 39 abolished exequatur generally; this Regulation stays usable (Art. 27, Art. 67 of 1215/2012). Art. 6(1)(b) refers to insurance and exclusive jurisdiction (Sections 3 and 6), not to the consumer section. C-300/14 and C-511/14 read on CELLAR."
-  },
-  "32004R0851": {
-    "version": "02004R0851-20221226",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "5a",
-      "5b",
-      "6",
-      "7",
-      "8",
-      "8a",
-      "8b",
-      "9",
-      "10",
-      "11",
-      "11a",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20",
-      "20a",
-      "21",
-      "22",
-      "23",
-      "24",
-      "25",
-      "26",
-      "27",
-      "28",
-      "29",
-      "30",
-      "30a",
-      "31",
-      "32",
-      "33"
-    ],
-    "covered": [
-      "7",
-      "13",
-      "15",
-      "17",
-      "19",
-      "20",
-      "28",
-      "30a",
-      "32",
-      "33"
-    ],
-    "partly": [
-      "3",
-      "4",
-      "5",
-      "6",
-      "8a",
-      "8b",
-      "9",
-      "11",
-      "11a",
-      "14",
-      "16",
-      "18",
-      "21",
-      "22",
-      "23",
-      "30",
-      "31"
-    ],
-    "note": "Mostly qualitative tasks (Arts. 3, 5, 5a, 5b, 8, 9, 11, 11a) only as Boolean inputs or requester lists; organisation, voting, appointment, appeal and financial calendar in full."
   },
   "31996L0067": {
     "version": "01996L0067-20240520",
@@ -12004,40 +11899,6 @@
     ],
     "note": "Annex I structure and divisions only; codes and correspondence tables not transcribed"
   },
-  "32002R2347": {
-    "version": "02002R2347-20150601",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "7",
-      "9",
-      "12"
-    ],
-    "partly": [
-      "6",
-      "8",
-      "10",
-      "11"
-    ],
-    "note": "Largely repealed by Art. 20(1) of Regulation 2016/2336 from 12 January 2017; Arts. 3, 7 and 9 still apply to Union vessels in the NEAFC Regulatory Area (Art. 20(3)). CELLAR's article list (12 articles in force) does not reflect the partial repeal."
-  },
   "32013L0029": {
     "version": "32013L0029",
     "articles": [
@@ -14071,55 +13932,6 @@
     ],
     "note": "Qualitative conditions (Arts. 4(4), 8(1), 12(1), 18(1)(a), (d)) are Boolean inputs; Annexes I and II not modelled."
   },
-  "32009L0043": {
-    "version": "02009L0043-20260605",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "13a",
-      "13b",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "11",
-      "13a",
-      "17",
-      "18",
-      "19"
-    ],
-    "partly": [
-      "10",
-      "13",
-      "13b",
-      "15",
-      "16"
-    ],
-    "note": "Original text and Directive 2026/2383 (applicable by 24 February 2028) both modelled; Annex as ML categories only; qualitative duties of Arts. 9(2), 10, 13b, 15 and 16 are inputs."
-  },
   "32008L0105": {
     "version": "02008L0105-20260510",
     "articles": [
@@ -14535,56 +14347,6 @@
       "15"
     ],
     "note": "Version 02006R1107-20060815 plus Regulation 2026/2704 (applies from 23 October 2027) as a second wording. Qualitative duties of Arts. 5, 9, 11 and the amount under Art. 12 are inputs or delegated to other law; Art. 16 not modelled."
-  },
-  "32006R1893": {
-    "version": "02006R1893-20250101",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "6a",
-      "7",
-      "8",
-      "9",
-      "10",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "21"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "8",
-      "9",
-      "10",
-      "13",
-      "14",
-      "16",
-      "17",
-      "18",
-      "19",
-      "21"
-    ],
-    "partly": [
-      "3",
-      "4",
-      "5",
-      "6",
-      "6a",
-      "7",
-      "12",
-      "15"
-    ],
-    "note": "Annex I replaced by NACE Rev. 2.1 (Delegated Regulation 2023/137, applying by domain from 2025 to 2031); Arts. 11 and 20 deleted by Regulation 295/2008; the section letters of Arts. 10 to 19 are Rev. 2 letters"
   },
   "32021R0696": {
     "version": "32021R0696",
@@ -21243,5 +21005,243 @@
       "68"
     ],
     "note": "Layouts, valuation, technical provisions, notes and consolidation modelled; definitions of Arts. 19, 29, 39 to 41 only as item placement; Arts. 23, 47, 59, 62, 69, 72 not modelled."
+  },
+  "31993R0315": {
+    "version": "01993R0315-20090807",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "6"
+    ],
+    "note": "Art. 2(1) toxicological unacceptability and Art. 2(2) ALARA, Art. 3 consultation and Art. 6 annual report only as inputs or constants; no maximum level modelled."
+  },
+  "32004R0851": {
+    "version": "02004R0851-20221226",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "8b",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "20a",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "30a",
+      "31",
+      "32",
+      "33"
+    ],
+    "covered": [
+      "7",
+      "13",
+      "15",
+      "17",
+      "19",
+      "20",
+      "28",
+      "30a",
+      "32",
+      "33"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "8a",
+      "8b",
+      "9",
+      "11",
+      "11a",
+      "14",
+      "16",
+      "18",
+      "21",
+      "22",
+      "23",
+      "30",
+      "31"
+    ],
+    "note": "Mostly qualitative tasks (Arts. 3, 5, 5a, 5b, 8, 9, 11, 11a) only as Boolean inputs or requester lists; organisation, voting, appointment, appeal and financial calendar in full."
+  },
+  "32002R2347": {
+    "version": "02002R2347-20150601",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "9",
+      "12"
+    ],
+    "partly": [
+      "6",
+      "8",
+      "10",
+      "11"
+    ],
+    "note": "Largely repealed by Art. 20(1) of Regulation 2016/2336 from 12 January 2017; Arts. 3, 7 and 9 still apply to Union vessels in the NEAFC Regulatory Area (Art. 20(3)). CELLAR's article list (12 articles in force) does not reflect the partial repeal."
+  },
+  "32009L0043": {
+    "version": "02009L0043-20260605",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "13b",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "13a",
+      "17",
+      "18",
+      "19"
+    ],
+    "partly": [
+      "10",
+      "13",
+      "13b",
+      "15",
+      "16"
+    ],
+    "note": "Original text and Directive 2026/2383 (applicable by 24 February 2028) both modelled; Annex as ML categories only; qualitative duties of Arts. 9(2), 10, 13b, 15 and 16 are inputs."
+  },
+  "32006R1893": {
+    "version": "02006R1893-20250101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "8",
+      "9",
+      "10",
+      "13",
+      "14",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "12",
+      "15"
+    ],
+    "note": "Annex I replaced by NACE Rev. 2.1 (Delegated Regulation 2023/137, applying by domain from 2025 to 2031); Arts. 11 and 20 deleted by Regulation 295/2008; the section letters of Arts. 10 to 19 are Rev. 2 letters"
   }
 }

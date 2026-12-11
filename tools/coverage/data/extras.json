@@ -357,10 +357,10 @@
   "TEU": {
    "total": 55,
    "source": "Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55",
-   "cited": 13,
-   "share": "23.6 %",
-   "modelled": 9,
-   "modelled_share": "16.4 %",
+   "cited": 14,
+   "share": "25.5 %",
+   "modelled": 10,
+   "modelled_share": "18.2 %",
    "out_of_range": [],
    "articles": {
     "2": [
@@ -408,11 +408,15 @@
     "21": [
      "EuLawLean/Sanctions/Thematic.lean"
     ],
+    "28": [
+     "EuLawLean/Security/DefenceTransfers.lean"
+    ],
     "31": [
      "EuLawLean/Institutions/Voting.lean"
     ],
     "42": [
-     "EuLawLean/GDPR/EUDPR.lean"
+     "EuLawLean/GDPR/EUDPR.lean",
+     "EuLawLean/Security/DefenceTransfers.lean"
     ],
     "43": [
      "EuLawLean/GDPR/EUDPR.lean"
@@ -451,6 +455,7 @@
     "EuLawLean/Programmes/SpaceProgramme.lean",
     "EuLawLean/Programmes/SpaceProgrammeTests.lean",
     "EuLawLean/Sanctions/Thematic.lean",
+    "EuLawLean/Security/DefenceTransfers.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Transport/CrossBorderTrafficOffences.lean"
    ]
@@ -458,8 +463,8 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 108,
-   "share": "30.2 %",
+   "cited": 109,
+   "share": "30.4 %",
    "modelled": 84,
    "modelled_share": "23.5 %",
    "out_of_range": [],
@@ -821,8 +826,12 @@
      "EuLawLean/Citizenship/EPElections.lean"
     ],
     "228": [
+     "EuLawLean/Health/ECDC.lean",
      "EuLawLean/Institutions/AccessToDocuments.lean",
      "EuLawLean/Institutions/TranslationCentre.lean"
+    ],
+    "230": [
+     "EuLawLean/Health/ECDC.lean"
     ],
     "238": [
      "EuLawLean/Digital/BEREC.lean",
@@ -849,6 +858,7 @@
     "263": [
      "EuLawLean/Banking/EBA.lean",
      "EuLawLean/Energy/ACER.lean",
+     "EuLawLean/Health/ECDC.lean",
      "EuLawLean/Institutions/Aarhus.lean",
      "EuLawLean/Institutions/AccessToDocuments.lean",
      "EuLawLean/Institutions/FundamentalRightsAgency.lean",
@@ -1002,6 +1012,7 @@
     "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/GDPR/Fines.lean",
     "EuLawLean/Health/DrugPrecursors.lean",
+    "EuLawLean/Health/ECDC.lean",
     "EuLawLean/Health/HTA.lean",
     "EuLawLean/IP/PlantVariety.lean",
     "EuLawLean/Institutions/Aarhus.lean",
@@ -1378,13 +1389,13 @@
   }
  },
  "case_law": {
-  "distinct": 973,
+  "distinct": 975,
   "by_court": {
-   "Court of Justice": 957,
+   "Court of Justice": 959,
    "General Court": 14,
    "Civil Service Tribunal": 2
   },
-  "files": 522,
+  "files": 526,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -4265,7 +4276,9 @@
    ],
    "C-486/21": [
     "EuLawLean/Procurement/CPV.lean",
-    "EuLawLean/Procurement/CPVTests.lean"
+    "EuLawLean/Procurement/CPVTests.lean",
+    "EuLawLean/Statistics/NACE.lean",
+    "EuLawLean/Statistics/NACETests.lean"
    ],
    "C-543/21": [
     "EuLawLean/Consumer/PriceIndication.lean",
@@ -4310,6 +4323,10 @@
    ],
    "C-760/21": [
     "EuLawLean/Food/SpecificGroups.lean"
+   ],
+   "C-772/21": [
+    "EuLawLean/Economy/EuroCounterfeiting.lean",
+    "EuLawLean/Economy/EuroCounterfeitingTests.lean"
    ],
    "C-806/21": [
     "EuLawLean/Health/DrugPrecursors.lean",
@@ -4480,6 +4497,10 @@
    "C-126/23": [
     "EuLawLean/CriminalProcedure/VictimCompensation.lean",
     "EuLawLean/CriminalProcedure/VictimCompensationTests.lean"
+   ],
+   "C-133/23": [
+    "EuLawLean/Statistics/NACE.lean",
+    "EuLawLean/Statistics/NACETests.lean"
    ],
    "C-144/23": [
     "EuLawLean/Customs/IPEnforcement.lean"
@@ -6637,6 +6658,14 @@
     "C-247/09",
     "C-465/14"
    ],
+   "EuLawLean/Statistics/NACE.lean": [
+    "C-133/23",
+    "C-486/21"
+   ],
+   "EuLawLean/Statistics/NACETests.lean": [
+    "C-133/23",
+    "C-486/21"
+   ],
    "EuLawLean/Tax/DAC/DAC6.lean": [
     "C-623/22",
     "C-694/20"
@@ -6905,6 +6934,12 @@
    ],
    "EuLawLean/Digital/RadioEquipment.lean": [
     "C-192/17"
+   ],
+   "EuLawLean/Economy/EuroCounterfeiting.lean": [
+    "C-772/21"
+   ],
+   "EuLawLean/Economy/EuroCounterfeitingTests.lean": [
+    "C-772/21"
    ],
    "EuLawLean/Economy/VATOwnResourcesTests.lean": [
     "C-276/97"
@@ -8848,7 +8883,9 @@
    ],
    "C-486/21": [
     "EuLawLean/Procurement/CPV.lean",
-    "EuLawLean/Procurement/CPVTests.lean"
+    "EuLawLean/Procurement/CPVTests.lean",
+    "EuLawLean/Statistics/NACE.lean",
+    "EuLawLean/Statistics/NACETests.lean"
    ],
    "C-543/21": [
     "EuLawLean/Consumer/PriceIndication.lean",
@@ -8881,6 +8918,10 @@
    "C-755/21": [
     "EuLawLean/Security/Europol.lean",
     "EuLawLean/Security/EuropolTests.lean"
+   ],
+   "C-772/21": [
+    "EuLawLean/Economy/EuroCounterfeiting.lean",
+    "EuLawLean/Economy/EuroCounterfeitingTests.lean"
    ],
    "C-806/21": [
     "EuLawLean/Health/DrugPrecursors.lean",
@@ -8991,6 +9032,10 @@
    "C-126/23": [
     "EuLawLean/CriminalProcedure/VictimCompensation.lean",
     "EuLawLean/CriminalProcedure/VictimCompensationTests.lean"
+   ],
+   "C-133/23": [
+    "EuLawLean/Statistics/NACE.lean",
+    "EuLawLean/Statistics/NACETests.lean"
    ],
    "C-204/23": [
     "EuLawLean/Aviation/AirportCharges.lean",

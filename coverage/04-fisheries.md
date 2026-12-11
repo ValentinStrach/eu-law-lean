@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 1 formalised, 12 partial (a few articles), 214 to do (formalised in Lean: 5.7 %). Articles: 121 of 556 covered (21.8 %), 103 partly, in the 13 of 13 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 1 formalised, 13 partial (a few articles), 213 to do (formalised in Lean: 6.2 %). Articles: 129 of 568 covered (22.7 %), 107 partly, in the 14 of 14 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -28,7 +28,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.10 Common fisheries policy
 
-108 acts, 96 to do.
+108 acts, 95 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -40,7 +40,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31996R2406](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2406) | Reg 2406/96 | C | laying down common marketing standards for certain fishery products | 04 | 8/3 |  | to do |
 | [31999R1570](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999R1570) | Reg 1570/1999 | C | on the allocation of fishing possibilities for certain fish stocks and amending Regulation (EC) No 48/1999... | 04 | 0/1 |  | to do |
 | [32001R1936](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R1936) | Reg 1936/2001 | C | laying down control measures applicable to fishing for certain stocks of highly migratory fish | 04 | 5/2 |  | to do |
-| [32002R2347](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2347) | Reg 2347/2002 | C | establishing specific access requirements and associated conditions applicable to fishing for deep-sea stocks | 04 | 23/6 |  | to do |
+| [32002R2347](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2347) | Reg 2347/2002 | C | establishing specific access requirements and associated conditions applicable to fishing for deep-sea stocks | 04 | 23/6 | 8/12, 4 partly | partial: Deep-sea access regime: scope (Art. 1), definitions incl. kilowatt-fishing days (Art. 2), deep-sea fishing permit above 10 tonnes a year and the 100 kg trip limit without a permit, with unintended catches under the landing obligation (Art. 3), capacity ceiling on aggregate kW and GT with the 1998-2000 and 2000-2002 reference years and both readings of 'and/or' (Art. 4), Annex III logbook data (Art. 5), VMS failure rules (Art. 6), designated ports above 100 kg from 1 March 2003 (Art. 7), observer deadlines and independence (Art. 8), half-yearly information deadlines (Art. 9), Arts. 10 to 12 dates, Annexes I and II in full; repeal by Art. 20 of Regulation 2016/2336 from 12 January 2017 with Arts. 3, 7 and 9 kept for Union vessels in the NEAFC Regulatory Area and the one-year lapse of permits. Not modelled: seasonal or artisanal measures (Art. 3(2), (3)), content of sampling plans (Art. 8(2)), committee procedure beyond the three-month period (Art. 11), the rest of Regulation 2016/2336. |
 | [32003R1185](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1185) | Reg 1185/2003 | C | on the removal of fins of sharks on board vessels | 04 | 2/0 |  | to do |
 | [32003R1954](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1954) | Reg 1954/2003 | C | on the management of the fishing effort relating to certain Community fishing areas and resources and... | 04 | 8/10 |  | to do |
 | [32003R1984](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1984) | Reg 1984/2003 | C | introducing a system for the statistical monitoring of trade in bluefin tuna, swordfish and bigeye tuna... | 04 | 3/0 |  | to do |
