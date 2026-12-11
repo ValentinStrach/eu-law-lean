@@ -178,6 +178,8 @@ import EuLawLean.Agriculture.GeographicalIndications
 import EuLawLean.Agriculture.GeographicalIndicationsTests
 import EuLawLean.Agriculture.FodderSeed
 import EuLawLean.Agriculture.FodderSeedTests
+import EuLawLean.Agriculture.ForestReproductive
+import EuLawLean.Agriculture.ForestReproductiveTests
 import EuLawLean.Agriculture.LayingHens
 import EuLawLean.Agriculture.LayingHensTests
 import EuLawLean.Agriculture.OilFibreSeed
