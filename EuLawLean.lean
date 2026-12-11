@@ -248,6 +248,8 @@ import EuLawLean.Digital.ConditionalAccess
 import EuLawLean.Digital.ConditionalAccessTests
 import EuLawLean.Digital.CybersecurityAct
 import EuLawLean.Digital.CybersecurityActTests
+import EuLawLean.Digital.CybersecurityCentre
+import EuLawLean.Digital.CybersecurityCentreTests
 import EuLawLean.Digital.DMA
 import EuLawLean.Digital.DSA
 import EuLawLean.Digital.DMADSATests
