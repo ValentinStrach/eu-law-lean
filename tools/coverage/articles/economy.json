@@ -198,6 +198,32 @@
       "9a"
     ]
   },
+  "31998R2531": {
+    "version": "01998R2531-20020126",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8"
+    ],
+    "partly": [
+      "6"
+    ],
+    "note": "Consolidated 01998R2531-20020126 with Regulation 134/2002 (read). Art. 6 duties (confidentiality, assistance) are Boolean inputs. Regulation 2532/98 read in its original text only."
+  },
   "31998R2866": {
     "version": "01998R2866-20260101",
     "articles": [
