@@ -30,6 +30,396 @@
       "by": "@sekolak",
       "since": "2026-12-11",
       "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/270"
+    },
+    {
+      "target": "32019R1020",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/468"
+    },
+    {
+      "target": "32013R1257",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/468"
+    },
+    {
+      "target": "32024L2831",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/468"
+    },
+    {
+      "target": "32023R1543",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/468"
+    },
+    {
+      "target": "32019R0125",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32022R0612",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32024R1309",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32023R2631",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32023L2225",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32024L1233",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32024R1351",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32017R2226",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/469"
+    },
+    {
+      "target": "32019R0880",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32022R2371",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32022R0123",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32016R1628",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32013R0168",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32023R1804",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32023R1805",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32022R1031",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32023R1781",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32024R1624",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32023R1113",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32024L1385",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/470"
+    },
+    {
+      "target": "32024L1640",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32024R1620",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32022R0858",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32024L1500",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32019R1239",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32023R0955",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32022L2381",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32024L1069",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32020R1503",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32017R1131",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32019L2162",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32021R0887",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/471"
+    },
+    {
+      "target": "32021R0522",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R0694",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R0947",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R1153",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R0783",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32023R0588",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R0785",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R0819",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R0690",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32021R1173",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/484"
+    },
+    {
+      "target": "32019R1148",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32016L2102",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32019L1153",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32023R2841",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32018R1807",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32019L0713",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32022R2399",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32019R1021",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32017R0852",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32011R1007",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/504"
+    },
+    {
+      "target": "32019R0947",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32019R0818",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32018R1862",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32018R1861",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32024R1349",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32024R1356",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32024R1358",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32018R0644",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
+    },
+    {
+      "target": "32019R1238",
+      "by": "@fchihe",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/527"
     }
   ]
 }
