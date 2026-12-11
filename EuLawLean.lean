@@ -459,6 +459,8 @@ import EuLawLean.Tax.ATAD
 import EuLawLean.Tax.ATADTests
 import EuLawLean.Finance.AMLD
 import EuLawLean.Finance.AMLDTests
+import EuLawLean.Finance.Conglomerates
+import EuLawLean.Finance.ConglomeratesTests
 import EuLawLean.Tax.OldIndirect
 import EuLawLean.Tax.OldIndirectTests
 import EuLawLean.Tax.VATAdmin
