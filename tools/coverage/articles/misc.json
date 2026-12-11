@@ -7578,6 +7578,42 @@
     ],
     "note": "Clearly unfounded claims (Art. 4(4)), need for a hearing (Arts. 5(1a), 8), proportionality of fees and costs (Arts. 15a, 16), review grounds (Art. 18(1)) and the conditions of Arts. 22 and 23 are Boolean inputs; Art. 20(2) certificate translation and Art. 5(5) value of non-monetary claims (an input) not computed; Art. 14(1) not modelled; Denmark treated as not bound (Protocol No 22) and Ireland as bound (Protocol No 21), the consolidated text having no recitals; only the text in force is modelled (the limit before Reg 2015/2421 is not)."
   },
+  "32007R1100": {
+    "version": "32007R1100",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "8",
+      "13"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "6",
+      "7",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "note": "Arts. 2, 6, 7(3), 7(5), 7(6), 9(1) content and 10 to 12 are qualitative duties modelled as Boolean inputs; Arts. 1(3), 2(12), 6(3), 7(7) second sentence, 9(3) and 11(3) are not modelled."
+  },
   "32009R1007": {
     "version": "02009R1007-20151018",
     "articles": [
