@@ -457,6 +457,8 @@ import EuLawLean.CriminalProcedure.AccessToLawyer
 import EuLawLean.CriminalProcedure.AccessToLawyerTests
 import EuLawLean.CriminalProcedure.ChildSexualAbuse
 import EuLawLean.CriminalProcedure.ChildSexualAbuseTests
+import EuLawLean.CriminalProcedure.ChildSuspects
+import EuLawLean.CriminalProcedure.ChildSuspectsTests
 import EuLawLean.CriminalProcedure.Confiscation
 import EuLawLean.CriminalProcedure.ConfiscationTests
 import EuLawLean.CriminalProcedure.Interpretation
