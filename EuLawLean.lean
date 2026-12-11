@@ -283,6 +283,8 @@ import EuLawLean.Social.TemporaryAgencyWorkTests
 import EuLawLean.Social.PostingOfWorkers
 import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
+import EuLawLean.Trade.GSP
+import EuLawLean.Trade.GSPTests
 import EuLawLean.Trade.ImportRules
 import EuLawLean.Trade.ImportRulesTests
 import EuLawLean.Trade.Measures
