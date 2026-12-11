@@ -395,6 +395,8 @@ import EuLawLean.Nuclear.FoodWater
 import EuLawLean.Nuclear.FoodWaterTests
 import EuLawLean.Nuclear.Waste
 import EuLawLean.Nuclear.WasteTests
+import EuLawLean.Postal.PostalServices
+import EuLawLean.Postal.PostalServicesTests
 import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
 import EuLawLean.Environment.EIA
