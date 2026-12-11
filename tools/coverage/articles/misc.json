@@ -2278,6 +2278,45 @@
     ],
     "note": "Art. 3 scope fully modelled with legal qualifications (required, sets the framework, small area, likely significance) as inputs; Arts. 5 to 10 procedural duties are Boolean inputs; Art. 13(3) treats a first formal preparatory act on 21 July 2004 as subsequent; Art. 12(3) evaluation reports dated at seven-year intervals from 21 July 2006."
   },
+  "32002L0046": {
+    "version": "02002L0046-20251126",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "8",
+      "15",
+      "16"
+    ],
+    "partly": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "10"
+    ],
+    "note": "Annexes I and II transcribed in full; no harmonised Art. 5 limits adopted, so limits are a parameter; qualitative labelling duties are Boolean inputs."
+  },
   "32004L0035": {
     "version": "02004L0035-20190626",
     "articles": [
