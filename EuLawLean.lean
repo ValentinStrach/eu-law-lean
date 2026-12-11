@@ -473,6 +473,8 @@ import EuLawLean.Procurement.Thresholds
 import EuLawLean.Procurement.Value
 import EuLawLean.Programmes.AntiFraud
 import EuLawLean.Programmes.AntiFraudTests
+import EuLawLean.Programmes.CEF
+import EuLawLean.Programmes.CEFTests
 import EuLawLean.Procurement.TimeLimits
 import EuLawLean.Procurement.Exclusion
 import EuLawLean.Procurement.Award
