@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 8 formalised, 6 partial (a few articles), 170 to do (formalised in Lean: 7.6 %). Articles: 94 of 894 covered (10.5 %), 46 partly, in the 14 of 14 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 9 formalised, 6 partial (a few articles), 169 to do (formalised in Lean: 8.2 %). Articles: 104 of 915 covered (11.4 %), 52 partly, in the 15 of 15 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -81,7 +81,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.30 Internal market: approximation of laws
 
-121 acts, 115 to do.
+121 acts, 114 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -120,7 +120,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32002L0046](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0046) | Dir 2002/46 | EP+C | on the approximation of the laws of the Member States relating to food supplements | 13, 15 | 153/46 |  | to do |
 | [32003R1946](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1946) | Reg 1946/2003 | EP+C | on transboundary movements of genetically modified organisms | 13, 15 | 162/2 |  | to do |
 | [32003R2065](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R2065) | Reg 2065/2003 | EP+C | on smoke flavourings used or intended for use in or on foods | 13 | 2/3 |  | to do |
-| [32004L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0035) | Dir 2004/35 | EP+C | on environmental liability with regard to the prevention and remedying of environmental damage | 13, 15 | 24/46 |  | to do |
+| [32004L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0035) | Dir 2004/35 | EP+C | on environmental liability with regard to the prevention and remedying of environmental damage | 13, 15 | 24/46 | 10/21, 6 partly | core provisions: Environmental Liability Directive 2004/35/CE as amended by 2006/21, 2009/31, 2013/30 and Reg 2019/1010: environmental damage to protected species and habitats, water (including marine waters) and land with the Annex I significance rules (Art. 2), scope with strict liability for the 14 Annex III activities and fault-based liability for species and habitats damage otherwise (Art. 3), exceptions and Annexes IV and V (Art. 4), operator duties and authority action for prevention and remediation (Arts. 5, 6, 7(1)-(2)), primary, complementary and compensatory remediation and land remediation (Annex II), costs with the third-party, public-order, permit and state-of-the-art defences (Art. 8), national cost allocation (Art. 9), the 5-year limitation for cost recovery with Reg 1182/71 (Art. 10), decisions (Art. 11(4)), requests for action and review (Arts. 12, 13), temporal application with the 30 April 2007 and 30-year cut-offs (Art. 17), reporting and dates (Arts. 18 to 20); not modelled: Art. 4(3) LLMC/CLNI limitation, Art. 7(3)-(4), Annex II valuation methods, Arts. 14 to 16. |
 | [32004R0648](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0648) | Reg 648/2004 | EP+C | on detergents | 13, 15 | 11/6 |  | to do |
 | [32004R0726](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0726) | Reg 726/2004 | EP+C | laying down Community procedures for the authorisation and supervision of medicinal products for human and... | 13 | 92/349 | 2/84, 3 partly | partial: centralised scope (Art. 3, Annex), CHMP and Commission time limits (Arts. 6, 9, 10), validity and sunset (Art. 14), data protection (Art. 14(11)) |
 | [32004R0852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0852) | Reg 852/2004 | EP+C | on the hygiene of foodstuffs | 13 | 208/27 |  | to do |

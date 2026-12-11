@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 1 formalised, 3 partial (a few articles), 156 to do (formalised in Lean: 2.5 %). Articles: 19 of 450 covered (4.2 %), 9 partly, in the 4 of 4 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 1 formalised, 4 partial (a few articles), 155 to do (formalised in Lean: 3.1 %). Articles: 29 of 569 covered (5.1 %), 20 partly, in the 5 of 5 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -59,7 +59,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.30 Agricultural structures
 
-41 acts, 40 to do.
+41 acts, 39 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -87,7 +87,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31986L0655](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986L0655) | Dir 86/655 | C | concerning the Community list of less-favoured farming areas within the meaning of Directive 75/268/EEC... | 03 | 0/0 |  | to do |
 | [31986R2915](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R2915) | Reg 2915/86 | C | laying down socio-structural provisions applicable to agriculture in the Canary Islands | 03 | 0/0 |  | to do |
 | [31989L0587](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0587) | Dir 89/587 | C | concerning the Community list of less-favoured farming areas within the meaning of Directive 75/268/EEC... | 03 | 0/0 |  | to do |
-| [31994R2100](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R2100) | Reg 2100/94 | C | on Community plant variety rights | 03, 17 | 30/150 |  | to do |
+| [31994R2100](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R2100) | Reg 2100/94 | C | on Community plant variety rights | 03, 17 | 30/150 | 10/119, 11 partly | partial: Community plant variety rights: protectable varieties and novelty with the one, four and six year grace periods (Arts. 6, 10; Arts. 7 to 9 as findings), entitlement and applicants (Arts. 11, 12), acts requiring authorisation, harvested material and essentially derived varieties (Art. 13), farm saving with the species list and small farmers (Art. 14, C-305/00), limitations and exhaustion (Arts. 15, 16), infringement, provisional protection and prescription (Arts. 94(1)(a), 95, 96, C-176/18), term of 25 or 30 calendar years with the potato, asparagus, flower bulb and woody extensions (Art. 19, Regs 2470/96 and 2021/1873), surrender, nullity and cancellation (Arts. 19(3), 20, 21), priority (Art. 52), denomination impediments (Art. 63), appeals (Arts. 67, 69); not modelled: the Office and its procedure, property aspects, compulsory licences, use of denominations, jurisdiction, transitional Art. 116 |
 | [31995L0212](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995L0212) | Dir 95/212 | C | concerning the Community list of less-favoured farming areas within the meaning of Directive 75/268/EEC... | 03 | 0/0 |  | to do |
 | [31995L0412](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995L0412) | Dir 95/412 | C | concerning the list of less-favoured farming areas within the meaning of Directive 75/268/EEC (Finland) | 03 | 0/0 |  | to do |
 | [31995L0498](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995L0498) | Dir 95/498 | C | concerning the Community list of less-favoured farming areas within the meaning of Directive 75/268/EEC... | 03 | 0/0 |  | to do |

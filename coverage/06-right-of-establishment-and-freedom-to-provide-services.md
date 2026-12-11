@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 7 formalised, 7 partial (a few articles), 81 to do (formalised in Lean: 14.7 %). Articles: 158 of 1,637 covered (9.7 %), 70 partly, in the 14 of 14 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 7 formalised, 8 partial (a few articles), 80 to do (formalised in Lean: 15.8 %). Articles: 158 of 1,664 covered (9.5 %), 81 partly, in the 15 of 15 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -21,7 +21,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.20 Sectoral application
 
-79 acts, 70 to do.
+79 acts, 69 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -40,7 +40,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31992R3577](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R3577) | Reg 3577/92 | C | applying the principle of freedom to provide sevices to maritime transport within Member States (maritime... | 06, 07 | 34/50 |  | to do |
 | [31994L0022](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994L0022) | Dir 94/22 | EP+C | on the conditions for granting and using authorizations for the prospection, exploration and production of... | 06, 12 | 21/10 |  | to do |
 | [31996R1356](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R1356) | Reg 1356/96 | C | on common rules applicable to the transport of goods or passengers by inland waterway between Member... | 06 | 0/6 |  | to do |
-| [31997L0067](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997L0067) | Dir 97/67 | EP+C | on common rules for the development of the internal market of Community postal services and the... | 06 | 45/81 |  | to do |
+| [31997L0067](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997L0067) | Dir 97/67 | EP+C | on common rules for the development of the internal market of Community postal services and the... | 06 | 45/81 | 0/27, 11 partly | partial: Postal Services Directive as amended by 2008/6: definitions Art. 2, universal service frequency (five working days, one clearance and one delivery, exceptions and NRA delivery derogation) and weight limits (2 kg, 10 kg raised to at most 20 kg, incoming parcels up to 20 kg) Art. 3, designation of providers Art. 4, end of reserved areas Art. 7(1) with the 2010 and 2012 dates of Directive 2008/6 Arts. 2 and 3, net cost and compensation Art. 7(3) to (5) and Annex I, authorisations Art. 9, tariff principles Art. 12 with C-340/13 bpost, quality standards D+3 85 % and D+5 97 % per bilateral flow Arts. 16 to 18 and Annex II, complaints Art. 19, NRA independence Art. 22; not modelled: universal service requirements and information Arts. 5 and 6, network access Arts. 11 and 11a, terminal dues Art. 13, accounting Arts. 14 and 15, technical standards Art. 20, information duties Art. 22a, committee and reports Arts. 21, 23 and 23a |
 | [31998L0005](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0005) | Dir 98/5 | EP+C | to facilitate practice of the profession of lawyer on a permanent basis in a Member State other than that... | 06 | 4/44 |  | to do |
 | [31998L0026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0026) | Dir 98/26 | EP+C | on settlement finality in payment and securities settlement systems | 06, 10 | 45/5 |  | to do |
 | [31998L0084](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0084) | Dir 98/84 | EP+C | on the legal protection of services based on, or consisting of, conditional access | 06, 13 | 5/11 |  | to do |
