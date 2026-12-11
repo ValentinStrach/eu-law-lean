@@ -865,6 +865,8 @@ import EuLawLean.Environment.InvasiveSpecies
 import EuLawLean.Environment.InvasiveSpeciesTests
 import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
+import EuLawLean.Transport.ClassificationSocieties
+import EuLawLean.Transport.ClassificationSocietiesTests
 import EuLawLean.Transport.CoachBus
 import EuLawLean.Transport.CoachBusTests
 import EuLawLean.Transport.DangerousGoods
