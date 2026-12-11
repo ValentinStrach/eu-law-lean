@@ -14,6 +14,8 @@ import EuLawLean.Aviation.GroundHandling
 import EuLawLean.Aviation.GroundHandlingTests
 import EuLawLean.Aviation.Slots
 import EuLawLean.Aviation.SlotsTests
+import EuLawLean.Banking.BankAccounts
+import EuLawLean.Banking.BankAccountsTests
 import EuLawLean.CrossRef.Report
 import EuLawLean.Time.Calendar
 import EuLawLean.Time.Reg1182_71
