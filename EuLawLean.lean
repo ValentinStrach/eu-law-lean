@@ -421,3 +421,5 @@ import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
 import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
+import EuLawLean.Social.FreeMovementWorkers
+import EuLawLean.Social.FreeMovementWorkersTests
