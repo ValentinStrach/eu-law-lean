@@ -2342,6 +2342,41 @@
     ],
     "note": "Market-opening dates from Directive 2008/6 Arts. 2 and 3; Annexes I and II modelled."
   },
+  "32000R1760": {
+    "version": "02000R1760-20210421",
+    "articles": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "15a",
+      "22",
+      "22a",
+      "22b",
+      "23",
+      "23a",
+      "24",
+      "25"
+    ],
+    "covered": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "22b",
+      "23",
+      "23a",
+      "25"
+    ],
+    "partly": [
+      "15a",
+      "22",
+      "22a"
+    ],
+    "note": "Title I (Arts. 1 to 10) deleted by Reg 2016/429 from 21 April 2021; Arts. 13(3), (4), 16 to 21 deleted by Reg 653/2014. Qualitative duties of Arts. 15a, 22, 22a are Boolean inputs."
+  },
   "32009R1107": {
     "version": "02009R1107-20260616",
     "articles": [
