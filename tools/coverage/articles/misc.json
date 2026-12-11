@@ -7723,6 +7723,63 @@
     ],
     "note": "Qualitative findings (serious injury, Art. 9 factors, necessity, adjustment, confidentiality) are inputs; Art. 15(1)(a) and (b) measure types, Art. 20(2) and the Annex I forms only in part or not at all."
   },
+  "32015R0755": {
+    "version": "02015R0755-20170519",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "19",
+      "20",
+      "22",
+      "23",
+      "24"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "21"
+    ],
+    "note": "Kazakhstan treated as removed from 19 May 2017 (consolidated version date, twentieth day after publication of 2017/749); serious injury, greatly increased quantities, clear foreseeability, critical situation and regional appropriateness are Boolean inputs; no duration cap for safeguard measures, regional measures must have a fixed end. Classes mirror the 2015/478 entry."
+  },
   "31996L0059": {
     "version": "01996L0059-20090807",
     "articles": [
