@@ -813,4 +813,95 @@ private def originalDetailedLegislativeConsent : OriginalLegislativeConsent := {
     originalMinimumReport.filter (· != OriginalReportItem.mainAlternativesStudiedAndReasons)
   }).exclusionApplies
 
+-- Art. 8a(6): distinguish the calendar limit from substantive currency.
+private def reasonedConclusionDate : Date := ⟨2024, 5, 1⟩
+private def lastValidConsentDay : Date := ⟨2025, 5, 1⟩
+
+#guard consentBasisValidityAtGrant reasonedConclusionDate lastValidConsentDay
+  (.validThrough lastValidConsentDay) == .yes
+#guard consentBasisValidityAtGrant reasonedConclusionDate ⟨2025, 5, 2⟩
+  (.validThrough lastValidConsentDay) == .no
+#guard consentBasisValidityAtGrant reasonedConclusionDate ⟨2025, 5, 2⟩ .noFixedLimit == .yes
+#guard consentBasisValidityAtGrant reasonedConclusionDate ⟨2024, 4, 30⟩ .noFixedLimit == .no
+#guard consentBasisValidityAtGrant reasonedConclusionDate ⟨2025, 2, 30⟩ .noFixedLimit == .unknown
+#guard consentBasisValidityAtGrant reasonedConclusionDate lastValidConsentDay .unresolved == .unknown
+#guard consentBasisValidityAtGrant reasonedConclusionDate lastValidConsentDay
+  (.validThrough ⟨2024, 4, 30⟩) == .unknown
+#guard grantSafeguardsWithValidityMet examined decision true
+  reasonedConclusionDate lastValidConsentDay (.validThrough lastValidConsentDay) == .yes
+#guard grantSafeguardsWithValidityMet examined { decision with authoritySatisfiedConclusionStillCurrent := false }
+  true reasonedConclusionDate lastValidConsentDay .noFixedLimit == .no
+#guard grantSafeguardsWithValidityMet examined decision true
+  reasonedConclusionDate ⟨2025, 5, 2⟩ (.validThrough lastValidConsentDay) == .no
+#guard grantSafeguardsWithValidityMet examined
+  { decision with alternativeProcedureUsed := true } true
+  reasonedConclusionDate lastValidConsentDay .noFixedLimit == .no
+#guard grantSafeguardsWithValidityMet examined
+  { decision with
+    alternativeProcedureUsed := true
+    alternativeProcedureHasCurrencyMechanism := true } true
+  reasonedConclusionDate lastValidConsentDay .noFixedLimit == .yes
+
+-- Art. 8a(4): measures, selection of a monitoring procedure, and parameter and
+-- duration proportionality are distinct safeguards.
+private def consentMonitoring : PostConsentMonitoring := {
+  applicableFeaturesAndMeasuresImplemented := true
+  monitoringRequired := true
+  memberStateDeterminedMonitoringProcedure := true
+  parameterTypesProportionate := true
+  durationProportionate := true
+  route := .newArrangements
+}
+
+#guard consentMonitoring.safeguardsMet
+#guard !({ consentMonitoring with applicableFeaturesAndMeasuresImplemented := false }).safeguardsMet
+#guard !({ consentMonitoring with memberStateDeterminedMonitoringProcedure := false }).safeguardsMet
+#guard !({ consentMonitoring with parameterTypesProportionate := false }).safeguardsMet
+#guard !({ consentMonitoring with durationProportionate := false }).safeguardsMet
+#guard !({ consentMonitoring with route := .absent }).safeguardsMet
+#guard !({ consentMonitoring with route := .reuseExisting }).safeguardsMet
+#guard ({ consentMonitoring with
+  route := .reuseExisting
+  reuseAppropriateToAvoidDuplication := true }).safeguardsMet
+#guard ({ applicableFeaturesAndMeasuresImplemented := true } : PostConsentMonitoring).safeguardsMet
+
+-- Amended Art. 9: both audiences receive all required information, including
+-- the treatment of consultation material and affected-State comments.
+private def minimumAmendedDisclosure : List AmendedDecisionInformation :=
+  [.decisionContentAndAnyConditions, .mainReasonsAndConsiderations, .publicParticipationProcess,
+   .consultationResultsAndArticle5To7InformationSummary, .howResultsAndInformationIncorporatedOrAddressed]
+
+private def amendedDisclosure : AmendedDecisionDisclosure := {
+  publicPromptlyInformed := true
+  designatedAuthoritiesPromptlyInformed := true
+  nationalNotificationProceduresFollowed := true
+  publicInformation := minimumAmendedDisclosure
+  designatedAuthoritiesInformation := minimumAmendedDisclosure
+}
+
+#guard amendedDisclosure.safeguardsMet
+#guard !({ amendedDisclosure with publicPromptlyInformed := false }).safeguardsMet
+#guard !({ amendedDisclosure with designatedAuthoritiesPromptlyInformed := false }).safeguardsMet
+#guard !({ amendedDisclosure with nationalNotificationProceduresFollowed := false }).safeguardsMet
+#guard !({ amendedDisclosure with designatedAuthoritiesInformation := [] }).safeguardsMet
+#guard !({ amendedDisclosure with
+  publicInformation := minimumAmendedDisclosure.filter
+    (· != AmendedDecisionInformation.howResultsAndInformationIncorporatedOrAddressed)
+  }).safeguardsMet
+#guard !({ amendedDisclosure with commentsFromAffectedStateReceived := true }).safeguardsMet
+#guard !({ amendedDisclosure with
+  commentsFromAffectedStateReceived := true
+  publicInformation := .howAffectedStateCommentsAddressed :: minimumAmendedDisclosure }).safeguardsMet
+#guard ({ amendedDisclosure with
+  commentsFromAffectedStateReceived := true
+  publicInformation := .howAffectedStateCommentsAddressed :: minimumAmendedDisclosure
+  designatedAuthoritiesInformation := .howAffectedStateCommentsAddressed :: minimumAmendedDisclosure
+  consultedStates := [⟨true, true⟩] }).safeguardsMet
+#guard !({ amendedDisclosure with alternativeProcedureDecisionRelevant := true }).safeguardsMet
+#guard ({ amendedDisclosure with
+  alternativeProcedureDecisionRelevant := true
+  alternativeProcedureDecisionTakenIntoAccount := true }).safeguardsMet
+#guard !({ amendedDisclosure with consultedStates := [⟨true, true⟩, ⟨false, true⟩] }).safeguardsMet
+#guard !({ amendedDisclosure with consultedStates := [⟨true, false⟩] }).safeguardsMet
+
 end EuLaw.Environment.EIA
