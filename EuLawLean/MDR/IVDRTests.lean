@@ -15,6 +15,9 @@ open EuLaw.Time EuLaw.MDR.IVDR
 
 #guard entryIntoForce == ⟨2017, 5, 25⟩
 #guard applies == ⟨2022, 5, 26⟩
+-- Art. 113(3)(e): UDI carriers on class D labels from 2023, class A from 2027.
+#guard udiCarrierFrom .D == ⟨2023, 5, 26⟩
+#guard udiCarrierFrom .A == ⟨2027, 5, 26⟩
 
 /-! ## Annex VIII: classification -/
 
@@ -114,6 +117,8 @@ def lab : InHouse :=
 -- exemption.
 #guard !lab.exempt .C false ⟨2030, 12, 31⟩
 #guard ({ lab with noEquivalent := true } : InHouse).exempt .C false ⟨2030, 12, 31⟩
+-- A kit made on an industrial scale by the hospital's spin-off is not in-house.
+#guard !({ lab with industrialScale := true } : InHouse).exempt .C false ⟨2026, 12, 11⟩
 -- Point (g): documentation is required for class D, and for class C only where the Member
 -- State extends it.
 #guard !({ lab with documentation := false } : InHouse).exempt .D false ⟨2026, 12, 11⟩
@@ -129,6 +134,11 @@ def stop : SupplyInterruption := { anticipated := ⟨2027, 6, 30⟩, seriousHarm
 #guard stop.timely ⟨2026, 12, 30⟩
 #guard !stop.timely ⟨2027, 1, 1⟩
 #guard ({ stop with exceptional := true } : SupplyInterruption).timely ⟨2027, 6, 1⟩
+-- Art. 10a applies from 10 January 2025: an interruption on 1 December 2024 needed no notice,
+-- one on 1 March 2025 was covered by a notice given on 10 January 2025.
+#guard ({ anticipated := ⟨2024, 12, 1⟩, seriousHarmForeseeable := true } : SupplyInterruption).timely ⟨2024, 11, 30⟩
+#guard ({ anticipated := ⟨2025, 3, 1⟩, seriousHarmForeseeable := true } : SupplyInterruption).timely ⟨2025, 1, 10⟩
+#guard !({ anticipated := ⟨2025, 3, 1⟩, seriousHarmForeseeable := true } : SupplyInterruption).timely ⟨2025, 1, 11⟩
 
 /-! ## Arts. 82, 83 and 113(3)(f): vigilance -/
 
@@ -158,12 +168,14 @@ def certA : Certificate :=
 #guard certA.validUntil == ⟨2027, 12, 31⟩
 -- Without the agreement, the certificate ended in February 2024.
 #guard ({ certA with agreementBeforeExpiry := false } : Certificate).validUntil == ⟨2024, 2, 28⟩
+-- Withdrawn on 15 March 2023: valid until 14 March 2023, and not extended.
+#guard ({ certA with withdrawn := some ⟨2023, 3, 15⟩ } : Certificate).validUntil == ⟨2023, 3, 14⟩
 -- A certificate ending after 9 July 2024 is extended without conditions.
 #guard ({ certA with expiry := ⟨2024, 10, 1⟩, agreementBeforeExpiry := false } :
   Certificate).validUntil == ⟨2027, 12, 31⟩
--- An Annex VI certificate of 2016 ending in 2026 became void on 27 May 2025.
+-- An Annex VI certificate of 2016 ending in 2026 became void on 27 May 2025: last day 26 May.
 #guard ({ issued := ⟨2016, 9, 1⟩, expiry := ⟨2026, 9, 1⟩, annexVI := true } :
-  Certificate).validUntil == ⟨2025, 5, 27⟩
+  Certificate).validUntil == ⟨2025, 5, 26⟩
 
 /-- A self-declared class C cancer marker under the Directive, declaration of 2019. -/
 def tumourMarker : LegacyDevice :=

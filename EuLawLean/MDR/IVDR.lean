@@ -60,13 +60,25 @@ body).
   for which Art. 100 provides those laboratories; the expert panel consultation of Art. 48(6)
   applies to class D devices without common specifications at their first certification.
 * Art. 110(2): a Directive certificate valid on 26 May 2022 is extended to the later of its
-  own end and 31 December 2027; a withdrawn certificate is not extended (its end is an input).
+  own end and 31 December 2027. A withdrawn certificate is not extended and its last day of
+  validity is the day before the withdrawal. An Annex VI certificate that "shall become void at
+  the latest on 27 May 2025" is valid until 26 May 2025 at the latest.
+* Art. 10a applies from 10 January 2025 (Art. 3 of Regulation 2024/1860). For an interruption
+  anticipated less than six months after that day, a notice given by 10 January 2025 is taken
+  as timely.
 * Art. 110(3c)(d) to (f): a step due by a date is only checked on days after that date; before
   it, the device may be placed on the market if the other conditions hold.
-* Art. 113(3)(f): the obligations "that relate to" the electronic systems are deferred, not the
-  reporting duties themselves. The Art. 82 deadlines apply from 26 May 2022; only the channel
-  changes. This is the reading of the MDR module for the same rule (Art. 123(3)(d) MDR). The
-  date of the Commission's notice under Art. 34(3) of Regulation 2017/745 is an input.
+* Art. 113(3)(f) is open to two readings. It defers "the obligations and requirements that
+  relate to any of the electronic systems", and the list of provisions concerned names
+  "Articles 82 and 83" and "Article 50(1)" as a whole; until then "the corresponding provisions
+  of Directive 98/79/EC regarding information on vigilance reporting ... and certificate
+  notifications shall continue to apply". Read literally, Arts. 82 and 83 would not apply at
+  all before the Eudamed date. This module follows the other reading, also taken by the MDR
+  module for the same rule (Art. 123(3)(d) MDR) and by the Medical Device Coordination Group's
+  guidance on vigilance: the reporting duties and the Art. 82 deadlines apply from
+  26 May 2022, and only the electronic channel is deferred. The notice is that of Art. 34(3) of
+  Regulation 2017/745 for the vigilance system of Art. 30(2)(f); since Regulation 2024/1860 each
+  electronic system has its own date, so the notice is an input per system.
 -/
 
 namespace EuLaw.MDR.IVDR
@@ -181,6 +193,20 @@ theorem maxList_le {c : IVDClass} : ∀ {cs : List IVDClass}, (∀ x ∈ cs, x �
   | d :: ds, h => by
     simp only [maxList]
     exact max_le (h d (List.mem_cons_self ..)) (maxList_le fun x hx => h x (List.mem_cons_of_mem _ hx))
+
+/-! ## Art. 113(3)(e): UDI carrier -/
+
+/-- Art. 113(3)(e): Art. 24(4) (the UDI carrier on the label) applies from these days. -/
+def udiCarrierFrom : IVDClass → Date
+  | .D => ⟨2023, 5, 26⟩
+  | .C | .B => ⟨2025, 5, 26⟩
+  | .A => ⟨2027, 5, 26⟩
+
+/-- Art. 113(3)(e): the higher the class, the earlier the UDI carrier is required. -/
+theorem udiCarrier_ordered :
+    udiCarrierFrom .D < udiCarrierFrom .C ∧ udiCarrierFrom .C = udiCarrierFrom .B ∧
+      udiCarrierFrom .B < udiCarrierFrom .A := by
+  decide
 
 /-! ## Annex VIII: classification rules -/
 
@@ -539,6 +565,9 @@ structure InHouse where
   manufacturedPerDocumentation : Bool
   /-- (i) review of clinical experience and corrective actions. -/
   reviewsExperience : Bool
+  /-- Last sentence of Art. 5(5): the paragraph does not apply to devices manufactured on an
+      industrial scale. -/
+  industrialScale : Bool := false
   deriving Repr
 
 /-- Art. 5(5) with Art. 113(2) and (3)(i), (j): on `day`, the Regulation (save the Annex I
@@ -549,16 +578,28 @@ def InHouse.exempt (h : InHouse) (cls : IVDClass) (memberStateExtendsG : Bool) (
     Bool :=
   let from2024 := decide (inHouseMostFrom ≤ day)
   let gApplies := cls == .D || memberStateExtendsG
-  h.notTransferred &&
+  !h.industrialScale && h.notTransferred &&
     (!from2024 || (h.qualityManagement && h.iso15189 && h.informsAuthority &&
-      h.publicDeclaration && (!gApplies || h.documentation) &&
-      h.manufacturedPerDocumentation && h.reviewsExperience)) &&
+      h.publicDeclaration && (!gApplies || (h.documentation && h.manufacturedPerDocumentation)) &&
+      h.reviewsExperience)) &&
     (!decide (inHousePointDFrom ≤ day) || h.noEquivalent)
+
+/-- Art. 5(5), last sentence: a device manufactured on an industrial scale is never exempt. -/
+theorem industrial_not_exempt (h : InHouse) (c : IVDClass) (m : Bool) (d : Date)
+    (hi : h.industrialScale = true) : h.exempt c m d = false := by
+  simp [InHouse.exempt, hi]
 
 /-- Art. 5(5)(a): a device transferred to another legal entity is never exempt. -/
 theorem transferred_not_exempt (h : InHouse) (c : IVDClass) (m : Bool) (d : Date)
     (ht : h.notTransferred = false) : h.exempt c m d = false := by
   simp [InHouse.exempt, ht]
+
+/-- Art. 5(5)(h): manufacture in accordance with the point (g) documentation is required only
+    where point (g) applies. -/
+theorem pointH_follows_G (h : InHouse) (d : Date) :
+    h.exempt .C false d = ({ h with manufacturedPerDocumentation := false } : InHouse).exempt .C false d := by
+  have hc : (IVDClass.C == IVDClass.D) = false := by decide
+  simp [InHouse.exempt, hc]
 
 /-- Art. 113(3)(j): until 30 December 2030 point (d) is not required. -/
 theorem pointD_not_yet (h : InHouse) (c : IVDClass) (m : Bool) (d : Date)
@@ -582,11 +623,17 @@ structure SupplyInterruption where
   exceptional : Bool := false
   deriving Repr
 
+/-- Art. 3 of Regulation 2024/1860: Art. 10a applies from 10 January 2025. -/
+def art10aFrom : Date := ⟨2025, 1, 10⟩
+
 /-- Art. 10a(1), second subparagraph: the information is given at least 6 months before the
     anticipated interruption, save in exceptional circumstances. Unlike Art. 10a of the MDR,
-    there is no exception for custom-made devices. -/
+    there is no exception for custom-made devices. The duty applies from 10 January 2025; a
+    notice given by that day is taken as timely (see the assumptions). By Art. 110(11) the
+    article applies to legacy devices too, so the model does not distinguish them. -/
 def SupplyInterruption.timely (s : SupplyInterruption) (notice : Date) : Bool :=
-  !s.seriousHarmForeseeable || s.exceptional || decide (notice.addMonths 6 ≤ s.anticipated)
+  !s.seriousHarmForeseeable || s.exceptional || decide (s.anticipated < art10aFrom) ||
+    decide (notice.addMonths 6 ≤ s.anticipated) || decide (notice ≤ art10aFrom)
 
 /-! ## Arts. 82, 83 and 113(3)(f): vigilance -/
 
@@ -598,15 +645,15 @@ abbrev Incident := EuLaw.MDR.Vigilance.Incident
 /-- Art. 82(3) to (5): day number of the last day to report, with the holidays `hol`. -/
 def reportDeadline (hol : List Date) (i : Incident) : Nat := EuLaw.MDR.Vigilance.deadline hol i
 
-/-- Art. 82(3) to (5): 15, 10 and 2 days. -/
+/-- Art. 82(3) to (5) say 15, 10 and 2 days: check that the reused MDR constants are those. -/
 theorem same_periods :
     EuLaw.MDR.Vigilance.generalDays = 15 ∧ EuLaw.MDR.Vigilance.deathDays = 10 ∧
       EuLaw.MDR.Vigilance.threatDays = 2 := ⟨rfl, rfl, rfl⟩
 
 /-- Where reports go. -/
 inductive Channel where
-  /-- The national competent authorities, under the vigilance provisions of Directive
-      98/79/EC kept by Art. 113(3)(f). -/
+  /-- The national competent authorities, by the means kept by Art. 113(3)(f) from Directive
+      98/79/EC (the deadlines of Art. 82 still apply, on the reading adopted here). -/
   | nationalAuthority
   /-- The electronic system of Art. 30(2)(f) (Eudamed). -/
   | eudamed
@@ -660,8 +707,13 @@ def notificationsVoid : Date := ⟨2022, 5, 26⟩
 /-- Art. 110(2): certificates issued from this day may be extended. -/
 def certificatesFrom : Date := ⟨2017, 5, 25⟩
 
-/-- Art. 110(2), as amended by Regulation 2022/112: Annex VI certificates void at the latest. -/
+/-- Art. 110(2), as amended by Regulation 2022/112: Annex VI certificates "become void at the
+    latest on" this day. -/
 def annexVIVoid : Date := ⟨2025, 5, 27⟩
+
+/-- The last day of validity of an Annex VI certificate at the latest: the day before it
+    becomes void. -/
+def annexVILastDay : Date := ⟨2025, 5, 26⟩
 
 /-- Art. 110(2): Regulation 2024/1860 applies from 9 July 2024. -/
 def reg2024_1860 : Date := ⟨2024, 7, 9⟩
@@ -689,21 +741,29 @@ structure Certificate where
   expiry : Date
   /-- Issued under Annex VI to the Directive. -/
   annexVI : Bool := false
-  withdrawn : Bool := false
+  /-- The day the certificate was withdrawn, if it was. -/
+  withdrawn : Option Date := none
   /-- Art. 110(2)(a): written agreement with a notified body signed before expiry. -/
   agreementBeforeExpiry : Bool := false
   /-- Art. 110(2)(b): derogation under Art. 54(1), or procedure required under Art. 92(1). -/
   derogation : Bool := false
   deriving DecidableEq, Repr
 
-/-- Art. 110(2): the last day of validity of the certificate. -/
-def Certificate.validUntil (c : Certificate) : Date :=
+/-- Art. 110(2): the last day of validity of the certificate, before any withdrawal. -/
+def Certificate.unwithdrawnUntil (c : Certificate) : Date :=
   if c.issued < certificatesFrom then
-    if c.annexVI then earlier c.expiry annexVIVoid else c.expiry
-  else if c.withdrawn || c.expiry < applies then c.expiry
+    if c.annexVI then earlier c.expiry annexVILastDay else c.expiry
+  else if c.expiry < applies then c.expiry
   else if reg2024_1860 ≤ c.expiry || c.agreementBeforeExpiry || c.derogation then
     later c.expiry end2027
   else c.expiry
+
+/-- Art. 110(2): the last day of validity. A withdrawn certificate "has been withdrawn" and is
+    not extended; it ends the day before the withdrawal, or at its own end if earlier. -/
+def Certificate.validUntil (c : Certificate) : Date :=
+  match c.withdrawn with
+  | none => c.unwithdrawnUntil
+  | some w => earlier c.expiry (Date.ofDays (w.toDays - 1))
 
 /-- Why the device is a legacy device. -/
 inductive Basis where
@@ -797,9 +857,11 @@ def LegacyDevice.mayPlaceOnMarket (l : LegacyDevice) (day : Date) : Bool :=
 
 /-- Art. 110(4), as replaced by Regulation 2023/607: a device lawfully placed on the market
     under the Directive before 26 May 2022, or under Art. 110(3) after, may continue to be made
-    available or put into service, with no sell-off date. -/
+    available or put into service. The day it is made available (`_day`) plays no role: there
+    is no sell-off date. Lawful placing under the Directive is read from
+    `compliesWithDirective`. -/
 def LegacyDevice.mayMakeAvailable (l : LegacyDevice) (placed _day : Date) : Bool :=
-  decide (placed < applies) || l.mayPlaceOnMarket placed
+  (decide (placed < applies) && l.compliesWithDirective) || l.mayPlaceOnMarket placed
 
 /-! ## Art. 112: repeal -/
 
@@ -808,7 +870,8 @@ def LegacyDevice.mayMakeAvailable (l : LegacyDevice) (placed _day : Date) : Bool
 def directiveRepealed : Date := applies
 
 /-- Art. 112: Decision 2010/227/EU is repealed from the later of 26 May 2022 and the date of
-    Art. 113(3)(f), once that date is known. -/
+    Art. 113(3)(f), once that date is known. Since each electronic system now has its own date,
+    which one counts is not settled by the text; `notice` is the one the user takes. -/
 def decision2010_227Repealed (notice : Option Date) : Option Date :=
   (eudamedFrom notice).map (later applies)
 
@@ -858,24 +921,24 @@ theorem not_after_end (l : LegacyDevice) (e d : Date) (he : l.endDate = some e) 
 /-- Art. 110(3c)(e) and (f): the deadlines for the written agreement fall four months after
     those for the application. -/
 theorem agreement_after_application (l : LegacyDevice) :
-    l.applicationDeadline < l.agreementDeadline := by
+    l.agreementDeadline = l.applicationDeadline.addMonths 4 := by
   unfold LegacyDevice.applicationDeadline LegacyDevice.agreementDeadline
   split <;> decide
 
-/-- Art. 110(2): an Annex VI certificate issued before 25 May 2017 is void by 27 May 2025 at
-    the latest. -/
-theorem annexVI_void (c : Certificate) (hi : c.issued < certificatesFrom) (ha : c.annexVI = true) :
-    c.validUntil ≤ annexVIVoid := by
-  simp only [Certificate.validUntil, hi, ite_true, ha, earlier]
+/-- Art. 110(2): an Annex VI certificate issued before 25 May 2017 is valid until
+    26 May 2025 at the latest. -/
+theorem annexVI_void (c : Certificate) (hi : c.issued < certificatesFrom) (ha : c.annexVI = true)
+    (hw : c.withdrawn = none) : c.validUntil ≤ annexVILastDay := by
+  simp only [Certificate.validUntil, hw, Certificate.unwithdrawnUntil, hi, ite_true, ha, earlier]
   split
   · assumption
   · exact Nat.le_refl _
 
 /-- Art. 110(2): the extension never shortens a certificate. -/
-theorem expiry_le_validUntil (c : Certificate) (h : c.annexVI = false) :
+theorem expiry_le_validUntil (c : Certificate) (h : c.annexVI = false) (hw : c.withdrawn = none) :
     c.expiry ≤ c.validUntil := by
-  unfold Certificate.validUntil later
-  simp only [h]
+  unfold Certificate.validUntil Certificate.unwithdrawnUntil later
+  simp only [h, hw]
   repeat' split
   all_goals first
     | exact Nat.le_refl _

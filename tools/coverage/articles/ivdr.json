@@ -120,6 +120,7 @@
     "covered": [
       "10a",
       "48",
+      "83",
       "110",
       "112",
       "113"
@@ -128,9 +129,8 @@
       "5",
       "47",
       "50",
-      "82",
-      "83"
+      "82"
     ],
-    "note": "Annex VIII classification rules modelled in full. Art. 5: only paragraph 5 (in-house devices); Art. 47: paragraph 1; Art. 50: paragraph 1; Art. 82: paragraphs 1 to 5 (deadlines shared with the MDR module); Art. 83: paragraph 1."
+    "note": "Annex VIII classification rules modelled in full. Art. 5: only paragraph 5 (in-house devices); Art. 47: paragraph 1; Art. 50: paragraph 1; Art. 82: paragraphs 1 to 5 (deadlines shared with the MDR module). Art. 113(3)(fa) to (fd) not modelled."
   }
 }
