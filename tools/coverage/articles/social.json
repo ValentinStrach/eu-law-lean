@@ -577,21 +577,6 @@
     ],
     "version": "32003L0088"
   },
-  "32003R0859": {
-    "version": "32003R0859",
-    "articles": [
-      "1",
-      "2",
-      "3"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3"
-    ],
-    "partly": [],
-    "note": "Annex modelled; repeal by Art. 2 of Reg 1231/2010 between the Member States bound by it; UK membership on a date is an input"
-  },
   "32004L0038": {
     "articles": [
       "1",
@@ -4097,48 +4082,6 @@
     ],
     "version": "02008R0593-20080724"
   },
-  "32009L0038": {
-    "version": "02009L0038-20151009",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19"
-    ],
-    "covered": [
-      "7",
-      "15",
-      "16",
-      "17",
-      "18"
-    ],
-    "partly": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "13",
-      "14"
-    ],
-    "note": "Status partial: Arts. 8 to 12 (confidentiality, cooperation, protection of representatives, enforcement, links with national bodies) are not modelled; Arts. 4(4) and 6(2) are Boolean inputs. Directive 2025/2450 read on CELLAR and modelled as a regime; not yet consolidated."
-  },
   "32005L0036": {
     "articles": [
       "1",
@@ -4303,39 +4246,6 @@
       "11"
     ],
     "version": "01989L0391-20081211"
-  },
-  "31989L0656": {
-    "version": "01989L0656-20191120",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "7",
-      "8",
-      "9",
-      "9a",
-      "9b",
-      "10",
-      "11"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "5"
-    ],
-    "partly": [
-      "1",
-      "4",
-      "7",
-      "8",
-      "9",
-      "9a",
-      "9b",
-      "10"
-    ],
-    "note": "Art. 6 is in force but missing from the fetched article list (footnote marker in its heading); it is modelled. Annex I table not in the extracted text. Arts. 4(3), 4(5), 4(8), 7 and 8 Boolean; Art. 9a only periods, report, opposition and objection period; Art. 10 only the transposition date"
   },
   "32006R1367": {
     "version": "02006R1367-20230429",
@@ -4781,24 +4691,6 @@
     ],
     "note": "Arts. 2 and 3 modelled with Boolean inputs for the qualitative duties; Art. 5 as a predicate on national thresholds and periods."
   },
-  "31999L0063": {
-    "version": "01999L0063-20090520",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    "covered": [
-      "1",
-      "3",
-      "4"
-    ],
-    "partly": [
-      "2"
-    ],
-    "note": "Consolidated 01999L0063-20090520 (M1: Directive 2009/13, Clauses 1(3), 2(c), (d), 6(1) to (3), 13, 16; C1 on Clause 5(1)(b)(ii)). Operative Clauses 5, 6, 7, 8, 11, 13(9) to (12) and 16 modelled; Clauses 5(5), 10(1), 10(3), 12, 14, 15 and the rest of 13 not modelled. Clause 5(2) read as at most two rest periods beginning in any 24 hours, a rest period of at least six hours overlapping each 24 hours and non-rest runs of at most 14 hours between rest periods. Art. 2(2) is an input."
-  },
   "32019L1937": {
     "version": "02019L1937-20241230",
     "articles": [
@@ -5227,39 +5119,6 @@
     ],
     "note": "Arts. 4 to 8 qualitative duties as Boolean inputs; Arts. 11, 12 and 17 not modelled"
   },
-  "31998L0049": {
-    "version": "31998L0049",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "8",
-      "10",
-      "11"
-    ],
-    "partly": [
-      "7",
-      "9"
-    ],
-    "note": "Art. 4 modelled as equal treatment of movers and comparable stayers; Art. 7 adequacy and Art. 9 procedure are Boolean inputs; Art. 12 not operative"
-  },
   "31991L0383": {
     "version": "01991L0383-20070628",
     "articles": [
@@ -5396,5 +5255,146 @@
       "15"
     ],
     "note": "Consolidated 02000L0054-20200624 (M1: Directive 2019/1833, Annexes I, III, V, VI; M2: Directive 2020/739, SARS-CoV-2 in Annex III); no later amending act recorded by CELLAR. The three-criterion classification with Art. 18(3), the backward 30-day count of Art. 13(1), the 10 to 40-year reading of Art. 11(2) and the ranking of Annex V and VI entries are assumptions."
+  },
+  "31989L0656": {
+    "version": "01989L0656-20191120",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "5"
+    ],
+    "partly": [
+      "1",
+      "4",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "10"
+    ],
+    "note": "Art. 6 is in force but missing from the fetched article list (footnote marker in its heading); it is modelled. Annex I table not in the extracted text. Arts. 4(3), 4(5), 4(8), 7 and 8 Boolean; Art. 9a only periods, report, opposition and objection period; Art. 10 only the transposition date"
+  },
+  "31998L0049": {
+    "version": "31998L0049",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "11"
+    ],
+    "partly": [
+      "7",
+      "9"
+    ],
+    "note": "Art. 4 modelled as equal treatment of movers and comparable stayers; Art. 7 adequacy and Art. 9 procedure are Boolean inputs; Art. 12 not operative"
+  },
+  "32003R0859": {
+    "version": "32003R0859",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "Annex modelled; repeal by Art. 2 of Reg 1231/2010 between the Member States bound by it; UK membership on a date is an input"
+  },
+  "31999L0063": {
+    "version": "01999L0063-20090520",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "4"
+    ],
+    "partly": [
+      "2"
+    ],
+    "note": "Consolidated 01999L0063-20090520 (M1: Directive 2009/13, Clauses 1(3), 2(c), (d), 6(1) to (3), 13, 16; C1 on Clause 5(1)(b)(ii)). Operative Clauses 5, 6, 7, 8, 11, 13(9) to (12) and 16 modelled; Clauses 5(5), 10(1), 10(3), 12, 14, 15 and the rest of 13 not modelled. Clause 5(2) read as at most two rest periods beginning in any 24 hours, a rest period of at least six hours overlapping each 24 hours and non-rest runs of at most 14 hours between rest periods. Art. 2(2) is an input."
+  },
+  "32009L0038": {
+    "version": "02009L0038-20151009",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "7",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "13",
+      "14"
+    ],
+    "note": "Status partial: Arts. 8 to 12 (confidentiality, cooperation, protection of representatives, enforcement, links with national bodies) are not modelled; Arts. 4(4) and 6(2) are Boolean inputs. Directive 2025/2450 read on CELLAR and modelled as a regime; not yet consolidated."
   }
 }

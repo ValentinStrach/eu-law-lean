@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 0 formalised, 6 partial (a few articles), 221 to do (formalised in Lean: 2.6 %). Articles: 44 of 354 covered (12.4 %), 54 partly, in the 6 of 6 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 1 formalised, 6 partial (a few articles), 220 to do (formalised in Lean: 3.1 %). Articles: 47 of 359 covered (13.1 %), 56 partly, in the 7 of 7 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -28,7 +28,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.10 Common fisheries policy
 
-108 acts, 102 to do.
+108 acts, 101 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -36,7 +36,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31989R2136](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2136) | Reg 2136/89 | C | laying down common marketing standards for preserved sardines | 04 | 7/0 |  | to do |
 | [31992R1536](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R1536) | Reg 1536/92 | C | laying down common marketing standards for preserved tuna and bonito | 04 | 7/0 |  | to do |
 | [31996R0414](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R0414) | Reg 414/96 | C | laying down certain monitoring measures applicable to fishing activities carried out in the waters of the... | 04 | 0/0 |  | to do |
-| [31996R0847](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R0847) | Reg 847/96 | C | introducing additional conditions for year-to-year management of TACs and quotas | 04 | 123/5 |  | to do |
+| [31996R0847](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R0847) | Reg 847/96 | C | introducing additional conditions for year-to-year management of TACs and quotas | 04 | 123/5 | 3/5, 2 partly | core provisions: Precautionary and analytical TACs and permitted landings (Art. 1), Council decisions per stock (Art. 2), TAC increase requests, the 5 % margin and additional landings of up to 10 % with the Commission's 20 working days (Arts. 3 and 4(1)), carry-over of up to 10 % of the quota requested before 31 October, with the cap proved (Art. 4(2)), entry into force and the deleted Art. 5 graduated deductions (1998 to 2009), then Art. 105 of Regulation 1224/2009 from 2010 (Art. 6); not modelled: the merits of the Commission's examination, the Art. 36 procedure of Regulation 2847/93 and the Art. 21(4) compensation of that Regulation (an input) |
 | [31996R2406](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R2406) | Reg 2406/96 | C | laying down common marketing standards for certain fishery products | 04 | 8/3 |  | to do |
 | [31999R1570](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999R1570) | Reg 1570/1999 | C | on the allocation of fishing possibilities for certain fish stocks and amending Regulation (EC) No 48/1999... | 04 | 0/1 |  | to do |
 | [32001R1936](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R1936) | Reg 1936/2001 | C | laying down control measures applicable to fishing for certain stocks of highly migratory fish | 04 | 5/2 |  | to do |
