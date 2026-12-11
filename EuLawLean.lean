@@ -435,3 +435,5 @@ import EuLawLean.CivilJustice.RomeI
 import EuLawLean.CivilJustice.RomeITests
 import EuLawLean.Procurement.Concessions
 import EuLawLean.Procurement.ConcessionsTests
+import EuLawLean.Procurement.Utilities
+import EuLawLean.Procurement.UtilitiesTests
