@@ -108,6 +108,8 @@ import EuLawLean.Food.AnimalByProducts
 import EuLawLean.Food.AnimalByProductsTests
 import EuLawLean.Food.Chocolate
 import EuLawLean.Food.ChocolateTests
+import EuLawLean.Food.FeedHygiene
+import EuLawLean.Food.FeedHygieneTests
 import EuLawLean.Food.Flavourings
 import EuLawLean.Food.FlavouringsTests
 import EuLawLean.Food.FoodContactMaterials
