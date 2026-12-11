@@ -1135,11 +1135,19 @@ def progress_svg(main, dark=False):
     xs = [x0, x0 + ws[0], x0 + ws[0] + ws[1]]
     full = complete_chapters(main)
     notes = [f"Basic regulations and directives in force on {DATE}.",
-             "Articles: covered articles of the started acts, from their consolidated texts.",
-             f"Cross-references also checked for {xr} acts (not counted as progress)."]
+             "Articles: covered articles of the started acts, from their consolidated texts."]
     if full:
         notes.append(f'Chapters with every act started: {", ".join(full)} (of 20).')
-    H = 350 + 20 * len(notes)
+    ex = json.load(open(os.path.join(DATA, "extras.json")))
+    tr, cx = ex["treaties"], ex["crossref"]["all"]
+    rows = [("Commission acts modelled", ex["commission"]["modelled"], ex["commission"]["total"]),
+            ("TFEU articles cited", tr["TFEU"]["cited"], tr["TFEU"]["total"]),
+            ("TEU articles cited", tr["TEU"]["cited"], tr["TEU"]["total"]),
+            ("Charter articles cited", tr["Charter"]["cited"], tr["Charter"]["total"]),
+            ("Euratom Treaty articles cited", tr["Euratom"]["cited"], tr["Euratom"]["total"]),
+            ("Acts with cross-references checked", xr, n),
+            ("Dangling-reference candidates reviewed", cx["reviewed"], cx["operative_candidates"])]
+    H = 350 + 20 * len(notes) + 60 + 26 * len(rows) + 24
     legend = [(dgreen, f"{num(comp)} complete", 0), (green, f"{num(core)} core provisions", 130),
               (amber, f"{num(pa)} partial", 310), (track, f"{num(n - done)} to do", 430)]
     out = [
@@ -1161,7 +1169,21 @@ def progress_svg(main, dark=False):
         out.append(f'<text x="{x0 + dx + 20}" y="226" font-family="{sans}" font-size="15" fill="{ink}">{label}</text>')
     out += [f'<text x="{x0}" y="{262 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
             for i, t in enumerate(notes)]
-    y = 262 + 20 * len(notes) + 18
+    y = 262 + 20 * len(notes) + 30
+    out.append(f'<line x1="{x0}" y1="{y - 8}" x2="{x0 + bw}" y2="{y - 8}" stroke="{border}"/>')
+    out.append(f'<text x="{x0}" y="{y + 18}" font-family="{serif}" font-size="19" fill="{ink}">Beyond basic acts</text>')
+    y += 46
+    for label, k, d in rows:
+        w = max(150 * k / d, 2 if k else 0)
+        out += [f'<text x="{x0}" y="{y}" font-family="{sans}" font-size="14" fill="{ink}">{label}</text>',
+                f'<rect x="{x0 + 300}" y="{y - 10}" width="150" height="10" rx="5" fill="{track}"/>',
+                f'<rect x="{x0 + 300}" y="{y - 10}" width="{w:.2f}" height="10" rx="5" fill="{blue}"/>',
+                f'<text x="{x0 + 462}" y="{y}" font-family="{sans}" font-size="14" fill="{muted}">{num(k)} of {num(d)}</text>']
+        y += 26
+    cl = ex["case_law"]["distinct"]
+    out.append(f'<text x="{x0}" y="{y}" font-family="{sans}" font-size="14" fill="{muted}">Also: {num(cl)} CJEU judgments cited; '
+               f'{cx["hand_verified"]} stale references confirmed by hand.</text>')
+    y += 44
     out += [
         f'<text x="{x0}" y="{y}" font-family="{sans}" font-size="16" fill="{ink}">Next milestone: '
         f'<tspan font-weight="700">{num(goal)}</tspan> acts started, {num(goal - done)} to go</text>',
