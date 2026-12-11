@@ -316,6 +316,8 @@ import EuLawLean.Health.CrossBorderHealthcareTests
 import EuLawLean.Health.MedicinePricing
 import EuLawLean.Health.MedicinePricingTests
 import EuLawLean.Health.Authorisation
+import EuLawLean.Health.Blood
+import EuLawLean.Health.BloodTests
 import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
 import EuLawLean.Health.SPC
