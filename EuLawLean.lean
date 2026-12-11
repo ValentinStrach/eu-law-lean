@@ -747,6 +747,8 @@ import EuLawLean.Environment.INSPIRE
 import EuLawLean.Environment.INSPIRETests
 import EuLawLean.Environment.IndustrialEmissions
 import EuLawLean.Environment.IndustrialEmissionsTests
+import EuLawLean.Environment.InvasiveSpecies
+import EuLawLean.Environment.InvasiveSpeciesTests
 import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
 import EuLawLean.Transport.CoachBus
