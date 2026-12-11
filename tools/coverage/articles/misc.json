@@ -10482,6 +10482,47 @@
     ],
     "note": "Consolidated 02010L0063-20190626 (with Regulation 2019/1010). Delegated Directive 2024/1262 amends only Annexes III and IV, not modelled."
   },
+  "32010R0066": {
+    "version": "02010R0066-20171114",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "19",
+      "20"
+    ],
+    "partly": [
+      "3",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "14"
+    ],
+    "note": "Art. 9 partly: 9(3), (6), (7), (10) and (12) are not modelled; Art. 6 covers only paragraphs 5 to 7; Arts. 7, 8 and 14 only their dates; Art. 10 only paragraph 5; Annexes I, III and IV modelled in part."
+  },
   "32009R1099": {
     "version": "02009R1099-20260806",
     "articles": [
