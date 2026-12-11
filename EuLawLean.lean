@@ -745,6 +745,8 @@ import EuLawLean.Regional.NUTS
 import EuLawLean.Regional.NUTSTests
 import EuLawLean.Regional.Interreg
 import EuLawLean.Regional.InterregTests
+import EuLawLean.Regional.JustTransitionFund
+import EuLawLean.Regional.JustTransitionFundTests
 import EuLawLean.Regional.CPR2014
 import EuLawLean.Regional.CPR2014Tests
 import EuLawLean.Regional.CPR2021

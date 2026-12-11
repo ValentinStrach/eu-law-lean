@@ -1051,6 +1051,45 @@
     ],
     "note": "Original text used: the only consolidated version (02021R0818-20210528) has no English text on CELLAR"
   },
+  "32021R1056": {
+    "version": "02021R1056-20250920",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "7",
+      "14",
+      "15"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "6",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "note": "Consolidated version 02021R1056-20250920 (amendments 2024/795 and 2025/1914). Arts. 6, 8, 9, 10(1), 11 rely on Boolean inputs for qualitative conditions; Art. 5(1)/(2) leave an increase on 31 December 2024 uncovered."
+  },
   "32021R1058": {
     "version": "02021R1058-20250920",
     "articles": [
