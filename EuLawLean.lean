@@ -967,6 +967,8 @@ import EuLawLean.Transport.ShipPollution
 import EuLawLean.Transport.ShipPollutionTests
 import EuLawLean.Transport.TrainDrivers
 import EuLawLean.Transport.TrainDriversTests
+import EuLawLean.Transport.VehicleGeneralSafety
+import EuLawLean.Transport.VehicleGeneralSafetyTests
 import EuLawLean.Transport.WeightsDimensions
 import EuLawLean.Transport.WeightsDimensionsTests
 import EuLawLean.Social.PregnantWorkers
