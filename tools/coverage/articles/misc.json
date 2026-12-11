@@ -4717,6 +4717,49 @@
     ],
     "note": "Version 01998L0005-20130701; Art. 10 reuses the compensation measures of Directive 2005/36 (Social/ProfessionalQualifications); UK titles counted until 31 December 2020."
   },
+  "31998L0044": {
+    "version": "31998L0044",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "15",
+      "16",
+      "17"
+    ],
+    "partly": [
+      "14"
+    ],
+    "note": "Art. 14 with the Budapest Treaty terms as an input; Arts. 1, 7 and 18 not modelled."
+  },
   "32004R0805": {
     "version": "02004R0805-20250501",
     "articles": [

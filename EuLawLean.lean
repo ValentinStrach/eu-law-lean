@@ -314,6 +314,8 @@ import EuLawLean.Health.SPC
 import EuLawLean.Health.Tests
 import EuLawLean.Health.TobaccoProducts
 import EuLawLean.Health.TobaccoProductsTests
+import EuLawLean.IP.BiotechInventions
+import EuLawLean.IP.BiotechInventionsTests
 import EuLawLean.IP.Designs
 import EuLawLean.IP.DesignsTests
 import EuLawLean.Climate.Cap
