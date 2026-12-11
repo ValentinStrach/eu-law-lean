@@ -429,3 +429,5 @@ import EuLawLean.Digital.EPrivacy
 import EuLawLean.Digital.EPrivacyTests
 import EuLawLean.Consumer.UnfairCommercialPractices
 import EuLawLean.Consumer.UnfairCommercialPracticesTests
+import EuLawLean.Transport.PublicServiceContracts
+import EuLawLean.Transport.PublicServiceContractsTests
