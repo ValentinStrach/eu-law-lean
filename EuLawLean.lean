@@ -785,6 +785,8 @@ import EuLawLean.Transport.MaritimeServices
 import EuLawLean.Transport.MaritimeServicesTests
 import EuLawLean.Transport.PortServices
 import EuLawLean.Transport.PortServicesTests
+import EuLawLean.Transport.PortStateControl
+import EuLawLean.Transport.PortStateControlTests
 import EuLawLean.Social.Insolvency
 import EuLawLean.Social.InsolvencyTests
 import EuLawLean.Social.OccupationalSafety
