@@ -582,6 +582,8 @@ import EuLawLean.Climate.HeavyDutyCO2Tests
 import EuLawLean.Climate.LULUCF
 import EuLawLean.Climate.LULUCFTests
 import EuLawLean.Climate.MSR
+import EuLawLean.Climate.SocialClimateFund
+import EuLawLean.Climate.SocialClimateFundTests
 import EuLawLean.Climate.ETS2
 import EuLawLean.Climate.EffortSharing
 import EuLawLean.Climate.EffortSharingTests
