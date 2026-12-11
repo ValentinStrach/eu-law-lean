@@ -110,6 +110,8 @@ import EuLawLean.Environment.Natura2000
 import EuLawLean.Environment.Species
 import EuLawLean.Environment.Birds
 import EuLawLean.Environment.Tests
+import EuLawLean.Environment.UrbanWasteWater
+import EuLawLean.Environment.UrbanWasteWaterTests
 import EuLawLean.Institutions.AccessToDocuments
 import EuLawLean.Institutions.AccessToDocumentsTests
 import EuLawLean.Institutions.Comitology
