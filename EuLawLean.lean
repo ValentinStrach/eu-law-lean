@@ -375,3 +375,5 @@ import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
 import EuLawLean.Environment.EIA
 import EuLawLean.Environment.EIATests
+import EuLawLean.Finance.CrossBorderPayments
+import EuLawLean.Finance.CrossBorderPaymentsTests
