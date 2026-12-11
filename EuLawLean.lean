@@ -99,6 +99,8 @@ import EuLawLean.Fisheries.TACManagementTests
 import EuLawLean.Fisheries.TechnicalMeasures
 import EuLawLean.Fisheries.TechnicalMeasuresTests
 import EuLawLean.Fisheries.Control
+import EuLawLean.Fisheries.EMFAF
+import EuLawLean.Fisheries.EMFAFTests
 import EuLawLean.Fisheries.IUU
 import EuLawLean.Fisheries.IUUTests
 import EuLawLean.Fisheries.Tests
