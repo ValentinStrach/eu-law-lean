@@ -1340,13 +1340,13 @@
   }
  },
  "case_law": {
-  "distinct": 971,
+  "distinct": 972,
   "by_court": {
-   "Court of Justice": 955,
+   "Court of Justice": 956,
    "General Court": 14,
    "Civil Service Tribunal": 2
   },
-  "files": 518,
+  "files": 520,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -4643,6 +4643,10 @@
    "C-340/24": [
     "EuLawLean/InternalMarket/IMI.lean"
    ],
+   "C-345/24": [
+    "EuLawLean/Postal/ParcelDelivery.lean",
+    "EuLawLean/Postal/ParcelDeliveryTests.lean"
+   ],
    "C-359/24": [
     "EuLawLean/Environment/Floods.lean"
    ],
@@ -7086,6 +7090,12 @@
    "EuLawLean/Nuclear/FoodWater.lean": [
     "C-48/14"
    ],
+   "EuLawLean/Postal/ParcelDelivery.lean": [
+    "C-345/24"
+   ],
+   "EuLawLean/Postal/ParcelDeliveryTests.lean": [
+    "C-345/24"
+   ],
    "EuLawLean/Postal/PostalServices.lean": [
     "C-340/13"
    ],
@@ -9062,6 +9072,10 @@
    "C-311/24": [
     "EuLawLean/Competition/UnfairTradingPractices.lean",
     "EuLawLean/Competition/UnfairTradingPracticesTests.lean"
+   ],
+   "C-345/24": [
+    "EuLawLean/Postal/ParcelDelivery.lean",
+    "EuLawLean/Postal/ParcelDeliveryTests.lean"
    ],
    "C-575/24": [
     "EuLawLean/Digital/OpenData.lean",

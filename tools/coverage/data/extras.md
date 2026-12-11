@@ -237,9 +237,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**971 distinct cases** (955 Court of Justice, 14 General Court, 2 Civil Service Tribunal) are cited in 518 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 70 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**972 distinct cases** (956 Court of Justice, 14 General Court, 2 Civil Service Tribunal) are cited in 520 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 70 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (442):
+Cases cited in more than one file (443):
 
 | Case | Files |
 |---|---|
@@ -678,6 +678,7 @@ Cases cited in more than one file (442):
 | C-244/24 | `Migration/ETIAS.lean`, `Migration/SISReturn.lean`, `Migration/TemporaryProtection.lean` |
 | C-284/24 | `CriminalProcedure/VictimCompensation.lean`, `CriminalProcedure/VictimCompensationTests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
+| C-345/24 | `Postal/ParcelDelivery.lean`, `Postal/ParcelDeliveryTests.lean` |
 | C-575/24 | `Digital/OpenData.lean`, `Digital/OpenDataTests.lean` |
 | C-626/24 | `Food/OfficialControls.lean`, `Food/OfficialControlsTests.lean` |
 | C-634/24 | `Migration/ETIAS.lean`, `Migration/VisaList.lean`, `Migration/VisaListTests.lean` |
@@ -686,7 +687,7 @@ Cases cited in more than one file (442):
 | F-132/12 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 | T-502/16 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 
-<details><summary>Cases per file (518 files)</summary>
+<details><summary>Cases per file (520 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -1148,6 +1149,8 @@ Cases cited in more than one file (442):
 | `Migration/SchengenBordersTests.lean` | 1 |
 | `Migration/TemporaryProtectionTests.lean` | 1 |
 | `Nuclear/FoodWater.lean` | 1 |
+| `Postal/ParcelDelivery.lean` | 1 |
+| `Postal/ParcelDeliveryTests.lean` | 1 |
 | `Postal/PostalServices.lean` | 1 |
 | `Postal/PostalServicesTests.lean` | 1 |
 | `Procurement/CPV.lean` | 1 |
