@@ -1085,6 +1085,8 @@ import EuLawLean.Transport.PublicServiceContracts
 import EuLawLean.Transport.PublicServiceContractsTests
 import EuLawLean.CivilJustice.RomeI
 import EuLawLean.CivilJustice.RomeITests
+import EuLawLean.CivilJustice.ServiceOfDocuments
+import EuLawLean.CivilJustice.ServiceOfDocumentsTests
 import EuLawLean.CivilJustice.SmallClaims
 import EuLawLean.CivilJustice.SmallClaimsTests
 import EuLawLean.CivilJustice.Succession
