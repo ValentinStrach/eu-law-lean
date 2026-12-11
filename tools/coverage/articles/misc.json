@@ -7218,6 +7218,53 @@
     ],
     "note": "Annexes sampled; Art. 2(2) defines an EU fertilising product as CE marked, so the 'never an EU fertilising product' theorem is proved as never conforming, never CE-markable and never available (literal_reading_fails shows the gap). C-754/24 linked by CELLAR but its text could not be retrieved."
   },
+  "32019R1022": {
+    "version": "02019R1022-20190814",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "7",
+      "10",
+      "11",
+      "20",
+      "21"
+    ],
+    "partly": [
+      "6",
+      "9",
+      "12",
+      "15",
+      "17",
+      "18",
+      "19"
+    ],
+    "note": "Core effort regime, targets, safeguards and closure rules modelled; several readings of ambiguous text (most vulnerable stock by F/FMSY, 30 % cap against the first-year level, Art. 6(1) bound at the FMSY point value) are documented as assumptions."
+  },
   "32011L0036": {
     "version": "02011L0036-20240714",
     "articles": [
