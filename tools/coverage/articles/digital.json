@@ -102,6 +102,58 @@
     ],
     "note": "Arts. 2 and 7 reduced to Boolean inputs; review, implementation and final provisions not modelled"
   },
+  "32002L0058": {
+    "version": "02002L0058-20091219",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "15",
+      "15a",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "16",
+      "17",
+      "19",
+      "20"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "7",
+      "15",
+      "15a"
+    ],
+    "note": "Art. 1(3) and the definitions of Art. 2 used; Art. 7(1) only; Art. 15(1) with La Quadrature du Net, 15(1a) spent after Digital Rights Ireland, 15(1b) to (3) not modelled; Art. 15a(1) date only; Arts. 14, 14a, 18, 21 not modelled"
+  },
   "32004L0048": {
     "version": "02004L0048-20040430",
     "articles": [
