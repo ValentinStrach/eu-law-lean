@@ -283,6 +283,8 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `IranYemenLibyaTests.lean` | Committee periods, transfer thresholds, wind-down dates, the 2023/1529 transit ban |
 | `EuropeAsia.lean` | Belarus (765/2006, with its sectoral measures), Moldova (2023/888), Türkiye drilling (2019/1890 and 2025/487), North Korea (2017/1509) and Myanmar/Burma (401/2013) on a shared skeleton (derogations, notice and information periods, humanitarian exemption, circumvention standards, no-claims, listing and duration). Proved: an empty list freezes nothing whatever the ownership network; a wider no-claims clause bars more claims; North Korean linked transfers are aggregated against the EUR 15 000 and 5 000 thresholds; only decisions made before designation qualify under the DPRK regime |
 | `EuropeAsiaTests.lean` | Releases, deemed authorisations, DPRK linked transfers, Belarus dual-use goods, deposits, road haulage, services |
+| `Belarus2.lean` | Belarus 765/2006 complements: non-recognition of third-country judgments and ISDS awards connected with the measures, recovery of ISDS damages, the duty to raise objections, flight-plan rejection by the Network Manager, information exchange on authorisations and with partner countries. Proved: Member State judgments are never caught; a supplier alone is not covered, its owner is; the Union recovers on the same conditions as a Member State |
+| `Belarus2Tests.lean` | ISDS enforcement, recovery, flight plans, consultation on denials, maritime notices, partner-country exchanges |
 
 ### Social: equal treatment and pay transparency (`EuLawLean/Social/`)
 
