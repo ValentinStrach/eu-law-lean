@@ -209,6 +209,8 @@ import EuLawLean.Citizenship.EqualTreatment
 import EuLawLean.Citizenship.Expulsion
 import EuLawLean.Citizenship.Tests
 import EuLawLean.Food.GeneralFoodLaw
+import EuLawLean.Food.HygieneAnimalOrigin
+import EuLawLean.Food.HygieneAnimalOriginTests
 import EuLawLean.Food.FoodInformation
 import EuLawLean.Food.FoodSupplements
 import EuLawLean.Food.FoodSupplementsTests
