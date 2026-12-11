@@ -487,6 +487,8 @@ import EuLawLean.Company.Restructuring
 import EuLawLean.Company.RestructuringTests
 import EuLawLean.Company.ShareholderRights
 import EuLawLean.Company.ShareholderRightsTests
+import EuLawLean.Company.SocietasEuropaea
+import EuLawLean.Company.SocietasEuropaeaTests
 import EuLawLean.Company.TakeoverBids
 import EuLawLean.Company.TakeoverBidsTests
 import EuLawLean.Copyright.InfoSoc
