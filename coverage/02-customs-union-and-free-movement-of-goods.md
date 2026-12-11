@@ -178,7 +178,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31997R0515](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0515) | Reg 515/97 | C | on mutual assistance between the administrative authorities of the Member States and cooperation between... | 02 | 58/21 |  | to do |
-| [32010L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0024) | Dir 2010/24 | C | concerning mutual assistance for the recovery of claims relating to taxes, duties and other measures | 02 | 15/23 |  | to do |
+| [32010L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0024) | Dir 2010/24 | C | concerning mutual assistance for the recovery of claims relating to taxes, duties and other measures | 02 | 15/23 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/174)) |
 
 ## 02.60 Proceedings and penalties
 
