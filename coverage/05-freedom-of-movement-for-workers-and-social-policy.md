@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 9 formalised, 2 partial (a few articles), 104 to do (formalised in Lean: 9.6 %). Articles: 77 of 537 covered (14.3 %), 31 partly, in the 11 of 11 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 10 formalised, 2 partial (a few articles), 103 to do (formalised in Lean: 10.4 %). Articles: 87 of 551 covered (15.8 %), 31 partly, in the 12 of 12 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 88 to do.
+96 acts, 87 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -81,7 +81,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32000L0054](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0054) | Dir 2000/54 | EP+C | on the protection of workers from risks related to exposure to biological agents at work (seventh... | 05 | 8/6 |  | to do |
 | [32000L0078](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0078) | Dir 2000/78 | C | establishing a general framework for equal treatment in employment and occupation | 05 | 28/407 | 8/21 | core provisions: scope, direct and indirect discrimination, harassment, Arts. 4(1), 4(2) (Egenberger), 5 (HK Danmark), 6(1) (Mangold, Age Concern), burden of proof, victimisation |
 | [32000L0079](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0079) | Dir 2000/79 | C | concerning the European Agreement on the Organisation of Working Time of Mobile Workers in Civil Aviation... | 05, 11 | 2/6 |  | to do |
-| [32001L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0023) | Dir 2001/23 | C | on the approximation of the laws of the Member States relating to the safeguarding of employees' rights in... | 05 | 19/125 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/10)) |
+| [32001L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0023) | Dir 2001/23 | C | on the approximation of the laws of the Member States relating to the safeguarding of employees' rights in... | 05 | 19/125 | 10/14 | core provisions: Transfer of Undertakings Directive as amended by 2015/1794: scope (identity of the economic entity, public administrations, seagoing vessels), employees and Art. 2(2) exclusions, automatic transfer and optional joint liability, failure to notify, collective agreements with the one-year floor, supplementary pensions, dismissal and the ETO exception, termination for substantial change, insolvency and serious crisis (Art. 5(1) to (3)), representation, information and consultation with the Art. 7(3), (5) options and the Art. 7(6) fallback, dates; not Art. 5(4) misuse, Arts. 8, 9, 11 |
 | [32001L0086](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0086) | Dir 2001/86 | C | supplementing the Statute for a European company with regard to the involvement of employees | 05, 06, 10, 17 | 6/8 |  | to do |
 | [32002L0014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0014) | Dir 2002/14 | EP+C | establishing a general framework for informing and consulting employees in the European Community - Joint... | 05 | 13/39 |  | to do |
 | [32002L0015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015) | Dir 2002/15 | EP+C | on the organisation of the working time of persons performing mobile road transport activities | 05, 07 | 16/20 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/10)) |

@@ -140,6 +140,8 @@ import EuLawLean.Social.SelfEmployedEquality
 import EuLawLean.Social.SelfEmployedEqualityTests
 import EuLawLean.Social.PensionPortability
 import EuLawLean.Social.PensionPortabilityTests
+import EuLawLean.Social.TransferOfUndertakings
+import EuLawLean.Social.TransferOfUndertakingsTests
 import EuLawLean.Trade.Dumping
 import EuLawLean.Trade.Measures
 import EuLawLean.Trade.Timeline
