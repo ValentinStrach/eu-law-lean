@@ -116,6 +116,8 @@ import EuLawLean.InternalMarket.Standardisation
 import EuLawLean.InternalMarket.StandardisationTests
 import EuLawLean.InternalMarket.TechnicalRegulations
 import EuLawLean.InternalMarket.TechnicalRegulationsTests
+import EuLawLean.InternalMarket.VehicleTypeApproval
+import EuLawLean.InternalMarket.VehicleTypeApprovalTests
 import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
 import EuLawLean.Institutions.PowerIndices
