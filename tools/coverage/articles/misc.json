@@ -11526,6 +11526,34 @@
     ],
     "note": "Competence check reuses the EPPO start date and participating Member States of Budget/EPPO; Arts. 4, 8 and 21a rest largely on Boolean inputs."
   },
+  "32018R1807": {
+    "version": "32018R1807",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "9"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "note": "Original text, never amended (the Data Act 2023/2854 does not amend it). Public security, proportionality, abuse of rights and urgency are Boolean inputs; Art. 7(4) sets no fixed reply period."
+  },
   "32014L0053": {
     "version": "02014L0053-20260530",
     "articles": [

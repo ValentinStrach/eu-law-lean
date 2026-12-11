@@ -267,6 +267,8 @@ import EuLawLean.Institutions.Tests
 import EuLawLean.Digital.NIS2
 import EuLawLean.Digital.DORA
 import EuLawLean.Digital.NIS2DORATests
+import EuLawLean.Digital.NonPersonalData
+import EuLawLean.Digital.NonPersonalDataTests
 import EuLawLean.Digital.OpenData
 import EuLawLean.Digital.OpenDataTests
 import EuLawLean.Digital.OpenInternet
