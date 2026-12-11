@@ -1803,6 +1803,34 @@
     ],
     "note": "Only the alert notification deadlines and notification types."
   },
+  "32020R2092": {
+    "version": "02020R2092-20201222",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "9",
+      "10"
+    ],
+    "partly": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "note": "Art. 4 (sufficiently direct link) and Art. 5(3) (proportionality) rest on Boolean judgements; Art. 5(4)-(5), Art. 6(2)-(4) and (8), Art. 7(1) and the procedure by analogy are not modelled; Arts. 1 and 8 not modelled."
+  },
   "32021R2115": {
     "version": "02021R2115-20260818",
     "articles": [
