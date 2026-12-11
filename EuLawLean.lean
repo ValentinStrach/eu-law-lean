@@ -85,6 +85,8 @@ import EuLawLean.Consumer.Dir2019_770
 import EuLawLean.Consumer.GuaranteeTests
 import EuLawLean.Consumer.MortgageCredit
 import EuLawLean.Consumer.MortgageCreditTests
+import EuLawLean.Consumer.PackageTravel
+import EuLawLean.Consumer.PackageTravelTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Institutions.Voting
