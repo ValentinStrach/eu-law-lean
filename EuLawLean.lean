@@ -181,6 +181,8 @@ import EuLawLean.Environment.Nitrates
 import EuLawLean.Environment.NitratesTests
 import EuLawLean.Environment.Noise
 import EuLawLean.Environment.NoiseTests
+import EuLawLean.Environment.Pesticides
+import EuLawLean.Environment.PesticidesTests
 import EuLawLean.Environment.PublicParticipation
 import EuLawLean.Environment.PublicParticipationTests
 import EuLawLean.Environment.Seveso
