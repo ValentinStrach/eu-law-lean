@@ -689,6 +689,8 @@ import EuLawLean.Programmes.Erasmus
 import EuLawLean.Programmes.ErasmusTests
 import EuLawLean.Programmes.EuroHPC
 import EuLawLean.Programmes.EuroHPCTests
+import EuLawLean.Programmes.FEAD
+import EuLawLean.Programmes.FEADTests
 import EuLawLean.Programmes.HorizonEurope
 import EuLawLean.Programmes.HorizonEuropeTests
 import EuLawLean.Programmes.HumanitarianAid
