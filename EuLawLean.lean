@@ -136,6 +136,8 @@ import EuLawLean.Competition.Fines
 import EuLawLean.Competition.AntitrustTests
 import EuLawLean.Banking.Waterfall
 import EuLawLean.Banking.Resolution
+import EuLawLean.Banking.SSM
+import EuLawLean.Banking.SSMTests
 import EuLawLean.Banking.Funding
 import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
