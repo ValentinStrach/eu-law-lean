@@ -1828,6 +1828,46 @@
     "partly": [],
     "note": "Arts. 1(2), 1(4), 2(2), 2(4), 2(6), 2(8) and 4(1) only described; calendar-day counting under Reg 1182/71 is a transposition parameter."
   },
+  "31992L0013": {
+    "version": "01992L0013-20140417",
+    "articles": [
+      "1",
+      "2",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "2e",
+      "2f",
+      "3a",
+      "3b",
+      "8",
+      "12",
+      "12a",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "2e",
+      "2f",
+      "3a",
+      "8",
+      "12a",
+      "13",
+      "14"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3b",
+      "12"
+    ],
+    "note": "Arts. 1(2), 2(2), 2(8) only described; coverage by 2014/25 and 2014/23 is an input; counting under Reg 1182/71 is a transposition parameter."
+  },
   "32014L0023": {
     "version": "02014L0023-20260101",
     "articles": [

@@ -515,3 +515,5 @@ import EuLawLean.Procurement.Concessions
 import EuLawLean.Procurement.ConcessionsTests
 import EuLawLean.Procurement.Utilities
 import EuLawLean.Procurement.UtilitiesTests
+import EuLawLean.Procurement.UtilitiesRemedies
+import EuLawLean.Procurement.UtilitiesRemediesTests
