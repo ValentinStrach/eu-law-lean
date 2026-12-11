@@ -710,61 +710,6 @@
     ],
     "note": "Capacity rules (Arts. 7b, 36, 38 to 54, Annex VII) deleted by Regulation 2026/1184 for timetables from 14 December 2030; modelled for earlier timetables."
   },
-  "32014L0045": {
-    "version": "02014L0045-20230520",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20",
-      "21",
-      "22",
-      "23",
-      "24",
-      "25",
-      "26"
-    ],
-    "covered": [
-      "2",
-      "5",
-      "7",
-      "8",
-      "9",
-      "10",
-      "18",
-      "19",
-      "20",
-      "22",
-      "23",
-      "24",
-      "25"
-    ],
-    "partly": [
-      "3",
-      "4",
-      "6",
-      "11",
-      "13",
-      "15"
-    ],
-    "note": "Annex I deficiency table not modelled; L-category intervals are national (Art. 5(2))."
-  },
   "32009R1073": {
     "version": "02009R1073-20130701",
     "articles": [
@@ -1004,5 +949,60 @@
       "12a"
     ],
     "note": "Consolidated version 02005L0035-20250105 includes Directive 2024/3101 (in force 5 January 2025, transposition by 6 July 2027), which deleted Arts. 5, 5a, 5b, 8a to 8c, 11, 12, 14 and 15; the Art. 4(1) exceptions are modelled with Marpol conditions as findings"
+  },
+  "32014L0045": {
+    "version": "02014L0045-20230520",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "2",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "18",
+      "19",
+      "20",
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "6",
+      "11",
+      "13",
+      "15"
+    ],
+    "note": "Annex I deficiency table not modelled; L-category intervals are national (Art. 5(2))."
   }
 }

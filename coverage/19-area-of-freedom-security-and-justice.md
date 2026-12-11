@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 9 formalised, 28 partial (a few articles), 83 to do (formalised in Lean: 30.8 %). Articles: 382 of 1,381 covered (27.7 %), 349 partly, in the 37 of 37 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 9 formalised, 29 partial (a few articles), 82 to do (formalised in Lean: 31.7 %). Articles: 386 of 1,414 covered (27.3 %), 364 partly, in the 38 of 38 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -18,7 +18,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.10 Free movement of persons
 
-54 acts, 42 to do.
+54 acts, 41 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -58,7 +58,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0817](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0817) | Reg 2019/817 | EP+C | on establishing a framework for interoperability between EU information systems in the field of borders... | 19 | 29/2 |  | to do |
 | [32019R0818](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0818) | Reg 2019/818 | EP+C | on establishing a framework for interoperability between EU information systems in the field of police and... | 19 | 23/1 |  | to do |
 | [32019R1240](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1240) | Reg 2019/1240 | EP+C | on the creation of a European network of immigration liaison officers (recast) | 19 | 2/0 |  | to do |
-| [32021L1883](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021L1883) | Dir 2021/1883 | EP+C | on the conditions of entry and residence of third-country nationals for the purpose of highly qualified... | 19 | 7/1 |  | to do; claimed by @sekolak ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/266)) |
+| [32021L1883](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021L1883) | Dir 2021/1883 | EP+C | on the conditions of entry and residence of third-country nationals for the purpose of highly qualified... | 19 | 7/1 | 4/33, 15 partly | partial: EU Blue Card Directive (never amended): exclusions (Art. 3(2)), admission criteria with the six-month contract, the salary threshold of 1.0 to 1.6 times the average and the lower threshold of at least 80 % for shortage occupations and recent graduates, kept on renewal (Art. 5), mandatory and optional grounds for rejection with the labour market test (Art. 7), withdrawal and non-renewal with the 12-month tolerance and the 3 or 6 months of unemployment, job search of 3 or 6 months (Art. 8), validity of at least 24 months or contract plus three months capped by the travel document (Art. 9(2)) and the one-month reply on protection remarks (Arts. 9(5), 23(5)), decision within 90 days or 30 days for recognised employers with suspension, renewal deadline of at most 90 days and stay during renewal (Art. 11), 30-day suspension of a change of employer in the first 12 months (Art. 15(2), (3)), family members (Art. 17(2), (4), (6), (7)), EU long-term residence with cumulated residence and absences (Art. 18(2) to (4)), business stays of 90 days in any 180-day period reusing the Schengen window rule (Art. 20), long-term mobility after 12 or 6 months with the one-month application, 30-day work start and 30-day decision extendable by 30 (Art. 21), family mobility (Art. 22), safeguards (Art. 23(1), (2)), dates (Arts. 25 to 27, 30 to 32); not modelled: definitions, Annex I occupations, recognition procedures (Art. 13), fees, sanctions, equal treatment, permit format, information and contact points (Arts. 2, 10, 12 to 14, 16, 19, 24, 28, 29). |
 | [32021R1147](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1147) | Reg 2021/1147 | EP+C | establishing the Asylum, Migration and Integration Fund | 19 | 11/0 |  | to do |
 | [32021R1148](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1148) | Reg 2021/1148 | EP+C | establishing, as part of the Integrated Border Management Fund, the Instrument for Financial Support for... | 19 | 19/1 |  | to do |
 | [32021R2303](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2303) | Reg 2021/2303 | EP+C | on the European Union Agency for Asylum and repealing Regulation (EU) No 439/2010 | 19 | 12/3 |  | to do |

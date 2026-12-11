@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 3 formalised, 2 partial (a few articles), 287 to do (formalised in Lean: 1.7 %). Articles: 23 of 140 covered (16.4 %), 24 partly, in the 5 of 5 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 3 formalised, 3 partial (a few articles), 286 to do (formalised in Lean: 2.1 %). Articles: 34 of 183 covered (18.6 %), 44 partly, in the 6 of 6 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -161,7 +161,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 11.60 Commercial policy
 
-159 acts, 154 to do.
+159 acts, 153 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -294,7 +294,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32012R0560](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0560) | Reg 560/2012 | C | terminating the partial interim review concerning the anti-dumping measures on imports of certain... | 11 | 0/0 |  | to do |
 | [32012R0627](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0627) | Reg 627/2012 | C | terminating the partial interim review and the expiry review concerning the anti-dumping measures... | 11 | 1/0 |  | to do |
 | [32012R0649](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0649) | Reg 649/2012 | EP+C | concerning the export and import of hazardous chemicals (recast) | 11, 15 | 8/9 |  | to do |
-| [32012R0978](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0978) | Reg 978/2012 | EP+C | applying a scheme of generalised tariff preferences and repealing Council Regulation (EC) No 732/2008 | 11 | 34/10 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/259)) |
+| [32012R0978](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0978) | Reg 978/2012 | EP+C | applying a scheme of generalised tariff preferences and repealing Council Regulation (EC) No 732/2008 | 11 | 34/10 | 11/43, 20 partly | partial: Generalised scheme of tariff preferences, consolidated with the prolongation by Regulation 2023/2663 and Annex VII as amended by 2025/1951: arrangements and dates of application, scheme expiring on 31 December 2027 except EBA (Arts. 1, 43); eligibility for the general arrangement with the World Bank three-year rule, LDC exemption, better market access and the Art. 4(3) transition, removal dates (Arts. 4, 5(2)); tariff reductions for non-sensitive and sensitive products, textiles, 732/2008 rates, specific, mixed, minimum and maximum duties, with the Art. 34 suspension and rounding (Arts. 7, 34), reusing the Common Customs Tariff duty model; graduation of GSP sections with the Annex VI thresholds and review dates (Art. 8); GSP+ vulnerability (seven largest sections over 75 %, import share under 9 %), conditions on conventions, reservations and undertakings, grant and removal grounds, duty suspension and the CN 1704 10 90 cap (Arts. 9, 10, 12, Annex VII); EBA coverage, sugar licences and removal transition (Arts. 17, 18); temporary withdrawal grounds and time limits (Arts. 15, 19, 21); safeguard time limits and the Art. 29 textile and agricultural triggers (Arts. 23 to 29, 32); the applicable duty for a claim (Art. 33). Not modelled: Annex lists of countries and products (inputs), delegated and implementing act procedures (Arts. 3, 6, 11, 16, 20, 36 to 39 except the objection period), the substantive conditions of Arts. 21 and 22 (fraud, serious difficulties), monitoring and reports beyond their dates (Arts. 13, 14, 40), agricultural safeguards of Arts. 30 and 31, confidentiality (Art. 38). |
 | [32013R0260](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0260) | Reg 260/2013 | C | extending the definitive anti-dumping duty imposed by Regulation (EC) No 1458/2007 on imports of... | 11 | 0/3 |  | to do |
 | [32013R0285](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0285) | Reg 285/2013 | C | terminating the partial reopening of anti-dumping investigation concerning imports of ethanolamines... | 11 | 0/0 |  | to do |
 | [32013R0311](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0311) | Reg 311/2013 | C | extending the definitive anti-dumping duty imposed by Implementing Regulation (EU) No 467/2010 on imports... | 11 | 2/1 |  | to do |
