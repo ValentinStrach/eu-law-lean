@@ -14682,6 +14682,44 @@
     ],
     "note": "Annexes I and II hygiene requirements and Annex III not modelled; guides and HACCP documentation as Boolean inputs"
   },
+  "32005R0378": {
+    "version": "02005R0378-20260205",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "9",
+      "10",
+      "14"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "6",
+      "7",
+      "8",
+      "11",
+      "12",
+      "13"
+    ],
+    "note": "Annex I requirements, Art. 7(2) appointment criteria and Art. 8(c) timeliness as inputs; Annex IV gaps (new use without Art. 3(4)(a), only Art. 5(4) applying) left without a rate."
+  },
   "32023R2405": {
     "version": "02023R2405-20231031",
     "articles": [
