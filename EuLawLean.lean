@@ -465,6 +465,8 @@ import EuLawLean.Energy.OilAndMethane
 import EuLawLean.Energy.OilAndMethaneTests
 import EuLawLean.Economy.Misc
 import EuLawLean.Economy.MiscTests
+import EuLawLean.Energy.ACER
+import EuLawLean.Energy.ACERTests
 import EuLawLean.Economy.FiscalRules
 import EuLawLean.Economy.FiscalRulesTests
 import EuLawLean.Economy.EuroSurveillance
