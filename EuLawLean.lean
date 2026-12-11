@@ -819,6 +819,8 @@ import EuLawLean.Social.Insolvency
 import EuLawLean.Social.InsolvencyTests
 import EuLawLean.Social.OccupationalSafety
 import EuLawLean.Social.OccupationalSafetyTests
+import EuLawLean.Social.PPEUse
+import EuLawLean.Social.PPEUseTests
 import EuLawLean.Finance.InterchangeFees
 import EuLawLean.Finance.InterchangeFeesTests
 import EuLawLean.Finance.InvestorCompensation
