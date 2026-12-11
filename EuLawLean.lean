@@ -351,3 +351,5 @@ import EuLawLean.Security.SAFE
 import EuLawLean.Security.SecurityTests
 import EuLawLean.Sanctions.IranYemenLibya
 import EuLawLean.Sanctions.IranYemenLibyaTests
+import EuLawLean.Sanctions.EuropeAsia
+import EuLawLean.Sanctions.EuropeAsiaTests
