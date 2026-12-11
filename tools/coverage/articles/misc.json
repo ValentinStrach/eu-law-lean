@@ -15038,6 +15038,45 @@
     ],
     "note": "Start-of-operations dates set by Art. 72 implementing acts are parameters. Overlap of Art. 30(1)(a) and Art. 33(1)(a) resolved by Art. 28(3); verification gaps return no colour."
   },
+  "32019R0880": {
+    "version": "32019R0880",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "9",
+      "14",
+      "15",
+      "16"
+    ],
+    "partly": [
+      "6",
+      "8",
+      "10",
+      "11"
+    ],
+    "note": "Arts. 7, 12 and 13 not modelled. The operational date of the electronic system (Art. 16(2)(b)) is a parameter capped at 28 June 2025."
+  },
   "32016R1012": {
     "version": "32016R1012",
     "articles": [
