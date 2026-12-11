@@ -329,3 +329,5 @@ import EuLawLean.Finance.Markets
 import EuLawLean.Finance.MarketsTests
 import EuLawLean.Economy.Euro
 import EuLawLean.Economy.EuroTests
+import EuLawLean.Sanctions.Terrorism
+import EuLawLean.Sanctions.TerrorismTests

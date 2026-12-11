@@ -256,13 +256,15 @@ The targeted revision proposal COM(2025) 1023 (e.g. 30 instead of 15 days for vi
 | `ForeignSubsidies.lean` | Foreign Subsidies Regulation 2022/2560 with Implementing Regulation 2023/1441 and the 2026 Guidelines: foreign subsidy, de minimis presumptions over rolling three-year periods (EUR 4 million; EUR 200 000 per third country), categories most likely to distort, decisions, fines and periodic penalties, notifiable concentrations (EUR 500 million and 50 million), call-in, standstill and working-day time limits, public procurement thresholds (EUR 250 million), declarations, review periods and award, limitation. Proved: the acquirer's turnover is irrelevant to notifiability; a concentration review never exceeds 150 working days; a lot worth exactly EUR 250 million falls on different sides of Arts. 28(1) and 28(2) |
 | `ForeignSubsidiesTests.lean` | Per-country de minimis, rolling windows, an unlimited-guarantee case shaped like e&/PPF, acquisition and joint venture thresholds, 2026-2027 deadlines with Commission holidays, tenders with lots, fines and limitation |
 
-### Sanctions: asset freeze (`EuLawLean/Sanctions/`)
+### Sanctions (`EuLawLean/Sanctions/`)
 
 | File | What it models |
 |---|---|
 | `Ownership.lean` | Regulation 269/2014 Art. 1(i), (j) and Art. 2: an ownership network with aggregation of listed holdings, indirect chains and control indicators (rebuttable), freezing and the ban on making funds available. Proved: more holdings or listings never unfreeze anyone, an entity owned 50 % or more by listed persons together is frozen, the aggregated test catches everything the single-owner test does |
 | `AssetFreeze.lean` | Regulation 269/2014 as amended to 16 November 2026: listing criteria (Art. 3), duration to 22 September 2029 (Decision 2026/2161) and yearly review, derogations and exemptions (Arts. 2a, 4 to 7), reporting deadlines, circumvention (Art. 9), liability and scope |
 | `Tests.lean` | Stylised corporate structures with placeholder listed persons and invented companies, derogation requests and deadlines |
+| `Terrorism.lean` | Counter-terrorism regimes on one shared skeleton: the EU terrorist list 2580/2001 as rewritten in 2026 (with its spent list acts 2016/1127 and 2023/2765), the UN ISIL/Al-Qaida list 881/2002 (Sanctions Committee time limits, Kadi review), the autonomous ISIL/Al-Qaeda regime 2016/1686, Hamas and Palestinian Islamic Jihad 2024/386 and the UN Taliban list 753/2011. Proved: Annex Ia of 881/2002 is frozen but outside the making-available ban; an objection within 3 working days blocks a release; under Kadi II one substantiated reason suffices; the 2580 humanitarian exemption ends on 22 February 2027 |
+| `TerrorismTests.lean` | Freeze cases, Committee timing, the humanitarian sunset, deemed grants, listing and Kadi cases |
 
 ### Social: equal treatment and pay transparency (`EuLawLean/Social/`)
 
