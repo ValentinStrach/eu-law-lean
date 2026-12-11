@@ -401,3 +401,5 @@ import EuLawLean.Social.YoungWorkers
 import EuLawLean.Social.YoungWorkersTests
 import EuLawLean.Social.WorkingConditions
 import EuLawLean.Social.WorkingConditionsTests
+import EuLawLean.Social.FixedTermWork
+import EuLawLean.Social.FixedTermWorkTests
