@@ -1756,6 +1756,54 @@
     ],
     "note": "Qualitative criteria (Annex I, seriousness, unacceptable threat) are Boolean inputs; the 5 % cap of Art. 6(3) is proved."
   },
+  "32009R0595": {
+    "version": "02009R0595-20200901",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "5c",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "2",
+      "8",
+      "10",
+      "14",
+      "17",
+      "18"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "5c",
+      "7",
+      "9",
+      "11",
+      "12",
+      "13a"
+    ],
+    "note": "Consolidated version 02009R0595-20200901 (last amendment Regulation 2019/1242); no later amending act on CELLAR. Repealed by Regulation 2024/1257 from 1 July 2031 (dates reused from Transport/Euro7). Annex I checked against the XHTML. Art. 6 deleted by Regulation 2018/858 but still cited in Arts. 8(3) and 14. Implementing-measure conditions and qualitative duties as Boolean inputs, hence partial."
+  },
   "32009L0021": {
     "version": "02009L0021-20250105",
     "articles": [
