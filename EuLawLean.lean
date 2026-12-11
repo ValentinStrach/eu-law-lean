@@ -637,6 +637,8 @@ import EuLawLean.Digital.SingleDigitalGateway
 import EuLawLean.Digital.SingleDigitalGatewayTests
 import EuLawLean.Digital.TerroristContent
 import EuLawLean.Digital.TerroristContentTests
+import EuLawLean.Digital.WebAccessibility
+import EuLawLean.Digital.WebAccessibilityTests
 import EuLawLean.Copyright.CollectiveManagement
 import EuLawLean.Copyright.CollectiveManagementTests
 import EuLawLean.Copyright.Databases
