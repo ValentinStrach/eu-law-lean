@@ -683,6 +683,8 @@ import EuLawLean.CriminalProcedure.ChildSuspects
 import EuLawLean.CriminalProcedure.ChildSuspectsTests
 import EuLawLean.CriminalProcedure.Confiscation
 import EuLawLean.CriminalProcedure.ConfiscationTests
+import EuLawLean.CriminalProcedure.ECRISTCN
+import EuLawLean.CriminalProcedure.ECRISTCNTests
 import EuLawLean.CriminalProcedure.Facilitation
 import EuLawLean.CriminalProcedure.FacilitationTests
 import EuLawLean.CriminalProcedure.InformationSystemsAttacks
