@@ -226,6 +226,8 @@ import EuLawLean.Social.SupplementaryPensionsTests
 import EuLawLean.Social.Tachographs
 import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
+import EuLawLean.InternalMarket.ATEX
+import EuLawLean.InternalMarket.ATEXTests
 import EuLawLean.InternalMarket.Accreditation
 import EuLawLean.InternalMarket.AccreditationTests
 import EuLawLean.InternalMarket.ConstructionProducts
