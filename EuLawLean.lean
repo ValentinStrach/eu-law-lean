@@ -741,6 +741,8 @@ import EuLawLean.CriminalProcedure.Confiscation
 import EuLawLean.CriminalProcedure.ConfiscationTests
 import EuLawLean.CriminalProcedure.ECRISTCN
 import EuLawLean.CriminalProcedure.ECRISTCNTests
+import EuLawLean.CriminalProcedure.EEvidence
+import EuLawLean.CriminalProcedure.EEvidenceTests
 import EuLawLean.CriminalProcedure.Facilitation
 import EuLawLean.CriminalProcedure.FacilitationTests
 import EuLawLean.CriminalProcedure.InformationSystemsAttacks
