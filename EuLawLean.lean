@@ -399,6 +399,8 @@ import EuLawLean.Finance.MiCA
 import EuLawLean.Finance.MiCATests
 import EuLawLean.Finance.MiFID
 import EuLawLean.Finance.MiFIDTests
+import EuLawLean.Finance.PaymentServices
+import EuLawLean.Finance.PaymentServicesTests
 import EuLawLean.Finance.SolvencyII
 import EuLawLean.Finance.SolvencyIITests
 import EuLawLean.Finance.SustainableFinance
