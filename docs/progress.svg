@@ -47,8 +47,8 @@
 <text x="494" y="528" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#6e7781">51 of 1,976</text>
 <text x="32" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">Dangling-reference candidates reviewed</text>
 <rect x="332" y="544" width="150" height="10" rx="5" fill="#eef1f4"/>
-<rect x="332" y="544" width="10.19" height="10" rx="5" fill="#2457c5"/>
-<text x="494" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#6e7781">33 of 486</text>
+<rect x="332" y="544" width="3.70" height="10" rx="5" fill="#2457c5"/>
+<text x="494" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#6e7781">33 of 1,337</text>
 <text x="32" y="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#6e7781">Also: 787 CJEU judgments cited; 9 stale references confirmed by hand.</text>
 <text x="32" y="624" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">Next milestone: <tspan font-weight="700">600</tspan> acts started, 86 to go</text>
 <rect x="32" y="640" width="200" height="8" rx="4" fill="#eef1f4"/>

@@ -1609,17 +1609,17 @@ Bulk run over all EU legislation in force (`tools/crossref/all.py`, 2026-12-10; 
 | Stage | Count |
 |---|---:|
 | Acts scanned (sector 3, types R, L, D, flagged in force) | 35 106 |
-| Dangling references | 27 820 |
-| Covered by correspondence clauses | 11 415 |
-| Not covered (checker output) | 13 713 |
-| Candidates after automatic triage | 9 165 |
-| Candidates located in the citing act's text | 1 050 (from 533 citing acts) |
-| Operative candidates (in `Data/All.lean`, statuses checked by Lean) | 486 |
-| Operative candidates reviewed by hand | 33 of 486 (6.8 %) |
+| Dangling references | 27 821 |
+| Covered by correspondence clauses | 12 014 |
+| Not covered (checker output) | 12 955 |
+| Candidates after automatic triage | 9 362 |
+| Candidates located in the citing act's text | 3 466 (from 1796 citing acts) |
+| Operative candidates (in `Data/All.lean`, statuses checked by Lean) | 1337 |
+| Operative candidates reviewed by hand | 33 of 1337 (2.5 %) |
 | Review outcome: class A / B / C | 9 / 14 / 10 |
 | **Hand-verified findings** (class A) | **9** |
 
-Review status: 33 of 486 operative candidates reviewed; 8 115 of the 9 165 candidates after triage were not located in their citing act (text not read). Only the hand-verified findings may be stated as errors.
+Review status: 33 of 1337 operative candidates reviewed; 5 896 of the 9 362 candidates after triage were not located in their citing act (text not read). Only the hand-verified findings may be stated as errors.
 
 ## Methodology
 

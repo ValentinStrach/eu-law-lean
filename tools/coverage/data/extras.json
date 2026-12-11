@@ -7421,23 +7421,23 @@
   "all": {
    "date": "2026-12-10",
    "acts_scanned": 35106,
-   "dangling": 27820,
-   "covered_by_clauses": 11415,
-   "not_covered": 13713,
-   "candidates_after_triage": 9165,
-   "candidate_citing_acts": 5095,
-   "located": 1050,
-   "located_citing_acts": 533,
-   "operative_candidates": 486,
-   "operative_in_lean": 486,
-   "operative_in_tsv": 486,
+   "dangling": 27821,
+   "covered_by_clauses": 12014,
+   "not_covered": 12955,
+   "candidates_after_triage": 9362,
+   "candidate_citing_acts": 5125,
+   "located": 3466,
+   "located_citing_acts": 1796,
+   "operative_candidates": 1337,
+   "operative_in_lean": 1337,
+   "operative_in_tsv": 1337,
    "operative_status": {
-    "replacedWithoutClause": 400,
-    "noSuccessor": 86
+    "replacedWithoutClause": 1041,
+    "noSuccessor": 296
    },
-   "lean_citations": 636,
-   "lean_acts": 1108,
-   "lean_clauses": 66,
+   "lean_citations": 1487,
+   "lean_acts": 2189,
+   "lean_clauses": 80,
    "reviewed": 33,
    "review_classes": {
     "A": 9,
@@ -7445,8 +7445,8 @@
     "C": 10
    },
    "hand_verified": 9,
-   "repealer_texts_scanned": 1115,
-   "repealer_texts_not_fetched": 1136
+   "repealer_texts_scanned": 2226,
+   "repealer_texts_not_fetched": 0
   }
  },
  "warnings": []

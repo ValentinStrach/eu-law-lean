@@ -1,0 +1,266 @@
+{
+  "_comment": "Reviewed correspondence clauses that the clause pattern of fetch.py misses (other wording) or that sit in repealing acts not fetched under the cap of all.py. all.py adds them to the clauses it finds. Each entry was read in the text of the repealing act. Source of the list: the recheck by mischasigtermans (checkablelaw/vlrs, runs/eu, CC0), issue #185; left out, as weaker or not carrying the reference: Art. 4 of Directive 2004/41/EC ('as the context demands'), Art. 13 of Regulation 182/2011 (comitology, see HORIZONTAL in all.py) and Art. 36 of Directive 96/23/EC for Directive 71/118/EEC.",
+  "clauses": [
+    {
+      "act": "31986R3094",
+      "article": "Art. 16",
+      "covers": [
+        "31983R0171"
+      ],
+      "text": "References to the Regulation repealed under paragraph 1 shall be construed as references to this Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R3094"
+    },
+    {
+      "act": "31992R2913",
+      "article": "Art. 251(2)",
+      "covers": [
+        "31990R1715"
+      ],
+      "text": "In all Community acts where reference is made to the Regulations or Directives referred to in paragraph 1, that reference shall be deemed to refer to this Code.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R2913"
+    },
+    {
+      "act": "31994R0519",
+      "article": "Art. 23",
+      "covers": [
+        "31982R1766"
+      ],
+      "text": "References to the repealed Regulations shall be understood as referring to this Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R0519"
+    },
+    {
+      "act": "31994R0519",
+      "article": "Art. 23",
+      "covers": [
+        "31983R3420"
+      ],
+      "text": "References to the repealed Regulations shall be understood as referring to this Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R0519"
+    },
+    {
+      "act": "31995R3072",
+      "article": "Art. 25",
+      "covers": [
+        "31976R1418"
+      ],
+      "text": "References made to the Regulation repealed by paragraph 1 shall be construed as being made to this Regulation and should be read in accordance with the correlation table in Annex C.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R3072"
+    },
+    {
+      "act": "31996L0023",
+      "article": "Art. 36",
+      "covers": [
+        "31985L0358"
+      ],
+      "text": "References to Directives and Decisions which have been repealed shall be deemed to be references to this Directive and shall be read in accordance with the correlation table in Annex VI.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0023"
+    },
+    {
+      "act": "31996L0023",
+      "article": "Art. 36",
+      "covers": [
+        "31986L0469"
+      ],
+      "text": "References to Directives and Decisions which have been repealed shall be deemed to be references to this Directive and shall be read in accordance with the correlation table in Annex VI.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0023"
+    },
+    {
+      "act": "31997R0894",
+      "article": "Art. 19",
+      "covers": [
+        "31986R3094"
+      ],
+      "text": "References to the said Regulation shall be construed as references to this Regulation and should be read in accordance with the correlation table set out in Part A of Annex VII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0894"
+    },
+    {
+      "act": "31998R0850",
+      "article": "Art. 49",
+      "covers": [
+        "31997R0894"
+      ],
+      "text": "References to the said Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table set out in Annex XV.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998R0850"
+    },
+    {
+      "act": "31998R2467",
+      "article": "Art. 29",
+      "covers": [
+        "31989R3013"
+      ],
+      "text": "References to the said Regulation shall be construed as references to this Regulation and should be read in accordance with the correlation table set out in Part A of Annex II.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998R2467"
+    },
+    {
+      "act": "32001L0037",
+      "article": "Art. 15",
+      "covers": [
+        "31989L0622"
+      ],
+      "text": "References to the Directives repealed shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex III.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0037"
+    },
+    {
+      "act": "32002L0053",
+      "article": "Art. 26",
+      "covers": [
+        "31970L0457"
+      ],
+      "text": "References to the Directive shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex II.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0053"
+    },
+    {
+      "act": "32002R2371",
+      "article": "Art. 34",
+      "covers": [
+        "31992R3760"
+      ],
+      "text": "References to the provisions of the Regulations repealed under paragraph 1 shall be construed as references to the corresponding provisions of this Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2371"
+    },
+    {
+      "act": "32003L0004",
+      "article": "Art. 11",
+      "covers": [
+        "31990L0313"
+      ],
+      "text": "References to the repealed Directive shall be construed as referring to this Directive and shall be read in accordance with the correlation table in the Annex.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0004"
+    },
+    {
+      "act": "32005R1290",
+      "article": "Art. 47",
+      "covers": [
+        "31999R1258"
+      ],
+      "text": "References to the Regulations repealed shall be construed as references to this Regulation and shall be read in accordance with the correlation table in the Annex.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R1290"
+    },
+    {
+      "act": "32007R1234",
+      "article": "Art. 202",
+      "covers": [
+        "31987R4088"
+      ],
+      "text": "References to the provisions and Regulations which are amended or repealed by Articles 197 to 201 shall be construed as references to this Regulation and shall be read in accordance with the correlation tables set out in Annex XXII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1234"
+    },
+    {
+      "act": "32007R1234",
+      "article": "Art. 202",
+      "covers": [
+        "31999R1254"
+      ],
+      "text": "References to the provisions and Regulations which are amended or repealed by Articles 197 to 201 shall be construed as references to this Regulation and shall be read in accordance with the correlation tables set out in Annex XXII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1234"
+    },
+    {
+      "act": "32007R1234",
+      "article": "Art. 202",
+      "covers": [
+        "31999R1255"
+      ],
+      "text": "References to the provisions and Regulations which are amended or repealed by Articles 197 to 201 shall be construed as references to this Regulation and shall be read in accordance with the correlation tables set out in Annex XXII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1234"
+    },
+    {
+      "act": "32007R1234",
+      "article": "Art. 202",
+      "covers": [
+        "32001R2529"
+      ],
+      "text": "References to the provisions and Regulations which are amended or repealed by Articles 197 to 201 shall be construed as references to this Regulation and shall be read in accordance with the correlation tables set out in Annex XXII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1234"
+    },
+    {
+      "act": "32007R1234",
+      "article": "Art. 202",
+      "covers": [
+        "32003R1784"
+      ],
+      "text": "References to the provisions and Regulations which are amended or repealed by Articles 197 to 201 shall be construed as references to this Regulation and shall be read in accordance with the correlation tables set out in Annex XXII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1234"
+    },
+    {
+      "act": "32007R1234",
+      "article": "Art. 202",
+      "covers": [
+        "32003R1785"
+      ],
+      "text": "References to the provisions and Regulations which are amended or repealed by Articles 197 to 201 shall be construed as references to this Regulation and shall be read in accordance with the correlation tables set out in Annex XXII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1234"
+    },
+    {
+      "act": "32008D0721",
+      "article": "Art. 21",
+      "covers": [
+        "32004D0210"
+      ],
+      "text": "References to the repealed decision shall be understood as applicable to this Decision; references to the Committees established by the repealed decision shall be understood as applicable to the Committees established by this Decision.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0721"
+    },
+    {
+      "act": "32009R0987",
+      "article": "Art. 96(2)",
+      "covers": [
+        "31972R0574"
+      ],
+      "text": "In Council Directive 98/49/EC of 29 June 1998 on safeguarding the supplementary pension rights of employed and self-employed persons moving within the Community, and more generally in all other Community acts, the references to Regulation (EEC) No 574/72 shall be understood as referring to the implementing Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0987"
+    },
+    {
+      "act": "32013R0609",
+      "article": "Art. 20",
+      "covers": [
+        "32009L0039"
+      ],
+      "text": "References to the repealed act shall be construed as references to this Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0609"
+    },
+    {
+      "act": "32014R1062",
+      "article": "Art. 23",
+      "covers": [
+        "32007R1451"
+      ],
+      "text": "References to that Regulation shall be construed as references to this Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R1062"
+    },
+    {
+      "act": "32016R0794",
+      "article": "Art. 75",
+      "covers": [
+        "32009D0371"
+      ],
+      "text": "With regard to the Member States bound by this Regulation, references to the Decisions referred to in paragraph 1 shall be construed as references to this Regulation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0794"
+    },
+    {
+      "act": "32021R0405",
+      "article": "Art. 27",
+      "covers": [
+        "32019R0626"
+      ],
+      "text": "References to the repealed Implementing Regulation shall be construed as references to this Regulation and read in accordance with the correlation table in Annex XVII.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0405"
+    },
+    {
+      "act": "32022R2292",
+      "article": "Art. 24",
+      "covers": [
+        "32019R0625"
+      ],
+      "text": "References to the repealed Delegated Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex II.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2292"
+    },
+    {
+      "act": "32023R1322",
+      "article": "Art. 62",
+      "covers": [
+        "32006R1920"
+      ],
+      "text": "References to the repealed Regulation shall be construed as references to this Regulation and shall be read in accordance with the correlation table in the Annex.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1322"
+    }
+  ]
+}

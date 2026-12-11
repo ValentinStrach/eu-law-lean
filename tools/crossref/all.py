@@ -16,7 +16,7 @@ and too many to hand to the Lean kernel. So this script
   2. computes the dangling references and classifies them in Python with exactly the
      semantics of `EuLaw.CrossRef.statusOf` (EuLawLean/CrossRef/Basic.lean), including the
      reviewed overrides of tools/crossref/overrides.json and the correspondence clause
-     extractor of fetch.py (`find_clauses`);
+     extractor of fetch.py (`find_clauses`), plus the reviewed clauses of clauses.json;
   3. triages the references left uncovered (see TRIAGE below), fetching the English text of
      the repealing acts on the candidate chains (capped) and then of the citing acts (capped)
      to tell recitals from operative text;
@@ -78,6 +78,12 @@ HORIZONTAL = {
                   "the procedures of 182/2011; Art. 5a (regulatory procedure with scrutiny) keeps "
                   "its effects",
 }
+
+# Reviewed correspondence clauses the pattern misses (see clauses.json), by repealing act.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clauses.json")) as f:
+    REVIEWED = {}
+    for _cl in json.load(f)["clauses"]:
+        REVIEWED.setdefault(_cl["act"], []).append(_cl)
 
 stats = {"requests": 0}
 
@@ -331,6 +337,11 @@ def main():
             acts[c]["inForce"] = False
 
     def repealed_by(c):
+        # an act on a repeal cycle in CELLAR (e.g. 1922/2001 and 2579/2001 each recorded as
+        # repealing the other) gets no successor, so that Python and Lean read the same chains
+        return None if c in on_cycle else raw_repealed_by(c)
+
+    def raw_repealed_by(c):
         a = acts.get(c)
         if a is None:
             return None
@@ -340,6 +351,17 @@ def main():
             return None
         explicit = sorted(r for r, ex in a["repealers"].items() if ex)
         return (explicit or sorted(a["repealers"]))[-1]
+
+    on_cycle = set()
+    for c0 in acts:
+        seen, r = {c0}, raw_repealed_by(c0)
+        while r and r in acts and r not in seen:
+            seen.add(r)
+            r = raw_repealed_by(r)
+        if r == c0:
+            on_cycle.add(c0)
+    if on_cycle:
+        log(f"repeal cycles in CELLAR, no successor kept for: {sorted(on_cycle)}")
 
     def chain(c):
         out, seen = [], {c}
@@ -361,7 +383,7 @@ def main():
     clause_status = {}  # repealer -> "scanned" | "no text" | "not fetched"
 
     def step_clause(repealed, repealer):
-        for cl in clauses.get(repealer, []):
+        for cl in clauses.get(repealer, []) + REVIEWED.get(repealer, []):
             if repealed in cl["covers"]:
                 return cl
         return None
@@ -577,7 +599,7 @@ def write_lean(oper, dangling, final, acts, chain, repealed_by, clauses, tl, rng
         st = final[e]
         if st[0] == "covered":
             reps += [cl["act"] for cl in st[1] if cl["act"] not in reps]
-    used = [cl for r in reps for cl in clauses[r]]
+    used = [cl for r in reps for cl in clauses.get(r, []) + REVIEWED.get(r, [])]
     # a clause only covers acts of the dataset repealed by the act containing it
     def clause_lean(cl):
         cov = [x for x in cl["covers"] if x in celexes and repealed_by(x) == cl["act"]]
@@ -592,7 +614,9 @@ def write_lean(oper, dangling, final, acts, chain, repealed_by, clauses, tl, rng
            "the acts of their repeal chains and the correspondence clauses used. `expected` is the",
            "status computed by Python for each citation; `Report/All.lean` checks at build time",
            "that the Lean checker computes the same. Do not edit by hand.", "-/", "",
-           "namespace EuLaw.CrossRef.Data.All", ""]
+           "namespace EuLaw.CrossRef.Data.All", "",
+           "-- the dataset outgrew the default recursion depth of the list literals",
+           "set_option maxRecDepth 40000", ""]
     out.append("/-- Citing acts of the dataset (the sources of the citations). -/")
     out.append("def seeds : List Celex := [" + ", ".join(
         f"⟨{fetch.lean_str(c)}⟩" for c in sorted({e[0] for e in edges})) + "]")

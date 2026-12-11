@@ -9,6 +9,8 @@ decision that CELLAR flags in force. The pipeline is automatic up to the last st
 stratified sample of 33 of its output was checked by hand. Only the nine hand-verified class A
 cases listed below may be stated as errors. Every other count is a machine count or an estimate.
 
+**Update of 11 December 2026.** A recheck by mischasigtermans ([issue #185](https://github.com/ValentinStrach/eu-law-lean/issues/185), data at checkablelaw/vlrs, `runs/eu`, CC0) found 60 references marked `replacedWithoutClause` whose repealing act does contain a correspondence clause, worded in ways the clause pattern misses or in acts the fetch cap had left unread. The clauses were read one by one in the repealing acts: 29 are now in `tools/crossref/clauses.json`, which `all.py` reads with the clauses it finds itself. Left out are Art. 4 of Directive 2004/41/EC ("as the context demands", 10 rows), Art. 13 of Regulation 182/2011 (comitology, already set aside by the horizontal rule, 4 rows) and Art. 36 of Directive 96/23/EC for Directive 71/118/EEC (1 row). 49 of the 60 rows are now covered. The rerun also fetched every repealing act on the candidate chains (none left unread under the cap, 32 texts unavailable) and drops the successor of 9 acts that CELLAR records on a repeal cycle (for example 1922/2001 and 2579/2001, each recorded as repealing the other), so the counts moved: 12 014 references covered by clauses (was 11 415), 9 362 candidates after triage (was 9 165), 1 337 located in operative text (was 486; more citing acts were read to place the citation), all held by the generated `Data/All.lean`. The summary, sample and estimates below are those of the 10 December run and were not redone.
+
 ## Summary
 
 | Stage | Count |
