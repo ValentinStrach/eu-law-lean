@@ -3857,49 +3857,6 @@
     "note": "Art. 1 puts the annexed framework agreement into effect; its Clauses 2 to 6 are modelled under Art. 1 (Clause 1 purpose, 4(3), 5(1), 6(3) to (6) not modelled); Art. 2 includes the United Kingdom date of Art. 2(1a) as history; Art. 4 (addressees) not modelled",
     "version": "01997L0081-19980525"
   },
-  "31998L0024": {
-    "version": "01998L0024-20240408",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "12a",
-      "12b",
-      "13",
-      "14",
-      "16",
-      "17"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "9",
-      "12a",
-      "14",
-      "16"
-    ],
-    "partly": [
-      "1",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "10",
-      "12b",
-      "13"
-    ],
-    "note": "Arts. 4 to 8 qualitative duties as Boolean inputs; Arts. 11, 12 and 17 not modelled"
-  },
   "32011R0492": {
     "articles": [
       "1",
@@ -5118,5 +5075,48 @@
       "17"
     ],
     "note": "Arts. 12 to 15 (committee, implementing measures, third countries, updating of annexes) not modelled; Art. 9 risk formula of the implementing act not modelled"
+  },
+  "31998L0024": {
+    "version": "01998L0024-20240408",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "12a",
+      "12b",
+      "13",
+      "14",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "9",
+      "12a",
+      "14",
+      "16"
+    ],
+    "partly": [
+      "1",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10",
+      "12b",
+      "13"
+    ],
+    "note": "Arts. 4 to 8 qualitative duties as Boolean inputs; Arts. 11, 12 and 17 not modelled"
   }
 }

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 0 formalised, 2 partial (a few articles), 225 to do (formalised in Lean: 0.9 %). Articles: 4 of 179 covered (2.2 %), 2 partly, in the 2 of 2 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 0 formalised, 3 partial (a few articles), 224 to do (formalised in Lean: 1.3 %). Articles: 8 of 221 covered (3.6 %), 15 partly, in the 3 of 3 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -28,7 +28,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.10 Common fisheries policy
 
-108 acts, 106 to do.
+108 acts, 105 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -124,7 +124,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0472](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0472) | Reg 2019/472 | EP+C | establishing a multiannual plan for stocks fished in the Western Waters and adjacent waters, and for... | 04 | 22/10 |  | to do |
 | [32019R1022](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1022) | Reg 2019/1022 | EP+C | establishing a multiannual plan for the fisheries exploiting demersal stocks in the western Mediterranean... | 04 | 15/3 |  | to do |
 | [32019R1154](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1154) | Reg 2019/1154 | EP+C | on a multiannual recovery plan for Mediterranean swordfish and amending Council Regulation (EC) No... | 04 | 3/0 |  | to do |
-| [32019R1241](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1241) | Reg 2019/1241 | EP+C | on the conservation of fisheries resources and the protection of marine ecosystems through technical... | 04 | 59/9 |  | to do; cross-references checked (agriculture); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/228)) |
+| [32019R1241](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1241) | Reg 2019/1241 | EP+C | on the conservation of fisheries resources and the protection of marine ecosystems through technical... | 04 | 59/9 | 4/42, 13 partly | partial: Technical measures Regulation 2019/1241 (consolidated 1.1.2026): fishing zones and scope (Arts. 2, 5), prohibited methods with the pulse trawl phase-out of Annex V Part D (Art. 7), towed gear, dredges, driftnets and bottom-set nets (Arts. 8, 9, Annex III sample), prohibited species and Annex I sample linked to the landing obligation exemption (Arts. 10, 11), Annex II closed areas sample (Art. 12), minimum conservation reference sizes with the North Sea, Baltic and Mediterranean samples of Annexes V, VIII and IX and the link with Art. 15(11) and (12) of Regulation 1380/2013 (Arts. 13, 34), mesh sizes samples of Annexes V, VIII and IX Part B and catch percentages on Control Regulation trips (Art. 27), research and restocking (Arts. 25, 26), entry into force (Art. 40); proofs that a prohibited method is never allowed in any zone and that an undersized catch is never lawful for direct human consumption; not modelled: most Annex entries (North Western, South Western Waters, Black Sea, outermost regions, Annex XIII sensitive species), regionalisation and joint recommendations (Arts. 14 to 24), procedure and review (Arts. 29 to 31), amendments to other acts (Arts. 33, 35 to 39, and Arts. 54a to 54c inserted into Regulation 1224/2009).; cross-references checked (agriculture) |
 | [32019R2236](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R2236) | Reg 2019/2236 | C | fixing for 2020 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 7/0 |  | to do |
 | [32021R1139](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1139) | Reg 2021/1139 | EP+C | establishing the European Maritime, Fisheries and Aquaculture Fund and amending Regulation (EU) 2017/1004 | 04 | 11/3 |  | to do; cross-references checked (agriculture) |
 | [32022R0109](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0109) | Reg 2022/109 | C | fixing for 2022 the fishing opportunities for certain fish stocks and groups of fish stocks applicable in... | 04 | 17/6 |  | to do |

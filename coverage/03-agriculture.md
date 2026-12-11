@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 1 formalised, 17 partial (a few articles), 142 to do (formalised in Lean: 11.2 %). Articles: 113 of 1,083 covered (10.4 %), 180 partly, in the 18 of 18 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 1 formalised, 19 partial (a few articles), 140 to do (formalised in Lean: 12.5 %). Articles: 130 of 1,131 covered (11.5 %), 202 partly, in the 20 of 20 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -107,7 +107,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.50 Approximation of laws and health measures
 
-55 acts, 44 to do.
+55 acts, 43 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -149,7 +149,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32008L0090](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0090) | Dir 2008/90 | C | on the marketing of fruit plant propagating material and fruit plants intended for fruit production... | 03, 13 | 14/3 |  | to do |
 | [32008L0119](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0119) | Dir 2008/119 | C | laying down minimum standards for the protection of calves (codified) | 03 | 0/2 |  | to do |
 | [32008L0120](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0120) | Dir 2008/120 | C | laying down minimum standards for the protection of pigs (codified) | 03 | 3/2 |  | to do |
-| [32009L0128](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0128) | Dir 2009/128 | EP+C | establishing a framework for Community action to achieve the sustainable use of pesticides | 03, 15 | 21/10 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/228)) |
+| [32009L0128](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0128) | Dir 2009/128 | EP+C | establishing a framework for Community action to achieve the sustainable use of pesticides | 03, 15 | 21/10 | 4/25, 15 partly | partial: Sustainable Use of Pesticides Directive 2009/128/EC: scope limited to plant protection products (Arts. 2, 3), National Action Plans and five-yearly reviews (Art. 4), certificates and sales restricted to certificate holders with the micro-distributor exemption (Arts. 5, 6), inspection of application equipment with the five- and three-year intervals, first-inspection deadlines, Art. 8(3) derogations, Annex II points and recognition of foreign certificates (Art. 8), aerial spraying prohibition and its derogation as a decision procedure (Art. 9), aquatic measures, buffer and safeguard zones and specific areas (Arts. 11, 12), handling (Art. 13), integrated pest management and Annex III (Art. 14), Harmonised Risk Indicators 1 and 2 of Annex IV (Art. 15), fees (Art. 19), delegation periods (Art. 20a), dates (Arts. 7, 17, 23, 24); not modelled: Annex I contents, Arts. 8(5), 9(5), 9(6), 13(2), 15(2) to (4), Commission reports, penalties other than the date, standardisation and committee (Arts. 16 to 18, 20, 21), national indicators. |
 | [32009R0470](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0470) | Reg 470/2009 | EP | laying down Community procedures for the establishment of residue limits of pharmacologically active... | 03 | 29/0 |  | to do |
 | [32009R0767](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0767) | Reg 767/2009 | EP+C | on the placing on the market and use of feed, amending European Parliament and Council Regulation (EC) No... | 03 | 20/0 |  | to do |
 | [32009R1069](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1069) | Reg 1069/2009 | EP+C | Animal by-products Regulation | 03 | 76/24 | 8/54, 12 partly | partial: Scope and exclusions (Art. 2), pressure sterilisation (Art. 3(19)), end point (Art. 5(1), (2), (4)), categorisation with the mixture rule (Arts. 7 to 10), feeding bans (Art. 11(1)), disposal and use routes by category (Arts. 12 to 14) with the origin rules for feed and pet food (Arts. 31(1)(a), 35(a)(i), (iii)), special feeding derogations (Arts. 16(g), 18), transport documents and records (Arts. 21, 22), registration and approval (Arts. 23, 24), dates (Art. 56), and the link with Art. 2(2)(b) of the Waste Framework Directive; not modelled: animal health restrictions (Art. 6), implementing measures and other derogations (Arts. 15, 17, 19, 20), official controls (Arts. 25 to 30), placing on the market, import and export (Arts. 31 to 42, except those origin rules; Art. 35(a)(ii) imported pet food), final provisions other than Art. 56. |
@@ -169,7 +169,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.60 Products subject to market organisation
 
-31 acts, 28 to do.
+31 acts, 27 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -197,7 +197,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32001L0114](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0114) | Dir 2001/114 | C | relating to certain partly or wholly dehydrated preserved milk for human consumption | 03, 13 | 0/0 |  | to do |
 | [32006R1667](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1667) | Reg 1667/2006 | C | on glucose and lactose (codified) | 03 | 8/0 |  | to do |
 | [32007L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007L0043) | Dir 2007/43 | C | laying down minimum rules for the protection of chickens kept for meat production | 03 | 3/0 |  | to do |
-| [32011L0064](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0064) | Dir 2011/64 | C | on the structure and rates of excise duty applied to manufactured tobacco (codification) | 03, 09 | 8/27 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/227)) |
+| [32011L0064](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0064) | Dir 2011/64 | C | on the structure and rates of excise duty applied to manufactured tobacco (codification) | 03, 09 | 8/27 | 13/23, 7 partly | partial: Tobacco Excise Directive 2011/64/EU (codification, never amended): categories and classification of manufactured tobacco with the cigarette count by length and the Art. 4(2) derogation (Arts. 2 to 6), mixed cigarette duty with optional uniform minimum (Art. 7, C-428/13), weighted average retail selling price and the 7.5 %-76.5 % band of the specific component with its grace period (Art. 8), overall minimum of 57 %/EUR 64 and from 2014 60 %/EUR 90 with the EUR 101/115 exemptions and the 2017 transitional period (Arts. 9 and 10), Art. 11 relief after WAP changes and VAT increases, Portuguese and Corsican derogations (Art. 12), minima for cigars, fine-cut tobacco (to 50 % or EUR 60 from 2020) and other smoking tobacco (Arts. 13 and 14), euro conversion (Art. 18), entry into force (Art. 22); proofs that EUR 115 per 1 000 cigarettes always meets the minimum and that raising the specific component never breaks it (while it can break the 76.5 % ceiling). Partly: Arts. 7(3), 15 to 17, 19 and 21 (Boolean inputs or periods only). Not modelled: Arts. 1, 20, 23, Annexes I and II. |
 | [32013R1308](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1308) | Reg 1308/2013 | EP+C | establishing a common organisation of the markets in agricultural products and repealing Council... | 03 | 208/150 | 9/165, 2 partly | partial: intervention, Art. 78 and Annex VII, contracts, exceptional measures; cross-references checked (agriculture) |
 | [32013R1360](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1360) | Reg 1360/2013 | C | fixing the production levies in the sugar sector for the 2001/2002, 2002/2003, 2003/2004, 2004/2005 and... | 03 | 0/8 |  | to do |
 | [32013R1370](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1370) | Reg 1370/2013 | C | determining measures on fixing certain aids and refunds related to the common organisation of the markets... | 03 | 8/3 | 3/17 | core provisions: reference thresholds, intervention prices, quantitative limits |

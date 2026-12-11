@@ -747,46 +747,6 @@
     ],
     "version": "32013R0473"
   },
-  "32014L0057": {
-    "version": "32014L0057",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15"
-    ],
-    "covered": [
-      "1",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "12",
-      "13",
-      "14",
-      "15"
-    ],
-    "partly": [
-      "2",
-      "3",
-      "4",
-      "5",
-      "11"
-    ],
-    "note": "original text, never amended; Art. 2 definitions by reference to MAR and MiFID II; Art. 5 elements and Art. 11 training as Boolean inputs or a list"
-  },
   "32014R0729": {
     "version": "32014R0729",
     "articles": [
@@ -3470,5 +3430,45 @@
       "49"
     ],
     "note": "Only the text applicable from 5 June 2026 is modelled; earlier versions are selected by Art. 48a but not modelled (the application dates of Regulation 2024/2809 are not in the consolidated text). Documents, IFRS 3 reverse acquisitions and takeover authority approvals are Boolean inputs. Directive (EU) 2025/1 is recorded by CELLAR as amending but is not in this consolidation and is not modelled."
+  },
+  "32014L0057": {
+    "version": "32014L0057",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "1",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "11"
+    ],
+    "note": "original text, never amended; Art. 2 definitions by reference to MAR and MiFID II; Art. 5 elements and Art. 11 training as Boolean inputs or a list"
   }
 }
