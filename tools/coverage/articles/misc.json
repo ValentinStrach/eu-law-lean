@@ -6938,6 +6938,47 @@
     ],
     "note": "Quantified parts of Annex II (Part I point 4(d), Part III points 3 to 8, 11 to 13, Appendices A and C, Part IV point 1, Part V point 2), Annexes I, IV and V modelled; qualitative duties are Boolean inputs; Arts. 22 to 38 not read; repealed from 1 August 2030 by Regulation 2025/2509."
   },
+  "32009L0054": {
+    "version": "32009L0054",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "7",
+      "15",
+      "17"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "6",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "note": "Arts. 1, 4, 5, 7 computed with Annexes I to III; Arts. 2, 3, 6, 8(1), 9(1), 10, 11 rest on Boolean inputs; Arts. 12 to 14, 16, 18 not modelled."
+  },
   "31998L0044": {
     "version": "31998L0044",
     "articles": [

@@ -345,6 +345,8 @@ import EuLawLean.Food.Hormones
 import EuLawLean.Food.HormonesTests
 import EuLawLean.Food.HygieneAnimalOrigin
 import EuLawLean.Food.HygieneAnimalOriginTests
+import EuLawLean.Food.MineralWaters
+import EuLawLean.Food.MineralWatersTests
 import EuLawLean.Food.NovelFoods
 import EuLawLean.Food.NovelFoodsTests
 import EuLawLean.Food.NutritionHealthClaims
