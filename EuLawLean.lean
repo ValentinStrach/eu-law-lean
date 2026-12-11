@@ -539,6 +539,8 @@ import EuLawLean.Competition.UnfairTradingPractices
 import EuLawLean.Competition.UnfairTradingPracticesTests
 import EuLawLean.Consumer.ADR
 import EuLawLean.Consumer.ADRTests
+import EuLawLean.Consumer.Accessibility
+import EuLawLean.Consumer.AccessibilityTests
 import EuLawLean.Competition.AidEnabling
 import EuLawLean.Competition.AidEnablingTests
 import EuLawLean.Competition.BlockExemptions
