@@ -1213,6 +1213,8 @@ import EuLawLean.Transport.ShipPollution
 import EuLawLean.Transport.ShipPollutionTests
 import EuLawLean.Transport.ShipSecurity
 import EuLawLean.Transport.ShipSecurityTests
+import EuLawLean.Transport.SpeedLimiters
+import EuLawLean.Transport.SpeedLimitersTests
 import EuLawLean.Transport.Tractors
 import EuLawLean.Transport.TractorsTests
 import EuLawLean.Transport.TrainDrivers
