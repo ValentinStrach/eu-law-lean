@@ -231,6 +231,8 @@ import EuLawLean.Food.GMFoodFeedTests
 import EuLawLean.Food.Tests
 import EuLawLean.Health.Regime
 import EuLawLean.Health.CentralisedScope
+import EuLawLean.Health.Cosmetics
+import EuLawLean.Health.CosmeticsTests
 import EuLawLean.Health.Authorisation
 import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
