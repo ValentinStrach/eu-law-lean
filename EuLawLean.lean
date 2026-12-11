@@ -347,6 +347,8 @@ import EuLawLean.Social.ThirdCountryNationalsSSTests
 import EuLawLean.Social.PostingOfWorkers
 import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
+import EuLawLean.Trade.FDIScreening
+import EuLawLean.Trade.FDIScreeningTests
 import EuLawLean.Trade.GSP
 import EuLawLean.Trade.GSPTests
 import EuLawLean.Trade.ImportRules
