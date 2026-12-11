@@ -961,6 +961,8 @@ import EuLawLean.Finance.UCITS
 import EuLawLean.Finance.UCITSTests
 import EuLawLean.Fisheries.Baltic
 import EuLawLean.Fisheries.BalticTests
+import EuLawLean.Fisheries.CatchStatistics
+import EuLawLean.Fisheries.CatchStatisticsTests
 import EuLawLean.Programmes.Investment
 import EuLawLean.Programmes.InvestmentTests
 import EuLawLean.Programmes.LIFE
