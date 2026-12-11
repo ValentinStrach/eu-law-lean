@@ -236,6 +236,8 @@ import EuLawLean.Finance.AIFMD
 import EuLawLean.Finance.AIFMDTests
 import EuLawLean.Institutions.AccessToDocuments
 import EuLawLean.Institutions.AccessToDocumentsTests
+import EuLawLean.Institutions.CivilServiceTribunal
+import EuLawLean.Institutions.CivilServiceTribunalTests
 import EuLawLean.Institutions.Comitology
 import EuLawLean.Institutions.ComitologyTests
 import EuLawLean.Institutions.ExecutiveAgencies
