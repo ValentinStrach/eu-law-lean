@@ -589,6 +589,8 @@ import EuLawLean.Food.VetResidues
 import EuLawLean.Food.VetResiduesTests
 import EuLawLean.Food.Zoonoses
 import EuLawLean.Food.ZoonosesTests
+import EuLawLean.Food.ZoonosesMonitoring
+import EuLawLean.Food.ZoonosesMonitoringTests
 import EuLawLean.Health.Regime
 import EuLawLean.Health.CentralisedScope
 import EuLawLean.Health.ClinicalTrials
