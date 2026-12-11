@@ -1037,6 +1037,8 @@ import EuLawLean.Transport.Euro7
 import EuLawLean.Transport.Euro7Tests
 import EuLawLean.Transport.IntelligentTransport
 import EuLawLean.Transport.IntelligentTransportTests
+import EuLawLean.Transport.LCategoryVehicles
+import EuLawLean.Transport.LCategoryVehiclesTests
 import EuLawLean.Transport.MarineAccidents
 import EuLawLean.Transport.MarineAccidentsTests
 import EuLawLean.Transport.MaritimeCabotage
