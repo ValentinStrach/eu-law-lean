@@ -266,6 +266,8 @@ import EuLawLean.InternalMarket.PressureEquipment
 import EuLawLean.InternalMarket.PressureEquipmentTests
 import EuLawLean.InternalMarket.Pyrotechnics
 import EuLawLean.InternalMarket.PyrotechnicsTests
+import EuLawLean.InternalMarket.RecreationalCraft
+import EuLawLean.InternalMarket.RecreationalCraftTests
 import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
 import EuLawLean.InternalMarket.Standardisation
