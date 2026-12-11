@@ -98,6 +98,8 @@ import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
 import EuLawLean.InternalMarket.Accreditation
 import EuLawLean.InternalMarket.AccreditationTests
+import EuLawLean.InternalMarket.LawyersEstablishment
+import EuLawLean.InternalMarket.LawyersEstablishmentTests
 import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
 import EuLawLean.InternalMarket.TechnicalRegulations
