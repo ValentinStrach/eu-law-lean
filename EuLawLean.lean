@@ -699,6 +699,8 @@ import EuLawLean.Security.Europol
 import EuLawLean.Security.EuropolTests
 import EuLawLean.Security.SAFE
 import EuLawLean.Security.SecurityTests
+import EuLawLean.Social.BiologicalAgents
+import EuLawLean.Social.BiologicalAgentsTests
 import EuLawLean.Social.ChemicalAgents
 import EuLawLean.Social.ChemicalAgentsTests
 import EuLawLean.Social.CollectiveRedundancies
