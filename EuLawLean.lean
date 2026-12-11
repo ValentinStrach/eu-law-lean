@@ -699,6 +699,8 @@ import EuLawLean.Finance.Benchmarks
 import EuLawLean.Finance.BenchmarksTests
 import EuLawLean.Finance.Conglomerates
 import EuLawLean.Finance.ConglomeratesTests
+import EuLawLean.Finance.CreditRatingAgencies
+import EuLawLean.Finance.CreditRatingAgenciesTests
 import EuLawLean.Tax.OldIndirect
 import EuLawLean.Tax.OldIndirectTests
 import EuLawLean.Tax.VATAdmin
