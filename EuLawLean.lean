@@ -819,6 +819,8 @@ import EuLawLean.CriminalProcedure.PNR
 import EuLawLean.CriminalProcedure.PNRTests
 import EuLawLean.CriminalProcedure.RightToInformation
 import EuLawLean.CriminalProcedure.RightToInformationTests
+import EuLawLean.CriminalProcedure.SISPolice
+import EuLawLean.CriminalProcedure.SISPoliceTests
 import EuLawLean.CriminalProcedure.VictimCompensation
 import EuLawLean.CriminalProcedure.VictimCompensationTests
 import EuLawLean.CriminalProcedure.Trafficking
