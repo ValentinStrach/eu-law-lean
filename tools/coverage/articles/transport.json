@@ -709,6 +709,42 @@
     ],
     "note": "Capacity rules (Arts. 7b, 36, 38 to 54, Annex VII) deleted by Regulation 2026/1184 for timetables from 14 December 2030; modelled for earlier timetables."
   },
+  "32012R0965": {
+    "version": "02012R0965-20260525",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9aa",
+      "9b",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "5",
+      "6",
+      "8",
+      "9",
+      "9a",
+      "10"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "7",
+      "9aa",
+      "9b"
+    ],
+    "note": "consolidated version 02012R0965-20260525; Delegated Regulation 2026/1979 (Art. 2(16) to (18), Art. 8 and Art. 9b(1) replaced from 15 October 2028) modelled from its OJ text; Annexes modelled only for Subpart FTL, ORO.AOC.100, 130, ORO.DEC.100 and the fuel points"
+  },
   "32009R1073": {
     "version": "02009R1073-20130701",
     "articles": [

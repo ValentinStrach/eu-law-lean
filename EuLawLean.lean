@@ -491,6 +491,8 @@ import EuLawLean.Trade.TradeBarriers
 import EuLawLean.Trade.TradeBarriersTests
 import EuLawLean.Transport.AFIR
 import EuLawLean.Transport.AFIRTests
+import EuLawLean.Transport.AirOperations
+import EuLawLean.Transport.AirOperationsTests
 import EuLawLean.Transport.AviationHarmonisation
 import EuLawLean.Transport.AviationHarmonisationTests
 import EuLawLean.Trade.AntiSubsidy
