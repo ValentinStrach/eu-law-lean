@@ -540,6 +540,8 @@ import EuLawLean.Health.VeterinaryMedicines
 import EuLawLean.Health.VeterinaryMedicinesTests
 import EuLawLean.IP.BiotechInventions
 import EuLawLean.IP.BiotechInventionsTests
+import EuLawLean.IP.CraftGI
+import EuLawLean.IP.CraftGITests
 import EuLawLean.IP.Designs
 import EuLawLean.IP.DesignsTests
 import EuLawLean.Climate.Cap
