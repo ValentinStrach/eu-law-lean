@@ -344,4 +344,39 @@ private def ngo : ReviewClaim := {
 #guard (PenaltyRules.mk .yes .yes .unknown .yes).safeguardsMet == .unknown
 
 
+-- Arts. 12 and 13: keep information available, missing and unavailable distinct.
+#guard (ExperienceExchange.mk true true).complete
+#guard !(ExperienceExchange.mk true false).complete
+#guard reportingCycleBoundary 0 == ⟨2017, 5, 16⟩
+#guard reportingCycleBoundary 1 == ⟨2023, 5, 16⟩
+#guard reportingCycleBoundary 2 == ⟨2029, 5, 16⟩
+#guard reportingComplete (fun _ => .yes) (fun _ => .yes) == .yes
+#guard reportingComplete (fun _ => .no) (fun _ => .no) == .yes
+#guard reportingComplete (fun _ => .unknown) (fun _ => .no) == .unknown
+#guard reportingComplete (fun _ => .yes)
+  (fun topic => if topic == .averageDirectCostsIncludingSMEImpact then .no else .yes) == .no
+#guard commissionFollowUpComplete false false false false false
+#guard commissionFollowUpComplete true true true true true
+#guard !commissionFollowUpComplete true true true false true
+#guard !commissionFollowUpComplete true false true true true
+#guard nationalProvisionCommunicationComplete true true
+#guard !nationalProvisionCommunicationComplete true false
+#guard nationalProvisionCommunicationComplete false false
+
+-- Arts. 14 to 16: test the date boundary, saved deadlines and scope of addressees.
+#guard directiveEntryIntoForce == ⟨2012, 2, 17⟩
+#guard earlierDirectiveRepealInForce ⟨2012, 2, 16⟩ == .no
+#guard earlierDirectiveRepealInForce ⟨2012, 2, 17⟩ == .yes
+#guard earlierDirectiveRepealInForce ⟨2012, 2, 30⟩ == .unknown
+#guard mustReadAsCurrentDirective ⟨2012, 2, 16⟩ .yes == .no
+#guard mustReadAsCurrentDirective ⟨2012, 2, 17⟩ .yes == .yes
+#guard mustReadAsCurrentDirective ⟨2012, 2, 17⟩ .unknown == .unknown
+#guard mustReadAsCurrentDirective ⟨2012, 2, 17⟩ .no == .no
+#guard EarlierEIAInstrument.directive85_337.preservedTranspositionDeadline == ⟨1988, 7, 3⟩
+#guard EarlierEIAInstrument.directive97_11.preservedTranspositionDeadline == ⟨1999, 3, 14⟩
+#guard EarlierEIAInstrument.directive2003_35Art3.preservedTranspositionDeadline == ⟨2005, 6, 25⟩
+#guard EarlierEIAInstrument.directive2009_31Art31.preservedTranspositionDeadline == ⟨2011, 6, 25⟩
+example : directiveAddressee True := trivial
+example : ¬ directiveAddressee False := id
+
 end EuLaw.Environment.EIA

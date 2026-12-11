@@ -12,7 +12,7 @@ The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside thi
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
 Full national transposition, substantive environmental findings, the historical procedure and
-Arts. 12 to 16 are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
+the Annex VI correlation table are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -1202,5 +1202,110 @@ theorem disproportionatePenaltiesFail (r : PenaltyRules)
   cases hr : r.rulesForTranspositionInfringements <;> cases he : r.effective <;>
     simp [PenaltyRules.safeguardsMet, h, hr, he, Finding.and]
 
+
+/-! ## Reporting and final provisions -/
+
+/-- Art. 12(1): evidence of the exchange of experience in each direction. -/
+structure ExperienceExchange where
+  stateSharedExperience : Bool
+  commissionSharedExperience : Bool
+
+/-- Art. 12(1): the information exchange is reciprocal. -/
+def ExperienceExchange.complete (exchange : ExperienceExchange) : Bool :=
+  exchange.stateSharedExperience && exchange.commissionSharedExperience
+
+/-- Art. 12(2)(a)-(e): the five categories of data communicated to the Commission. -/
+inductive ReportingTopic where
+  | assessedProjectCount
+  | assessmentsByProjectCategory
+  | annexIIDeterminationCount
+  | averageAssessmentDuration
+  | averageDirectCostsIncludingSMEImpact
+  deriving DecidableEq, Repr
+
+/-- Art. 12(2): successive six-year boundaries, counted from 16 May 2017 (zero).
+    This models the dates delimiting reporting cycles, without fixing a submission hour
+    or a rule about which period a project on a boundary belongs to. -/
+def reportingCycleBoundary (completedCycles : Nat) : Date :=
+  ⟨2017 + 6 * completedCycles, 5, 16⟩
+
+/-- Art. 12(2): for one Member State and one reporting cycle, every available category
+    must have been supplied to the Commission. Availability and actual communication
+    are separate findings supplied by the caller. -/
+def reportingComplete (available communicatedToCommission : ReportingTopic → Finding) :
+    Finding :=
+  let topics : List ReportingTopic :=
+    [.assessedProjectCount, .assessmentsByProjectCategory, .annexIIDeterminationCount,
+     .averageAssessmentDuration, .averageDirectCostsIncludingSMEImpact]
+  topics.foldr
+    (fun topic rest => (available topic).neg.or (communicatedToCommission topic) |>.and rest)
+    .yes
+
+/-- Art. 12(3): when further proposals are necessary, the Commission must base them on
+    the exchange and submit them to both legislators to improve coordination. -/
+def commissionFollowUpComplete (necessary basedOnExchange toParliament toCouncil
+    aimsAtCoordinatedApplication : Bool) : Bool :=
+  !necessary ||
+    (basedOnExchange && toParliament && toCouncil && aimsAtCoordinatedApplication)
+
+/-- Art. 13: check one national provision. The input identifies whether it was adopted in
+    the directive's field and whether its text was communicated to the Commission. -/
+def nationalProvisionCommunicationComplete
+    (adoptedInDirectiveField textCommunicatedToCommission : Bool) : Bool :=
+  !adoptedInDirectiveField || textCommunicatedToCommission
+
+/-- Art. 15: publication in OJ L 26 on 28 January 2012. -/
+def directivePublicationDate : Date := ⟨2012, 1, 28⟩
+
+/-- Art. 15: entry into force on the twentieth day following publication. -/
+def directiveEntryIntoForce : Date := directivePublicationDate.addDays 20
+
+/-- Art. 14, Annex V(A)-(B): the repealed directive and the listed amending acts.
+    The 2003 and 2009 constructors refer only to the listed amending provisions. -/
+inductive EarlierEIAInstrument where
+  | directive85_337
+  | directive97_11
+  | directive2003_35Art3
+  | directive2009_31Art31
+  deriving DecidableEq, Repr
+
+/-- Art. 14, Annex V(B): the transposition deadlines preserved by the repeal. -/
+def EarlierEIAInstrument.preservedTranspositionDeadline : EarlierEIAInstrument → Date
+  | .directive85_337 => ⟨1988, 7, 3⟩
+  | .directive97_11 => ⟨1999, 3, 14⟩
+  | .directive2003_35Art3 => ⟨2005, 6, 25⟩
+  | .directive2009_31Art31 => ⟨2011, 6, 25⟩
+
+/-- Arts. 14 and 15: the repeal of Directive 85/337/EEC as amended in Annex V(A)
+    takes effect at entry into force. This does not resolve transitional project law. -/
+def earlierDirectiveRepealInForce (date : Date) : Finding :=
+  if date.Valid then
+    if directiveEntryIntoForce ≤ date then .yes else .no
+  else .unknown
+
+/-- Art. 14: a reference to the repealed directive must be read as a reference to this
+    directive once repeal is effective. The Annex VI lookup of individual provisions
+    remains outside the model. -/
+def mustReadAsCurrentDirective
+    (date : Date) (refersToRepealedDirective : Finding) : Finding :=
+  (earlierDirectiveRepealInForce date).and refersToRepealedDirective
+
+/-- Art. 16: membership at the relevant time determines the directive's addressees. -/
+def directiveAddressee (isMemberStateAtRelevantTime : Prop) : Prop :=
+  isMemberStateAtRelevantTime
+
+/-- Art. 12(3): transmission only to the European Parliament is insufficient when
+    the follow-up proposal is necessary. -/
+theorem necessaryProposalMustReachCouncil (basedOnExchange toParliament coordinated : Bool) :
+    commissionFollowUpComplete true basedOnExchange toParliament false coordinated = false := by
+  simp [commissionFollowUpComplete]
+
+/-- Art. 13: a provision adopted in the directive's field satisfies the communication
+    obligation exactly when its text was sent to the Commission. -/
+theorem inScopeProvisionCommunication (textCommunicated : Bool) :
+    nationalProvisionCommunicationComplete true textCommunicated = textCommunicated := rfl
+
+/-- Art. 15: the statutory date calculated from the Official Journal publication. -/
+theorem directiveEntryIntoForce_eq : directiveEntryIntoForce = ⟨2012, 2, 17⟩ := by decide
 
 end EuLaw.Environment.EIA

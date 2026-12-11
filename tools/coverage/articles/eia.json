@@ -26,7 +26,11 @@
       "8",
       "9a",
       "10",
-      "10a"
+      "10a",
+      "12",
+      "13",
+      "15",
+      "16"
     ],
     "partly": [
       "1",
@@ -38,8 +42,9 @@
       "7",
       "8a",
       "9",
-      "11"
+      "11",
+      "14"
     ],
-    "note": "Annex headings and quantitative thresholds, procedures and safeguards. National classifications and the effect of Directive 2003/4/EC are inputs; the historical procedure remains outside the model."
+    "note": "Annex headings and quantitative thresholds, procedures and safeguards, reporting and final provisions. Annex V repeal and preserved deadlines are modelled; Annex VI provision-level correlations and the historical procedure remain outside the model."
   }
 }
