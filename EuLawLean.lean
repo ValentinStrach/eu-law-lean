@@ -465,6 +465,8 @@ import EuLawLean.CriminalProcedure.ChildSuspects
 import EuLawLean.CriminalProcedure.ChildSuspectsTests
 import EuLawLean.CriminalProcedure.Confiscation
 import EuLawLean.CriminalProcedure.ConfiscationTests
+import EuLawLean.CriminalProcedure.Facilitation
+import EuLawLean.CriminalProcedure.FacilitationTests
 import EuLawLean.CriminalProcedure.Interpretation
 import EuLawLean.CriminalProcedure.InterpretationTests
 import EuLawLean.CriminalProcedure.InvestigationOrder
