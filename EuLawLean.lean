@@ -224,6 +224,8 @@ import EuLawLean.InternalMarket.LowVoltage
 import EuLawLean.InternalMarket.LowVoltageTests
 import EuLawLean.InternalMarket.MachineryDirective
 import EuLawLean.InternalMarket.MachineryDirectiveTests
+import EuLawLean.InternalMarket.Machinery
+import EuLawLean.InternalMarket.MachineryTests
 import EuLawLean.InternalMarket.PressureEquipment
 import EuLawLean.InternalMarket.PressureEquipmentTests
 import EuLawLean.InternalMarket.Pyrotechnics
