@@ -1247,6 +1247,8 @@ import EuLawLean.Transport.RoadOperators
 import EuLawLean.Transport.RoadOperatorsTests
 import EuLawLean.Transport.Roadworthiness
 import EuLawLean.Transport.RoadworthinessTests
+import EuLawLean.Transport.SeaPassengerLiability
+import EuLawLean.Transport.SeaPassengerLiabilityTests
 import EuLawLean.Transport.RoadCharging
 import EuLawLean.Transport.RoadChargingTests
 import EuLawLean.Social.YoungWorkers
