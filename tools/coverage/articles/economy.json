@@ -633,6 +633,56 @@
     ],
     "version": "02012R0236-20240116"
   },
+  "32012R0260": {
+    "version": "02012R0260-20240408",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "5c",
+      "5d",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "5a",
+      "5b",
+      "5d",
+      "6",
+      "9",
+      "18"
+    ],
+    "partly": [
+      "2",
+      "4",
+      "5",
+      "5c",
+      "7",
+      "8",
+      "11",
+      "14",
+      "15",
+      "16"
+    ],
+    "note": "Consolidated version 02012R0260-20240408 (includes 2024/886). The eight-week direct debit refund is in Art. 76 PSD2, not in this Regulation. Art. 16(9) applied to Bulgaria (euro since 1 January 2026)."
+  },
   "32012R0651": {
     "version": "32012R0651",
     "articles": [
