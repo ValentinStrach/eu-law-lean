@@ -448,6 +448,43 @@
     ],
     "version": "32001R1049"
   },
+  "32002L0015": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "15"
+    ],
+    "note": "never amended; Art. 10 only for stricter limits, Art. 14 only the deadline and Art. 14(3); Arts. 1, 11, 12, 13, 16 not modelled",
+    "partly": [
+      "10",
+      "14"
+    ],
+    "version": "32002L0015"
+  },
   "32003L0088": {
     "articles": [
       "1",
