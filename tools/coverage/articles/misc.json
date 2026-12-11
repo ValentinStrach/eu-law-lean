@@ -2843,6 +2843,32 @@
     ],
     "note": "Scope, approval, marking, imports and a few Annex III figures (raw milk Section IX, minced meat Section V) only; most of Annex III not modelled."
   },
+  "32004R2252": {
+    "version": "02004R2252-20090626",
+    "articles": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "6"
+    ],
+    "covered": [
+      "4",
+      "5a",
+      "6"
+    ],
+    "partly": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "5"
+    ],
+    "note": "Art. 1a safeguards, Art. 2 specifications and Art. 5 committee only as inputs or a period; Art. 3(2) notification duties not modelled; Annex minimum security standards one input except the C-101/13 name fields."
+  },
   "32014L0040": {
     "version": "02014L0040-20231023",
     "articles": [
