@@ -112,7 +112,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31966L0401](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31966L0401) | Dir 66/401 | C | on the marketing of fodder plant seed | 03, 13 | 35/4 |  | to do |
-| [31966L0402](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31966L0402) | Dir 66/402 | C | on the marketing of cereal seed | 03, 13 | 45/5 |  | to do |
+| [31966L0402](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31966L0402) | Dir 66/402 | C | on the marketing of cereal seed | 03, 13 | 45/5 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/306)) |
 | [31968L0193](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968L0193) | Dir 68/193 | C | on the marketing of material for the vegetative propagation of the vine | 03, 13 | 32/2 |  | to do |
 | [31987R3805](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R3805) | Reg 3805/87 | C | altering the abbreviation used to denote Greece in legislation in the agricultural sector | 03 | 0/0 |  | to do |
 | [31988L0409](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988L0409) | Dir 88/409 | C | laying down the health rules applying to meat intended for the domestic market and the levels of the fees... | 03 | 2/4 |  | to do |

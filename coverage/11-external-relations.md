@@ -346,7 +346,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014R0539](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0539) | Reg 539/2014 | EP+C | on imports of rice originating in Bangladesh and repealing Council Regulation (EEC) No 3491/90 | 11 | 0/0 |  | to do |
 | [32015R0322](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0322) | Reg 2015/322 | C | on the implementation of the 11th European Development Fund | 11 | 12/0 |  | to do |
 | [32016R0793](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0793) | Reg 2016/793 | EP+C | to avoid trade diversion into the European Union of certain key medicines (codification) | 11 | 0/0 |  | to do |
-| [32018R1877](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1877) | Reg 2018/1877 | C | on the financial regulation applicable to the 11th European Development Fund, and repealing Regulation... | 11 | 3/34 |  | to do |
+| [32018R1877](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1877) | Reg 2018/1877 | C | on the financial regulation applicable to the 11th European Development Fund, and repealing Regulation... | 11 | 3/34 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/306)) |
 
 ## Most cited Commission acts of this chapter
 
