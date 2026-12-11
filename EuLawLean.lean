@@ -206,6 +206,8 @@ import EuLawLean.Environment.Birds
 import EuLawLean.Environment.Tests
 import EuLawLean.Environment.UrbanWasteWater
 import EuLawLean.Environment.UrbanWasteWaterTests
+import EuLawLean.Environment.WEEE
+import EuLawLean.Environment.WEEETests
 import EuLawLean.Environment.Waste
 import EuLawLean.Environment.WasteTests
 import EuLawLean.Environment.WaterFramework
