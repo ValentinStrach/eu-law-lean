@@ -663,6 +663,8 @@ import EuLawLean.Programmes.CreativeEurope
 import EuLawLean.Programmes.CreativeEuropeTests
 import EuLawLean.Programmes.DefenceFund
 import EuLawLean.Programmes.DefenceFundTests
+import EuLawLean.Programmes.DigitalEurope
+import EuLawLean.Programmes.DigitalEuropeTests
 import EuLawLean.Programmes.EDFFinancial
 import EuLawLean.Programmes.EDFFinancialTests
 import EuLawLean.Digital.PoliticalAdvertising
