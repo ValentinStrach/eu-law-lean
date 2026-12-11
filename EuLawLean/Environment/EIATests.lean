@@ -411,4 +411,73 @@ example : ¬ directiveAddressee False := id
 #guard resolveAnnexVIReference directiveEntryIntoForce "Annex IV, point 7" ==
   .codified "Annex IV, point 8"
 
+-- Original Art. 4, Annex III, C-75/08 and C-244/12: an airport extension below a
+-- national threshold may still affect a densely populated area.
+private def historicalAirportCriteria : OriginalAnnexIIIConsideration :=
+  ⟨[.projectSize, .cumulationWithOtherProjects, .denselyPopulatedAreas],
+   [.projectSize, .cumulationWithOtherProjects, .denselyPopulatedAreas]⟩
+
+private def historicalAirportThreshold : OriginalThresholdRecord :=
+  ⟨historicalAirportCriteria, true, .unknown⟩
+
+private def originalAirportDetermination : OriginalScreeningRecord := {
+  method := .caseByCase historicalAirportCriteria
+  outcome := .assessmentNotRequired
+  madeAvailableToPublic := true
+  likelySignificantEffects := .no
+}
+
+#guard historicalAirportCriteria.complete
+#guard !({ historicalAirportCriteria with considered := [.projectSize] }).complete
+#guard historicalAirportThreshold.safeguardsMet == .unknown
+#guard ({ historicalAirportThreshold with
+  excludedClassUnlikelyToHaveSignificantEffects := .no }).safeguardsMet == .no
+#guard ({ historicalAirportThreshold with
+  excludedClassUnlikelyToHaveSignificantEffects := .yes }).safeguardsMet == .yes
+#guard ({ historicalAirportThreshold with
+  whenSettingCriteria := { historicalAirportCriteria with considered := [.projectSize] },
+  excludedClassUnlikelyToHaveSignificantEffects := .yes }).safeguardsMet == .no
+#guard (OriginalScreeningMethod.both
+  { historicalAirportCriteria with considered := [.projectSize] }
+  { historicalAirportThreshold with
+    excludedClassUnlikelyToHaveSignificantEffects := .yes }).safeguardsMet == .no
+#guard (OriginalScreeningMethod.both historicalAirportCriteria
+  historicalAirportThreshold).safeguardsMet == .unknown
+
+#guard originalAirportDetermination.safeguardsMet == .yes
+#guard ({ originalAirportDetermination with
+  outcome := .pending
+  madeAvailableToPublic := false }).safeguardsMet == .unknown
+#guard ({ originalAirportDetermination with
+  outcome := .assessmentRequired
+  madeAvailableToPublic := false }).safeguardsMet == .no
+#guard ({ originalAirportDetermination with likelySignificantEffects := .yes }).safeguardsMet == .no
+#guard ({ originalAirportDetermination with likelySignificantEffects := .unknown
+  }).safeguardsMet == .unknown
+#guard ({ originalAirportDetermination with
+  negativeRecord := { requestFromInterestedParty := true } }).safeguardsMet == .no
+#guard ({ originalAirportDetermination with
+  negativeRecord := {
+    requestFromInterestedParty := true
+    relevantInformationAndDocumentsCommunicated := true } }).safeguardsMet == .yes
+#guard ({ originalAirportDetermination with
+  madeAvailableToPublic := false
+  negativeRecord := {
+    requestFromInterestedParty := true
+    reasonsCommunicated := true } }).safeguardsMet == .no
+#guard ({ originalAirportDetermination with
+  negativeRecord := { determinationStatesReasons := true } }).safeguardsMet == .no
+#guard ({ originalAirportDetermination with
+  negativeRecord := {
+    determinationStatesReasons := true
+    availableInformationEnablesAppealDecision := true } }).safeguardsMet == .yes
+
+#guard reviewOriginalScreening (.occurredOn ⟨2017, 5, 15⟩) originalAirportDetermination ==
+  .original .yes
+#guard reviewOriginalScreening (.occurredOn ⟨2017, 5, 16⟩) originalAirportDetermination ==
+  .amended
+#guard reviewOriginalScreening (.occurredOn ⟨2017, 2, 30⟩) originalAirportDetermination ==
+  .unresolvedVersion
+#guard reviewOriginalScreening .unknown originalAirportDetermination == .unresolvedVersion
+
 end EuLaw.Environment.EIA

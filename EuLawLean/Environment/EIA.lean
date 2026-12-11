@@ -6,13 +6,14 @@ import EuLawLean.Time.Calendar
 Source: <https://eur-lex.europa.eu/eli/dir/2011/92/oj>, consolidated text
 02011L0092-20140515 (<https://eur-lex.europa.eu/eli/dir/2011/92/2014-05-15/eng>).
 The version selectors implement Directive 2014/52/EU, Art. 3
-(<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The procedural rules below use the amended text.
+(<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The section on original screening uses
+the 2011 text as published (CELEX 32011L0092, Art. 4 and Annex III).
 The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside this model.
 
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
-Full national transposition, substantive environmental findings and the historical assessment
-procedure are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
+Full national transposition, substantive environmental findings and the original assessment
+procedure after screening are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -794,6 +795,132 @@ theorem originalScreeningCanLeadToAmendedAssessment (event : ProceduralEvent)
   constructor
   · simp [screeningVersion, h, versionFromPriorEvent]
   · decide
+
+/-! ## Original Annex II screening -/
+
+/-- Original Art. 4(3), Annex III(1)-(3): the pre-amendment selection criteria,
+    including environmental absorption capacity and its eight specified area types. -/
+inductive OriginalScreeningCriterion where
+  | projectSize | cumulationWithOtherProjects | naturalResourceUse | wasteProduction
+  | pollutionAndNuisances | accidentRiskFromSubstancesOrTechnologies
+  | existingLandUse | resourceAbundanceQualityAndRegeneration | naturalAbsorptionCapacity
+  | wetlands | coastalZones | mountainsAndForests | natureReservesAndParks
+  | nationallyProtectedAndUnionDesignatedAreas | exceededUnionQualityStandards
+  | denselyPopulatedAreas | historicalCulturalArchaeologicalLandscapes
+  | geographicAndPopulationExtent | transfrontierEffects | magnitudeAndComplexity
+  | impactProbability | durationFrequencyAndReversibility
+  deriving DecidableEq, Repr
+
+/-- Original Art. 4(3), Annex III: the record for a case examination or for setting
+    thresholds. The relevant criteria are established independently of the record. -/
+structure OriginalAnnexIIIConsideration where
+  relevant : List OriginalScreeningCriterion
+  considered : List OriginalScreeningCriterion
+
+/-- Original Art. 4(3): all relevant criteria must be taken into account. -/
+def OriginalAnnexIIIConsideration.complete (record : OriginalAnnexIIIConsideration) : Bool :=
+  allPresent record.relevant record.considered
+
+/-- Original Arts. 2(1) and 4(2)(b)-(3), C-244/12, paras. 29-34: evidence used when
+    setting national thresholds or criteria, including a finding on the excluded
+    class as a whole if the rules exclude an entire class in advance. The case
+    construed the materially corresponding provisions of Directive 85/337/EEC. -/
+structure OriginalThresholdRecord where
+  whenSettingCriteria : OriginalAnnexIIIConsideration
+  excludesWholeClassInAdvance : Bool
+  excludedClassUnlikelyToHaveSignificantEffects : Finding := .unknown
+
+/-- Original Arts. 2(1) and 4(2)(b)-(3), C-244/12, paras. 29-34: where an entire class
+    is excluded in advance, the exception requires a global assessment indicating
+    that the excluded projects are unlikely to have significant effects. -/
+def OriginalThresholdRecord.safeguardsMet (record : OriginalThresholdRecord) : Finding :=
+  if !record.whenSettingCriteria.complete then .no
+  else if record.excludesWholeClassInAdvance then record.excludedClassUnlikelyToHaveSignificantEffects
+  else .yes
+
+/-- Original Art. 4(2)-(3): a Member State may use either procedure or both. Where
+    both are used, consideration during threshold setting and examination are distinct. -/
+inductive OriginalScreeningMethod where
+  | caseByCase (caseRecord : OriginalAnnexIIIConsideration)
+  | thresholdsOrCriteria (thresholdRecord : OriginalThresholdRecord)
+  | both (caseRecord : OriginalAnnexIIIConsideration) (thresholdRecord : OriginalThresholdRecord)
+
+/-- Original Art. 4(2)-(3): check each procedure actually used. -/
+def OriginalScreeningMethod.safeguardsMet : OriginalScreeningMethod → Finding
+  | .caseByCase record => if record.complete then .yes else .no
+  | .thresholdsOrCriteria record => record.safeguardsMet
+  | .both caseRecord thresholdRecord =>
+    if caseRecord.complete then thresholdRecord.safeguardsMet else .no
+
+/-- Original Art. 4, C-75/08, Mellor, operative part 1-2: evidence for access to
+    the justification of a negative determination. Mellor construed the materially
+    corresponding Art. 4 of Directive 85/337/EEC. -/
+structure OriginalNegativeDeterminationRecord where
+  requestFromInterestedParty : Bool := false
+  reasonsCommunicated : Bool := false
+  relevantInformationAndDocumentsCommunicated : Bool := false
+  determinationStatesReasons : Bool := false
+  availableInformationEnablesAppealDecision : Bool := false
+
+/-- Original Art. 4, C-75/08, operative part 1-2: respond to a request with reasons
+    or the relevant information and documents. When the determination states reasons,
+    assess their sufficiency with the other information made available. -/
+def OriginalNegativeDeterminationRecord.accessSafeguardsMet
+    (record : OriginalNegativeDeterminationRecord) : Bool :=
+  (!record.requestFromInterestedParty ||
+    record.reasonsCommunicated || record.relevantInformationAndDocumentsCommunicated) &&
+  (!record.determinationStatesReasons || record.availableInformationEnablesAppealDecision)
+
+/-- Original Arts. 2(1) and 4(2)-(4): evidence for an Annex II determination to
+    which the ordinary screening rules apply. Significant effects are a separate
+    finding. Exemptions under Art. 2(4) are outside this screening check. -/
+structure OriginalScreeningRecord where
+  method : OriginalScreeningMethod
+  outcome : Determination
+  madeAvailableToPublic : Bool
+  likelySignificantEffects : Finding := .unknown
+  negativeRecord : OriginalNegativeDeterminationRecord := {}
+
+/-- Original Art. 4(2)-(4), Art. 2(1), C-75/08 and C-244/12: a completed
+    determination must be public. A negative outcome also requires evidence
+    against likely significant effects and the applicable access safeguards.
+    The amended Annex IIA submission and 90-day rules do not enter this check. -/
+def OriginalScreeningRecord.safeguardsMet (record : OriginalScreeningRecord) : Finding :=
+  let outcomeCheck :=
+    match record.outcome with
+    | .pending => .unknown
+    | .assessmentRequired => if record.madeAvailableToPublic then .yes else .no
+    | .assessmentNotRequired =>
+      if record.madeAvailableToPublic && record.negativeRecord.accessSafeguardsMet then
+        record.likelySignificantEffects.neg
+      else .no
+  record.method.safeguardsMet.and outcomeCheck
+
+/-- Directive 2014/52/EU, Art. 3(1), and original Art. 4: distinguish an original
+    determination's result from a file governed by the amended rules or a file with
+    unresolved applicable law. -/
+inductive OriginalScreeningReview where
+  | original (safeguardsMet : Finding)
+  | amended
+  | unresolvedVersion
+  deriving DecidableEq, Repr
+
+/-- Directive 2014/52/EU, Art. 3(1), and original Art. 4: apply the original
+    screening checker only where the determination began before 16 May 2017. -/
+def reviewOriginalScreening (initiated : ProceduralEvent) (record : OriginalScreeningRecord) :
+    OriginalScreeningReview :=
+  match screeningVersion initiated with
+  | .original => .original record.safeguardsMet
+  | .amended => .amended
+  | .unresolved => .unresolvedVersion
+
+/-- Original Art. 4(4), C-75/08: sending reasons in response to a request cannot
+    replace making a completed negative determination available to the public. -/
+theorem privateNegativeDeterminationFails (record : OriginalScreeningRecord)
+    (ho : record.outcome = .assessmentNotRequired) (hp : record.madeAvailableToPublic = false) :
+    record.safeguardsMet = .no := by
+  cases hm : record.method.safeguardsMet <;>
+    simp [OriginalScreeningRecord.safeguardsMet, ho, hp, hm, Finding.and]
 
 
 /-! ## Remaining Annex I and Annex II headings -/
