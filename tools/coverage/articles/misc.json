@@ -5320,6 +5320,60 @@
     ],
     "note": "Categories, routes and feeding bans; market rules (Arts. 31 to 42), controls and most derogations not modelled; record retention period left as a parameter (Art. 22(3)(b))."
   },
+  "32009R1099": {
+    "version": "02009R1099-20260806",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "covered": [
+      "1",
+      "10",
+      "11",
+      "26",
+      "29",
+      "30"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "7",
+      "9",
+      "15",
+      "17",
+      "18",
+      "21"
+    ],
+    "note": "Art. 4(4) derogation and Art. 26(2)(c) national overlay with C-336/19; Art. 17(6) thresholds; Annex I only in part; Annexes II to IV not modelled."
+  },
   "31989L0105": {
     "version": "31989L0105",
     "articles": [
