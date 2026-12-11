@@ -466,6 +466,8 @@ import EuLawLean.Health.TissuesCells
 import EuLawLean.Health.TissuesCellsTests
 import EuLawLean.Health.TobaccoProducts
 import EuLawLean.Health.TobaccoProductsTests
+import EuLawLean.Health.VeterinaryMedicines
+import EuLawLean.Health.VeterinaryMedicinesTests
 import EuLawLean.IP.BiotechInventions
 import EuLawLean.IP.BiotechInventionsTests
 import EuLawLean.IP.Designs
