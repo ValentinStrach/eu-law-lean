@@ -385,6 +385,8 @@ import EuLawLean.Climate.CarCO2
 import EuLawLean.Climate.CarCO2Tests
 import EuLawLean.Climate.Compliance
 import EuLawLean.Climate.FreeAllocation
+import EuLawLean.Climate.LULUCF
+import EuLawLean.Climate.LULUCFTests
 import EuLawLean.Climate.MSR
 import EuLawLean.Climate.ETS2
 import EuLawLean.Climate.EffortSharing
