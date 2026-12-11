@@ -333,5 +333,53 @@
       "23"
     ],
     "note": "never amended; Arts. 15(3), 15(4), 21(2), 21(3) (notification contents) and 22(4) (permit format) not modelled"
+  },
+  "32018R1806": {
+    "version": "02018R1806-20251230",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "8b",
+      "8c",
+      "8d",
+      "8e",
+      "8f",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8e",
+      "8f",
+      "9",
+      "10",
+      "11",
+      "12",
+      "15"
+    ],
+    "partly": [
+      "8",
+      "8a",
+      "8b",
+      "8c",
+      "8d"
+    ],
+    "note": "Consolidated 02018R1806-20251230 (M1 to M7); no amending act after Reg 2025/2441 on CELLAR. Footnote (7) and (11) agreements and the ETIAS start are inputs."
   }
 }

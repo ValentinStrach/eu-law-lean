@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 10 formalised, 32 partial (a few articles), 142 to do (formalised in Lean: 22.8 %). Articles: 292 of 1,826 covered (16.0 %), 319 partly, in the 42 of 42 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 10 formalised, 33 partial (a few articles), 141 to do (formalised in Lean: 23.4 %). Articles: 296 of 1,841 covered (16.1 %), 326 partly, in the 43 of 43 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -81,7 +81,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.30 Internal market: approximation of laws
 
-121 acts, 94 to do.
+121 acts, 93 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -111,7 +111,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31999L0004](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0004) | Dir 1999/4 | EP+C | relating to coffee extracts and chicory extracts | 13 | 1/3 |  | to do |
 | [32000L0014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0014) | Dir 2000/14 | EP+C | on the approximation of the laws of the Member States relating to the noise emission in the environment by... | 13, 15 | 9/1 |  | to do |
 | [32000L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0036) | Dir 2000/36 | EP+C | relating to cocoa and chocolate products intended for human consumption | 13 | 2/10 |  | to do |
-| [32000L0053](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0053) | Dir 2000/53 | EP+C | on end-of life vehicles - Commission Statements | 13, 15 | 15/10 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/248)) |
+| [32000L0053](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0053) | Dir 2000/53 | EP+C | on end-of life vehicles - Commission Statements | 13, 15 | 15/10 | 4/15, 7 partly | partial: End-of-life vehicles: scope by category with the three-wheel and special-purpose limits (Arts. 2(1), 3), the lead, mercury, cadmium and hexavalent chromium ban with the maximum concentration values, the spare-part rule and all Annex II entries with their scope and expiry (Art. 4(2)), certificate of destruction, mutual recognition and free take-back with its dates and C-64/09 (Arts. 5(3) to (5), 12), treatment permits and Annex I(3) depollution (Art. 6), the 2006 and 2015 reuse, recovery and recycling targets (Art. 7(2), (4)), dismantling information, reporting and delegation deadlines (Arts. 8(3), 9(1a), 9a), transposition by agreement (Art. 10), and the repeal and survival dates set by Regulation (EU) 2026/1738 (Art. 57); not modelled: Art. 1, other definitions, Arts. 4(1), 5(1), 6(1), (4) and (5), 7(1), (3) and (5), 8(1), (2) and (4), 9(2), 10a, 11, the rest of Annex I and the new Regulation itself |
 | [32001L0020](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0020) | Dir 2001/20 | EP+C | on the approximation of the laws, regulations and administrative provisions of the Member States relating... | 13, 15 | 18/3 |  | to do |
 | [32001L0083](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0083) | Dir 2001/83 | EP+C | on the Community code relating to medicinal products for human use | 13 | 104/448 | 1/197, 1 partly | partial: MA validity and renewal (Art. 24), sunset clause, generics and data and market protection (Art. 10(1)); repealed from 24 December 2028 by Dir 2026/2649 |
 | [32001L0110](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0110) | Dir 2001/110 | C | relating to honey | 13 | 10/6 |  | to do |
