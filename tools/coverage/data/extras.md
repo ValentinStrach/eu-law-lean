@@ -55,7 +55,7 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 | Treaty | Articles cited | Numbered articles | Share | Files |
 |---|---:|---:|---:|---:|
 | TEU | 7 | 55 | 12.7 % | 9 |
-| TFEU | 50 | 358 | 14.0 % | 54 |
+| TFEU | 50 | 358 | 14.0 % | 55 |
 | Charter | 9 | 54 | 16.7 % | 8 |
 | Euratom | 7 | 136 | 5.1 % | 4 |
 | Protocols (counted per protocol) | 3 | 37 | 8.1 % | 4 |
@@ -63,7 +63,7 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55; TFEU: Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358; Charter: Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54; Euratom: Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136; Protocols: Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol.
 
 - **TEU** (article: number of files): 2 (1), 7 (1), 13 (2), 16 (5), 21 (1), 31 (1), 48 (1).
-- **TFEU** (article: number of files): 4 (1), 7 (1), 15 (2), 19 (1), 20 (3), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 36 (1), 43 (1), 45 (3), 46 (1), 56 (1), 63 (2), 64 (2), 65 (2), 66 (2), 93 (1), 101 (10), 102 (8), 107 (4), 108 (3), 110 (1), 115 (1), 121 (1), 122 (2), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (1), 193 (1), 207 (1), 215 (6), 223 (1), 228 (1), 238 (6), 239 (1), 263 (1), 291 (1), 297 (1), 325 (1), 349 (6), 352 (4), 354 (2), 355 (1).
+- **TFEU** (article: number of files): 4 (1), 7 (1), 15 (2), 19 (1), 20 (3), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 36 (1), 43 (1), 45 (3), 46 (1), 56 (1), 63 (2), 64 (2), 65 (2), 66 (2), 93 (1), 101 (10), 102 (8), 107 (4), 108 (3), 110 (1), 115 (1), 121 (1), 122 (2), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (2), 193 (1), 207 (1), 215 (6), 223 (1), 228 (1), 238 (6), 239 (1), 263 (1), 291 (1), 297 (1), 325 (1), 349 (6), 352 (4), 354 (2), 355 (1).
 - **Charter** (article: number of files): 1 (1), 7 (4), 20 (1), 21 (2), 24 (1), 39 (1), 42 (1), 46 (1), 49 (1).
 - **Euratom** (article: number of files): 7 (1), 18 (1), 41 (1), 42 (2), 43 (1), 96 (1), 197 (1).
 - **Protocols** (article: number of files): No 9 (1), No 12 (2), No 12, Art. 1 (1), No 36 (1).
@@ -111,7 +111,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 126: `Economy/Assistance.lean`, `Economy/EuroSurveillance.lean`, `Economy/FiscalRules.lean`
 - TFEU 139: `Programmes/Investment.lean`
 - TFEU 140: `Economy/Misc.lean`, `Programmes/Investment.lean`
-- TFEU 157: `Social/EqualTreatment.lean`
+- TFEU 157: `Social/EqualTreatment.lean`, `Social/SelfEmployedEquality.lean`
 - TFEU 193: `Environment/Species.lean`
 - TFEU 207: `Nuclear/FoodWater.lean`
 - TFEU 215: `Sanctions/AfricaA.lean`, `Sanctions/AfricaB.lean`, `Sanctions/Americas.lean`, `Sanctions/EuropeAsia.lean`, `Sanctions/IranYemenLibya.lean`, `Sanctions/RussiaRegimes.lean`
