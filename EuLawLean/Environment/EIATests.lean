@@ -480,4 +480,89 @@ private def originalAirportDetermination : OriginalScreeningRecord := {
   .unresolvedVersion
 #guard reviewOriginalScreening .unknown originalAirportDetermination == .unresolvedVersion
 
+-- Original Arts. 2(1) and 3, C-50/09: test the authority's own investigation,
+-- indirect interactions, timing and divided responsibilities.
+private def completedOriginalAssessment : OriginalAuthorityAssessment := {
+  direct := fun _ => ⟨true, true, true⟩
+  indirect := fun _ => ⟨true, true, true⟩
+  appropriateToIndividualCase := true
+  competentAuthorityInvestigatedAndAnalysedEffects := true
+  completedBeforeConsent := true
+}
+
+#guard completedOriginalAssessment.safeguardsMet
+#guard !({ completedOriginalAssessment with
+  direct := fun factor =>
+    if factor == OriginalEnvironmentalFactor.fauna then ⟨true, false, true⟩ else ⟨true, true, true⟩
+  }).safeguardsMet
+#guard !({ completedOriginalAssessment with
+  indirect := fun factor =>
+    if factor == OriginalEnvironmentalFactor.interactions then ⟨true, true, false⟩
+    else ⟨true, true, true⟩
+  }).safeguardsMet
+#guard !({ completedOriginalAssessment with
+  competentAuthorityInvestigatedAndAnalysedEffects := false }).safeguardsMet
+#guard !({ completedOriginalAssessment with completedBeforeConsent := false }).safeguardsMet
+#guard !({ completedOriginalAssessment with appropriateToIndividualCase := false }).safeguardsMet
+#guard !({ completedOriginalAssessment with powersDividedBetweenAuthorities := true }).safeguardsMet
+#guard ({ completedOriginalAssessment with
+  powersDividedBetweenAuthorities := true
+  allocationEnsuresCompleteTimelyAssessment := true }).safeguardsMet
+
+-- Original Art. 5 and Annex IV: distinguish the minimum information, relevant
+-- and reasonably compilable Annex IV detail, and additional information duties.
+private def originalMinimumReport : List OriginalReportItem :=
+  [.projectSiteDesignAndSize, .avoidReduceAndWherePossibleRemedy,
+   .dataForIdentifyingAndAssessingMainEffects, .mainAlternativesStudiedAndReasons,
+   .nonTechnicalSummary]
+
+private def completedOriginalReport : OriginalReportRecord := {
+  supplied := originalMinimumReport
+  appropriateForm := true
+}
+
+#guard completedOriginalReport.safeguardsMet
+#guard !({ completedOriginalReport with appropriateForm := false }).safeguardsMet
+#guard !originalReportHeadingsCovered [] []
+  (originalMinimumReport.filter (· != .mainAlternativesStudiedAndReasons))
+#guard originalReportHeadingsCovered [.forecastingMethods] [] originalMinimumReport
+#guard originalReportHeadingsCovered [] [.forecastingMethods] originalMinimumReport
+#guard !originalReportHeadingsCovered [.forecastingMethods] [.forecastingMethods] originalMinimumReport
+#guard originalReportHeadingsCovered [.forecastingMethods] [.forecastingMethods]
+  (.forecastingMethods :: originalMinimumReport)
+#guard !({ completedOriginalReport with requestedOpinionBeforeConsentApplication := true }).safeguardsMet
+#guard !({ completedOriginalReport with nationalRuleRequiresOpinion := true }).safeguardsMet
+
+private def originalReportWithOpinion : OriginalReportRecord := {
+  completedOriginalReport with
+  requestedOpinionBeforeConsentApplication := true
+  scopingOpinionIssued := true
+  developerConsultedBeforeOpinion := true
+  article6AuthoritiesConsultedBeforeOpinion := true
+}
+
+#guard originalReportWithOpinion.safeguardsMet
+#guard !({ originalReportWithOpinion with developerConsultedBeforeOpinion := false }).safeguardsMet
+#guard !({ originalReportWithOpinion with
+  article6AuthoritiesConsultedBeforeOpinion := false }).safeguardsMet
+#guard !({ originalReportWithOpinion with supplementaryInformationRequired := true }).safeguardsMet
+#guard ({ originalReportWithOpinion with
+  supplementaryInformationRequired := true
+  supplementaryInformationSupplied := true }).safeguardsMet
+#guard !({ originalReportWithOpinion with authorityInformationNecessary := true }).safeguardsMet
+#guard ({ originalReportWithOpinion with
+  authorityInformationNecessary := true
+  authorityInformationMadeAvailableToDeveloper := true }).safeguardsMet
+
+-- Directive 2014/52/EU, Art. 3(2): each early event independently preserves Arts. 3 and 5.
+#guard reviewOriginalAssessment (.occurredOn ⟨2017, 5, 15⟩) .unknown
+  completedOriginalAssessment completedOriginalReport == .original true true
+#guard reviewOriginalAssessment .unknown (.occurredOn ⟨2017, 5, 15⟩)
+  { completedOriginalAssessment with competentAuthorityInvestigatedAndAnalysedEffects := false }
+  completedOriginalReport == .original false true
+#guard reviewOriginalAssessment (.occurredOn ⟨2017, 5, 16⟩) .didNotOccur
+  completedOriginalAssessment completedOriginalReport == .amended
+#guard reviewOriginalAssessment .didNotOccur (.occurredOn ⟨2017, 2, 30⟩)
+  completedOriginalAssessment completedOriginalReport == .unresolvedVersion
+
 end EuLaw.Environment.EIA

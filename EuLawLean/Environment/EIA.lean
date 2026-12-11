@@ -6,14 +6,14 @@ import EuLawLean.Time.Calendar
 Source: <https://eur-lex.europa.eu/eli/dir/2011/92/oj>, consolidated text
 02011L0092-20140515 (<https://eur-lex.europa.eu/eli/dir/2011/92/2014-05-15/eng>).
 The version selectors implement Directive 2014/52/EU, Art. 3
-(<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The section on original screening uses
-the 2011 text as published (CELEX 32011L0092, Art. 4 and Annex III).
+(<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The original procedure sections use the
+2011 text as published (CELEX 32011L0092, Arts. 3 to 5 and Annexes III and IV).
 The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside this model.
 
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
-Full national transposition, substantive environmental findings and the original assessment
-procedure after screening are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
+Full national transposition, substantive environmental findings and the original consultation,
+decision and review procedures are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -921,6 +921,147 @@ theorem privateNegativeDeterminationFails (record : OriginalScreeningRecord)
     record.safeguardsMet = .no := by
   cases hm : record.method.safeguardsMet <;>
     simp [OriginalScreeningRecord.safeguardsMet, ho, hp, hm, Finding.and]
+
+/-! ## Original assessment and developer information -/
+
+/-- Original Art. 3(a)-(d): the factors considered under the original text,
+    including interactions among the factors in points (a) to (c). -/
+inductive OriginalEnvironmentalFactor where
+  | humanBeings | fauna | flora | soil | water | air | climate | landscape
+  | materialAssets | culturalHeritage | interactions
+  deriving DecidableEq, Repr
+
+/-- Original Art. 3: evidence of the three tasks for a factor and an effect pathway.
+    A reasoned finding of no relevant effect can satisfy the tasks for that pathway. -/
+structure OriginalEffectWork where
+  identified : Bool
+  described : Bool
+  assessed : Bool
+
+/-- Original Art. 3: all three tasks must be complete. -/
+def OriginalEffectWork.complete (work : OriginalEffectWork) : Bool :=
+  work.identified && work.described && work.assessed
+
+/-- Original Arts. 2(1) and 3, C-50/09, paras. 36-41 and 72-77: evidence of the
+    substantive assessment by the competent authority or authorities. The findings
+    record whether the work was appropriate to the individual project and completed
+    before development consent. C-50/09 construed the corresponding obligations in
+    Directive 85/337/EEC. -/
+structure OriginalAuthorityAssessment where
+  direct : OriginalEnvironmentalFactor → OriginalEffectWork
+  indirect : OriginalEnvironmentalFactor → OriginalEffectWork
+  appropriateToIndividualCase : Bool
+  competentAuthorityInvestigatedAndAnalysedEffects : Bool
+  completedBeforeConsent : Bool
+  powersDividedBetweenAuthorities : Bool := false
+  allocationEnsuresCompleteTimelyAssessment : Bool := false
+
+/-- Original Arts. 2(1) and 3, C-50/09: cover each factor and interactions in
+    both pathways, with an appropriate substantive assessment before consent.
+    Where powers are divided, the allocation must ensure that the work is fully
+    and timely performed. -/
+def OriginalAuthorityAssessment.safeguardsMet (record : OriginalAuthorityAssessment) : Bool :=
+  let factors : List OriginalEnvironmentalFactor :=
+    [.humanBeings, .fauna, .flora, .soil, .water, .air, .climate, .landscape,
+     .materialAssets, .culturalHeritage, .interactions]
+  record.appropriateToIndividualCase &&
+    record.competentAuthorityInvestigatedAndAnalysedEffects &&
+    record.completedBeforeConsent &&
+    (!record.powersDividedBetweenAuthorities || record.allocationEnsuresCompleteTimelyAssessment) &&
+    factors.all (fun factor => (record.direct factor).complete && (record.indirect factor).complete)
+
+/-- Original Art. 5(1), (3) and Annex IV(1)-(8): the minimum developer-information
+    headings and the additional Annex IV detail. The effects headings include the
+    applicable effect types specified in the note to Annex IV(4). -/
+inductive OriginalReportItem where
+  | projectSiteDesignAndSize | avoidReduceAndWherePossibleRemedy
+  | dataForIdentifyingAndAssessingMainEffects | mainAlternativesStudiedAndReasons
+  | nonTechnicalSummary
+  | wholeProjectPhysicalCharacteristicsAndLandUse | productionProcesses
+  | expectedResiduesAndEmissions | affectedEnvironmentalAspects
+  | likelySignificantEffectsOfExistence | likelySignificantEffectsOfResourceUse
+  | likelySignificantEffectsOfPollutionNuisancesAndWaste
+  | forecastingMethods | nonTechnicalSummaryOfAnnexIVInformation | compilationDifficulties
+  deriving DecidableEq, Repr
+
+/-- Original Art. 5(1), (3) and Annex IV: require the statutory minimum and the
+    additional Annex IV material that is both relevant and reasonably compilable.
+    The lists encode independent findings under Art. 5(1)(a)-(b) and information
+    actually supplied. Individual headings are evidence at the described level. -/
+def originalReportHeadingsCovered
+    (relevant reasonablyCompilable supplied : List OriginalReportItem) : Bool :=
+  let minimum : List OriginalReportItem :=
+    [.projectSiteDesignAndSize, .avoidReduceAndWherePossibleRemedy,
+     .dataForIdentifyingAndAssessingMainEffects, .mainAlternativesStudiedAndReasons,
+     .nonTechnicalSummary]
+  let additional := relevant.filter (fun item => reasonablyCompilable.contains item)
+  allPresent (minimum ++ additional) supplied
+
+/-- Original Art. 5(1)-(4): information and scoping for a project subject to
+    assessment. Supplementary information is considered when a requirement has
+    actually been made, independently of any earlier opinion. -/
+structure OriginalReportRecord where
+  relevantAnnexIV : List OriginalReportItem := []
+  reasonablyCompilableAnnexIV : List OriginalReportItem := []
+  supplied : List OriginalReportItem := []
+  appropriateForm : Bool := false
+  requestedOpinionBeforeConsentApplication : Bool := false
+  nationalRuleRequiresOpinion : Bool := false
+  scopingOpinionIssued : Bool := false
+  developerConsultedBeforeOpinion : Bool := false
+  article6AuthoritiesConsultedBeforeOpinion : Bool := false
+  supplementaryInformationRequired : Bool := false
+  supplementaryInformationSupplied : Bool := false
+  authorityInformationNecessary : Bool := false
+  authorityInformationMadeAvailableToDeveloper : Bool := false
+
+/-- Original Art. 5(1)-(4): check the information, the opinion when required, prior
+    consultation when an opinion is issued, and the two independent information
+    duties. The parties consulted about the opinion include the developer and the
+    authorities specified in Art. 6(1). -/
+def OriginalReportRecord.safeguardsMet (record : OriginalReportRecord) : Bool :=
+  record.appropriateForm &&
+    originalReportHeadingsCovered record.relevantAnnexIV record.reasonablyCompilableAnnexIV
+      record.supplied &&
+    (!(record.requestedOpinionBeforeConsentApplication || record.nationalRuleRequiresOpinion) ||
+      record.scopingOpinionIssued) &&
+    (!record.scopingOpinionIssued ||
+      (record.developerConsultedBeforeOpinion && record.article6AuthoritiesConsultedBeforeOpinion)) &&
+    (!record.supplementaryInformationRequired || record.supplementaryInformationSupplied) &&
+    (!record.authorityInformationNecessary || record.authorityInformationMadeAvailableToDeveloper)
+
+/-- Directive 2014/52/EU, Art. 3(2): report the results under original Arts. 3 and 5
+    independently when the original version governs. -/
+inductive OriginalAssessmentReview where
+  | original (authorityAssessmentMet developerInformationMet : Bool)
+  | amended
+  | unresolvedVersion
+  deriving DecidableEq, Repr
+
+/-- Directive 2014/52/EU, Art. 3(2), and original Arts. 3 and 5: use the
+    assessment-version trigger, independently of the date on which screening began. -/
+def reviewOriginalAssessment (scopingInitiated informationProvided : ProceduralEvent)
+    (authority : OriginalAuthorityAssessment) (report : OriginalReportRecord) :
+    OriginalAssessmentReview :=
+  match assessmentVersion scopingInitiated informationProvided with
+  | .original => .original authority.safeguardsMet report.safeguardsMet
+  | .amended => .amended
+  | .unresolved => .unresolvedVersion
+
+/-- Original Art. 3, C-50/09, paras. 36-41: developer information cannot substitute
+    for substantive investigation and analysis by the competent authority. -/
+theorem noAuthorityInvestigationFails (record : OriginalAuthorityAssessment)
+    (h : record.competentAuthorityInvestigatedAndAnalysedEffects = false) :
+    record.safeguardsMet = false := by
+  simp [OriginalAuthorityAssessment.safeguardsMet, h]
+
+/-- Original Art. 5(2): giving a scoping opinion does not dispense with a valid
+    subsequent requirement to supply information. -/
+theorem missingRequiredSupplementFails (record : OriginalReportRecord)
+    (hr : record.supplementaryInformationRequired = true)
+    (hs : record.supplementaryInformationSupplied = false) :
+    record.safeguardsMet = false := by
+  simp [OriginalReportRecord.safeguardsMet, hr, hs]
 
 
 /-! ## Remaining Annex I and Annex II headings -/
