@@ -465,6 +465,8 @@ import EuLawLean.CriminalProcedure.InvestigationOrder
 import EuLawLean.CriminalProcedure.InvestigationOrderTests
 import EuLawLean.CriminalProcedure.RightToInformation
 import EuLawLean.CriminalProcedure.RightToInformationTests
+import EuLawLean.CriminalProcedure.Terrorism
+import EuLawLean.CriminalProcedure.TerrorismTests
 import EuLawLean.CriminalProcedure.VictimsRights
 import EuLawLean.CriminalProcedure.VictimsRightsTests
 import EuLawLean.Company.CompanyLaw
