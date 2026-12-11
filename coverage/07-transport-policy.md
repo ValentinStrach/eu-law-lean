@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 2 formalised, 0 partial (a few articles), 127 to do (formalised in Lean: 1.6 %). Articles: 17 of 28 covered (60.7 %), 0 partly, in the 2 of 2 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 4 formalised, 0 partial (a few articles), 125 to do (formalised in Lean: 3.1 %). Articles: 50 of 93 covered (53.8 %), 10 partly, in the 4 of 4 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.20 Inland transport
 
-49 acts, 48 to do.
+49 acts, 47 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -88,7 +88,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R1072](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1072) | Reg 1072/2009 | EP+C | on common rules for access to the international road haulage market (recast) | 07 | 17/37 |  | to do |
 | [32010L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0035) | Dir 2010/35 | EP+C | on transportable pressure equipment and repealing Council Directives 76/767/EEC, 84/525/EEC, 84/526/EEC,... | 07 | 3/0 |  | to do |
 | [32010L0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0040) | Dir 2010/40 | EP+C | on the framework for the deployment of Intelligent Transport Systems in the field of road transport and... | 07 | 12/7 |  | to do |
-| [32011R0181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0181) | Reg 181/2011 | EP+C | concerning the rights of passengers in bus and coach transport and amending Regulation (EC) No 2006/2004 | 07, 15 | 10/7 |  | to do; cross-references checked (transport); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/14)) |
+| [32011R0181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0181) | Reg 181/2011 | EP+C | concerning the rights of passengers in bus and coach transport and amending Regulation (EC) No 2006/2004 | 07, 15 | 10/7 | 18/34, 6 partly | core provisions: bus and coach passengers: scope by service type, Member State points and the 250 km threshold, reduced sets for short regular and occasional services, Art. 2(4), 2(5), 16(2) and 18 exemptions with their time limits (Art. 2); tickets and non-discriminatory tariffs (Art. 4); performing parties and no waiver (Arts. 5, 6); EUR 220 000 and EUR 1 200 floors and full cost of mobility equipment (Arts. 7, 17); accident assistance and accommodation cap (Art. 8); right to transport, refusal grounds, remedies, companion, 5 working days (Arts. 9, 10); assistance with 36-hour notification and presentation times (Arts. 13, 14); re-routing or reimbursement above 120 minutes, 50 % compensation, payment times (Art. 19); 30-minute information (Art. 20(1)); assistance above 90 minutes on journeys over 3 hours, EUR 80 for 2 nights (Arts. 21, 23); complaint time limits (Art. 27); dates (Arts. 29, 31, 32, 34). Information, access conditions and enforcement bodies only in outline; cross-references checked (transport) |
 | [32012L0034](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0034) | Dir 2012/34 | EP+C | establishing a single European railway area (recast) | 07 | 1/60 |  | to do |
 | [32014L0045](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0045) | Dir 2014/45 | EP+C | on periodic roadworthiness tests for motor vehicles and their trailers and repealing Directive 2009/40/EC | 07, 13 | 17/7 |  | to do |
 | [32014L0047](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0047) | Dir 2014/47 | EP+C | on the technical roadside inspection of the roadworthiness of commercial vehicles circulating in the Union... | 07, 13 | 1/0 |  | to do |
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.30 Shipping
 
-33 acts, 33 to do.
+33 acts, 32 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -139,7 +139,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009L0045](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0045) | Dir 2009/45 | EP+C | on safety rules and standards for passenger ships (Recast) | 07 | 26/1 |  | to do |
 | [32009R0391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0391) | Reg 391/2009 | EP+C | on common rules and standards for ship inspection and survey organisations (recast) | 07 | 19/2 |  | to do |
 | [32009R0392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0392) | Reg 392/2009 | EP+C | on the liability of carriers of passengers by sea in the event of accidents | 07 | 5/3 |  | to do |
-| [32010R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1177) | Reg 1177/2010 | EP+C | concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation... | 07, 15 | 7/12 |  | to do; cross-references checked (transport); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/14)) |
+| [32010R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1177) | Reg 1177/2010 | EP+C | concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation... | 07, 15 | 7/12 | 15/31, 4 partly | core provisions: sea and inland waterway passenger rights: scope and exclusions (Art. 2, Union carrier Art. 3(e)), non-discrimination and no waiver, disabled persons and persons with reduced mobility (refusal grounds, accompanying person, Annex I options, 5 working days for reasons, 48-hour notification, 60-minute presentation, quality standards threshold, mobility equipment), information within 30 minutes, refreshments and accommodation (EUR 80, 3 nights), re-routing or reimbursement beyond 90 minutes within 7 days, compensation of 25 or 50 % by journey band with return halving, EUR 6 cut-off and one-month payment, Art. 20 exemption matrix and cruise exclusions, complaint time limits, dates; not modelled: performing parties, accessibility and information duties, season-ticket arrangements, enforcement bodies; cross-references checked (transport) |
 | [32014L0090](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0090) | Dir 2014/90 | EP+C | on marine equipment and repealing Council Directive 96/98/EC | 07 | 14/1 |  | to do |
 | [32015R0757](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0757) | Reg 2015/757 | EP+C | on the monitoring, reporting and verification of carbon dioxide emissions from maritime transport, and... | 07, 15 | 18/1 |  | to do |
 | [32016R1035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1035) | Reg 2016/1035 | EP+C | on protection against injurious pricing of vessels (codification) | 07, 11, 13 | 3/0 |  | to do |

@@ -100,6 +100,8 @@ import EuLawLean.Competition.Tests
 import EuLawLean.Social.DrivingTime
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
+import EuLawLean.Social.RoadTransportWorkingTime
+import EuLawLean.Social.RoadTransportWorkingTimeTests
 import EuLawLean.Environment.Natura2000
 import EuLawLean.Environment.Species
 import EuLawLean.Environment.Birds
@@ -142,6 +144,8 @@ import EuLawLean.Social.PensionPortability
 import EuLawLean.Social.PensionPortabilityTests
 import EuLawLean.Social.TransferOfUndertakings
 import EuLawLean.Social.TransferOfUndertakingsTests
+import EuLawLean.Social.TemporaryAgencyWork
+import EuLawLean.Social.TemporaryAgencyWorkTests
 import EuLawLean.Trade.Dumping
 import EuLawLean.Trade.Measures
 import EuLawLean.Trade.Timeline
@@ -375,5 +379,17 @@ import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
 import EuLawLean.Environment.EIA
 import EuLawLean.Environment.EIATests
+import EuLawLean.Transport.BusPassengers
+import EuLawLean.Transport.BusPassengersTests
+import EuLawLean.Social.Insolvency
+import EuLawLean.Social.InsolvencyTests
+import EuLawLean.Finance.InterchangeFees
+import EuLawLean.Finance.InterchangeFeesTests
+import EuLawLean.Finance.CrossBorderPayments
+import EuLawLean.Finance.CrossBorderPaymentsTests
+import EuLawLean.Social.WorkLifeBalance
+import EuLawLean.Social.WorkLifeBalanceTests
+import EuLawLean.Transport.SeaPassengers
+import EuLawLean.Transport.SeaPassengersTests
 import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests

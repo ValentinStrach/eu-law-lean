@@ -34,15 +34,16 @@ directive and its implementing regulation). It contains:
   `lake env lean verify/Axioms.lean` (no `sorry`, no `native_decide`, no new axioms);
 - a row in the table of the right section of `README.md` (or a new section).
 
-Then regenerate the coverage files and commit them with the rest:
+Do **not** commit the files that `tools/coverage/coverage.py` generates: `COVERAGE.md`,
+`coverage/*.md`, `docs/progress*.svg`, the progress block at the top of `README.md`,
+`tools/coverage/data/acts.tsv` and `tools/coverage/data/extras.*`. Every merged pull request
+changes them, so committing them makes parallel pull requests conflict. A maintainer regenerates
+them on `main` after each merge. You can still run the script locally to see your act appear,
+then restore them with `git checkout -- <files>`.
 
-```bash
-python3 -I tools/coverage/coverage.py
-```
-
-The script reads cached CELLAR data from `tools/coverage/data/`, so it needs no network. For a
-newly modelled act, first cache its article list with
-`python3 -I tools/coverage/articles.py fetch <CELEX>` (this one needs the network).
+For a newly modelled act, do commit its cached article list, created with
+`python3 -I tools/coverage/articles.py fetch <CELEX>` (this needs the network): the file
+`tools/coverage/data/articles/<CELEX>.json` is read by `check_articles.py` in CI.
 
 ## 3. Get the law right first
 

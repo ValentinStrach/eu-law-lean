@@ -62,3 +62,10 @@ Lean 4 formalisation of EU law. Everything in English. No Mathlib. Build: `lake 
 - `reports/`: public reports (index in `reports/README.md`), e.g. `2026-12-digital-law-dangling-references.md`, `2026-12-consumer-law-dangling-references.md`, `2026-12-transport-dangling-references.md`, `2026-12-agriculture-dangling-references.md`.
 
 Gotcha: `omega` does not unfold the unit abbreviations `Km`, `Minutes`, `Euros`; unfold them or state lemmas over `Nat`.
+
+
+## Maintainer workflow for external pull requests
+
+- Standing approval from the owner (11 December 2026): merge an external pull request without asking when the review finds no reservation: it builds (`lake build` of the new modules), `check_articles.py` and `verify/Axioms.lean` pass, CI is green, no risky code (IO, `run_cmd`, `#eval`, `extern`, `unsafe`, `implemented_by`), and the legal figures spot-checked against the text are right. Post a short thank-you. Ask the owner only when in doubt.
+- Contributors do not commit the generated coverage files (CONTRIBUTING.md section 2). After merging, regenerate them on `main` with `python3 -I tools/coverage/coverage.py`, release the claim in `tools/coverage/claims.json`, and push.
+- When several pull requests conflict, merge them locally in sequence: take the union of the hand-written files (`EuLawLean.lean`, `coverage.py`, `README.md` tables, `articles/*.json`), keep `main`'s side of the generated files, regenerate, then check the README sections and run the full build and the axiom check before pushing. GitHub marks a pull request merged only if its current head commit is on `main`.

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 4 formalised, 4 partial (a few articles), 87 to do (formalised in Lean: 8.4 %). Articles: 35 of 1,377 covered (2.5 %), 38 partly, in the 8 of 8 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 6 formalised, 4 partial (a few articles), 85 to do (formalised in Lean: 10.5 %). Articles: 68 of 1,411 covered (4.8 %), 39 partly, in the 10 of 10 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -21,7 +21,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.20 Sectoral application
 
-79 acts, 72 to do.
+79 acts, 70 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -73,7 +73,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014R0806](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0806) | Reg 806/2014 | EP+C | establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain... | 06, 10 | 47/669 | 1/114, 12 partly | core provisions: resolution conditions, FOLTF, tools, bail-in waterfall, NCWO, Fund 8 % / 5 %, MREL levels, SRF target; also as amended by 2026/808 |
 | [32014R1286](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R1286) | Reg 1286/2014 | EP+C | on key information documents for packaged retail and insurance-based investment products (PRIIPs) | 06 | 18/6 |  | to do |
 | [32015L2366](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2366) | Dir 2015/2366 | EP+C | on payment services in the internal market, amending Directives 2002/65/EC, 2009/110/EC and 2013/36/EU and... | 06, 10 | 55/37 |  | to do |
-| [32015R0751](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0751) | Reg 2015/751 | EP+C | on interchange fees for card-based payment transactions | 06 | 6/12 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/9)) |
+| [32015R0751](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0751) | Reg 2015/751 | EP+C | on interchange fees for card-based payment transactions | 06 | 6/12 | 17/18, 1 partly | core provisions: Interchange Fee Regulation: scope and limited-use exclusions, Chapter II exclusions (commercial cards, cash withdrawals, three party schemes), three party schemes treated as four party (C-304/16) and the spent 3 % exemption, cross-border and domestic transactions and point of sale, 0.2 % debit and 0.3 % credit caps, domestic options (lower percentage with fixed maximum, EUR 0.05 flat fee with the scheme-wide proviso, spent weighted average), reference periods, anti-circumvention via net compensation, licensing, separation of scheme and processing, co-badging and brand choice, unblending, honour all cards, steering, information to payees, authorities, penalties and redress, universal cards, review and application dates |
 | [32015R2365](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2365) | Reg 2015/2365 | EP+C | on transparency of securities financing transactions and of reuse and amending Regulation (EU) No 648/2012 | 06 | 29/0 |  | to do |
 | [32016L0097](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0097) | Dir 2016/97 | EP+C | on insurance distribution (recast) | 06 | 13/18 |  | to do |
 | [32016R1011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1011) | Reg 2016/1011 | EP+C | on indices used as benchmarks in financial instruments and financial contracts or to measure the... | 06 | 22/15 |  | to do |
@@ -93,7 +93,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32020R1503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R1503) | Reg 2020/1503 | EP+C | on European crowdfunding service providers for business, and amending Regulation (EU) 2017/1129 and... | 06 | 7/0 |  | to do |
 | [32021L2167](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021L2167) | Dir 2021/2167 | EP+C | on credit servicers and credit purchasers and amending Directives 2008/48/EC and 2014/17/EU | 06 | 2/6 |  | to do |
 | [32021R0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0023) | Reg 2021/23 | EP+C | on a framework for the recovery and resolution of central counterparties and amending Regulations (EU) No... | 06 | 7/0 |  | to do |
-| [32021R1230](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1230) | Reg 2021/1230 | EP+C | on cross-border payments in the Union (codification) | 06, 10 | 1/0 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/9)) |
+| [32021R1230](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1230) | Reg 2021/1230 | EP+C | on cross-border payments in the Union (codification) | 06, 10 | 1/0 | 16/16 | complete: Cross-border payments Regulation (codification of 924/2009) as amended by 2024/886: scope in euro and opted-in currencies with the 14-day extension, equal charges for cross-border and national payments, the instant credit transfer exception of Art. 3(5) from 9 January 2027, currency conversion mark-up over ECB reference rates in basis points, ATM and point-of-sale disclosures, monthly electronic messages with opt-out, online credit transfer estimates, IBAN and BIC and the charges for payments without IBAN, balance of payments reporting, redress and penalties, correlation table, dates |
 | [32022R0858](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0858) | Reg 2022/858 | EP+C | on a pilot regime for market infrastructures based on distributed ledger technology, and amending... | 06, 13 | 2/0 |  | to do |
 | [32022R1925](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1925) | Reg 2022/1925 | EP+C | Digital Markets Act | 06, 13, 15 | 8/31 | 2/54, 3 partly | core provisions: gatekeeper designation, presumptions, deadlines, fines; cross-references checked (digital) |
 | [32022R2065](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065) | Reg 2022/2065 | EP+C | Digital Services Act | 06, 13 | 42/58 | 4/93, 4 partly | partial: VLOP and VLOSE threshold, exemptions, fee, fines; cross-references checked (digital) |
@@ -112,7 +112,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31980L0767](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980L0767) | Dir 80/767 | C | adapting and supplementing in respect of certain contracting authorities Directive 77/62/EEC coordinating... | 06 | 1/8 |  | to do |
-| [31989L0665](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0665) | Dir 89/665 | C | on the coordination of the laws, regulations and administrative provisions relating to the application of... | 06 | 13/253 |  | to do |
+| [31989L0665](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0665) | Dir 89/665 | C | on the coordination of the laws, regulations and administrative provisions relating to the application of... | 06 | 13/253 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/28)) |
 | [31992L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0013) | Dir 92/13 | C | coordinating the laws, regulations and administrative provisions relating to the application of Community... | 06 | 13/68 |  | to do |
 | [32002R2195](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2195) | Reg 2195/2002 | EP+C | on the Common Procurement Vocabulary (CPV) | 06 | 15/7 |  | to do |
 | [32009L0081](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0081) | Dir 2009/81 | EP+C | on the coordination of procedures for the award of certain works contracts, supply contracts and service... | 06 | 34/20 |  | to do |
