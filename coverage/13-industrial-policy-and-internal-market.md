@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 9 formalised, 19 partial (a few articles), 156 to do (formalised in Lean: 15.2 %). Articles: 168 of 1,327 covered (12.7 %), 196 partly, in the 28 of 28 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 9 formalised, 20 partial (a few articles), 155 to do (formalised in Lean: 15.8 %). Articles: 184 of 1,418 covered (13.0 %), 203 partly, in the 29 of 29 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -81,7 +81,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.30 Internal market: approximation of laws
 
-121 acts, 104 to do.
+121 acts, 103 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -181,7 +181,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32016L0802](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0802) | Dir 2016/802 | EP+C | relating to a reduction in the sulphur content of certain liquid fuels (codification) | 13, 15 | 12/0 |  | to do |
 | [32016R0426](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0426) | Reg 2016/426 | EP+C | on appliances burning gaseous fuels and repealing Directive 2009/142/EC | 13 | 10/0 |  | to do |
 | [32016R1628](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1628) | Reg 2016/1628 | EP+C | on requirements relating to gaseous and particulate pollutant emission limits and type-approval for... | 13, 15 | 12/1 |  | to do |
-| [32018R0858](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0858) | Reg 2018/858 | EP+C | on the approval and market surveillance of motor vehicles and their trailers, and of systems, components... | 13 | 69/22 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/174)) |
+| [32018R0858](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0858) | Reg 2018/858 | EP+C | on the approval and market surveillance of motor vehicles and their trailers, and of systems, components... | 13 | 69/22 | 16/91, 7 partly | partial: Vehicle type-approval Regulation (EU) 2018/858 as amended: scope (Art. 2), vehicle categories M1 to O4 (Art. 4) with the Annex I criteria for category N and seat counting, with proofs that a vehicle fits at most one category and of the gap for small passenger vehicles with standing space; importers as manufacturers and traceability (Arts. 20, 21); type-approval procedures, applications and granting (Arts. 22, 23, 26); certificate of conformity in paper and electronic format and registration (Arts. 36, 37, 48); EU and national small series with the Annex V limits (Arts. 41 to 43); individual vehicle approvals (Arts. 44 to 47); end-of-series vehicles with the Annex V quotas (Art. 49); minimum market surveillance tests (Art. 8); penalties (Art. 84) and the Commission's fines capped at EUR 30 000 per non-compliant unit (Art. 85); entry into force (Art. 91). Not modelled: authorities' and operators' duties (Arts. 5 to 7, 9 to 19), information folder and notifications (Arts. 24, 25, 27), certificates and conformity of production (Arts. 28 to 35), marks (Art. 38), new technologies (Arts. 39, 40), safeguard procedures (Arts. 50 to 54), parts and equipment (Arts. 55, 56), repair and maintenance information (Arts. 61 to 66), technical services (Arts. 67 to 81), final provisions (Arts. 82, 83, 86 to 90), technical Annexes. |
 | [32019R0515](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0515) | Reg 2019/515 | EP+C | on the mutual recognition of goods lawfully marketed in another Member State and repealing Regulation (EC)... | 13 | 4/0 |  | to do |
 | [32019R0787](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0787) | Reg 2019/787 | EP+C | on the definition, description, presentation and labelling of spirit drinks, the use of the names of... | 13, 15 | 21/5 |  | to do |
 | [32019R1009](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1009) | Reg 2019/1009 | EP+C | laying down rules on the making available on the market of EU fertilising products and amending... | 13 | 11/16 |  | to do |

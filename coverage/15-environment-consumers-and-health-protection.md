@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 13 formalised, 18 partial (a few articles), 92 to do (formalised in Lean: 25.2 %). Articles: 247 of 1,181 covered (20.9 %), 181 partly, in the 31 of 31 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 13 formalised, 19 partial (a few articles), 91 to do (formalised in Lean: 26.0 %). Articles: 250 of 1,242 covered (20.1 %), 194 partly, in the 32 of 32 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -102,7 +102,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.20 Consumers
 
-27 acts, 17 to do.
+27 acts, 16 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -125,7 +125,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32017R0746](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746) | Reg 2017/746 | EP+C | on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU | 15 | 49/0 |  | to do |
 | [32017R2394](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2394) | Reg 2017/2394 | EP+C | on cooperation between national authorities responsible for the enforcement of consumer protection laws... | 15 | 6/7 |  | to do; cross-references checked (consumer) |
 | [32018R0302](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0302) | Reg 2018/302 | EP+C | on addressing unjustified geo-blocking and other forms of discrimination based on customers' nationality,... | 15 | 4/7 |  | to do |
-| [32018R0848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0848) | Reg 2018/848 | EP+C | on organic production and labelling of organic products and repealing Council Regulation (EC) No 834/2007 | 15 | 29/24 |  | to do; cross-references checked (agriculture); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/174)) |
+| [32018R0848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0848) | Reg 2018/848 | EP+C | on organic production and labelling of organic products and repealing Council Regulation (EC) No 834/2007 | 15 | 29/24 | 3/61, 13 partly | partial: Organic production and labelling Regulation (EU) 2018/848 consolidated version of 25 March 2025: scope (Art. 2, Annex I), split production (Art. 9(7) to (9)), conversion periods (Art. 10, Annex II Part I point 1.7, Part II points 1.2.1 and 1.2.2, Part III points 2.1 and 3.1.1), suspected non-compliance (Arts. 28 and 29), terms referring to organic production and the 95 % threshold (Art. 30), compulsory indications, place of farming and EU logo (Arts. 32 and 33), notification, certificate and exemptions (Arts. 34 and 35), groups of operators (Art. 36), imports by compliance or equivalence and the 31 December 2026 expiry (Arts. 45 to 48, C-240/23), dates (Art. 61); not modelled: objectives and principles (Arts. 4 to 8), detailed production rules (Arts. 11 to 27, rest of Annex II), Art. 31, official controls (Arts. 37 to 44), transitional rules (Arts. 49 to 60); cross-references checked (agriculture) |
 | [32019L0713](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0713) | Dir 2019/713 | EP+C | on combating fraud and counterfeiting of non-cash means of payment and replacing Council Framework... | 15, 19 | 5/2 |  | to do |
 | [32020L1828](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L1828) | Dir 2020/1828 | EP+C | on representative actions for the protection of the collective interests of consumers and repealing... | 15 | 5/13 |  | to do; cross-references checked (consumer) |
 | [32023L2225](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L2225) | Dir 2023/2225 | EP+C | on credit agreements for consumers and repealing Directive 2008/48/EC | 15 | 2/1 |  | to do; cross-references checked (consumer) |
