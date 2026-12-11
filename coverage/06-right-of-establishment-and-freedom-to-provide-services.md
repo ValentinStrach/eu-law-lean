@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 6 formalised, 4 partial (a few articles), 85 to do (formalised in Lean: 10.5 %). Articles: 68 of 1,411 covered (4.8 %), 39 partly, in the 10 of 10 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 7 formalised, 4 partial (a few articles), 84 to do (formalised in Lean: 11.6 %). Articles: 83 of 1,426 covered (5.8 %), 39 partly, in the 11 of 11 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -107,18 +107,18 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.30 Public contracts
 
-11 acts, 10 to do.
+11 acts, 9 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31980L0767](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980L0767) | Dir 80/767 | C | adapting and supplementing in respect of certain contracting authorities Directive 77/62/EEC coordinating... | 06 | 1/8 |  | to do |
-| [31989L0665](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0665) | Dir 89/665 | C | on the coordination of the laws, regulations and administrative provisions relating to the application of... | 06 | 13/253 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/28)) |
+| [31989L0665](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0665) | Dir 89/665 | C | on the coordination of the laws, regulations and administrative provisions relating to the application of... | 06 | 13/253 | 15/15 | complete: Remedies Directive as amended by 2007/66 and 2014/23: scope and standing (Art. 1), review powers and automatic suspension (Arts. 1(5), 2), standstill with the 10/15/10-from-receipt pattern and concerned tenderers (Art. 2a), derogations (Art. 2b), review time limits (Art. 2c, C-406/08 Uniplex), ineffectiveness grounds, overriding reasons, VEAT and call-off exceptions (Art. 2d), alternative penalties (Art. 2e), ineffectiveness time limits with the six-month long-stop (Art. 2f), corrective mechanism (Art. 3), VEAT notice and final provisions (Arts. 3a to 6). Proved: the standstill never ends before 10 days, conclusion inside it without a derogation makes the contract ineffective under Art. 2d(1)(b), the C-81/98 Alcatel review window, VEAT and long-stop properties; counterexamples: post ends later, a VEAT notice saves a direct award. Left out: Arts. 1(2), 1(4), 2(2), 2(4), 2(6), 2(8) and 4(1) (docstring only); legal assessments (prior publication required, substantive infringement, effect on chances, overriding reasons) are inputs; national periods longer than the minima; whether Art. 3(4) of 1182/71 extends the calendar-day periods is a transposition parameter |
 | [31992L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0013) | Dir 92/13 | C | coordinating the laws, regulations and administrative provisions relating to the application of Community... | 06 | 13/68 |  | to do |
 | [32002R2195](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2195) | Reg 2195/2002 | EP+C | on the Common Procurement Vocabulary (CPV) | 06 | 15/7 |  | to do |
 | [32009L0081](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0081) | Dir 2009/81 | EP+C | on the coordination of procedures for the award of certain works contracts, supply contracts and service... | 06 | 34/20 |  | to do |
-| [32014L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0023) | Dir 2014/23 | EP+C | on the award of concession contracts | 06 | 48/112 |  | to do |
+| [32014L0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0023) | Dir 2014/23 | EP+C | on the award of concession contracts | 06 | 48/112 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/41)) |
 | [32014L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0024) | Dir 2014/24 | EP+C | on public procurement and repealing Directive 2004/18/EC | 06 | 98/337 | 12/94, 5 partly | core provisions: thresholds 2026-2027 (Art. 4, Del. Reg. 2025/2152), estimated value and lots (Art. 5), in-house and cooperation (Art. 12), time limits (Arts. 27 to 31, 47, 53), exclusion and self-cleaning (Art. 57), award and abnormally low tenders (Arts. 67, 69), modifications (Art. 72) |
-| [32014L0025](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0025) | Dir 2014/25 | EP+C | on procurement by entities operating in the water, energy, transport and postal services sectors and... | 06 | 79/99 |  | to do |
+| [32014L0025](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0025) | Dir 2014/25 | EP+C | on procurement by entities operating in the water, energy, transport and postal services sectors and... | 06 | 79/99 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/41)) |
 | [32022R1031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1031) | Reg 2022/1031 | EP+C | on the access of third-country economic operators, goods and services to the Union’s public procurement... | 06, 11 | 4/3 |  | to do |
 | [32023R2418](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2418) | Reg 2023/2418 | EP+C | on establishing an instrument for the reinforcement of the European defence industry through common... | 06, 13, 18 | 8/0 |  | to do |
 | [32026R2381](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2381) | Reg 2026/2381 | EP+C | on the acceleration of permit-granting processes for defence readiness projects | 06, 13, 18 | 1/0 |  | to do |

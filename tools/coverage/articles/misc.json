@@ -1,43 +1,4 @@
 {
-  "31989L0665": {
-    "version": "01989L0665-20140417",
-    "articles": [
-      "1",
-      "2",
-      "2a",
-      "2b",
-      "2c",
-      "2d",
-      "2e",
-      "2f",
-      "3",
-      "3a",
-      "3b",
-      "4",
-      "4a",
-      "5",
-      "6"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "2a",
-      "2b",
-      "2c",
-      "2d",
-      "2e",
-      "2f",
-      "3",
-      "3a",
-      "3b",
-      "4",
-      "4a",
-      "5",
-      "6"
-    ],
-    "partly": [],
-    "note": "Arts. 1(2), 1(4), 2(2), 2(4), 2(6), 2(8) and 4(1) only described; calendar-day counting under Reg 1182/71 is a transposition parameter."
-  },
   "31992L0043": {
     "version": "01992L0043-20250714",
     "articles": [
@@ -1827,5 +1788,44 @@
       "9"
     ],
     "note": "De minimis, surrender, penalties and certificate calculation; transitional period and authorisation not modelled."
+  },
+  "31989L0665": {
+    "version": "01989L0665-20140417",
+    "articles": [
+      "1",
+      "2",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "2e",
+      "2f",
+      "3",
+      "3a",
+      "3b",
+      "4",
+      "4a",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "2e",
+      "2f",
+      "3",
+      "3a",
+      "3b",
+      "4",
+      "4a",
+      "5",
+      "6"
+    ],
+    "partly": [],
+    "note": "Arts. 1(2), 1(4), 2(2), 2(4), 2(6), 2(8) and 4(1) only described; calendar-day counting under Reg 1182/71 is a transposition parameter."
   }
 }

@@ -16,33 +16,6 @@
     "partly": [],
     "version": "31971R1182"
   },
-  "31979L0007": {
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "note": "never amended or consolidated; Art. 1 (purpose) cited for context, Art. 10 (addressees) not modelled",
-    "partly": [],
-    "version": "31979L0007"
-  },
   "31983R0354": {
     "articles": [
       "1",
@@ -178,30 +151,6 @@
       "2"
     ],
     "version": "01993L0109-20130127"
-  },
-  "31996L0071": {
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "6",
-      "7",
-      "8"
-    ],
-    "note": "Art. 3(9), 3(10) and the website rules of Art. 3(1) not modelled; Arts. 4 (cooperation) and 5 (enforcement) not modelled",
-    "partly": [],
-    "version": "01996L0071-20200730"
   },
   "32000L0078": {
     "articles": [
@@ -956,80 +905,6 @@
     ],
     "version": "02004R0883-20261101"
   },
-  "32006L0054": {
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "21",
-      "22",
-      "23",
-      "24",
-      "25",
-      "26",
-      "27",
-      "28",
-      "29",
-      "30",
-      "31",
-      "32",
-      "33",
-      "34",
-      "35",
-      "36"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "23",
-      "24",
-      "25",
-      "27",
-      "28",
-      "32",
-      "33",
-      "34",
-      "35"
-    ],
-    "note": "Art. 20 deleted by Directive 2024/1500; Arts. 21, 22, 26, 29, 30 (promotion and dialogue duties), 31(2) and 36 not modelled",
-    "partly": [
-      "31"
-    ],
-    "version": "02006L0054-20260619"
-  },
   "32006R0561": {
     "articles": [
       "1",
@@ -1144,77 +1019,6 @@
     ],
     "partly": [],
     "version": "02006R1901-20190128"
-  },
-  "32007R0864": {
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20",
-      "21",
-      "22",
-      "23",
-      "24",
-      "25",
-      "26",
-      "27",
-      "28",
-      "29",
-      "30",
-      "31",
-      "32"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20",
-      "21",
-      "22",
-      "23",
-      "24",
-      "26",
-      "30",
-      "31",
-      "32"
-    ],
-    "note": "never amended; not modelled: Arts. 25, 27, 28 and 29(2)",
-    "partly": [
-      "29"
-    ],
-    "version": "32007R0864"
   },
   "32008L0094": {
     "articles": [
@@ -3896,22 +3700,6 @@
     "partly": [],
     "note": "Art. 1 accession dates from the Treaties of Accession; Arts. 6 to 8 modelled as parameters; Irish derogation from Regs 920/2005, 1257/2010 and 2015/2264"
   },
-  "31997L0081": {
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3"
-    ],
-    "partly": [],
-    "note": "Art. 1 puts the annexed framework agreement into effect; its Clauses 2 to 6 are modelled under Art. 1 (Clause 1 purpose, 4(3), 5(1), 6(3) to (6) not modelled); Art. 2 includes the United Kingdom date of Art. 2(1a) as history; Art. 4 (addressees) not modelled",
-    "version": "01997L0081-19980525"
-  },
   "31999L0070": {
     "articles": [
       "1",
@@ -3927,6 +3715,147 @@
     "partly": [],
     "note": "Art. 1 puts the annexed framework agreement into effect; its Clauses 2 to 8 are modelled under Art. 1 (Clause 1 purpose, Clause 8(2) and (4) to (6) not modelled); Art. 4 (addressees) not modelled",
     "version": "01999L0070-19990710"
+  },
+  "31979L0007": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "note": "never amended or consolidated; Art. 1 (purpose) cited for context, Art. 10 (addressees) not modelled",
+    "partly": [],
+    "version": "31979L0007"
+  },
+  "32006L0054": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "23",
+      "24",
+      "25",
+      "27",
+      "28",
+      "32",
+      "33",
+      "34",
+      "35"
+    ],
+    "note": "Art. 20 deleted by Directive 2024/1500; Arts. 21, 22, 26, 29, 30 (promotion and dialogue duties), 31(2) and 36 not modelled",
+    "partly": [
+      "31"
+    ],
+    "version": "02006L0054-20260619"
+  },
+  "31996L0071": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7",
+      "8"
+    ],
+    "note": "Art. 3(9), 3(10) and the website rules of Art. 3(1) not modelled; Arts. 4 (cooperation) and 5 (enforcement) not modelled",
+    "partly": [],
+    "version": "01996L0071-20200730"
+  },
+  "31997L0081": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "Art. 1 puts the annexed framework agreement into effect; its Clauses 2 to 6 are modelled under Art. 1 (Clause 1 purpose, 4(3), 5(1), 6(3) to (6) not modelled); Art. 2 includes the United Kingdom date of Art. 2(1a) as history; Art. 4 (addressees) not modelled",
+    "version": "01997L0081-19980525"
   },
   "32011R0492": {
     "articles": [
@@ -3973,5 +3902,76 @@
     "note": "Chapter II deleted by Regulation 2016/589 (EURES) and Chapter III Section 2 by Regulation 2019/1149; Art. 13 is an empty heading; the Advisory Committee (Arts. 21 to 28, 35, 39), Arts. 36, 37 and 41 not modelled",
     "partly": [],
     "version": "02011R0492-20210801"
+  },
+  "32007R0864": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "26",
+      "30",
+      "31",
+      "32"
+    ],
+    "note": "never amended; not modelled: Arts. 25, 27, 28 and 29(2)",
+    "partly": [
+      "29"
+    ],
+    "version": "32007R0864"
   }
 }
