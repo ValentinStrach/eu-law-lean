@@ -475,6 +475,8 @@ import EuLawLean.CriminalProcedure.VictimCompensation
 import EuLawLean.CriminalProcedure.VictimCompensationTests
 import EuLawLean.CriminalProcedure.Trafficking
 import EuLawLean.CriminalProcedure.TraffickingTests
+import EuLawLean.CriminalProcedure.Terrorism
+import EuLawLean.CriminalProcedure.TerrorismTests
 import EuLawLean.CriminalProcedure.VictimsRights
 import EuLawLean.CriminalProcedure.VictimsRightsTests
 import EuLawLean.Company.CompanyLaw
