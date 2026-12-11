@@ -58,6 +58,8 @@ import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.Quotas
 import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.Tests
+import EuLawLean.Food.FoodHygiene
+import EuLawLean.Food.FoodHygieneTests
 import EuLawLean.Tax.DAC.DAC6
 import EuLawLean.Tax.DAC.DAC7
 import EuLawLean.Tax.DAC.DAC8
