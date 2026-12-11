@@ -340,6 +340,8 @@ import EuLawLean.Procurement.Value
 import EuLawLean.Procurement.TimeLimits
 import EuLawLean.Procurement.Exclusion
 import EuLawLean.Procurement.Award
+import EuLawLean.Procurement.CPV
+import EuLawLean.Procurement.CPVTests
 import EuLawLean.Procurement.Modification
 import EuLawLean.Procurement.InHouse
 import EuLawLean.Procurement.Tests
