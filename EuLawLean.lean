@@ -172,6 +172,8 @@ import EuLawLean.Digital.ECommerceTests
 import EuLawLean.Digital.EIDAS
 import EuLawLean.Digital.EIDASTests
 import EuLawLean.Digital.CRADataTests
+import EuLawLean.Digital.ConditionalAccess
+import EuLawLean.Digital.ConditionalAccessTests
 import EuLawLean.Digital.DMA
 import EuLawLean.Digital.DSA
 import EuLawLean.Digital.DMADSATests
