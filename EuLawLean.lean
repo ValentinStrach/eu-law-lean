@@ -387,6 +387,8 @@ import EuLawLean.Economy.Assistance
 import EuLawLean.Economy.AssistanceTests
 import EuLawLean.Finance.MiCA
 import EuLawLean.Finance.MiCATests
+import EuLawLean.Finance.SolvencyII
+import EuLawLean.Finance.SolvencyIITests
 import EuLawLean.Finance.SustainableFinance
 import EuLawLean.Finance.SustainableFinanceTests
 import EuLawLean.Programmes.Investment
