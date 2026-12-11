@@ -673,4 +673,84 @@ private def originalOpinionProcedure : ProceduralEvent := .occurredOn ⟨2017, 5
 #guard reviewOriginalPostAssessment .unknown .didNotOccur originalPostAssessment ==
   .unresolvedVersion
 
+-- Art. 2(2)-(3): integration and the mandatory and optional concurrent routes.
+#guard assessmentIntegrationPermitted .existingConsentProcedure true true
+#guard !assessmentIntegrationPermitted .existingConsentProcedure false true
+#guard assessmentIntegrationPermitted .otherExistingProcedure false true
+#guard assessmentIntegrationPermitted .newProcedure false true
+#guard !assessmentIntegrationPermitted .newProcedure true true
+#guard !assessmentIntegrationPermitted .otherExistingProcedure false false
+
+private def concurrentHabitatsAssessment : ConcurrentAssessmentRecord := {
+  eiaRequired := true
+  habitatsOrBirdsAssessmentAlsoRequired := true
+  coordinationOrJointProcedureAppropriate := true
+  fulfilsRelevantBirdsOrHabitatsRequirements := true
+}
+
+#guard !concurrentHabitatsAssessment.safeguardsMet
+#guard ({ concurrentHabitatsAssessment with
+  coordinationOrJointProcedureAppropriate := false }).safeguardsMet
+#guard !({ concurrentHabitatsAssessment with procedure := .coordinated }).safeguardsMet
+#guard ({ concurrentHabitatsAssessment with
+  procedure := .coordinated
+  endeavouredToCoordinateThroughDesignatedAuthority := true }).safeguardsMet
+#guard !({ concurrentHabitatsAssessment with
+  procedure := .joint
+  fulfilsRelevantBirdsOrHabitatsRequirements := false
+  endeavouredToProvideSingleAssessment := true }).safeguardsMet
+#guard !({ concurrentHabitatsAssessment with
+  procedure := .coordinatedAndJoint
+  endeavouredToCoordinateThroughDesignatedAuthority := true }).safeguardsMet
+#guard ({ concurrentHabitatsAssessment with
+  procedure := .coordinatedAndJoint
+  endeavouredToCoordinateThroughDesignatedAuthority := true
+  contraryUnionRuleOnJointAssessment := true }).safeguardsMet
+private def concurrentOtherUnionAssessment : ConcurrentAssessmentRecord := {
+  eiaRequired := true
+  otherUnionAssessmentAlsoRequired := true
+}
+
+#guard concurrentOtherUnionAssessment.safeguardsMet
+#guard !({ concurrentOtherUnionAssessment with procedure := .joint }).safeguardsMet
+#guard !concurrentAssessmentGuidanceComplete true true false
+#guard concurrentAssessmentGuidanceComplete true true true
+#guard concurrentAssessmentGuidanceComplete true false false
+
+-- Original Art. 2(4), C-411/17: even urgent supply risks do not dispense
+-- with the national safeguards or any applicable cross-border procedure.
+private def originalElectricityExemption : ExceptionalExemption := {
+  caseSpecificDecision := true
+  coversOrdinaryAssessment := true
+  exceptionalCase := true
+  alternativeAssessmentConsidered := true
+  publicInformedOfDecisionReasonsAndAnyAlternativeAssessment := true
+  commissionInformedOfReasonsAndApplicableInformationBeforeConsent := true
+}
+
+#guard originalElectricityExemption.appliesUnderOriginalText
+#guard !originalElectricityExemption.applies
+#guard originalElectricitySupplyExemptionSafeguardsMet originalElectricityExemption true true []
+#guard !originalElectricitySupplyExemptionSafeguardsMet originalElectricityExemption false true []
+#guard !originalElectricitySupplyExemptionSafeguardsMet originalElectricityExemption true false []
+#guard !originalElectricitySupplyExemptionSafeguardsMet
+  { originalElectricityExemption with commissionInformedOfReasonsAndApplicableInformationBeforeConsent := false }
+  true true []
+#guard !originalElectricitySupplyExemptionSafeguardsMet originalElectricityExemption true true
+  [({ originStateAwareOfLikelySignificantEffects := .yes }, {})]
+#guard originalElectricitySupplyExemptionSafeguardsMet originalElectricityExemption true true
+  [({ originStateAwareOfLikelySignificantEffects := .yes }, neighbourParticipates)]
+
+-- Art. 2(4)-(5): communication duties are checked separately from exemption validity.
+#guard exemptionDocumentsForwarded false false
+#guard !exemptionDocumentsForwarded true false
+#guard exemptionDocumentsForwarded true true
+#guard exemptionAnnualReportComplete true true
+#guard !exemptionAnnualReportComplete true false
+#guard legislativeWaiverReportingBoundary 0 == ⟨2017, 5, 16⟩
+#guard legislativeWaiverReportingBoundary 1 == ⟨2019, 5, 16⟩
+#guard legislativeWaiverReportingBoundary 2 == ⟨2021, 5, 16⟩
+#guard legislativeWaiverReportComplete [1, 2] [2, 1]
+#guard !legislativeWaiverReportComplete [1, 2] [1]
+
 end EuLaw.Environment.EIA

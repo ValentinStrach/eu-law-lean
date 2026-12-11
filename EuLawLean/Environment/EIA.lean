@@ -7,7 +7,7 @@ Source: <https://eur-lex.europa.eu/eli/dir/2011/92/oj>, consolidated text
 02011L0092-20140515 (<https://eur-lex.europa.eu/eli/dir/2011/92/2014-05-15/eng>).
 The version selectors implement Directive 2014/52/EU, Art. 3
 (<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The original procedure sections use the
-2011 text as published (CELEX 32011L0092, Arts. 3 to 11 and Annexes III and IV).
+2011 text as published (CELEX 32011L0092, Arts. 2 to 11 and Annexes III and IV).
 The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside this model.
 
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
@@ -277,14 +277,36 @@ structure ExceptionalExemption where
   commissionInformedOfReasonsAndApplicableInformationBeforeConsent : Bool := false
   deriving Repr
 
-/-- Art. 2(4): conditions and national safeguards for lifting the ordinary assessment route.
+/-- Original and amended Art. 2(4)(a)-(c): national procedural safeguards for
+    granting an exemption. -/
+def ExceptionalExemption.nationalSafeguardsMet (e : ExceptionalExemption) : Bool :=
+  e.alternativeAssessmentConsidered && e.publicInformedOfDecisionReasonsAndAnyAlternativeAssessment &&
+    e.commissionInformedOfReasonsAndApplicableInformationBeforeConsent
+
+/-- Amended Art. 2(4): conditions and national safeguards for lifting the ordinary assessment route.
     Coverage of the relevant procedure is checked separately. Commission forwarding and annual
     reporting duties are separate. Article 7 is preserved. -/
 def ExceptionalExemption.applies (e : ExceptionalExemption) : Bool :=
   e.caseSpecificDecision && e.exceptionalCase &&
     e.applicationWouldAdverselyAffectProjectPurpose && e.directiveObjectivesMet &&
-    e.alternativeAssessmentConsidered && e.publicInformedOfDecisionReasonsAndAnyAlternativeAssessment &&
-    e.commissionInformedOfReasonsAndApplicableInformationBeforeConsent
+    e.nationalSafeguardsMet
+
+/-- Original Art. 2(4): the original power covered specific projects in exceptional
+    cases. This uses the shared national safeguards and keeps the amended tests
+    concerning the project's purpose and the Directive's objectives separate. -/
+def ExceptionalExemption.appliesUnderOriginalText (e : ExceptionalExemption) : Bool :=
+  e.caseSpecificDecision && e.exceptionalCase && e.nationalSafeguardsMet
+
+/-- Original and amended Art. 2(4): the Commission must immediately forward an
+    exemption dossier once it receives it. This is a separate Commission duty. -/
+def exemptionDocumentsForwarded (commissionReceivedDocuments
+    immediatelyForwardedToOtherMemberStates : Bool) : Bool :=
+  !commissionReceivedDocuments || immediatelyForwardedToOtherMemberStates
+
+/-- Original and amended Art. 2(4): check the Commission's annual report on
+    application of the provision for one reporting year. -/
+def exemptionAnnualReportComplete (toParliament toCouncil : Bool) : Bool :=
+  toParliament && toCouncil
 
 /-- Art. 2(5): evidence for a Member State decision to waive ordinary public consultation. -/
 structure LegislativeWaiver where
@@ -299,6 +321,11 @@ structure LegislativeWaiver where
 def LegislativeWaiver.applies (w : LegislativeWaiver) : Bool :=
   w.projectAdoptedBySpecificNationalLegislativeAct && w.stateDecidedToWaivePublicConsultation &&
     w.directiveObjectivesMet
+
+/-- Art. 2(5): two-year reporting cycle boundaries from 16 May 2017 (cycle zero).
+    This does not assign individual applications on a boundary to a cycle. -/
+def legislativeWaiverReportingBoundary (completedCycles : Nat) : Date :=
+  ⟨2017 + 2 * completedCycles, 5, 16⟩
 
 /-- Art. 4(2)-(5): routes under the applicable national screening rules.
     Direct positive and negative outcomes are reserved for lawful thresholds or criteria
@@ -369,7 +396,7 @@ theorem noCommissionNoticeLeavesAnnexIAssessment (p : ProjectFacts) (purpose : P
     (hn : e.commissionInformedOfReasonsAndApplicableInformationBeforeConsent = false) :
     assessmentRoute p .annexI purpose e screen result = .assessmentRequired := by
   apply annexIAssessmentIndependentOfScreening p purpose e screen result hp hd
-  simp [ExceptionalExemption.applies, hn]
+  simp [ExceptionalExemption.applies, ExceptionalExemption.nationalSafeguardsMet, hn]
 
 /-- Annex III(1)-(3): criteria relevant to both case-by-case screening and setting
     national thresholds. Location includes the full list of sensitive area types. -/
@@ -385,6 +412,13 @@ inductive ScreeningCriterion where
 
 private def allPresent [DecidableEq α] (required supplied : List α) : Bool :=
   required.all (fun item => supplied.contains item)
+
+/-- Art. 2(5): for one reporting cycle, every application of the legislative
+    waiver must be notified to the Commission. The caller supplies the complete
+    list of applications belonging to that cycle. -/
+def legislativeWaiverReportComplete [DecidableEq α] (applications notifiedToCommission : List α) :
+    Bool :=
+  allPresent applications notifiedToCommission
 
 /-- Art. 4(3), Annex III: checks that each criterion established as relevant was
     considered. Relevance is supplied, independently of the submitted record. -/
@@ -452,6 +486,72 @@ theorem lateScreeningWithoutWrittenReasons (days : Nat) (prompt : Bool)
 def coordinatedOrJointProcedureRequired
     (eiaRequired habitatsOrBirdsAssessmentAlsoRequired appropriate : Bool) : Bool :=
   eiaRequired && habitatsOrBirdsAssessmentAlsoRequired && appropriate
+
+/-- Art. 2(2): ways of integrating the assessment into national procedures. -/
+inductive AssessmentIntegration where
+  | existingConsentProcedure | otherExistingProcedure | newProcedure
+  deriving DecidableEq, Repr
+
+/-- Art. 2(2): another or newly established procedure is available where integration
+    into an existing consent procedure is unavailable. The integration must
+    secure the objectives of the Directive. -/
+def assessmentIntegrationPermitted (route : AssessmentIntegration)
+    (existingConsentIntegrationAvailable directiveObjectivesSecured : Bool) : Bool :=
+  directiveObjectivesSecured &&
+    match route with
+    | .existingConsentProcedure => existingConsentIntegrationAvailable
+    | .otherExistingProcedure | .newProcedure => !existingConsentIntegrationAvailable
+
+/-- Art. 2(3), first to fourth subparagraphs: parallel assessments can remain
+    separate or use coordination, a joint assessment, or both procedures. -/
+inductive ConcurrentAssessmentProcedure where
+  | separate | coordinated | joint | coordinatedAndJoint
+
+/-- Art. 2(3), first to fourth subparagraphs: distinguish the required procedure
+    for appropriate concurrent Birds or Habitats cases from optional coordination
+    or a joint procedure under other Union legislation. The effort obligations
+    attach to the chosen procedures, subject to contrary rules in relevant Union law. -/
+structure ConcurrentAssessmentRecord where
+  eiaRequired : Bool := false
+  habitatsOrBirdsAssessmentAlsoRequired : Bool := false
+  otherUnionAssessmentAlsoRequired : Bool := false
+  coordinationOrJointProcedureAppropriate : Bool := false
+  procedure : ConcurrentAssessmentProcedure := .separate
+  fulfilsRelevantBirdsOrHabitatsRequirements : Bool := false
+  endeavouredToCoordinateThroughDesignatedAuthority : Bool := false
+  endeavouredToProvideSingleAssessment : Bool := false
+  contraryUnionRuleOnCoordination : Bool := false
+  contraryUnionRuleOnJointAssessment : Bool := false
+
+/-- Art. 2(3), first to fourth subparagraphs: test the provision of the relevant
+    procedure and the distinct effort obligations. Providing a procedure does
+    not by itself establish fulfilment of the Birds or Habitats requirements. -/
+def ConcurrentAssessmentRecord.safeguardsMet (record : ConcurrentAssessmentRecord) : Bool :=
+  let required := coordinatedOrJointProcedureRequired record.eiaRequired
+    record.habitatsOrBirdsAssessmentAlsoRequired record.coordinationOrJointProcedureAppropriate
+  let concurrent := record.eiaRequired &&
+    (record.habitatsOrBirdsAssessmentAlsoRequired || record.otherUnionAssessmentAlsoRequired)
+  let coordinationMet := record.contraryUnionRuleOnCoordination ||
+    record.endeavouredToCoordinateThroughDesignatedAuthority
+  let jointMet := record.contraryUnionRuleOnJointAssessment ||
+    record.endeavouredToProvideSingleAssessment
+  if !concurrent then true
+  else
+    match record.procedure with
+    | .separate => !required
+    | .coordinated => (!required || record.fulfilsRelevantBirdsOrHabitatsRequirements) && coordinationMet
+    | .joint => (!required || record.fulfilsRelevantBirdsOrHabitatsRequirements) && jointMet
+    | .coordinatedAndJoint =>
+      (!required || record.fulfilsRelevantBirdsOrHabitatsRequirements) && coordinationMet && jointMet
+
+/-- Art. 2(3), fifth subparagraph: check Commission guidance for setting up these
+    procedures for concurrent assessments under the EIA Directive and the Habitats,
+    Birds, Water Framework or Industrial Emissions Directive. -/
+def concurrentAssessmentGuidanceComplete (eiaRequired
+    habitatsBirdsWaterOrIndustrialEmissionsAssessmentAlsoRequired guidanceProvided : Bool) :
+    Bool :=
+  !(eiaRequired && habitatsBirdsWaterOrIndustrialEmissionsAssessmentAlsoRequired) ||
+    guidanceProvided
 
 /-- Art. 3(1)-(2): environmental factors and project vulnerability to relevant risks. -/
 inductive EnvironmentalFactor where
@@ -590,6 +690,24 @@ def TransboundaryConsultation.safeguardsMet
 def transboundarySafeguardsMet (otherStates : List
     (TransboundaryFacts × TransboundaryConsultation)) : Bool :=
   otherStates.all (fun state => state.2.safeguardsMet state.1)
+
+/-- Original Art. 2(4), Art. 7 and C-411/17, paras. 95-102: for an electricity-supply
+    exemption from assessment, the risk must be reasonably probable and the project
+    sufficiently urgent to justify dispensing with assessment. The national
+    safeguards and any transboundary obligations also remain applicable. -/
+def originalElectricitySupplyExemptionSafeguardsMet (exemption : ExceptionalExemption)
+    (supplyRiskReasonablyProbable sufficientlyUrgentToDispenseWithAssessment : Bool)
+    (otherStates : List (TransboundaryFacts × TransboundaryConsultation)) : Bool :=
+  exemption.appliesUnderOriginalText && exemption.coversOrdinaryAssessment &&
+    supplyRiskReasonablyProbable && sufficientlyUrgentToDispenseWithAssessment &&
+    transboundarySafeguardsMet otherStates
+
+/-- Original Art. 2(4) and C-411/17, para. 101: urgency cannot replace evidence of a
+    reasonably probable risk to electricity supply. -/
+theorem electricitySupplyUrgencyAloneInsufficient (exemption : ExceptionalExemption)
+    (otherStates : List (TransboundaryFacts × TransboundaryConsultation)) :
+    originalElectricitySupplyExemptionSafeguardsMet exemption false true otherStates = false := by
+  simp [originalElectricitySupplyExemptionSafeguardsMet]
 
 /-- Arts. 2(4) and 7: the exceptional route still requires completion of any applicable
     transboundary steps. It does not determine compliance with the remaining provisions. -/
