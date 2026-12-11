@@ -765,6 +765,8 @@ import EuLawLean.CriminalProcedure.Terrorism
 import EuLawLean.CriminalProcedure.TerrorismTests
 import EuLawLean.CriminalProcedure.VictimsRights
 import EuLawLean.CriminalProcedure.VictimsRightsTests
+import EuLawLean.CriminalProcedure.ViolenceAgainstWomen
+import EuLawLean.CriminalProcedure.ViolenceAgainstWomenTests
 import EuLawLean.Company.CompanyLaw
 import EuLawLean.Company.CompanyLawTests
 import EuLawLean.Company.DueDiligence
