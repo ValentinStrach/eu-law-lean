@@ -135,6 +135,8 @@ import EuLawLean.Agriculture.CAP.Conditionality
 import EuLawLean.Agriculture.CAP.Tests
 import EuLawLean.CrossRef.Report.Agriculture
 import EuLawLean.Consumer.Dir2019_771
+import EuLawLean.Consumer.GeoBlocking
+import EuLawLean.Consumer.GeoBlockingTests
 import EuLawLean.Consumer.Dir2019_770
 import EuLawLean.Consumer.GuaranteeTests
 import EuLawLean.Consumer.MisleadingAdvertising
