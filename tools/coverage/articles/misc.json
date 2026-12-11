@@ -141,6 +141,41 @@
     ],
     "note": "Food definition, precaution, safety, traceability and recall only; EFSA (Chapter III) not modelled."
   },
+  "32003L0004": {
+    "version": "32003L0004",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "partly": [
+      "6",
+      "8"
+    ],
+    "note": "Original text, never amended; Art. 1 objectives cited for context only; Arts. 6 and 8 modelled as Boolean requirements."
+  },
   "32003L0087": {
     "version": "02003L0087-20240301",
     "articles": [
