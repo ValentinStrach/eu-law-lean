@@ -417,3 +417,5 @@ import EuLawLean.Migration.FamilyReunification
 import EuLawLean.Migration.FamilyReunificationTests
 import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
+import EuLawLean.Migration.LongTermResidents
+import EuLawLean.Migration.LongTermResidentsTests
