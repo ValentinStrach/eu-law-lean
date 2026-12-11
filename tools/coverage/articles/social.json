@@ -3731,6 +3731,7 @@
       "10"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
@@ -3738,10 +3739,9 @@
       "6",
       "7",
       "8",
-      "9"
+      "9",
+      "10"
     ],
-    "note": "never amended or consolidated; Art. 1 (purpose) cited for context, Art. 10 (addressees) not modelled",
-    "partly": [],
     "version": "31979L0007"
   },
   "32006L0054": {
@@ -5141,17 +5141,15 @@
       "1",
       "2",
       "3",
+      "4",
       "5",
+      "6",
       "7",
       "8",
       "9",
       "10",
       "10a",
       "11"
-    ],
-    "partly": [
-      "4",
-      "6"
     ],
     "note": "Consolidated 01991L0383-20070628 (M1: Directive 2007/30, Art. 10(3) deleted, Art. 10a inserted); no later amending act recorded by CELLAR. Art. 1 classification of fixed-term agency contracts under Art. 1(2), same-day information under Arts. 3 and 7, and the per-work reading of the Art. 5(1) option are assumptions."
   },
@@ -5410,15 +5408,13 @@
     ],
     "covered": [
       "1",
+      "2",
+      "3",
       "4",
       "5",
       "6"
     ],
-    "partly": [
-      "2",
-      "3"
-    ],
-    "note": "Operative rules in the Annex (Agreement Paras. 1 to 17); Paras. 11, 13 and 14 partly as Boolean inputs, Paras. 15 and 16 not modelled."
+    "note": "Operative rules in the Annex (Agreement Paras. 1 to 17); Paras. 11, 13 and 14 partly as Boolean inputs, Paras. 15 and 16 not modelled. Art. 2 is modelled on an ordinal level of protection."
   },
   "32022L2041": {
     "version": "32022L2041",

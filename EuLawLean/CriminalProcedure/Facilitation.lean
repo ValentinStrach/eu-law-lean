@@ -373,4 +373,31 @@ theorem no_measures_not_compliant (r k : Bool) : (Transposition.mk none r k).com
 theorem bound_iff (s : State) : bound s = false ↔ s = .denmark := by
   cases s <;> simp [bound]
 
+/-! ## Art. 3: scope of the sanctions; Art. 4(2): information of the other Member States -/
+
+/-- Art. 3: the infringements a national sanctions regime covers. -/
+structure SanctionScope where
+  /-- Infringements of Art. 1 (facilitation). -/
+  art1Covered : Bool
+  /-- Infringements of Art. 2 (instigation, participation, attempt). -/
+  art2Covered : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 3: both kinds of infringement carry sanctions with the three qualities. -/
+def art3Compliant (sc : SanctionScope) (s : Sanctions) : Bool :=
+  sc.art1Covered && sc.art2Covered && s.compliant
+
+/-- Art. 3: a regime that leaves out the Art. 2 forms of participation does not comply. -/
+theorem sanctions_need_art2 (sc : SanctionScope) (s : Sanctions) (h : sc.art2Covered = false) :
+    art3Compliant sc s = false := by
+  simp [art3Compliant, h]
+
+/-- Art. 4(2), last sentence: once a Member State communicates its provisions, the Commission
+    informs the other Member States. -/
+def commissionInformsOthers (communicated informed : Bool) : Bool := !communicated || informed
+
+/-- Art. 4(1): 4 December 2004 was in time, 5 December 2004 was not. -/
+theorem transposition_strict :
+    transposedInTime ⟨2004, 12, 4⟩ = true ∧ transposedInTime ⟨2004, 12, 5⟩ = false := by decide
+
 end EuLaw.CriminalProcedure.Facilitation

@@ -972,4 +972,62 @@ theorem impl2023_2765_entries_match :
     impl2023_2765_entries.length = impl2023_2765.persons ∧ impl2023_2765.entities = 0 ∧
       impl2023_2765_entries.map (·.number) = [14, 15] := by decide
 
+/-- Art. 1 and Annex of Implementing Regulation 2016/1127, section I: the persons listed, by
+    primary name (aliases and identifiers omitted), in the order of the Annex. Entries 11 to 13
+    were added by Implementing Regulation 2016/2373 (M1, from 23 December 2016). -/
+def impl2016_1127_persons : List String :=
+  [ "ABDOLLAHI Hamed",
+    "AL-NASSER, Abdelkarim Hussein Mohamed",
+    "AL YACOUB, Ibrahim Salih Mohammed",
+    "ARBABSIAR Manssor",
+    "BOUYERI, Mohammed",
+    "IZZ-AL-DIN, Hasan",
+    "MOHAMMED, Khalid Shaikh",
+    "SHAHLAI Abdul Reza",
+    "SHAKURI Ali Gholam",
+    "SOLEIMANI Qasem",
+    "EL HAJJ, Hassan Hassan",
+    "MELIAD, Farah",
+    "ȘANLI, Dalokay" ]
+
+/-- Art. 1 and Annex of 2016/1127, section II: the groups and entities listed, by primary
+    name. -/
+def impl2016_1127_entities : List String :=
+  [ "Abu Nidal Organisation",
+    "Al-Aqsa Martyrs' Brigade",
+    "Al-Aqsa e.V.",
+    "Babbar Khalsa",
+    "Communist Party of the Philippines",
+    "Gama'a al-Islamiyya",
+    "İslami Büyük Doğu Akıncılar Cephesi",
+    "Hamas",
+    "Hizballah Military Wing",
+    "Hizbul Mujahideen",
+    "Hofstadgroep",
+    "Khalistan Zindabad Force",
+    "Kurdistan Workers' Party",
+    "Liberation Tigers of Tamil Eelam",
+    "Ejército de Liberación Nacional",
+    "Palestinian Islamic Jihad",
+    "Popular Front for the Liberation of Palestine",
+    "Popular Front for the Liberation of Palestine — General Command",
+    "Fuerzas armadas revolucionarias de Colombia",
+    "Devrimci Halk Kurtuluș Partisi-Cephesi",
+    "Sendero Luminoso",
+    "Teyrbazen Azadiya Kurdistan" ]
+
+/-- Art. 1 of 2016/1127: the original Annex lists the 10 persons and 22 groups and entities
+    recorded for the act; 2016/2373 brought the persons to 13. -/
+theorem impl2016_1127_annex :
+    (impl2016_1127_persons.take 10).length = impl2016_1127.persons ∧
+      impl2016_1127_persons.length = 13 ∧
+      impl2016_1127_entities.length = impl2016_1127.entities := by decide
+
+/-- Art. 2 of 2016/1127: Implementing Regulation 2015/2425 (the previous list) is repealed from
+    the entry into force of 2016/1127 (Art. 3: the day after publication in OJ L 188 of
+    13 July 2016). -/
+def impl2015_2425_repealedFrom : Date := impl2016_1127.inForceFrom
+
+theorem impl2015_2425_repealed : impl2015_2425_repealedFrom = ⟨2016, 7, 14⟩ := rfl
+
 end EuLaw.Sanctions.Terrorism

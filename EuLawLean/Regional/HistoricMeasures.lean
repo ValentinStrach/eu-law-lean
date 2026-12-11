@@ -651,4 +651,43 @@ theorem islands_exclusions :
   refine ⟨fun b => ?_, rfl, rfl⟩
   rfl
 
+/-! ## Reg. 1506/76 Arts. 1 and 3: budget limit and Commission decision -/
+
+/-- Art. 1: the Community participates "within the limit of the Budget appropriations for this
+    purpose": the contributions decided must not exceed the appropriations. -/
+def friuliWithinAppropriations (appropriations : Nat) (contributions : List Nat) : Bool :=
+  decide (contributions.foldl (· + ·) 0 ≤ appropriations)
+
+/-- Art. 1: the purpose of an aided investment: reconstruction and improvement of economic and
+    social infrastructures in Friuli/Venezia Giulia made necessary by the May 1976 earthquake. -/
+structure FriuliProject where
+  inRegion : Bool
+  infrastructure : Bool
+  neededBecauseOfEarthquake : Bool
+  /-- Art. 3: priority score of the investment (higher is more urgent). -/
+  priority : Nat
+  /-- Art. 3: contribution towards expediting the economic recovery of the region. -/
+  recoveryContribution : Nat
+  deriving DecidableEq, Repr
+
+def FriuliProject.eligible (p : FriuliProject) : Bool :=
+  p.inRegion && p.infrastructure && p.neededBecauseOfEarthquake
+
+/-- Art. 3: the Commission decides, having regard to the priority of the investment and its
+    contribution to the recovery; the model ranks eligible projects by those two criteria, in
+    that order. The weighing itself is the Commission's discretion; the ranking only fixes that
+    no other criterion enters. -/
+def FriuliProject.before (p q : FriuliProject) : Bool :=
+  q.priority < p.priority ||
+    (p.priority == q.priority && q.recoveryContribution < p.recoveryContribution)
+
+/-- Art. 1: a project outside the region is never eligible. -/
+theorem friuli_outside_region (p : FriuliProject) (h : p.inRegion = false) :
+    p.eligible = false := by
+  simp [FriuliProject.eligible, h]
+
+/-- Art. 1: the empty programme respects any budget. -/
+theorem friuli_nothing_within (a : Nat) : friuliWithinAppropriations a [] = true := by
+  simp [friuliWithinAppropriations]
+
 end EuLaw.Regional.HistoricMeasures

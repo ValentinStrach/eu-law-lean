@@ -57,7 +57,7 @@ Each ruling was read in the text of the judgment on CELLAR on 11 December 2026.
 
 * Art. 1: definition of an irregularity.
 * Art. 2(2): legal basis prior to the irregularity, and retroactive application of the less
-  severe penalty. Art. 2(1), (3) and (4) are not modelled.
+  severe penalty. Art. 2(1), (3) and (4) are modelled at the end of the module.
 * Art. 3: limitation in proceedings (period, start, interruption, absolute limit, multiannual
   programmes), period for implementing a penalty decision, longer national periods.
 * Art. 4: administrative measures, limited to the advantage plus interest; artificially
@@ -70,7 +70,7 @@ Each ruling was read in the text of the judgment on CELLAR on 11 December 2026.
 * Art. 10: later adoption of the general rules on checks on the spot (Regulation 2185/96).
 * Art. 11: entry into force on 26 December 1995.
 
-Not modelled: Art. 8 (checks by the Member States).
+Art. 8 (checks by the Member States) is modelled at the end of the module.
 
 ## Assumptions
 
@@ -1055,5 +1055,75 @@ theorem no_clear_basis_no_penalty (o : Operator) : o.penalisable false = false :
 theorem uninformed_check_unlawful (c : OnTheSpot) (h : c.informed = none) :
     c.lawful = false := by
   simp [OnTheSpot.lawful, OnTheSpot.memberStateInformed, h]
+
+/-! ## Art. 2(1), (3), (4) and Art. 8: necessity, sources and checks -/
+
+/-- Art. 2(1): administrative checks, measures and penalties are introduced only in so far as
+    necessary for the proper application of Union law, and must be effective, proportionate
+    and dissuasive. -/
+structure Instrument where
+  necessary : Bool
+  effective : Bool
+  proportionate : Bool
+  dissuasive : Bool
+  deriving DecidableEq, Repr
+
+def Instrument.art2_1Ok (i : Instrument) : Bool :=
+  i.necessary && i.effective && i.proportionate && i.dissuasive
+
+/-- Art. 2(3): the factors Union law weighs in fixing the nature and scope of measures and
+    penalties. -/
+inductive Factor where
+  | natureAndSeriousness
+  | advantageGrantedOrReceived
+  | degreeOfResponsibility
+  deriving DecidableEq, Repr
+
+def art2_3Factors : List Factor :=
+  [.natureAndSeriousness, .advantageGrantedOrReceived, .degreeOfResponsibility]
+
+/-- Art. 2(3): a scale that ignores one of the three factors is not one Art. 2(3) allows. -/
+def scaleOk (considered : List Factor) : Bool := art2_3Factors.all (· ∈ considered)
+
+/-- Art. 2(3) and (4): who decides what. Union law fixes the nature and scope; national law
+    governs the procedures, subject to Union law. -/
+inductive Question where
+  | natureAndScope
+  | procedure
+  deriving DecidableEq, Repr
+
+inductive Source where
+  | unionLaw
+  | nationalLawSubjectToUnionLaw
+  deriving DecidableEq, Repr
+
+def Question.governedBy : Question → Source
+  | .natureAndScope => .unionLaw
+  | .procedure => .nationalLawSubjectToUnionLaw
+
+theorem scale_needs_responsibility :
+    scaleOk [.natureAndSeriousness, .advantageGrantedOrReceived] = false := by decide
+
+/-- Art. 8(1): Member States ensure the regularity and reality of transactions involving the
+    Union's financial interests. Art. 8(2): checks are appropriate to each sector and
+    proportionate, take account of national practice and avoid excessive economic constraints
+    or costs; nature, frequency and procedure of on-the-spot checks come from sectoral rules.
+    Art. 8(3): sectoral rules ensure equivalent checks. -/
+structure Checks where
+  regularityAndReality : Bool
+  appropriateToSector : Bool
+  proportionate : Bool
+  noExcessiveCosts : Bool
+  frequencyFromSectoralRules : Bool
+  equivalentAcrossMemberStates : Bool
+  deriving DecidableEq, Repr
+
+def Checks.ok (c : Checks) : Bool :=
+  c.regularityAndReality && c.appropriateToSector && c.proportionate && c.noExcessiveCosts &&
+    c.frequencyFromSectoralRules && c.equivalentAcrossMemberStates
+
+theorem checks_need_proportionality (c : Checks) (h : c.proportionate = false) :
+    c.ok = false := by
+  simp [Checks.ok, h]
 
 end EuLaw.Budget.FinancialInterests

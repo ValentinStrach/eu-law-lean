@@ -1008,4 +1008,54 @@ theorem withdrawn_witness :
   ⟨{ limit := { submission := .rejectionComments, set := ⟨2026, 3, 2⟩, period := .weeks 4 } },
     by decide, by decide, by decide, by decide⟩
 
+/-! ## Art. 14(2), (4), (5), (7) and (8): conduct of the oral hearing -/
+
+/-- Art. 14(4): how a person invited appears. -/
+inductive Appearance where
+  | inPerson
+  | legalRepresentative
+  | representativeUnderConstitution
+  /-- Only for undertakings and associations: an agent from their permanent staff. -/
+  | permanentStaffAgent
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 14(4): the appearance is admissible; a staff agent only for an undertaking or an
+    association of undertakings. -/
+def appearanceOk (isUndertaking : Bool) : Appearance → Bool
+  | .inPerson | .legalRepresentative | .representativeUnderConstitution => true
+  | .permanentStaffAgent => isUndertaking
+  | .other => false
+
+/-- Art. 14(5): lawyers may always assist; other qualified persons only if the Hearing Officer
+    admits them. -/
+def assistanceOk (isLawyer admittedByHearingOfficer : Bool) : Bool :=
+  isLawyer || admittedByHearingOfficer
+
+/-- Art. 14(7): who may be allowed by the Hearing Officer to ask questions. -/
+def mayBeAllowedToAsk : Person → Bool
+  | _ => true
+
+/-- Art. 14(2): the Commission sets the date; Art. 14(6): separate hearing or joint, having
+    regard to business secrets; Art. 14(8): the recording is made available on request,
+    with regard to the legitimate interest in protecting business secrets. -/
+structure HearingConduct where
+  dateSetByCommission : Bool
+  heardSeparately : Bool
+  secretsAtStake : Bool
+  recordingRequested : Bool
+  recordingMadeAvailable : Bool
+  secretsRedacted : Bool
+  deriving DecidableEq, Repr
+
+def HearingConduct.ok (h : HearingConduct) : Bool :=
+  h.dateSetByCommission &&
+    (!h.recordingRequested || (h.recordingMadeAvailable && (!h.secretsAtStake || h.secretsRedacted)))
+
+/-- Art. 14(4): a natural person cannot send a staff agent. -/
+theorem staff_agent_only_undertakings : appearanceOk false .permanentStaffAgent = false := rfl
+
+/-- Art. 14(5): an unadmitted non-lawyer may not assist. -/
+theorem unadmitted_assistant : assistanceOk false false = false := rfl
+
 end EuLaw.Competition.AntitrustProcedure

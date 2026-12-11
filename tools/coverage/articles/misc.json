@@ -3079,15 +3079,14 @@
     ],
     "covered": [
       "1",
+      "2",
+      "4",
       "5",
       "6",
       "7",
       "8"
     ],
-    "partly": [
-      "2"
-    ],
-    "note": "Art. 2 timing rule modelled on dates (comment period ends before any foreclosing decision and the decision); due account, reasonable efforts, identification of the public and time-frames are inputs. Art. 4 (amendments to 96/61, repealed) not modelled. Art. 3 was deleted by 2011/92."
+    "note": "Art. 2 timing rule modelled on dates; due account, reasonable efforts, identification of the public and time-frames are inputs. Art. 4 (amendments to 96/61, repealed) is modelled as the rules stood in 96/61. Art. 3 was deleted by 2011/92."
   },
   "32003R0058": {
     "version": "32003R0058",
@@ -7296,15 +7295,13 @@
     "covered": [
       "1",
       "2",
+      "3",
+      "4",
       "5",
       "6",
       "7"
     ],
-    "partly": [
-      "3",
-      "4"
-    ],
-    "note": "Not amended; Art. 3 sanctions and Art. 4 reference and communication are Boolean findings."
+    "note": "Not amended; the qualities of the Art. 3 sanctions are findings of national law."
   },
   "32002L0049": {
     "version": "02002L0049-20210729",
@@ -10185,14 +10182,11 @@
     ],
     "covered": [
       "1",
-      "3",
-      "5"
-    ],
-    "partly": [
       "2",
-      "4"
-    ],
-    "note": "Art. 2: Art. 50a(2) settlement power and Art. 62c only as Boolean inputs."
+      "3",
+      "4",
+      "5"
+    ]
   },
   "32019R0472": {
     "version": "02019R0472-20190814",
@@ -12599,7 +12593,9 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
+      "4",
       "5",
       "6",
       "7",
@@ -12607,11 +12603,7 @@
       "9",
       "10"
     ],
-    "partly": [
-      "2",
-      "4"
-    ],
-    "note": "Annex II criteria (a) to (c) and the Art. 2(2) presentation conditions (conspicuous, same field of vision, separated, bold) are Boolean inputs; Art. 4 is modelled as a closed list of kinds of national measure."
+    "note": "Annex II criteria (a) to (c) and the Art. 2(2) presentation conditions (conspicuous, same field of vision, separated, bold) are factual inputs; Art. 4 is modelled as a closed list of kinds of national measure."
   },
   "31975L0324": {
     "version": "01975L0324-20180212",
@@ -12654,14 +12646,12 @@
     ],
     "covered": [
       "1",
+      "2",
+      "3",
       "4",
       "6"
     ],
-    "partly": [
-      "2",
-      "3"
-    ],
-    "note": "Art. 5 deleted by Reg 1224/2009 Art. 121(1) from 1 January 2010; its original text is modelled as a dated historical rule. Arts. 2 and 3 partly: the scientific and biological grounds of the Council's choices and the merits of the Commission's examination are inputs."
+    "note": "Art. 5 deleted by Reg 1224/2009 Art. 121(1) from 1 January 2010; its original text is modelled as a dated historical rule. The scientific and biological grounds of the Council choices of Art. 2 and the merits of the Commission examination under Art. 3 are inputs."
   },
   "32001L0086": {
     "version": "32001L0086",
@@ -20576,16 +20566,14 @@
     "covered": [
       "1",
       "2",
+      "3",
       "4",
       "5",
+      "6",
       "7",
       "8"
     ],
-    "partly": [
-      "3",
-      "6"
-    ],
-    "note": "Arts. 3 and 6 as Boolean inputs; Annex III coordinates and most optional species of Annex I not modelled."
+    "note": "Annex III coordinates and most optional species of Annex I not modelled; the qualitative conditions of Arts. 3 and 6 are inputs."
   },
   "32015R0755": {
     "version": "02015R0755-20170519",

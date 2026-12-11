@@ -920,4 +920,50 @@ structure Statistics where
 def Statistics.compliant (s : Statistics) : Bool :=
   s.offencesRegistered && s.personsProsecuted && s.personsConvicted && s.transmitted
 
+/-- Arts. 13 and 14: which offences each duty concerns, by the article of the Directive that
+    defines the offence (3 to 8). -/
+inductive Duty1314 where
+  /-- Art. 13(1): exchange of information through the points of contact: Arts. 3 to 8. -/
+  | exchange
+  /-- Art. 13(3): reporting channels: Arts. 3 to 6. -/
+  | reporting
+  /-- Art. 14(1), (2): statistics: Arts. 3 to 7. -/
+  | statistics
+  deriving DecidableEq, Repr
+
+def Duty1314.covers (d : Duty1314) (offenceArticle : Nat) : Bool :=
+  decide (3 ≤ offenceArticle) &&
+    match d with
+    | .exchange => decide (offenceArticle ≤ 8)
+    | .reporting => decide (offenceArticle ≤ 6)
+    | .statistics => decide (offenceArticle ≤ 7)
+
+/-- Arts. 13(3) and 14(1): intercepting data (Art. 6) must be reportable, tools (Art. 7) are in
+    the statistics but need no reporting channel, and incitement or attempt (Art. 8) is only
+    exchanged. -/
+theorem duty_scopes :
+    Duty1314.reporting.covers 6 = true ∧ Duty1314.reporting.covers 7 = false ∧
+      Duty1314.statistics.covers 7 = true ∧ Duty1314.statistics.covers 8 = false ∧
+      Duty1314.exchange.covers 8 = true := by decide
+
+/-- Art. 13(2): the Commission forwards the notified point of contact to the other Member States
+    and the competent Union agencies; Art. 14(3): it publishes a consolidated review of the
+    statistics and submits it to those agencies. -/
+structure CommissionDuties where
+  contactForwarded : Bool
+  reviewPublished : Bool
+  reviewSubmittedToAgencies : Bool
+  deriving DecidableEq, Repr
+
+def CommissionDuties.ok (c : CommissionDuties) (contactNotified statisticsTransmitted : Bool) :
+    Bool :=
+  (!contactNotified || c.contactForwarded) &&
+    (!statisticsTransmitted || (c.reviewPublished && c.reviewSubmittedToAgencies))
+
+/-- Art. 14(1): the recording system exists before data can be produced; the statistics are
+    compliant only if each Art. 14(2) figure is supplied. -/
+theorem statistics_need_convictions (s : Statistics) (h : s.personsConvicted = false) :
+    s.compliant = false := by
+  simp [Statistics.compliant, h]
+
 end EuLaw.CriminalProcedure.InformationSystemsAttacks

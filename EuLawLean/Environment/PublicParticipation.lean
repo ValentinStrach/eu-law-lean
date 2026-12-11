@@ -54,10 +54,8 @@ IPPC amendments (Art. 4 and Annex II) went into Directive 96/61/EC, codified by 
   Directive 96/62/EC (ambient air), (g) Art. 6(1) of Directive (EU) 2016/2284 (national air
   pollution control programmes).
 
-Not modelled: Art. 4 and Annex II (amendments to Directive 96/61/EC, whose content now lies in
-Directive 2010/75/EU; of the content inserted by Art. 4, `EuLawLean.Environment.IndustrialEmissions`
-models only the substantial change rule, in its Art. 20(3) form, not participation or access to
-justice). Case
+Art. 4 (amendments to Directive 96/61/EC, now repealed) is modelled at the end of the module as
+the rules stood in 96/61; Annex V (Annex II here) is the Art. 2(2) procedure. Case
 law on the amended provisions (for example on prohibitive costs) is not cited, since none was
 read in this run.
 
@@ -484,5 +482,92 @@ theorem final_dates_ordered :
 
 /-- Art. 5: the report deadline has passed by 11 December 2026 (a one-off duty). -/
 theorem report_deadline_passed : reportDeadline < (⟨2026, 12, 11⟩ : Date) := by decide
+
+/-! ## Art. 4: amendments to Directive 96/61/EC (IPPC)
+
+Art. 4 amended Directive 96/61/EC, since repealed (codified by 2008/1/EC, then recast in
+Directive 2010/75/EU). The amended rules are modelled as they stood in 96/61. -/
+
+/-- Art. 4(1)(a), new last sentence of Art. 2(10)(b) of 96/61: a change or extension is
+    substantial if, in itself, it meets the Annex I threshold, if any. -/
+def substantialByThreshold (changeCapacity : Nat) (threshold : Option Nat) : Bool :=
+  match threshold with
+  | some t => decide (t ≤ changeCapacity)
+  | none => false
+
+/-- Art. 4(1)(b), new Art. 2(14) of 96/61: a member of the public is "concerned" if affected or
+    likely to be affected by, or having an interest in, the permit decision; an environmental
+    NGO meeting national requirements is deemed to have an interest. -/
+structure Concerned where
+  member : Member
+  affected : Bool
+  interest : Bool
+  environmentalNgoMeetingNationalRules : Bool := false
+  deriving DecidableEq, Repr
+
+def Concerned.isConcerned (c : Concerned) : Bool :=
+  c.member.isPublic && (c.affected || c.interest || c.environmentalNgoMeetingNationalRules)
+
+/-- Art. 4(3)(a), new Art. 15(1) of 96/61: the permit procedures in which the public concerned
+    has early and effective opportunities to participate, under the Annex V procedure. -/
+inductive PermitProcedure where
+  | newInstallation
+  | substantialChange
+  | updateUnderArt13_2
+  | otherUpdate
+  deriving DecidableEq, Repr
+
+def PermitProcedure.participation : PermitProcedure → Bool
+  | .otherUpdate => false
+  | _ => true
+
+/-- Art. 4(2), new indent of Art. 6(1) of 96/61: the application describes the main
+    alternatives, if any, studied by the applicant, in outline. Art. 4(3)(b), new Art. 15(5):
+    after the decision, the public is told its content (with the permit and conditions) and the
+    reasons, including on the participation process. -/
+structure PermitFile where
+  mainAlternativesOutlined : Bool
+  alternativesStudied : Bool
+  decisionContentPublished : Bool
+  reasonsPublished : Bool
+  deriving DecidableEq, Repr
+
+def PermitFile.ok (f : PermitFile) : Bool :=
+  (!f.alternativesStudied || f.mainAlternativesOutlined) && f.decisionContentPublished &&
+    f.reasonsPublished
+
+/-- Art. 4(4), new Art. 15a of 96/61: standing to challenge decisions, acts or omissions subject
+    to participation: a member of the public concerned with a sufficient interest or, where
+    national law requires it, maintaining the impairment of a right; a qualifying NGO is deemed
+    to satisfy both. -/
+def hasStanding (c : Concerned) (impairmentTest sufficientInterest rightImpaired : Bool) : Bool :=
+  c.isConcerned &&
+    (c.environmentalNgoMeetingNationalRules ||
+      (if impairmentTest then rightImpaired else sufficientInterest))
+
+/-- Art. 15a: an NGO meeting national requirements always has standing, whatever test applies. -/
+theorem ngo_standing (m : Member) (hm : m.isPublic = true) (a i t s r : Bool) :
+    hasStanding ⟨m, a, i, true⟩ t s r = true := by
+  simp [hasStanding, Concerned.isConcerned, hm]
+
+/-- Art. 4(5), new Art. 17(1), (3) and (4) of 96/61: transboundary cases. Information goes to the
+    other Member State at the same time as to the own nationals, the consultation results are
+    taken into consideration, and the decision and Art. 15(5) information are forwarded. -/
+structure Transboundary where
+  significantEffectsOrRequest : Bool
+  informedSimultaneously : Bool
+  resultsConsidered : Bool
+  decisionForwarded : Bool
+  deriving DecidableEq, Repr
+
+def Transboundary.ok (t : Transboundary) : Bool :=
+  !t.significantEffectsOrRequest ||
+    (t.informedSimultaneously && t.resultsConsidered && t.decisionForwarded)
+
+/-- Art. 4(6) and Annex II: Annex V added to 96/61 (public participation procedure); the
+    procedure itself is that of Art. 2(2) of this Directive, modelled above. -/
+theorem threshold_rule_example : substantialByThreshold 60 (some 50) = true ∧
+    substantialByThreshold 40 (some 50) = false ∧ substantialByThreshold 1000 none = false := by
+  decide
 
 end EuLaw.Environment.PublicParticipation

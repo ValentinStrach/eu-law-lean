@@ -1214,4 +1214,30 @@ theorem art8_entryIntoForce : entryIntoForce published none = ⟨2009, 4, 20⟩ 
 theorem wellFormed_witness : wellFormed [] ⟨[], []⟩ [] = true := by
   decide
 
+/-! ## Art. 3, second sentence, and Art. 6(1) and (3): reports and their examination -/
+
+/-- Art. 3, second sentence: when sampling is used, its details and the proportion of the data
+    derived by it go in the Art. 6(1) report; Art. 6(1), second sentence: the Commission, with
+    the Member States, draws up a summary of the reports; Art. 6(3): once a year, the Commission
+    examines with the Member States the methodological reports, data availability and
+    reliability. -/
+structure ReportCycle where
+  usesSampling : Bool
+  report : MethodReport
+  summaryDrawnUp : Bool
+  examinedThisYear : Bool
+  deriving DecidableEq, Repr
+
+def ReportCycle.ok (r : ReportCycle) : Bool :=
+  r.report.complete r.usesSampling && r.summaryDrawnUp && r.examinedThisYear
+
+/-- Art. 3: a Member State that samples but omits the sampling proportion breaches Art. 3. -/
+theorem sampling_needs_proportion (r : ReportCycle) (hs : r.usesSampling = true)
+    (hp : r.report.samplingProportion = false) : r.ok = false := by
+  simp [ReportCycle.ok, MethodReport.complete, hs, hp]
+
+/-- Art. 3: where CFP provisions dictate otherwise, no sampling is permitted. -/
+theorem cfp_overrides (e : Bool) : samplingPermitted true e = false := by
+  simp [samplingPermitted]
+
 end EuLaw.Fisheries.CatchStatistics

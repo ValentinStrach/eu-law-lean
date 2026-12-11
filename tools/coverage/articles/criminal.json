@@ -464,17 +464,15 @@
       "10",
       "11",
       "12",
+      "13",
+      "14",
       "15",
       "16",
       "17",
       "18",
       "19"
     ],
-    "partly": [
-      "13",
-      "14"
-    ],
-    "note": "Arts. 13 and 14 (contact points, reporting channels, statistics) modelled as Boolean inputs, apart from the eight-hour period of Art. 13(1)."
+    "note": "Arts. 13 and 14: organisational duties (contact point, reporting channels, statistics) are findings; the offence scope of each duty and the eight-hour period are computed."
   },
   "32018R1805": {
     "version": "02018R1805-20250501",

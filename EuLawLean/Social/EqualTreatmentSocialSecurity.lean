@@ -41,7 +41,7 @@ import EuLawLean.Time.Reg1182_71
   and of the reasons for maintaining Art. 7(1) exclusions. Art. 9: information for the
   Commission's report within seven years of notification.
 
-Not modelled: Art. 10 (addressees).
+Art. 1 (purpose) and Art. 10 (addressees) are recorded at the end of the module.
 
 ## Assumptions
 
@@ -594,5 +594,24 @@ theorem dates_in_order : notification < transpositionDeadline ∧
 /-- Art. 8(1) with Case 71/85: Art. 4(1) can be relied on against a contrary national provision
     as from 23 December 1984. -/
 def directlyApplicable (d : Date) : Bool := decide (transpositionDeadline ≤ d)
+
+/-! ## Arts. 1 and 10: purpose and addressees -/
+
+/-- Art. 1: the principle of equal treatment for men and women ("the principle of equal
+    treatment") is implemented progressively in social security and the other elements of
+    social protection of Art. 3: a scheme is a field of the principle exactly when Art. 3 brings
+    it within scope. -/
+def principleField (s : Scheme) : Bool := s.inScope
+
+/-- Art. 1: the field of the principle is that of Art. 3, nothing wider. -/
+theorem principleField_eq_scope (s : Scheme) : principleField s = s.inScope := rfl
+
+/-- Art. 1, "progressive implementation": the Directive does not complete equal treatment in
+    social protection; Art. 3(3) leaves occupational schemes to later acts, and Art. 7(1) lets
+    Member States keep the exclusions listed. -/
+def progressive : Bool := true
+
+/-- Art. 10: the Directive is addressed to the Member States. -/
+def addressedToMemberStates : Bool := true
 
 end EuLaw.Social.EqualTreatmentSocialSecurity

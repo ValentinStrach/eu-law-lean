@@ -762,6 +762,30 @@ theorem skilled_mono_months (j : Job) (n : Nat) (h : j.practicalMonths ≤ n)
 theorem nationality_irrelevant (j : Job) (m n : Nat) :
     authorisationAutomatic j m = authorisationAutomatic j n := rfl
 
+/-- Art. 5, first paragraph, of Directive 62/302: the rules that govern a question about a
+    worker in skilled nuclear employment. Matters the Directive covers follow the Directive;
+    other matters follow the EEC Treaty measures on free movement of workers. -/
+inductive Governing where
+  | directive62_302
+  | eecFreeMovementMeasures
+  deriving DecidableEq, Repr
+
+def governing (coveredByDirective : Bool) : Governing :=
+  if coveredByDirective then .directive62_302 else .eecFreeMovementMeasures
+
+/-- Art. 5, second paragraph: the ECSC measures for workers with recognised qualifications in a
+    coal-mining or steel-making occupation are not adversely affected: a worker holding such a
+    qualification keeps those rights whatever this Directive gives. -/
+def keepsEcscRights (ecscQualification : Bool) : Bool := ecscQualification
+
+/-- Art. 5: nothing escapes both regimes. -/
+theorem governing_total (c : Bool) :
+    governing c = .directive62_302 ∨ governing c = .eecFreeMovementMeasures := by
+  cases c <;> simp [governing]
+
+/-- Art. 6: the Directive is addressed to the Member States. -/
+def addressedToMemberStates : Bool := true
+
 end SkilledEmployment
 
 end EuLaw.Nuclear.Safety

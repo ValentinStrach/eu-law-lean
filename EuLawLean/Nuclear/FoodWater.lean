@@ -771,6 +771,24 @@ theorem spices_free_movement (d : Nat) (h : d ≤ 10000) :
     mayRestrictOnIrradiationGround .driedHerbsSpicesSeasonings d true = false := by
   simp [mayRestrictOnIrradiationGround, authorised, maxDose, h]
 
+/-- Art. 3 of Directive 1999/3: the procedure for amending the Directive (and so the Annex
+    list): that of Art. 100a of the EC Treaty (now the ordinary legislative procedure under
+    Art. 114 TFEU), not a Commission act. -/
+inductive AmendmentRoute where
+  | art100aProcedure
+  | commissionAct
+  deriving DecidableEq, Repr
+
+def amendmentLawful : AmendmentRoute → Bool
+  | .art100aProcedure => true
+  | .commissionAct => false
+
+/-- Art. 3: the Commission alone cannot add a foodstuff to the list. -/
+theorem no_commission_amendment : amendmentLawful .commissionAct = false := rfl
+
+/-- Art. 6: the Directive is addressed to the Member States. -/
+def addressedToMemberStates : Bool := true
+
 end Irradiation
 
 end EuLaw.Nuclear.FoodWater

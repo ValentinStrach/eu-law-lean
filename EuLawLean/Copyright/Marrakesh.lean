@@ -659,4 +659,59 @@ theorem other_disability_optional (p : Person) (w : Work) (h : isBeneficiary p =
     regime true p w = .optionalNational ∧ regime false p w = .authorisation := by
   simp [regime, h, ho]
 
+/-! ## Regulation 2017/1563: subject matter and personal data (Arts. 1 and 6) -/
+
+/-- The exchange a situation describes, for Art. 1 of the Regulation. -/
+structure Exchange where
+  /-- Between the Union and a third country that is a party to the Marrakesh Treaty. -/
+  withThirdCountryParty : Bool
+  /-- Of accessible format copies of works or other subject matter. -/
+  accessibleFormatCopies : Bool
+  /-- For the benefit of beneficiary persons (blind, visually impaired or otherwise
+      print-disabled). -/
+  forBeneficiaries : Bool
+  /-- Within the field harmonised by Directives 2001/29, 2006/115, 2009/24, 96/9 and
+      2017/1564. -/
+  inHarmonisedField : Bool
+  /-- With the authorisation of the rightholder (then no exception is needed). -/
+  authorised : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 1 of the Regulation: its uniform rules govern the cross-border exchange, without the
+    rightholder's authorisation, of accessible format copies between the Union and third
+    countries party to the Treaty, for beneficiary persons, within the harmonised field.
+    Exchanges between Member States fall under the Directive instead. -/
+def Exchange.governedByRegulation (x : Exchange) : Bool :=
+  x.withThirdCountryParty && x.accessibleFormatCopies && x.forBeneficiaries &&
+    x.inHarmonisedField && !x.authorised
+
+/-- Art. 1 of the Regulation: an authorised exchange needs no uniform rule. -/
+theorem authorised_outside_regulation (x : Exchange) (h : x.authorised = true) :
+    x.governedByRegulation = false := by
+  simp [Exchange.governedByRegulation, h]
+
+/-- Art. 1 of the Regulation: an exchange inside the Union is not governed by it. -/
+theorem internal_outside_regulation (x : Exchange) (h : x.withThirdCountryParty = false) :
+    x.governedByRegulation = false := by
+  simp [Exchange.governedByRegulation, h]
+
+/-- The data-protection acts Art. 6 of the Regulation names, and those now applying. -/
+inductive DataAct where
+  | directive95_46
+  | gdpr
+  | ePrivacy2002_58
+  deriving DecidableEq, Repr
+
+/-- Art. 6 of the Regulation: processing of personal data under it complies with Directives
+    95/46/EC and 2002/58/EC; under Art. 94(2) of Regulation 2016/679 the reference to 95/46 is
+    read, from 25 May 2018, as a reference to the GDPR. -/
+def art6Applicable (d : Date) : List DataAct :=
+  if (⟨2018, 5, 25⟩ : Date) ≤ d then [.gdpr, .ePrivacy2002_58]
+  else [.directive95_46, .ePrivacy2002_58]
+
+/-- Art. 6: when the Regulation became applicable (12 October 2018), the GDPR and the ePrivacy
+    Directive governed its processing. -/
+theorem art6_at_application :
+    art6Applicable regulationApplication = [.gdpr, .ePrivacy2002_58] := by decide
+
 end EuLaw.Copyright.Marrakesh

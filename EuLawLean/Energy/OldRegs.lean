@@ -331,6 +331,17 @@ theorem timetable_covers (y : Nat) (hy : firstYear ≤ y) :
     timetableFirstYear (timetableIndex y) ≤ y ∧ y < timetableFirstYear (timetableIndex y) + 5 := by
   unfold timetableFirstYear timetableIndex; omega
 
+/-- Art. 8: the Directive entered into force on the day of its publication, OJ L 31 of
+    2 February 2001. -/
+def inForce : Date := ⟨2001, 2, 2⟩
+
+/-- Art. 8: in force before the first summer-time period it governs (25 March 2001). -/
+theorem inForce_before_2001_start : inForce < startDate 2001 := by decide
+
+/-- Art. 9: the Directive is addressed to the Member States; it binds them, not clock users,
+    and Art. 6 leaves the overseas territories outside the change of time. -/
+def addressedToMemberStates : Bool := true
+
 end SummerTime
 
 /-! ## Regulation (EC) No 2964/95: registration of crude oil imports and deliveries -/
@@ -594,6 +605,49 @@ theorem below_threshold_other (p : Project) (ha : p.aim ≠ .decommissioning)
     (hs : p.sector ≠ .reactors) (hc : p.cost ≤ threshold p) : outcome p = .none := by
   have : ¬ p.cost > threshold p := by omega
   unfold outcome; simp only [ha, this, hs, ↓reduceIte]
+
+/-- Art. 3: the content of a communication under Art. 1(1). It must include, and is limited
+    to, the details needed for the discussion of Art. 43 Euratom, in particular (a) to (d). -/
+structure Communication where
+  /-- Art. 3(a): type of products or activity and production or storage capacity. -/
+  productsAndCapacity : Bool
+  /-- Art. 3(b): total expenditure directly chargeable to the project. -/
+  totalExpenditure : Bool
+  /-- Art. 3(c): the time likely to be needed to carry out the project. -/
+  duration : Bool
+  /-- Art. 3(d): prospects for supplies to and operation of the installation. -/
+  supplyAndOperation : Bool
+  /-- Details beyond what the Art. 43 Euratom discussion needs. -/
+  extraneousDetails : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 3: "shall include and be limited to": all four items, nothing beyond. -/
+def Communication.ok (c : Communication) : Bool :=
+  c.productsAndCapacity && c.totalExpenditure && c.duration && c.supplyAndOperation &&
+    !c.extraneousDetails
+
+/-- Art. 3: a communication without the expenditure figure is incomplete. -/
+theorem communication_needs_expenditure (c : Communication) (h : c.totalExpenditure = false) :
+    c.ok = false := by
+  simp [Communication.ok, h]
+
+/-- Art. 3: a communication carrying details beyond Art. 43 Euratom is not one Art. 3 allows to
+    be required. -/
+theorem communication_limited (c : Communication) (h : c.extraneousDetails = true) :
+    c.ok = false := by
+  simp [Communication.ok, h]
+
+/-- Art. 4: the regulations defining notifiable investment projects: Regulation No 4 of 1958 was
+    repealed by this Regulation, which alone applies. -/
+inductive Instrument where
+  | euratomReg4_1958
+  | reg2587_1999
+  deriving DecidableEq, Repr
+
+/-- Art. 4: whether an instrument still applies. -/
+def Instrument.applies : Instrument → Bool
+  | .euratomReg4_1958 => false
+  | .reg2587_1999 => true
 
 end Investment
 

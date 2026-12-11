@@ -1044,4 +1044,48 @@ theorem pericles_evaluation_dates :
     period of three months, extendable by three. -/
 def objectionPeriodMonths (extended : Bool) : Nat := if extended then 6 else 3
 
+/-! ## Regulation 1103/97: definitions and entry into force (Arts. 1 and 6) -/
+
+/-- Art. 1, first indent: the kinds of legal instrument. Banknotes and coins are excluded as
+    payment instruments. -/
+inductive Instrument1103 where
+  | legislation
+  | administrativeAct
+  | judicialDecision
+  | contract
+  | unilateralAct
+  | paymentInstrument
+  | banknotesAndCoins
+  | otherWithLegalEffect
+  deriving DecidableEq, Repr
+
+def Instrument1103.isLegalInstrument : Instrument1103 → Bool
+  | .banknotesAndCoins => false
+  | _ => true
+
+/-- Art. 1, second indent: a participating Member State is one that adopts the single currency
+    (on the adoption date of the Annex to Regulation 974/98). -/
+def participatingOn (c : Country) (d : Date) : Bool := decide (adoption c ≤ d)
+
+/-- Art. 1, fourth indent (as amended by 2595/2000): national currency units are those defined
+    on the day before the start of the third stage, or the day before the euro replaces the
+    currency of a later adopter. -/
+def nationalUnitDefinedOn (c : Country) : Date := Date.ofDays ((adoption c).toDays - 1)
+
+/-- Art. 1: for the first eleven, the national currency unit is as defined on
+    31 December 1998; for Bulgaria, on 31 December 2025. -/
+theorem nationalUnit_dates :
+    nationalUnitDefinedOn .france = ⟨1998, 12, 31⟩ ∧
+      nationalUnitDefinedOn .bulgaria = ⟨2025, 12, 31⟩ := by decide
+
+/-- Art. 1, third indent: the conversion rates are those fixed by the Council (Regulation
+    2866/98), the `rate` table above. -/
+theorem conversionRates_fixed (c : Country) : (rate c).SixSignificant := by
+  cases c <;> decide
+
+/-- Art. 6: entry into force on the day following publication (OJ L 162, 19.6.1997). -/
+def reg1103InForce : Date := (⟨1997, 6, 19⟩ : Date).addDays 1
+
+theorem reg1103InForce_eq : reg1103InForce = ⟨1997, 6, 20⟩ := by decide
+
 end EuLaw.Economy.Euro

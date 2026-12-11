@@ -110,12 +110,13 @@
       "6"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
-      "5"
+      "5",
+      "6"
     ],
-    "partly": [],
     "note": "Art. 2 (ECU) spent since 1999 but modelled."
   },
   "31997R1467": {
@@ -5125,16 +5126,14 @@
       "6"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
       "5",
       "6"
     ],
-    "partly": [
-      "1"
-    ],
-    "note": "Art. 1 partly: the purpose and the list of measures are qualitative (Boolean inputs). The 60 % rule of Art. 3(4) is compared in the same price basis (the text does not say which)."
+    "note": "The 60 % rule of Art. 3(4) is compared in the same price basis (the text does not say which). The Art. 1(2) purpose test is an input, the list being non-exhaustive."
   },
   "31998R2533": {
     "version": "01998R2533-20260312",

@@ -788,4 +788,50 @@ def penaltiesAdequate (effective proportionate dissuasive : Bool) : Bool :=
     a maximum working time lowered. -/
 def moreFavourableRest (national agreement : Nat) : Bool := decide (agreement ≤ national)
 
+/-! ## Arts. 2 and 3: minimum requirements and penalties -/
+
+/-- Art. 2: a change of the national level of protection (on an ordinal scale) from `before`
+    to `after`, against the level the Agreement requires (`minimum`). Art. 2(1): more favourable
+    provisions are always allowed. Art. 2(2), first sentence: implementation is never a ground
+    for a reduction. Second sentence: other changes remain open if the minimum requirements are
+    respected. -/
+def changeLawful (minimum before after : Nat) (groundIsImplementation : Bool) : Bool :=
+  decide (minimum ≤ after) && (!groundIsImplementation || decide (before ≤ after))
+
+/-- Art. 2(1): raising the level is always lawful once the minimum was met. -/
+theorem more_favourable_lawful (m b a : Nat) (g : Bool) (hb : m ≤ b) (ha : b ≤ a) :
+    changeLawful m b a g = true := by
+  simp [changeLawful]
+  omega
+
+/-- Art. 2(2): no reduction grounded on implementation. -/
+theorem no_reduction_by_implementation (m b a : Nat) (h : a < b) :
+    changeLawful m b a true = false := by
+  simp [changeLawful]
+  omega
+
+/-- Art. 2(3): where a Union or national provision, custom or practice is more favourable to the
+    workers, it prevails over the Directive: the applicable level is the higher one. -/
+def applicableLevel (directive : Nat) (moreFavourable : Option Nat) : Nat :=
+  match moreFavourable with
+  | some l => max directive l
+  | none => directive
+
+theorem applicable_ge_directive (d : Nat) (o : Option Nat) : d ≤ applicableLevel d o := by
+  cases o with
+  | none => exact Nat.le_refl d
+  | some l => exact Nat.le_max_left d l
+
+/-- Art. 3: Member States determine the penalties for infringements of the national
+    provisions; these are effective, proportionate and dissuasive (findings of national law). -/
+structure Penalties where
+  determined : Bool
+  effective : Bool
+  proportionate : Bool
+  dissuasive : Bool
+  deriving DecidableEq, Repr
+
+def Penalties.ok (p : Penalties) : Bool :=
+  p.determined && p.effective && p.proportionate && p.dissuasive
+
 end EuLaw.Social.InlandWaterwaysWorkingTime
