@@ -149,6 +149,8 @@ import EuLawLean.Consumer.RepresentativeActions
 import EuLawLean.Consumer.RepresentativeActionsTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
+import EuLawLean.Social.SupplementaryPensions
+import EuLawLean.Social.SupplementaryPensionsTests
 import EuLawLean.Social.Tachographs
 import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting

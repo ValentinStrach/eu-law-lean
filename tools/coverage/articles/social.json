@@ -5119,6 +5119,39 @@
     ],
     "note": "Arts. 4 to 8 qualitative duties as Boolean inputs; Arts. 11, 12 and 17 not modelled"
   },
+  "31998L0049": {
+    "version": "31998L0049",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "11"
+    ],
+    "partly": [
+      "7",
+      "9"
+    ],
+    "note": "Art. 4 modelled as equal treatment of movers and comparable stayers; Art. 7 adequacy and Art. 9 procedure are Boolean inputs; Art. 12 not operative"
+  },
   "31991L0383": {
     "version": "01991L0383-20070628",
     "articles": [
