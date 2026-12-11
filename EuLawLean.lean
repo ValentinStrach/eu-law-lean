@@ -115,6 +115,8 @@ import EuLawLean.Consumer.PackageTravel
 import EuLawLean.Consumer.PackageTravelTests
 import EuLawLean.Consumer.PriceIndication
 import EuLawLean.Consumer.PriceIndicationTests
+import EuLawLean.Consumer.RepresentativeActions
+import EuLawLean.Consumer.RepresentativeActionsTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Social.Tachographs
