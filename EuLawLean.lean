@@ -1245,6 +1245,8 @@ import EuLawLean.Digital.EPrivacy
 import EuLawLean.Digital.EPrivacyTests
 import EuLawLean.Digital.ElectronicCommunications
 import EuLawLean.Digital.ElectronicCommunicationsTests
+import EuLawLean.Digital.InstitutionsCybersecurity
+import EuLawLean.Digital.InstitutionsCybersecurityTests
 import EuLawLean.Digital.InteroperableEurope
 import EuLawLean.Digital.InteroperableEuropeTests
 import EuLawLean.Digital.GigabitInfrastructure
