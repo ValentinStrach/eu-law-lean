@@ -2333,6 +2333,29 @@
     ],
     "note": "Original text, never amended; Art. 1 objectives cited for context only; Arts. 6 and 8 modelled as Boolean requirements."
   },
+  "32003L0035": {
+    "version": "02003L0035-20161231",
+    "articles": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "partly": [
+      "2"
+    ],
+    "note": "Art. 2 timing rule modelled on dates (comment period ends before any foreclosing decision and the decision); due account, reasonable efforts, identification of the public and time-frames are inputs. Art. 4 (amendments to 96/61, repealed) not modelled. Art. 3 was deleted by 2011/92."
+  },
   "32001L0042": {
     "version": "32001L0042",
     "articles": [
