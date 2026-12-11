@@ -107,6 +107,8 @@ import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.MarketOrganisation
 import EuLawLean.Fisheries.MarketOrganisationTests
+import EuLawLean.Fisheries.Mediterranean
+import EuLawLean.Fisheries.MediterraneanTests
 import EuLawLean.Fisheries.NorthSea
 import EuLawLean.Fisheries.NorthSeaTests
 import EuLawLean.Fisheries.Quotas
