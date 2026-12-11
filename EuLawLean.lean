@@ -649,6 +649,8 @@ import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
 import EuLawLean.Migration.SchengenBorders
 import EuLawLean.Migration.SchengenBordersTests
+import EuLawLean.Migration.StudentsResearchers
+import EuLawLean.Migration.StudentsResearchersTests
 import EuLawLean.Migration.VisaCode
 import EuLawLean.Migration.VisaCodeTests
 import EuLawLean.Migration.TemporaryProtection
