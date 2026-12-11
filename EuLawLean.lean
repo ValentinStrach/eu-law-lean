@@ -68,6 +68,8 @@ import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.Tests
 import EuLawLean.Food.AddedNutrients
 import EuLawLean.Food.AddedNutrientsTests
+import EuLawLean.Food.Additives
+import EuLawLean.Food.AdditivesTests
 import EuLawLean.Food.AnimalByProducts
 import EuLawLean.Food.AnimalByProductsTests
 import EuLawLean.Food.FoodHygiene
