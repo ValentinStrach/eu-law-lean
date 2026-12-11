@@ -1107,6 +1107,8 @@ import EuLawLean.Environment.MarineStrategy
 import EuLawLean.Environment.MarineStrategyTests
 import EuLawLean.Environment.MiningWaste
 import EuLawLean.Environment.MiningWasteTests
+import EuLawLean.Environment.Nagoya
+import EuLawLean.Environment.NagoyaTests
 import EuLawLean.Environment.GMO
 import EuLawLean.Environment.GMOTests
 import EuLawLean.Environment.Groundwater
