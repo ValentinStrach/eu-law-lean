@@ -409,6 +409,8 @@ import EuLawLean.Security.Firearms
 import EuLawLean.Security.CriticalEntities
 import EuLawLean.Security.SAFE
 import EuLawLean.Security.SecurityTests
+import EuLawLean.Social.CollectiveRedundancies
+import EuLawLean.Social.CollectiveRedundanciesTests
 import EuLawLean.Sanctions.IranYemenLibya
 import EuLawLean.Sanctions.IranYemenLibyaTests
 import EuLawLean.Sanctions.EuropeAsia
