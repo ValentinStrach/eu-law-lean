@@ -13572,6 +13572,38 @@
     ],
     "note": "Original text, never amended; reuses ServicesDirective and OfficialJournal."
   },
+  "32018R0644": {
+    "version": "32018R0644",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "13"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "note": "Arts. 3, 6, 7 and 8 are qualitative duties modelled as Boolean inputs; Art. 11 only the report dates."
+  },
   "32006L0007": {
     "version": "02006L0007-20140101",
     "articles": [
