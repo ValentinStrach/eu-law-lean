@@ -1213,6 +1213,8 @@ import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
 import EuLawLean.Migration.ReturnBorderProcedure
 import EuLawLean.Migration.ReturnBorderProcedureTests
+import EuLawLean.Migration.SISBorders
+import EuLawLean.Migration.SISBordersTests
 import EuLawLean.Migration.SISReturn
 import EuLawLean.Migration.SISReturnTests
 import EuLawLean.Migration.EmployerSanctions
