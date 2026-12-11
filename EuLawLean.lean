@@ -112,6 +112,8 @@ import EuLawLean.Agriculture.CMO.ExceptionalMeasures
 import EuLawLean.Agriculture.CMO.Tests
 import EuLawLean.Agriculture.VarietiesCatalogue
 import EuLawLean.Agriculture.VarietiesCatalogueTests
+import EuLawLean.Agriculture.VegetableSeed
+import EuLawLean.Agriculture.VegetableSeedTests
 import EuLawLean.Agriculture.Organic
 import EuLawLean.Agriculture.OrganicTests
 import EuLawLean.Agriculture.CAP.DirectPayments
