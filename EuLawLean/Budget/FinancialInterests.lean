@@ -731,7 +731,7 @@ structure OnTheSpot where
   deriving Repr
 
 /-- Art. 9(2) and Art. 10: a basis in the sectoral rules or, from 1 January 1997, in
-    Regulation 2185/96, whose own conditions are not modelled. -/
+    Regulation 2185/96, whose own conditions are modelled in `Budget.OnTheSpotChecks`. -/
 def OnTheSpot.hasBasis (c : OnTheSpot) : Bool :=
   c.sectoralBasis || decide (onTheSpotRulesApply ≤ c.day)
 

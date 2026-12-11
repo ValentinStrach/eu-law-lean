@@ -455,6 +455,8 @@ import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
 import EuLawLean.Budget.OLAF
 import EuLawLean.Budget.OLAFTests
+import EuLawLean.Budget.OnTheSpotChecks
+import EuLawLean.Budget.OnTheSpotChecksTests
 import EuLawLean.Social.EqualTreatmentSocialSecurity
 import EuLawLean.Social.EqualTreatmentSocialSecurityTests
 import EuLawLean.Social.GenderEquality
