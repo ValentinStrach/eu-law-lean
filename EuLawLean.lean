@@ -947,6 +947,8 @@ import EuLawLean.Finance.Securitisation
 import EuLawLean.Finance.SecuritisationTests
 import EuLawLean.Finance.SEPA
 import EuLawLean.Finance.SEPATests
+import EuLawLean.Finance.SFTR
+import EuLawLean.Finance.SFTRTests
 import EuLawLean.Finance.SettlementFinality
 import EuLawLean.Finance.SettlementFinalityTests
 import EuLawLean.Finance.SolvencyII
