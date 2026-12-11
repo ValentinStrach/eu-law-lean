@@ -739,6 +739,8 @@ import EuLawLean.Migration.StudentsResearchers
 import EuLawLean.Migration.StudentsResearchersTests
 import EuLawLean.Migration.VisaCode
 import EuLawLean.Migration.VisaCodeTests
+import EuLawLean.Migration.VisaList
+import EuLawLean.Migration.VisaListTests
 import EuLawLean.Migration.TemporaryProtection
 import EuLawLean.Migration.TemporaryProtectionTests
 import EuLawLean.Migration.LongTermResidents
