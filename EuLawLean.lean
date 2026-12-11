@@ -194,6 +194,8 @@ import EuLawLean.Agriculture.Organic
 import EuLawLean.Agriculture.OrganicTests
 import EuLawLean.Agriculture.POSEI
 import EuLawLean.Agriculture.POSEITests
+import EuLawLean.Agriculture.OrnamentalPlants
+import EuLawLean.Agriculture.OrnamentalPlantsTests
 import EuLawLean.Agriculture.PlantHealth
 import EuLawLean.Agriculture.PlantHealthTests
 import EuLawLean.Agriculture.RuralDevelopment
