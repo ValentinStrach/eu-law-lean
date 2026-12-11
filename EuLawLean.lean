@@ -401,6 +401,8 @@ import EuLawLean.Regional.Funds2014
 import EuLawLean.Regional.Funds2014Tests
 import EuLawLean.Competition.UnfairTradingPractices
 import EuLawLean.Competition.UnfairTradingPracticesTests
+import EuLawLean.Consumer.ADR
+import EuLawLean.Consumer.ADRTests
 import EuLawLean.Competition.AidEnabling
 import EuLawLean.Competition.AidEnablingTests
 import EuLawLean.Competition.BlockExemptions
