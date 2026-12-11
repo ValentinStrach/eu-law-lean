@@ -50,7 +50,7 @@ No case of the Court of Justice is cited: none was read from CELLAR in this run.
 
 Not modelled: Clause 1 (purpose), Clause 4(3) (arrangements left to Member States), Clause 5(1)
 (obstacles to part-time work: a duty to identify and review, with no testable content), Clause
-6(3) to (6), Art. 2(2) (communication of national provisions), Art. 4 (addressees).
+6(3) to (6), Art. 2(2) (communication of national provisions).
 
 ## Assumptions
 
@@ -514,5 +514,26 @@ theorem halfTimer_example :
 theorem pro_rata_difference_lawful :
     payHalf.partTime < payHalf.fullTime ∧ payHalf.complies = true ∧
       ({ payHalf with proRata := false } : Condition).complies = false := by decide
+
+/-! ## Art. 4: addressees -/
+
+/-- Art. 4: who the Directive is addressed to. Under the third paragraph of Art. 288 TFEU a
+    directive binds, as to the result to be achieved, each Member State to which it is addressed,
+    leaving the choice of form and methods to the national authorities. -/
+inductive Addressee where
+  | memberState
+  | employer
+  | worker
+  deriving DecidableEq, Repr
+
+/-- Art. 4: the Directive is addressed to the Member States, and to no one else; the duties of
+    employers and the rights of workers come from the national transposing measures. -/
+def Addressee.bound : Addressee → Bool
+  | .memberState => true
+  | _ => false
+
+/-- Art. 4: every Member State, and only the Member States, are addressees. -/
+theorem bound_iff (a : Addressee) : a.bound = true ↔ a = .memberState := by
+  cases a <;> simp [Addressee.bound]
 
 end EuLaw.Social.PartTimeWork

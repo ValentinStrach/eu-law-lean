@@ -1040,4 +1040,17 @@ theorem general_government_not_financial (m : Measure)
     (h : m.target = .generalGovernmentInstitution) : m.prohibited = false := by
   simp [Measure.prohibited, Measure.privilegedAccess, h, InstitutionKind.financial]
 
+/-- Art. 9 of Regulation 3603/93 and Art. 5 of Regulation 3604/93: both enter into force on
+    1 January 1994, the start of the second stage of economic and monetary union. -/
+def reg3603_3604InForce : Date := ⟨1994, 1, 1⟩
+
+/-- Art. 9 of 3603/93 and Art. 5 of 3604/93: whether the two Regulations apply on a date. -/
+def reg3603_3604Apply (d : Date) : Bool := decide (reg3603_3604InForce ≤ d)
+
+/-- Art. 9 of 3603/93 and Art. 5 of 3604/93: they did not yet apply on 31 December 1993 and
+    apply from 1 January 1994. -/
+theorem reg3603_3604_dates :
+    reg3603_3604Apply ⟨1993, 12, 31⟩ = false ∧ reg3603_3604Apply ⟨1994, 1, 1⟩ = true := by
+  decide
+
 end EuLaw.Economy.EuroSurveillance

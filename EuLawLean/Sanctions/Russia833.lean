@@ -1176,6 +1176,31 @@ def MediaAct.appliesFrom : MediaAct → Date
   | .ir2024_1776 => ⟨2024, 6, 25⟩
   | .ir2025_701 => ⟨2025, 4, 9⟩
 
+/-- Publication of each implementing regulation in the Official Journal (OJ L 26, 30.1.2023;
+    OJ L 94, 3.4.2023; OJ L, 2024/1776, 24.6.2024; OJ L, 2025/701, 8.4.2025). -/
+def MediaAct.published : MediaAct → Date
+  | .ir2023_180 => ⟨2023, 1, 30⟩
+  | .ir2023_722 => ⟨2023, 4, 3⟩
+  | .ir2024_1776 => ⟨2024, 6, 24⟩
+  | .ir2025_701 => ⟨2025, 4, 8⟩
+
+/-- Art. 2 of each implementing regulation: entry into force on the day following publication. -/
+def MediaAct.inForce (a : MediaAct) : Date := a.published.addDays 1
+
+/-- Art. 2: the entry-into-force dates are 31 January 2023, 4 April 2023, 25 June 2024 and
+    9 April 2025. -/
+theorem MediaAct.inForce_values :
+    MediaAct.ir2023_180.inForce = ⟨2023, 1, 31⟩ ∧ MediaAct.ir2023_722.inForce = ⟨2023, 4, 4⟩ ∧
+      MediaAct.ir2024_1776.inForce = ⟨2024, 6, 25⟩ ∧
+      MediaAct.ir2025_701.inForce = ⟨2025, 4, 9⟩ := by
+  decide
+
+/-- Arts. 1 and 2: Art. 2f never applies to an outlet before the implementing regulation that
+    activates it is in force; for 2023/180 and 2023/722 the application date of Art. 1 comes
+    later, for 2024/1776 and 2025/701 it is the entry-into-force date itself. -/
+theorem MediaAct.inForce_le_appliesFrom (a : MediaAct) : a.inForce ≤ a.appliesFrom := by
+  cases a <;> decide
+
 /-- The number of outlets covered (as entered in Annex XV of the consolidated text). -/
 def MediaAct.outlets : MediaAct → Nat
   | .ir2023_180 => 4

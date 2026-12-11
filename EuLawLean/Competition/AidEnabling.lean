@@ -1034,4 +1034,58 @@ theorem lt_cover_end : ltSchemeCovered.ltCoverEnd = ⟨2035, 6, 30⟩ := by deci
 theorem lt_transitional_matches :
     (adopted.find? (·.celex == "32026R0562")).map (·.coverEnd) = some ⟨2035, 6, 30⟩ := by decide
 
+/-! ## Transparency and monitoring (2015/1588 Art. 3, 2022/2586 Art. 2) -/
+
+/-- What happened under an exemption regulation in a Member State, as relevant to the
+    transparency and monitoring duties. -/
+structure Monitoring where
+  /-- Paragraph 2: a scheme or individual aid was implemented without notification under an
+      exemption regulation. -/
+  exemptAidImplemented : Bool
+  /-- Paragraph 2: summaries of the information on that aid were sent to the Commission. -/
+  summariesSent : Bool
+  /-- Paragraph 2: the Commission published them. -/
+  summariesPublished : Bool
+  /-- Paragraph 3: all information on the application of the regulations was recorded and
+      compiled. -/
+  recordsKept : Bool
+  /-- Paragraph 3: the Commission had information giving reasons to believe a regulation was not
+      applied properly, and asked for information. -/
+  commissionRequested : Bool
+  /-- Paragraph 3: the Member State provided the information requested. -/
+  informationProvided : Bool
+  /-- Paragraph 4: the years for which an annual report was sent. -/
+  reportedYears : List Nat
+  /-- Paragraph 4: the Commission made the reports accessible to the other Member States. -/
+  reportsShared : Bool
+  /-- Paragraph 4: the Advisory Committee examined and evaluated the reports in the year. -/
+  committeeExamined : Bool
+
+/-- 2015/1588 Art. 3 and 2022/2586 Art. 2, paragraphs 2 to 4, over the years `y0` to `y1`:
+    summaries sent and published for exempted aid, records kept, information supplied when the
+    Commission asks on reasonable grounds, a report every year, shared with the other Member
+    States and examined by the Committee. Paragraph 1 is the content requirement checked by
+    `BerContent.monitoring`. -/
+def Monitoring.ok (m : Monitoring) (y0 y1 : Nat) : Bool :=
+  (!m.exemptAidImplemented || (m.summariesSent && m.summariesPublished)) &&
+    m.recordsKept && (!m.commissionRequested || m.informationProvided) &&
+    annualReportsOk m.reportedYears y0 y1 && m.reportsShared && m.committeeExamined
+
+/-- Paragraph 3: a Member State that keeps no records is in breach, whatever else it does. -/
+theorem monitoring_needs_records (m : Monitoring) (y0 y1 : Nat) (h : m.recordsKept = false) :
+    m.ok y0 y1 = false := by
+  simp [Monitoring.ok, h]
+
+/-- Paragraph 2: without exempted aid there is nothing to summarise. -/
+theorem no_summary_without_exempt_aid (m : Monitoring) (y0 y1 : Nat)
+    (h : m.exemptAidImplemented = false) :
+    m.ok y0 y1 = (m.recordsKept && (!m.commissionRequested || m.informationProvided) &&
+      annualReportsOk m.reportedYears y0 y1 && m.reportsShared && m.committeeExamined) := by
+  simp [Monitoring.ok, h]
+
+/-- Non-vacuity: a Member State reporting for 2023 to 2025 with everything in order. -/
+theorem monitoring_witness :
+    Monitoring.ok ⟨true, true, true, true, false, false, [2023, 2024, 2025], true, true⟩
+      2023 2025 = true := by decide
+
 end EuLaw.Competition.AidEnabling

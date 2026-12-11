@@ -70,8 +70,8 @@ from CELLAR on 10 December 2026: the latest consolidated version is 01983R0354-2
 * Art. 8(10) contributions: share of a depositor = floor(total x plan / sum of plans), in euro;
   the rounding remainder (less than the number of depositors) stays unallocated.
 
-Not modelled: the internal rules (Art. 9(1)), annual reporting (Art. 9(2)), the framework
-partnership agreement (Art. 9(3)), the EUI's duties of preservation and staff (Art. 8(5) to
+Art. 9 (internal rules, annual information, framework partnership agreement) is modelled as a
+checklist (`Art9Compliance`). Not modelled: the EUI's duties of preservation and staff (Art. 8(5) to
 (8), (11), (12)) and the criteria of the initial sorting (Art. 7, second sentence).
 -/
 
@@ -581,5 +581,67 @@ def reg1700EntryIntoForce : Date := (⟨2003, 9, 27⟩ : Date).addDays 20
 
 /-- Regulation 2015/496 (OJ L 79, 25.3.2015), Art. 2: day following publication. -/
 def reg2015_496EntryIntoForce : Date := (⟨2015, 3, 25⟩ : Date).addDays 1
+
+/-! ## Art. 9: internal rules, annual information, partnership with the EUI -/
+
+/-- Art. 9(1): what the internal rules of an institution contain and provide. -/
+structure InternalRules where
+  /-- Rules for preservation and opening to the public of the historical archives. -/
+  preservationAndOpening : Bool
+  /-- Rules on the protection of personal data in them. -/
+  personalData : Bool
+  /-- Archives made available by electronic means, digitised and born-digital, and
+      consultation on the internet facilitated, wherever possible. -/
+  electronicAccess : Bool
+  /-- Documents available in forms meeting special needs (Braille, large text, recordings)
+      are conserved. -/
+  specialNeedsForms : Bool
+
+/-- Art. 9 as it applies to one institution in a year. -/
+structure Art9Compliance where
+  /-- Art. 9(1): internal rules adopted, if any. -/
+  rules : Option InternalRules
+  /-- Electronic access is possible for this institution ("wherever possible"). -/
+  electronicPossible : Bool
+  /-- Art. 9(2): information on historical archiving activities published this year. -/
+  publishedAnnually : Bool
+
+/-- Art. 9(1) and (2). -/
+def Art9Compliance.ok (c : Art9Compliance) : Bool :=
+  (match c.rules with
+    | none => false
+    | some r => r.preservationAndOpening && r.personalData &&
+        (!c.electronicPossible || r.electronicAccess) && r.specialNeedsForms) &&
+    c.publishedAnnually
+
+/-- Art. 9(1): an institution without internal rules is never compliant. -/
+theorem art9_needs_rules (b : Bool) (p : Bool) : (Art9Compliance.ok ⟨none, b, p⟩) = false := by
+  simp [Art9Compliance.ok]
+
+/-- Art. 9(1) "wherever possible": where electronic access is not possible, its absence is not a
+    breach. -/
+theorem art9_electronic_only_where_possible :
+    Art9Compliance.ok ⟨some ⟨true, true, false, true⟩, false, true⟩ = true := by decide
+
+/-- Art. 9(3): the framework partnership agreement the Commission concludes with the EUI on
+    behalf of the depositing institutions: the points it must cover. -/
+structure FrameworkAgreement where
+  concludedByCommission : Bool
+  onBehalfOfDepositors : Bool
+  rolesAndResponsibilities : Bool
+  deposit : Bool
+  preservation : Bool
+  access : Bool
+  publicConsultation : Bool
+
+/-- Art. 9(3). -/
+def FrameworkAgreement.ok (f : FrameworkAgreement) : Bool :=
+  f.concludedByCommission && f.onBehalfOfDepositors && f.rolesAndResponsibilities &&
+    f.deposit && f.preservation && f.access && f.publicConsultation
+
+/-- Art. 9(3): an agreement silent on public consultation does not meet Art. 9(3). -/
+theorem framework_needs_consultation (f : FrameworkAgreement) (h : f.publicConsultation = false) :
+    f.ok = false := by
+  simp [FrameworkAgreement.ok, h]
 
 end EuLaw.Institutions.HistoricalArchives

@@ -63,7 +63,7 @@ Case law (judgments read from CELLAR):
   not pensions under a statutory social security scheme (operative part 5).
 
 Not modelled: Clause 1 (purpose), Clause 4(3) and 7(2) (arrangements left to Member States),
-Clause 8(2), (4) to (6), Art. 4 (addressees).
+Clause 8(2), (4) to (6).
 
 ## Assumptions
 
@@ -628,5 +628,26 @@ theorem extra_year_needs_consultation (s : Bool) :
 /-- Arts. 2 and 3: entry into force precedes both deadlines, which are in order. -/
 theorem dates_ordered :
     inForce < transposition ∧ transposition < transpositionDeadline true true := by decide
+
+/-! ## Art. 4: addressees -/
+
+/-- Art. 4: who the Directive is addressed to. Under the third paragraph of Art. 288 TFEU a
+    directive binds, as to the result to be achieved, each Member State to which it is addressed,
+    leaving the choice of form and methods to the national authorities. -/
+inductive Addressee where
+  | memberState
+  | employer
+  | worker
+  deriving DecidableEq, Repr
+
+/-- Art. 4: the Directive is addressed to the Member States, and to no one else; the duties of
+    employers and the rights of workers come from the national transposing measures. -/
+def Addressee.bound : Addressee → Bool
+  | .memberState => true
+  | _ => false
+
+/-- Art. 4: every Member State, and only the Member States, are addressees. -/
+theorem bound_iff (a : Addressee) : a.bound = true ↔ a = .memberState := by
+  cases a <;> simp [Addressee.bound]
 
 end EuLaw.Social.FixedTermWork

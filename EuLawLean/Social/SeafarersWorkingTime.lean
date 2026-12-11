@@ -22,7 +22,8 @@ The Directive has four Articles; its substance is the Agreement in the Annex, ci
 Checked figures and rules:
 * Art. 1: the Directive puts into effect the Agreement of 30 September 1998 set out in the Annex.
 * Art. 2(1): Member States may maintain or introduce more favourable provisions. Art. 2(2):
-  implementation is no ground for reducing the general level of protection (an input here).
+  implementation is no ground for reducing the general level of protection, but other
+  arrangements respecting the minimum requirements remain open (`changeLawful`).
 * Art. 3(1): transposition by 30 June 2002, by legislation or by an agreement of management and
   labour, the Member State remaining able to guarantee the results. Art. 3(2): reference to the
   Directive.
@@ -265,6 +266,47 @@ def Limits.atLeastAsProtective (l base : Limits) : Bool :=
 agreement authorised or registered under national law permits an exception. -/
 def limitsLawful (l : Limits) (collectiveAgreementException : Bool) : Bool :=
   collectiveAgreementException || l.atLeastAsProtective clause5
+
+/-- Art. 2: whether a change of national limits from `before` to `after` is lawful. Art. 2(1):
+    more favourable provisions may always be maintained or introduced. Art. 2(2), first
+    sentence: implementing the Directive is never a ground for lowering the general level of
+    protection. Art. 2(2), second sentence: Member States and management and labour may still,
+    for other reasons, adopt different arrangements, provided the minimum requirements of the
+    Directive (here the Clause 5(1) limits) are respected. -/
+def changeLawful (before after : Limits) (groundIsImplementation : Bool) : Bool :=
+  after.atLeastAsProtective clause5 &&
+    (!groundIsImplementation || after.atLeastAsProtective before)
+
+/-- Art. 2(1): a change that is at least as protective as a level already meeting Clause 5(1)
+    is always lawful, whatever its ground. -/
+theorem more_favourable_lawful (before after : Limits) (g : Bool)
+    (hb : before.atLeastAsProtective clause5 = true)
+    (ha : after.atLeastAsProtective before = true) : changeLawful before after g = true := by
+  have h1 : after.atLeastAsProtective clause5 = true := by
+    simp only [Limits.atLeastAsProtective, clause5, Bool.and_eq_true, decide_eq_true_eq] at hb ha ⊢
+    obtain ⟨⟨⟨b1, b2⟩, b3⟩, b4⟩ := hb
+    obtain ⟨⟨⟨a1, a2⟩, a3⟩, a4⟩ := ha
+    have := of_decide_eq_true b1; have := of_decide_eq_true b2
+    have := of_decide_eq_true b3; have := of_decide_eq_true b4
+    exact ⟨⟨⟨decide_eq_true (by omega), decide_eq_true (by omega)⟩, decide_eq_true (by omega)⟩,
+      decide_eq_true (by omega)⟩
+  simp [changeLawful, h1, ha]
+
+/-- Art. 2(2), first sentence: a reduction grounded on the implementation of the Directive is
+    never lawful. -/
+theorem no_reduction_by_implementation (before after : Limits)
+    (h : after.atLeastAsProtective before = false) : changeLawful before after true = false := by
+  simp [changeLawful, h]
+
+/-- Art. 2(2), second sentence: the minimum requirements bind whatever the ground. -/
+theorem minima_always_bind (before after : Limits) (g : Bool)
+    (h : after.atLeastAsProtective clause5 = false) : changeLawful before after g = false := by
+  simp [changeLawful, h]
+
+/-- Art. 2(2), second sentence, non-vacuity: a reduction for another reason that stays within
+    Clause 5(1) is lawful (from 12 to 14 hours of work a day, other limits unchanged). -/
+theorem other_ground_reduction_ok :
+    changeLawful ⟨720, 4320, 600, 4620⟩ ⟨840, 4320, 600, 4620⟩ false = true := by decide
 
 /-- Annex, Clause 5(1)(a): hours of work within the maxima in every 24-hour and seven-day
 window. -/

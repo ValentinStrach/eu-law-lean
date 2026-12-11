@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-14 basic acts of the Parliament and Council or of the Council: 14 formalised, 0 partial (a few articles), 0 to do (formalised in Lean: 100.0 %). Articles: 115 of 312 covered (36.9 %), 53 partly, in the 14 of 14 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 17.
+14 basic acts of the Parliament and Council or of the Council: 14 formalised, 0 partial (a few articles), 0 to do (formalised in Lean: 100.0 %). Articles: 116 of 312 covered (37.2 %), 52 partly, in the 14 of 14 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 17.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -47,7 +47,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 |---|---|---|---|---|---:|---|---|
 | [32015R1588](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1588) | Reg 2015/1588 | C | on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 13/0 | 7/10, 2 partly | core provisions: State aid Enabling Regulation as amended by 2018/1911: block exemption categories, mandatory content, de minimis power, transparency, validity and adjustment, evaluation, adoption procedure and Advisory Committee; computable rules of the GBER, de minimis 2023/2831 and the ceilings of the other de minimis regulations adopted under it |
 | [32015R1589](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R1589) | Reg 2015/1589 | C | laying down detailed rules for the application of Article 108 of the Treaty on the Functioning of the... | 08 | 107/597 | 4/36, 3 partly | core provisions: notion of aid (Art. 107(1) criteria, MEO test), existing and new aid, notification and standstill, preliminary examination, Lorenz, formal investigation, decisions, recovery with interest, limitation |
-| [32022R2586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2586) | Reg 2022/2586 | C | on the application of Articles 93, 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 0/0 | 6/7, 1 partly | core provisions: Art. 93 TFEU empowerment for rail, inland waterway and multimodal transport: categories and PSO exclusion, transparency, transitional period, adoption procedure, evaluation; land transport block exemption 2026/562 adopted under it (thresholds, intensities, guarantees, cumulation, publication, evaluation) |
+| [32022R2586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2586) | Reg 2022/2586 | C | on the application of Articles 93, 107 and 108 of the Treaty on the Functioning of the European Union to... | 08 | 0/0 | 7/7 | complete: Art. 93 TFEU empowerment for rail, inland waterway and multimodal transport: categories and PSO exclusion, transparency, transitional period, adoption procedure, evaluation; land transport block exemption 2026/562 adopted under it (thresholds, intensities, guarantees, cumulation, publication, evaluation) |
 
 ## Most cited Commission acts of this chapter
 

@@ -951,4 +951,25 @@ theorem list_act_durations :
 /-- The current Annex II has 36 entries. -/
 theorem annexII_size : impl2026_1878.persons + impl2026_1878.entities = 36 := rfl
 
+/-- An entry added to the list of Art. 2(3) of Regulation 2580/2001: its number, name and
+    identifying information as published. -/
+structure ListEntry where
+  number : Nat
+  name : String
+  identifiers : String
+  deriving DecidableEq, Repr
+
+/-- Art. 1 and Annex of Implementing Regulation 2023/2765: the two persons added (section I,
+    entries 14 and 15). -/
+def impl2023_2765_entries : List ListEntry :=
+  [ ⟨14, "DEIF Mohammed (a.k.a AL-DAYF Muhammad; AL-MASRI Mohammed)",
+      "born 12.8.1965 in Khan Younis, Gaza Strip"⟩,
+    ⟨15, "ISSA Marwan", "born 1965, Gaza Strip"⟩ ]
+
+/-- Art. 1 of 2023/2765: the Annex lists natural persons only, as many as the count recorded
+    for the act, numbered after the 13 persons of the list it amends. -/
+theorem impl2023_2765_entries_match :
+    impl2023_2765_entries.length = impl2023_2765.persons ∧ impl2023_2765.entities = 0 ∧
+      impl2023_2765_entries.map (·.number) = [14, 15] := by decide
+
 end EuLaw.Sanctions.Terrorism

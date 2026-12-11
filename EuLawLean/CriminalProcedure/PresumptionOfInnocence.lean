@@ -59,7 +59,9 @@ may opt in later under Art. 4 of Protocol No 21; no such notification is modelle
 * Whether reasonable efforts to locate a person were made (Art. 8(4)) is a fact supplied by the
   caller (`Trial.cannotBeLocated`).
 
-Not modelled: Art. 13 (non-regression clause), the admissibility rules of national law
+Art. 13 (non-regression) is modelled on an ordinal level of protection (`appliedLevel`).
+
+Not modelled: the admissibility rules of national law
 (Art. 10(2) leaves them untouched), the content of national remedies, and the case law of the
 Court of Justice (no judgment was read for this module, so none is cited).
 -/
@@ -580,5 +582,50 @@ theorem compliant_proceedings_exist :
     ⟨false, false, 0, false⟩,
     ⟨true, true, true, true, true, false, false⟩, false⟩,
     by decide, by decide, by decide⟩
+
+/-! ## Art. 13: non-regression -/
+
+/-- Art. 13: the sources whose rights and procedural safeguards the Directive does not limit. -/
+inductive HigherSource where
+  | charter
+  | echr
+  | internationalLaw
+  | nationalLaw
+  deriving DecidableEq, Repr
+
+/-- Art. 13: the level of protection a suspect or accused person enjoys, on an ordinal scale:
+    the level the Directive requires, raised by any higher level ensured by the Charter, the
+    ECHR, other international law or national law. Nothing in the Directive lowers it. -/
+def appliedLevel (directive : Nat) (higher : List (HigherSource × Nat)) : Nat :=
+  higher.foldl (fun acc p => max acc p.2) directive
+
+private theorem foldl_max_ge (l : List (HigherSource × Nat)) (n : Nat) :
+    n ≤ l.foldl (fun acc p => max acc p.2) n := by
+  induction l generalizing n with
+  | nil => exact Nat.le_refl n
+  | cons p t ih => exact Nat.le_trans (Nat.le_max_left n p.2) (ih (max n p.2))
+
+private theorem foldl_max_mem (l : List (HigherSource × Nat)) (n : Nat) (p : HigherSource × Nat)
+    (h : p ∈ l) : p.2 ≤ l.foldl (fun acc p => max acc p.2) n := by
+  induction l generalizing n with
+  | nil => cases h
+  | cons q t ih =>
+    cases h with
+    | head => exact Nat.le_trans (Nat.le_max_right n p.2) (foldl_max_ge t (max n p.2))
+    | tail _ h' => exact ih (max n q.2) h'
+
+/-- Art. 13: the Directive's own level is always ensured. -/
+theorem directive_level_ensured (d : Nat) (l : List (HigherSource × Nat)) :
+    d ≤ appliedLevel d l :=
+  foldl_max_ge l d
+
+/-- Art. 13: the Directive is never construed as limiting a higher level ensured by another
+    source. -/
+theorem higher_level_not_limited (d : Nat) (l : List (HigherSource × Nat))
+    (p : HigherSource × Nat) (h : p ∈ l) : p.2 ≤ appliedLevel d l :=
+  foldl_max_mem l d p h
+
+/-- Art. 13, non-vacuity: national law at level 3 above a Directive level of 2 prevails. -/
+theorem national_law_prevails : appliedLevel 2 [(.nationalLaw, 3)] = 3 := by decide
 
 end EuLaw.CriminalProcedure.PresumptionOfInnocence

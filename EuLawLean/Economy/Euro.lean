@@ -394,6 +394,16 @@ def adoption : Country → Date
   | croatia => ⟨2023, 1, 1⟩
   | bulgaria => ⟨2026, 1, 1⟩
 
+/-- Art. 2 of Regulation 2866/98: entry into force on 1 January 1999, the adoption date of the
+    eleven first participating Member States, so their rates were irrevocably fixed from the
+    first day of the euro. -/
+def reg2866InForce : Date := ⟨1999, 1, 1⟩
+
+/-- Art. 2 of Regulation 2866/98: no Member State adopted the euro before the Regulation entered
+    into force. -/
+theorem reg2866_inForce_le_adoption (c : Country) : reg2866InForce ≤ adoption c := by
+  cases c <;> decide
+
 /-- Annex: cash changeover date (euro banknotes and coins become legal tender, Art. 1(e)). -/
 def changeover : Country → Date
   | belgium | germany | spain | france | ireland | italy | luxembourg | netherlands | austria

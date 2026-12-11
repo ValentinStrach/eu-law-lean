@@ -1045,4 +1045,34 @@ theorem syria_lapses (l : Reg269.Listing) {d : Date} (h : syriaEnd < d) :
     syriaActive l d = false :=
   Reg269.not_active_after_end l h
 
+/-- Art. 1(1) and Annex I of Implementing Regulation 2025/408: the six entries deleted from
+    Section B (Entities) of Annex II to Regulation 36/2012, by number. -/
+def impl2025_408_deleted : List (Nat × String) :=
+  [ (30, "Industrial Bank"), (31, "Popular Credit Bank"), (32, "Saving Bank"),
+    (33, "Agricultural Cooperative Bank"), (38, "Central Bank of Syria"),
+    (50, "Syrian Arab Airlines") ]
+
+/-- Art. 1(2) and Annex II of 2025/408: the single entry of the inserted Annex IIb (list of
+    Art. 14(2a)), with its reasons and date of listing. -/
+structure AnnexIIbEntry where
+  number : Nat
+  name : String
+  reasons : String
+  listed : Date
+  deriving DecidableEq, Repr
+
+def impl2025_408_annexIIb : List AnnexIIbEntry :=
+  [ ⟨1, "Central Bank of Syria", "Provides financial support to the Syrian regime.",
+      ⟨2012, 2, 27⟩⟩ ]
+
+/-- Art. 1 of 2025/408: the deletions match the recorded count, and the only entity moved to
+    Annex IIb is the Central Bank of Syria, deleted from Annex II as entry 38 and keeping its
+    2012 listing date. -/
+theorem impl2025_408_consistent :
+    some impl2025_408_deleted.length =
+        ((amendments.find? (·.act == "2025/408")).map (·.entitiesDeleted)) ∧
+      impl2025_408_annexIIb.map (·.name) = ["Central Bank of Syria"] ∧
+      (38, "Central Bank of Syria") ∈ impl2025_408_deleted ∧
+      impl2025_408_annexIIb.map (·.listed) = [centralBankListed] := by decide
+
 end EuLaw.Sanctions.Levant

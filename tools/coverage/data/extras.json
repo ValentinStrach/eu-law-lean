@@ -446,8 +446,8 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 107,
-   "share": "29.9 %",
+   "cited": 108,
+   "share": "30.2 %",
    "out_of_range": [],
    "articles": {
     "3": [
@@ -844,6 +844,10 @@
     "270": [
      "EuLawLean/Institutions/CivilServiceTribunal.lean"
     ],
+    "288": [
+     "EuLawLean/Social/FixedTermWork.lean",
+     "EuLawLean/Social/PartTimeWork.lean"
+    ],
     "290": [
      "EuLawLean/Banking/EBA.lean"
     ],
@@ -1023,9 +1027,11 @@
     "EuLawLean/Security/Europol.lean",
     "EuLawLean/Security/SAFE.lean",
     "EuLawLean/Social/EqualTreatment.lean",
+    "EuLawLean/Social/FixedTermWork.lean",
     "EuLawLean/Social/FreeMovementWorkers.lean",
     "EuLawLean/Social/GenderEquality.lean",
     "EuLawLean/Social/MinimumWages.lean",
+    "EuLawLean/Social/PartTimeWork.lean",
     "EuLawLean/Social/PostingEnforcement.lean",
     "EuLawLean/Social/ProfessionalQualifications.lean",
     "EuLawLean/Social/SelfEmployedEquality.lean",
