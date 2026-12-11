@@ -950,6 +950,54 @@
     ],
     "note": "Consolidated version 02005L0035-20250105 includes Directive 2024/3101 (in force 5 January 2025, transposition by 6 July 2027), which deleted Arts. 5, 5a, 5b, 8a to 8c, 11, 12, 14 and 15; the Art. 4(1) exceptions are modelled with Marpol conditions as findings"
   },
+  "32005L0065": {
+    "version": "02005L0065-20190726",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "14b",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "20",
+      "21"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "14a",
+      "16",
+      "18",
+      "19"
+    ],
+    "note": "Scope, review chain (five years with addMonths 60), security levels, Annex III exercises, Annex IV conflict and dates modelled; Annex I and II content, monitoring and supervision are Boolean inputs. Reg 725/2004 not modelled: the approved facility plan is an input."
+  },
   "32014L0045": {
     "version": "02014L0045-20230520",
     "articles": [
