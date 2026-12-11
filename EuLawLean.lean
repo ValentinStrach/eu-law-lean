@@ -591,6 +591,8 @@ import EuLawLean.Social.RaceEquality
 import EuLawLean.Social.RaceEqualityTests
 import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
+import EuLawLean.Transport.RailwayArea
+import EuLawLean.Transport.RailwayAreaTests
 import EuLawLean.Transport.RoadHaulage
 import EuLawLean.Transport.RoadHaulageTests
 import EuLawLean.Transport.RoadOperators
