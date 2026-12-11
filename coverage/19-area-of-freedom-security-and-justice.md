@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 4 formalised, 2 partial (a few articles), 114 to do (formalised in Lean: 5.0 %). Articles: 87 of 217 covered (40.1 %), 20 partly, in the 6 of 6 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 5 formalised, 2 partial (a few articles), 113 to do (formalised in Lean: 5.8 %). Articles: 102 of 233 covered (43.8 %), 20 partly, in the 7 of 7 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.30 Police and judicial cooperation in criminal and customs matters
 
-37 acts, 36 to do.
+37 acts, 35 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -129,7 +129,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014L0042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0042) | Dir 2014/42 | EP+C | on the freezing and confiscation of instrumentalities and proceeds of crime in the European Union | 19 | 12/30 |  | to do |
 | [32014L0062](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0062) | Dir 2014/62 | EP+C | on the protection of the euro and other currencies against counterfeiting by criminal law, and replacing... | 19 | 4/0 |  | to do |
 | [32014R0513](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0513) | Reg 513/2014 | EP+C | establishing, as part of the Internal Security Fund, the instrument for financial support for police... | 19 | 12/1 |  | to do |
-| [32016L0343](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0343) | Dir 2016/343 | EP+C | on the strengthening of certain aspects of the presumption of innocence and of the right to be present at... | 19 | 13/122 |  | to do |
+| [32016L0343](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0343) | Dir 2016/343 | EP+C | on the strengthening of certain aspects of the presumption of innocence and of the right to be present at... | 19 | 13/122 | 15/16 | core provisions: presumption of innocence and right to be present: scope Arts. 1, 2, presumption Art. 3, public references to guilt Art. 4, restraint Art. 5, burden of proof Art. 6, silence and cooperation Art. 7, trial in absence Art. 8, new trial Art. 9, remedies Art. 10, dates Arts. 11, 12, 14, 15, addressees Art. 16 (Denmark, Ireland); proved: silence never evidence, doubt benefits the suspect, absence without Art. 8(2) conditions gives a new trial, cooperation benefit allowed, non-vacuity; left out: Art. 13 non-regression, national admissibility rules |
 | [32016L0680](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0680) | Dir 2016/680 | EP+C | on the protection of natural persons with regard to the processing of personal data by competent... | 19 | 151/58 |  | to do; cross-references checked (digital) |
 | [32016L0681](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0681) | Dir 2016/681 | EP+C | on the use of passenger name record (PNR) data for the prevention, detection, investigation and... | 19 | 20/8 |  | to do |
 | [32016L1919](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L1919) | Dir 2016/1919 | EP+C | on legal aid for suspects and accused persons in criminal proceedings and for requested persons in... | 19 | 13/12 |  | to do |
