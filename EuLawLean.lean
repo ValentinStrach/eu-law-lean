@@ -400,6 +400,8 @@ import EuLawLean.Trade.Timeline
 import EuLawLean.Transport.AviationHarmonisation
 import EuLawLean.Transport.AviationHarmonisationTests
 import EuLawLean.Trade.AntiSubsidy
+import EuLawLean.Trade.AntiTorture
+import EuLawLean.Trade.AntiTortureTests
 import EuLawLean.Trade.Tests
 import EuLawLean.Procurement.Thresholds
 import EuLawLean.Procurement.Value
