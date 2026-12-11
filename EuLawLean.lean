@@ -116,6 +116,8 @@ import EuLawLean.Chemicals.Authorisation
 import EuLawLean.Chemicals.Restrictions
 import EuLawLean.Chemicals.Tests
 import EuLawLean.Competition.Antitrust
+import EuLawLean.Competition.AntitrustProcedure
+import EuLawLean.Competition.AntitrustProcedureTests
 import EuLawLean.Competition.Fines
 import EuLawLean.Competition.AntitrustTests
 import EuLawLean.Banking.Waterfall
