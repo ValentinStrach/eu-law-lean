@@ -138,6 +138,8 @@ import EuLawLean.Institutions.AccessToDocuments
 import EuLawLean.Institutions.AccessToDocumentsTests
 import EuLawLean.Institutions.Comitology
 import EuLawLean.Institutions.ComitologyTests
+import EuLawLean.Institutions.ExecutiveAgencies
+import EuLawLean.Institutions.ExecutiveAgenciesTests
 import EuLawLean.Chemicals.Registration
 import EuLawLean.Chemicals.Articles
 import EuLawLean.Chemicals.Authorisation
