@@ -440,6 +440,8 @@ import EuLawLean.Citizenship.VisaFormat
 import EuLawLean.Citizenship.VisaFormatTests
 import EuLawLean.CivilJustice.AccountPreservation
 import EuLawLean.CivilJustice.AccountPreservationTests
+import EuLawLean.CivilJustice.AntiSLAPP
+import EuLawLean.CivilJustice.AntiSLAPPTests
 import EuLawLean.CivilJustice.BrusselsIIb
 import EuLawLean.CivilJustice.BrusselsIIbTests
 import EuLawLean.CivilJustice.EnforcementOrder
