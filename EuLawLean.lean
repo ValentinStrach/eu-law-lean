@@ -239,6 +239,8 @@ import EuLawLean.Digital.PlatformToBusiness
 import EuLawLean.Digital.PlatformToBusinessTests
 import EuLawLean.Digital.CRA
 import EuLawLean.Digital.DataAct
+import EuLawLean.Digital.DataGovernance
+import EuLawLean.Digital.DataGovernanceTests
 import EuLawLean.Digital.ECommerce
 import EuLawLean.Digital.ECommerceTests
 import EuLawLean.Digital.EIDAS
