@@ -434,6 +434,8 @@ import EuLawLean.Banking.ESMATests
 import EuLawLean.Banking.PrudentialTests
 import EuLawLean.Chemicals.CLP
 import EuLawLean.Chemicals.CLPTests
+import EuLawLean.Chemicals.PIC
+import EuLawLean.Chemicals.PICTests
 import EuLawLean.Chemicals.PlantProtectionProducts
 import EuLawLean.Chemicals.PlantProtectionProductsTests
 import EuLawLean.CrossRef.Report.All
