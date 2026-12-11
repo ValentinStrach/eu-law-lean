@@ -285,6 +285,8 @@ import EuLawLean.Environment.Species
 import EuLawLean.Environment.StrategicAssessment
 import EuLawLean.Environment.StrategicAssessmentTests
 import EuLawLean.Environment.Birds
+import EuLawLean.Environment.Deforestation
+import EuLawLean.Environment.DeforestationTests
 import EuLawLean.Environment.DrinkingWater
 import EuLawLean.Environment.DrinkingWaterTests
 import EuLawLean.Environment.Tests
