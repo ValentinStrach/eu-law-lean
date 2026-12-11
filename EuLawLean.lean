@@ -999,6 +999,8 @@ import EuLawLean.Programmes.SingleMarket
 import EuLawLean.Programmes.SingleMarketTests
 import EuLawLean.Programmes.SpaceProgramme
 import EuLawLean.Programmes.SpaceProgrammeTests
+import EuLawLean.Programmes.UkraineFacility
+import EuLawLean.Programmes.UkraineFacilityTests
 import EuLawLean.Statistics.NationalAccounts
 import EuLawLean.Statistics.NationalAccountsTests
 import EuLawLean.Finance.Markets
