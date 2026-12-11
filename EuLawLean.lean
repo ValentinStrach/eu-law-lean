@@ -407,6 +407,8 @@ import EuLawLean.Social.WorkingConditions
 import EuLawLean.Social.WorkingConditionsTests
 import EuLawLean.Social.FixedTermWork
 import EuLawLean.Social.FixedTermWorkTests
+import EuLawLean.Social.PartTimeWork
+import EuLawLean.Social.PartTimeWorkTests
 import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
 import EuLawLean.Social.EqualTreatmentSocialSecurity
