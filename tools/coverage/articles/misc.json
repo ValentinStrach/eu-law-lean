@@ -43,6 +43,36 @@
     ],
     "note": "Art. 6(1), site selection procedure (Arts. 4 and 5) and species Arts. 12 to 15 only in part."
   },
+  "31996R2185": {
+    "version": "31996R2185",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "10"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "note": "Grounds (Art. 2), reasons to think and strict necessity (Art. 5), good time (Art. 4), need to know (Art. 8(1)), resistance (Art. 9), national procedure and data protection are Boolean inputs; national access rights are an input to Art. 7."
+  },
   "32002R0178": {
     "version": "02002R0178-20260101",
     "articles": [
