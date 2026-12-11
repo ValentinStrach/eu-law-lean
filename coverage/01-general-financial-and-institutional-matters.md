@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 9 formalised, 4 partial (a few articles), 166 to do (formalised in Lean: 7.3 %). Articles: 120 of 230 covered (52.2 %), 39 partly, in the 13 of 13 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 9 formalised, 6 partial (a few articles), 164 to do (formalised in Lean: 8.4 %). Articles: 137 of 386 covered (35.5 %), 45 partly, in the 15 of 15 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -22,13 +22,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.10 Principles, objectives and tasks of the Treaties
 
-15 acts, 14 to do.
+15 acts, 13 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31994L0080](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994L0080) | Dir 94/80 | C | laying down detailed arrangements for the exercise of the right to vote and to stand as a candidate in... | 01, 20 | 1/8 |  | to do |
 | [31998R2679](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998R2679) | Reg 2679/98 | C | on the functioning of the internal market in relation to the free movement of goods among the Member States | 01, 02 | 0/4 |  | to do |
-| [32000L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0043) | Dir 2000/43 | C | implementing the principle of equal treatment between persons irrespective of racial or ethnic origin | 01, 20 | 25/81 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/78)) |
+| [32000L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0043) | Dir 2000/43 | C | implementing the principle of equal treatment between persons irrespective of racial or ethnic origin | 01, 20 | 25/81 | 7/18, 5 partly | partial: Race Equality Directive as amended by Directive 2024/1499: direct and indirect discrimination with objective justification, harassment and instruction (Art. 2), scope and the nationality exclusion (Art. 3), occupational requirements (Art. 4), burden of proof (Art. 8), entry into force and transposition (Arts. 16 and 18), with Feryn (C-54/07), CHEZ (C-83/14) and Jyske Finans (C-668/15); positive action (Art. 5), standing (Arts. 6(1) and 7), victimisation (Art. 9) and sanctions (Art. 15) as Boolean inputs; Art. 13 deleted from 19 June 2026, only the switch to Directive 2024/1499 is modelled; not modelled: Arts. 6(2), 7(3), 8(2), 10 to 12, 14, 17 and 19 |
 | [32004L0113](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0113) | Dir 2004/113 | C | implementing the principle of equal treatment between men and women in the access to and supply of goods... | 01, 05 | 12/19 |  | to do |
 | [32004R0866](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0866) | Reg 866/2004 | C | on a regime under Article 2 of Protocol No 10 of the Act of Accession | 01 | 5/1 |  | to do |
 | [32004R2252](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R2252) | Reg 2252/2004 | C | on standards for security features and biometrics in passports and travel documents issued by Member States | 01, 19, 20 | 8/19 |  | to do |
@@ -123,12 +123,12 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.50 Administration and Staff Regulations
 
-69 acts, 69 to do.
+69 acts, 68 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31966R0198](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31966R0198) | Reg 198/66 | C | (no English title) | 01 | 0/0 |  | to do |
-| [31968R0259](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968R0259) | Reg 259/68 | C | laying down the Staff Regulations of Officials and the Conditions of Employment of Other Servants of the... | 01 | 129/163 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/77)) |
+| [31968R0259](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968R0259) | Reg 259/68 | C | laying down the Staff Regulations of Officials and the Conditions of Employment of Other Servants of the... | 01 | 129/163 | 10/138, 1 partly | partial: Staff Regulations of Officials (consolidated as 01962R0031, version 1 January 2026, salary table of the 2025 annual update with effect from 1 July 2025): function groups AD 5-16, AST 1-11 and AST/SC 1-6 and minimum qualifications (Art. 5), basic salary table (Art. 66) and minimum subsistence figure, nine-month probation with extensions, 15-month ceiling, report deadlines and dismissal compensation (Art. 34), step advancement after two years and at the latest four (Art. 44), promotion after two years in grade with a career lower bound (Art. 45, merits not modelled), retirement at 66 (65 for officials in service before 2014, Annex XIII), on request from 58 or pensionable age, extension to 67 or 70 (Art. 52), annual leave 24 to 30 days with Annex V part-year leave, carry-over, special leave and home leave (Art. 57), maternity leave 20 or 24 weeks (Art. 58), retirement pension with 1.80 % accrual (1.90 % and 2 % under Annex XIII), 70 % ceiling, 4 % floor, increase after pensionable age by cohort and early reduction (Art. 77), requests, complaints, implied rejection after four months and appeals within three months (Arts. 90 and 91, with Reg 1182/71); not modelled: rights and obligations, recruitment, administrative statuses, allowances and correction coefficients, social security other than the retirement pension, discipline, Art. 45a certification, the Annex XIII pensionable-age table and halved early reduction, working time (Art. 55), the annual update method of Annex XI and the Conditions of Employment of Other Servants |
 | [31968R0260](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968R0260) | Reg 260/68 | C | laying down the conditions and procedure for applying the tax for the benefit of the European Communities | 01 | 27/70 |  | to do |
 | [31969R0549](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31969R0549) | Reg 549/69 | C | determining the categories of officials and other servants of the European Communities to whom the... | 01 | 1/9 |  | to do |
 | [31976R0300](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R0300) | Reg 300/76 | C | determining the categories of officials entitled to allowances for shiftwork, and the rates and conditions... | 01 | 15/6 |  | to do |

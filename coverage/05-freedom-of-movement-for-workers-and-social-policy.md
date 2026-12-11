@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 24 formalised, 3 partial (a few articles), 88 to do (formalised in Lean: 23.5 %). Articles: 273 of 874 covered (31.2 %), 56 partly, in the 27 of 27 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 24 formalised, 4 partial (a few articles), 87 to do (formalised in Lean: 24.3 %). Articles: 276 of 884 covered (31.2 %), 60 partly, in the 28 of 28 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 74 to do.
+96 acts, 73 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -73,7 +73,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31997R0023](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0023) | Reg 23/97 | C | on statistics on the level and structure of labour costs | 05, 13 | 1/0 |  | to do |
 | [31998L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0024) | Dir 98/24 | C | on the protection of the health and safety of workers from the risks related to chemical agents at work... | 05 | 43/8 |  | to do |
 | [31998L0049](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0049) | Dir 98/49 | C | on safeguarding the supplementary pension rights of employed and self-employed persons moving within the... | 05 | 3/9 |  | to do |
-| [31998L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0059) | Dir 98/59 | C | on the approximation of the laws of the Member States relating to collective redundancies | 05 | 12/86 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/78)) |
+| [31998L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0059) | Dir 98/59 | C | on the approximation of the laws of the Member States relating to collective redundancies | 05 | 12/86 | 3/10, 4 partly | partial: Collective redundancies: the definition with options (i) and (ii) and the five-redundancy proviso (Art. 1(1)), the establishment as reference unit and the counting rules of C-449/93, C-80/14, C-392/13 and C-422/14, exclusions (Art. 1(2)), consultation and written particulars (Art. 2), notification incl. the flag-State rule (Art. 3), the 30-day waiting period with reduction, extension to 60 days or wider, and the judicial-termination option (Art. 4), timing of notice per C-188/03, more favourable provisions (Art. 5), repeal and entry into force (Arts. 8 and 9); not modelled: the qualitative content of consultation beyond Boolean inputs, Art. 4(2), Arts. 6, 7 and 10 |
 | [31999L0063](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0063) | Dir 1999/63 | C | concerning the Agreement on the organisation of working time of seafarers concluded by the European... | 05, 07 | 10/6 |  | to do |
 | [31999L0070](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0070) | Dir 1999/70 | C | concerning the framework agreement on fixed-term work concluded by ETUC, UNICE and CEEP | 05 | 6/371 | 3/4 | core provisions: Fixed-Term Work Directive and framework agreement: scope, the training and apprenticeship options, the fixed-term worker and the comparable permanent worker (Clauses 2 and 3), non-discrimination with pro rata temporis and period-of-service qualifications, pay and occupational pensions (Clause 4, Impact), prevention of abuse of successive contracts: the three measures, a national definition of successive contracts by gap, conversion, objective reasons and the 20 working-day rule (Clause 5, Adeneler), vacancies, training, representation thresholds, non-regression (Clauses 6 to 8), dates (Arts. 2 and 3); not Clause 8(2), (4) to (6) |
 | [31999L0092](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0092) | Dir 1999/92 | EP+C | on minimum requirements for improving the safety and health protection of workers potentially at risk from... | 05 | 0/0 |  | to do |

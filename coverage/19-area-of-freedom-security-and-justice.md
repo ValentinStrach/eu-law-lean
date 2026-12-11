@@ -2,23 +2,23 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 6 formalised, 3 partial (a few articles), 111 to do (formalised in Lean: 7.5 %). Articles: 125 of 312 covered (40.1 %), 35 partly, in the 9 of 9 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 6 formalised, 5 partial (a few articles), 109 to do (formalised in Lean: 9.2 %). Articles: 130 of 490 covered (26.5 %), 68 partly, in the 11 of 11 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
 
 ## 19.01 General
 
-2 acts, 2 to do.
+2 acts, 1 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32017R1939](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1939) | Reg 2017/1939 | C | implementing enhanced cooperation on the establishment of the European Public Prosecutor’s Office (‘the EPPO’) | 19 | 112/66 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/77)) |
+| [32017R1939](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1939) | Reg 2017/1939 | C | implementing enhanced cooperation on the establishment of the European Public Prosecutor’s Office (‘the EPPO’) | 19 | 112/66 | 3/120, 18 partly | partial: European Public Prosecutor's Office (consolidated 2021-01-10, only amended by Delegated Reg 2020/2153): participating Member States under Art. 2(1) and Art. 120(2) with the Commission decisions for the Netherlands, Malta, Poland, Sweden and Hungary (25 on 11.12.2026, offences covered after the relevant date, Arts. 24 to 27 and 31 from the twentieth day after the appointment of the joining state's European Prosecutor), entry into force 20.11.2017 and start of operations 1.6.2021 (Art. 120, Implementing Decision 2021/856); College, Permanent Chambers, delegation below EUR 100 000 and never for lack of evidence, at least two European Delegated Prosecutors, terms of office (Arts. 9, 10, 13, 14, 16, 17, 21); material competence for PIF offences with VAT fraud only if cross-border and at least EUR 10 million, criminal organisations, linked offences, no direct taxes (Art. 22), territorial and personal competence (Art. 23), duty to report and report content (Art. 24), exercise of competence: below EUR 10 000 only in the listed cases, refraining for the sanction comparison and the other-victim rule, consent override (Art. 25), evocation within five days plus at most five, standstill, late evocation, guidelines below EUR 100 000 (Art. 27), four-year threshold for investigation measures (Art. 30), judicial authorisation and seven working days in cross-border investigations with C-281/22 (Arts. 31, 32), referral, three-day review, 30-day acceptance limit (Art. 34), 21-day decision on indictment with deemed acceptance (Art. 36), dismissal grounds incl. expiry of the national limitation period and reopening (Art. 39(1), (2)), simplified prosecution as Boolean conditions (Art. 40); not modelled: Arts. 1, 3 to 8, 11, 12, 15, 18 to 20 (tasks, principles, office holders, staff), Art. 25(1), (5), (6), Art. 27(3) to (6), (9), Art. 34(6) to (8), Arts. 26, 28, 29, 33, 35, 37, 38 (conduct of investigations), Arts. 41 to 48 (procedural safeguards, judicial review), Arts. 49 to 89 (data protection), Arts. 90 to 119 (finance, staff, relations with partners, general provisions) |
 | [32024L1069](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1069) | Dir 2024/1069 | EP+C | on protecting persons who engage in public participation from manifestly unfounded claims or abusive court... | 19 | 1/2 |  | to do |
 
 ## 19.10 Free movement of persons
 
-54 acts, 50 to do.
+54 acts, 49 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -46,7 +46,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014R0516](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0516) | Reg 516/2014 | EP+C | establishing the Asylum, Migration and Integration Fund, amending Council Decision 2008/381/EC and... | 19 | 12/3 |  | to do |
 | [32014R0656](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0656) | Reg 656/2014 | EP+C | establishing rules for the surveillance of the external sea borders in the context of operational... | 19 | 4/2 |  | to do |
 | [32016L0801](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0801) | Dir 2016/801 | EP+C | on the conditions of entry and residence of third-country nationals for the purposes of research, studies,... | 19 | 13/19 |  | to do |
-| [32016R0399](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399) | Reg 2016/399 | EP+C | on a Union Code on the rules governing the movement of persons across borders (Schengen Borders Code)... | 19 | 41/74 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/78)) |
+| [32016R0399](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399) | Reg 2016/399 | EP+C | on a Union Code on the rules governing the movement of persons across borders (Schengen Borders Code)... | 19 | 41/74 | 2/58, 15 partly | partial: Schengen Borders Code as amended by Regs 2017/2225 (EES, start 12 October 2025 under Decision 2025/1544) and 2024/1717: the 90/180-day rule as a sliding window with its equivalence to all 180-day windows (Art. 6(1), (1a), (2)), entry conditions and Art. 6(5) derogations, refusal with the Annex V standard-form grounds (Art. 14), EES registration and stamping across the progressive start of Reg 2025/1534 and the Art. 12a transitional period (Arts. 6a, 11, 12, 12a, 42a), checks and their relaxation (Arts. 8, 9), temporary reintroduction of internal border control with its duration caps, notification and opinion deadlines (Arts. 25 to 29, with C-368/20), entry into force (Art. 45); not modelled: definitions, crossing points, self-service systems and national facilitation programmes (Arts. 8a to 8d), staff and cooperation, specific rules (Arts. 15 to 24), Art. 23a transfers, ETIAS amendments, Annexes other than Annex V. |
 | [32016R1953](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1953) | Reg 2016/1953 | EP+C | on the establishment of a European travel document for the return of illegally staying third-country... | 19 | 2/0 |  | to do |
 | [32017R2226](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2226) | Reg 2017/2226 | EP+C | establishing an Entry/Exit System (EES) to register entry and exit data and refusal of entry data of... | 19 | 1/2 |  | to do |
 | [32018R1240](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1240) | Reg 2018/1240 | EP+C | establishing a European Travel Information and Authorisation System (ETIAS) and amending Regulations (EU)... | 19 | 45/4 |  | to do |
