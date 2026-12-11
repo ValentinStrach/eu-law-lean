@@ -222,6 +222,8 @@ import EuLawLean.Citizenship.PermanentResidence
 import EuLawLean.Citizenship.EqualTreatment
 import EuLawLean.Citizenship.Expulsion
 import EuLawLean.Citizenship.Tests
+import EuLawLean.CivilJustice.Insolvency
+import EuLawLean.CivilJustice.InsolvencyTests
 import EuLawLean.Food.GeneralFoodLaw
 import EuLawLean.Food.HygieneAnimalOrigin
 import EuLawLean.Food.HygieneAnimalOriginTests
