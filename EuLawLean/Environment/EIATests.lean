@@ -299,4 +299,49 @@ private def ngo : ReviewClaim := {
 #guard assessmentVersion .unknown (.occurredOn ⟨2017, 5, 16⟩) == .unresolved
 #guard assessmentVersion .didNotOccur (.occurredOn ⟨2017, 2, 30⟩) == .unresolved
 
+
+-- Exact Annex I thresholds and Annex I precedence over Annex II.
+#guard (NonNuclearAnnexI.coalGasification (some 500)).threshold == .yes
+#guard (NonNuclearAnnexI.thermalGeneration (some 299)).threshold == .no
+#guard (NonNuclearAnnexI.asbestosCement (some 20000)).threshold == .no
+#guard (NonNuclearAnnexI.fourLaneRoad (some 10)).threshold == .yes
+#guard (NonNuclearAnnexI.inlandWaterwayOrPort (some 1350)).threshold == .no
+#guard (NonNuclearAnnexI.groundwater (some 10000000)).threshold == .yes
+#guard (NonNuclearAnnexI.otherWaterTransfer (some 3000000000) (some 150000000)).threshold == .no
+#guard (NonNuclearAnnexI.otherWaterTransfer (some 3000000000) (some 150000001)).threshold == .yes
+#guard (NonNuclearAnnexI.pipeline (some 800) none).threshold == .no
+#guard (NonNuclearAnnexI.pipeline (some 801) (some 40)).threshold == .no
+#guard (NonNuclearAnnexI.pipeline (some 801) (some 41)).threshold == .yes
+#guard (NonNuclearAnnexI.hens (some 60000)).threshold == .no
+#guard (NonNuclearAnnexI.overheadPowerLine (some 220) (some 16)).threshold == .yes
+#guard (NonNuclearAnnexI.carbonCapture .yes none).threshold == .yes
+#guard (NonNuclearAnnexI.carbonCapture .unknown (some 1499999)).threshold == .unknown
+#guard (NonNuclearAnnexI.carbonCapture .no (some 1500000)).threshold == .yes
+#guard projectAnnexRoute noOtherNuclearHeading
+  [(.airport (some 2099), .yes)] [(.airfields, .yes)] true true == .annexII
+#guard projectAnnexRoute noOtherNuclearHeading
+  [(.airport (some 2100), .yes)] [(.airfields, .yes)] true true == .annexI
+#guard projectAnnexRoute noOtherNuclearHeading
+  [(.airport none, .yes)] [(.airfields, .yes)] true true == .unresolved
+#guard projectAnnexRoute noOtherNuclearHeading [] [] false true == .unresolved
+#guard projectAnnexRoute noOtherNuclearHeading [] [] true false == .unresolved
+#guard projectAnnexRoute noOtherNuclearHeading [] [] true true == .noModelledHeading
+#guard projectAnnexRoute noOtherNuclearHeading [] [(.urbanDevelopment, .yes)] true true == .annexII
+
+-- Arts. 9a, 10 and 10a.
+#guard (AuthorityObjectivity.mk .yes .yes .no .unknown).safeguardsMet == .yes
+#guard (AuthorityObjectivity.mk .yes .yes .yes .unknown).safeguardsMet == .unknown
+#guard (AuthorityObjectivity.mk .yes .no .yes .yes).safeguardsMet == .no
+#guard (AuthorityObjectivity.mk .yes .yes .yes .yes).safeguardsMet == .yes
+#guard informationRestrictionApplies .domestic .no .yes .yes == .no
+#guard informationRestrictionApplies .transmissionUnderArt7 .no .yes .yes == .yes
+#guard informationRestrictionApplies .receiptUnderArt7 .no .yes .unknown == .unknown
+#guard informationRestrictionApplies .receiptUnderArt7 .yes .no .yes == .no
+#guard informationRestrictionApplies .transmissionUnderArt7 .no .yes .no == .no
+#guard (PenaltyRules.mk .yes .yes .yes .yes).safeguardsMet == .yes
+#guard (PenaltyRules.mk .no .yes .yes .yes).safeguardsMet == .no
+#guard (PenaltyRules.mk .yes .yes .yes .no).safeguardsMet == .no
+#guard (PenaltyRules.mk .yes .yes .unknown .yes).safeguardsMet == .unknown
+
+
 end EuLaw.Environment.EIA

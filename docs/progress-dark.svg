@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="676" viewBox="0 0 640 676" role="img" aria-label="291 of 1976 EU acts started in Lean (14.7 %), 6 complete; articles: 2346 of 11956 in modelled acts covered (19.6 %), 6 acts complete">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="676" viewBox="0 0 640 676" role="img" aria-label="291 of 1976 EU acts started in Lean (14.7 %), 6 complete; articles: 2349 of 11956 in modelled acts covered (19.6 %), 6 acts complete">
 <rect x="1" y="1" width="638" height="674" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 <text x="32" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#e6edf3">EU law in Lean: 1,976 acts in force</text>
 <text x="32" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">14.7%</text>
 <text x="32" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">acts started (291 of 1,976)</text>
 <text x="332" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">19.6%</text>
-<text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">of their articles covered (2,346 of 11,956)</text>
+<text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">of their articles covered (2,349 of 11,956)</text>
 <defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath></defs>
 <rect x="32" y="176" width="576" height="18" rx="9" fill="#21262d"/>
 <g clip-path="url(#bar)"><rect x="32.00" y="176" width="3.00" height="18" fill="#2ea043"/><rect x="35.00" y="176" width="72.87" height="18" fill="#7ee787"/><rect x="107.87" y="176" width="10.20" height="18" fill="#d29922"/></g>
