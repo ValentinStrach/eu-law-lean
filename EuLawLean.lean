@@ -807,6 +807,8 @@ import EuLawLean.Finance.SolvencyII
 import EuLawLean.Finance.SolvencyIITests
 import EuLawLean.Finance.SustainableFinance
 import EuLawLean.Finance.SustainableFinanceTests
+import EuLawLean.Finance.TransferOfFunds
+import EuLawLean.Finance.TransferOfFundsTests
 import EuLawLean.Finance.Transparency
 import EuLawLean.Finance.TransparencyTests
 import EuLawLean.Finance.UCITS
