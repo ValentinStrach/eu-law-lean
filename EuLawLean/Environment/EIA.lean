@@ -1390,6 +1390,60 @@ def OriginalAuthorityAssessment.safeguardsMet (record : OriginalAuthorityAssessm
     (!record.powersDividedBetweenAuthorities || record.allocationEnsuresCompleteTimelyAssessment) &&
     factors.all (fun factor => (record.direct factor).complete && (record.indirect factor).complete)
 
+/-- Amended Art. 3(1)(a)-(e): check the listed factors individually and the
+    interactions among them. Biodiversity gets an additional protected-species
+    and habitat check below. -/
+inductive AmendedEnvironmentalFactor where
+  | population | humanHealth | biodiversity | land | soil | water | air | climate
+  | materialAssets | culturalHeritage | landscape | interactions
+  deriving DecidableEq, Repr
+
+/-- Art. 3(2): relevance to the project is assessed separately for each source
+    of risk. Where a source is relevant, each factor needs analysis of its
+    expected effects, including a reasoned finding of absence where appropriate. -/
+structure VulnerabilityEffectAssessment where
+  riskRelevantToProject : Bool
+  expectedEffects : AmendedEnvironmentalFactor → OriginalEffectWork
+
+/-- Art. 3(1)-(2) and Art. 1(2)(g)(iii)-(iv): substantive examination of
+    significant effects. The three tasks represented by OriginalEffectWork are
+    common to the original and amended texts. A reasoned finding of no
+    significant effect can satisfy the tasks for a factor and pathway. The
+    protected biodiversity finding records particular attention to species and
+    habitats protected under both the Habitats and Birds Directives. -/
+structure AmendedAuthorityAssessment where
+  direct : AmendedEnvironmentalFactor → OriginalEffectWork
+  indirect : AmendedEnvironmentalFactor → OriginalEffectWork
+  majorAccident : VulnerabilityEffectAssessment
+  disaster : VulnerabilityEffectAssessment
+  appropriateToIndividualCase : Bool
+  particularAttentionToProtectedSpeciesAndHabitats : Bool
+  authorityExaminedEffects : Bool
+
+/-- Art. 3(1)-(2): the case-specific examination must cover direct and indirect
+    effects, including interactions and expected effects from vulnerability
+    to each relevant type of risk. -/
+def AmendedAuthorityAssessment.safeguardsMet (record : AmendedAuthorityAssessment) : Bool :=
+  let factors : List AmendedEnvironmentalFactor :=
+    [.population, .humanHealth, .biodiversity, .land, .soil, .water, .air, .climate,
+     .materialAssets, .culturalHeritage, .landscape, .interactions]
+  record.appropriateToIndividualCase &&
+    record.particularAttentionToProtectedSpeciesAndHabitats &&
+    record.authorityExaminedEffects &&
+    factors.all (fun factor =>
+      (record.direct factor).complete && (record.indirect factor).complete &&
+      (!record.majorAccident.riskRelevantToProject ||
+        (record.majorAccident.expectedEffects factor).complete) &&
+      (!record.disaster.riskRelevantToProject ||
+        (record.disaster.expectedEffects factor).complete))
+
+/-- Arts. 1(2)(g)(iii)-(iv) and 3(1), C-50/09, paras. 37-41 on the
+    corresponding original duty: a developer's report alone cannot establish
+    that the competent authority examined the significant effects. -/
+theorem missingAmendedAuthorityExaminationFails (record : AmendedAuthorityAssessment)
+    (h : record.authorityExaminedEffects = false) : record.safeguardsMet = false := by
+  simp [AmendedAuthorityAssessment.safeguardsMet, h]
+
 /-- Original Art. 5(1), (3) and Annex IV(1)-(8): the minimum developer-information
     headings and the additional Annex IV detail. The effects headings include the
     applicable effect types specified in the note to Annex IV(4). -/
