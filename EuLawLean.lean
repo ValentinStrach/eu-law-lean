@@ -177,6 +177,8 @@ import EuLawLean.Social.RoadTransportWorkingTimeTests
 import EuLawLean.Environment.Natura2000
 import EuLawLean.Environment.Nitrates
 import EuLawLean.Environment.NitratesTests
+import EuLawLean.Environment.Noise
+import EuLawLean.Environment.NoiseTests
 import EuLawLean.Environment.PublicParticipation
 import EuLawLean.Environment.PublicParticipationTests
 import EuLawLean.Environment.Seveso
