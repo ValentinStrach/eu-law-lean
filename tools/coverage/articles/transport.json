@@ -459,6 +459,45 @@
     ],
     "note": "Version 01986R4055-19901217 (with Reg 3573/90). Every transitional date is spent."
   },
+  "31991R3922": {
+    "version": "01991R3922-20120408",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "9",
+      "10",
+      "11",
+      "12",
+      "12a",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "5",
+      "8",
+      "11",
+      "12",
+      "12a",
+      "14"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8a"
+    ],
+    "note": "Consolidated text 01991R3922-20120408 keeps only the articles and Annex I; Annexes II and III deleted (M4, M8). Subpart Q survives by reference (965/2012 Art. 8(2) as replaced by 83/2014) and is not modelled; flight time regime by operation and date, Art. 8 derogations and Commission deadlines modelled."
+  },
   "32009R1071": {
     "version": "02009R1071-20220221",
     "articles": [
