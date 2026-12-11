@@ -14358,6 +14358,56 @@
     ],
     "note": "Version 02006R1107-20060815 plus Regulation 2026/2704 (applies from 23 October 2027) as a second wording. Qualitative duties of Arts. 5, 9, 11 and the amount under Art. 12 are inputs or delegated to other law; Art. 16 not modelled."
   },
+  "32006R1893": {
+    "version": "02006R1893-20250101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "8",
+      "9",
+      "10",
+      "13",
+      "14",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "12",
+      "15"
+    ],
+    "note": "Annex I replaced by NACE Rev. 2.1 (Delegated Regulation 2023/137, applying by domain from 2025 to 2031); Arts. 11 and 20 deleted by Regulation 295/2008; the section letters of Arts. 10 to 19 are Rev. 2 letters"
+  },
   "32021R0696": {
     "version": "32021R0696",
     "articles": [
