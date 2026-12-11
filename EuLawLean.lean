@@ -638,6 +638,8 @@ import EuLawLean.Chemicals.Mercury
 import EuLawLean.Chemicals.MercuryTests
 import EuLawLean.Chemicals.PIC
 import EuLawLean.Chemicals.PICTests
+import EuLawLean.Chemicals.POPs
+import EuLawLean.Chemicals.POPsTests
 import EuLawLean.Chemicals.PlantProtectionProducts
 import EuLawLean.Chemicals.PlantProtectionProductsTests
 import EuLawLean.CrossRef.Report.All
