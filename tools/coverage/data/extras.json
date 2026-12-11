@@ -347,8 +347,8 @@
   "TEU": {
    "total": 55,
    "source": "Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55",
-   "cited": 11,
-   "share": "20.0 %",
+   "cited": 12,
+   "share": "21.8 %",
    "out_of_range": [],
    "articles": {
     "2": [
@@ -356,6 +356,9 @@
     ],
     "4": [
      "EuLawLean/GDPR/LawEnforcement.lean"
+    ],
+    "6": [
+     "EuLawLean/CriminalProcedure/InvestigationOrder.lean"
     ],
     "7": [
      "EuLawLean/Institutions/Voting.lean"
@@ -395,6 +398,7 @@
    "files": [
     "EuLawLean/Banking/EBA.lean",
     "EuLawLean/Citizenship/CitizensInitiative.lean",
+    "EuLawLean/CriminalProcedure/InvestigationOrder.lean",
     "EuLawLean/Digital/PoliticalAdvertising.lean",
     "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/GDPR/LawEnforcement.lean",
@@ -908,12 +912,12 @@
   }
  },
  "case_law": {
-  "distinct": 508,
+  "distinct": 509,
   "by_court": {
-   "Court of Justice": 498,
+   "Court of Justice": 499,
    "General Court": 10
   },
-  "files": 176,
+  "files": 178,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1495,6 +1499,10 @@
    ],
    "C-432/09": [
     "EuLawLean/Copyright/InfoSoc.lean"
+   ],
+   "C-442/09": [
+    "EuLawLean/Food/GMFoodFeed.lean",
+    "EuLawLean/Food/GMFoodFeedTests.lean"
    ],
    "C-447/09": [
     "EuLawLean/Social/EqualTreatment.lean",
@@ -3598,6 +3606,12 @@
    "EuLawLean/Finance/Markets.lean": [
     "C-270/12"
    ],
+   "EuLawLean/Food/GMFoodFeed.lean": [
+    "C-442/09"
+   ],
+   "EuLawLean/Food/GMFoodFeedTests.lean": [
+    "C-442/09"
+   ],
    "EuLawLean/GDPR/LawEnforcement.lean": [
     "C-205/21"
    ],
@@ -3895,6 +3909,10 @@
    "C-367/09": [
     "EuLawLean/Budget/FinancialInterests.lean",
     "EuLawLean/Budget/FinancialInterestsTests.lean"
+   ],
+   "C-442/09": [
+    "EuLawLean/Food/GMFoodFeed.lean",
+    "EuLawLean/Food/GMFoodFeedTests.lean"
    ],
    "C-447/09": [
     "EuLawLean/Social/EqualTreatment.lean",
