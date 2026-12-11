@@ -1043,6 +1043,8 @@ import EuLawLean.Finance.EMoney
 import EuLawLean.Finance.EMoneyTests
 import EuLawLean.Finance.IORP
 import EuLawLean.Finance.IORPTests
+import EuLawLean.Finance.GreenBonds
+import EuLawLean.Finance.GreenBondsTests
 import EuLawLean.Finance.InsuranceDistribution
 import EuLawLean.Finance.InsuranceDistributionTests
 import EuLawLean.Social.WorkLifeBalance
