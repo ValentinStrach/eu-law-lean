@@ -198,6 +198,8 @@ import EuLawLean.Agriculture.OrnamentalPlants
 import EuLawLean.Agriculture.OrnamentalPlantsTests
 import EuLawLean.Agriculture.PlantHealth
 import EuLawLean.Agriculture.PlantHealthTests
+import EuLawLean.Agriculture.Promotion
+import EuLawLean.Agriculture.PromotionTests
 import EuLawLean.Agriculture.RuralDevelopment
 import EuLawLean.Agriculture.RuralDevelopmentTests
 import EuLawLean.Agriculture.CAP.DirectPayments
