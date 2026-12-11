@@ -6,6 +6,8 @@ import EuLawLean.AirPassenger.Reg2026_2202
 import EuLawLean.AirPassenger.Regime
 import EuLawLean.Aviation.AirServices
 import EuLawLean.Aviation.AirServicesTests
+import EuLawLean.Aviation.Slots
+import EuLawLean.Aviation.SlotsTests
 import EuLawLean.CrossRef.Report
 import EuLawLean.Time.Calendar
 import EuLawLean.Time.Reg1182_71
