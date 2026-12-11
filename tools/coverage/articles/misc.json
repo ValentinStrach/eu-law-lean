@@ -4672,6 +4672,34 @@
     ],
     "note": "Version 01993R0095-20221026, the last consolidation; CELLAR records no amendment after 2022/2038. COVID-19 percentages read in the amending acts 2020/459, 2020/1477, 2021/250, 2021/1889 and 2022/255. Season dates follow the industry convention (last Sunday of March and October), checked against every boundary named in the amending acts."
   },
+  "31993R0315": {
+    "version": "01993R0315-20090807",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "6"
+    ],
+    "note": "Art. 2(1) toxicological unacceptability and Art. 2(2) ALARA, Art. 3 consultation and Art. 6 annual report only as inputs or constants; no maximum level modelled."
+  },
   "31998L0005": {
     "version": "01998L0005-20130701",
     "articles": [
