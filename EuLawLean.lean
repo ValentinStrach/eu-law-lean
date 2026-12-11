@@ -719,6 +719,8 @@ import EuLawLean.Programmes.DefenceFund
 import EuLawLean.Programmes.DefenceFundTests
 import EuLawLean.Programmes.DigitalEurope
 import EuLawLean.Programmes.DigitalEuropeTests
+import EuLawLean.Programmes.EDF11
+import EuLawLean.Programmes.EDF11Tests
 import EuLawLean.Programmes.EDFFinancial
 import EuLawLean.Programmes.EDFFinancialTests
 import EuLawLean.Programmes.EU4Health
