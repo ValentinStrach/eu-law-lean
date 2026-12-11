@@ -1,4 +1,65 @@
 {
   "_comment": "Chapters (two-digit Directory code, e.g. \"07\") and acts (CELEX) reserved by a contributor. One entry per claim: target, by (GitHub handle), issue (URL of the claim issue, optional), since (YYYY-MM-DD). A claim lapses after 30 days without an open pull request. See CONTRIBUTING.md.",
-  "claims": []
+  "claims": [
+    {
+      "target": "32013L0059",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "32009L0071",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "32011L0070",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "32006L0117",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "32013L0051",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "32016R0052",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "31989R2219",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "32021R0948",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "31962L0302",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    },
+    {
+      "target": "31999L0003",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/2"
+    }
+  ]
 }
