@@ -799,6 +799,8 @@ import EuLawLean.Migration.Frontex
 import EuLawLean.Migration.FrontexTests
 import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
+import EuLawLean.Migration.EmployerSanctions
+import EuLawLean.Migration.EmployerSanctionsTests
 import EuLawLean.Migration.SchengenBorders
 import EuLawLean.Migration.SchengenBordersTests
 import EuLawLean.Migration.StudentsResearchers
