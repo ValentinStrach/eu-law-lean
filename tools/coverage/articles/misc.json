@@ -8588,6 +8588,58 @@
     ],
     "note": "Jurisdiction (Chapter II), return proceedings and recognition grounds; Art. 6(3), Art. 10(3), the duties to act expeditiously and the documents and certificates only in part; Chapters V to VII not modelled."
   },
+  "32019R1148": {
+    "version": "02019R1148-20190711",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "8",
+      "9",
+      "15",
+      "16",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "partly": [
+      "4",
+      "7",
+      "10",
+      "14",
+      "17",
+      "18",
+      "19"
+    ],
+    "note": "Arts. 4, 7 and 10 only as Boolean or count inputs; Art. 14(1), (4)-(6) and Art. 19 contents not modelled; Arts. 11 to 13 not modelled."
+  },
   "32000L0053": {
     "version": "02000L0053-20230330",
     "articles": [

@@ -987,6 +987,8 @@ import EuLawLean.Security.Firearms
 import EuLawLean.Security.CriticalEntities
 import EuLawLean.Security.Europol
 import EuLawLean.Security.EuropolTests
+import EuLawLean.Security.ExplosivesPrecursors
+import EuLawLean.Security.ExplosivesPrecursorsTests
 import EuLawLean.Security.SAFE
 import EuLawLean.Security.SecurityTests
 import EuLawLean.Social.Carcinogens
