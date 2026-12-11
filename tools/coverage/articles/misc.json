@@ -1344,6 +1344,53 @@
     ],
     "note": "Classification (Annex VIII) is fully modelled under Art. 51; most other chapters not modelled."
   },
+  "32017R0821": {
+    "version": "02017R0821-20201119",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "1",
+      "20"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "note": "Arts. 4 to 7 with qualitative duties as Boolean inputs; Art. 12 record content as input; Art. 18 two-year data aggregation not modelled; Arts. 13 to 15 not modelled."
+  },
   "32019R1715": {
     "version": "02019R1715-20211201",
     "articles": [
