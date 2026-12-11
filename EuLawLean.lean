@@ -679,6 +679,8 @@ import EuLawLean.Programmes.HumanitarianAid
 import EuLawLean.Programmes.HumanitarianAidTests
 import EuLawLean.Programmes.IRIS
 import EuLawLean.Programmes.IRISTests
+import EuLawLean.Programmes.ISFBorders
+import EuLawLean.Programmes.ISFBordersTests
 import EuLawLean.Institutions.OfficialJournal
 import EuLawLean.Institutions.OfficialJournalTests
 import EuLawLean.Institutions.Languages
