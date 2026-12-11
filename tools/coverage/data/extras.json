@@ -372,6 +372,7 @@
     "16": [
      "EuLawLean/Banking/EBA.lean",
      "EuLawLean/Banking/EIOPA.lean",
+     "EuLawLean/Banking/ESMA.lean",
      "EuLawLean/Budget/Conditionality.lean",
      "EuLawLean/Institutions/Comitology.lean",
      "EuLawLean/Institutions/PowerIndices.lean",
@@ -401,6 +402,7 @@
    "files": [
     "EuLawLean/Banking/EBA.lean",
     "EuLawLean/Banking/EIOPA.lean",
+    "EuLawLean/Banking/ESMA.lean",
     "EuLawLean/Budget/Conditionality.lean",
     "EuLawLean/Citizenship/CitizensInitiative.lean",
     "EuLawLean/CriminalProcedure/InvestigationOrder.lean",
@@ -420,8 +422,8 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 69,
-   "share": "19.3 %",
+   "cited": 70,
+   "share": "19.6 %",
    "out_of_range": [],
    "articles": {
     "4": [
@@ -570,6 +572,9 @@
     "110": [
      "EuLawLean/Regional/CanaryIslands.lean"
     ],
+    "114": [
+     "EuLawLean/Banking/ESMA.lean"
+    ],
     "115": [
      "EuLawLean/Tax/DirectTax.lean"
     ],
@@ -708,6 +713,7 @@
     "EuLawLean/Agriculture/CMO/Intervention.lean",
     "EuLawLean/Aviation/AirServices.lean",
     "EuLawLean/Banking/EBA.lean",
+    "EuLawLean/Banking/ESMA.lean",
     "EuLawLean/Budget/EPPO.lean",
     "EuLawLean/Citizenship/ConsularProtection.lean",
     "EuLawLean/Citizenship/EPElections.lean",
@@ -903,7 +909,11 @@
     ],
     "No 21": [
      "EuLawLean/CriminalProcedure/AccessToLawyer.lean",
+     "EuLawLean/CriminalProcedure/Interpretation.lean",
      "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean"
+    ],
+    "No 21, Art. 3": [
+     "EuLawLean/CriminalProcedure/Interpretation.lean"
     ],
     "No 21, Art. 4": [
      "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean"
@@ -911,6 +921,7 @@
     "No 22": [
      "EuLawLean/Budget/EPPO.lean",
      "EuLawLean/CriminalProcedure/AccessToLawyer.lean",
+     "EuLawLean/CriminalProcedure/Interpretation.lean",
      "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean"
     ],
     "No 36": [
@@ -925,6 +936,7 @@
     "EuLawLean/Banking/EIOPA.lean",
     "EuLawLean/Budget/EPPO.lean",
     "EuLawLean/CriminalProcedure/AccessToLawyer.lean",
+    "EuLawLean/CriminalProcedure/Interpretation.lean",
     "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean",
     "EuLawLean/Economy/FiscalRules.lean",
     "EuLawLean/Institutions/Comitology.lean",
@@ -934,12 +946,12 @@
   }
  },
  "case_law": {
-  "distinct": 529,
+  "distinct": 534,
   "by_court": {
-   "Court of Justice": 519,
+   "Court of Justice": 524,
    "General Court": 10
   },
-  "files": 195,
+  "files": 203,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1225,6 +1237,10 @@
    ],
    "C-300/04": [
     "EuLawLean/Citizenship/EPElections.lean"
+   ],
+   "C-341/04": [
+    "EuLawLean/CivilJustice/Insolvency.lean",
+    "EuLawLean/CivilJustice/InsolvencyTests.lean"
    ],
    "C-351/04": [
     "EuLawLean/Trade/Dumping.lean",
@@ -1666,7 +1682,8 @@
     "EuLawLean/AirPassenger/Reg261/Extraordinary.lean"
    ],
    "C-19/11": [
-    "EuLawLean/Energy/REMIT.lean"
+    "EuLawLean/Energy/REMIT.lean",
+    "EuLawLean/Finance/MarketAbuse.lean"
    ],
    "C-61/11": [
     "EuLawLean/Migration/Return.lean"
@@ -1772,6 +1789,7 @@
     "EuLawLean/Social/Insolvency.lean"
    ],
    "C-270/12": [
+    "EuLawLean/Banking/ESMA.lean",
     "EuLawLean/Finance/Markets.lean"
    ],
    "C-293/12": [
@@ -1889,7 +1907,8 @@
     "EuLawLean/Institutions/AccessToDocuments.lean"
    ],
    "C-628/13": [
-    "EuLawLean/Energy/REMIT.lean"
+    "EuLawLean/Energy/REMIT.lean",
+    "EuLawLean/Finance/MarketAbuse.lean"
    ],
    "C-650/13": [
     "EuLawLean/Citizenship/EPElections.lean"
@@ -2169,6 +2188,10 @@
    "C-194/16": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
     "EuLawLean/CivilJustice/Tests.lean"
+   ],
+   "C-206/16": [
+    "EuLawLean/Company/TakeoverBids.lean",
+    "EuLawLean/Company/TakeoverBidsTests.lean"
    ],
    "C-218/16": [
     "EuLawLean/CivilJustice/Succession.lean",
@@ -2451,6 +2474,10 @@
     "EuLawLean/Company/LatePayment.lean",
     "EuLawLean/Company/LatePaymentTests.lean"
    ],
+   "C-253/19": [
+    "EuLawLean/CivilJustice/Insolvency.lean",
+    "EuLawLean/CivilJustice/InsolvencyTests.lean"
+   ],
    "C-264/19": [
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
@@ -2575,6 +2602,14 @@
    "C-370/21": [
     "EuLawLean/Company/LatePayment.lean",
     "EuLawLean/Company/LatePaymentTests.lean"
+   ],
+   "C-396/21": [
+    "EuLawLean/Consumer/PackageTravel.lean",
+    "EuLawLean/Consumer/PackageTravelTests.lean"
+   ],
+   "C-407/21": [
+    "EuLawLean/Consumer/PackageTravel.lean",
+    "EuLawLean/Consumer/PackageTravelTests.lean"
    ],
    "C-449/21": [
     "EuLawLean/Competition/MergerProcedure.lean"
@@ -3453,6 +3488,14 @@
     "C-156/21",
     "C-157/21"
    ],
+   "EuLawLean/CivilJustice/Insolvency.lean": [
+    "C-253/19",
+    "C-341/04"
+   ],
+   "EuLawLean/CivilJustice/InsolvencyTests.lean": [
+    "C-253/19",
+    "C-341/04"
+   ],
    "EuLawLean/CivilJustice/LisPendens.lean": [
     "C-116/02",
     "C-438/12"
@@ -3480,6 +3523,14 @@
    "EuLawLean/Competition/AntitrustProcedure.lean": [
     "C-109/10",
     "C-407/08"
+   ],
+   "EuLawLean/Consumer/PackageTravel.lean": [
+    "C-396/21",
+    "C-407/21"
+   ],
+   "EuLawLean/Consumer/PackageTravelTests.lean": [
+    "C-396/21",
+    "C-407/21"
    ],
    "EuLawLean/Copyright/CollectiveManagement.lean": [
     "C-10/22",
@@ -3528,6 +3579,10 @@
    "EuLawLean/Finance/AMLD.lean": [
     "C-37/20",
     "C-601/20"
+   ],
+   "EuLawLean/Finance/MarketAbuse.lean": [
+    "C-19/11",
+    "C-628/13"
    ],
    "EuLawLean/Finance/PaymentServices.lean": [
     "C-287/19",
@@ -3663,6 +3718,9 @@
    "EuLawLean/Banking/EBATests.lean": [
     "C-911/19"
    ],
+   "EuLawLean/Banking/ESMA.lean": [
+    "C-270/12"
+   ],
    "EuLawLean/Banking/SSM.lean": [
     "C-450/17"
    ],
@@ -3701,6 +3759,12 @@
    ],
    "EuLawLean/Company/EEIGTests.lean": [
     "C-402/96"
+   ],
+   "EuLawLean/Company/TakeoverBids.lean": [
+    "C-206/16"
+   ],
+   "EuLawLean/Company/TakeoverBidsTests.lean": [
+    "C-206/16"
    ],
    "EuLawLean/Competition/Antitrust.lean": [
     "C-209/10"
@@ -3962,6 +4026,10 @@
     "EuLawLean/Social/FixedTermWork.lean",
     "EuLawLean/Social/FixedTermWorkTests.lean"
    ],
+   "C-341/04": [
+    "EuLawLean/CivilJustice/Insolvency.lean",
+    "EuLawLean/CivilJustice/InsolvencyTests.lean"
+   ],
    "C-351/04": [
     "EuLawLean/Trade/Dumping.lean",
     "EuLawLean/Trade/Tests.lean"
@@ -4140,6 +4208,10 @@
     "EuLawLean/AirPassenger/Reg261/Care.lean",
     "EuLawLean/AirPassenger/Reg261/Extraordinary.lean"
    ],
+   "C-19/11": [
+    "EuLawLean/Energy/REMIT.lean",
+    "EuLawLean/Finance/MarketAbuse.lean"
+   ],
    "C-72/11": [
     "EuLawLean/Sanctions/AfricaA.lean",
     "EuLawLean/Sanctions/AfricaB.lean",
@@ -4182,6 +4254,10 @@
    "C-244/12": [
     "EuLawLean/Environment/EIA.lean",
     "EuLawLean/Environment/EIATests.lean"
+   ],
+   "C-270/12": [
+    "EuLawLean/Banking/ESMA.lean",
+    "EuLawLean/Finance/Markets.lean"
    ],
    "C-355/12": [
     "EuLawLean/Copyright/InfoSoc.lean",
@@ -4230,6 +4306,10 @@
    "C-580/13": [
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
+   ],
+   "C-628/13": [
+    "EuLawLean/Energy/REMIT.lean",
+    "EuLawLean/Finance/MarketAbuse.lean"
    ],
    "C-673/13": [
     "EuLawLean/Institutions/Aarhus.lean",
@@ -4360,6 +4440,10 @@
     "EuLawLean/CivilJustice/Jurisdiction.lean",
     "EuLawLean/CivilJustice/Tests.lean"
    ],
+   "C-206/16": [
+    "EuLawLean/Company/TakeoverBids.lean",
+    "EuLawLean/Company/TakeoverBidsTests.lean"
+   ],
    "C-218/16": [
     "EuLawLean/CivilJustice/Succession.lean",
     "EuLawLean/CivilJustice/SuccessionTests.lean"
@@ -4488,6 +4572,10 @@
     "EuLawLean/Company/LatePayment.lean",
     "EuLawLean/Company/LatePaymentTests.lean"
    ],
+   "C-253/19": [
+    "EuLawLean/CivilJustice/Insolvency.lean",
+    "EuLawLean/CivilJustice/InsolvencyTests.lean"
+   ],
    "C-264/19": [
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
@@ -4531,6 +4619,14 @@
    "C-370/21": [
     "EuLawLean/Company/LatePayment.lean",
     "EuLawLean/Company/LatePaymentTests.lean"
+   ],
+   "C-396/21": [
+    "EuLawLean/Consumer/PackageTravel.lean",
+    "EuLawLean/Consumer/PackageTravelTests.lean"
+   ],
+   "C-407/21": [
+    "EuLawLean/Consumer/PackageTravel.lean",
+    "EuLawLean/Consumer/PackageTravelTests.lean"
    ],
    "C-477/21": [
     "EuLawLean/Social/WorkTimeTests.lean",

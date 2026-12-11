@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 6 formalised, 10 partial (a few articles), 104 to do (formalised in Lean: 13.3 %). Articles: 179 of 740 covered (24.2 %), 133 partly, in the 16 of 16 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 7 formalised, 12 partial (a few articles), 101 to do (formalised in Lean: 15.8 %). Articles: 204 of 864 covered (23.6 %), 167 partly, in the 19 of 19 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -79,7 +79,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.20 Judicial cooperation in civil matters
 
-24 acts, 21 to do.
+24 acts, 20 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -97,7 +97,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32012R1215](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R1215) | Reg 1215/2012 | EP+C | on jurisdiction and the recognition and enforcement of judgments in civil and commercial matters (recast) | 19 | 39/409 | 26/85, 4 partly | core provisions: Brussels Ia: scope, domicile, Art. 7(1), (2), (5), insurance, consumer and employment sections, Art. 24, choice of court, appearance, lis pendens Arts. 29 to 32, related actions, refusal grounds Art. 45 (not the enforcement procedure) |
 | [32013R0606](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0606) | Reg 606/2013 | EP+C | on mutual recognition of protection measures in civil matters | 19 | 3/2 |  | to do |
 | [32014R0655](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0655) | Reg 655/2014 | EP+C | establishing a European Account Preservation Order procedure to facilitate cross-border debt recovery in... | 19 | 0/15 |  | to do |
-| [32015R0848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0848) | Reg 2015/848 | EP+C | on insolvency proceedings (recast) | 19 | 11/53 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/126)) |
+| [32015R0848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0848) | Reg 2015/848 | EP+C | on insolvency proceedings (recast) | 19 | 11/53 | 10/92, 23 partly | partial: Insolvency Regulation (recast) 2015/848 as amended up to Reg 2025/2073 (Denmark not bound): scope and Annex A listing per Member State (Arts. 1, 2), COMI and its rebuttable presumptions with 3- and 6-month look-backs (Art. 3(1), C-341/04 Eurofood, C-253/19 MH and NI), territorial, secondary and independent territorial jurisdiction (Art. 3(2) to (4)), examination and review of jurisdiction (Arts. 4, 5), applicable law and its exceptions (Arts. 7 to 18), recognition (Arts. 19, 20), undertaking and the 30-day request for secondary proceedings (Arts. 36 to 38), minimum claims period (Art. 55(6)), group coordination objections, choice of court, opening and costs (Arts. 64 to 68, 72, 77), application in time (Arts. 84, 92). Not modelled: insolvency registers (Arts. 24 to 27), cooperation and communication (Arts. 41 to 44, 56 to 60), conduct of secondary proceedings (Arts. 39 to 52), information for creditors (Arts. 53, 54), Annex B, data protection and final provisions. |
 | [32016R1103](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1103) | Reg 2016/1103 | C | implementing enhanced cooperation in the area of jurisdiction, applicable law and the recognition and... | 19 | 2/14 |  | to do |
 | [32016R1104](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1104) | Reg 2016/1104 | C | implementing enhanced cooperation in the area of jurisdiction, applicable law and the recognition and... | 19 | 2/3 |  | to do |
 | [32019R1111](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1111) | Reg 2019/1111 | C | on jurisdiction, the recognition and enforcement of decisions in matrimonial matters and the matters of... | 19 | 6/16 |  | to do |
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.30 Police and judicial cooperation in criminal and customs matters
 
-37 acts, 31 to do.
+37 acts, 29 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -118,7 +118,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32001R1339](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R1339) | Reg 1339/2001 | C | extending the effects of Regulation (EC) No 1338/2001 laying down measures necessary for the protection of... | 19 | 8/0 |  | to do |
 | [32004L0080](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0080) | Dir 2004/80 | C | relating to compensation to crime victims | 19 | 1/28 |  | to do |
 | [32008R0767](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0767) | Reg 767/2008 | EP+C | VIS Regulation | 19 | 1/10 |  | to do |
-| [32010L0064](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0064) | Dir 2010/64 | EP+C | on the right to interpretation and translation in criminal proceedings | 19 | 21/36 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/126)) |
+| [32010L0064](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0064) | Dir 2010/64 | EP+C | on the right to interpretation and translation in criminal proceedings | 19 | 21/36 | 8/12, 4 partly | core provisions: Right to interpretation and translation in criminal proceedings: scope incl. EAW proceedings and the minor-offence carve-out (Art. 1), interpretation without delay, counsel communication, impediments, remedies, remote interpretation (Art. 2), translation of essential documents, reasoned requests, EAW translation, oral translation or summary, waiver (Art. 3), costs irrespective of outcome (Art. 4), quality, registers and confidentiality (Art. 5), training (Art. 6), record-keeping (Art. 7), non-regression (Art. 8), transposition, report, entry into force, addressees with Denmark out (Arts. 9 to 12); not modelled: Art. 9(2) and (3), national challenge procedures, case law. |
 | [32010R1210](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1210) | Reg 1210/2010 | EP+C | concerning authentication of euro coins and handling of euro coins unfit for circulation | 19 | 5/6 |  | to do |
 | [32011L0093](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0093) | Dir 2011/93 | EP+C | on combating the sexual abuse and sexual exploitation of children and child pornography, and replacing... | 19 | 23/15 |  | to do |
 | [32011L0099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0099) | Dir 2011/99 | EP+C | on the European protection order | 19 | 8/5 |  | to do |
@@ -134,7 +134,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32016L0681](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0681) | Dir 2016/681 | EP+C | on the use of passenger name record (PNR) data for the prevention, detection, investigation and... | 19 | 20/8 |  | to do |
 | [32016L1919](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L1919) | Dir 2016/1919 | EP+C | on legal aid for suspects and accused persons in criminal proceedings and for requested persons in... | 19 | 13/12 |  | to do |
 | [32017L0541](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L0541) | Dir 2017/541 | EP+C | on combating terrorism and replacing Council Framework Decision 2002/475/JHA and amending Council Decision... | 19 | 39/8 |  | to do |
-| [32017L1371](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L1371) | Dir 2017/1371 | EP+C | on the fight against fraud to the Union's financial interests by means of criminal law | 19 | 71/29 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/126)) |
+| [32017L1371](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L1371) | Dir 2017/1371 | EP+C | on the fight against fraud to the Union's financial interests by means of criminal law | 19 | 71/29 | 7/20, 7 partly | partial: PIF Directive 2017/1371, original text and as amended by Directive 2026/1021 (Arts. 7 and 12 behind a date switch at its transposition deadline of 1 June 2028, with proofs that the amended floors are at least as strict, except the new Art. 12(7) derogation): definitions and the VAT seriousness threshold of EUR 10 million (Art. 2), the four kinds of fraud (Art. 3), money laundering, bribery and misappropriation with public official (Art. 4), incitement, aiding and attempt (Art. 5), liability and penalties of legal persons (Arts. 6, 9), penalty floors with the EUR 100 000 presumption and the EUR 10 000 option (Art. 7), criminal organisation (Art. 8), jurisdiction (Art. 11), prosecution and enforcement limitation floors (Art. 12), dates (Arts. 16 to 19); offences reuse the EPPO type and the EPPO competence is linked to Art. 2(2). Not modelled: Arts. 1, 10, 13, 14, 15, 20, Art. 12(1), additional penalties by reference to Directive 2026/1021. |
 | [32018L1673](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L1673) | Dir 2018/1673 | EP+C | on combating money laundering by criminal law | 19 | 9/5 |  | to do |
 | [32018R1727](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1727) | Reg 2018/1727 | EP+C | on the European Union Agency for Criminal Justice Cooperation (Eurojust), and replacing and repealing... | 19 | 1/17 |  | to do |
 | [32018R1805](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1805) | Reg 2018/1805 | EP+C | on the mutual recognition of freezing orders and confiscation orders | 19 | 6/8 |  | to do |

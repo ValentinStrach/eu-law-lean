@@ -90,50 +90,6 @@
     ],
     "note": "Arts. 6, 8, 12, 12a, 12b, 13, 14, 16, 18 and 19 not modelled; Art. 21(2) and (3) are spent transitional rules"
   },
-  "32017L1371": {
-    "version": "02017L1371-20260531",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20"
-    ],
-    "covered": [
-      "2",
-      "5",
-      "7",
-      "12",
-      "16",
-      "17",
-      "19"
-    ],
-    "partly": [
-      "3",
-      "4",
-      "6",
-      "8",
-      "9",
-      "11",
-      "18"
-    ],
-    "note": "Consolidated 02017L1371-20260531 (with Directive 2026/1021, to be transposed by 1 June 2028); original Arts. 7 and 12 also modelled; conduct definitions of Arts. 3, 4 and 6 as Boolean inputs."
-  },
   "32017R1939": {
     "version": "02017R1939-20210110",
     "articles": [
@@ -284,5 +240,49 @@
       "40"
     ],
     "note": "Participation decisions 2018/1094, 2018/1103, 2024/807, 2024/1952, 2026/1701 and Implementing Decision 2021/856 read on CELLAR; C-281/22 on Arts. 31 and 32. Covered articles leave out: Art. 25(1), (5), (6); Art. 27(3) to (6), (9); Art. 34(6) to (8)"
+  },
+  "32017L1371": {
+    "version": "02017L1371-20260531",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "5",
+      "7",
+      "12",
+      "16",
+      "17",
+      "19"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "9",
+      "11",
+      "18"
+    ],
+    "note": "Consolidated 02017L1371-20260531 (with Directive 2026/1021, to be transposed by 1 June 2028); original Arts. 7 and 12 also modelled; conduct definitions of Arts. 3, 4 and 6 as Boolean inputs."
   }
 }

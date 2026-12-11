@@ -1,38 +1,4 @@
 {
-  "32010L0064": {
-    "version": "32010L0064",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "7",
-      "10",
-      "11",
-      "12"
-    ],
-    "partly": [
-      "5",
-      "6",
-      "8",
-      "9"
-    ],
-    "note": "Arts. 5, 6 and 8 are Boolean inputs or a numeric protection level; Art. 9(2) and (3) are not modelled."
-  },
   "32016L0343": {
     "articles": [
       "1",
@@ -175,5 +141,39 @@
       "34"
     ],
     "note": "Version 02014L0041-20220313; Art. 11 of Directive 2023/2843 (Arts. 5a, 7, 15(2), 16) read, applicable only after an implementing act under Reg 2023/2844 (date not checked); no CJEU case cited"
+  },
+  "32010L0064": {
+    "version": "32010L0064",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "7",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "note": "Arts. 5, 6 and 8 are Boolean inputs or a numeric protection level; Art. 9(2) and (3) are not modelled."
   }
 }

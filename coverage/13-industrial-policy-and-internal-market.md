@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 9 formalised, 12 partial (a few articles), 163 to do (formalised in Lean: 11.4 %). Articles: 124 of 1,155 covered (10.7 %), 112 partly, in the 21 of 21 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 9 formalised, 14 partial (a few articles), 161 to do (formalised in Lean: 12.5 %). Articles: 137 of 1,197 covered (11.4 %), 130 partly, in the 23 of 23 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -81,7 +81,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.30 Internal market: approximation of laws
 
-121 acts, 109 to do.
+121 acts, 108 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -123,7 +123,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32004L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0035) | Dir 2004/35 | EP+C | on environmental liability with regard to the prevention and remedying of environmental damage | 13, 15 | 24/46 | 10/21, 6 partly | core provisions: Environmental Liability Directive 2004/35/CE as amended by 2006/21, 2009/31, 2013/30 and Reg 2019/1010: environmental damage to protected species and habitats, water (including marine waters) and land with the Annex I significance rules (Art. 2), scope with strict liability for the 14 Annex III activities and fault-based liability for species and habitats damage otherwise (Art. 3), exceptions and Annexes IV and V (Art. 4), operator duties and authority action for prevention and remediation (Arts. 5, 6, 7(1)-(2)), primary, complementary and compensatory remediation and land remediation (Annex II), costs with the third-party, public-order, permit and state-of-the-art defences (Art. 8), national cost allocation (Art. 9), the 5-year limitation for cost recovery with Reg 1182/71 (Art. 10), decisions (Art. 11(4)), requests for action and review (Arts. 12, 13), temporal application with the 30 April 2007 and 30-year cut-offs (Art. 17), reporting and dates (Arts. 18 to 20); not modelled: Art. 4(3) LLMC/CLNI limitation, Art. 7(3)-(4), Annex II valuation methods, Arts. 14 to 16. |
 | [32004R0648](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0648) | Reg 648/2004 | EP+C | on detergents | 13, 15 | 11/6 |  | to do |
 | [32004R0726](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0726) | Reg 726/2004 | EP+C | laying down Community procedures for the authorisation and supervision of medicinal products for human and... | 13 | 92/349 | 2/84, 3 partly | partial: centralised scope (Art. 3, Annex), CHMP and Commission time limits (Arts. 6, 9, 10), validity and sunset (Art. 14), data protection (Art. 14(11)) |
-| [32004R0852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0852) | Reg 852/2004 | EP+C | on the hygiene of foodstuffs | 13 | 208/27 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/126)) |
+| [32004R0852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0852) | Reg 852/2004 | EP+C | on the hygiene of foodstuffs | 13 | 208/27 | 6/18, 7 partly | partial: Regulation (EC) No 852/2004 on the hygiene of foodstuffs: scope and exclusions (Art. 1), processing and water definitions (Art. 2), Annex I or Annex II and the specific hygiene measures (Art. 4), the seven HACCP principles in order, their review and flexibility (Art. 5), registration of every establishment and approval under national law, Regulation 853/2004 or a Commission decision after an on-site visit (Art. 6), national guides (Arts. 7 to 9), imports and exports (Arts. 10, 11), national adaptations of Annex II and their time limits (Art. 13), entry into force and application (Art. 18), cold chain (Annex II Chapter IX point 5) and training (Annex II Chapter XII); not modelled: the detail of Annex I and of Annex II Chapters I to VIII, X, XI, Va and XIa, committee procedures, EFSA consultation, report and repeal (Arts. 12, 14 to 17). |
 | [32004R1935](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R1935) | Reg 1935/2004 | EP+C | on materials and articles intended to come into contact with food and repealing Directives 80/590/EEC and... | 13 | 45/6 |  | to do |
 | [32005L0064](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0064) | Dir 2005/64 | EP+C | on the type-approval of motor vehicles with regard to their reusability, recyclability and recoverability... | 13 | 2/0 |  | to do |
 | [32006L0042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0042) | Dir 2006/42 | EP+C | on machinery, and amending Directive 95/16/EC (recast) | 13 | 41/25 |  | to do |
@@ -209,13 +209,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.40 Internal market: policy relating to undertakings
 
-4 acts, 4 to do.
+4 acts, 3 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [32002R1606](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R1606) | Reg 1606/2002 | EP+C | on the application of international accounting standards | 13, 17 | 80/15 |  | to do |
 | [32003R1435](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1435) | Reg 1435/2003 | C | on the Statute for a European Cooperative Society (SCE) | 13, 17 | 7/5 |  | to do |
-| [32004L0025](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0025) | Dir 2004/25 | EP+C | on takeover bids | 13, 17 | 17/32 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/126)) |
+| [32004L0025](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0025) | Dir 2004/25 | EP+C | on takeover bids | 13, 17 | 17/32 | 7/24, 11 partly | partial: Takeover Bids Directive 2004/25/EC (consolidated 2024-01-09, with Art. 88 of Directive 2025/1 from 30 January 2027): scope (Art. 1), multiple-vote securities (Art. 2), general principles as inputs (Art. 3), competent authority and applicable law (Art. 4(2), resolution exemption of Art. 4(5)), mandatory bid at the national control threshold, equitable price over a 6 to 12 month reference period with the offer-period increase and adjustment (C-206/16), cash alternative (Art. 5), offer document items (Art. 6(3)), acceptance period of 2 to 10 weeks (Art. 7), board neutrality (Art. 9(2) to (4)), control-structure information items (Art. 10(1)), breakthrough (Art. 11), optional arrangements and reciprocity (Art. 12), conduct rules (Art. 13), squeeze-out at 90 to 95 % within three months and fair price presumptions (Art. 15), sell-out (Art. 16), ESAP dates (Art. 16a), review, transposition and entry into force (Arts. 20 to 22); not modelled: authority organisation and cooperation (Art. 4(1), (3), (4), (6)), disclosure (Art. 8), board opinion (Art. 9(5)), employees (Art. 14), sanctions (Art. 17), committees (Arts. 18, 19). |
 | [32020R0699](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0699) | Reg 2020/699 | C | on temporary measures concerning the general meetings of European companies (SEs) and of European... | 13, 17 | 0/0 |  | to do |
 
 ## 13.60 Trans-European networks
