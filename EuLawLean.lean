@@ -581,6 +581,8 @@ import EuLawLean.Environment.EnvironmentalLiability
 import EuLawLean.Environment.EnvironmentalLiabilityTests
 import EuLawLean.Environment.Landfill
 import EuLawLean.Environment.LandfillTests
+import EuLawLean.Environment.MarineStrategy
+import EuLawLean.Environment.MarineStrategyTests
 import EuLawLean.Environment.GMO
 import EuLawLean.Environment.GMOTests
 import EuLawLean.Environment.IndustrialEmissions
