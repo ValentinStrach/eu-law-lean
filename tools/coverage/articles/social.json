@@ -4322,6 +4322,52 @@
     ],
     "version": "02005L0036-20251029"
   },
+  "32006L0022": {
+    "version": "02006L0022-20240620",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "15a",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "5",
+      "15a",
+      "16",
+      "18",
+      "19"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "17"
+    ],
+    "note": "Arts. 12 to 15 (committee, implementing measures, third countries, updating of annexes) not modelled; Art. 9 risk formula of the implementing act not modelled"
+  },
   "31989L0391": {
     "articles": [
       "1",

@@ -627,6 +627,8 @@ import EuLawLean.Social.ProfessionalQualifications
 import EuLawLean.Social.ProfessionalQualificationsTests
 import EuLawLean.Social.RaceEquality
 import EuLawLean.Social.RaceEqualityTests
+import EuLawLean.Social.RoadTransportEnforcement
+import EuLawLean.Social.RoadTransportEnforcementTests
 import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
 import EuLawLean.Transport.RailwayArea
