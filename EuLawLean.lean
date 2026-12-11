@@ -1043,6 +1043,8 @@ import EuLawLean.Migration.Passports
 import EuLawLean.Migration.PassportsTests
 import EuLawLean.Migration.Qualification
 import EuLawLean.Migration.QualificationTests
+import EuLawLean.Migration.ReceptionConditions
+import EuLawLean.Migration.ReceptionConditionsTests
 import EuLawLean.Migration.SeasonalWorkers
 import EuLawLean.Migration.SeasonalWorkersTests
 import EuLawLean.Migration.IntraCorporateTransfer
