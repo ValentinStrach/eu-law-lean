@@ -1057,6 +1057,8 @@ import EuLawLean.Migration.Interoperability
 import EuLawLean.Migration.InteroperabilityTests
 import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
+import EuLawLean.Migration.SISReturn
+import EuLawLean.Migration.SISReturnTests
 import EuLawLean.Migration.SchengenBorders
 import EuLawLean.Migration.SchengenBordersTests
 import EuLawLean.Migration.StudentsResearchers
