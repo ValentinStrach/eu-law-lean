@@ -3,7 +3,7 @@ import EuLawLean.Time.Reg1182_71
 /-!
 # Regulation (EC) No 1049/2001: public access to European Parliament, Council and Commission documents
 
-Source: OJ L 145, 31.5.2001, p. 43,
+Source: OJ L 145, 31.5.2001, p. 43, <https://eur-lex.europa.eu/eli/reg/2001/1049/oj>,
 <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32001R1049>, text retrieved from
 CELLAR on 10 December 2026. The Regulation has never been amended: the only consolidated version
 known to CELLAR is 02001R1049-20010603 (the original text, applicable from 3 December 2001).
@@ -43,7 +43,8 @@ Art. 6(2) (an extra exception for the protection of the environment itself) is n
   Art. 4(6) (partial access), Art. 4(7) (30 years).
 * Art. 7 and 8: time limits in working days, extension, confirmatory application, silence.
 * Art. 9(1) and (3): sensitive documents.
-* Art. 10(1): free copies under 20 A4 pages.
+* Art. 10(1)-(3): choice of access and existing formats, free access, the ceiling on
+  copying and sending charges, and referral to a document already released by the institution.
 * Case law: Bavarian Lager (C-28/08 P, privacy and data protection rules), Turco (C-39/05 P,
   legal advice in the legislative process), IFAW (C-64/05 P, Member State documents), and the
   list of general presumptions of confidentiality.
@@ -672,11 +673,68 @@ theorem whole_procedure_bound (hol : List Date) (r received filed : Date)
     exact addWorkingDays_mono_start hol (by omega) 30
   omega
 
-/-! ## Art. 10(1): costs -/
+/-! ## Art. 10: access following an application -/
 
-/-- Art. 10(1): consultation on the spot, copies of fewer than 20 A4 pages and direct electronic
-    access are free; otherwise at most the real cost may be charged. -/
-def copyFree (pages : Nat) (electronic : Bool) : Bool := electronic || decide (pages < 20)
+/-- Art. 10(1) and (3): an applicant can ask to consult the document or receive a copy of
+    a particular version in a particular format, including electronic and accessible formats. -/
+inductive AccessChoice where
+  | consultOnSite
+  | copy (version format : String)
+  deriving DecidableEq, Repr
+
+/-- Art. 10(1) and (3): given the applicant's choices in order of preference, select the first
+    that can be supplied. A copy must exist in the requested combination of version and format.
+    If no listed choice can be met, other existing formats can be discussed with the applicant. -/
+def preferredAccess? (existingCopies : List (String × String)) (preferences : List AccessChoice) :
+    Option AccessChoice :=
+  preferences.find? fun
+    | .consultOnSite => true
+    | .copy version format => existingCopies.contains (version, format)
+
+/-- Art. 10(1) and (3): an available first-choice version and format takes precedence over
+    every fallback method in the applicant's list. -/
+theorem preferredAccess_firstCopy (existing : List (String × String)) (version format : String)
+    (rest : List AccessChoice) (h : (version, format) ∈ existing) :
+    preferredAccess? existing (.copy version format :: rest) = some (.copy version format) := by
+  simp [preferredAccess?, h]
+
+/-- Art. 10(1): routes subject to the charging rules. For a supplied copy, `some n` means
+    a copy of `n` A4 pages. Use `none` for other media such as a recording on tape. -/
+inductive AccessDelivery where
+  | onSite
+  | directElectronic
+  | throughRegister
+  | suppliedCopy (a4Pages : Option Nat)
+  deriving DecidableEq, Repr
+
+/-- Art. 10(1): which deliveries must be free, irrespective of costs incurred. -/
+def AccessDelivery.mustBeFree : AccessDelivery → Bool
+  | .onSite | .directElectronic | .throughRegister => true
+  | .suppliedCopy (some pages) => decide (pages < 20)
+  | .suppliedCopy none => false
+
+/-- Art. 10(1): free access for the choice between direct electronic access and an A4 copy. -/
+def copyFree (pages : Nat) (electronic : Bool) : Bool :=
+  if electronic then AccessDelivery.directElectronic.mustBeFree
+  else (AccessDelivery.suppliedCopy (some pages)).mustBeFree
+
+/-- Art. 10(1): maximum charge in cents. The institution may charge any amount from zero
+    up to this ceiling. The inputs are the actual costs of producing and sending the copies. -/
+def maximumChargeCents (delivery : AccessDelivery) (productionCents sendingCents : Nat) : Nat :=
+  if delivery.mustBeFree then 0 else productionCents + sendingCents
+
+/-- Art. 10(1): even for a chargeable delivery the institution can never recover more than
+    its actual production and sending costs combined. -/
+theorem maximumCharge_le_actualCosts (delivery : AccessDelivery) (production sending : Nat) :
+    maximumChargeCents delivery production sending ≤ production + sending := by
+  unfold maximumChargeCents
+  split <;> omega
+
+/-- Art. 10(2): the institution may direct the applicant to the document only where it
+    has itself already released it and the applicant can easily obtain it. A third party's
+    unauthorised publication alone is insufficient (Leino-Sandberg, C-761/18 P, paras. 44-46). -/
+def mayReferToReleasedDocument (releasedByInstitution easilyAccessibleToApplicant : Bool) : Bool :=
+  releasedByInstitution && easilyAccessibleToApplicant
 
 /-! ## Holidays (illustrative) -/
 
