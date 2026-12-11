@@ -397,6 +397,8 @@ import EuLawLean.Copyright.TermAndRights
 import EuLawLean.Copyright.TermAndRightsTests
 import EuLawLean.CriminalProcedure.AccessToLawyer
 import EuLawLean.CriminalProcedure.AccessToLawyerTests
+import EuLawLean.CriminalProcedure.Confiscation
+import EuLawLean.CriminalProcedure.ConfiscationTests
 import EuLawLean.CriminalProcedure.Interpretation
 import EuLawLean.CriminalProcedure.InterpretationTests
 import EuLawLean.CriminalProcedure.InvestigationOrder
