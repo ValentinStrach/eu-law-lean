@@ -112,6 +112,26 @@ def swissProc : Proceedings := { seisedOn := ⟨2025, 9, 1⟩ }
 #guard ground { swissResident with nationalities := [US] } swissProc IT == some .assetsOnly
 #guard ground swissResident swissProc CH == none
 
+-- A French national left Italy for Switzerland two years before death, with assets in both
+-- France and Italy. France takes the whole succession under Art. 10(1)(a), so Italy has
+-- jurisdiction under neither Art. 10(1)(b) nor the local-assets rule of Art. 10(2).
+private def previouslyInItaly : Deceased :=
+  { swissResident with previousResidence := some (IT, ⟨2023, 5, 1⟩) }
+
+#guard ground previouslyInItaly swissProc FR == some .subsidiary
+#guard ground previouslyInItaly swissProc IT == none
+-- With both nationalities each forum satisfies Art. 10(1)(a) on its own terms.
+private def dualNational := { previouslyInItaly with nationalities := [FR, IT] }
+#guard ground dualNational swissProc IT == some .subsidiary
+#guard ground dualNational swissProc FR == some .subsidiary
+-- A nationality without local assets, or one from a non-participating State even with assets,
+-- leaves Italy's Art. 10(1)(b) jurisdiction intact.
+#guard ground { previouslyInItaly with assets := [IT] } swissProc IT == some .subsidiary
+#guard ground { previouslyInItaly with nationalities := [DK, IE], assets := [DK, IE, IT] }
+  swissProc IT == some .subsidiary
+-- Italy's whole-estate jurisdiction under (1)(b) also excludes a French assets-only forum.
+#guard ground { previouslyInItaly with nationalities := [US] } swissProc FR == none
+
 -- Art. 10(1)(b): previous residence in Austria, five years
 def formerAustrian : Deceased :=
   { death := ⟨2024, 6, 1⟩, residence := US, nationalities := [US], assets := [AT],

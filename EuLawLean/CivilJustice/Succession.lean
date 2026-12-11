@@ -26,9 +26,10 @@ and Denmark are not bound by the Regulation (Protocols No 21 and No 22).
   Member State whose law the deceased chose under Art. 22; declining (Art. 6) and jurisdiction
   of the chosen-law courts (Art. 7(a) to (c)).
 * Art. 10: subsidiary jurisdiction where the habitual residence is not in a Member State:
-  assets located in the forum plus nationality at death (Art. 10(1)(a)) or previous habitual
-  residence changed not more than five years before seisin (Art. 10(1)(b)); otherwise
-  jurisdiction limited to the assets (Art. 10(2)).
+  estate assets in a Member State of nationality at death take priority (Art. 10(1)(a)).
+  Only in the absence of such a forum may a Member State with assets rely on previous habitual
+  residence within five years of seisin (Art. 10(1)(b), recital 30). Art. 10(2) limits
+  jurisdiction to local assets when neither ground is available in any Member State.
 * Art. 11: forum necessitatis.
 * Art. 20: universal application.
 * Art. 21: habitual residence at death, escape clause for a manifestly closer connection.
@@ -47,7 +48,7 @@ and Denmark are not bound by the Regulation (Protocols No 21 and No 22).
 * Arts. 83 and 84: deaths on or after 17 August 2015; earlier choices and dispositions valid
   under the transitional rules.
 
-## Case law (operative parts read on CELLAR)
+## Case law
 
 * C-218/16 Kubicka (12 October 2017): Art. 1(2)(k) and (l) and Art. 31 preclude refusing to
   recognise the material effects of a legacy "by vindication" under the law chosen under
@@ -57,6 +58,8 @@ and Denmark are not bound by the Regulation (Protocols No 21 and No 22).
   the estate as a fixed allocation of accrued gains falls within Art. 1(1).
 * C-80/19 E.E. (16 July 2020): the last habitual residence of the deceased is established in
   only one Member State.
+* C-291/23 Hantoch (7 November 2024), paras. 18 and 27: Art. 10(1) considers the location of
+  estate assets at the time of death. <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0291>.
 
 ## Assumptions
 
@@ -186,7 +189,7 @@ structure Deceased where
   deemedChoice : Option Country := none
   /-- Art. 10(1)(b): previous habitual residence and the date it changed. -/
   previousResidence : Option (Country × Date) := none
-  /-- Art. 10: States in which assets of the estate are located. -/
+  /-- Art. 10: States in which estate assets were located at death (C-291/23 Hantoch). -/
   assets : List Country := []
   deriving Repr
 
@@ -390,11 +393,27 @@ def recentPreviousResidence (d : Deceased) (p : Proceedings) (forum : Country) :
   | some (c, changed) => c == forum && decide (p.seisedOn ≤ changed.addMonths 60)
   | none => false
 
-/-- Art. 10(1): habitual residence outside the Member States, assets in the forum, and
-    nationality at death or a recent previous habitual residence there. -/
+/-- Art. 10(1)(a): a participating State of nationality at death has estate assets. -/
+def Deceased.hasNationalityForum (d : Deceased) : Bool :=
+  d.nationalities.any fun c => bound c && d.assets.contains c
+
+/-- Art. 10(1)(a) and (b), recital 30: when the deceased lived outside the participating States,
+    former habitual residence supplies a forum only if no court qualifies on nationality and
+    estate assets. Both grounds require assets in the forum. -/
 def art10_1 (d : Deceased) (p : Proceedings) (forum : Country) : Bool :=
   !bound d.residence && bound forum && d.assets.contains forum &&
-    (d.nationalities.contains forum || recentPreviousResidence d p forum)
+    (d.nationalities.contains forum || (!d.hasNationalityForum && recentPreviousResidence d p forum))
+
+/-- Art. 10(1)(a) and (b): a qualifying State of nationality rules out a different
+    State's claim under the previous-residence limb, even when both hold estate assets. -/
+theorem nationality_precedes_previous_residence (d : Deceased) (p : Proceedings)
+    {nationalState forum : Country} (hn : nationalState ∈ d.nationalities)
+    (hb : bound nationalState = true) (ha : nationalState ∈ d.assets)
+    (hf : forum ∉ d.nationalities) : art10_1 d p forum = false := by
+  have h : d.hasNationalityForum = true := by
+    apply List.any_eq_true.mpr
+    exact ⟨nationalState, hn, by simp [hb, ha]⟩
+  simp [art10_1, hf, h]
 
 /-- Art. 11: no court of a Member State has jurisdiction under Arts. 4, 7 or 10. Courts under
     Art. 10 can only be in a Member State where assets are located. -/
