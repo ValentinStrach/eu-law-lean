@@ -414,6 +414,8 @@ import EuLawLean.Social.SelfEmployedEquality
 import EuLawLean.Social.SelfEmployedEqualityTests
 import EuLawLean.Social.PensionPortability
 import EuLawLean.Social.PensionPortabilityTests
+import EuLawLean.Social.PlatformWork
+import EuLawLean.Social.PlatformWorkTests
 import EuLawLean.Social.PostingEnforcement
 import EuLawLean.Social.PostingEnforcementTests
 import EuLawLean.Social.TransferOfUndertakings
