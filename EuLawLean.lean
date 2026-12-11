@@ -455,6 +455,8 @@ import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
 import EuLawLean.Statistics.EducationTests
+import EuLawLean.Statistics.EuropeanStatistics
+import EuLawLean.Statistics.EuropeanStatisticsTests
 import EuLawLean.Statistics.Migration
 import EuLawLean.Statistics.MigrationTests
 import EuLawLean.Programmes.CreativeEurope
