@@ -299,6 +299,8 @@ import EuLawLean.Environment.StrategicAssessmentTests
 import EuLawLean.Environment.Birds
 import EuLawLean.Environment.DrinkingWater
 import EuLawLean.Environment.DrinkingWaterTests
+import EuLawLean.Environment.EEA
+import EuLawLean.Environment.EEATests
 import EuLawLean.Environment.Tests
 import EuLawLean.Environment.UrbanWasteWater
 import EuLawLean.Environment.UrbanWasteWaterTests
