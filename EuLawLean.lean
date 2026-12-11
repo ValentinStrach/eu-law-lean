@@ -621,6 +621,8 @@ import EuLawLean.Energy.OilAndMethane
 import EuLawLean.Energy.OilAndMethaneTests
 import EuLawLean.Economy.Misc
 import EuLawLean.Economy.MiscTests
+import EuLawLean.Economy.VATOwnResources
+import EuLawLean.Economy.VATOwnResourcesTests
 import EuLawLean.Energy.ACER
 import EuLawLean.Energy.ACERTests
 import EuLawLean.Economy.FiscalRules
