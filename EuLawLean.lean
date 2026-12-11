@@ -154,6 +154,8 @@ import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
 import EuLawLean.InternalMarket.Accreditation
 import EuLawLean.InternalMarket.AccreditationTests
+import EuLawLean.InternalMarket.ConstructionProducts
+import EuLawLean.InternalMarket.ConstructionProductsTests
 import EuLawLean.InternalMarket.Fertilisers
 import EuLawLean.InternalMarket.FertilisersTests
 import EuLawLean.InternalMarket.IMI
