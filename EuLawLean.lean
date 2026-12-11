@@ -73,6 +73,8 @@ import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation
 import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
+import EuLawLean.Fisheries.MarketOrganisation
+import EuLawLean.Fisheries.MarketOrganisationTests
 import EuLawLean.Fisheries.Quotas
 import EuLawLean.Fisheries.TechnicalMeasures
 import EuLawLean.Fisheries.TechnicalMeasuresTests
