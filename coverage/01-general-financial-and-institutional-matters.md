@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 9 formalised, 15 partial (a few articles), 155 to do (formalised in Lean: 13.4 %). Articles: 182 of 994 covered (18.3 %), 139 partly, in the 24 of 24 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 9 formalised, 16 partial (a few articles), 154 to do (formalised in Lean: 14.0 %). Articles: 187 of 1,082 covered (17.3 %), 155 partly, in the 25 of 25 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -65,7 +65,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.40 Provisions governing the institutions
 
-51 acts, 44 to do.
+51 acts, 43 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -98,7 +98,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32015R2264](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2264) | Reg 2015/2264 | C | extending and phasing out the temporary derogation measures from Regulation No 1 of 15 April 1958... | 01 | 0/0 |  | to do |
 | [32016L2102](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L2102) | Dir 2016/2102 | EP+C | on the accessibility of the websites and mobile applications of public sector bodies | 01, 13 | 28/0 |  | to do |
 | [32016R0300](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0300) | Reg 2016/300 | C | determining the emoluments of EU high-level public office holders | 01 | 2/0 |  | to do |
-| [32016R0794](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0794) | Reg 2016/794 | EP+C | on the European Union Agency for Law Enforcement Cooperation (Europol) and replacing and repealing Council... | 01, 19 | 1/40 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/209)) |
+| [32016R0794](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0794) | Reg 2016/794 | EP+C | on the European Union Agency for Law Enforcement Cooperation (Europol) and replacing and repealing Council... | 01, 19 | 1/40 | 5/88, 16 partly | partial: Europol Regulation 2016/794 as amended by 2021/1133, 2022/991 and 2025/2611: objectives and the 31 forms of crime of Annex I with related offences (Art. 3), tasks and the ban on coercive measures (Art. 4), requests and proposals to initiate investigations (Art. 6), purposes, data subjects and data categories of Annex II (Art. 18), the six-month relevance check and the 18-month to three-year pre-analysis (Art. 18(6), (6a)), investigative data (Art. 18a), special categories (Art. 30), transfer bases and derogations (Art. 25), three-year storage reviews and erasure (Art. 31), referral within one month and reply within three months for access requests compared with GDPR Art. 12 (Arts. 36, 37, 47), joint and several liability after C-755/21 P (Arts. 49, 50), Management Board majorities (Arts. 10, 11, 13, 14, 15, 54(8), 64), entry into force and application (Art. 77). Not modelled: national units and liaison officers, the migrant smuggling centre, private parties and online crises (Arts. 26 to 27a), research and innovation, data protection officer and fundamental rights officer, EDPS powers, parliamentary scrutiny, staff, budget, transitional provisions, Regulation 2018/1241 (ETIAS, not consolidated). |
 | [32016R1192](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1192) | Reg 2016/1192 | EP+C | on the transfer to the General Court of jurisdiction at first instance in disputes between the European... | 01 | 3/107 |  | to do |
 | [32018R1971](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1971) | Reg 2018/1971 | EP+C | establishing the Body of European Regulators for Electronic Communications (BEREC) and the Agency for... | 01, 13 | 16/16 |  | to do |
 | [32019R0126](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0126) | Reg 2019/126 | EP+C | establishing the European Agency for Safety and Health at Work (EU-OSHA), and repealing Council Regulation... | 01, 05 | 3/0 |  | to do |

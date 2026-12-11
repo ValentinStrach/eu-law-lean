@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 14 formalised, 23 partial (a few articles), 86 to do (formalised in Lean: 30.1 %). Articles: 291 of 1,339 covered (21.7 %), 229 partly, in the 37 of 37 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 14 formalised, 24 partial (a few articles), 85 to do (formalised in Lean: 30.9 %). Articles: 297 of 1,357 covered (21.9 %), 237 partly, in the 38 of 38 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -17,7 +17,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.10 Environment
 
-78 acts, 59 to do.
+78 acts, 58 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -79,7 +79,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32017R0852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0852) | Reg 2017/852 | EP+C | on mercury, and repealing Regulation (EC) No 1102/2008 | 15 | 11/2 |  | to do |
 | [32018L2001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018L2001) | Dir 2018/2001 | EP+C | on the promotion of the use of energy from renewable sources (recast) | 15 | 144/40 |  | to do |
 | [32018R0841](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0841) | Reg 2018/841 | EP+C | on the inclusion of greenhouse gas emissions and removals from land use, land use change and forestry in... | 15 | 52/7 |  | to do |
-| [32018R0842](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0842) | Reg 2018/842 | EP+C | on binding annual greenhouse gas emission reductions by Member States from 2021 to 2030 contributing to... | 15 | 68/11 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/209)) |
+| [32018R0842](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0842) | Reg 2018/842 | EP+C | on binding annual greenhouse gas emission reductions by Member States from 2021 to 2030 contributing to... | 15 | 68/11 | 6/18, 8 partly | partial: Effort Sharing Regulation 2018/842 as amended by 2023/857: Union target of 40 % (Art. 1), scope (Art. 2), Annex I national targets (both columns, all 27 Member States), annual emission allocations on the three linear trajectories with proof that they reach the 2030 limit (Art. 4), borrowing, banking and transfers (Art. 5), ETS flexibility with Annex II and the 100 million pro rata cap (Arts. 4(4), 6), LULUCF flexibility with Annex III (Art. 7), corrective action plan deadlines (Art. 8), compliance checks in 2027 and 2032 with the 1.08 factor and proofs that it only worsens the next year's position (Art. 9), Annex IV adjustment (Art. 10(2)), safety reserve of 105 million with pro rata and second-round distribution (Art. 11), delegation dates (Art. 13), review deadline (Art. 15), entry into force (Art. 17); not modelled: Art. 10(1) adjustments beyond an input, registry (Art. 12), committee (Art. 14), scientific advice (Art. 15a), amendments to Reg 525/2013 (Art. 16), the Art. 4(3) implementing acts. |
 | [32019L0904](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0904) | Dir 2019/904 | EP+C | on the reduction of the impact of certain plastic products on the environment | 15 | 10/8 |  | to do |
 | [32019R1021](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1021) | Reg 2019/1021 | EP+C | on persistent organic pollutants (recast) | 15 | 31/0 |  | to do |
 | [32020L2184](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184) | Dir 2020/2184 | EP+C | on the quality of water intended for human consumption (recast) | 15 | 19/3 |  | to do |
