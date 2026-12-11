@@ -50,7 +50,7 @@ Modelled Commission acts:
 | [32026R2152](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2152) | Reg 2026/2152 | delegated | 02 | formalised | Customs/LowValue |
 | [32026R2537](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2537) | Reg 2026/2537 | implementing | 17 | partial | Company/Restructuring |
 
-### Treaty articles cited in the Lean code
+### Treaty articles modelled and cited in the Lean code
 
 Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the generated `EuLawLean/CrossRef/Data/` is skipped), in forms such as "Art. 107(1) TFEU", "Article 16(4) TEU", "Art. 47 of the Charter", "Arts. 63 to 66 TFEU", "Art. 1 of Protocol No 12". Cited in the Lean code is not the same as formalised. An article counts as modelled when it is named in a declaration docstring (`/-- ... -/`), which Lean attaches to the definition, theorem, structure or inductive type that models it; module headers and plain comments do not count.
 

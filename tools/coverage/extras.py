@@ -527,7 +527,7 @@ def render(d):
 
     # 2. Treaties
     t = d["treaties"]
-    L += ["### Treaty articles cited in the Lean code", "",
+    L += ["### Treaty articles modelled and cited in the Lean code", "",
           "Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the generated "
           "`EuLawLean/CrossRef/Data/` is skipped), in forms such as \"Art. 107(1) TFEU\", "
           "\"Article 16(4) TEU\", \"Art. 47 of the Charter\", \"Arts. 63 to 66 TFEU\", "
