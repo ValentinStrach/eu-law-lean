@@ -803,6 +803,8 @@ import EuLawLean.Transport.MaritimeCabotage
 import EuLawLean.Transport.MaritimeCabotageTests
 import EuLawLean.Transport.MaritimeServices
 import EuLawLean.Transport.MaritimeServicesTests
+import EuLawLean.Transport.OccurrenceReporting
+import EuLawLean.Transport.OccurrenceReportingTests
 import EuLawLean.Transport.PortServices
 import EuLawLean.Transport.PortServicesTests
 import EuLawLean.Transport.PortStateControl
