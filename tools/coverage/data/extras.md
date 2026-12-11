@@ -59,7 +59,7 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 | TFEU | 107 | 358 | 29.9 % | 133 |
 | Charter | 22 | 54 | 40.7 % | 28 |
 | Euratom | 7 | 136 | 5.1 % | 4 |
-| Protocols (counted per protocol) | 6 | 37 | 16.2 % | 33 |
+| Protocols (counted per protocol) | 6 | 37 | 16.2 % | 35 |
 
 Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55; TFEU: Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358; Charter: Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54; Euratom: Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136; Protocols: Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol.
 
@@ -67,7 +67,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - **TFEU** (article: number of files): 3 (1), 4 (1), 7 (1), 13 (1), 15 (2), 19 (1), 20 (5), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 34 (1), 36 (2), 39 (1), 42 (2), 43 (2), 45 (5), 46 (1), 48 (1), 49 (5), 50 (1), 51 (3), 52 (3), 53 (1), 54 (3), 55 (1), 56 (7), 57 (1), 62 (1), 63 (2), 64 (2), 65 (2), 66 (2), 67 (2), 68 (1), 69 (1), 70 (1), 71 (1), 72 (1), 73 (1), 74 (1), 75 (1), 76 (1), 77 (1), 78 (1), 79 (4), 80 (1), 81 (1), 82 (1), 83 (1), 84 (1), 85 (1), 86 (2), 87 (1), 88 (1), 89 (1), 91 (1), 93 (2), 101 (15), 102 (10), 107 (5), 108 (5), 109 (1), 110 (1), 114 (3), 115 (1), 118 (1), 121 (1), 122 (2), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (3), 173 (1), 189 (1), 191 (1), 192 (1), 193 (1), 207 (3), 215 (10), 218 (6), 223 (1), 228 (1), 238 (10), 239 (1), 257 (1), 258 (2), 263 (6), 264 (1), 267 (2), 270 (1), 290 (1), 291 (2), 293 (1), 297 (5), 325 (2), 331 (1), 332 (1), 346 (3), 349 (14), 352 (4), 354 (2), 355 (1).
 - **Charter** (article: number of files): 1 (1), 6 (1), 7 (7), 8 (3), 10 (1), 11 (3), 16 (1), 17 (1), 20 (1), 21 (4), 23 (1), 24 (2), 27 (1), 28 (1), 39 (1), 42 (1), 45 (1), 46 (1), 47 (7), 49 (2), 50 (1), 52 (4).
 - **Euratom** (article: number of files): 7 (1), 18 (1), 41 (1), 42 (2), 43 (1), 96 (1), 197 (1).
-- **Protocols** (article: number of files): No 3 (1), No 9 (1), No 12 (4), No 12, Art. 1 (1), No 21 (19), No 21, Art. 3 (2), No 21, Art. 4 (1), No 21, Art. 5 (1), No 22 (22), No 22, Art. 4 (1), No 36 (2), No 36, Art. 3 (1).
+- **Protocols** (article: number of files): No 3 (1), No 9 (1), No 12 (4), No 12, Art. 1 (1), No 21 (20), No 21, Art. 3 (2), No 21, Art. 4 (2), No 21, Art. 5 (1), No 22 (24), No 22, Art. 4 (1), No 36 (2), No 36, Art. 3 (1).
 
 <details><summary>Files citing each article</summary>
 
@@ -224,11 +224,11 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - Protocols No 9: `Institutions/Voting.lean`
 - Protocols No 12: `Economy/BudgetaryFrameworks.lean`, `Economy/BudgetaryFrameworksTests.lean`, `Economy/FiscalRules.lean`, `Statistics/NationalAccounts.lean`
 - Protocols No 12, Art. 1: `Statistics/NationalAccounts.lean`
-- Protocols No 21: `Citizenship/VisaFormat.lean`, `CivilJustice/AccountPreservation.lean`, `CivilJustice/AntiSLAPP.lean`, `CivilJustice/BrusselsIIb.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/ChildSuspects.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/FreezingConfiscationOrders.lean`, `CriminalProcedure/InformationSystemsAttacks.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PNR.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/Terrorism.lean`, `CriminalProcedure/Trafficking.lean`, `CriminalProcedure/VictimsRights.lean`, `CriminalProcedure/VictimsRightsTests.lean`, `CriminalProcedure/ViolenceAgainstWomen.lean`, `Finance/MarketAbuseSanctions.lean`
+- Protocols No 21: `Citizenship/VisaFormat.lean`, `CivilJustice/AccountPreservation.lean`, `CivilJustice/AntiSLAPP.lean`, `CivilJustice/BrusselsIIb.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/ChildSuspects.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/FreezingConfiscationOrders.lean`, `CriminalProcedure/InformationSystemsAttacks.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/NonCashFraud.lean`, `CriminalProcedure/PNR.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/Terrorism.lean`, `CriminalProcedure/Trafficking.lean`, `CriminalProcedure/VictimsRights.lean`, `CriminalProcedure/VictimsRightsTests.lean`, `CriminalProcedure/ViolenceAgainstWomen.lean`, `Finance/MarketAbuseSanctions.lean`
 - Protocols No 21, Art. 3: `CivilJustice/AccountPreservation.lean`, `CriminalProcedure/Interpretation.lean`
-- Protocols No 21, Art. 4: `CriminalProcedure/PresumptionOfInnocence.lean`
+- Protocols No 21, Art. 4: `CriminalProcedure/NonCashFraud.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`
 - Protocols No 21, Art. 5: `Citizenship/VisaFormat.lean`
-- Protocols No 22: `Budget/EPPO.lean`, `CivilJustice/AccountPreservation.lean`, `CivilJustice/AntiSLAPP.lean`, `CivilJustice/BrusselsIIb.lean`, `CivilJustice/SmallClaims.lean`, `CivilJustice/TakingOfEvidence.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/ChildSuspects.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/FinancialInformation.lean`, `CriminalProcedure/FreezingConfiscationOrders.lean`, `CriminalProcedure/InformationSystemsAttacks.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/PNR.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/Terrorism.lean`, `CriminalProcedure/VictimsRights.lean`, `CriminalProcedure/ViolenceAgainstWomen.lean`, `Finance/MarketAbuseSanctions.lean`, `Migration/EuLISA.lean`, `Migration/EuLISATests.lean`
+- Protocols No 22: `Budget/EPPO.lean`, `CivilJustice/AccountPreservation.lean`, `CivilJustice/AntiSLAPP.lean`, `CivilJustice/BrusselsIIb.lean`, `CivilJustice/SmallClaims.lean`, `CivilJustice/TakingOfEvidence.lean`, `CriminalProcedure/AccessToLawyer.lean`, `CriminalProcedure/ChildSexualAbuse.lean`, `CriminalProcedure/ChildSuspects.lean`, `CriminalProcedure/Confiscation.lean`, `CriminalProcedure/FinancialInformation.lean`, `CriminalProcedure/FreezingConfiscationOrders.lean`, `CriminalProcedure/InformationSystemsAttacks.lean`, `CriminalProcedure/Interpretation.lean`, `CriminalProcedure/NonCashFraud.lean`, `CriminalProcedure/PNR.lean`, `CriminalProcedure/PresumptionOfInnocence.lean`, `CriminalProcedure/Terrorism.lean`, `CriminalProcedure/VictimsRights.lean`, `CriminalProcedure/ViolenceAgainstWomen.lean`, `Finance/MarketAbuseSanctions.lean`, `Migration/EuLISA.lean`, `Migration/EuLISATests.lean`, `Migration/ReturnBorderProcedure.lean`
 - Protocols No 22, Art. 4: `Migration/EuLISA.lean`
 - Protocols No 36: `Banking/EIOPA.lean`, `Institutions/Comitology.lean`
 - Protocols No 36, Art. 3: `Banking/EIOPA.lean`
@@ -237,7 +237,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**969 distinct cases** (953 Court of Justice, 14 General Court, 2 Civil Service Tribunal) are cited in 517 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 70 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**971 distinct cases** (955 Court of Justice, 14 General Court, 2 Civil Service Tribunal) are cited in 518 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 70 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
 Cases cited in more than one file (442):
 
@@ -686,7 +686,7 @@ Cases cited in more than one file (442):
 | F-132/12 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 | T-502/16 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 
-<details><summary>Cases per file (517 files)</summary>
+<details><summary>Cases per file (518 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -896,6 +896,7 @@ Cases cited in more than one file (442):
 | `Copyright/CollectiveManagement.lean` | 2 |
 | `Copyright/Databases.lean` | 2 |
 | `CriminalProcedure/ConfiscationTests.lean` | 2 |
+| `CriminalProcedure/SISPolice.lean` | 2 |
 | `Digital/BEREC.lean` | 2 |
 | `Digital/ECommerceTests.lean` | 2 |
 | `Digital/EIDASTests.lean` | 2 |

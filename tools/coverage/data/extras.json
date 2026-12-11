@@ -1242,6 +1242,7 @@
      "EuLawLean/CriminalProcedure/FreezingConfiscationOrders.lean",
      "EuLawLean/CriminalProcedure/InformationSystemsAttacks.lean",
      "EuLawLean/CriminalProcedure/Interpretation.lean",
+     "EuLawLean/CriminalProcedure/NonCashFraud.lean",
      "EuLawLean/CriminalProcedure/PNR.lean",
      "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean",
      "EuLawLean/CriminalProcedure/Terrorism.lean",
@@ -1256,6 +1257,7 @@
      "EuLawLean/CriminalProcedure/Interpretation.lean"
     ],
     "No 21, Art. 4": [
+     "EuLawLean/CriminalProcedure/NonCashFraud.lean",
      "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean"
     ],
     "No 21, Art. 5": [
@@ -1276,6 +1278,7 @@
      "EuLawLean/CriminalProcedure/FreezingConfiscationOrders.lean",
      "EuLawLean/CriminalProcedure/InformationSystemsAttacks.lean",
      "EuLawLean/CriminalProcedure/Interpretation.lean",
+     "EuLawLean/CriminalProcedure/NonCashFraud.lean",
      "EuLawLean/CriminalProcedure/PNR.lean",
      "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean",
      "EuLawLean/CriminalProcedure/Terrorism.lean",
@@ -1283,7 +1286,8 @@
      "EuLawLean/CriminalProcedure/ViolenceAgainstWomen.lean",
      "EuLawLean/Finance/MarketAbuseSanctions.lean",
      "EuLawLean/Migration/EuLISA.lean",
-     "EuLawLean/Migration/EuLISATests.lean"
+     "EuLawLean/Migration/EuLISATests.lean",
+     "EuLawLean/Migration/ReturnBorderProcedure.lean"
     ],
     "No 22, Art. 4": [
      "EuLawLean/Migration/EuLISA.lean"
@@ -1313,6 +1317,7 @@
     "EuLawLean/CriminalProcedure/FreezingConfiscationOrders.lean",
     "EuLawLean/CriminalProcedure/InformationSystemsAttacks.lean",
     "EuLawLean/CriminalProcedure/Interpretation.lean",
+    "EuLawLean/CriminalProcedure/NonCashFraud.lean",
     "EuLawLean/CriminalProcedure/PNR.lean",
     "EuLawLean/CriminalProcedure/PresumptionOfInnocence.lean",
     "EuLawLean/CriminalProcedure/Terrorism.lean",
@@ -1329,18 +1334,19 @@
     "EuLawLean/Institutions/Voting.lean",
     "EuLawLean/Migration/EuLISA.lean",
     "EuLawLean/Migration/EuLISATests.lean",
+    "EuLawLean/Migration/ReturnBorderProcedure.lean",
     "EuLawLean/Statistics/NationalAccounts.lean"
    ]
   }
  },
  "case_law": {
-  "distinct": 969,
+  "distinct": 971,
   "by_court": {
-   "Court of Justice": 953,
+   "Court of Justice": 955,
    "General Court": 14,
    "Civil Service Tribunal": 2
   },
-  "files": 517,
+  "files": 518,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -4679,6 +4685,9 @@
     "EuLawLean/Consumer/PriceIndication.lean",
     "EuLawLean/Consumer/PriceIndicationTests.lean"
    ],
+   "C-135/25": [
+    "EuLawLean/CriminalProcedure/SISPolice.lean"
+   ],
    "C-195/25": [
     "EuLawLean/Migration/TemporaryProtection.lean"
    ],
@@ -4690,6 +4699,9 @@
    ],
    "C-250/25": [
     "EuLawLean/Copyright/InfoSoc.lean"
+   ],
+   "C-326/25": [
+    "EuLawLean/CriminalProcedure/SISPolice.lean"
    ],
    "C-703/25": [
     "EuLawLean/GDPR/Transfers.lean"
@@ -6217,6 +6229,10 @@
    "EuLawLean/CriminalProcedure/ConfiscationTests.lean": [
     "C-319/19",
     "C-845/19"
+   ],
+   "EuLawLean/CriminalProcedure/SISPolice.lean": [
+    "C-135/25",
+    "C-326/25"
    ],
    "EuLawLean/Digital/BEREC.lean": [
     "C-514/24",
