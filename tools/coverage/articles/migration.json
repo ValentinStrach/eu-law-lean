@@ -50,32 +50,6 @@
     ],
     "note": "never amended; Art. 17 only as the individual-examination condition of compliance (C-540/03, C-578/08); Art. 18 (legal challenge) not modelled"
   },
-  "32001L0051": {
-    "version": "32001L0051",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "8"
-    ],
-    "partly": [
-      "7"
-    ],
-    "note": "original text, never amended; amounts are whole euros; dissuasiveness and the protection bar of Art. 4(2) are Boolean inputs"
-  },
   "32008L0115": {
     "articles": [
       "1",
@@ -1282,5 +1256,31 @@
       "22"
     ],
     "note": "Start dates of the EU information systems are parameters; the Art. 8 periods are read without the Reg 1182/71 Art. 3(4) roll-over; the start of the four-day period is an input."
+  },
+  "32001L0051": {
+    "version": "32001L0051",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "partly": [
+      "7"
+    ],
+    "note": "original text, never amended; amounts are whole euros; dissuasiveness and the protection bar of Art. 4(2) are Boolean inputs"
   }
 }

@@ -57,7 +57,7 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 | Treaty | Articles modelled | Articles cited | Numbered articles | Modelled share | Files |
 |---|---:|---:|---:|---:|---:|
 | TEU | 9 | 13 | 55 | 16.4 % | 28 |
-| TFEU | 84 | 108 | 358 | 23.5 % | 136 |
+| TFEU | 84 | 108 | 358 | 23.5 % | 139 |
 | Charter | 11 | 22 | 54 | 20.4 % | 28 |
 | Euratom | 4 | 7 | 136 | 2.9 % | 4 |
 | Protocols (counted per protocol) | 4 | 6 | 37 | 10.8 % | 35 |
@@ -65,7 +65,7 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55; TFEU: Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358; Charter: Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54; Euratom: Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136; Protocols: Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol.
 
 - **TEU** (article: number of files): 2 (2), 3 (1), 4 (1), 6 (4), 7 (1), 13 (3), 16 (16), 21 (1), 31 (1), 42 (1), 43 (1), 44 (1), 48 (1).
-- **TFEU** (article: number of files): 3 (1), 4 (1), 7 (1), 13 (1), 15 (2), 19 (1), 20 (5), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 34 (1), 36 (2), 39 (1), 42 (2), 43 (2), 45 (5), 46 (1), 48 (1), 49 (5), 50 (1), 51 (3), 52 (3), 53 (1), 54 (3), 55 (1), 56 (7), 57 (1), 62 (1), 63 (2), 64 (2), 65 (2), 66 (2), 67 (2), 68 (1), 69 (1), 70 (1), 71 (1), 72 (1), 73 (1), 74 (1), 75 (1), 76 (1), 77 (1), 78 (1), 79 (4), 80 (1), 81 (1), 82 (1), 83 (1), 84 (1), 85 (1), 86 (2), 87 (1), 88 (1), 89 (1), 91 (1), 93 (2), 101 (15), 102 (10), 107 (5), 108 (5), 109 (1), 110 (1), 114 (3), 115 (1), 118 (1), 121 (1), 122 (3), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (3), 173 (1), 189 (1), 191 (1), 192 (1), 193 (1), 207 (3), 215 (10), 218 (6), 223 (1), 228 (1), 238 (10), 239 (1), 257 (1), 258 (2), 263 (6), 264 (1), 267 (2), 270 (1), 288 (2), 290 (1), 291 (2), 293 (1), 297 (5), 325 (2), 331 (1), 332 (1), 346 (3), 349 (14), 352 (4), 354 (2), 355 (1).
+- **TFEU** (article: number of files): 3 (1), 4 (1), 7 (1), 13 (1), 15 (2), 19 (1), 20 (5), 21 (1), 22 (1), 23 (1), 28 (1), 30 (1), 34 (1), 36 (2), 39 (1), 42 (2), 43 (2), 45 (5), 46 (1), 48 (1), 49 (5), 50 (1), 51 (3), 52 (3), 53 (1), 54 (3), 55 (1), 56 (7), 57 (1), 62 (1), 63 (2), 64 (2), 65 (2), 66 (2), 67 (2), 68 (1), 69 (1), 70 (1), 71 (1), 72 (1), 73 (1), 74 (1), 75 (1), 76 (1), 77 (1), 78 (1), 79 (4), 80 (1), 81 (1), 82 (1), 83 (1), 84 (1), 85 (1), 86 (2), 87 (1), 88 (1), 89 (1), 91 (1), 93 (2), 101 (15), 102 (10), 107 (6), 108 (6), 109 (2), 110 (1), 114 (3), 115 (1), 118 (1), 121 (1), 122 (3), 123 (1), 124 (1), 125 (1), 126 (3), 139 (1), 140 (2), 157 (3), 173 (1), 189 (1), 191 (1), 192 (1), 193 (1), 207 (3), 215 (10), 218 (6), 223 (1), 228 (2), 238 (10), 239 (1), 257 (1), 258 (2), 263 (7), 264 (1), 267 (2), 270 (1), 288 (2), 290 (1), 291 (2), 293 (1), 297 (6), 325 (2), 331 (1), 332 (1), 346 (3), 349 (14), 352 (4), 354 (2), 355 (1).
 - **Charter** (article: number of files): 1 (1), 6 (1), 7 (7), 8 (3), 10 (1), 11 (3), 16 (1), 17 (1), 20 (1), 21 (4), 23 (1), 24 (2), 27 (1), 28 (1), 39 (1), 42 (1), 45 (1), 46 (1), 47 (7), 49 (2), 50 (1), 52 (4).
 - **Euratom** (article: number of files): 7 (1), 18 (1), 41 (1), 42 (2), 43 (1), 96 (1), 197 (1).
 - **Protocols** (article: number of files): No 3 (1), No 9 (1), No 12 (4), No 12, Art. 1 (1), No 21 (20), No 21, Art. 3 (2), No 21, Art. 4 (2), No 21, Art. 5 (1), No 22 (24), No 22, Art. 4 (1), No 36 (2), No 36, Art. 3 (1).
@@ -146,9 +146,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 93: `Competition/AidEnabling.lean`, `Transport/PublicServiceContracts.lean`
 - TFEU 101: `Agriculture/CMO/ExceptionalMeasures.lean`, `Climate/CarCO2.lean`, `Competition/Antitrust.lean`, `Competition/AntitrustProcedure.lean`, `Competition/BlockExemptions.lean`, `Competition/DeMinimisNotice.lean`, `Competition/ECNPlus.lean`, `Competition/Fines.lean`, `Competition/Reg2988_74.lean`, `Consumer/GeoBlocking.lean`, `Consumer/GeoBlockingTests.lean`, `Copyright/CollectiveManagement.lean`, `Fisheries/MarketOrganisation.lean`, `GDPR/Fines.lean`, `Institutions/AccessToDocuments.lean`
 - TFEU 102: `Climate/CarCO2.lean`, `Competition/Antitrust.lean`, `Competition/AntitrustProcedure.lean`, `Competition/Damages.lean`, `Competition/ECNPlus.lean`, `Competition/Fines.lean`, `Competition/MergerProcedure.lean`, `Competition/Reg2988_74.lean`, `Copyright/CollectiveManagement.lean`, `GDPR/Fines.lean`
-- TFEU 107: `Competition/AidEnabling.lean`, `Competition/StateAidDeMinimis.lean`, `Competition/StateAidProcedure.lean`, `Fisheries/EMFAF.lean`, `Procurement/Award.lean`
-- TFEU 108: `Competition/AidEnabling.lean`, `Competition/StateAidDeMinimis.lean`, `Competition/StateAidProcedure.lean`, `Fisheries/EMFAF.lean`, `Transport/PublicServiceContracts.lean`
-- TFEU 109: `Fisheries/EMFAF.lean`
+- TFEU 107: `Agriculture/AegeanIslands.lean`, `Competition/AidEnabling.lean`, `Competition/StateAidDeMinimis.lean`, `Competition/StateAidProcedure.lean`, `Fisheries/EMFAF.lean`, `Procurement/Award.lean`
+- TFEU 108: `Agriculture/AegeanIslands.lean`, `Competition/AidEnabling.lean`, `Competition/StateAidDeMinimis.lean`, `Competition/StateAidProcedure.lean`, `Fisheries/EMFAF.lean`, `Transport/PublicServiceContracts.lean`
+- TFEU 109: `Agriculture/AegeanIslands.lean`, `Fisheries/EMFAF.lean`
 - TFEU 110: `Regional/CanaryIslands.lean`
 - TFEU 114: `Banking/ESMA.lean`, `Food/Chocolate.lean`, `InternalMarket/Fertilisers.lean`
 - TFEU 115: `Tax/DirectTax.lean`
@@ -171,12 +171,12 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 215: `Culture/CulturalGoodsImport.lean`, `Finance/AIFMD.lean`, `Finance/SEPA.lean`, `InternalMarket/CriticalRawMaterials.lean`, `Sanctions/AfricaA.lean`, `Sanctions/AfricaB.lean`, `Sanctions/Americas.lean`, `Sanctions/EuropeAsia.lean`, `Sanctions/IranYemenLibya.lean`, `Sanctions/RussiaRegimes.lean`
 - TFEU 218: `GDPR/EUDPR.lean`, `Migration/AsylumProcedure.lean`, `Programmes/IRIS.lean`, `Programmes/SpaceProgramme.lean`, `Programmes/SpaceProgrammeTests.lean`, `Security/Europol.lean`
 - TFEU 223: `Citizenship/EPElections.lean`
-- TFEU 228: `Institutions/AccessToDocuments.lean`
+- TFEU 228: `Institutions/AccessToDocuments.lean`, `Institutions/TranslationCentre.lean`
 - TFEU 238: `Digital/BEREC.lean`, `Economy/EuroSurveillance.lean`, `Environment/EEA.lean`, `Health/HTA.lean`, `Institutions/Comitology.lean`, `Institutions/ComitologyTests.lean`, `Institutions/Tests.lean`, `Institutions/Theorems.lean`, `Institutions/Voting.lean`, `Trade/AntiCoercion.lean`
 - TFEU 239: `Institutions/Voting.lean`
 - TFEU 257: `Institutions/CivilServiceTribunal.lean`
 - TFEU 258: `Institutions/FundamentalRightsAgency.lean`, `Procurement/Concessions.lean`
-- TFEU 263: `Banking/EBA.lean`, `Energy/ACER.lean`, `Institutions/Aarhus.lean`, `Institutions/AccessToDocuments.lean`, `Institutions/FundamentalRightsAgency.lean`, `Trade/SealProducts.lean`
+- TFEU 263: `Banking/EBA.lean`, `Energy/ACER.lean`, `Institutions/Aarhus.lean`, `Institutions/AccessToDocuments.lean`, `Institutions/FundamentalRightsAgency.lean`, `Institutions/TranslationCentre.lean`, `Trade/SealProducts.lean`
 - TFEU 264: `Social/MinimumWages.lean`
 - TFEU 267: `Banking/EBA.lean`, `Customs/IPEnforcement.lean`
 - TFEU 270: `Institutions/CivilServiceTribunal.lean`
@@ -184,7 +184,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 290: `Banking/EBA.lean`
 - TFEU 291: `Banking/EBA.lean`, `Institutions/Comitology.lean`
 - TFEU 293: `Institutions/FundamentalRightsAgency.lean`
-- TFEU 297: `CivilJustice/RomeII.lean`, `Health/DrugPrecursors.lean`, `Institutions/OfficialJournal.lean`, `Procurement/DefenceProcurement.lean`, `Programmes/NDICI.lean`
+- TFEU 297: `CivilJustice/RomeII.lean`, `Economy/ECBStatistics.lean`, `Health/DrugPrecursors.lean`, `Institutions/OfficialJournal.lean`, `Procurement/DefenceProcurement.lean`, `Programmes/NDICI.lean`
 - TFEU 325: `Institutions/Comitology.lean`, `Social/Whistleblowers.lean`
 - TFEU 331: `Budget/EPPO.lean`
 - TFEU 332: `Budget/MFF.lean`
@@ -239,7 +239,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**972 distinct cases** (956 Court of Justice, 14 General Court, 2 Civil Service Tribunal) are cited in 521 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 70 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**973 distinct cases** (957 Court of Justice, 14 General Court, 2 Civil Service Tribunal) are cited in 522 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 70 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
 Cases cited in more than one file (443):
 
@@ -689,7 +689,7 @@ Cases cited in more than one file (443):
 | F-132/12 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 | T-502/16 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 
-<details><summary>Cases per file (521 files)</summary>
+<details><summary>Cases per file (522 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -1043,6 +1043,7 @@ Cases cited in more than one file (443):
 | `Company/CommercialAgentsTests.lean` | 1 |
 | `Company/EEIG.lean` | 1 |
 | `Company/EEIGTests.lean` | 1 |
+| `Company/InsuranceAccounts.lean` | 1 |
 | `Company/SEEmployeeInvolvementTests.lean` | 1 |
 | `Company/SocietasEuropaeaTests.lean` | 1 |
 | `Company/TakeoverBids.lean` | 1 |
