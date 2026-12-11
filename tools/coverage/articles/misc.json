@@ -3228,6 +3228,50 @@
     ],
     "note": "Evaluative findings (substantial investment, substantial part, conflict with normal exploitation) are Boolean inputs; Art. 14(5) read as last day 31 December 2013."
   },
+  "31996L0022": {
+    "version": "01996L0022-20081218",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "11b",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "14a",
+      "15"
+    ],
+    "partly": [
+      "8",
+      "9",
+      "10",
+      "11",
+      "13",
+      "14"
+    ],
+    "note": "Consolidated text 01996L0022-20081218 still shows oestradiol 17beta in Art. 4(1) and references to Art. 5a; Directives 2003/74 (Art. 1(2)) and 2008/97 (Art. 1(4), (5)) delete them, and the module follows the amending acts."
+  },
   "32006R1924": {
     "version": "02006R1924-20141213",
     "articles": [
