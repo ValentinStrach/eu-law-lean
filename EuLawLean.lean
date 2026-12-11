@@ -275,6 +275,8 @@ import EuLawLean.CivilJustice.EnforcementOrderTests
 import EuLawLean.CivilJustice.Insolvency
 import EuLawLean.CivilJustice.InsolvencyTests
 import EuLawLean.Food.GeneralFoodLaw
+import EuLawLean.Food.Hormones
+import EuLawLean.Food.HormonesTests
 import EuLawLean.Food.HygieneAnimalOrigin
 import EuLawLean.Food.HygieneAnimalOriginTests
 import EuLawLean.Food.NutritionHealthClaims
