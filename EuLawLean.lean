@@ -246,6 +246,8 @@ import EuLawLean.Digital.AudiovisualMediaTests
 import EuLawLean.Digital.BEREC
 import EuLawLean.Digital.BERECTests
 import EuLawLean.Customs.LowValue
+import EuLawLean.Customs.MutualAssistance
+import EuLawLean.Customs.MutualAssistanceTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
