@@ -367,6 +367,8 @@ import EuLawLean.IP.BiotechInventionsTests
 import EuLawLean.IP.Designs
 import EuLawLean.IP.DesignsTests
 import EuLawLean.Climate.Cap
+import EuLawLean.Climate.CarCO2
+import EuLawLean.Climate.CarCO2Tests
 import EuLawLean.Climate.Compliance
 import EuLawLean.Climate.FreeAllocation
 import EuLawLean.Climate.MSR
