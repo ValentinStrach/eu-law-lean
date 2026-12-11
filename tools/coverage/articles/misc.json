@@ -14314,6 +14314,53 @@
     ],
     "note": "Original text, never amended; Annexes I to III, Arts. 13 and 19 not modelled."
   },
+  "32021R0785": {
+    "version": "32021R0785",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "8",
+      "10",
+      "13",
+      "14",
+      "16",
+      "17",
+      "19"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "9",
+      "11",
+      "12",
+      "15",
+      "18"
+    ],
+    "note": "OJ text used: CELLAR records no amending act and no corrigendum"
+  },
   "32006R1107": {
     "version": "02006R1107-20060815",
     "articles": [
