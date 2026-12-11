@@ -6523,6 +6523,42 @@
     ],
     "note": "Consolidated text 01996L0022-20081218 still shows oestradiol 17beta in Art. 4(1) and references to Art. 5a; Directives 2003/74 (Art. 1(2)) and 2008/97 (Art. 1(4), (5)) delete them, and the module follows the amending acts."
   },
+  "31996L0059": {
+    "version": "01996L0059-20090807",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "9",
+      "11",
+      "12",
+      "13"
+    ],
+    "partly": [
+      "6",
+      "8"
+    ],
+    "note": "Only amending act on CELLAR: Reg 596/2009 (comitology), included in the consolidation. CELLAR records no amendment or repeal by the POPs Regulation; its PCB rules not read. Annex sign content missing from the extracted text. Cases read: C-46/01, C-47/01, C-177/01, C-83/02, C-508/06. Contents in ppm (0,005 % = 50 ppm) because the threshold is half a basis point."
+  },
   "32009L0048": {
     "version": "02009L0048-20260829",
     "articles": [
