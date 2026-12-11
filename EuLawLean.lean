@@ -80,6 +80,8 @@ import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.IUU
 import EuLawLean.Fisheries.IUUTests
 import EuLawLean.Fisheries.Tests
+import EuLawLean.Fisheries.WesternWaters
+import EuLawLean.Fisheries.WesternWatersTests
 import EuLawLean.Food.AddedNutrients
 import EuLawLean.Food.AddedNutrientsTests
 import EuLawLean.Food.Additives
