@@ -188,6 +188,8 @@ import EuLawLean.InternalMarket.LawyersEstablishment
 import EuLawLean.InternalMarket.LawyersEstablishmentTests
 import EuLawLean.InternalMarket.LawyersServices
 import EuLawLean.InternalMarket.LawyersServicesTests
+import EuLawLean.InternalMarket.Lifts
+import EuLawLean.InternalMarket.LiftsTests
 import EuLawLean.InternalMarket.LowVoltage
 import EuLawLean.InternalMarket.LowVoltageTests
 import EuLawLean.InternalMarket.Pyrotechnics
