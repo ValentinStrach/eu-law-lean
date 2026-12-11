@@ -64,6 +64,8 @@ import EuLawLean.GDPR.EUDPR
 import EuLawLean.GDPR.EUDPRTests
 import EuLawLean.MDR.PostMarket
 import EuLawLean.MDR.Vigilance
+import EuLawLean.Migration.ExpulsionRecognition
+import EuLawLean.Migration.ExpulsionRecognitionTests
 import EuLawLean.MDR.UDI
 import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation

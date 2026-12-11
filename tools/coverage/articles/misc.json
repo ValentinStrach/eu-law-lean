@@ -4988,6 +4988,36 @@
     ],
     "note": "Title I (Arts. 1 to 10) deleted by Reg 2016/429 from 21 April 2021; Arts. 13(3), (4), 16 to 21 deleted by Reg 653/2014. Qualitative duties of Arts. 15a, 22, 22a are Boolean inputs."
   },
+  "32001L0040": {
+    "version": "32001L0040",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "partly": [
+      "4",
+      "5",
+      "6"
+    ],
+    "note": "Arts. 4, 5 and 6: remedy, data protection and the prior examination are Boolean inputs. Art. 7 is detailed through Council Decision 2004/191, read on CELLAR. Ireland is not mentioned in the Directive."
+  },
   "31977L0249": {
     "version": "01977L0249-20130701",
     "articles": [
