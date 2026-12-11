@@ -749,6 +749,8 @@ import EuLawLean.Company.SocietasEuropaea
 import EuLawLean.Company.SocietasEuropaeaTests
 import EuLawLean.Company.TakeoverBids
 import EuLawLean.Company.TakeoverBidsTests
+import EuLawLean.Company.WomenOnBoards
+import EuLawLean.Company.WomenOnBoardsTests
 import EuLawLean.Copyright.InfoSoc
 import EuLawLean.Copyright.InfoSocTests
 import EuLawLean.IP.UnitaryPatent
