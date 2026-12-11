@@ -67,7 +67,7 @@ COM_KINDS = [("COM del", "delegated"), ("COM impl", "implementing"),
 
 
 def rel(path):
-    return os.path.relpath(path, ROOT)
+    return os.path.relpath(path, ROOT).replace(os.sep, "/")
 
 
 def clean(s):
@@ -80,8 +80,11 @@ def pct(n, d):
 
 def lean_files():
     out = []
-    for f in sorted(glob.glob(os.path.join(LEAN, "**", "*.lean"), recursive=True)):
-        if os.sep + os.path.join("CrossRef", "Data") + os.sep in f:
+    # Forward slashes on every platform, so that the generated files do not depend on the OS.
+    found = (f.replace(os.sep, "/")
+             for f in glob.glob(os.path.join(LEAN, "**", "*.lean"), recursive=True))
+    for f in sorted(found):
+        if "/CrossRef/Data/" in f:
             continue
         out.append(f)
     return out
