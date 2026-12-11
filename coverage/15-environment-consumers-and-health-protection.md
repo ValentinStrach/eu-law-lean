@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 15 formalised, 39 partial (a few articles), 69 to do (formalised in Lean: 43.9 %). Articles: 412 of 1,778 covered (23.2 %), 387 partly, in the 54 of 54 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 15 formalised, 40 partial (a few articles), 68 to do (formalised in Lean: 44.7 %). Articles: 424 of 1,811 covered (23.4 %), 403 partly, in the 55 of 55 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -17,7 +17,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.10 Environment
 
-78 acts, 47 to do.
+78 acts, 46 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -73,7 +73,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32013L0030](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0030) | Dir 2013/30 | EP+C | on safety of offshore oil and gas operations and amending Directive 2004/35/EC | 15 | 6/1 |  | to do |
 | [32013R1257](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1257) | Reg 1257/2013 | EP+C | on ship recycling and amending Regulation (EC) No 1013/2006 and Directive 2009/16/EC | 15 | 5/0 |  | to do |
 | [32014L0089](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0089) | Dir 2014/89 | EP+C | establishing a framework for maritime spatial planning | 15 | 8/4 |  | to do |
-| [32014R1143](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R1143) | Reg 1143/2014 | EP+C | on the prevention and management of the introduction and spread of invasive alien species | 15 | 14/8 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/317)) |
+| [32014R1143](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R1143) | Reg 1143/2014 | EP+C | on the prevention and management of the introduction and spread of invasive alien species | 15 | 14/8 | 12/33, 16 partly | partial: Invasive alien species: scope and definitions (Arts. 2 and 3), the Union list as a parameter with listing criteria, removal and review (Art. 4), risk assessment elements (Art. 5), outermost regions (Art. 6), the Art. 7(1) restrictions with permits (Art. 8) and Commission authorisations (Art. 9, 60 days), emergency measures (Art. 10), regional and national concern (Arts. 11 and 12), pathway, surveillance and control deadlines (Arts. 13 to 15), early detection, eradication within three months and its derogation (Arts. 16 to 18), management and restoration (Arts. 19 and 20), Art. 23, reporting dates aligned with the Habitats Directive (Art. 24), committee, delegation and penalties (Arts. 25, 27, 29, 30), transitional provisions for pets and commercial stocks (Arts. 31 and 32), entry into force (Art. 33). Not modelled: the content of the Union list, Arts. 1, 21, 22, 26 and 28, customs documents of Art. 15(3) to (9), publication duties of Art. 8(7). |
 | [32015L2193](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2193) | Dir 2015/2193 | EP+C | on the limitation of emissions of certain pollutants into the air from medium combustion plants | 15 | 3/2 |  | to do |
 | [32016L2284](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L2284) | Dir 2016/2284 | EP+C | on the reduction of national emissions of certain atmospheric pollutants, amending Directive 2003/35/EC... | 15 | 26/7 | 4/23, 8 partly | partial: national emission ceilings (NEC Directive): scope and excluded territories (Art. 2), the 2005 base year (Art. 3(10)), the Annex II commitments for SO2, NOx, NMVOC, NH3 and PM2,5 for 2020-2029 and from 2030 for the 28 listed Member States and EU-28, with proofs that no 2030 commitment is below the 2020 one and that they are equal in exactly seven cells, compliance and the Art. 4(3) exclusions (Art. 4(1), (3)), the linear 2025 trajectory and non-linear trajectories (Art. 4(2)), flexibilities: adjustments with Annex IV Part 4, averaging, TSAP 16 compensation for at most five years, energy supply interruption for at most three years, notice and tacit acceptance (Art. 5), programme update periods (Art. 6(3), (4)), reporting dates and frequencies of Annex I (Arts. 8, 10), Commission report and review dates (Arts. 11(1), 13(1)), transposition, repeal of Directive 2001/81/EC and entry into force (Arts. 20 to 22); not modelled: programme content and Annex III measures, monitoring of impacts and Annex V (Art. 9), inventory methodology (Annex IV Parts 1 to 3), Commission inventory review (Art. 10(3)), Arts. 1, 7, 12, 14 to 19 |
 | [32017R0852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0852) | Reg 2017/852 | EP+C | on mercury, and repealing Regulation (EC) No 1102/2008 | 15 | 11/2 |  | to do |
