@@ -399,6 +399,8 @@ import EuLawLean.Transport.SeaPassengers
 import EuLawLean.Transport.SeaPassengersTests
 import EuLawLean.Social.PregnantWorkers
 import EuLawLean.Social.PregnantWorkersTests
+import EuLawLean.Social.ProfessionalQualifications
+import EuLawLean.Social.ProfessionalQualificationsTests
 import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
 import EuLawLean.Social.YoungWorkers
