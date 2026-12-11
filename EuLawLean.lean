@@ -565,6 +565,8 @@ import EuLawLean.Finance.MiFID
 import EuLawLean.Finance.MiFIDTests
 import EuLawLean.Finance.MotorInsurance
 import EuLawLean.Finance.MotorInsuranceTests
+import EuLawLean.Finance.PaymentAccounts
+import EuLawLean.Finance.PaymentAccountsTests
 import EuLawLean.Finance.PaymentServices
 import EuLawLean.Finance.PaymentServicesTests
 import EuLawLean.Finance.Prospectus
