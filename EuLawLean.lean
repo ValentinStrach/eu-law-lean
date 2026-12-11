@@ -791,6 +791,8 @@ import EuLawLean.Company.EEIG
 import EuLawLean.Company.EEIGTests
 import EuLawLean.Company.IASRegulation
 import EuLawLean.Company.IASRegulationTests
+import EuLawLean.Company.InsuranceAccounts
+import EuLawLean.Company.InsuranceAccountsTests
 import EuLawLean.Copyright.TermAndRights
 import EuLawLean.Copyright.TermAndRightsTests
 import EuLawLean.CriminalProcedure.AccessToLawyer
