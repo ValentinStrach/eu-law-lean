@@ -409,6 +409,8 @@ import EuLawLean.Finance.SolvencyII
 import EuLawLean.Finance.SolvencyIITests
 import EuLawLean.Finance.SustainableFinance
 import EuLawLean.Finance.SustainableFinanceTests
+import EuLawLean.Finance.UCITS
+import EuLawLean.Finance.UCITSTests
 import EuLawLean.Programmes.Investment
 import EuLawLean.Programmes.InvestmentTests
 import EuLawLean.Statistics.NationalAccounts
