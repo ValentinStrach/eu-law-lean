@@ -81,6 +81,8 @@ import EuLawLean.CrossRef.Report.Agriculture
 import EuLawLean.Consumer.Dir2019_771
 import EuLawLean.Consumer.Dir2019_770
 import EuLawLean.Consumer.GuaranteeTests
+import EuLawLean.Consumer.PackageTravel
+import EuLawLean.Consumer.PackageTravelTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Institutions.Voting

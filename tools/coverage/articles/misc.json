@@ -2561,6 +2561,59 @@
     ],
     "note": "Arts. 1 and 5: classification findings are Boolean inputs and the content of notifications is not modelled; Art. 6: standstill periods, lapse and urgency modelled, reporting duties of Art. 6(2) and 6(7) not; Art. 9: scope of the reference duty modelled, the reference itself is a Boolean input."
   },
+  "32015L2302": {
+    "version": "32015L2302",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "10",
+      "12",
+      "14",
+      "28",
+      "29"
+    ],
+    "partly": [
+      "5",
+      "11",
+      "13",
+      "17",
+      "19"
+    ],
+    "note": "Original text, applicable on 11 December 2026; amendments by 2025/2647 (Art. 7(2)(g), from 20.9.2028) and 2026/1024 (from 29.3.2029) recorded, not modelled."
+  },
   "32014L0049": {
     "version": "02014L0049-20140702",
     "articles": [
