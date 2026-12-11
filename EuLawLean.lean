@@ -81,6 +81,8 @@ import EuLawLean.Tax.VAT.PlaceOfSupply
 import EuLawLean.Tax.VAT.SME
 import EuLawLean.Tax.VAT.Tests
 import EuLawLean.Tax.Pillar2.TopUpTax
+import EuLawLean.Tax.RecoveryAssistance
+import EuLawLean.Tax.RecoveryAssistanceTests
 import EuLawLean.Tax.Pillar2.Scope
 import EuLawLean.Tax.Pillar2.Tests
 import EuLawLean.Agriculture.CMO.Intervention
