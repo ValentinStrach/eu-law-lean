@@ -853,6 +853,8 @@ import EuLawLean.Transport.DangerousGoods
 import EuLawLean.Transport.DangerousGoodsTests
 import EuLawLean.Transport.CombinedTransport
 import EuLawLean.Transport.CombinedTransportTests
+import EuLawLean.Transport.CrossBorderTrafficOffences
+import EuLawLean.Transport.CrossBorderTrafficOffencesTests
 import EuLawLean.Transport.DrivingLicences
 import EuLawLean.Transport.DrivingLicencesTests
 import EuLawLean.Transport.EASA
