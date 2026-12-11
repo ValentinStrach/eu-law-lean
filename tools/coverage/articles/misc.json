@@ -6156,6 +6156,24 @@
     ],
     "note": "Art. 2 only as a kind plus an IASB flag; endorsement criteria (Art. 3(2)) and committee steps are Boolean inputs; only the Art. 5a(3) path of the scrutiny procedure (three months, Decision 1999/468 read)."
   },
+  "32002R2195": {
+    "version": "02002R2195-20220710",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "4"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3"
+    ],
+    "note": "Annex I structure and divisions only; codes and correspondence tables not transcribed"
+  },
   "32015R2120": {
     "version": "02015R2120-20240515",
     "articles": [
