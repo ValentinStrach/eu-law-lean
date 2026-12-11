@@ -879,6 +879,8 @@ import EuLawLean.Transport.EASA
 import EuLawLean.Transport.EASATests
 import EuLawLean.Transport.IntelligentTransport
 import EuLawLean.Transport.IntelligentTransportTests
+import EuLawLean.Transport.MarineAccidents
+import EuLawLean.Transport.MarineAccidentsTests
 import EuLawLean.Transport.MaritimeCabotage
 import EuLawLean.Transport.MaritimeCabotageTests
 import EuLawLean.Transport.MaritimeServices
