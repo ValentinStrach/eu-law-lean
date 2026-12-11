@@ -12345,6 +12345,54 @@
     ],
     "note": "Qualitative conditions (link, evocation, misleading, generic status) are Boolean inputs; wine and spirit drink definitions of Regulations 1308/2013 and 2019/787 are inputs. Art. 116a in the article list is Art. 116a of Regulation 1308/2013 inserted by Art. 84 and is not claimed."
   },
+  "32024R1309": {
+    "version": "02024R1309-20240508",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "13",
+      "18",
+      "19"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "11",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "note": "Art. 2 points (1), (2), (4) only; Arts. 11, 12, 14, 15 as Boolean conditions; Art. 17 modelled in OpenInternet."
+  },
   "32001L0110": {
     "version": "02001L0110-20260614",
     "articles": [
