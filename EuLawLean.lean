@@ -479,6 +479,8 @@ import EuLawLean.Energy.Statistics
 import EuLawLean.Energy.StatisticsTests
 import EuLawLean.Energy.Electricity
 import EuLawLean.Energy.ElectricityTests
+import EuLawLean.Energy.FuelQuality
+import EuLawLean.Energy.FuelQualityTests
 import EuLawLean.Energy.OldRegs
 import EuLawLean.Energy.OldRegsTests
 import EuLawLean.Energy.Gas
