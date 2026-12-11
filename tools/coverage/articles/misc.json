@@ -5684,6 +5684,30 @@
     ],
     "note": "Qualitative findings (DUS, value for cultivation and use, risks) are inputs; renewal interval is a parameter since Art. 12(2) fixes none."
   },
+  "32002L0090": {
+    "version": "32002L0090",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "7"
+    ],
+    "partly": [
+      "3",
+      "4"
+    ],
+    "note": "Not amended; Art. 3 sanctions and Art. 4 reference and communication are Boolean findings."
+  },
   "32018R0848": {
     "version": "02018R0848-20250325",
     "articles": [
