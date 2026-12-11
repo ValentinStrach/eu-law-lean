@@ -13,7 +13,7 @@ The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside thi
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
 Full national transposition and substantive environmental findings are outside the coverage.
-Original consultation, decision and review duties and amended Arts. 2(2)-(3), 5, 6 and 11 are represented at
+Original consultation, decision and review duties and amended Arts. 2(2)-(3), 6 and 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -630,7 +630,8 @@ def impactAssessmentCovered (direct indirect : List EnvironmentalFactor)
     (!relevantMajorAccidentOrDisasterRisks || vulnerabilityEffectsAssessed)
 
 /-- Art. 5(1)(a)-(f), Annex IV: heading-level categories for an assessment report.
-    The minimum headings and the relevance of additional detail are checked separately. -/
+    The minimum headings and the relevance of additional detail are checked separately.
+    The project description includes site, design, size and other relevant features. -/
 inductive ReportItem where
   | projectDescription | likelySignificantEffects | mitigationAndPossibleOffset
   | reasonableAlternativesAndReasons | nonTechnicalSummary
@@ -671,6 +672,85 @@ def ReportProcedure.safeguardsMet (r : ReportProcedure) : Bool :=
     r.preparedByCompetentExperts && r.authorityHasAccessToSufficientExpertise &&
     r.supplementaryInformationSoughtWhenNecessary &&
     r.relevantAuthorityInformationMadeAvailableWhenNecessary
+
+/-- Art. 5(1)(f), Annex IV(1)-(10): separately checkable types of report detail.
+    Each item requires the corresponding information, including applicable
+    qualifications in its point of Annex IV. -/
+inductive AnnexIVReportDetail where
+  -- Annex IV(1): description of the project.
+  | location | wholeProjectPhysicalCharacteristics | relevantDemolitionWorks
+  | constructionAndOperationalLandUse | operationalCharacteristicsAndResourceInputs
+  | residuesEmissionsAndWasteByPhase
+  -- Annex IV(2)-(4): alternatives, baseline and potentially affected factors.
+  | reasonableAlternativesStudied | reasonsIncludingEnvironmentalComparison
+  | currentEnvironmentalBaseline | likelyNoProjectEvolutionWithinReasonableEffort
+  | likelySignificantlyAffectedArticle3Factors
+  -- Annex IV(5)(a)-(g): sources of likely significant effects.
+  | constructionExistenceAndDemolitionEffects | resourceUseAndSustainableAvailability
+  | emissionsNuisancesAndWasteEffects | risksToHealthHeritageOrEnvironment
+  | cumulationWithExistingOrApprovedProjects | impactsOnClimateAndVulnerabilityToClimateChange
+  | effectsOfTechnologiesAndSubstances
+  -- Annex IV(5), final subparagraph: effect types and environmental objectives.
+  | directEffects | indirectEffects | secondaryEffects | cumulativeEffects | transboundaryEffects
+  | shortTermEffects | mediumTermEffects | longTermEffects | permanentEffects | temporaryEffects
+  | positiveEffects | negativeEffects | relevantUnionAndNationalEnvironmentalObjectives
+  -- Annex IV(6)-(8): methods, mitigation, monitoring and emergency response.
+  | forecastingMethodsOrEvidence | compilationDifficulties | mainUncertainties
+  | constructionAndOperationMitigationAndItsExtent | proposedMonitoringArrangements
+  | majorAccidentOrDisasterVulnerabilityEffects | accidentOrDisasterPreventionAndMitigation
+  | emergencyPreparednessAndResponse
+  -- Annex IV(9)-(10): summary of points 1 to 8, and sources.
+  | nonTechnicalSummaryOfAnnexInformation | referenceListForDescriptionsAndAssessments
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1)(a)-(f) and Annex IV: the general statutory minimum is mandatory.
+    For the detailed check the caller establishes which Annex IV items are
+    relevant, independently of the contents of the report. This includes any
+    applicable qualification on reasonable effort, available environmental
+    information and current knowledge. -/
+def amendedReportContentCovered (minimumHeadings : List ReportItem)
+    (relevantAnnexIV suppliedAnnexIV : List AnnexIVReportDetail) : Bool :=
+  reportHeadingsCovered [] minimumHeadings && allPresent relevantAnnexIV suppliedAnnexIV
+
+/-- Art. 5(1)-(4) and Annex IV(8): evidence for the amended report, its
+    scoping and quality safeguards, and any reuse of an external risk assessment.
+    Additional procedural facts concern opinions actually issued and requests
+    actually made. -/
+structure AmendedReportRecord where
+  minimumHeadings : List ReportItem := []
+  relevantAnnexIV : List AnnexIVReportDetail := []
+  suppliedAnnexIV : List AnnexIVReportDetail := []
+  procedure : ReportProcedure := {}
+  developerProjectAndImpactInformationConsideredForOpinion : Bool := false
+  currentKnowledgeAndMethodsAccountedForInReport : Bool := false
+  supplementaryInformationRequested : Bool := false
+  requestConsistentWithAnnexIVAndDirectlyRelevantToConclusion : Bool := false
+  externalRiskAssessmentReused : Bool := false
+  reusedRiskInformationMeetsDirectiveRequirements : Bool := false
+
+/-- Art. 5(1)-(4) and Annex IV(8): the report, procedure and any reuse of risk
+    information must all satisfy their respective safeguards. An opinion entails
+    consideration of the developer's information, including location, capacity
+    and likely effects, and the report must account for current knowledge and
+    methods. Any requested supplementary information must be directly relevant
+    to the reasoned conclusion and consistent with Annex IV. -/
+def AmendedReportRecord.safeguardsMet (record : AmendedReportRecord) : Bool :=
+  amendedReportContentCovered record.minimumHeadings record.relevantAnnexIV record.suppliedAnnexIV &&
+    record.procedure.safeguardsMet &&
+    (!record.procedure.scopingOpinionIssued ||
+      (record.developerProjectAndImpactInformationConsideredForOpinion &&
+        record.currentKnowledgeAndMethodsAccountedForInReport)) &&
+    (!record.supplementaryInformationRequested ||
+      record.requestConsistentWithAnnexIVAndDirectlyRelevantToConclusion) &&
+    (!record.externalRiskAssessmentReused || record.reusedRiskInformationMeetsDirectiveRequirements)
+
+/-- Annex IV(8): using an external risk assessment does not dispense with the
+    requirements of the EIA Directive. -/
+theorem incompatibleReusedRiskInformationFails (record : AmendedReportRecord)
+    (hr : record.externalRiskAssessmentReused = true)
+    (hc : record.reusedRiskInformationMeetsDirectiveRequirements = false) :
+    record.safeguardsMet = false := by
+  simp [AmendedReportRecord.safeguardsMet, hr, hc]
 
 /-- Art. 6(1)-(7): record of the domestic consultation process. The content of notices and
     accessibility requirements is represented by evidence about the corresponding duties. -/
