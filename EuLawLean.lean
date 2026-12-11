@@ -273,6 +273,8 @@ import EuLawLean.Banking.Resolution
 import EuLawLean.Banking.SSM
 import EuLawLean.Banking.SSMTests
 import EuLawLean.Banking.Funding
+import EuLawLean.Banking.InvestmentFirms
+import EuLawLean.Banking.InvestmentFirmsTests
 import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
 import EuLawLean.Customs.GIR
