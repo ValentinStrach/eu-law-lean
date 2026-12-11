@@ -939,6 +939,8 @@ import EuLawLean.Programmes.LIFE
 import EuLawLean.Programmes.LIFETests
 import EuLawLean.Programmes.NDICI
 import EuLawLean.Programmes.NDICITests
+import EuLawLean.Programmes.SingleMarket
+import EuLawLean.Programmes.SingleMarketTests
 import EuLawLean.Programmes.SpaceProgramme
 import EuLawLean.Programmes.SpaceProgrammeTests
 import EuLawLean.Statistics.NationalAccounts
