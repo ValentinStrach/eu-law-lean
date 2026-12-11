@@ -212,6 +212,8 @@ import EuLawLean.Banking.Buffers
 import EuLawLean.Banking.PrudentialTests
 import EuLawLean.Chemicals.CLP
 import EuLawLean.Chemicals.CLPTests
+import EuLawLean.Chemicals.PlantProtectionProducts
+import EuLawLean.Chemicals.PlantProtectionProductsTests
 import EuLawLean.CrossRef.Report.All
 import EuLawLean.Culture.ReturnOfObjects
 import EuLawLean.Culture.ReturnOfObjectsTests
