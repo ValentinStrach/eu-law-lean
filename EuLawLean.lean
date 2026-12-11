@@ -907,6 +907,8 @@ import EuLawLean.Migration.IntraCorporateTransfer
 import EuLawLean.Migration.IntraCorporateTransferTests
 import EuLawLean.Migration.BlueCard
 import EuLawLean.Migration.BlueCardTests
+import EuLawLean.Migration.ETIAS
+import EuLawLean.Migration.ETIASTests
 import EuLawLean.Social.FreeMovementWorkers
 import EuLawLean.Social.FreeMovementWorkersTests
 import EuLawLean.CivilJustice.RomeII
