@@ -84,6 +84,8 @@ import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Institutions.Voting
 import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
+import EuLawLean.InternalMarket.TechnicalRegulations
+import EuLawLean.InternalMarket.TechnicalRegulationsTests
 import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
 import EuLawLean.Institutions.PowerIndices
