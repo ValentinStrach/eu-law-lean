@@ -8624,6 +8624,26 @@
     ],
     "note": "Repealed by Regulation (EU) 2026/1738 from 1 September 2028, with Art. 4(2) and Annex II surviving to 31 August 2032; Art. 2 only point 1, Art. 6 permits and depollution only, Arts. 8 and 9 deadlines only."
   },
+  "32000L0079": {
+    "version": "32000L0079",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "4",
+      "5"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3"
+    ],
+    "note": "Art. 1 implements the annexed Agreement: Clauses 3, 8(2) and 9 in full, Clauses 4(1)(b), 5, 6, 7 and 8(3) as Boolean inputs, Clause 8(1) not modelled."
+  },
   "32015R2283": {
     "version": "02015R2283-20210327",
     "articles": [
