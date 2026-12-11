@@ -177,6 +177,8 @@ import EuLawLean.Consumer.PriceIndication
 import EuLawLean.Consumer.PriceIndicationTests
 import EuLawLean.Consumer.ProductLiability
 import EuLawLean.Consumer.ProductLiabilityTests
+import EuLawLean.Consumer.ProductSafety
+import EuLawLean.Consumer.ProductSafetyTests
 import EuLawLean.Consumer.RepresentativeActions
 import EuLawLean.Consumer.RepresentativeActionsTests
 import EuLawLean.Social.SocialSecurity
