@@ -40,7 +40,7 @@ Primary chapter of each act (see Methodology). Columns: all acts, then formalise
 | [15 Environment, consumers and health protection](coverage/15-environment-consumers-and-health-protection.md) | 123 | 6 | 4 | 113 | 8.1 % | 13 | 1746 |
 | [16 Science, information, education and culture (complete)](coverage/16-science-information-education-and-culture.md) | 10 | 10 | 0 | 0 | 100.0 % | 0 | 13 |
 | [17 Law relating to undertakings (complete)](coverage/17-law-relating-to-undertakings.md) | 23 | 22 | 1 | 0 | 100.0 % | 0 | 9 |
-| [18 Common Foreign and Security Policy](coverage/18-common-foreign-and-security-policy.md) | 62 | 1 | 0 | 61 | 1.6 % | 0 | 3 |
+| [18 Common Foreign and Security Policy (claimed by @ValentinStrach ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/1)))](coverage/18-common-foreign-and-security-policy.md) | 62 | 1 | 0 | 61 | 1.6 % | 0 | 3 |
 | [19 Area of freedom, security and justice](coverage/19-area-of-freedom-security-and-justice.md) | 120 | 1 | 2 | 117 | 2.5 % | 1 | 49 |
 | [20 People's Europe (complete)](coverage/20-people-s-europe.md) | 4 | 4 | 0 | 0 | 100.0 % | 0 | 0 |
 | **All chapters** | 1979 | 189 | 33 | 1757 | 11.2 % | 51 | 7580 |

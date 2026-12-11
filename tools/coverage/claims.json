@@ -1,4 +1,11 @@
 {
   "_comment": "Chapters (two-digit Directory code, e.g. \"07\") and acts (CELEX) reserved by a contributor. One entry per claim: target, by (GitHub handle), issue (URL of the claim issue, optional), since (YYYY-MM-DD). A claim lapses after 30 days without an open pull request. See CONTRIBUTING.md.",
-  "claims": []
+  "claims": [
+    {
+      "target": "18",
+      "by": "@ValentinStrach",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/1"
+    }
+  ]
 }
