@@ -1259,6 +1259,8 @@ import EuLawLean.Migration.EUAA
 import EuLawLean.Migration.EUAATests
 import EuLawLean.Migration.EuLISA
 import EuLawLean.Migration.EuLISATests
+import EuLawLean.Migration.Eurodac
+import EuLawLean.Migration.EurodacTests
 import EuLawLean.Migration.EntryExitSystem
 import EuLawLean.Migration.EntryExitSystemTests
 import EuLawLean.Social.FreeMovementWorkers
