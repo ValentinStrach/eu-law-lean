@@ -75,6 +75,8 @@ import EuLawLean.Fisheries.Quotas
 import EuLawLean.Fisheries.TechnicalMeasures
 import EuLawLean.Fisheries.TechnicalMeasuresTests
 import EuLawLean.Fisheries.Control
+import EuLawLean.Fisheries.IUU
+import EuLawLean.Fisheries.IUUTests
 import EuLawLean.Fisheries.Tests
 import EuLawLean.Food.AddedNutrients
 import EuLawLean.Food.AddedNutrientsTests
