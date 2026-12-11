@@ -166,6 +166,48 @@
     ],
     "version": "02003L0109-20260612"
   },
+  "32004L0081": {
+    "version": "32004L0081",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "3",
+      "6",
+      "8",
+      "13",
+      "14",
+      "16",
+      "17",
+      "18"
+    ],
+    "partly": [
+      "7",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "note": "never amended; the reflection period is a whole number of days fixed by national law; validity and the reporting interval use addMonths; the Art. 8(1) assessments, public policy and fraud are Boolean inputs; Arts. 7(2) to (4), 10(b), (c), 11(2) and 12(1) not modelled"
+  },
   "32009R0810": {
     "version": "02009R0810-20240628",
     "articles": [
