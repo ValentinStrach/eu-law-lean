@@ -1217,6 +1217,8 @@ import EuLawLean.Migration.EmployerSanctions
 import EuLawLean.Migration.EmployerSanctionsTests
 import EuLawLean.Migration.SchengenBorders
 import EuLawLean.Migration.SchengenBordersTests
+import EuLawLean.Migration.Screening
+import EuLawLean.Migration.ScreeningTests
 import EuLawLean.Migration.LocalBorderTraffic
 import EuLawLean.Migration.LocalBorderTrafficTests
 import EuLawLean.Migration.StudentsResearchers
