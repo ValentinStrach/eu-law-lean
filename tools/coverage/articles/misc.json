@@ -14611,6 +14611,50 @@
     ],
     "note": "Annex II tables are images in the CELLAR text; their boundaries were read on the EUR-Lex graphs of the consolidated version 02014L0068-20260530 and checked against Art. 4(1)."
   },
+  "32014L0089": {
+    "version": "32014L0089",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "13",
+      "14",
+      "16"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "15",
+      "17"
+    ],
+    "note": "Framework directive: Arts. 4 to 12 are qualitative duties modelled as Boolean inputs; dates, scope, Annex items, review and reporting periods modelled fully."
+  },
   "32005R0183": {
     "version": "02005R0183-20220128",
     "articles": [
