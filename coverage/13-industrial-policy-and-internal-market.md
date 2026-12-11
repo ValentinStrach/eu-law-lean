@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 6 formalised, 5 partial (a few articles), 173 to do (formalised in Lean: 6.0 %). Articles: 44 of 750 covered (5.9 %), 19 partly, in the 11 of 11 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 7 formalised, 5 partial (a few articles), 172 to do (formalised in Lean: 6.5 %). Articles: 58 of 773 covered (7.5 %), 24 partly, in the 12 of 12 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -37,7 +37,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.20 Industrial policy: sectoral operations
 
-37 acts, 33 to do.
+37 acts, 32 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -45,7 +45,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31987L0372](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987L0372) | Dir 87/372 | C | on the frequency bands to be reserved for the coordinated introduction of public pan-European cellular... | 13 | 9/1 |  | to do |
 | [31991L0287](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0287) | Dir 91/287 | C | on the frequency band to be designated for the coordinated introduction of digital European cordless... | 13 | 2/1 |  | to do |
 | [32000L0031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031) | Dir 2000/31 | EP+C | 'Directive on electronic commerce' | 13 | 58/189 |  | to do; cross-references checked (digital) |
-| [32002L0058](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058) | Dir 2002/58 | EP+C | Directive on privacy and electronic communications | 13, 15 | 192/127 |  | to do; cross-references checked (digital); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/41)) |
+| [32002L0058](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058) | Dir 2002/58 | EP+C | Directive on privacy and electronic communications | 13, 15 | 192/127 | 14/23, 5 partly | core provisions: ePrivacy Directive as amended by 2009/136: scope Arts. 1(3) and 3, security and personal data breach notification Art. 4 with the 24 hours and three-day second notification of Reg 611/2013, confidentiality Art. 5(1) and (2), terminal equipment Art. 5(3) with the Planet49 consent criteria, traffic data Art. 6 (erase or anonymise, billing challenge period, withdrawable marketing consent), non-itemised bills Art. 7(1), line identification Arts. 8 and 10, call forwarding Art. 11, location data Art. 9, directories Arts. 12 and 16, unsolicited communications Art. 13 (opt-in, soft opt-in, national choice, concealed sender, legal persons), restrictions Art. 15(1) with the La Quadrature du Net limits on retention, dates Arts. 15a(1), 17, 19, 20; proves every breach notified (unlike GDPR), no cookie without consent unless exempt, soft opt-in only for customers and email, retention beyond billing needs consent or Art. 15; left out: Arts. 7(2), 14, 14a, 15(1b) to (3), 15a(2) to (4), 18, 21, notification content; cross-references checked (digital) |
 | [32009L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0043) | Dir 2009/43 | EP+C | simplifying terms and conditions of transfers of defence-related products within the Community | 13 | 22/1 |  | to do |
 | [32013L0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0040) | Dir 2013/40 | EP+C | on attacks against information systems and replacing Council Framework Decision 2005/222/JHA | 13, 19 | 16/3 |  | to do |
 | [32014L0053](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0053) | Dir 2014/53 | EP+C | on the harmonisation of the laws of the Member States relating to the making available on the market of... | 13 | 50/4 |  | to do |

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-179 basic acts of the Parliament and Council or of the Council: 8 formalised, 1 partial (a few articles), 170 to do (formalised in Lean: 5.0 %). Articles: 82 of 146 covered (56.2 %), 14 partly, in the 9 of 9 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
+179 basic acts of the Parliament and Council or of the Council: 9 formalised, 1 partial (a few articles), 169 to do (formalised in Lean: 5.6 %). Articles: 103 of 175 covered (58.9 %), 15 partly, in the 10 of 10 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 102.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -44,13 +44,13 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 01.20 General provisions
 
-4 acts, 2 to do.
+4 acts, 1 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31971R1182](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31971R1182) | Reg 1182/71 | C | determining the rules applicable to periods, dates and time limits | 01 | 140/49 | 2/6 | core provisions: Arts. 2 to 5: periods, extension, working days |
 | [32007R0864](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0864) | Reg 864/2007 | EP+C | on the law applicable to non-contractual obligations (Rome II) | 01, 19 | 7/99 | 28/32, 1 partly | core provisions: Rome II (never amended): scope and exclusions incl. privacy and defamation, Denmark (Art. 1), likely damage (Art. 2), universal application (Art. 3), general rule with common habitual residence and escape clause (Art. 4, C-350/14 Lazar on indirect consequences), product liability cascade with foreseeability (Art. 5), unfair competition and restriction of competition with the lex fori option (Art. 6), environmental damage and the victim's option (Art. 7), IP and unitary rights (Arts. 8, 13), industrial action (Art. 9), unjust enrichment, negotiorum gestio, culpa in contrahendo (Arts. 10 to 12), freedom of choice before and after the event, barred under Arts. 6(4) and 8(3), mandatory rules (Arts. 14, 16), issues governed by the applicable law, safety rules, direct action, subrogation, multiple liability, form and proof (Arts. 15, 17 to 22), habitual residence (Art. 23), no renvoi (Art. 24), public policy (Art. 26), dates (Arts. 29, 30, 32) and application in time (Art. 31, C-412/10 Homawoo); proved: choice never changes the law under Arts. 6 and 8, common residence overrides lex loci damni, escape counterexample, Art. 7 yields one of two laws; not modelled: Arts. 25, 27, 28 |
-| [32008R0593](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0593) | Reg 593/2008 | EP+C | on the law applicable to contractual obligations (Rome I) | 01, 19 | 34/176 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/41)) |
+| [32008R0593](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0593) | Reg 593/2008 | EP+C | on the law applicable to contractual obligations (Rome I) | 01, 19 | 34/176 | 21/29, 1 partly | core provisions: Rome I: decision procedure for the law applicable to a contract before a bound forum (Denmark not bound, Art. 1(4)): scope and exclusions (Art. 1), universal application (Art. 2), freedom of choice with the domestic and Union-internal overlays (Art. 3(1), (3), (4)), Art. 4 (the eight contract types, characteristic performance, escape clause, closest connection), carriage (Art. 5), consumer contracts with directed activity, protection floor and the Art. 6(4) exclusions (Art. 6), insurance (Art. 7(1) to (3)), employment (Art. 8, floor and escape clause), overriding mandatory provisions (Art. 9, C-135/15 Nikiforidis), consent and formal validity (Arts. 10, 11), Arts. 12 to 17, habitual residence (Art. 19), no renvoi (Art. 20), public policy (Art. 21), application in time (Art. 28, Nikiforidis) and dates (Art. 29); proved: floor never lost under a chosen law (Arts. 6(2), 8(1)), Art. 4(1) before 4(2), escape-clause counterexamples, Art. 28 cut-off; not modelled: Art. 3(2) and partial choice, Art. 7(3) second subparagraph, 7(4) and 7(5), Art. 18, Art. 22, Arts. 23 to 27 |
 | [32019L1937](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1937) | Dir 2019/1937 | EP+C | on the protection of persons who report breaches of Union law | 01, 19 | 25/41 |  | to do |
 
 ## 01.30 Scope of the Treaties

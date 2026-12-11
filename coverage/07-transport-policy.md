@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 4 formalised, 1 partial (a few articles), 124 to do (formalised in Lean: 3.9 %). Articles: 62 of 134 covered (46.3 %), 22 partly, in the 5 of 5 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 5 formalised, 1 partial (a few articles), 123 to do (formalised in Lean: 4.7 %). Articles: 71 of 148 covered (48.0 %), 27 partly, in the 6 of 6 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.20 Inland transport
 
-49 acts, 46 to do.
+49 acts, 45 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -80,7 +80,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32006L0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0001) | Dir 2006/1 | EP+C | on the use of vehicles hired without drivers for the carriage of goods by road (codified) | 07 | 3/0 |  | to do |
 | [32006L0126](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0126) | Dir 2006/126 | EP+C | on driving licences (Recast) | 07 | 13/61 |  | to do |
 | [32007L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007L0059) | Dir 2007/59 | EP+C | on the certification of train drivers operating locomotives and trains on the railway system in the Community | 07 | 16/2 |  | to do |
-| [32007R1370](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1370) | Reg 1370/2007 | EP+C | on public passenger transport services by rail and by road and repealing Council Regulations (EEC)... | 07 | 46/100 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/41)) |
+| [32007R1370](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1370) | Reg 1370/2007 | EP+C | on public passenger transport services by rail and by road and repealing Council Regulations (EEC)... | 07 | 46/100 | 9/14, 5 partly | core provisions: public passenger transport services by rail and road (PSO Regulation) as amended by 2016/2338: scope by mode and options (Art. 1), the definitions used (Art. 2), contract or general rule (Art. 3, maximum tariffs, Art. 3(3) exclusion), mandatory content, duration caps of 10 and 15 years with the 50 % mixed-contract rule, the 50 % extensions and the uncapped exceptional-investment route, subcontracting (Art. 4), award routes: procurement directives for bus and tram service contracts (C-266/17), in-house award with the territorial restriction and the two-year exception, competitive tendering, exceptional rail award of at most 5 years, single interested operator after 60 days, direct award below EUR 1 000 000 or 300 000 km (EUR 7 500 000 or 500 000 km with rail, EUR 2 000 000 or 600 000 km for SMEs with at most 23 vehicles), performance-based rail award with the 23 million train-km presumption, integrated infrastructure managers, emergency measures of at most 2 years, rail direct award ended on 25 December 2023 (Art. 5); net financial effect cap of the Annex for direct awards and general rules on maximum tariffs (Arts. 3(2), 6, Annex), annual report, prior information one year ahead and the 50 000 km waiver (Art. 7), transition dates, Art. 8(2a) and legacy contracts with the 30-year limit (Art. 8), repeal and entry into force (Arts. 10, 12); proved: duration caps (22.5 years at most outside exceptional investment, 15 for bus, 2 for emergencies, 10 for Art. 5(6) awards from 2019), threshold monotonicity and the SME doubling, the OR reading of the thresholds, cessation of Art. 5(6), the Annex cap for every direct award; partly: Arts. 2, 2a, 5a, 9, 11; not modelled: social and labour provisions of Art. 4(4a) to (6) and (8), Art. 5(6a), review procedures (Art. 5(7)), Art. 8(4), Art. 9(2), Annex points 3 to 5 and 7 |
 | [32008L0068](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0068) | Dir 2008/68 | EP+C | on the inland transport of dangerous goods | 07 | 34/10 |  | to do |
 | [32008L0096](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008L0096) | Dir 2008/96 | EP+C | on road infrastructure safety management | 07 | 4/0 |  | to do |
 | [32009L0100](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0100) | Dir 2009/100 | EP+C | on reciprocal recognition of navigability licences for inland waterway vessels (codified) | 07 | 0/0 |  | to do |

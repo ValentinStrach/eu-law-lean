@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 11 formalised, 6 partial (a few articles), 106 to do (formalised in Lean: 13.8 %). Articles: 151 of 764 covered (19.8 %), 75 partly, in the 17 of 17 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 12 formalised, 6 partial (a few articles), 105 to do (formalised in Lean: 14.6 %). Articles: 164 of 786 covered (20.9 %), 77 partly, in the 18 of 18 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -102,7 +102,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.20 Consumers
 
-27 acts, 20 to do.
+27 acts, 19 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -111,7 +111,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31998L0006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998L0006) | Dir 98/6 | EP+C | on consumer protection in the indication of the prices of products offered to consumers | 15 | 8/20 |  | to do; cross-references checked (consumer) |
 | [32002R0178](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R0178) | Reg 178/2002 | EP+C | laying down the general principles and requirements of food law, establishing the European Food Safety... | 15 | 303/173 | 5/81, 2 partly | partial: definition of food and food business (Arts. 2, 3), precautionary principle (Art. 7), food safety and batch presumption (Art. 14), traceability (Art. 18), withdrawal and recall (Art. 19), RASFF (Art. 50); EFSA (Chapter III) not modelled |
 | [32003L0004](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0004) | Dir 2003/4 | EP+C | on public access to environmental information and repealing Council Directive 90/313/EEC | 15 | 63/86 |  | to do |
-| [32005L0029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0029) | Dir 2005/29 | EP+C | ‘Unfair Commercial Practices Directive’ | 15 | 35/232 |  | to do; cross-references checked (consumer); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/41)) |
+| [32005L0029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005L0029) | Dir 2005/29 | EP+C | ‘Unfair Commercial Practices Directive’ | 15 | 35/232 | 13/22, 2 partly | core provisions: Unfair Commercial Practices Directive as amended by 2019/2161 and 2024/825 (green transition, from 27.9.2026): consumer, trader and commercial practice, scope and the Art. 3 fields open to stricter national rules incl. the original Art. 3(5) derogation to 12.6.2013 (Arts. 2 to 4, VTB-VAB C-261/07), benchmark consumer incl. vulnerable groups (Art. 5(2), (3)), misleading actions incl. dual quality and environmental claims (Art. 6, CHS Tour Services C-435/11), misleading omissions, invitation to purchase, marketplaces, ranking, reviews and comparison tools (Art. 7, Ving Sverige C-122/10), aggressive practices (Art. 8), the 47-point Annex I blacklist by version with concrete checks of points 4c, 14, 20, 23b, the order of the Art. 5 test, code owners (Art. 10), redress (Art. 11a), substantiation (Art. 12), penalties with the 4 % / EUR 2 million floors and the Art. 13(3) restriction, dates (Arts. 19, 20); theorems: Annex I unfair whatever the effect, test order, no unfairness outside Annex I without a transactional decision, blacklist counts 31/35/47, fine floors, a counterexample (false information without a transactional decision is not unfair, the same facts listed are) and non-vacuity witnesses; Arts. 9 and 11 partly (Art. 9 factors recorded only, Art. 11(3) and publication orders not modelled); not Arts. 1, 14 to 18, 21, Annex II; cross-references checked (consumer) |
 | [32006L0114](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0114) | Dir 2006/114 | EP+C | concerning misleading and comparative advertising (codified) | 15 | 10/22 |  | to do |
 | [32007R0834](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0834) | Reg 834/2007 | C | on organic production and labelling of organic products and repealing Regulation (EEC) No 2092/91 | 15 | 49/50 |  | to do |
 | [32011L0083](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083) | Dir 2011/83 | EP+C | on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European... | 15 | 36/134 | 3/44, 2 partly | partial: right of withdrawal only (Arts. 9 to 16); cross-references checked (consumer) |
