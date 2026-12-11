@@ -3244,6 +3244,50 @@
     ],
     "note": "Annex thresholds in full except table-top sweeteners; qualitative conditions are Boolean inputs; Art. 16(1) extension read as two months after receipt of the requested information."
   },
+  "32006R1925": {
+    "version": "02006R1925-20251126",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "4",
+      "11",
+      "15",
+      "18"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12",
+      "13",
+      "17"
+    ],
+    "note": "Arts. 3, 6 to 8 in their operative rules; criteria and procedures for implementing measures, Art. 14 and Art. 16 not modelled. No Art. 6 maximum amounts adopted: parameter."
+  },
   "32024R2509": {
     "version": "32024R2509",
     "articles": [
