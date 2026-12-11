@@ -1193,6 +1193,8 @@ import EuLawLean.Transport.SeaPassengers
 import EuLawLean.Transport.SeaPassengersTests
 import EuLawLean.Transport.ShipPollution
 import EuLawLean.Transport.ShipPollutionTests
+import EuLawLean.Transport.ShipSecurity
+import EuLawLean.Transport.ShipSecurityTests
 import EuLawLean.Transport.TrainDrivers
 import EuLawLean.Transport.TrainDriversTests
 import EuLawLean.Transport.VehicleEmissions
