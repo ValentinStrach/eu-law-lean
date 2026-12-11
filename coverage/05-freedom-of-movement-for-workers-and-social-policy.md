@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 14 formalised, 2 partial (a few articles), 99 to do (formalised in Lean: 13.9 %). Articles: 135 of 621 covered (21.7 %), 39 partly, in the 16 of 16 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 15 formalised, 2 partial (a few articles), 98 to do (formalised in Lean: 14.8 %). Articles: 144 of 638 covered (22.6 %), 44 partly, in the 17 of 17 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 83 to do.
+96 acts, 82 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -63,7 +63,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31992L0029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0029) | Dir 92/29 | C | on the minimum safety and health requirements for improved medical treatment on board vessels | 05, 07 | 3/3 |  | to do |
 | [31992L0057](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0057) | Dir 92/57 | C | on the implementation of minimum safety and health requirements at temporary or mobile construction sites... | 05 | 2/3 |  | to do |
 | [31992L0058](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0058) | Dir 92/58 | C | on the minimum requirements for the provision of safety and/or health signs at work (ninth individual... | 05 | 6/0 |  | to do |
-| [31992L0085](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0085) | Dir 92/85 | C | on the introduction of measures to encourage improvements in the safety and health at work of pregnant... | 05 | 16/113 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/19)) |
+| [31992L0085](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0085) | Dir 92/85 | C | on the introduction of measures to encourage improvements in the safety and health at work of pregnant... | 05 | 16/113 | 9/17, 5 partly | core provisions: Pregnant Workers Directive as amended by 2007/30, 2014/27 and 2019/1243: protected workers who inform the employer (Art. 2), assessment and information with Annex I incl. the CLP hazard statements (Art. 4), adjustment, other job, leave (Art. 5), Annex II prohibitions (Art. 6), night work (Art. 7), 14 continuous weeks with 2 compulsory (Art. 8), ante-natal time off (Art. 9), dismissal ban with Paquay and Porras Guisado (Art. 10), allowance at the sick-pay level and 12-month qualifying cap (Art. 11), delegation dates (Arts. 13, 13a), transposition date; not Arts. 3, 12 |
 | [31992L0091](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0091) | Dir 92/91 | C | concerning the minimum requirements for improving the safety and health protection of workers in the... | 05 | 4/1 |  | to do |
 | [31992L0104](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0104) | Dir 92/104 | C | on the minimum requirements for improving the safety and health protection of workers in surface and... | 05 | 2/2 |  | to do |
 | [31993L0103](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993L0103) | Dir 93/103 | C | concerning the minimum safety and health requirements for work on board fishing vessels (thirteenth... | 05 | 3/4 |  | to do |

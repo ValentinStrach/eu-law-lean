@@ -767,12 +767,12 @@
   }
  },
  "case_law": {
-  "distinct": 405,
+  "distinct": 407,
   "by_court": {
-   "Court of Justice": 396,
+   "Court of Justice": 398,
    "General Court": 9
   },
-  "files": 100,
+  "files": 102,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1041,6 +1041,10 @@
    ],
    "C-456/06": [
     "EuLawLean/Copyright/InfoSoc.lean"
+   ],
+   "C-460/06": [
+    "EuLawLean/Social/PregnantWorkers.lean",
+    "EuLawLean/Social/PregnantWorkersTests.lean"
    ],
    "C-463/06": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
@@ -1639,6 +1643,10 @@
    "C-57/16": [
     "EuLawLean/Institutions/AccessToDocuments.lean",
     "EuLawLean/Institutions/AccessToDocumentsTests.lean"
+   ],
+   "C-103/16": [
+    "EuLawLean/Social/PregnantWorkers.lean",
+    "EuLawLean/Social/PregnantWorkersTests.lean"
    ],
    "C-115/16": [
     "EuLawLean/Tax/DirectTax.lean",
@@ -2685,6 +2693,14 @@
     "C-72/11",
     "T-150/26"
    ],
+   "EuLawLean/Social/PregnantWorkers.lean": [
+    "C-103/16",
+    "C-460/06"
+   ],
+   "EuLawLean/Social/PregnantWorkersTests.lean": [
+    "C-103/16",
+    "C-460/06"
+   ],
    "EuLawLean/Tax/DAC/DAC6.lean": [
     "C-623/22",
     "C-694/20"
@@ -2847,6 +2863,10 @@
    "C-411/05": [
     "EuLawLean/Social/EqualTreatment.lean",
     "EuLawLean/Social/EqualTreatmentTests.lean"
+   ],
+   "C-460/06": [
+    "EuLawLean/Social/PregnantWorkers.lean",
+    "EuLawLean/Social/PregnantWorkersTests.lean"
    ],
    "C-463/06": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
@@ -3016,6 +3036,10 @@
    "C-57/16": [
     "EuLawLean/Institutions/AccessToDocuments.lean",
     "EuLawLean/Institutions/AccessToDocumentsTests.lean"
+   ],
+   "C-103/16": [
+    "EuLawLean/Social/PregnantWorkers.lean",
+    "EuLawLean/Social/PregnantWorkersTests.lean"
    ],
    "C-115/16": [
     "EuLawLean/Tax/DirectTax.lean",
