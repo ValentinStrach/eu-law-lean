@@ -953,6 +953,8 @@ import EuLawLean.Finance.MarketAbuseSanctions
 import EuLawLean.Finance.MarketAbuseSanctionsTests
 import EuLawLean.Finance.CrossBorderPayments
 import EuLawLean.Finance.CrossBorderPaymentsTests
+import EuLawLean.Finance.Crowdfunding
+import EuLawLean.Finance.CrowdfundingTests
 import EuLawLean.Finance.EMIR
 import EuLawLean.Finance.EMIRTests
 import EuLawLean.Finance.EMoney
