@@ -28,7 +28,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 |---|---|---|---|---|---:|---|---|
 | [31994L0080](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994L0080) | Dir 94/80 | C | laying down detailed arrangements for the exercise of the right to vote and to stand as a candidate in... | 01, 20 | 1/8 |  | to do |
 | [31998R2679](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31998R2679) | Reg 2679/98 | C | on the functioning of the internal market in relation to the free movement of goods among the Member States | 01, 02 | 0/4 |  | to do |
-| [32000L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0043) | Dir 2000/43 | C | implementing the principle of equal treatment between persons irrespective of racial or ethnic origin | 01, 20 | 25/81 |  | to do |
+| [32000L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0043) | Dir 2000/43 | C | implementing the principle of equal treatment between persons irrespective of racial or ethnic origin | 01, 20 | 25/81 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/78)) |
 | [32004L0113](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0113) | Dir 2004/113 | C | implementing the principle of equal treatment between men and women in the access to and supply of goods... | 01, 05 | 12/19 |  | to do |
 | [32004R0866](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0866) | Reg 866/2004 | C | on a regime under Article 2 of Protocol No 10 of the Act of Accession | 01 | 5/1 |  | to do |
 | [32004R2252](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R2252) | Reg 2252/2004 | C | on standards for security features and biometrics in passports and travel documents issued by Member States | 01, 19, 20 | 8/19 |  | to do |
@@ -128,7 +128,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31966R0198](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31966R0198) | Reg 198/66 | C | (no English title) | 01 | 0/0 |  | to do |
-| [31968R0259](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968R0259) | Reg 259/68 | C | laying down the Staff Regulations of Officials and the Conditions of Employment of Other Servants of the... | 01 | 129/163 |  | to do |
+| [31968R0259](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968R0259) | Reg 259/68 | C | laying down the Staff Regulations of Officials and the Conditions of Employment of Other Servants of the... | 01 | 129/163 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/77)) |
 | [31968R0260](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31968R0260) | Reg 260/68 | C | laying down the conditions and procedure for applying the tax for the benefit of the European Communities | 01 | 27/70 |  | to do |
 | [31969R0549](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31969R0549) | Reg 549/69 | C | determining the categories of officials and other servants of the European Communities to whom the... | 01 | 1/9 |  | to do |
 | [31976R0300](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R0300) | Reg 300/76 | C | determining the categories of officials entitled to allowances for shiftwork, and the rates and conditions... | 01 | 15/6 |  | to do |

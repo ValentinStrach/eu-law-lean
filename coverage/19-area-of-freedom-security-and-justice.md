@@ -13,7 +13,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32017R1939](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1939) | Reg 2017/1939 | C | implementing enhanced cooperation on the establishment of the European Public Prosecutor’s Office (‘the EPPO’) | 19 | 112/66 |  | to do |
+| [32017R1939](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1939) | Reg 2017/1939 | C | implementing enhanced cooperation on the establishment of the European Public Prosecutor’s Office (‘the EPPO’) | 19 | 112/66 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/77)) |
 | [32024L1069](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1069) | Dir 2024/1069 | EP+C | on protecting persons who engage in public participation from manifestly unfounded claims or abusive court... | 19 | 1/2 |  | to do |
 
 ## 19.10 Free movement of persons
@@ -46,7 +46,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014R0516](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0516) | Reg 516/2014 | EP+C | establishing the Asylum, Migration and Integration Fund, amending Council Decision 2008/381/EC and... | 19 | 12/3 |  | to do |
 | [32014R0656](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0656) | Reg 656/2014 | EP+C | establishing rules for the surveillance of the external sea borders in the context of operational... | 19 | 4/2 |  | to do |
 | [32016L0801](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0801) | Dir 2016/801 | EP+C | on the conditions of entry and residence of third-country nationals for the purposes of research, studies,... | 19 | 13/19 |  | to do |
-| [32016R0399](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399) | Reg 2016/399 | EP+C | on a Union Code on the rules governing the movement of persons across borders (Schengen Borders Code)... | 19 | 41/74 |  | to do |
+| [32016R0399](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399) | Reg 2016/399 | EP+C | on a Union Code on the rules governing the movement of persons across borders (Schengen Borders Code)... | 19 | 41/74 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/78)) |
 | [32016R1953](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1953) | Reg 2016/1953 | EP+C | on the establishment of a European travel document for the return of illegally staying third-country... | 19 | 2/0 |  | to do |
 | [32017R2226](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R2226) | Reg 2017/2226 | EP+C | establishing an Entry/Exit System (EES) to register entry and exit data and refusal of entry data of... | 19 | 1/2 |  | to do |
 | [32018R1240](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1240) | Reg 2018/1240 | EP+C | establishing a European Travel Information and Authorisation System (ETIAS) and amending Regulations (EU)... | 19 | 45/4 |  | to do |
