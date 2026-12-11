@@ -427,3 +427,5 @@ import EuLawLean.CivilJustice.RomeII
 import EuLawLean.CivilJustice.RomeIITests
 import EuLawLean.Digital.EPrivacy
 import EuLawLean.Digital.EPrivacyTests
+import EuLawLean.Consumer.UnfairCommercialPractices
+import EuLawLean.Consumer.UnfairCommercialPracticesTests
