@@ -1,4 +1,47 @@
 {
+  "31968R0260": {
+    "version": "01968R0260-20021003",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "12a",
+      "12b",
+      "12c",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "5",
+      "8",
+      "11",
+      "15"
+    ],
+    "partly": [
+      "1",
+      "4",
+      "6",
+      "7",
+      "12",
+      "12a",
+      "12b",
+      "12c",
+      "13"
+    ],
+    "note": "Consolidated version 01968R0260-20021003; Art. 4 amounts multiplied by the coefficient 5,516766 of Art. 14 of Reg 1239/2010 (read on CELLAR); later coefficients are a parameter."
+  },
   "31992L0043": {
     "version": "01992L0043-20250714",
     "articles": [
