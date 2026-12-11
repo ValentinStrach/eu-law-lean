@@ -334,6 +334,8 @@ import EuLawLean.Environment.WEEE
 import EuLawLean.Environment.WEEETests
 import EuLawLean.Environment.Waste
 import EuLawLean.Environment.WasteTests
+import EuLawLean.Environment.WasteShipments
+import EuLawLean.Environment.WasteShipmentsTests
 import EuLawLean.Environment.WaterFramework
 import EuLawLean.Environment.WaterFrameworkTests
 import EuLawLean.Environment.WaterQualityStandards
