@@ -557,6 +557,8 @@ import EuLawLean.Programmes.Erasmus
 import EuLawLean.Programmes.ErasmusTests
 import EuLawLean.Programmes.HorizonEurope
 import EuLawLean.Programmes.HorizonEuropeTests
+import EuLawLean.Programmes.IRIS
+import EuLawLean.Programmes.IRISTests
 import EuLawLean.Institutions.OfficialJournal
 import EuLawLean.Institutions.OfficialJournalTests
 import EuLawLean.Institutions.Languages
