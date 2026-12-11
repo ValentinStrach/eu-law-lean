@@ -265,6 +265,8 @@ import EuLawLean.Social.RoadTransportWorkingTimeTests
 import EuLawLean.Social.SeafarersWorkingTime
 import EuLawLean.Social.SeafarersWorkingTimeTests
 import EuLawLean.Environment.Natura2000
+import EuLawLean.Environment.NatureRestoration
+import EuLawLean.Environment.NatureRestorationTests
 import EuLawLean.Environment.Nitrates
 import EuLawLean.Environment.NitratesTests
 import EuLawLean.Environment.Noise
