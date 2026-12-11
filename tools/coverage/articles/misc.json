@@ -6437,6 +6437,40 @@
     ],
     "note": "Admission, durations, job search and the 180/360-day mobility rule; qualitative conditions are Boolean inputs; Arts. 19, 33, 35 to 37 not modelled; links with Directives 2003/86 and 2003/109."
   },
+  "32016L1919": {
+    "version": "02016L1919-20161104",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "2",
+      "5",
+      "10",
+      "12",
+      "13"
+    ],
+    "partly": [
+      "4",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "note": "Means and merits assessments (Art. 4(3), 4(4) first sentence) and undue delay are Boolean inputs; Arts. 6 to 9 only as Boolean duties; the reading of detention in Arts. 2(4) and 4(4)(b) is a parameter."
+  },
   "31998L0006": {
     "version": "01998L0006-20220528",
     "articles": [
