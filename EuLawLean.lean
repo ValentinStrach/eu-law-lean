@@ -575,6 +575,8 @@ import EuLawLean.Security.Europol
 import EuLawLean.Security.EuropolTests
 import EuLawLean.Security.SAFE
 import EuLawLean.Security.SecurityTests
+import EuLawLean.Social.ChemicalAgents
+import EuLawLean.Social.ChemicalAgentsTests
 import EuLawLean.Social.CollectiveRedundancies
 import EuLawLean.Social.CollectiveRedundanciesTests
 import EuLawLean.Sanctions.IranYemenLibya
