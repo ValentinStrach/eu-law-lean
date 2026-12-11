@@ -56,6 +56,8 @@ import EuLawLean.GDPR.Transfers
 import EuLawLean.GDPR.DPIA
 import EuLawLean.GDPR.OneStopShop
 import EuLawLean.GDPR.TransfersTests
+import EuLawLean.Health.AdvancedTherapies
+import EuLawLean.Health.AdvancedTherapiesTests
 import EuLawLean.GDPR.EUDPR
 import EuLawLean.GDPR.EUDPRTests
 import EuLawLean.MDR.PostMarket
