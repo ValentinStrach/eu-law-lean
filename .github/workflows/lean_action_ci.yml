@@ -14,3 +14,5 @@ jobs:
       - name: Check article coverage citations
         run: python3 -I tools/coverage/check_articles.py
       - uses: leanprover/lean-action@v1
+      - name: Check that only standard axioms are used
+        run: lake env lean verify/Axioms.lean

@@ -30,7 +30,8 @@ directive and its implementing regulation). It contains:
   request extends an act already modelled): the articles in force, and those covered or partly
   covered, following [`tools/coverage/articles/README.md`](tools/coverage/articles/README.md).
   Every covered or partly covered article must be cited ("Art. N") in the act's modules, and
-  `python3 -I tools/coverage/check_articles.py` must pass (CI runs it);
+  `python3 -I tools/coverage/check_articles.py` must pass (CI runs it), and so must
+  `lake env lean verify/Axioms.lean` (no `sorry`, no `native_decide`, no new axioms);
 - a row in the table of the right section of `README.md` (or a new section).
 
 Then regenerate the coverage files and commit them with the rest:

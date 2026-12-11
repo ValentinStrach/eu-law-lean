@@ -704,7 +704,10 @@ Requires [elan](https://github.com/leanprover/elan). No Mathlib dependency.
 
 ```bash
 lake build
+lake env lean verify/Axioms.lean
 ```
+
+The second command (also run in CI) checks that every declaration uses only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`): no `sorry`, no `native_decide`, no axiom of our own. The idea comes from [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean).
 
 ## License
 
