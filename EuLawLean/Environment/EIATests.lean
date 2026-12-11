@@ -969,4 +969,80 @@ private def completeAmendedReport : AmendedReportRecord := {
   developerProjectAndImpactInformationConsideredForOpinion := false
   currentKnowledgeAndMethodsAccountedForInReport := false }).safeguardsMet
 
+-- Amended Art. 6: report consultation, notice, later information and access
+-- are checked separately, including the competent authority consultation.
+private def amendedDomesticRecord : AmendedDomesticConsultation := {
+  procedure := domestic
+  environmentalLocalAndRegionalCompetencesConsideredForDesignation := true
+  nationalAuthorityConsultationArrangementsFollowed := true
+  publicNoticeItems := originalDomesticNotice
+  article5InformationAvailableToPublicConcerned := true
+  mainReportsAndAdviceAvailableAsRequiredByNationalLaw := true
+  laterDecisionRelevantInformationAvailableAsRequiredByDirective2003_4 := true
+  informationAvailableWithinReasonableTime := true
+  accessRoute := .centralPortal
+  accessAtAppropriateAdministrativeLevel := true
+  nationalPublicNotificationAndConsultationArrangementsFollowed := true
+}
+
+#guard amendedDomesticRecord.safeguardsMet {} false
+#guard !amendedDomesticRecord.safeguardsMet {} true
+#guard ({ amendedDomesticRecord with
+  publicNoticeItems := .applicabilityOfArt7 :: originalDomesticNotice }).safeguardsMet {} true
+#guard !({ amendedDomesticRecord with
+  procedure := { domestic with reportConsultationDays := 29 } }).safeguardsMet {} false
+#guard ({ amendedDomesticRecord with accessRoute := .easilyAccessiblePoints }).safeguardsMet {} false
+#guard !({ amendedDomesticRecord with accessRoute := .unavailable }).safeguardsMet {} false
+#guard !({ amendedDomesticRecord with
+  accessAtAppropriateAdministrativeLevel := false }).safeguardsMet {} false
+#guard !({ amendedDomesticRecord with
+  laterDecisionRelevantInformationAvailableAsRequiredByDirective2003_4 := false }).safeguardsMet {} false
+#guard !({ amendedDomesticRecord with
+  alternativeProcedureRelevantToAuthorityConsultation := true }).safeguardsMet {} false
+#guard ({ amendedDomesticRecord with
+  alternativeProcedureRelevantToAuthorityConsultation := true
+  alternativeProcedureTakenIntoAccountInAuthorityConsultation := true }).safeguardsMet {} false
+#guard ({ amendedDomesticRecord with publicNoticeItems := [] }).safeguardsMet waiver true
+#guard !({ amendedDomesticRecord with
+  nationalAuthorityConsultationArrangementsFollowed := false }).safeguardsMet waiver true
+
+-- Amended Art. 7: an affected State can participate using a suitable joint body.
+-- Access time, the time for forwarding views and the basis of the arrangements
+-- are independent checks.
+private def amendedNeighbourRecord : AmendedTransboundaryConsultation := {
+  facts := { originStateAwareOfLikelySignificantEffects := .yes }
+  procedure := neighbourParticipates
+  affectedStateAuthoritiesAndPublicReceivedAccessWithinReasonableTime := true
+  viewsCouldBeForwardedToProjectAuthorityWithinReasonableTime := true
+  arrangementsAndPeriodsBasedOnArticle6_5To7 := true
+}
+
+#guard amendedNeighbourRecord.safeguardsMet
+#guard !({ amendedNeighbourRecord with
+  affectedStateAuthoritiesAndPublicReceivedAccessWithinReasonableTime := false }).safeguardsMet
+#guard !({ amendedNeighbourRecord with
+  viewsCouldBeForwardedToProjectAuthorityWithinReasonableTime := false }).safeguardsMet
+#guard !({ amendedNeighbourRecord with arrangementsAndPeriodsBasedOnArticle6_5To7 := false }).safeguardsMet
+#guard !({ amendedNeighbourRecord with consultationViaJointBody := true }).safeguardsMet
+#guard ({ amendedNeighbourRecord with
+  consultationViaJointBody := true
+  jointBodyAppropriate := true }).safeguardsMet
+#guard ({ amendedNeighbourRecord with
+  procedure := { neighbourParticipates with participation := .no }
+  viewsCouldBeForwardedToProjectAuthorityWithinReasonableTime := false }).safeguardsMet
+#guard !({ amendedNeighbourRecord with
+  procedure := { neighbourParticipates with participation := .no }
+  arrangementsAndPeriodsBasedOnArticle6_5To7 := false }).safeguardsMet
+#guard !({ amendedNeighbourRecord with
+  procedure := { neighbourParticipates with participation := .unknown } }).safeguardsMet
+#guard !amendedConsultationSafeguardsMet amendedDomesticRecord {} [amendedNeighbourRecord]
+#guard amendedConsultationSafeguardsMet
+  { amendedDomesticRecord with publicNoticeItems := .applicabilityOfArt7 :: originalDomesticNotice }
+  {} [amendedNeighbourRecord]
+#guard !amendedConsultationSafeguardsMet amendedDomesticRecord waiver
+  [{ amendedNeighbourRecord with procedure := {} }]
+#guard amendedExceptionalRouteSafeguardsMet .exemptUnderArt2_4 [amendedNeighbourRecord]
+#guard !amendedExceptionalRouteSafeguardsMet .exemptUnderArt2_4
+  [{ amendedNeighbourRecord with arrangementsAndPeriodsBasedOnArticle6_5To7 := false }]
+
 end EuLaw.Environment.EIA

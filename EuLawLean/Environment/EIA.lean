@@ -1815,7 +1815,7 @@ theorem transboundaryTransmissionAndReceiptAgree (domestic origin access : Findi
 
 /-! ## Original consultation, decision and review -/
 
-/-- Original Art. 6(2)(a)-(g): matters covered by the public notice. The
+/-- Art. 6(2)(a)-(g), unchanged from the original text: matters covered by the public notice. The
     notice about Art. 7 is required when that article applies. -/
 inductive OriginalPublicNoticeItem where
   | applicationForDevelopmentConsent | assessmentProcedure | applicabilityOfArt7
@@ -1823,6 +1823,17 @@ inductive OriginalPublicNoticeItem where
   | availabilityOfArticle5Information | informationAccessTimesPlacesAndMeans
   | publicParticipationArrangements
   deriving DecidableEq, Repr
+
+/-- Original and amended Art. 6(2)(a)-(g): the common mandatory notice
+    content plus the conditionally required Art. 7 notice. -/
+def consultationNoticeContentComplete
+    (items : List OriginalPublicNoticeItem) (article7Applies : Bool) : Bool :=
+  let required : List OriginalPublicNoticeItem :=
+    [.applicationForDevelopmentConsent, .assessmentProcedure,
+     .competentAuthoritiesContactsAndResponseSchedule, .possibleOrDraftDecision,
+     .availabilityOfArticle5Information, .informationAccessTimesPlacesAndMeans,
+     .publicParticipationArrangements]
+  allPresent required items && (!article7Applies || items.contains .applicabilityOfArt7)
 
 /-- Original Art. 6(1)-(6): evidence of the domestic procedure for a project
     subject to ordinary consultation. The information duties in paragraph 3(b)-(c)
@@ -1845,16 +1856,10 @@ structure OriginalDomesticConsultation where
     electronic access duty and fixed 30-day minimum are separate. -/
 def OriginalDomesticConsultation.safeguardsMet
     (record : OriginalDomesticConsultation) (article7Applies : Bool) : Bool :=
-  let required : List OriginalPublicNoticeItem :=
-    [.applicationForDevelopmentConsent, .assessmentProcedure,
-     .competentAuthoritiesContactsAndResponseSchedule, .possibleOrDraftDecision,
-     .availabilityOfArticle5Information, .informationAccessTimesPlacesAndMeans,
-     .publicParticipationArrangements]
   record.designatedAuthoritiesCanCommentOnInformationAndApplication &&
     record.article5InformationForwardedToAuthorities &&
     record.publicInformedEarlyByAppropriateMeans &&
-    allPresent required record.publicNoticeItems &&
-    (!article7Applies || record.publicNoticeItems.contains .applicabilityOfArt7) &&
+    consultationNoticeContentComplete record.publicNoticeItems article7Applies &&
     record.article5InformationAvailableToPublicConcerned &&
     record.mainReportsAndAdviceAvailableAsRequired &&
     record.laterDecisionRelevantInformationAvailableAsRequired &&
@@ -1862,6 +1867,94 @@ def OriginalDomesticConsultation.safeguardsMet
     record.effectiveParticipationWithOptionsOpenAndBeforeDecision &&
     record.nationalNotificationAndConsultationArrangementsFollowed &&
     record.reasonableTimeToInformPrepareAndParticipate
+
+/-! ## Amended consultation and transboundary arrangements -/
+
+/-- Amended Art. 6(5): electronic access to the relevant information is ensured
+    through a central portal or easily accessible points of access. -/
+inductive ConsultationAccessRoute where
+  | centralPortal | easilyAccessiblePoints | unavailable
+  deriving DecidableEq, Repr
+
+/-- Amended Art. 6(1)-(7): domestic records, supplementing the shared notice
+    and consultation checks with access to the information listed in Art. 6(3)
+    and the detailed arrangements required by the amended text. -/
+structure AmendedDomesticConsultation where
+  procedure : DomesticConsultation := {}
+  environmentalLocalAndRegionalCompetencesConsideredForDesignation : Bool := false
+  alternativeProcedureRelevantToAuthorityConsultation : Bool := false
+  alternativeProcedureTakenIntoAccountInAuthorityConsultation : Bool := false
+  nationalAuthorityConsultationArrangementsFollowed : Bool := false
+  publicNoticeItems : List OriginalPublicNoticeItem := []
+  article5InformationAvailableToPublicConcerned : Bool := false
+  mainReportsAndAdviceAvailableAsRequiredByNationalLaw : Bool := false
+  laterDecisionRelevantInformationAvailableAsRequiredByDirective2003_4 : Bool := false
+  informationAvailableWithinReasonableTime : Bool := false
+  accessRoute : ConsultationAccessRoute := .unavailable
+  accessAtAppropriateAdministrativeLevel : Bool := false
+  nationalPublicNotificationAndConsultationArrangementsFollowed : Bool := false
+
+/-- Amended Art. 6(1)-(7), Art. 2(5): consultation with designated authorities
+    remains mandatory when a valid waiver covers ordinary domestic public
+    consultation. Otherwise check the public notice, information access and the
+    separate minimum period for consultation on the assessment report. -/
+def AmendedDomesticConsultation.safeguardsMet (record : AmendedDomesticConsultation)
+    (waiver : LegislativeWaiver) (article7Applies : Bool) : Bool :=
+  record.procedure.safeguardsMet waiver &&
+    record.environmentalLocalAndRegionalCompetencesConsideredForDesignation &&
+    record.nationalAuthorityConsultationArrangementsFollowed &&
+    (!record.alternativeProcedureRelevantToAuthorityConsultation ||
+      record.alternativeProcedureTakenIntoAccountInAuthorityConsultation) &&
+    (waiver.applies ||
+      (consultationNoticeContentComplete record.publicNoticeItems article7Applies &&
+        record.article5InformationAvailableToPublicConcerned &&
+        record.mainReportsAndAdviceAvailableAsRequiredByNationalLaw &&
+        record.laterDecisionRelevantInformationAvailableAsRequiredByDirective2003_4 &&
+        record.informationAvailableWithinReasonableTime &&
+        record.accessRoute != .unavailable &&
+        record.accessAtAppropriateAdministrativeLevel &&
+        record.nationalPublicNotificationAndConsultationArrangementsFollowed))
+
+/-- Amended Art. 7(1)-(5): one potentially affected State. The additional record
+    separates the reasonable time for access to information from the reasonable
+    time for forwarding views to the competent authority of the project State. -/
+structure AmendedTransboundaryConsultation where
+  facts : TransboundaryFacts := {}
+  procedure : TransboundaryConsultation := {}
+  affectedStateAuthoritiesAndPublicReceivedAccessWithinReasonableTime : Bool := false
+  viewsCouldBeForwardedToProjectAuthorityWithinReasonableTime : Bool := false
+  consultationViaJointBody : Bool := false
+  jointBodyAppropriate : Bool := false
+  arrangementsAndPeriodsBasedOnArticle6_5To7 : Bool := false
+
+/-- Amended Art. 7(1)-(5): check the common notification and participation
+    safeguards and the amended arrangements. Those arrangements must be based
+    on Art. 6(5)-(7); the 30-day rule concerns consultation on the EIA report,
+    not every distinct exchange between Member States. -/
+def AmendedTransboundaryConsultation.safeguardsMet (record : AmendedTransboundaryConsultation) :
+    Bool :=
+  record.procedure.safeguardsMet record.facts &&
+    (record.facts.notificationRequired != .yes ||
+      (record.arrangementsAndPeriodsBasedOnArticle6_5To7 &&
+        (record.procedure.participation != .yes ||
+          (record.affectedStateAuthoritiesAndPublicReceivedAccessWithinReasonableTime &&
+            record.viewsCouldBeForwardedToProjectAuthorityWithinReasonableTime &&
+            (!record.consultationViaJointBody || record.jointBodyAppropriate)))))
+
+/-- Amended Arts. 2(5), 6 and 7: domestic consultation and the cross-border
+    procedure are checked together. The caller represents all potentially
+    affected States and qualifying requests. -/
+def amendedConsultationSafeguardsMet (domestic : AmendedDomesticConsultation)
+    (waiver : LegislativeWaiver) (otherStates : List AmendedTransboundaryConsultation) : Bool :=
+  let article7Applies := otherStates.any (fun state => state.facts.notificationRequired == .yes)
+  domestic.safeguardsMet waiver article7Applies &&
+    otherStates.all AmendedTransboundaryConsultation.safeguardsMet
+
+/-- Amended Arts. 2(4) and 7: an exceptional exemption does not discharge
+    applicable transboundary duties. -/
+def amendedExceptionalRouteSafeguardsMet (route : AssessmentRoute)
+    (otherStates : List AmendedTransboundaryConsultation) : Bool :=
+  route == .exemptUnderArt2_4 && otherStates.all AmendedTransboundaryConsultation.safeguardsMet
 
 /-- Art. 9(2), unchanged from the original text: notification and forwarding to one consulted State,
     followed by availability to the public concerned there. -/
@@ -1978,7 +2071,7 @@ def reviewOriginalPostAssessment (scopingInitiated informationProvided : Procedu
 theorem missingOriginalTransboundaryNoticeFails (record : OriginalDomesticConsultation)
     (h : OriginalPublicNoticeItem.applicabilityOfArt7 ∉ record.publicNoticeItems) :
     record.safeguardsMet true = false := by
-  simp [OriginalDomesticConsultation.safeguardsMet, h]
+  simp [OriginalDomesticConsultation.safeguardsMet, consultationNoticeContentComplete, h]
 
 /-- Original Art. 9(1)(c): missing a necessary mitigation description prevents
     complete disclosure. -/
