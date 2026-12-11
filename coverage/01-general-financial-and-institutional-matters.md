@@ -69,7 +69,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [31958R0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31958R0001) | Reg 1/58 | C | EEC Council: Regulation No 1 determining the languages to be used by the European Economic Community | 01 | 108/223 |  | to do |
+| [31958R0001](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31958R0001) | Reg 1/58 | C | EEC Council: Regulation No 1 determining the languages to be used by the European Economic Community | 01 | 108/223 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/28)) |
 | [31967R0423](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31967R0423) | Reg 423/67 | C | determining the emoluments of members of the EEC and EAEC Commissions and of the High Authority who have... | 01 | 0/0 |  | to do |
 | [31981R3245](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R3245) | Reg 3245/81 | C | setting up a European Agency for Cooperation | 01, 11 | 1/6 |  | to do |
 | [31994R2965](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R2965) | Reg 2965/94 | C | setting up a Translation Centre for bodies of the European Union | 01 | 23/7 |  | to do |

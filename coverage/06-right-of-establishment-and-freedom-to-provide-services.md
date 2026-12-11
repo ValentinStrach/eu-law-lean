@@ -112,7 +112,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31980L0767](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980L0767) | Dir 80/767 | C | adapting and supplementing in respect of certain contracting authorities Directive 77/62/EEC coordinating... | 06 | 1/8 |  | to do |
-| [31989L0665](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0665) | Dir 89/665 | C | on the coordination of the laws, regulations and administrative provisions relating to the application of... | 06 | 13/253 |  | to do |
+| [31989L0665](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0665) | Dir 89/665 | C | on the coordination of the laws, regulations and administrative provisions relating to the application of... | 06 | 13/253 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/28)) |
 | [31992L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0013) | Dir 92/13 | C | coordinating the laws, regulations and administrative provisions relating to the application of Community... | 06 | 13/68 |  | to do |
 | [32002R2195](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2195) | Reg 2195/2002 | EP+C | on the Common Procurement Vocabulary (CPV) | 06 | 15/7 |  | to do |
 | [32009L0081](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0081) | Dir 2009/81 | EP+C | on the coordination of procedures for the award of certain works contracts, supply contracts and service... | 06 | 34/20 |  | to do |
