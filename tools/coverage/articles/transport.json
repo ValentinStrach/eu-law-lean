@@ -1341,6 +1341,51 @@
     ],
     "note": "Risk profile, inspection windows, Priority I/II selection, annual commitment, detention and refusal of access modelled; qualitative duties are Boolean inputs."
   },
+  "32009L0021": {
+    "version": "02009L0021-20250105",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "4b",
+      "4c",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "9",
+      "11",
+      "12"
+    ],
+    "partly": [
+      "4",
+      "4a",
+      "4b",
+      "4c",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8",
+      "9b"
+    ],
+    "note": "Consolidated version 02009L0021-20250105 includes Directive 2024/3100 (in force 5 January 2025, transposition by 6 July 2027); the five-year inspection interval and the five-yearly reports are modelled with Date.addMonths, the IMO audit cycle is a parameter"
+  },
   "31991R3922": {
     "version": "01991R3922-20120408",
     "articles": [
