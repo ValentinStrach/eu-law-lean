@@ -30,6 +30,12 @@
       "by": "@fchihe",
       "since": "2026-12-11",
       "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/538"
+    },
+    {
+      "target": "32007R0458",
+      "by": "@retraites",
+      "since": "2026-12-11",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/589"
     }
   ]
 }
