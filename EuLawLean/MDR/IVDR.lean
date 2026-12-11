@@ -76,7 +76,9 @@ body).
   all before the Eudamed date. This module follows the other reading, also taken by the MDR
   module for the same rule (Art. 123(3)(d) MDR) and by the Medical Device Coordination Group's
   guidance on vigilance: the reporting duties and the Art. 82 deadlines apply from
-  26 May 2022, and only the electronic channel is deferred. The notice is that of Art. 34(3) of
+  26 May 2022, and only the electronic channel is deferred. Both readings are defined
+  (`deadlinesBind`, `deadlinesBindLiteral`), with proofs that they agree once the Eudamed date
+  has passed and differ before it. The notice is that of Art. 34(3) of
   Regulation 2017/745 for the vigilance system of Art. 30(2)(f); since Regulation 2024/1860 each
   electronic system has its own date, so the notice is an input per system.
 -/
@@ -141,33 +143,44 @@ def rank : IVDClass → Nat
   | C => 2
   | D => 3
 
+/-- Art. 47(1): classes ordered by risk, A lowest and D highest. -/
 instance : LE IVDClass := ⟨fun a b => a.rank ≤ b.rank⟩
+/-- Art. 47(1): strictly lower risk class. -/
 instance : LT IVDClass := ⟨fun a b => a.rank < b.rank⟩
+/-- The order of Art. 47(1) is decidable. -/
 instance (a b : IVDClass) : Decidable (a ≤ b) := inferInstanceAs (Decidable (a.rank ≤ b.rank))
+/-- The strict order of Art. 47(1) is decidable. -/
 instance (a b : IVDClass) : Decidable (a < b) := inferInstanceAs (Decidable (a.rank < b.rank))
 
 /-- The higher of two classes (Annex VIII, Sections 1.8 and 1.9). -/
 def max (a b : IVDClass) : IVDClass := if a.rank ≤ b.rank then b else a
 
+/-- Art. 47(1): the risk order is transitive. -/
 theorem le_trans {a b c : IVDClass} (h₁ : a ≤ b) (h₂ : b ≤ c) : a ≤ c := Nat.le_trans h₁ h₂
 
+/-- Art. 47(1): class D is the highest class. -/
 theorem le_D (a : IVDClass) : a ≤ D := by cases a <;> decide
 
+/-- Art. 47(1): class A is the lowest class. -/
 theorem A_le (a : IVDClass) : A ≤ a := Nat.zero_le _
 
+/-- Annex VIII, Section 1.9: the higher class is at least the first. -/
 theorem le_max_left (a b : IVDClass) : a ≤ max a b := by
   unfold max; split
   · assumption
   · exact Nat.le_refl _
 
+/-- Annex VIII, Section 1.9: the higher class is at least the second. -/
 theorem le_max_right (a b : IVDClass) : b ≤ max a b := by
   unfold max; split
   · exact Nat.le_refl _
   · show b.rank ≤ a.rank; omega
 
+/-- Annex VIII, Section 1.9: the higher of two classes is the least class above both. -/
 theorem max_le {a b c : IVDClass} (h₁ : a ≤ c) (h₂ : b ≤ c) : max a b ≤ c := by
   unfold max; split <;> assumption
 
+/-- Art. 47(1): nothing is above class D. -/
 theorem eq_D_of_le {a : IVDClass} (h : D ≤ a) : a = D := by
   cases a <;> first | rfl | (exact absurd h (by decide))
 
@@ -180,6 +193,7 @@ def maxList : List IVDClass → IVDClass
   | [] => .A
   | c :: cs => IVDClass.max c (maxList cs)
 
+/-- Annex VIII, Sections 1.8 and 1.9: the highest class is at least every class in the list. -/
 theorem le_maxList {c : IVDClass} : ∀ {cs : List IVDClass}, c ∈ cs → c ≤ maxList cs
   | [], h => absurd h (List.not_mem_nil)
   | d :: ds, h => by
@@ -188,6 +202,7 @@ theorem le_maxList {c : IVDClass} : ∀ {cs : List IVDClass}, c ∈ cs → c ≤
     · exact le_max_left _ _
     · exact IVDClass.le_trans (le_maxList h') (le_max_right _ _)
 
+/-- Annex VIII, Sections 1.8 and 1.9: the highest class is the least class above all of them. -/
 theorem maxList_le {c : IVDClass} : ∀ {cs : List IVDClass}, (∀ x ∈ cs, x ≤ c) → maxList cs ≤ c
   | [], _ => A_le c
   | d :: ds, h => by
@@ -684,6 +699,31 @@ theorem channel_switches_once (n : Option Date) {d e : Date} (h : d ≤ e)
       have : f ≤ e := show f.toDays ≤ e.toDays by omega
       simp [this]
     · simp at hd
+
+/-- Art. 113(3)(f), reading adopted here: the Art. 82 deadlines bind from 26 May 2022. -/
+def deadlinesBind (_notice : Option Date) (day : Date) : Bool := decide (applies ≤ day)
+
+/-- Art. 113(3)(f), literal reading: Arts. 82 and 83 apply only from the Eudamed date. -/
+def deadlinesBindLiteral (notice : Option Date) (day : Date) : Bool :=
+  match eudamedFrom notice with
+  | some e => decide (e ≤ day)
+  | none => false
+
+/-- The two readings of Art. 113(3)(f) differ only before the Eudamed date: from then on, both
+    bind the manufacturer to the Art. 82 deadlines. -/
+theorem readings_agree_after_eudamed (n : Option Date) (e day : Date) (he : eudamedFrom n = some e)
+    (happ : applies ≤ e) (hd : e ≤ day) :
+    deadlinesBind n day = true ∧ deadlinesBindLiteral n day = true := by
+  have a : applies.toDays ≤ e.toDays := happ
+  have b : e.toDays ≤ day.toDays := hd
+  have h1 : applies ≤ day := show applies.toDays ≤ day.toDays by omega
+  simp [deadlinesBind, deadlinesBindLiteral, he, h1, hd]
+
+/-- Counterexample: with no notice published yet, the literal reading leaves serious incidents
+    with no IVDR deadline at all, while the reading adopted here applies them. -/
+theorem readings_differ_without_notice :
+    deadlinesBind none ⟨2026, 12, 11⟩ = true ∧ deadlinesBindLiteral none ⟨2026, 12, 11⟩ = false := by
+  decide
 
 /-- Art. 83(1): the facts for trend reporting. -/
 structure TrendFacts where
