@@ -733,6 +733,8 @@ import EuLawLean.Finance.PaymentServices
 import EuLawLean.Finance.PaymentServicesTests
 import EuLawLean.Finance.Prospectus
 import EuLawLean.Finance.ProspectusTests
+import EuLawLean.Finance.Securitisation
+import EuLawLean.Finance.SecuritisationTests
 import EuLawLean.Finance.SettlementFinality
 import EuLawLean.Finance.SettlementFinalityTests
 import EuLawLean.Finance.SolvencyII
