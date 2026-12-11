@@ -1057,6 +1057,8 @@ import EuLawLean.Transport.MaritimeServices
 import EuLawLean.Transport.MaritimeServicesTests
 import EuLawLean.Transport.NonRoadMachinery
 import EuLawLean.Transport.NonRoadMachineryTests
+import EuLawLean.Transport.MaritimeSingleWindow
+import EuLawLean.Transport.MaritimeSingleWindowTests
 import EuLawLean.Transport.OccurrenceReporting
 import EuLawLean.Transport.OccurrenceReportingTests
 import EuLawLean.Transport.PassengerShips
