@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-120 basic acts of the Parliament and Council or of the Council: 5 formalised, 2 partial (a few articles), 113 to do (formalised in Lean: 5.8 %). Articles: 102 of 233 covered (43.8 %), 20 partly, in the 7 of 7 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
+120 basic acts of the Parliament and Council or of the Council: 6 formalised, 2 partial (a few articles), 112 to do (formalised in Lean: 6.7 %). Articles: 111 of 247 covered (44.9 %), 21 partly, in the 8 of 8 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 1. Commission acts in this chapter: 49.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 19.30 Police and judicial cooperation in criminal and customs matters
 
-37 acts, 35 to do.
+37 acts, 34 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -122,7 +122,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32010R1210](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1210) | Reg 1210/2010 | EP+C | concerning authentication of euro coins and handling of euro coins unfit for circulation | 19 | 5/6 |  | to do |
 | [32011L0093](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0093) | Dir 2011/93 | EP+C | on combating the sexual abuse and sexual exploitation of children and child pornography, and replacing... | 19 | 23/15 |  | to do |
 | [32011L0099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0099) | Dir 2011/99 | EP+C | on the European protection order | 19 | 8/5 |  | to do |
-| [32012L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0013) | Dir 2012/13 | EP+C | on the right to information in criminal proceedings | 19 | 20/94 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/51)) |
+| [32012L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0013) | Dir 2012/13 | EP+C | on the right to information in criminal proceedings | 19 | 20/94 | 9/14, 1 partly | core provisions: right to information in criminal proceedings: scope incl. minor offences on appeal (Art. 2), the five rights (Art. 3), Letter of Rights on arrest with Art. 4(2) and (3) items, promptness, language and oral fallback (Art. 4), EAW Letter and Annex II (Art. 5), accusation info incl. detailed information at the latest on submission of the merits (Art. 6), access to materials with the Art. 7(4) refusal grounds, due time and free of charge (Art. 7), recording (Art. 8(1)), dates (Arts. 11 to 13); proved: documents essential to challenge detention are never refusable, a compliant letter contains the Art. 3 and 4(2) items, detailed information not after the merits, free access; right to challenge (Art. 8(2)) not modelled |
 | [32012L0029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0029) | Dir 2012/29 | EP+C | establishing minimum standards on the rights, support and protection of victims of crime, and replacing... | 19 | 19/25 |  | to do |
 | [32013L0048](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0048) | Dir 2013/48 | EP+C | on the right of access to a lawyer in criminal proceedings and in European arrest warrant proceedings, and... | 19 | 20/48 |  | to do |
 | [32014L0041](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0041) | Dir 2014/41 | EP+C | regarding the European Investigation Order in criminal matters | 19 | 20/58 |  | to do |

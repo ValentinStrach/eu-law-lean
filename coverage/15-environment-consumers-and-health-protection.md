@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-123 basic acts of the Parliament and Council or of the Council: 12 formalised, 6 partial (a few articles), 105 to do (formalised in Lean: 14.6 %). Articles: 164 of 786 covered (20.9 %), 77 partly, in the 18 of 18 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
+123 basic acts of the Parliament and Council or of the Council: 13 formalised, 6 partial (a few articles), 104 to do (formalised in Lean: 15.4 %). Articles: 174 of 806 covered (21.6 %), 81 partly, in the 19 of 19 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 13. Commission acts in this chapter: 1746.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -17,14 +17,14 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 15.10 Environment
 
-78 acts, 71 to do.
+78 acts, 70 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31981R0348](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R0348) | Reg 348/81 | C | on common rules for imports of whales or other cetacean products | 15 | 0/0 |  | to do |
 | [31983L0129](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983L0129) | Dir 83/129 | C | concerning the importation into Member States of skins of certain seal pups and products derived therefrom | 15 | 1/2 |  | to do |
 | [31986L0278](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986L0278) | Dir 86/278 | C | on the protection of the environment, and in particular of the soil, when sewage sludge is used in agriculture | 15 | 9/11 |  | to do |
-| [31991L0271](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0271) | Dir 91/271 | C | concerning urban waste-water treatment | 15 | 20/130 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/51)) |
+| [31991L0271](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0271) | Dir 91/271 | C | concerning urban waste-water treatment | 15 | 20/130 | 10/20, 4 partly | core provisions: Urban Waste Water Treatment Directive (in force until its repeal on 1 August 2027 by the recast 2024/3019, whose new targets are not modelled): population equivalent (Arts. 2(6), 4(4)), primary, secondary and appropriate treatment (Art. 2(7) to (9)), deadlines for collecting systems (Art. 3), secondary treatment with the high-mountain variant (Art. 4), more stringent treatment in sensitive areas with the 75 % area-wide alternative (Art. 5), less sensitive areas (Art. 6), appropriate treatment (Art. 7), the Art. 8 longer period and Art. 8(5), all with the Mayotte derogations of 2013/64; Annex I B Tables 1 and 2, sampling (Annex I D.3), conformity with Table 3 and the deviation limits (Annex I D.4, D.5); Art. 12(3) scope; industrial waste water (Arts. 11, 13, Annex I C, Annex III); sludge (Art. 14); dates of Arts. 5, 6, 15(4), 17, 19; governing act and the recast Art. 32 continuations; proved: concentration or reduction suffices, more p.e. never relaxes the deadlines, the required treatment (outside Mayotte) or Tables 1 and 2, Table 3 monotone, governing switch; counterexamples: Mayotte non-monotonicity, Table 3 failure rate, less sensitive relaxation; not modelled: Arts. 9, 10, 16, 18, Art. 12(1), (2), (4), Art. 15(1) to (3), Annex II beyond inputs |
 | [31991L0676](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991L0676) | Dir 91/676 | C | concerning the protection of waters against pollution caused by nitrates from agricultural sources | 15 | 34/86 |  | to do |
 | [31992L0043](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992L0043) | Dir 92/43 | C | on the conservation of natural habitats and of wild fauna and flora | 15 | 221/400 | 3/24, 7 partly | core provisions: Natura 2000 sites, Art. 6(3) and (4), Arts. 12, 14, 16 and 17, annex listings for eight species, wolf amendment 2025/1237 |
 | [31996L0059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996L0059) | Dir 96/59 | C | on the disposal of polychlorinated biphenyls and polychlorinated terphenyls (PCB/PCT) | 15 | 6/17 |  | to do |

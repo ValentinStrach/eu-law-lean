@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 23 formalised, 3 partial (a few articles), 89 to do (formalised in Lean: 22.6 %). Articles: 258 of 854 covered (30.2 %), 55 partly, in the 26 of 26 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 24 formalised, 3 partial (a few articles), 88 to do (formalised in Lean: 23.5 %). Articles: 273 of 874 covered (31.2 %), 56 partly, in the 27 of 27 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 75 to do.
+96 acts, 74 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31984R1888](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1888) | Reg 1888/84 | C | introducing special measures of Community interest in the field of employment | 05 | 0/0 |  | to do |
 | [31985R1661](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R1661) | Reg 1661/85 | C | laying down the technical adaptations to the Community rules on social security for migrant workers with... | 05 | 0/0 |  | to do |
 | [31989L0105](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0105) | Dir 89/105 | C | relating to the transparency of measures regulating the prices of medicinal products for human use and... | 05 | 3/38 |  | to do |
-| [31989L0391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0391) | Dir 89/391 | C | on the introduction of measures to encourage improvements in the safety and health of workers at work | 05, 15 | 167/136 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/51)) |
+| [31989L0391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0391) | Dir 89/391 | C | on the introduction of measures to encourage improvements in the safety and health of workers at work | 05, 15 | 167/136 | 15/20, 1 partly | core provisions: OSH Framework Directive as amended by 2007/30 and 1137/2008 (not amended by 2019/1243): scope with the Art. 2(2) public service exclusion as an input and the residual duty (SIMAP), definitions (Art. 3), employer responsibility unaffected by external services or workers' obligations, Art. 5(4) force majeure option (C-127/05), the nine principles of prevention in order with a measure ladder (combat at source before collective before individual protection; Assumptions), evaluation of all risks (C-49/00), access to danger areas and no cost to workers (Art. 6), designated workers first and external services subsidiary but mandatory (Art. 7, C-441/01, C-49/00) with the Art. 7(7) competent employer, emergency designation, resumption and no disadvantage for leaving in serious, imminent and unavoidable danger or acting without negligence (Art. 8), documented assessment for every employer (C-5/00) and accidents over three working days (Art. 9), information and access (Art. 10), consultation topics and time off without loss of pay (Art. 11), training triggers, no cost and working hours (Art. 12), workers' duties (Art. 13), health surveillance (Art. 14), risk groups (Art. 15), Annex areas and the 20 individual directives (Art. 16), five-yearly reports and their 6-, 12- and 36-month deadlines (Art. 17a), transposition date (Art. 18); proved: responsibility invariance, leaving never disadvantaged, training never at the trainee's cost, ladder soundness, deadline order; not modelled: Arts. 1, 4, 17, 19, Art. 6(3)(b), (c) and 6(4), Art. 11(3), (4), (6) |
 | [31989L0654](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0654) | Dir 89/654 | C | concerning the minimum safety and health requirements for the workplace (first individual directive within... | 05 | 4/6 |  | to do |
 | [31989L0656](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989L0656) | Dir 89/656 | C | on the minimum health and safety requirements for the use by workers of personal protective equipment at... | 05 | 9/7 |  | to do |
 | [31990L0269](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990L0269) | Dir 90/269 | C | on the minimum health and safety requirements for the manual handling of loads where there is a risk... | 05 | 1/5 |  | to do |

@@ -10,11 +10,11 @@
   "modelled_by_kind": {
    "delegated": 4,
    "implementing": 5,
-   "other (mostly pre-Lisbon)": 5
+   "other (mostly pre-Lisbon)": 6
   },
-  "modelled": 14,
+  "modelled": 15,
   "modelled_by_status": {
-   "formalised": 6,
+   "formalised": 7,
    "partial": 8
   },
   "chapters": [
@@ -85,7 +85,7 @@
     "chapter": "08",
     "name": "Competition policy",
     "total": 17,
-    "modelled": 5,
+    "modelled": 6,
     "delegated": 0,
     "implementing": 3,
     "other (mostly pre-Lisbon)": 14
@@ -191,6 +191,16 @@
    }
   ],
   "acts": [
+   {
+    "celex": "32004R0773",
+    "act": "Reg 773/2004",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "formalised",
+    "modules": "Competition/AntitrustProcedure",
+    "title": "Commission Regulation (EC) No 773/2004 of 7 April 2004 relating to the conduct of proceedings by the Commission pursuant to Articles 81 and 82 of the EC Treaty (Text with EEA relevance)"
+   },
    {
     "celex": "32004R0794",
     "act": "Reg 794/2004",
@@ -337,8 +347,8 @@
   "TEU": {
    "total": 55,
    "source": "Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55",
-   "cited": 7,
-   "share": "12.7 %",
+   "cited": 10,
+   "share": "18.2 %",
    "out_of_range": [],
    "articles": {
     "2": [
@@ -349,6 +359,7 @@
     ],
     "13": [
      "EuLawLean/Digital/PoliticalAdvertising.lean",
+     "EuLawLean/GDPR/EUDPR.lean",
      "EuLawLean/Institutions/HistoricalArchives.lean"
     ],
     "16": [
@@ -364,6 +375,15 @@
     "31": [
      "EuLawLean/Institutions/Voting.lean"
     ],
+    "42": [
+     "EuLawLean/GDPR/EUDPR.lean"
+    ],
+    "43": [
+     "EuLawLean/GDPR/EUDPR.lean"
+    ],
+    "44": [
+     "EuLawLean/GDPR/EUDPR.lean"
+    ],
     "48": [
      "EuLawLean/Institutions/Voting.lean"
     ]
@@ -371,6 +391,7 @@
    "files": [
     "EuLawLean/Citizenship/CitizensInitiative.lean",
     "EuLawLean/Digital/PoliticalAdvertising.lean",
+    "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/Institutions/Comitology.lean",
     "EuLawLean/Institutions/HistoricalArchives.lean",
     "EuLawLean/Institutions/PowerIndices.lean",
@@ -383,8 +404,8 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 54,
-   "share": "15.1 %",
+   "cited": 55,
+   "share": "15.4 %",
    "out_of_range": [],
    "articles": {
     "4": [
@@ -442,7 +463,8 @@
      "EuLawLean/Social/ProfessionalQualifications.lean"
     ],
     "56": [
-     "EuLawLean/Copyright/CollectiveManagement.lean"
+     "EuLawLean/Copyright/CollectiveManagement.lean",
+     "EuLawLean/InternalMarket/ServicesDirective.lean"
     ],
     "63": [
      "EuLawLean/Economy/Capital.lean",
@@ -470,6 +492,7 @@
     "101": [
      "EuLawLean/Agriculture/CMO/ExceptionalMeasures.lean",
      "EuLawLean/Competition/Antitrust.lean",
+     "EuLawLean/Competition/AntitrustProcedure.lean",
      "EuLawLean/Competition/BlockExemptions.lean",
      "EuLawLean/Competition/DeMinimisNotice.lean",
      "EuLawLean/Competition/ECNPlus.lean",
@@ -481,6 +504,7 @@
     ],
     "102": [
      "EuLawLean/Competition/Antitrust.lean",
+     "EuLawLean/Competition/AntitrustProcedure.lean",
      "EuLawLean/Competition/Damages.lean",
      "EuLawLean/Competition/ECNPlus.lean",
      "EuLawLean/Competition/Fines.lean",
@@ -554,6 +578,9 @@
      "EuLawLean/Sanctions/IranYemenLibya.lean",
      "EuLawLean/Sanctions/RussiaRegimes.lean"
     ],
+    "218": [
+     "EuLawLean/GDPR/EUDPR.lean"
+    ],
     "223": [
      "EuLawLean/Citizenship/EPElections.lean"
     ],
@@ -620,6 +647,7 @@
     "EuLawLean/Company/EEIG.lean",
     "EuLawLean/Competition/AidEnabling.lean",
     "EuLawLean/Competition/Antitrust.lean",
+    "EuLawLean/Competition/AntitrustProcedure.lean",
     "EuLawLean/Competition/BlockExemptions.lean",
     "EuLawLean/Competition/Damages.lean",
     "EuLawLean/Competition/DeMinimisNotice.lean",
@@ -638,6 +666,7 @@
     "EuLawLean/Economy/FiscalRules.lean",
     "EuLawLean/Economy/Misc.lean",
     "EuLawLean/Environment/Species.lean",
+    "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/GDPR/Fines.lean",
     "EuLawLean/Institutions/AccessToDocuments.lean",
     "EuLawLean/Institutions/Comitology.lean",
@@ -646,6 +675,7 @@
     "EuLawLean/Institutions/Tests.lean",
     "EuLawLean/Institutions/Theorems.lean",
     "EuLawLean/Institutions/Voting.lean",
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
     "EuLawLean/Migration/FamilyReunification.lean",
     "EuLawLean/Nuclear/FoodWater.lean",
     "EuLawLean/Nuclear/Safety.lean",
@@ -812,12 +842,12 @@
   }
  },
  "case_law": {
-  "distinct": 463,
+  "distinct": 474,
   "by_court": {
-   "Court of Justice": 454,
+   "Court of Justice": 465,
    "General Court": 9
   },
-  "files": 136,
+  "files": 143,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -935,6 +965,8 @@
     "EuLawLean/Consumer/UnfairTerms.lean"
    ],
    "C-303/98": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean",
     "EuLawLean/Social/WorkingTime.lean"
    ],
    "C-376/98": [
@@ -966,6 +998,14 @@
    "C-482/99": [
     "EuLawLean/Competition/StateAidProcedure.lean"
    ],
+   "C-5/00": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean"
+   ],
+   "C-49/00": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean"
+   ],
    "C-273/00": [
     "EuLawLean/IP/TradeMark.lean"
    ],
@@ -994,6 +1034,10 @@
    ],
    "C-408/01": [
     "EuLawLean/IP/TradeMarkTests.lean"
+   ],
+   "C-441/01": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean"
    ],
    "C-482/01": [
     "EuLawLean/Citizenship/Expulsion.lean"
@@ -1080,6 +1124,9 @@
    ],
    "C-64/05": [
     "EuLawLean/Institutions/AccessToDocuments.lean"
+   ],
+   "C-127/05": [
+    "EuLawLean/Social/OccupationalSafety.lean"
    ],
    "C-168/05": [
     "EuLawLean/Consumer/UnfairTerms.lean"
@@ -1280,6 +1327,9 @@
     "EuLawLean/Procurement/Remedies.lean",
     "EuLawLean/Procurement/RemediesTests.lean"
    ],
+   "C-407/08": [
+    "EuLawLean/Competition/AntitrustProcedure.lean"
+   ],
    "C-429/08": [
     "EuLawLean/Copyright/InfoSoc.lean"
    ],
@@ -1350,11 +1400,15 @@
     "EuLawLean/IP/TradeMark.lean"
    ],
    "C-509/09": [
-    "EuLawLean/CivilJustice/Jurisdiction.lean"
+    "EuLawLean/CivilJustice/Jurisdiction.lean",
+    "EuLawLean/Digital/ECommerce.lean"
    ],
    "C-70/10": [
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
+   ],
+   "C-109/10": [
+    "EuLawLean/Competition/AntitrustProcedure.lean"
    ],
    "C-122/10": [
     "EuLawLean/Consumer/UnfairCommercialPractices.lean",
@@ -1379,7 +1433,8 @@
     "EuLawLean/Copyright/InfoSoc.lean"
    ],
    "C-161/10": [
-    "EuLawLean/CivilJustice/Jurisdiction.lean"
+    "EuLawLean/CivilJustice/Jurisdiction.lean",
+    "EuLawLean/Digital/ECommerce.lean"
    ],
    "C-201/10": [
     "EuLawLean/Budget/FinancialInterests.lean",
@@ -1733,6 +1788,8 @@
     "EuLawLean/Regional/CPR2014.lean"
    ],
    "C-458/14": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean",
     "EuLawLean/Procurement/Concessions.lean",
     "EuLawLean/Procurement/ConcessionsTests.lean"
    ],
@@ -1766,6 +1823,8 @@
     "EuLawLean/IP/EnforcementTests.lean"
    ],
    "C-67/15": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean",
     "EuLawLean/Procurement/Concessions.lean"
    ],
    "C-79/15": [
@@ -1829,6 +1888,10 @@
    "C-315/15": [
     "EuLawLean/AirPassenger/Reg261/Extraordinary.lean"
    ],
+   "C-360/15": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
+   ],
    "C-367/15": [
     "EuLawLean/IP/Enforcement.lean"
    ],
@@ -1869,6 +1932,10 @@
    ],
    "C-14/16": [
     "EuLawLean/Tax/DirectTax.lean"
+   ],
+   "C-31/16": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
    ],
    "C-57/16": [
     "EuLawLean/Institutions/AccessToDocuments.lean",
@@ -1994,6 +2061,10 @@
    "C-323/17": [
     "EuLawLean/Environment/Natura2000.lean"
    ],
+   "C-393/17": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
+   ],
    "C-411/17": [
     "EuLawLean/Environment/EIA.lean"
    ],
@@ -2077,6 +2148,10 @@
    ],
    "C-371/18": [
     "EuLawLean/IP/TradeMark.lean"
+   ],
+   "C-390/18": [
+    "EuLawLean/Digital/ECommerce.lean",
+    "EuLawLean/Digital/ECommerceTests.lean"
    ],
    "C-395/18": [
     "EuLawLean/Procurement/Exclusion.lean"
@@ -2253,6 +2328,10 @@
    "C-339/22": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
     "EuLawLean/CivilJustice/Tests.lean"
+   ],
+   "C-376/22": [
+    "EuLawLean/Digital/ECommerce.lean",
+    "EuLawLean/Digital/ECommerceTests.lean"
    ],
    "C-436/22": [
     "EuLawLean/Environment/Species.lean",
@@ -2840,6 +2919,20 @@
     "C-485/18",
     "C-687/26"
    ],
+   "EuLawLean/InternalMarket/ServicesDirective.lean": [
+    "C-31/16",
+    "C-360/15",
+    "C-393/17",
+    "C-458/14",
+    "C-67/15"
+   ],
+   "EuLawLean/InternalMarket/ServicesDirectiveTests.lean": [
+    "C-31/16",
+    "C-360/15",
+    "C-393/17",
+    "C-458/14",
+    "C-67/15"
+   ],
    "EuLawLean/Procurement/Award.lean": [
     "C-285/99",
     "C-286/99",
@@ -2854,6 +2947,13 @@
     "C-41/18",
     "C-66/22"
    ],
+   "EuLawLean/Social/OccupationalSafety.lean": [
+    "C-127/05",
+    "C-303/98",
+    "C-441/01",
+    "C-49/00",
+    "C-5/00"
+   ],
    "EuLawLean/Citizenship/PermanentResidence.lean": [
     "C-162/09",
     "C-325/09",
@@ -2865,6 +2965,12 @@
     "C-48/22",
     "C-605/21",
     "C-637/17"
+   ],
+   "EuLawLean/Digital/ECommerce.lean": [
+    "C-161/10",
+    "C-376/22",
+    "C-390/18",
+    "C-509/09"
    ],
    "EuLawLean/Environment/Natura2000.lean": [
     "C-117/03",
@@ -2895,6 +3001,12 @@
     "98/78",
     "C-161/06",
     "C-345/06"
+   ],
+   "EuLawLean/Social/OccupationalSafetyTests.lean": [
+    "C-303/98",
+    "C-441/01",
+    "C-49/00",
+    "C-5/00"
    ],
    "EuLawLean/Tax/OldIndirect.lean": [
     "C-188/95",
@@ -2993,9 +3105,17 @@
     "C-148/14",
     "C-203/12"
    ],
+   "EuLawLean/Competition/AntitrustProcedure.lean": [
+    "C-109/10",
+    "C-407/08"
+   ],
    "EuLawLean/Copyright/CollectiveManagement.lean": [
     "C-10/22",
     "C-372/19"
+   ],
+   "EuLawLean/Digital/ECommerceTests.lean": [
+    "C-376/22",
+    "C-390/18"
    ],
    "EuLawLean/Digital/EPrivacyTests.lean": [
     "C-511/18",
@@ -3265,6 +3385,11 @@
     "EuLawLean/IP/TradeMark.lean",
     "EuLawLean/IP/TradeMarkTests.lean"
    ],
+   "C-303/98": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean",
+    "EuLawLean/Social/WorkingTime.lean"
+   ],
    "C-376/98": [
     "EuLawLean/CrossRef/Basic.lean",
     "EuLawLean/CrossRef/Report/Digital.lean"
@@ -3273,6 +3398,14 @@
     "EuLawLean/IP/TradeMark.lean",
     "EuLawLean/IP/TradeMarkTests.lean"
    ],
+   "C-5/00": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean"
+   ],
+   "C-49/00": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean"
+   ],
    "C-292/00": [
     "EuLawLean/IP/TradeMark.lean",
     "EuLawLean/IP/TradeMarkTests.lean"
@@ -3280,6 +3413,10 @@
    "C-40/01": [
     "EuLawLean/IP/TradeMark.lean",
     "EuLawLean/IP/TradeMarkTests.lean"
+   ],
+   "C-441/01": [
+    "EuLawLean/Social/OccupationalSafety.lean",
+    "EuLawLean/Social/OccupationalSafetyTests.lean"
    ],
    "C-116/02": [
     "EuLawLean/CivilJustice/LisPendens.lean",
@@ -3401,6 +3538,10 @@
     "EuLawLean/Social/EqualTreatment.lean",
     "EuLawLean/Social/EqualTreatmentTests.lean"
    ],
+   "C-509/09": [
+    "EuLawLean/CivilJustice/Jurisdiction.lean",
+    "EuLawLean/Digital/ECommerce.lean"
+   ],
    "C-70/10": [
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
@@ -3417,6 +3558,10 @@
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean",
     "EuLawLean/Copyright/TermAndRights.lean"
+   ],
+   "C-161/10": [
+    "EuLawLean/CivilJustice/Jurisdiction.lean",
+    "EuLawLean/Digital/ECommerce.lean"
    ],
    "C-201/10": [
     "EuLawLean/Budget/FinancialInterests.lean",
@@ -3539,6 +3684,8 @@
     "EuLawLean/CivilJustice/RomeIITests.lean"
    ],
    "C-458/14": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean",
     "EuLawLean/Procurement/Concessions.lean",
     "EuLawLean/Procurement/ConcessionsTests.lean"
    ],
@@ -3549,6 +3696,11 @@
    "C-57/15": [
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
+   ],
+   "C-67/15": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean",
+    "EuLawLean/Procurement/Concessions.lean"
    ],
    "C-117/15": [
     "EuLawLean/Copyright/InfoSoc.lean",
@@ -3565,6 +3717,10 @@
    "C-256/15": [
     "EuLawLean/Company/LatePayment.lean",
     "EuLawLean/Company/LatePaymentTests.lean"
+   ],
+   "C-360/15": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
    ],
    "C-436/15": [
     "EuLawLean/Budget/FinancialInterests.lean",
@@ -3585,6 +3741,10 @@
    "C-610/15": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-31/16": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
    ],
    "C-57/16": [
     "EuLawLean/Institutions/AccessToDocuments.lean",
@@ -3638,6 +3798,10 @@
     "EuLawLean/Company/LatePayment.lean",
     "EuLawLean/Company/LatePaymentTests.lean"
    ],
+   "C-393/17": [
+    "EuLawLean/InternalMarket/ServicesDirective.lean",
+    "EuLawLean/InternalMarket/ServicesDirectiveTests.lean"
+   ],
    "C-476/17": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
@@ -3673,6 +3837,10 @@
    "C-172/18": [
     "EuLawLean/IP/TradeMark.lean",
     "EuLawLean/IP/TradeMarkTests.lean"
+   ],
+   "C-390/18": [
+    "EuLawLean/Digital/ECommerce.lean",
+    "EuLawLean/Digital/ECommerceTests.lean"
    ],
    "C-511/18": [
     "EuLawLean/Digital/EPrivacy.lean",
@@ -3729,6 +3897,10 @@
    "C-339/22": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
     "EuLawLean/CivilJustice/Tests.lean"
+   ],
+   "C-376/22": [
+    "EuLawLean/Digital/ECommerce.lean",
+    "EuLawLean/Digital/ECommerceTests.lean"
    ],
    "C-436/22": [
     "EuLawLean/Environment/Species.lean",

@@ -2,21 +2,21 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 7 formalised, 6 partial (a few articles), 82 to do (formalised in Lean: 13.7 %). Articles: 134 of 1,591 covered (8.4 %), 58 partly, in the 13 of 13 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 7 formalised, 7 partial (a few articles), 81 to do (formalised in Lean: 14.7 %). Articles: 158 of 1,637 covered (9.7 %), 70 partly, in the 14 of 14 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
 
 ## 06.10 Principles and conditions
 
-5 acts, 5 to do.
+5 acts, 4 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31963L0474](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31963L0474) | Dir 63/474 | C | liberalising transfers in respect of invisible transactions not connected with the movement of goods,... | 06 | 0/1 |  | to do |
 | [31997L0009](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997L0009) | Dir 97/9 | EP+C | on investor-compensation schemes | 06, 10 | 20/10 |  | to do |
 | [32001R2157](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R2157) | Reg 2157/2001 | C | on the Statute for a European company (SE) | 06, 10, 13, 17 | 9/13 |  | to do |
-| [32006L0123](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0123) | Dir 2006/123 | EP+C | on services in the internal market | 06, 13 | 52/262 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/51)) |
+| [32006L0123](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0123) | Dir 2006/123 | EP+C | on services in the internal market | 06, 13 | 52/262 | 24/46, 12 partly | partial: Services Directive (never amended): scope with the twelve Art. 2(2) exclusions and their internal conditions, taxation, the concept of service incl. retail trade (C-360/15), precedence of sector acts Art. 3(1), criminal law Art. 1(5) (C-393/17), overriding reasons Art. 4(8); documents Art. 5(3), points of single contact and electronic procedures Arts. 6 to 8; authorisation schemes Art. 9, criteria and decisions Art. 10, duration Art. 11, scarce authorisations Art. 12 (C-458/14), procedures Art. 13 with the period under Reg 1182/71, single extension and tacit authorisation; prohibited requirements Art. 14 and requirements to be evaluated Art. 15 with Art. 15(4), (6), (7); freedom to provide services Art. 16 with its four reasons and both readings of Art. 16(2), derogations Art. 17, case-by-case derogations Arts. 18 and 35 with the fifteen working days, recipients Arts. 19 and 20; information duties Art. 22, insurance Art. 23, commercial communications Art. 24, multidisciplinary activities Art. 25, disputes Art. 27; supervision, alerts and good repute (Arts. 28 to 33, in part); dates Arts. 15(6), 16(4), 39, 41, 44, 45. Proved: an Art. 14 requirement is never compliant, an Art. 15 requirement is compliant iff its three conditions hold, a limited duration iff an Art. 11(1) ground, automatic renewal of scarce authorisations never compliant, Art. 17 matters escape Art. 16, Art. 16 reasons are overriding reasons but consumer protection only justifies Art. 15 (counterexample), the strict reading of Art. 16(2) is stricter, extensions never shorten the Art. 13 period, no tacit authorisation before the deadline, the Art. 35 wait is at least 16 days, with non-vacuity witnesses. Not modelled: most of administrative cooperation (Chapter VI, covered only in part), the convergence programme (Chapter VII: Arts. 37 to 43) and Arts. 21, 26 and 34 |
 | [32016R1191](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1191) | Reg 2016/1191 | EP+C | on promoting the free movement of citizens by simplifying the requirements for presenting certain public... | 06, 19 | 2/4 |  | to do |
 
 ## 06.20 Sectoral application
