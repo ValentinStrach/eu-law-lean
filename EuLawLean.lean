@@ -160,6 +160,8 @@ import EuLawLean.Environment.Waste
 import EuLawLean.Environment.WasteTests
 import EuLawLean.Environment.WaterFramework
 import EuLawLean.Environment.WaterFrameworkTests
+import EuLawLean.Environment.WildlifeTrade
+import EuLawLean.Environment.WildlifeTradeTests
 import EuLawLean.Finance.AIFMD
 import EuLawLean.Finance.AIFMDTests
 import EuLawLean.Institutions.AccessToDocuments
