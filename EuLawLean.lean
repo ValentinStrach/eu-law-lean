@@ -577,6 +577,8 @@ import EuLawLean.Environment.IndustrialEmissions
 import EuLawLean.Environment.IndustrialEmissionsTests
 import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
+import EuLawLean.Transport.CoachBus
+import EuLawLean.Transport.CoachBusTests
 import EuLawLean.Transport.DrivingLicences
 import EuLawLean.Transport.DrivingLicencesTests
 import EuLawLean.Transport.MaritimeCabotage
