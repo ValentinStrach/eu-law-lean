@@ -152,9 +152,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**405 distinct cases** (396 Court of Justice, 9 General Court) are cited in 100 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**407 distinct cases** (398 Court of Justice, 9 General Court) are cited in 102 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (90):
+Cases cited in more than one file (92):
 
 | Case | Files |
 |---|---|
@@ -171,6 +171,7 @@ Cases cited in more than one file (90):
 | C-351/04 | `Trade/Dumping.lean`, `Trade/Tests.lean` |
 | C-306/05 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-411/05 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
+| C-460/06 | `Social/PregnantWorkers.lean`, `Social/PregnantWorkersTests.lean` |
 | C-463/06 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
 | C-48/07 | `Tax/DirectTax.lean`, `Tax/DirectTaxTests.lean` |
 | C-139/07 | `Institutions/AccessToDocuments.lean`, `Institutions/AccessToDocumentsTests.lean` |
@@ -211,6 +212,7 @@ Cases cited in more than one file (90):
 | C-527/15 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-610/15 | `Copyright/InfoSoc.lean`, `Copyright/InfoSocTests.lean` |
 | C-57/16 | `Institutions/AccessToDocuments.lean`, `Institutions/AccessToDocumentsTests.lean` |
+| C-103/16 | `Social/PregnantWorkers.lean`, `Social/PregnantWorkersTests.lean` |
 | C-115/16 | `Tax/DirectTax.lean`, `Tax/DirectTaxTests.lean` |
 | C-116/16 | `Tax/DirectTax.lean`, `Tax/DirectTaxTests.lean` |
 | C-194/16 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
@@ -249,7 +251,7 @@ Cases cited in more than one file (90):
 | C-713/23 | `Citizenship/FamilyMembers.lean`, `Citizenship/Tests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
 
-<details><summary>Cases per file (100 files)</summary>
+<details><summary>Cases per file (102 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -317,6 +319,8 @@ Cases cited in more than one file (90):
 | `Procurement/Value.lean` | 2 |
 | `Sanctions/Levant.lean` | 2 |
 | `Sanctions/RussiaRegimes.lean` | 2 |
+| `Social/PregnantWorkers.lean` | 2 |
+| `Social/PregnantWorkersTests.lean` | 2 |
 | `Tax/DAC/DAC6.lean` | 2 |
 | `AirPassenger/Reg2026_2202/Comparison.lean` | 1 |
 | `AirPassenger/Reg2026_2202/Downgrading.lean` | 1 |
