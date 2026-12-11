@@ -110,6 +110,8 @@ import EuLawLean.Social.RoadTransportWorkingTime
 import EuLawLean.Social.RoadTransportWorkingTimeTests
 import EuLawLean.Environment.Natura2000
 import EuLawLean.Environment.Species
+import EuLawLean.Environment.StrategicAssessment
+import EuLawLean.Environment.StrategicAssessmentTests
 import EuLawLean.Environment.Birds
 import EuLawLean.Environment.Tests
 import EuLawLean.Environment.UrbanWasteWater
