@@ -807,6 +807,8 @@ import EuLawLean.Tax.ATAD
 import EuLawLean.Tax.ATADTests
 import EuLawLean.Finance.AMLD
 import EuLawLean.Finance.AMLDTests
+import EuLawLean.Finance.AMLR
+import EuLawLean.Finance.AMLRTests
 import EuLawLean.Finance.Benchmarks
 import EuLawLean.Finance.BenchmarksTests
 import EuLawLean.Finance.Conglomerates
