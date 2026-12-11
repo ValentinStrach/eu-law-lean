@@ -136,6 +136,8 @@ import EuLawLean.InternalMarket.Accreditation
 import EuLawLean.InternalMarket.AccreditationTests
 import EuLawLean.InternalMarket.Fertilisers
 import EuLawLean.InternalMarket.FertilisersTests
+import EuLawLean.InternalMarket.IMI
+import EuLawLean.InternalMarket.IMITests
 import EuLawLean.InternalMarket.LawyersEstablishment
 import EuLawLean.InternalMarket.LawyersEstablishmentTests
 import EuLawLean.InternalMarket.LawyersServices
