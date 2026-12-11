@@ -23,7 +23,10 @@
       "16"
     ],
     "covered": [
-      "8"
+      "8",
+      "9a",
+      "10",
+      "10a"
     ],
     "partly": [
       "1",
@@ -37,6 +40,6 @@
       "9",
       "11"
     ],
-    "note": "The nuclear model covers consideration of assessment information and consultation results under Art. 8. Classification, exemptions, other procedural safeguards and review are partial."
+    "note": "Annex headings and quantitative thresholds, procedures and safeguards. National classifications and the effect of Directive 2003/4/EC are inputs; the historical procedure remains outside the model."
   }
 }

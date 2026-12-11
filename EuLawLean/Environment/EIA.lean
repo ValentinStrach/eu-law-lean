@@ -1,7 +1,7 @@
 import EuLawLean.Time.Calendar
 
 /-!
-# Directive 2011/92/EU: environmental impact assessment, nuclear project categories
+# Directive 2011/92/EU: environmental impact assessment
 
 Source: <https://eur-lex.europa.eu/eli/dir/2011/92/oj>, consolidated text
 02011L0092-20140515 (<https://eur-lex.europa.eu/eli/dir/2011/92/2014-05-15/eng>).
@@ -9,12 +9,11 @@ The version selectors implement Directive 2014/52/EU, Art. 3
 (<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The procedural rules below use the amended text.
 The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside this model.
 
-Scope: nuclear entries in Annex I(2)(b), (3) and Annex II(2)(d), (3)(a), (3)(g), (11)(f), plus changes and
-pilot projects under Annexes I(24) and II(13) in this scope. General procedural rules are shared by
-projects on the routes identified here. Other sectors, full national transposition, the substance of
-environmental findings and the historical procedure are outside the coverage. Arts. 9a, 10, 10a and
-12 to 16 are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at the level
-of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
+Scope: Annex I and II headings, including changes and pilot projects. The general classifier
+uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
+Full national transposition, substantive environmental findings, the historical procedure and
+Arts. 12 to 16 are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
+the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
 inseparably linked works, and may match several categories.
@@ -197,28 +196,32 @@ inductive AnnexRoute where
   | annexI | annexII | noModelledHeading | unresolved
   deriving DecidableEq, Repr
 
+/-- Art. 4(1)-(2), Annex II(13)(b): precedence of Annex I and the pilot exception. -/
+private def annexRouteOf (annexI pilot annexII : Finding) : AnnexRoute :=
+  match annexI with
+  | .yes =>
+    match pilot with
+    | .yes => .annexII
+    | .no => .annexI
+    | .unknown => .unresolved
+  | .unknown => .unresolved
+  | .no =>
+    match annexII with
+    | .yes => .annexII
+    | .no => .noModelledHeading
+    | .unknown => .unresolved
+
 /-- Annex II(2)(d), (3)(a), (3)(g), (11)(f) and (13): determine the nuclear route with Annex I
     precedence, subject to the pilot provision of Annex II(13)(b).
     The drilling input concerns actual storage drilling, excluding soil stability investigations.
     Where the project could also fall under an unmodelled Annex I heading, this result is
     limited to the headings checked here. -/
 def NuclearFacts.annexRoute (p : NuclearFacts) : AnnexRoute :=
-  match p.annexI with
-  | .yes =>
-    match p.pilot.qualifies with
-    | .yes => .annexII
-    | .no => .annexI
-    | .unknown => .unresolved
-  | .unknown => .unresolved
-  | .no =>
-    let annexII := p.deepDrillingForNuclearWasteStorage.or
-      (p.industrialElectricitySteamOrHotWater.or
-        (p.radioactiveWasteFacilityUnderAnnexII3g.or
-          (p.testBenchForNuclearReactors.or (p.change.annexII13a .no))))
-    match annexII with
-    | .yes => .annexII
-    | .no => .noModelledHeading
-    | .unknown => .unresolved
+  let annexII := p.deepDrillingForNuclearWasteStorage.or
+    (p.industrialElectricitySteamOrHotWater.or
+      (p.radioactiveWasteFacilityUnderAnnexII3g.or
+        (p.testBenchForNuclearReactors.or (p.change.annexII13a .no))))
+  annexRouteOf p.annexI p.pilot.qualifies annexII
 
 /-- Annex I(2)(b), footnote: permanent removal of all fuel cannot alone end reactor status
     when contaminated elements remain on site. -/
@@ -791,5 +794,413 @@ theorem originalScreeningCanLeadToAmendedAssessment (event : ProceduralEvent)
   constructor
   · simp [screeningVersion, h, versionFromPriorEvent]
   · decide
+
+
+/-! ## Remaining Annex I and Annex II headings -/
+
+/-- Annex I(6)(a)-(f): eligible production in a functionally linked integrated
+    industrial installation using chemical conversion. -/
+inductive IntegratedChemicalProduct where
+  | basicOrganicChemicals | basicInorganicChemicals | phosphorusNitrogenOrPotassiumFertilisers
+  | basicPlantHealthProductsOrBiocides | basicPharmaceuticals | explosives
+
+/-- Art. 4(1), Annex I: typed non-nuclear headings. Construct a candidate after establishing
+    the qualitative conditions stated in its heading, including the applicable statutory definitions.
+    Unknown qualitative conditions belong in the associated finding. A missing measurement is
+    unresolved. Quantities are exact and use the units in the constructor documentation.
+    Annex I(2)(b) and (3) use the nuclear facts above; point (24) reuses the change facts. -/
+inductive NonNuclearAnnexI where
+  /-- Annex I(1): Crude-oil refinery, excluding lubricant-only manufacture. -/
+  | oilRefinery
+  /-- Annex I(1): Gasification or liquefaction of coal or bituminous shale, tonnes per day. -/
+  | coalGasification (tonnesPerDay : Option Rat)
+  /-- Annex I(2(a)): Thermal power station or other combustion installation, megawatts of heat output. -/
+  | thermalGeneration (megawattsThermal : Option Rat)
+  /-- Annex I(4(a)): Integrated initial smelting of cast iron or steel. -/
+  | initialIronOrSteel
+  /-- Annex I(4(b)): Production of non-ferrous crude metals by metallurgical, chemical or electrolytic processes. -/
+  | nonFerrousCrudeMetal
+  /-- Annex I(5): Asbestos-cement products, annual tonnes of finished products. -/
+  | asbestosCement (tonnesPerYear : Option Rat)
+  /-- Annex I(5): Friction material, annual tonnes of finished products. -/
+  | asbestosFriction (tonnesPerYear : Option Rat)
+  /-- Annex I(5): Other asbestos uses, annual tonnes of asbestos used. -/
+  | otherAsbestos (tonnesPerYear : Option Rat)
+  /-- Annex I(6)(a)-(f): Integrated industrial chemical manufacture within one of the six listed product groups. -/
+  | integratedChemicals (product : IntegratedChemicalProduct)
+  /-- Annex I(7(a)): Construction of lines for long-distance railway traffic. -/
+  | longDistanceRail
+  /-- Annex I(7(a)): Construction of an airport, basic runway length in metres. -/
+  | airport (runwayMetres : Option Rat)
+  /-- Annex I(7(b)): Construction of a motorway or express road as defined by the Annex. -/
+  | motorwayOrExpressRoad
+  /-- Annex I(7(c)): New road with at least four lanes or widening or realignment from at most two to at least four. -/
+  | fourLaneRoad (continuousKilometres : Option Rat)
+  /-- Annex I(8(a)): Inland waterways or ports allowing passage of vessels of the stated tonnage. -/
+  | inlandWaterwayOrPort (vesselTonnes : Option Rat)
+  /-- Annex I(8(b)): Trading ports or land-connected loading or unloading piers outside ports, excluding ferry piers. -/
+  | tradingPortOrPier (vesselTonnes : Option Rat)
+  /-- Annex I(9): Hazardous waste incineration, D9 chemical treatment or landfill under Directive 2008/98/EC. -/
+  | hazardousWasteDisposal
+  /-- Annex I(10): Non-hazardous waste incineration or D9 treatment, tonnes per day. -/
+  | otherWasteTreatment (tonnesPerDay : Option Rat)
+  /-- Annex I(11): Groundwater abstraction or artificial recharge, annual cubic metres. -/
+  | groundwater (cubicMetresPerYear : Option Rat)
+  /-- Annex I(12(a)): Interbasin transfer to prevent shortages, annual cubic metres, excluding piped drinking water. -/
+  | waterTransferForShortage (cubicMetresPerYear : Option Rat)
+  /-- Annex I(12(b)): Other interbasin transfers, excluding piped drinking water. -/
+  | otherWaterTransfer (averageFlow transferredPerYear : Option Rat)
+  /-- Annex I(13): Waste-water treatment, population equivalent under the cited Directive. -/
+  | wasteWater (populationEquivalent : Option Rat)
+  /-- Annex I(14): Commercial petroleum extraction, tonnes per day. -/
+  | petroleumExtraction (tonnesPerDay : Option Rat)
+  /-- Annex I(14): Commercial gas extraction, cubic metres per day. -/
+  | naturalGasExtraction (cubicMetresPerDay : Option Rat)
+  /-- Annex I(15): Permanent storage or retention, new or additional cubic metres. -/
+  | waterRetention (cubicMetres : Option Rat)
+  /-- Annex I(16)(a)-(b): Gas, oil, chemicals or CO2 for geological storage, with associated booster stations where applicable. -/
+  | pipeline (diameterMillimetres lengthKilometres : Option Rat)
+  /-- Annex I(17(a)): Intensive rearing of broilers, places. -/
+  | broilers (places : Option Rat)
+  /-- Annex I(17(a)): Intensive rearing of hens, places. -/
+  | hens (places : Option Rat)
+  /-- Annex I(17(b)): Intensive rearing of production pigs over 30 kg, places. -/
+  | productionPigs (places : Option Rat)
+  /-- Annex I(17(c)): Intensive rearing of sows, places. -/
+  | sows (places : Option Rat)
+  /-- Annex I(18(a)): Industrial pulp from timber or similar fibrous materials. -/
+  | pulp
+  /-- Annex I(18(b)): Industrial paper and board, tonnes per day. -/
+  | paperAndBoard (tonnesPerDay : Option Rat)
+  /-- Annex I(19): Quarry or open-cast mine, site hectares. -/
+  | quarryOrOpenCastMine (hectares : Option Rat)
+  /-- Annex I(19): Peat extraction, site hectares. -/
+  | peatExtraction (hectares : Option Rat)
+  /-- Annex I(20): Construction of overhead power lines, kV and km. -/
+  | overheadPowerLine (kilovolts lengthKilometres : Option Rat)
+  /-- Annex I(21): Petroleum, petrochemical or chemical product storage, tonnes of capacity. -/
+  | productStorage (capacityTonnes : Option Rat)
+  /-- Annex I(22): CO2 storage site pursuant to Directive 2009/31/EC. -/
+  | geologicalCO2Storage
+  /-- Annex I(23): Capture for geological storage pursuant to Directive 2009/31/EC. -/
+  | carbonCapture (sourceInAnnexI : Finding) (captureTonnesPerYear : Option Rat)
+
+/-- Check an exact measured threshold. Absence of the measurement leaves it unresolved. -/
+private def bounded (limit : Rat) (value : Option Rat) (inclusive : Bool) : Finding :=
+  checkFact value (fun x => if inclusive then decide (limit ≤ x) else decide (limit < x))
+
+/-- Art. 4(1), Annex I(1)-(23): thresholds for the qualifying project heading.
+    The second water-transfer test uses a strict 5 percent share without rounding. -/
+def NonNuclearAnnexI.threshold : NonNuclearAnnexI → Finding
+  | .oilRefinery => .yes
+  | .coalGasification tonnesPerDay => bounded 500 tonnesPerDay true
+  | .thermalGeneration megawattsThermal => bounded 300 megawattsThermal true
+  | .initialIronOrSteel => .yes
+  | .nonFerrousCrudeMetal => .yes
+  | .asbestosCement tonnesPerYear => bounded 20000 tonnesPerYear false
+  | .asbestosFriction tonnesPerYear => bounded 50 tonnesPerYear false
+  | .otherAsbestos tonnesPerYear => bounded 200 tonnesPerYear false
+  | .integratedChemicals _ => .yes
+  | .longDistanceRail => .yes
+  | .airport runwayMetres => bounded 2100 runwayMetres true
+  | .motorwayOrExpressRoad => .yes
+  | .fourLaneRoad continuousKilometres => bounded 10 continuousKilometres true
+  | .inlandWaterwayOrPort vesselTonnes => bounded 1350 vesselTonnes false
+  | .tradingPortOrPier vesselTonnes => bounded 1350 vesselTonnes false
+  | .hazardousWasteDisposal => .yes
+  | .otherWasteTreatment tonnesPerDay => bounded 100 tonnesPerDay false
+  | .groundwater cubicMetresPerYear => bounded 10000000 cubicMetresPerYear true
+  | .waterTransferForShortage cubicMetresPerYear => bounded 100000000 cubicMetresPerYear false
+  | .otherWaterTransfer averageFlow transferredPerYear => (bounded 2000000000 averageFlow false).and (match averageFlow, transferredPerYear with
+      | some flow, some transfer => checkFact (some transfer) (fun t => decide (flow < 20 * t))
+      | _, _ => .unknown)
+  | .wasteWater populationEquivalent => bounded 150000 populationEquivalent false
+  | .petroleumExtraction tonnesPerDay => bounded 500 tonnesPerDay false
+  | .naturalGasExtraction cubicMetresPerDay => bounded 500000 cubicMetresPerDay false
+  | .waterRetention cubicMetres => bounded 10000000 cubicMetres false
+  | .pipeline diameterMillimetres lengthKilometres => (bounded 800 diameterMillimetres false).and (bounded 40 lengthKilometres false)
+  | .broilers places => bounded 85000 places false
+  | .hens places => bounded 60000 places false
+  | .productionPigs places => bounded 3000 places false
+  | .sows places => bounded 900 places false
+  | .pulp => .yes
+  | .paperAndBoard tonnesPerDay => bounded 200 tonnesPerDay false
+  | .quarryOrOpenCastMine hectares => bounded 25 hectares false
+  | .peatExtraction hectares => bounded 150 hectares false
+  | .overheadPowerLine kilovolts lengthKilometres => (bounded 220 kilovolts true).and (bounded 15 lengthKilometres false)
+  | .productStorage capacityTonnes => bounded 200000 capacityTonnes true
+  | .geologicalCO2Storage => .yes
+  | .carbonCapture sourceInAnnexI captureTonnesPerYear => sourceInAnnexI.or (bounded 1500000 captureTonnesPerYear true)
+
+/-- Art. 4(2), Annex II(1)-(12): one constructor for each lettered heading (or sole
+    heading). Findings are legal classifications and include the qualifiers within each
+    numbered heading. In particular the deep drilling heading excludes soil stability
+    investigation and coastal works exclude maintenance and reconstruction. Annex II(13)
+    uses the change and pilot provisions above. A finding here does not replace screening. -/
+inductive AnnexIIHeading where
+  /-- Annex II(1(a)): rural land restructuring. -/
+  | ruralLandRestructuring
+  /-- Annex II(1(b)): uncultivated land for intensive agriculture. -/
+  | uncultivatedLandForIntensiveAgriculture
+  /-- Annex II(1(c)): agricultural water management. -/
+  | agriculturalWaterManagement
+  /-- Annex II(1(d)): afforestation or land use deforestation. -/
+  | afforestationOrLandUseDeforestation
+  /-- Annex II(1(e)): intensive livestock. -/
+  | intensiveLivestock
+  /-- Annex II(1(f)): intensive fish farming. -/
+  | intensiveFishFarming
+  /-- Annex II(1(g)): sea reclamation. -/
+  | seaReclamation
+  /-- Annex II(2(a)): quarries open cast mines and peat. -/
+  | quarriesOpenCastMinesAndPeat
+  /-- Annex II(2(b)): underground mining. -/
+  | undergroundMining
+  /-- Annex II(2(c)): marine or fluvial dredging. -/
+  | marineOrFluvialDredging
+  /-- Annex II(2(d)): Deep drilling, including geothermal, nuclear waste storage and water supply; soil stability investigations excluded. -/
+  | deepDrilling
+  /-- Annex II(2(e)): Industrial surface extraction of coal, petroleum, natural gas, ores and bituminous shale. -/
+  | surfaceIndustrialExtraction
+  /-- Annex II(3(a)): electricity steam and hot water. -/
+  | electricitySteamAndHotWater
+  /-- Annex II(3(b)): gas steam hot water transport and overhead transmission. -/
+  | gasSteamHotWaterTransportAndOverheadTransmission
+  /-- Annex II(3(c)): surface natural gas storage. -/
+  | surfaceNaturalGasStorage
+  /-- Annex II(3(d)): underground combustible gas storage. -/
+  | undergroundCombustibleGasStorage
+  /-- Annex II(3(e)): surface fossil fuel storage. -/
+  | surfaceFossilFuelStorage
+  /-- Annex II(3(f)): industrial briquetting. -/
+  | industrialBriquetting
+  /-- Annex II(3(g)): radioactive waste processing and storage. -/
+  | radioactiveWasteProcessingAndStorage
+  /-- Annex II(3(h)): hydroelectric energy. -/
+  | hydroelectricEnergy
+  /-- Annex II(3(i)): wind farms. -/
+  | windFarms
+  /-- Annex II(3(j)): CO2 capture for geological storage under Directive 2009/31/EC, from installations outside Annex I. -/
+  | carbonCapture
+  /-- Annex II(4(a)): pig iron and steel. -/
+  | pigIronAndSteel
+  /-- Annex II(4(b)): Hot-rolling mills, hammer smithies and application of protective fused metal coats. -/
+  | ferrousMetalProcessing
+  /-- Annex II(4(c)): ferrous foundries. -/
+  | ferrousFoundries
+  /-- Annex II(4(d)): Smelting or alloying non-ferrous metals, excluding precious metals, including recovered products. -/
+  | nonFerrousMetalSmelting
+  /-- Annex II(4(e)): metal and plastic surface treatment. -/
+  | metalAndPlasticSurfaceTreatment
+  /-- Annex II(4(f)): motor vehicle and engine manufacture. -/
+  | motorVehicleAndEngineManufacture
+  /-- Annex II(4(g)): shipyards. -/
+  | shipyards
+  /-- Annex II(4(h)): aircraft construction and repair. -/
+  | aircraftConstructionAndRepair
+  /-- Annex II(4(i)): railway equipment. -/
+  | railwayEquipment
+  /-- Annex II(4(j)): explosive swaging. -/
+  | explosiveSwaging
+  /-- Annex II(4(k)): Roasting and sintering of metallic ores. -/
+  | metalOreRoastingAndSintering
+  /-- Annex II(5(a)): coke ovens. -/
+  | cokeOvens
+  /-- Annex II(5(b)): cement. -/
+  | cement
+  /-- Annex II(5(c)): asbestos. -/
+  | asbestos
+  /-- Annex II(5(d)): glass. -/
+  | glass
+  /-- Annex II(5(e)): mineral smelting and fibres. -/
+  | mineralSmeltingAndFibres
+  /-- Annex II(5(f)): ceramic firing. -/
+  | ceramicFiring
+  /-- Annex II(6(a)): intermediate and chemical products. -/
+  | intermediateAndChemicalProducts
+  /-- Annex II(6(b)): Production of pesticides, pharmaceuticals, paint and varnishes, elastomers or peroxides. -/
+  | pesticidesPharmaceuticalsPaintsAndOtherListedProducts
+  /-- Annex II(6(c)): petroleum petrochemical and chemical storage. -/
+  | petroleumPetrochemicalAndChemicalStorage
+  /-- Annex II(7(a)): vegetable and animal oils. -/
+  | vegetableAndAnimalOils
+  /-- Annex II(7(b)): packing and canning. -/
+  | packingAndCanning
+  /-- Annex II(7(c)): dairy. -/
+  | dairy
+  /-- Annex II(7(d)): brewing and malting. -/
+  | brewingAndMalting
+  /-- Annex II(7(e)): confectionery and syrup. -/
+  | confectioneryAndSyrup
+  /-- Annex II(7(f)): slaughterhouses. -/
+  | slaughterhouses
+  /-- Annex II(7(g)): industrial starch. -/
+  | industrialStarch
+  /-- Annex II(7(h)): fish meal and oil. -/
+  | fishMealAndOil
+  /-- Annex II(7(i)): sugar. -/
+  | sugar
+  /-- Annex II(8(a)): paper and board. -/
+  | paperAndBoard
+  /-- Annex II(8(b)): fibre and textile pretreatment or dyeing. -/
+  | fibreAndTextilePretreatmentOrDyeing
+  /-- Annex II(8(c)): hide and skin tanning. -/
+  | hideAndSkinTanning
+  /-- Annex II(8(d)): cellulose. -/
+  | cellulose
+  /-- Annex II(9): elastomer based products. -/
+  | elastomerBasedProducts
+  /-- Annex II(10(a)): industrial estates. -/
+  | industrialEstates
+  /-- Annex II(10(b)): Urban development, including shopping centres and car parks. -/
+  | urbanDevelopment
+  /-- Annex II(10(c)): rail and intermodal facilities. -/
+  | railAndIntermodalFacilities
+  /-- Annex II(10(d)): airfields. -/
+  | airfields
+  /-- Annex II(10(e)): roads harbours and ports. -/
+  | roadsHarboursAndPorts
+  /-- Annex II(10(f)): inland waterways canalisation and flood relief. -/
+  | inlandWaterwaysCanalisationAndFloodRelief
+  /-- Annex II(10(g)): dams and long term water storage. -/
+  | damsAndLongTermWaterStorage
+  /-- Annex II(10(h)): Tramways, elevated or underground railways, suspended lines or similar systems used mainly or solely for passengers. -/
+  | passengerTrackSystems
+  /-- Annex II(10(i)): oil gas and carbon dioxide pipelines. -/
+  | oilGasAndCarbonDioxidePipelines
+  /-- Annex II(10(j)): long distance aqueducts. -/
+  | longDistanceAqueducts
+  /-- Annex II(10(k)): Coastal erosion works or maritime works able to alter the coast, excluding maintenance and reconstruction. -/
+  | coastalAndMaritimeWorks
+  /-- Annex II(10(l)): groundwater. -/
+  | groundwater
+  /-- Annex II(10(m)): interbasin water transfer. -/
+  | interbasinWaterTransfer
+  /-- Annex II(11(a)): motor racing and testing. -/
+  | motorRacingAndTesting
+  /-- Annex II(11(b)): waste disposal. -/
+  | wasteDisposal
+  /-- Annex II(11(c)): waste water treatment. -/
+  | wasteWaterTreatment
+  /-- Annex II(11(d)): sludge deposits. -/
+  | sludgeDeposits
+  /-- Annex II(11(e)): scrap iron storage. -/
+  | scrapIronStorage
+  /-- Annex II(11(f)): engine turbine or reactor test benches. -/
+  | engineTurbineOrReactorTestBenches
+  /-- Annex II(11(g)): artificial mineral fibres. -/
+  | artificialMineralFibres
+  /-- Annex II(11(h)): explosive recovery or destruction. -/
+  | explosiveRecoveryOrDestruction
+  /-- Annex II(11(i)): knackers yards. -/
+  | knackersYards
+  /-- Annex II(12(a)): Ski runs, lifts, cable cars and associated developments. -/
+  | skiFacilities
+  /-- Annex II(12(b)): marinas. -/
+  | marinas
+  /-- Annex II(12(c)): Holiday villages or hotel complexes outside urban areas and associated developments. -/
+  | holidayVillagesAndHotelComplexes
+  /-- Annex II(12(d)): permanent campsites. -/
+  | permanentCampsites
+  /-- Annex II(12(e)): theme parks. -/
+  | themeParks
+  deriving DecidableEq, Repr
+
+private def collectFindings (complete : Bool) (findings : List Finding) : Finding :=
+  findings.foldr Finding.or (if complete then .no else .unknown)
+
+/-- Art. 4(1)-(2), Annex I(24) and Annex II(13): combined classification.
+    Pair each Annex I candidate with the legal finding on its qualitative conditions.
+    The completeness flags establish whether the records exhaust the possible headings.
+    The Annex II records are for headings (1)-(12); they can include nuclear headings
+    using the corresponding findings from NuclearFacts. NuclearFacts supplies the
+    Annex I nuclear headings plus the general change and pilot inputs. -/
+def projectAnnexRoute (facts : NuclearFacts)
+    (annexICandidates : List (NonNuclearAnnexI × Finding))
+    (annexIICandidates : List (AnnexIIHeading × Finding))
+    (annexIInventoryComplete annexIIInventoryComplete : Bool) : AnnexRoute :=
+  let annexI := facts.annexI.or (collectFindings annexIInventoryComplete
+    (annexICandidates.map fun (heading, qualification) => qualification.and heading.threshold))
+  let annexII := (facts.change.annexII13a .no).or
+    (collectFindings annexIIInventoryComplete (annexIICandidates.map Prod.snd))
+  annexRouteOf annexI facts.pilot.qualifies annexII
+
+/-- Annex I(20): a line of exactly 15 km remains below the length threshold at any voltage. -/
+theorem powerLineAtFifteenKm (voltage : Option Rat) :
+    (NonNuclearAnnexI.overheadPowerLine voltage (some 15)).threshold = .no := by
+  change (bounded 220 voltage true).and .no = .no
+  cases bounded 220 voltage true <;> rfl
+
+/-! ## Objectivity, confidentiality and penalties -/
+
+/-- Art. 9a: findings for the competent authority exercising the Directive's duties. -/
+structure AuthorityObjectivity where
+  performsDutiesObjectively : Finding := .unknown
+  freeOfConflictsOfInterest : Finding := .unknown
+  authorityIsDeveloper : Finding := .unknown
+  conflictingFunctionsAppropriatelySeparated : Finding := .unknown
+
+/-- Art. 9a: the general duties are cumulative. If the authority is also the
+    developer, appropriate separation of conflicting functions is an additional minimum. -/
+def AuthorityObjectivity.safeguardsMet (a : AuthorityObjectivity) : Finding :=
+  a.performsDutiesObjectively.and (a.freeOfConflictsOfInterest.and
+    (a.authorityIsDeveloper.neg.or a.conflictingFunctionsAppropriatelySeparated))
+
+/-- Art. 9a: an authority acting as developer cannot rely on general assurances
+    of objectivity when appropriate functional separation is ruled out. -/
+theorem developerAuthorityWithoutSeparation (a : AuthorityObjectivity)
+    (developer : a.authorityIsDeveloper = .yes)
+    (separation : a.conflictingFunctionsAppropriatelySeparated = .no) :
+    a.safeguardsMet = .no := by
+  cases h₁ : a.performsDutiesObjectively <;> cases h₂ : a.freeOfConflictsOfInterest <;>
+    simp [AuthorityObjectivity.safeguardsMet, developer, separation, Finding.and, Finding.neg,
+      Finding.or, h₁, h₂]
+
+/-- Art. 10: scope of a communication involving information covered by the Directive.
+    Both legs of an Art. 7 exchange are distinguished from ordinary domestic handling. -/
+inductive InformationExchange where
+  | domestic | transmissionUnderArt7 | receiptUnderArt7
+  deriving DecidableEq, Repr
+
+/-- Art. 10: apply established confidentiality or public-interest limitations, including
+    commercial and industrial confidentiality and intellectual property. In Art. 7 exchanges
+    use the limitations of the project State for transmission and receipt. The effect of
+    Directive 2003/4/EC on applying the limitation is an independent legal finding.
+    A negative result means Art. 10 does not require the restriction on the supplied facts. -/
+def informationRestrictionApplies (exchange : InformationExchange)
+    (domesticLimitation projectStateLimitation compatibleWithDirective2003_4 : Finding) :
+    Finding :=
+  let limitation := match exchange with
+    | .domestic => domesticLimitation
+    | .transmissionUnderArt7 | .receiptUnderArt7 => projectStateLimitation
+  limitation.and compatibleWithDirective2003_4
+
+/-- Art. 10: sending and receiving within Art. 7 are subject to the same source
+    of limitations, even if the two States' own rules differ. -/
+theorem transboundaryTransmissionAndReceiptAgree (domestic origin access : Finding) :
+    informationRestrictionApplies .transmissionUnderArt7 domestic origin access =
+    informationRestrictionApplies .receiptUnderArt7 domestic origin access := by
+  rfl
+
+/-- Art. 10a: national penalty rules must apply to infringements of national provisions
+    adopted pursuant to the Directive. The qualities of the penalties are legal findings. -/
+structure PenaltyRules where
+  rulesForTranspositionInfringements : Finding := .unknown
+  effective : Finding := .unknown
+  proportionate : Finding := .unknown
+  dissuasive : Finding := .unknown
+
+/-- Art. 10a: the four requirements apply cumulatively. -/
+def PenaltyRules.safeguardsMet (r : PenaltyRules) : Finding :=
+  r.rulesForTranspositionInfringements.and
+    (r.effective.and (r.proportionate.and r.dissuasive))
+
+/-- Art. 10a: an effective and dissuasive regime fails if disproportionate,
+    even where the Member State has laid down the required rules. -/
+theorem disproportionatePenaltiesFail (r : PenaltyRules)
+    (h : r.proportionate = .no) : r.safeguardsMet = .no := by
+  cases hr : r.rulesForTranspositionInfringements <;> cases he : r.effective <;>
+    simp [PenaltyRules.safeguardsMet, h, hr, he, Finding.and]
+
 
 end EuLaw.Environment.EIA
