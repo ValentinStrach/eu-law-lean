@@ -455,6 +455,8 @@ import EuLawLean.IP.PlantVariety
 import EuLawLean.IP.PlantVarietyTests
 import EuLawLean.Company.Restructuring
 import EuLawLean.Company.RestructuringTests
+import EuLawLean.Company.ShareholderRights
+import EuLawLean.Company.ShareholderRightsTests
 import EuLawLean.Company.TakeoverBids
 import EuLawLean.Company.TakeoverBidsTests
 import EuLawLean.Copyright.InfoSoc
