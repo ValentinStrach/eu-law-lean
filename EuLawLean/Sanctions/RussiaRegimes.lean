@@ -54,7 +54,8 @@ after the consolidated versions above, except for the CFSP renewals below.
 * Territorial regimes (692/2014 and 2022/263): one `TerritorialRegime` record with the import,
   investment, banknote, Annex II goods, services, software, tourism (and, for Crimea, cruise)
   prohibitions, their exceptions and derogations, the humanitarian exemption of Regulation
-  2022/263 (Arts. 4a, 5a), the no-claims clause, damages and forum rules.
+  2022/263 (Arts. 4a, 5a), the no-claims clause, damages and forum rules (692/2014 Arts. 2 to
+  2e and 6 to 6b; 2022/263 Arts. 2 to 7 and 10 to 10b).
 * Regulation 2025/2600: transfer prohibition, reporting calendar, safeguards, review, cessation.
 * Implementing Regulations 2025/968 and 2025/1894: what they change in the lists (`ListAmendment`).
 
@@ -363,7 +364,8 @@ theorem reg1485_report_after_six_weeks (hol : List Date) (l : Date) :
   have := lastDay_le_periodEnd hol l (.weeks 6)
   simp only [Period.lastDay] at this; omega
 
-/-- Funds of an entity owned or controlled by listed persons. None of the three acts defines
+/-- Funds of an entity owned or controlled by listed persons (the freeze of 208/2014 Art. 2(1),
+    2024/1485 Art. 6(1) and 2024/2642 Art. 2(1)). None of the three acts defines
     owning or controlling; assumption: the Council's Best Practices and the Commission's
     guidance apply the same tests as 269/2014 Art. 1(i), (j), so `Ownership.frozen` is reused. -/
 def entityFrozen (N : Ownership.Network) (e : Nat) : Bool := Ownership.frozen N e
@@ -398,8 +400,10 @@ theorem exactly_half_not_barred :
     claimBarred2642 { outsideUnion := true, ownedShareBp := 5000 } = false ∧
     Ownership.ownershipThreshold ≤ 5000 := by decide
 
-/-- Art. 11(2) (and the same paragraph in every regime): the claimant bears the burden of
-    proving that satisfying the claim is not prohibited; an unproven claim fails. -/
+/-- Art. 11(2) (and the same paragraph in every regime: 208/2014 Art. 11(2), 2024/1485
+    Art. 15(2), 692/2014 Art. 6(2), 2022/263 Art. 10(2), 2025/2600 Art. 4(2)): the claimant bears
+    the burden of proving that satisfying the claim is not prohibited; an unproven claim
+    fails. -/
 def claimEnforceable (barred provedNotBarred : Bool) : Bool := provedNotBarred && !barred
 
 theorem unproven_claim_fails (barred : Bool) : claimEnforceable barred false = false := rfl
@@ -964,8 +968,8 @@ def ListAmendment.apply (a : ListAmendment) (before : Nat) : Nat :=
   before + a.added - a.deleted.length
 
 /-- Implementing Regulation 2025/1894 (12 September 2025, OJ L 15.9.2025), with Decision (CFSP)
-    2025/1895 renewing Decision 2014/145/CFSP until 15 March 2026: recital 2 and Annex: the
-    information on 142 persons and 134 entities in Annex I to 269/2014 is updated (counted in
+    2025/1895 renewing Decision 2014/145/CFSP until 15 March 2026: recital 2, Art. 1 and Annex:
+    the information on 142 persons and 134 entities in Annex I to 269/2014 is updated (counted in
     the Annex: persons 11 to 1900, entities 54 to 568), and entries 1276 (deceased) and 1202 are
     deleted. -/
 def reg2025_1894 : ListAmendment :=
@@ -976,8 +980,8 @@ def reg2025_1894 : ListAmendment :=
     22 September 2029, Decision (CFSP) 2026/2161, see `Reg269.applicationEnd`). -/
 def renewal2025_1895 : Date := ⟨2026, 3, 15⟩
 
-/-- Implementing Regulation 2025/968 (20 May 2025, OJ L 21.5.2025): replaces entry 14 of
-    Annex I to 2024/2642 (identifying information and reasons); the date of listing,
+/-- Implementing Regulation 2025/968 (20 May 2025, OJ L 21.5.2025), Art. 1 and Annex: replaces
+    entry 14 of Annex I to 2024/2642 (identifying information and reasons); the date of listing,
     16 December 2024, is unchanged. The entry is still in that form in the consolidated text
     of 16 November 2026 (marked M4). -/
 def reg2025_968 : ListAmendment :=

@@ -184,7 +184,7 @@ inductive Ground where
       Hariri 3(3)); frozen. -/
   | interest
   /-- Support for Syrian students and researchers in the Union through a listed financial
-      entity (Syria 20a). -/
+      entity (Syria Art. 20a). -/
   | education
   /-- Civilian trade through the Commercial Bank of Syria (Syria 21c). -/
   | commercialBank
@@ -743,8 +743,10 @@ structure Amendment where
   personsAmended : Nat := 0
   entitiesAmended : Nat := 0
 
-/-- Implementing Regulations 2024/1517, 2025/408, 2025/1094, 2025/1937 and 2026/1107 (each in
-    force the day after publication). 2025/1094 also emptied Annexes IIa and IIb. -/
+/-- Implementing Regulations 2024/1517, 2025/408, 2025/1094, 2025/1937 and 2026/1107: Art. 1 of
+    each amends Annex II (recorded as counts; Art. 1(2) of 2025/408 inserts Annex IIb, see
+    `centralBankFrozen`), Art. 2 of each sets entry into force on the day after publication
+    (`inForce`). 2025/1094 also emptied Annexes IIa and IIb. -/
 def amendments : List Amendment :=
   [ { act := "2024/1517", inForce := ⟨2024, 5, 29⟩, personsDeleted := 6, personsAmended := 96,
       entitiesAmended := 1 },

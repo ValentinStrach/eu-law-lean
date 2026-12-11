@@ -333,7 +333,7 @@ def coveringOn (d : Date) : List String :=
   (adopted.filter (fun r => decide (r.firstDay ≤ d) && decide (d ≤ r.coverEnd))).map (·.celex)
 
 /-- Day of entry into force of a Council regulation entering into force on the twentieth day
-    following its publication. -/
+    following its publication (2015/1588 Art. 10, 2022/2586 Art. 7). -/
 def twentiethDay (published : Date) : Date := published.addDays 20
 
 /-- 2015/1588 Art. 5 and 2022/2586 Art. 6: the evaluation reports are due every five years; the

@@ -31,6 +31,12 @@ Queries are sequential, split by decade of the CELEX number (the endpoint refuse
 results), with a pause between requests; every response is cached (gzip) under
 tools/coverage/data/sparql, so reruns are offline. Use --refresh to ignore the cache.
 
+Article coverage: for modelled acts with a hand list in tools/coverage/articles/*.json and a
+cached article list in tools/coverage/data/articles/, articles.py summary() gives the articles
+covered out of the articles in force; an act with every article covered is shown as "complete".
+extras.py adds the section "Beyond basic acts" (Commission acts, Treaty and Charter articles,
+CJEU cases, cross-reference checker) at the end of COVERAGE.md.
+
 Outputs: COVERAGE.md and coverage/<chapter>.md at the repository root, and
 tools/coverage/data/acts.tsv (every act in scope, Commission acts included).
 
@@ -53,6 +59,9 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(HERE, "data")
+sys.path.insert(0, HERE)  # python3 -I leaves the script directory out of sys.path
+import articles  # noqa: E402
+import extras  # noqa: E402
 ENDPOINT = "https://publications.europa.eu/webapi/rdf/sparql"
 REFRESH = "--refresh" in sys.argv
 PAUSE = 1.0
@@ -404,8 +413,35 @@ NOTES = {
 }
 
 STATUSES = ["formalised", "partial", "todo"]
-LABEL = {"formalised": "formalised (core provisions)", "partial": "partial (a few articles)",
-         "todo": "to do"}
+LABEL = {"formalised": "formalised", "partial": "partial (a few articles)", "todo": "to do"}
+
+
+def shown_status(a):
+    """Status shown per act: complete (every article covered), core provisions (MODELLED
+    "formalised"), partial, to do."""
+    if a["status"] == "todo":
+        return "to do"
+    if a.get("art") and a["art"]["complete"]:
+        return "complete"
+    return "core provisions" if a["status"] == "formalised" else "partial"
+
+
+def art_cell(a):
+    s = a.get("art")
+    if not s:
+        return ""
+    return f"{s['covered']}/{s['total']}" + (f", {s['partly']} partly" if s["partly"] else "")
+
+
+def art_stats(xs):
+    """Article figures of the modelled acts among xs."""
+    mod = [a for a in xs if a["status"] != "todo"]
+    lst = [a for a in mod if a.get("art")]
+    return {"modelled": len(mod), "listed": len(lst),
+            "complete": sum(1 for a in lst if a["art"]["complete"]),
+            "covered": sum(a["art"]["covered"] for a in lst),
+            "partly": sum(a["art"]["partly"] for a in lst),
+            "total": sum(a["art"]["total"] for a in lst)}
 
 stats = {"requests": 0}
 
@@ -711,7 +747,7 @@ def row_counts(name, xs, link=None, extra=()):
     return "| " + " | ".join(cells) + " |"
 
 
-def act_row(a, cols=("celex", "act", "by", "title", "cit", "status")):
+def act_row(a, cols=("celex", "act", "by", "title", "cit", "articles", "status")):
     cells = []
     for col in cols:
         if col == "celex":
@@ -724,8 +760,10 @@ def act_row(a, cols=("celex", "act", "by", "title", "cit", "status")):
             cells.append(a["short"].replace("|", "/"))
         elif col == "cit":
             cells.append(f"{a['cit3']}/{a['cit6']}")
+        elif col == "articles":
+            cells.append(art_cell(a))
         elif col == "status":
-            s = LABEL[a["status"]]
+            s = shown_status(a)
             if a["status"] in ("formalised", "partial"):
                 s += f": {MODELLED[a['celex']][2]}"
             if a["xref"]:
@@ -772,11 +810,23 @@ def write(acts, labels, repertoire, excluded, warnings):
       f"{sum(1 for a in com if a['by'] == 'COM')} other, mostly pre-Lisbon) and {len(ecb)} ECB regulations; "
       "they are counted separately below.")
     w("")
+    st = art_stats(main)
+    ncomplete = sum(1 for a in main if shown_status(a) == "complete")
     w("| Status | Acts | Share |")
     w("|---|---:|---:|")
     for s in STATUSES:
         w(f"| {LABEL[s]} | {c[s]} | {pct(c[s], n)} |")
+        if s == "formalised":
+            nf = sum(1 for a in main if shown_status(a) == "core provisions")
+            w(f"| of which complete (every article covered) | {c[s] - nf} | {pct(c[s] - nf, n)} |")
+            w(f"| of which core provisions | {nf} | {pct(nf, n)} |")
     w(f"| **total** | **{n}** | 100 % |")
+    w("")
+    w(f"**Articles: {st['covered']:,} of the {st['total']:,} articles in force of modelled acts are covered "
+      f"({pct(st['covered'], st['total'])})**, and {st['partly']:,} more are partly covered. The "
+      "denominator counts only the articles of modelled acts that have an article list "
+      f"({st['listed']} of the {st['modelled']} modelled acts of the main list), not the articles of "
+      f"all acts in force. {ncomplete} acts are complete (every article covered).")
     w("")
     xr = [a for a in main if a["xref"]]
     w(f"Only formalisation in Lean counts as coverage above. Separately, the cross-reference checker "
@@ -820,6 +870,31 @@ def write(acts, labels, repertoire, excluded, warnings):
       "once, under its primary chapter, and its other chapters are listed in the chapter files.")
     w("")
 
+    # articles by chapter
+    w("### Articles of modelled acts, by chapter")
+    w("")
+    w("Main list only. Denominator: the articles in force of the modelled acts that have an "
+      "article list (column \"With article list\"), not all articles of the chapter. Partly "
+      "covered articles are not counted as covered.")
+    w("")
+    w("| Chapter | Modelled acts | With article list | Complete | Articles covered | Partly | Articles in listed acts | Share covered |")
+    w("|---|---:|---:|---:|---:|---:|---:|---:|")
+    def art_row(name, x):
+        return (f"| {name} | {x['modelled']} | {x['listed']} | {x['complete']} | {x['covered']:,} | "
+                f"{x['partly']:,} | {x['total']:,} | {pct(x['covered'], x['total'])} |")
+    for ch in chapters:
+        x = art_stats([a for a in main if a["chapter"] == ch])
+        if x["modelled"]:
+            w(art_row(f"{ch} {labels.get(ch, 'Unclassified (no directory code)')}", x))
+    w(art_row("**All chapters**", st))
+    w("")
+    sc = art_stats(com)
+    if sc["listed"]:
+        w(f"Commission acts (not included above): {sc['covered']:,} of {sc['total']:,} articles covered "
+          f"({pct(sc['covered'], sc['total'])}) in the {sc['listed']} of {sc['modelled']} modelled "
+          f"Commission acts that have an article list; {sc['complete']} complete.")
+        w("")
+
     # top 30
     todo = sorted([a for a in main if a["status"] == "todo"], key=lambda a: (-(a["cit3"] + a["cit6"]), a["celex"]))
     w("## Top 30 suggested next acts")
@@ -839,13 +914,13 @@ def write(acts, labels, repertoire, excluded, warnings):
     # modelled
     w("## Modelled acts")
     w("")
-    w("| CELEX | Act | By | Short title | Status | Modules | Scope modelled |")
-    w("|---|---|---|---|---|---|---|")
+    w("| CELEX | Act | By | Short title | Status | Articles | Modules | Scope modelled |")
+    w("|---|---|---|---|---|---|---|---|")
     for a in sorted([a for a in acts if a["status"] in ("formalised", "partial")],
                     key=lambda a: (a["group"] != "main", STATUSES.index(a["status"]), a["celex"])):
         st, mods, scope = MODELLED[a["celex"]]
         w(f"| [{a['celex']}]({eurlex(a['celex'])}) | {act_number(a['celex'])} | {a['by']} | "
-          f"{a['short'].replace('|', '/')} | {LABEL[st]} | `{mods}` | {scope} |")
+          f"{a['short'].replace('|', '/')} | {shown_status(a)} | {art_cell(a)} | `{mods}` | {scope} |")
     missing = sorted(set(MODELLED) - {a["celex"] for a in acts})
     if missing:
         w("")
@@ -858,7 +933,8 @@ def write(acts, labels, repertoire, excluded, warnings):
                   if a["xref"] and a["status"] == "todo") + ".")
     w("")
 
-    # methodology
+    # methodology (the extras fragment goes before it, see the end of write)
+    methodology_at = len(out)
     w("## Methodology")
     w("")
     w("* **Source.** CELLAR SPARQL endpoint of the Publications Office, queried on "
@@ -893,15 +969,32 @@ def write(acts, labels, repertoire, excluded, warnings):
       "keep the order of the codes, so the primary code is the smallest one; acts in several "
       "chapters are listed under the primary one, with their other chapters noted.")
     w("* **Status.** `formalised` and `partial` come from the hand-reviewed table `MODELLED` in "
-      "`tools/coverage/coverage.py`. Rule: *formalised (core provisions)* when the modules cover "
+      "`tools/coverage/coverage.py`. Rule: *formalised* when the modules cover "
       "the mechanism the act exists for, across its main operative chapters; *partial (a few "
       "articles)* when they cover one chapter, one procedure or a handful of articles of a larger "
       "act. Acts only mentioned in docstrings do not count, and amending acts are covered through "
-      "the act they amend. Acts that are source acts of a domain in `tools/crossref/fetch.py` "
+      "the act they amend. Each act is shown with one of three statuses: *complete* when every "
+      "article in force is covered (see Articles below), otherwise *core provisions* for a "
+      "formalised act and *partial* for a partial one (and *to do* for the rest). The counts of "
+      "formalised and partial acts do not depend on the article lists; complete acts are counted "
+      "among the formalised ones. Acts that are source acts of a domain in `tools/crossref/fetch.py` "
       "(parsed, read-only) are flagged \"cross-references checked\" but this is not coverage: "
       "they count as to do unless modelled. The script also scans "
       "the headings of module docstrings and warns about acts named there but missing from "
       "`MODELLED`.")
+    w("* **Articles.** For each modelled act, the denominator is the list of articles of the "
+      "latest consolidated version in force on CELLAR (or of the original text when the act was "
+      "never consolidated), annexes and deleted articles excluded, cached under "
+      "`tools/coverage/data/articles/` by `tools/coverage/articles.py`. The numerator is the "
+      "hand-reviewed list in `tools/coverage/articles/*.json` "
+      "(conventions in `tools/coverage/articles/README.md`): an article is *covered* when its "
+      "operative content (rules, conditions, thresholds, time limits, exceptions, and for final "
+      "provisions their dates and effects) is modelled, and *partly* covered when only some "
+      "paragraphs or points are; partly covered articles do not count as covered, and articles "
+      "cited for context only count as neither. CI (`tools/coverage/check_articles.py`) checks "
+      "that every covered or partly covered article is in the act's article list and is cited "
+      "(\"Art. N\", \"Arts. N to M\", ...) in one of the act's Lean modules. Acts without an "
+      "article list show a blank Articles column and are left out of the article figures.")
     w("* **Citations.** Distinct works whose `cdm:work_cites_work` points to the act, by sector of "
       "the citing work (3 legislation, 6 case law). Shown as acts/case law in the chapter files.")
     w("")
@@ -937,8 +1030,6 @@ def write(acts, labels, repertoire, excluded, warnings):
     w("")
     w(", ".join(f"{c} ({why})" for c, why in sorted(excluded.items())) + ".")
     w("")
-    with open(os.path.join(ROOT, "COVERAGE.md"), "w") as f:
-        f.write("\n".join(out))
 
     # chapter files
     d = os.path.join(ROOT, "coverage")
@@ -952,12 +1043,18 @@ def write(acts, labels, repertoire, excluded, warnings):
         title = labels.get(ch, "Unclassified (no directory code)")
         o = [f"# {ch} {title}", "", f"[Back to COVERAGE.md](../COVERAGE.md). Generated on {DATE}; do not edit by hand.", ""]
         k = status_counts(xs)
+        x = art_stats(xs)
         o.append(f"{len(xs)} basic acts of the Parliament and Council or of the Council: "
                  + ", ".join(f"{k[s]} {LABEL[s]}" for s in STATUSES) + f" (formalised in Lean: {pct(k['formalised'] + k['partial'], len(xs))}). "
+                 + (f"Articles: {x['covered']:,} of {x['total']:,} covered ({pct(x['covered'], x['total'])}), "
+                    f"{x['partly']:,} partly, in the {x['listed']} of {x['modelled']} modelled acts that have an "
+                    f"article list; {x['complete']} complete. " if x["listed"] else "")
                  + f"Cross-references checked, not counted as coverage: {sum(1 for a in xs if a['xref'])}. "
                  + f"Commission acts in this chapter: {len(cs)}.")
         o.append("")
-        o.append("Citations: acts/case law. Other chapters: all chapters of the act's directory codes.")
+        o.append("Citations: acts/case law. Other chapters: all chapters of the act's directory codes. "
+                 "Articles: articles covered/articles in force (see Methodology in COVERAGE.md); "
+                 "blank when the act has no article list.")
         o.append("")
         cur = None
         for a in xs:
@@ -966,16 +1063,16 @@ def write(acts, labels, repertoire, excluded, warnings):
                 sub = [b for b in xs if b["subchapter"] == cur]
                 o += ["", f"## {cur[:2]}.{cur[2:]} {labels.get(cur, '')}".rstrip() if cur else "## (no subchapter)", "",
                       f"{len(sub)} acts, {sum(1 for b in sub if b['status'] == 'todo')} to do.", "",
-                      "| CELEX | Act | By | Short title | Chapters | Citations | Status |",
-                      "|---|---|---|---|---|---:|---|"]
-            o.append(act_row(a, ("celex", "act", "by", "title", "chapters", "cit", "status")))
+                      "| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |",
+                      "|---|---|---|---|---|---:|---|---|"]
+            o.append(act_row(a, ("celex", "act", "by", "title", "chapters", "cit", "articles", "status")))
         if cs:
             top = sorted(cs, key=lambda a: -(a["cit3"] + a["cit6"]))[:15]
             o += ["", "## Most cited Commission acts of this chapter", "",
                   f"The 15 most cited of {len(cs)}; the full list is in `tools/coverage/data/acts.tsv`.", "",
-                  "| CELEX | Act | By | Short title | Chapters | Citations | Status |",
-                  "|---|---|---|---|---|---:|---|"]
-            o += [act_row(a, ("celex", "act", "by", "title", "chapters", "cit", "status")) for a in top]
+                  "| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |",
+                  "|---|---|---|---|---|---:|---|---|"]
+            o += [act_row(a, ("celex", "act", "by", "title", "chapters", "cit", "articles", "status")) for a in top]
         o.append("")
         with open(os.path.join(d, f"{slug(ch, labels)}.md"), "w") as f:
             f.write("\n".join(o))
@@ -986,6 +1083,11 @@ def write(acts, labels, repertoire, excluded, warnings):
             f.write("\t".join([a["celex"], act_number(a["celex"]), a["group"], a["by"], ",".join(sorted(a["rt"])),
                                a["status"], primary_code(a["codes"]), a["chapter"], ",".join(sorted(a["codes"])),
                                str(a["cit3"]), str(a["cit6"]), a["title"].replace("\t", " ")]) + "\n")
+
+    # extras.py reads acts.tsv, so it runs after it is written
+    out[methodology_at:methodology_at] = extras.run(modelled=MODELLED, date=DATE).rstrip("\n").split("\n") + [""]
+    with open(os.path.join(ROOT, "COVERAGE.md"), "w") as f:
+        f.write("\n".join(out))
 
 
 def bar(n, d, width=40):
@@ -1029,13 +1131,18 @@ def progress_svg(main, dark=False):
         return f"{v:,}"
     mw = 200
     full = complete_chapters(main)
-    dy = 24 if full else 0
+    st = art_stats(main)
+    notes = [f"Articles: {num(st['covered'])} of {num(st['total'])} in modelled acts covered "
+             f"({pct(st['covered'], st['total'])}); {st['complete']} acts complete."]
+    if full:
+        notes.append(f'Chapters complete: {", ".join(full)} (of 20 chapters of the Directory).')
+    dy = 20 * len(notes) + 2
     H = 350 + dy
-    extra = (f'<text x="{x0}" y="276" font-family="{sans}" font-size="14" fill="{muted}">'
-             f'Chapters complete: {", ".join(full)} (of 20 chapters of the Directory).</text>') if full else ""
+    extra = "".join(f'<text x="{x0}" y="{276 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
+                    for i, t in enumerate(notes))
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="{done} of {n} EU acts formalised in Lean ({pct(done, n)})">',
+        f'aria-label="{done} of {n} EU acts formalised in Lean ({pct(done, n)}); {alt_articles(main)}">',
         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{bg}" stroke="{border}" stroke-width="1.5"/>',
         f'<text x="{x0}" y="58" font-family="{serif}" font-size="26" fill="{ink}">Progress: {num(done)} of {num(n)} EU acts formalised in Lean</text>',
         f'<text x="{x0}" y="122" font-family="{serif}" font-size="44" fill="{ink}">{100 * done / n:.1f}%</text>',
@@ -1060,6 +1167,12 @@ def progress_svg(main, dark=False):
     return "\n".join(out) + "\n"
 
 
+def alt_articles(main):
+    st = art_stats(main)
+    return (f"articles: {st['covered']} of {st['total']} in modelled acts covered "
+            f"({pct(st['covered'], st['total'])}), {st['complete']} acts complete")
+
+
 def write_readme_progress(main):
     """Rewrite the progress block of README.md between its two markers."""
     n = len(main)
@@ -1077,12 +1190,13 @@ def write_readme_progress(main):
         "<!-- progress:start (generated by tools/coverage/coverage.py, do not edit) -->",
         "<a href=\"COVERAGE.md\"><picture>",
         "  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/progress-dark.svg\">",
-        f"  <img alt=\"Progress: {done} of {n} EU acts formalised in Lean ({pct(done, n)})\" src=\"docs/progress.svg\" width=\"640\">",
+        f"  <img alt=\"Progress: {done} of {n} EU acts formalised in Lean ({pct(done, n)}); {alt_articles(main)}\" src=\"docs/progress.svg\" width=\"640\">",
         "</picture></a>",
         "",
         f"Out of the {n} basic regulations and directives of the Parliament and Council or of the "
         f"Council in force on {DATE}. Only formalisation in Lean counts: acts whose cross-references "
-        "were checked but whose rules are not formalised count as to do. Details and the list of "
+        "were checked but whose rules are not formalised count as to do. The article figure counts "
+        "only the articles of modelled acts that have an article list. Details and the list of "
         "acts in [COVERAGE.md](COVERAGE.md).",
         "<!-- progress:end -->",
     ]
@@ -1129,8 +1243,12 @@ def main():
         a["xref"] = xref.get(c, [])
         if c in MODELLED:
             a["status"] = MODELLED[c][0]
+            a["art"] = articles.summary(c)
+            if a["status"] == "partial" and a["art"] and a["art"]["complete"]:
+                log(f"WARNING: {c} is partial in MODELLED but every article is covered")
         else:
             a["status"] = "todo"
+            a["art"] = None
         acts.append(a)
     in_scope = {a["celex"] for a in acts}
     warnings = []

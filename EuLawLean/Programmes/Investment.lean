@@ -909,7 +909,7 @@ theorem normalisation_only_serbia_kosovo (b : Beneficiary) (hb : b â‰  .serbia â
     (d : Bool) : preconditionsMet b d false = preconditionsMet b d true := by
   cases b <;> simp_all [preconditionsMet]
 
-/-- Art. 5, 12(3) and 21(2): a request is honoured only if preconditions and the general
+/-- Arts. 5, 12(3) and 21(2): a request is honoured only if preconditions and the general
     conditions (macro-financial stability, public financial management, budget transparency)
     are met, the payment conditions are fulfilled and earlier fulfilled steps are not reversed. -/
 def releasable (preconditions generalConditions fulfilled notReversed : Bool) : Bool :=

@@ -404,7 +404,7 @@ theorem origin_definition_monotone {y z : Nat} (h : y ≤ z)
   · cases hy
   · simp [show ¬ z < 2016 by omega]
 
-/-! ## Regulation 912/2013, Annex I: tables and breakdowns -/
+/-! ## Regulation 912/2013, Art. 2 and Annex I: tables and breakdowns -/
 
 /-- Breakdowns used in Annex I. -/
 inductive Breakdown where

@@ -2,221 +2,221 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 0 formalised (core provisions), 3 partial (a few articles), 126 to do (formalised in Lean: 2.3 %). Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
+129 basic acts of the Parliament and Council or of the Council: 0 formalised, 3 partial (a few articles), 126 to do (formalised in Lean: 2.3 %). Articles: 5 of 709 covered (0.7 %), 6 partly, in the 3 of 3 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
 
-Citations: acts/case law. Other chapters: all chapters of the act's directory codes.
+Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
 
 ## 02.05 General
 
 2 acts, 2 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [32021R0444](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0444) | Reg 2021/444 | EP+C | establishing the Customs programme for cooperation in the field of customs and repealing Regulation (EU)... | 02 | 5/0 | to do |
-| [32021R1077](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1077) | Reg 2021/1077 | EP+C | establishing, as part of the Integrated Border Management Fund, the instrument for financial support for... | 02 | 3/0 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [32021R0444](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0444) | Reg 2021/444 | EP+C | establishing the Customs programme for cooperation in the field of customs and repealing Regulation (EU)... | 02 | 5/0 |  | to do |
+| [32021R1077](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1077) | Reg 2021/1077 | EP+C | establishing, as part of the Integrated Border Management Fund, the instrument for financial support for... | 02 | 3/0 |  | to do |
 
 ## 02.07 Statistics
 
 1 acts, 1 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [32005R0184](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0184) | Reg 184/2005 | EP+C | on Community statistics concerning balance of payments, international trade in services and foreign direct... | 02, 10 | 6/1 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [32005R0184](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0184) | Reg 184/2005 | EP+C | on Community statistics concerning balance of payments, international trade in services and foreign direct... | 02, 10 | 6/1 |  | to do |
 
 ## 02.10 General customs rules
 
 4 acts, 2 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [32013R0479](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0479) | Reg 479/2013 | C | on the waiver from the requirement to submit entry and exit summary declarations for Union goods that are... | 02 | 0/0 | to do |
-| [32013R0952](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0952) | Reg 952/2013 | EP+C | laying down the Union Customs Code (recast) | 02 | 288/212 | partial (a few articles): BTI validity (Arts. 33, 34), customs value (Arts. 70 to 74), customs debt on release (Arts. 77, 85) |
-| [32022R2399](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2399) | Reg 2022/2399 | EP+C | establishing the European Union Single Window Environment for Customs and amending Regulation (EU) No 952/2013 | 02 | 24/0 | to do |
-| [32026R2108](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2108) | Reg 2026/2108 | EP+C | establishing the Union Customs Code and the European Union Customs Authority, and repealing Regulation... | 02 | 3/0 | partial (a few articles): Union handling fee (Art. 20) and application dates |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [32013R0479](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0479) | Reg 479/2013 | C | on the waiver from the requirement to submit entry and exit summary declarations for Union goods that are... | 02 | 0/0 |  | to do |
+| [32013R0952](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0952) | Reg 952/2013 | EP+C | laying down the Union Customs Code (recast) | 02 | 288/212 | 5/290, 5 partly | partial: BTI validity (Arts. 33, 34), customs value (Arts. 70 to 74), customs debt on release (Arts. 77, 85) |
+| [32022R2399](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2399) | Reg 2022/2399 | EP+C | establishing the European Union Single Window Environment for Customs and amending Regulation (EU) No 952/2013 | 02 | 24/0 |  | to do |
+| [32026R2108](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2108) | Reg 2026/2108 | EP+C | establishing the Union Customs Code and the European Union Customs Authority, and repealing Regulation... | 02 | 3/0 | 0/287, 1 partly | partial: Union handling fee (Art. 20) and application dates |
 
 ## 02.20 Basic customs instruments
 
 34 acts, 34 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [31979R0561](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31979R0561) | Reg 561/79 | C | on the application of EEC-Tunisia Cooperation Council Decision No 3/78 amending the Protocol on the... | 02 | 0/0 | to do |
-| [31980R2742](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2742) | Reg 2742/80 | C | on the application of EEC-Lebanon Cooperation Council Decision No 3/80 amending the Protocol on the... | 02 | 0/0 | to do |
-| [31981R0042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R0042) | Reg 42/81 | C | authorizing the Hellenic Republic to include national subdivisions for certain agricultural products... | 02, 03 | 0/0 | to do |
-| [31982R1531](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R1531) | Reg 1531/82 | C | on the application of Decision No 5/81 of the EEC-Iceland Joint Committee amending Protocols 1 and 2 to... | 02, 11 | 0/0 | to do |
-| [31982R1532](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R1532) | Reg 1532/82 | C | on the application of Decision No 5/81 of the EEC-Norway Joint Committee amending Protocols 1 and 2 to the... | 02, 11 | 0/0 | to do |
-| [31982R1534](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R1534) | Reg 1534/82 | C | on the application of Decision No 5/81 of the EEC- Switzerland Joint Committee amending Protocols 1 and 2... | 02, 11 | 0/0 | to do |
-| [31982R3618](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R3618) | Reg 3618/82 | C | on the application of Decision No 3/82 of the EEC-Norway Joint Committee amending Protocols 1 and 2 to the... | 02, 11 | 0/0 | to do |
-| [31983R3627](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R3627) | Reg 3627/83 | C | on the application of Decision No 1/83 of the EEC-Israel Cooperation Council amending Article 30 of... | 02 | 0/0 | to do |
-| [31984R3388](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3388) | Reg 3388/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 | to do |
-| [31984R3391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3391) | Reg 3391/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 | to do |
-| [31984R3392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3392) | Reg 3392/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 | to do |
-| [31987R0678](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R0678) | Reg 678/87 | C | on the application of the system of certificates of origin provided for under the International Coffee... | 02 | 0/0 | to do |
-| [31988R4264](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R4264) | Reg 4264/88 | C | on the application of Decision No 1/88 of the EEC-Cyprus Association Council amending, as a consequence of... | 02 | 0/0 | to do |
-| [31989R2840](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2840) | Reg 2840/89 | C | on the implementation of Decision No 1/89 of the EEC- Iceland Joint Committee amending Protocol 3... | 02 | 0/0 | to do |
-| [31989R3171](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R3171) | Reg 3171/89 | C | on the application of Decision No 1/89 of the EEC-Egypt Cooperation Council amending, as a consequence of... | 02 | 0/0 | to do |
-| [31989R3172](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R3172) | Reg 3172/89 | C | on the application of Decision No 2/89 of the EEC-Egypt Cooperation Council amending, on account of the... | 02 | 0/0 | to do |
-| [31990R2174](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R2174) | Reg 2174/90 | C | on the application of Decision No 1/90 of the EEC-Malta Association Council amending, on account of the... | 02 | 0/0 | to do |
-| [31990R2175](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R2175) | Reg 2175/90 | C | on the application of Decision No 2/90 of the EEC-Malta Association Council again amending Articles 6 and... | 02 | 0/0 | to do |
-| [31990R3202](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3202) | Reg 3202/90 | C | on the application of Decision No 3/90 of the EEC-Cyprus Association Council amending, on account of the... | 02 | 0/0 | to do |
-| [31990R3203](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3203) | Reg 3203/90 | C | on the application of Decision No 4/90 of the EEC-Cyprus Association Council again amending Articles 6 and... | 02 | 0/0 | to do |
-| [31991R2229](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R2229) | Reg 2229/91 | C | on the application of Decision No 1/91 of the EEC-Israel Cooperation Council amending, as a consequence of... | 02, 11 | 0/0 | to do |
-| [31991R2230](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R2230) | Reg 2230/91 | C | on the application of Decision No 2/91 of the EEC-Israel Cooperation Council amending, on account of the... | 02, 11 | 0/0 | to do |
-| [31991R2231](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R2231) | Reg 2231/91 | C | on the application of Decision No 3/91 of the EEC-Israel Cooperation Council again amending Articles 6 and... | 02, 11 | 0/0 | to do |
-| [31991R3451](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3451) | Reg 3451/91 | C | establishing provisions for the implementation of the Joint Declaration attached to Decision No 1/89 of... | 02, 11 | 0/0 | to do |
-| [31991R3579](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3579) | Reg 3579/91 | C | on the application of Decision No 3/91 of the EEC-Jordan Cooperation Council amending, as a consequence of... | 02 | 0/0 | to do |
-| [31991R3580](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3580) | Reg 3580/91 | C | on the application of Decision No 4/91 of the EEC-Jordan Cooperation Council amending, on account of the... | 02 | 0/0 | to do |
-| [31995R1644](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R1644) | Reg 1644/95 | C | laying down the autonomous rates of duty to be applied to newsprint, in rolls or sheets falling within CN... | 02 | 0/0 | to do |
-| [32001R0082](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R0082) | Reg 82/2001 | C | concerning the definition of the concept of "originating products" and methods of administrative... | 02 | 2/0 | to do |
-| [32007R0129](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0129) | Reg 129/2007 | C | providing for duty-free treatment for specified pharmaceutical active ingredients bearing an international... | 02 | 0/0 | to do |
-| [32007R1355](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1355) | Reg 1355/2007 | C | adopting autonomous and transitional measures to open Community tariff quotas for the import of sausages... | 02, 03 | 1/0 | to do |
-| [32016R0580](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0580) | Reg 2016/580 | EP+C | on the introduction of emergency autonomous trade measures for the Republic of Tunisia | 02, 03 | 1/0 | to do |
-| [32016R1076](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1076) | Reg 2016/1076 | EP+C | applying the arrangements for products originating in certain states which are part of the African,... | 02, 11 | 0/0 | to do |
-| [32017R0821](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0821) | Reg 2017/821 | EP+C | laying down supply chain due diligence obligations for Union importers of tin, tantalum and tungsten,... | 02 | 6/0 | to do |
-| [32025R1227](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1227) | Reg 2025/1227 | EP+C | on the modification of customs duties applicable to imports of certain goods originating in or exported... | 02 | 3/0 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [31979R0561](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31979R0561) | Reg 561/79 | C | on the application of EEC-Tunisia Cooperation Council Decision No 3/78 amending the Protocol on the... | 02 | 0/0 |  | to do |
+| [31980R2742](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2742) | Reg 2742/80 | C | on the application of EEC-Lebanon Cooperation Council Decision No 3/80 amending the Protocol on the... | 02 | 0/0 |  | to do |
+| [31981R0042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R0042) | Reg 42/81 | C | authorizing the Hellenic Republic to include national subdivisions for certain agricultural products... | 02, 03 | 0/0 |  | to do |
+| [31982R1531](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R1531) | Reg 1531/82 | C | on the application of Decision No 5/81 of the EEC-Iceland Joint Committee amending Protocols 1 and 2 to... | 02, 11 | 0/0 |  | to do |
+| [31982R1532](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R1532) | Reg 1532/82 | C | on the application of Decision No 5/81 of the EEC-Norway Joint Committee amending Protocols 1 and 2 to the... | 02, 11 | 0/0 |  | to do |
+| [31982R1534](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R1534) | Reg 1534/82 | C | on the application of Decision No 5/81 of the EEC- Switzerland Joint Committee amending Protocols 1 and 2... | 02, 11 | 0/0 |  | to do |
+| [31982R3618](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R3618) | Reg 3618/82 | C | on the application of Decision No 3/82 of the EEC-Norway Joint Committee amending Protocols 1 and 2 to the... | 02, 11 | 0/0 |  | to do |
+| [31983R3627](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R3627) | Reg 3627/83 | C | on the application of Decision No 1/83 of the EEC-Israel Cooperation Council amending Article 30 of... | 02 | 0/0 |  | to do |
+| [31984R3388](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3388) | Reg 3388/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 |  | to do |
+| [31984R3391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3391) | Reg 3391/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 |  | to do |
+| [31984R3392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3392) | Reg 3392/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 |  | to do |
+| [31987R0678](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R0678) | Reg 678/87 | C | on the application of the system of certificates of origin provided for under the International Coffee... | 02 | 0/0 |  | to do |
+| [31988R4264](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R4264) | Reg 4264/88 | C | on the application of Decision No 1/88 of the EEC-Cyprus Association Council amending, as a consequence of... | 02 | 0/0 |  | to do |
+| [31989R2840](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2840) | Reg 2840/89 | C | on the implementation of Decision No 1/89 of the EEC- Iceland Joint Committee amending Protocol 3... | 02 | 0/0 |  | to do |
+| [31989R3171](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R3171) | Reg 3171/89 | C | on the application of Decision No 1/89 of the EEC-Egypt Cooperation Council amending, as a consequence of... | 02 | 0/0 |  | to do |
+| [31989R3172](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R3172) | Reg 3172/89 | C | on the application of Decision No 2/89 of the EEC-Egypt Cooperation Council amending, on account of the... | 02 | 0/0 |  | to do |
+| [31990R2174](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R2174) | Reg 2174/90 | C | on the application of Decision No 1/90 of the EEC-Malta Association Council amending, on account of the... | 02 | 0/0 |  | to do |
+| [31990R2175](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R2175) | Reg 2175/90 | C | on the application of Decision No 2/90 of the EEC-Malta Association Council again amending Articles 6 and... | 02 | 0/0 |  | to do |
+| [31990R3202](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3202) | Reg 3202/90 | C | on the application of Decision No 3/90 of the EEC-Cyprus Association Council amending, on account of the... | 02 | 0/0 |  | to do |
+| [31990R3203](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3203) | Reg 3203/90 | C | on the application of Decision No 4/90 of the EEC-Cyprus Association Council again amending Articles 6 and... | 02 | 0/0 |  | to do |
+| [31991R2229](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R2229) | Reg 2229/91 | C | on the application of Decision No 1/91 of the EEC-Israel Cooperation Council amending, as a consequence of... | 02, 11 | 0/0 |  | to do |
+| [31991R2230](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R2230) | Reg 2230/91 | C | on the application of Decision No 2/91 of the EEC-Israel Cooperation Council amending, on account of the... | 02, 11 | 0/0 |  | to do |
+| [31991R2231](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R2231) | Reg 2231/91 | C | on the application of Decision No 3/91 of the EEC-Israel Cooperation Council again amending Articles 6 and... | 02, 11 | 0/0 |  | to do |
+| [31991R3451](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3451) | Reg 3451/91 | C | establishing provisions for the implementation of the Joint Declaration attached to Decision No 1/89 of... | 02, 11 | 0/0 |  | to do |
+| [31991R3579](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3579) | Reg 3579/91 | C | on the application of Decision No 3/91 of the EEC-Jordan Cooperation Council amending, as a consequence of... | 02 | 0/0 |  | to do |
+| [31991R3580](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3580) | Reg 3580/91 | C | on the application of Decision No 4/91 of the EEC-Jordan Cooperation Council amending, on account of the... | 02 | 0/0 |  | to do |
+| [31995R1644](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R1644) | Reg 1644/95 | C | laying down the autonomous rates of duty to be applied to newsprint, in rolls or sheets falling within CN... | 02 | 0/0 |  | to do |
+| [32001R0082](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R0082) | Reg 82/2001 | C | concerning the definition of the concept of "originating products" and methods of administrative... | 02 | 2/0 |  | to do |
+| [32007R0129](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R0129) | Reg 129/2007 | C | providing for duty-free treatment for specified pharmaceutical active ingredients bearing an international... | 02 | 0/0 |  | to do |
+| [32007R1355](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1355) | Reg 1355/2007 | C | adopting autonomous and transitional measures to open Community tariff quotas for the import of sausages... | 02, 03 | 1/0 |  | to do |
+| [32016R0580](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0580) | Reg 2016/580 | EP+C | on the introduction of emergency autonomous trade measures for the Republic of Tunisia | 02, 03 | 1/0 |  | to do |
+| [32016R1076](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1076) | Reg 2016/1076 | EP+C | applying the arrangements for products originating in certain states which are part of the African,... | 02, 11 | 0/0 |  | to do |
+| [32017R0821](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0821) | Reg 2017/821 | EP+C | laying down supply chain due diligence obligations for Union importers of tin, tantalum and tungsten,... | 02 | 6/0 |  | to do |
+| [32025R1227](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1227) | Reg 2025/1227 | EP+C | on the modification of customs duties applicable to imports of certain goods originating in or exported... | 02 | 3/0 |  | to do |
 
 ## 02.30 Application of the Common Customs Tariff
 
 49 acts, 48 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [31973R3539](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3539) | Reg 3539/73 | C | on the rate of import charges collected on small non-commercial consignments of agricultural products and... | 02, 03 | 1/0 | to do |
-| [31974R3301](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R3301) | Reg 3301/74 | C | on the duty-free importation of goods in small consignments of a non-commercial character within the Community | 02 | 0/0 | to do |
-| [31976R0102](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R0102) | Reg 102/76 | C | on customs treatment to be applied to certain fishery products originating in Norway | 02, 11 | 0/0 | to do |
-| [31977R1694](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1694) | Reg 1694/77 | C | extending for the sixth time the system of temporary partial suspension of the Common Customs Tariff... | 02 | 0/0 | to do |
-| [31980R0680](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R0680) | Reg 680/80 | C | concerning the conclusion of Agreements in the form of exchanges of letters rectifying certain duty-free... | 02, 11 | 0/0 | to do |
-| [31985R3541](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R3541) | Reg 3541/85 | C | on the classification of goods under subheading 27.03 A of the Common Customs Tariff | 02 | 0/0 | to do |
-| [31995R0992](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R0992) | Reg 992/95 | C | opening and providing for the administration of Community tariff quotas for certain agricultural and... | 02 | 2/1 | to do |
-| [31995R2178](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2178) | Reg 2178/95 | C | opening and providing for the administration of Community tariff quotas and ceilings for certain... | 02 | 5/0 | to do |
-| [31995R3010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R3010) | Reg 3010/95 | C | totally or partially suspending the customs duties applicable to certain products falling within Chapters... | 02 | 1/0 | to do |
-| [31995R3050](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R3050) | Reg 3050/95 | C | temporarily suspending the autonomous Common Customs Tariff duties on a number of products intended for... | 02 | 1/0 | to do |
-| [31996R0499](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R0499) | Reg 499/96 | C | opening and providing for the administration of Community tariff quotas for certain fishery products and... | 02 | 0/1 | to do |
-| [31997R0467](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0467) | Reg 467/97 | C | providing for duty-free treatment for specified pharmaceutical active ingredients bearing an... | 02 | 1/0 | to do |
-| [31997R0669](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0669) | Reg 669/97 | C | opening and providing for the administration of Community tariff quotas and ceilings, establishing... | 02 | 0/0 | to do |
-| [31997R0965](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0965) | Reg 965/97 | C | opening and providing for the management of autonomous Community tariff quotas for certain live fish... | 02 | 1/0 | to do |
-| [31997R2345](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R2345) | Reg 2345/97 | C | providing for the reduction of the tariff rate applicable to imports under the WTO tariff quota for... | 02, 11 | 0/0 | to do |
-| [31999R1110](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999R1110) | Reg 1110/1999 | C | providing for duty-free treatment of specified pharmaceutical active ingredients bearing an international... | 02 | 5/0 | to do |
-| [32000R0032](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R0032) | Reg 32/2000 | C | opening and providing for the administration of Community tariff quotas bound in GATT and certain other... | 02 | 3/0 | to do |
-| [32000R2448](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R2448) | Reg 2448/2000 | C | opening and providing for the administration of autonomous Community tariff quotas for certain fishery... | 02 | 0/0 | to do |
-| [32000R2803](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R2803) | Reg 2803/2000 | C | opening and providing for the administration of autonomous Community tariff quotas for certain fishery... | 02 | 0/0 | to do |
-| [32001R0747](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R0747) | Reg 747/2001 | C | providing for the management of Community tariff quotas and of reference quantities for products eligible... | 02 | 60/2 | to do |
-| [32002R1149](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R1149) | Reg 1149/2002 | C | opening an autonomous quota for imports of high-quality beef | 02, 03 | 3/0 | to do |
-| [32003R0150](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0150) | Reg 150/2003 | C | suspending import duties on certain weapons and military equipment | 02 | 2/10 | to do |
-| [32003R0975](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0975) | Reg 975/2003 | C | opening and providing for the administration of a tariff quota for imports of canned tuna covered by CN... | 02 | 0/7 | to do |
-| [32004R0379](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0379) | Reg 379/2004 | C | opening and providing for the management of autonomous Community tariff quotas for certain fishery... | 02 | 1/0 | to do |
-| [32005R1555](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R1555) | Reg 1555/2005 | C | abolishing tariff quota for imports of soluble coffee covered by CN code 21011111 | 02 | 0/0 | to do |
-| [32006R1532](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1532) | Reg 1532/2006 | C | on the conditions for certain import quotas of high quality beef | 02, 03 | 1/0 | to do |
-| [32007R1151](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1151) | Reg 1151/2007 | C | opening autonomous and transitional Community tariff quotas for the import of certain agricultural... | 02 | 0/0 | to do |
-| [32009R0617](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0617) | Reg 617/2009 | C | opening an autonomous tariff quota for imports of high-quality beef | 02, 03 | 6/0 | to do |
-| [32009R1186](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1186) | Reg 1186/2009 | C | setting up a Community system of reliefs from customs duty (codified) | 02 | 20/13 | partial (a few articles): negligible-value relief (Arts. 23, 24), deleted by 2026/382 and replaced by the EUR 3 duty |
-| [32011R1386](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1386) | Reg 1386/2011 | C | temporarily suspending autonomous Common Customs Tariff duties on imports of certain industrial products... | 02 | 1/0 | to do |
-| [32012R1217](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R1217) | Reg 1217/2012 | EP+C | on the allocation of tariff-rate quotas applying to exports of wood from the Russian Federation to the... | 02 | 0/0 | to do |
-| [32014R0510](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0510) | Reg 510/2014 | EP+C | laying down the trade arrangements applicable to certain goods resulting from the processing of... | 02 | 6/1 | to do |
-| [32015R0754](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0754) | Reg 2015/754 | EP+C | opening and providing for the administration of certain Union tariff quotas for high-quality beef, and for... | 02 | 0/0 | to do |
-| [32015R0802](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0802) | Reg 2015/802 | C | suspending the autonomous Common Customs Tariff duties on certain heavy oils and similar products | 02, 12 | 0/0 | to do |
-| [32016R0400](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0400) | Reg 2016/400 | EP+C | implementing the safeguard clause and the anti-circumvention mechanism provided for in the Association... | 02, 11 | 0/0 | to do |
-| [32016R0401](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0401) | Reg 2016/401 | EP+C | implementing the anti-circumvention mechanism provided for in the Association Agreement between the... | 02, 11 | 0/0 | to do |
-| [32018R0196](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0196) | Reg 2018/196 | EP+C | on additional customs duties on imports of certain products originating in the United States of America... | 02 | 0/0 | to do |
-| [32018R0581](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0581) | Reg 2018/581 | C | temporarily suspending the autonomous Common Customs Tariff duties on certain goods of a kind to be... | 02 | 2/0 | to do |
-| [32019R0216](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0216) | Reg 2019/216 | EP+C | on the apportionment of tariff rate quotas included in the WTO schedule of the Union following the... | 02 | 6/5 | to do |
-| [32020R1785](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R1785) | Reg 2020/1785 | C | opening and providing for the administration of autonomous Union tariff quotas for imports of certain... | 02 | 0/0 | to do |
-| [32020R2170](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R2170) | Reg 2020/2170 | EP+C | on the application of Union tariff rate quotas and other import quotas | 02 | 3/0 | to do |
-| [32021R2048](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2048) | Reg 2021/2048 | C | temporarily suspending autonomous Common Customs Tariff duties on imports of certain industrial products... | 02 | 0/0 | to do |
-| [32021R2278](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2278) | Reg 2021/2278 | C | suspending the Common Customs Tariff duties referred to in Article 56(2), point (c), of Regulation (EU)... | 02 | 0/0 | to do |
-| [32021R2283](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2283) | Reg 2021/2283 | C | opening and providing for the management of autonomous tariff quotas of the Union for certain agricultural... | 02 | 1/0 | to do |
-| [32023R2720](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2720) | Reg 2023/2720 | C | opening and providing for the management of the Union autonomous tariff quotas for certain fishery... | 02 | 0/0 | to do |
-| [32026R1181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1181) | Reg 2026/1181 | C | suspending the Common Customs Tariff duties referred to in Article 56(2), point (c), of Regulation (EU) No... | 02 | 0/0 | to do |
-| [32026R1384](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1384) | Reg 2026/1384 | EP+C | addressing the negative trade-related effects of global overcapacity on the Union steel market and... | 02, 13 | 1/0 | to do |
-| [32026R1455](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1455) | Reg 2026/1455 | EP+C | on the adjustment of customs duties on imports of certain goods originating in the United States of... | 02, 11 | 2/0 | to do |
-| [32026R1461](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1461) | Reg 2026/1461 | EP+C | on the non-application of customs duties on imports of certain goods | 02, 11 | 1/0 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [31973R3539](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3539) | Reg 3539/73 | C | on the rate of import charges collected on small non-commercial consignments of agricultural products and... | 02, 03 | 1/0 |  | to do |
+| [31974R3301](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R3301) | Reg 3301/74 | C | on the duty-free importation of goods in small consignments of a non-commercial character within the Community | 02 | 0/0 |  | to do |
+| [31976R0102](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R0102) | Reg 102/76 | C | on customs treatment to be applied to certain fishery products originating in Norway | 02, 11 | 0/0 |  | to do |
+| [31977R1694](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1694) | Reg 1694/77 | C | extending for the sixth time the system of temporary partial suspension of the Common Customs Tariff... | 02 | 0/0 |  | to do |
+| [31980R0680](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R0680) | Reg 680/80 | C | concerning the conclusion of Agreements in the form of exchanges of letters rectifying certain duty-free... | 02, 11 | 0/0 |  | to do |
+| [31985R3541](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R3541) | Reg 3541/85 | C | on the classification of goods under subheading 27.03 A of the Common Customs Tariff | 02 | 0/0 |  | to do |
+| [31995R0992](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R0992) | Reg 992/95 | C | opening and providing for the administration of Community tariff quotas for certain agricultural and... | 02 | 2/1 |  | to do |
+| [31995R2178](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2178) | Reg 2178/95 | C | opening and providing for the administration of Community tariff quotas and ceilings for certain... | 02 | 5/0 |  | to do |
+| [31995R3010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R3010) | Reg 3010/95 | C | totally or partially suspending the customs duties applicable to certain products falling within Chapters... | 02 | 1/0 |  | to do |
+| [31995R3050](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R3050) | Reg 3050/95 | C | temporarily suspending the autonomous Common Customs Tariff duties on a number of products intended for... | 02 | 1/0 |  | to do |
+| [31996R0499](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R0499) | Reg 499/96 | C | opening and providing for the administration of Community tariff quotas for certain fishery products and... | 02 | 0/1 |  | to do |
+| [31997R0467](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0467) | Reg 467/97 | C | providing for duty-free treatment for specified pharmaceutical active ingredients bearing an... | 02 | 1/0 |  | to do |
+| [31997R0669](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0669) | Reg 669/97 | C | opening and providing for the administration of Community tariff quotas and ceilings, establishing... | 02 | 0/0 |  | to do |
+| [31997R0965](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0965) | Reg 965/97 | C | opening and providing for the management of autonomous Community tariff quotas for certain live fish... | 02 | 1/0 |  | to do |
+| [31997R2345](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R2345) | Reg 2345/97 | C | providing for the reduction of the tariff rate applicable to imports under the WTO tariff quota for... | 02, 11 | 0/0 |  | to do |
+| [31999R1110](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999R1110) | Reg 1110/1999 | C | providing for duty-free treatment of specified pharmaceutical active ingredients bearing an international... | 02 | 5/0 |  | to do |
+| [32000R0032](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R0032) | Reg 32/2000 | C | opening and providing for the administration of Community tariff quotas bound in GATT and certain other... | 02 | 3/0 |  | to do |
+| [32000R2448](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R2448) | Reg 2448/2000 | C | opening and providing for the administration of autonomous Community tariff quotas for certain fishery... | 02 | 0/0 |  | to do |
+| [32000R2803](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R2803) | Reg 2803/2000 | C | opening and providing for the administration of autonomous Community tariff quotas for certain fishery... | 02 | 0/0 |  | to do |
+| [32001R0747](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R0747) | Reg 747/2001 | C | providing for the management of Community tariff quotas and of reference quantities for products eligible... | 02 | 60/2 |  | to do |
+| [32002R1149](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R1149) | Reg 1149/2002 | C | opening an autonomous quota for imports of high-quality beef | 02, 03 | 3/0 |  | to do |
+| [32003R0150](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0150) | Reg 150/2003 | C | suspending import duties on certain weapons and military equipment | 02 | 2/10 |  | to do |
+| [32003R0975](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R0975) | Reg 975/2003 | C | opening and providing for the administration of a tariff quota for imports of canned tuna covered by CN... | 02 | 0/7 |  | to do |
+| [32004R0379](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0379) | Reg 379/2004 | C | opening and providing for the management of autonomous Community tariff quotas for certain fishery... | 02 | 1/0 |  | to do |
+| [32005R1555](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R1555) | Reg 1555/2005 | C | abolishing tariff quota for imports of soluble coffee covered by CN code 21011111 | 02 | 0/0 |  | to do |
+| [32006R1532](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1532) | Reg 1532/2006 | C | on the conditions for certain import quotas of high quality beef | 02, 03 | 1/0 |  | to do |
+| [32007R1151](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1151) | Reg 1151/2007 | C | opening autonomous and transitional Community tariff quotas for the import of certain agricultural... | 02 | 0/0 |  | to do |
+| [32009R0617](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0617) | Reg 617/2009 | C | opening an autonomous tariff quota for imports of high-quality beef | 02, 03 | 6/0 |  | to do |
+| [32009R1186](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1186) | Reg 1186/2009 | C | setting up a Community system of reliefs from customs duty (codified) | 02 | 20/13 | 0/132 | partial: negligible-value relief (Arts. 23, 24), deleted by 2026/382 and replaced by the EUR 3 duty |
+| [32011R1386](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1386) | Reg 1386/2011 | C | temporarily suspending autonomous Common Customs Tariff duties on imports of certain industrial products... | 02 | 1/0 |  | to do |
+| [32012R1217](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R1217) | Reg 1217/2012 | EP+C | on the allocation of tariff-rate quotas applying to exports of wood from the Russian Federation to the... | 02 | 0/0 |  | to do |
+| [32014R0510](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0510) | Reg 510/2014 | EP+C | laying down the trade arrangements applicable to certain goods resulting from the processing of... | 02 | 6/1 |  | to do |
+| [32015R0754](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0754) | Reg 2015/754 | EP+C | opening and providing for the administration of certain Union tariff quotas for high-quality beef, and for... | 02 | 0/0 |  | to do |
+| [32015R0802](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0802) | Reg 2015/802 | C | suspending the autonomous Common Customs Tariff duties on certain heavy oils and similar products | 02, 12 | 0/0 |  | to do |
+| [32016R0400](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0400) | Reg 2016/400 | EP+C | implementing the safeguard clause and the anti-circumvention mechanism provided for in the Association... | 02, 11 | 0/0 |  | to do |
+| [32016R0401](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0401) | Reg 2016/401 | EP+C | implementing the anti-circumvention mechanism provided for in the Association Agreement between the... | 02, 11 | 0/0 |  | to do |
+| [32018R0196](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0196) | Reg 2018/196 | EP+C | on additional customs duties on imports of certain products originating in the United States of America... | 02 | 0/0 |  | to do |
+| [32018R0581](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0581) | Reg 2018/581 | C | temporarily suspending the autonomous Common Customs Tariff duties on certain goods of a kind to be... | 02 | 2/0 |  | to do |
+| [32019R0216](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0216) | Reg 2019/216 | EP+C | on the apportionment of tariff rate quotas included in the WTO schedule of the Union following the... | 02 | 6/5 |  | to do |
+| [32020R1785](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R1785) | Reg 2020/1785 | C | opening and providing for the administration of autonomous Union tariff quotas for imports of certain... | 02 | 0/0 |  | to do |
+| [32020R2170](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R2170) | Reg 2020/2170 | EP+C | on the application of Union tariff rate quotas and other import quotas | 02 | 3/0 |  | to do |
+| [32021R2048](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2048) | Reg 2021/2048 | C | temporarily suspending autonomous Common Customs Tariff duties on imports of certain industrial products... | 02 | 0/0 |  | to do |
+| [32021R2278](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2278) | Reg 2021/2278 | C | suspending the Common Customs Tariff duties referred to in Article 56(2), point (c), of Regulation (EU)... | 02 | 0/0 |  | to do |
+| [32021R2283](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2283) | Reg 2021/2283 | C | opening and providing for the management of autonomous tariff quotas of the Union for certain agricultural... | 02 | 1/0 |  | to do |
+| [32023R2720](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2720) | Reg 2023/2720 | C | opening and providing for the management of the Union autonomous tariff quotas for certain fishery... | 02 | 0/0 |  | to do |
+| [32026R1181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1181) | Reg 2026/1181 | C | suspending the Common Customs Tariff duties referred to in Article 56(2), point (c), of Regulation (EU) No... | 02 | 0/0 |  | to do |
+| [32026R1384](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1384) | Reg 2026/1384 | EP+C | addressing the negative trade-related effects of global overcapacity on the Union steel market and... | 02, 13 | 1/0 |  | to do |
+| [32026R1455](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1455) | Reg 2026/1455 | EP+C | on the adjustment of customs duties on imports of certain goods originating in the United States of... | 02, 11 | 2/0 |  | to do |
+| [32026R1461](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1461) | Reg 2026/1461 | EP+C | on the non-application of customs duties on imports of certain goods | 02, 11 | 1/0 |  | to do |
 
 ## 02.40 Specific customs rules
 
 32 acts, 32 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [31972R2842](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31972R2842) | Reg 2842/72 | C | concluding an Agreement between the European Economic Community and the Republic of Iceland and adopting... | 02, 11 | 4/0 | to do |
-| [31973R0428](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R0428) | Reg 428/73 | C | on the application of Decisions Nos 5/72 and 4/72 of the Association Council provided for by the Agreement... | 02 | 22/0 | to do |
-| [31973R3573](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3573) | Reg 3573/73 | C | on the application of Decision No 2/73 of the EEC/Turkey Association Council amending Decision No 5/72 of... | 02 | 0/0 | to do |
-| [31975R0900](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0900) | Reg 900/75 | C | concluding the Supplementary Protocol to the Agreement between the European Economic Community and the... | 02, 11 | 0/0 | to do |
-| [31975R0901](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0901) | Reg 901/75 | C | concluding the Supplementary Protocol to the Additional Agreement concerning the validity, for the... | 02, 11 | 0/0 | to do |
-| [31977R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1177) | Reg 1177/77 | C | on the conclusion of the Agreement between the European Economic Community, the Swiss Confederation and... | 02, 11 | 0/0 | to do |
-| [31977R1291](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1291) | Reg 1291/77 | C | on the conclusion of the Agreement in the form of an Exchange of Letters on the amendment of the Agreement... | 02, 11 | 0/1 | to do |
-| [31977R3026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R3026) | Reg 3026/77 | C | on the conclusion of the Supplementary Protocol to the Association Agreement between the European Economic... | 02, 11 | 0/0 | to do |
-| [31980R3395](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3395) | Reg 3395/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | to do |
-| [31980R3396](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3396) | Reg 3396/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | to do |
-| [31980R3398](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3398) | Reg 3398/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | to do |
-| [31981R1492](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R1492) | Reg 1492/81 | C | on the conclusion of the Agreement on the text in the Greek language of the Agreement between the European... | 02, 11 | 0/0 | to do |
-| [31982R0161](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R0161) | Reg 161/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 | to do |
-| [31982R2690](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2690) | Reg 2690/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 | to do |
-| [31986R1797](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R1797) | Reg 1797/86 | C | abolishing certain postal fees for customs presentation | 02 | 0/0 | to do |
-| [31986R4017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R4017) | Reg 4017/86 | C | on the conclusion of the Agreement on the texts in the Spanish and Portuguese languages of the Agreement... | 02 | 0/0 | to do |
-| [31987R3443](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R3443) | Reg 3443/87 | C | concerning the conclusion of an Agreement in the form of an Exchange of Letters on the amendment of the... | 02 | 0/0 | to do |
-| [31988R1811](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R1811) | Reg 1811/88 | C | concerning the application of Decision 1/88 of the EEC- EFTA Joint Committee 'Common transit' amending... | 02 | 0/0 | to do |
-| [31989R2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2011) | Reg 2011/89 | C | concerning the application of Decision No 1/89 of the EEC-EFTA Joint Committee 'Simplification of... | 02 | 0/0 | to do |
-| [31991R3648](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3648) | Reg 3648/91 | C | laying down the methods of using form 302 and repealing Regulation (EEC) No 3690/86 concerning the... | 02 | 0/0 | to do |
-| [31992R3912](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R3912) | Reg 3912/92 | C | on controls carried out within the Community in the field of road and inland waterway transport in respect... | 02, 07 | 2/0 | to do |
-| [31994R3036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R3036) | Reg 3036/94 | C | establishing economic outward processing arrangements applicable to certain textiles and clothing products... | 02 | 9/0 | to do |
-| [31997R1087](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R1087) | Reg 1087/97 | C | authorizing imports into the Canary Islands of textile and clothing products and certain quota products... | 02, 11 | 0/0 | to do |
-| [32000R0764](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R0764) | Reg 764/2000 | C | regarding the implementation of measures to intensify the EC-Turkey customs union | 02, 11 | 1/0 | to do |
-| [32008R1100](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1100) | Reg 1100/2008 | EP | on the elimination of controls performed at the frontiers of Member States in the field of road and inland... | 02, 07 | 1/0 | to do |
-| [32009R0116](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0116) | Reg 116/2009 | C | on the export of cultural goods (codified) | 02, 11 | 4/0 | to do |
-| [32009R0428](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0428) | Reg 428/2009 | C | setting up a Community regime for the control of exports, transfer, brokering and transit of dual-use... | 02, 18 | 37/2 | to do |
-| [32015R0475](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0475) | Reg 2015/475 | EP+C | on the safeguard measures provided for in the Agreement between the European Economic Community and the... | 02, 11 | 0/0 | to do |
-| [32019L0882](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882) | Dir 2019/882 | EP+C | on the accessibility requirements for products and services | 02, 06 | 43/2 | to do |
-| [32019R0880](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0880) | Reg 2019/880 | EP+C | on the introduction and the import of cultural goods | 02, 11, 16 | 3/0 | to do |
-| [32021R0821](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0821) | Reg 2021/821 | EP+C | setting up a Union regime for the control of exports, brokering, technical assistance, transit and... | 02, 18 | 54/0 | to do |
-| [32024R3015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R3015) | Reg 2024/3015 | EP+C | on prohibiting products made with forced labour on the Union market and amending Directive (EU) 2019/1937 | 02, 11 | 1/0 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [31972R2842](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31972R2842) | Reg 2842/72 | C | concluding an Agreement between the European Economic Community and the Republic of Iceland and adopting... | 02, 11 | 4/0 |  | to do |
+| [31973R0428](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R0428) | Reg 428/73 | C | on the application of Decisions Nos 5/72 and 4/72 of the Association Council provided for by the Agreement... | 02 | 22/0 |  | to do |
+| [31973R3573](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3573) | Reg 3573/73 | C | on the application of Decision No 2/73 of the EEC/Turkey Association Council amending Decision No 5/72 of... | 02 | 0/0 |  | to do |
+| [31975R0900](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0900) | Reg 900/75 | C | concluding the Supplementary Protocol to the Agreement between the European Economic Community and the... | 02, 11 | 0/0 |  | to do |
+| [31975R0901](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0901) | Reg 901/75 | C | concluding the Supplementary Protocol to the Additional Agreement concerning the validity, for the... | 02, 11 | 0/0 |  | to do |
+| [31977R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1177) | Reg 1177/77 | C | on the conclusion of the Agreement between the European Economic Community, the Swiss Confederation and... | 02, 11 | 0/0 |  | to do |
+| [31977R1291](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1291) | Reg 1291/77 | C | on the conclusion of the Agreement in the form of an Exchange of Letters on the amendment of the Agreement... | 02, 11 | 0/1 |  | to do |
+| [31977R3026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R3026) | Reg 3026/77 | C | on the conclusion of the Supplementary Protocol to the Association Agreement between the European Economic... | 02, 11 | 0/0 |  | to do |
+| [31980R3395](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3395) | Reg 3395/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 |  | to do |
+| [31980R3396](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3396) | Reg 3396/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 |  | to do |
+| [31980R3398](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3398) | Reg 3398/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 |  | to do |
+| [31981R1492](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R1492) | Reg 1492/81 | C | on the conclusion of the Agreement on the text in the Greek language of the Agreement between the European... | 02, 11 | 0/0 |  | to do |
+| [31982R0161](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R0161) | Reg 161/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 |  | to do |
+| [31982R2690](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2690) | Reg 2690/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 |  | to do |
+| [31986R1797](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R1797) | Reg 1797/86 | C | abolishing certain postal fees for customs presentation | 02 | 0/0 |  | to do |
+| [31986R4017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R4017) | Reg 4017/86 | C | on the conclusion of the Agreement on the texts in the Spanish and Portuguese languages of the Agreement... | 02 | 0/0 |  | to do |
+| [31987R3443](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R3443) | Reg 3443/87 | C | concerning the conclusion of an Agreement in the form of an Exchange of Letters on the amendment of the... | 02 | 0/0 |  | to do |
+| [31988R1811](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R1811) | Reg 1811/88 | C | concerning the application of Decision 1/88 of the EEC- EFTA Joint Committee 'Common transit' amending... | 02 | 0/0 |  | to do |
+| [31989R2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2011) | Reg 2011/89 | C | concerning the application of Decision No 1/89 of the EEC-EFTA Joint Committee 'Simplification of... | 02 | 0/0 |  | to do |
+| [31991R3648](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31991R3648) | Reg 3648/91 | C | laying down the methods of using form 302 and repealing Regulation (EEC) No 3690/86 concerning the... | 02 | 0/0 |  | to do |
+| [31992R3912](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R3912) | Reg 3912/92 | C | on controls carried out within the Community in the field of road and inland waterway transport in respect... | 02, 07 | 2/0 |  | to do |
+| [31994R3036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R3036) | Reg 3036/94 | C | establishing economic outward processing arrangements applicable to certain textiles and clothing products... | 02 | 9/0 |  | to do |
+| [31997R1087](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R1087) | Reg 1087/97 | C | authorizing imports into the Canary Islands of textile and clothing products and certain quota products... | 02, 11 | 0/0 |  | to do |
+| [32000R0764](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R0764) | Reg 764/2000 | C | regarding the implementation of measures to intensify the EC-Turkey customs union | 02, 11 | 1/0 |  | to do |
+| [32008R1100](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1100) | Reg 1100/2008 | EP | on the elimination of controls performed at the frontiers of Member States in the field of road and inland... | 02, 07 | 1/0 |  | to do |
+| [32009R0116](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0116) | Reg 116/2009 | C | on the export of cultural goods (codified) | 02, 11 | 4/0 |  | to do |
+| [32009R0428](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0428) | Reg 428/2009 | C | setting up a Community regime for the control of exports, transfer, brokering and transit of dual-use... | 02, 18 | 37/2 |  | to do |
+| [32015R0475](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0475) | Reg 2015/475 | EP+C | on the safeguard measures provided for in the Agreement between the European Economic Community and the... | 02, 11 | 0/0 |  | to do |
+| [32019L0882](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882) | Dir 2019/882 | EP+C | on the accessibility requirements for products and services | 02, 06 | 43/2 |  | to do |
+| [32019R0880](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0880) | Reg 2019/880 | EP+C | on the introduction and the import of cultural goods | 02, 11, 16 | 3/0 |  | to do |
+| [32021R0821](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0821) | Reg 2021/821 | EP+C | setting up a Union regime for the control of exports, brokering, technical assistance, transit and... | 02, 18 | 54/0 |  | to do |
+| [32024R3015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R3015) | Reg 2024/3015 | EP+C | on prohibiting products made with forced labour on the Union market and amending Directive (EU) 2019/1937 | 02, 11 | 1/0 |  | to do |
 
 ## 02.50 Mutual assistance
 
 2 acts, 2 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [31997R0515](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0515) | Reg 515/97 | C | on mutual assistance between the administrative authorities of the Member States and cooperation between... | 02 | 58/21 | to do |
-| [32010L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0024) | Dir 2010/24 | C | concerning mutual assistance for the recovery of claims relating to taxes, duties and other measures | 02 | 15/23 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [31997R0515](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997R0515) | Reg 515/97 | C | on mutual assistance between the administrative authorities of the Member States and cooperation between... | 02 | 58/21 |  | to do |
+| [32010L0024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0024) | Dir 2010/24 | C | concerning mutual assistance for the recovery of claims relating to taxes, duties and other measures | 02 | 15/23 |  | to do |
 
 ## 02.60 Proceedings and penalties
 
 2 acts, 2 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [32005R0111](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0111) | Reg 111/2005 | C | laying down rules for the monitoring of trade between the Community and third countries in drug precursors | 02, 15, 19 | 5/11 | to do |
-| [32013R0608](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0608) | Reg 608/2013 | EP+C | concerning customs enforcement of intellectual property rights and repealing Council Regulation (EC)... | 02 | 13/6 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [32005R0111](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0111) | Reg 111/2005 | C | laying down rules for the monitoring of trade between the Community and third countries in drug precursors | 02, 15, 19 | 5/11 |  | to do |
+| [32013R0608](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0608) | Reg 608/2013 | EP+C | concerning customs enforcement of intellectual property rights and repealing Council Regulation (EC)... | 02 | 13/6 |  | to do |
 
 ## 02.70 International customs cooperation
 
 3 acts, 3 to do.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [31976R3237](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R3237) | Reg 3237/76 | C | on the advance implementation of the Technical Annexes and the advance use of the specimen TIR carnet of... | 02, 07 | 0/0 | to do |
-| [31978R2112](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2112) | Reg 2112/78 | C | concerning the conclusion of the Customs Convention on the international transport of goods under cover of... | 02, 07, 11 | 7/21 | to do |
-| [31984R1262](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1262) | Reg 1262/84 | C | concerning the conclusion of the International Convention on the Harmonization of Frontier Controls of Goods | 02, 11 | 4/0 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [31976R3237](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R3237) | Reg 3237/76 | C | on the advance implementation of the Technical Annexes and the advance use of the specimen TIR carnet of... | 02, 07 | 0/0 |  | to do |
+| [31978R2112](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2112) | Reg 2112/78 | C | concerning the conclusion of the Customs Convention on the international transport of goods under cover of... | 02, 07, 11 | 7/21 |  | to do |
+| [31984R1262](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1262) | Reg 1262/84 | C | concerning the conclusion of the International Convention on the Harmonization of Frontier Controls of Goods | 02, 11 | 4/0 |  | to do |
 
 ## Most cited Commission acts of this chapter
 
 The 15 most cited of 841; the full list is in `tools/coverage/data/acts.tsv`.
 
-| CELEX | Act | By | Short title | Chapters | Citations | Status |
-|---|---|---|---|---|---:|---|
-| [32000R2032](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R2032) | Reg 2032/2000 | COM | on the nomenclature of countries and territories for the external trade statistics of the Community and... | 02 | 338/0 | to do |
-| [32015R2447](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2447) | Reg 2015/2447 | COM impl | laying down detailed rules for implementing certain provisions of Regulation (EU) No 952/2013 of the... | 02 | 232/47 | to do |
-| [32015R2446](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2446) | Reg 2015/2446 | COM del | supplementing Regulation (EU) No 952/2013 of the European Parliament and of the Council as regards... | 02 | 92/40 | to do |
-| [31970L0050](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31970L0050) | Dir 70/50 | COM | based on the provisions of Article 33 (7), on the abolition of measures which have an effect equivalent to... | 02 | 0/69 | to do |
-| [31999R2543](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999R2543) | Reg 2543/1999 | COM | on the nomenclature of countries and territories for the external trade statistics of the Community and... | 02 | 27/0 | to do |
-| [32001R2020](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R2020) | Reg 2020/2001 | COM | on the nomenclature of countries and territories for the external trade statistics of the Community and... | 02 | 23/0 | to do |
-| [32016R0341](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0341) | Reg 2016/341 | COM del | supplementing Regulation (EU) No 952/2013 of the European Parliament and of the Council as regards... | 02 | 17/5 | to do |
-| [31992R3513](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R3513) | Reg 3513/92 | COM | concerning the classification of certain goods in the combined nomenclature | 02 | 14/1 | to do |
-| [32010R0578](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0578) | Reg 578/2010 | COM | on the implementation of Council Regulation (EC) No 1216/2009 as regards the system of granting export... | 02, 11 | 14/0 | to do |
-| [32020R0760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0760) | Reg 2020/760 | COM del | supplementing Regulation (EU) No 1308/2013 of the European Parliament and of the Council as regards the... | 02, 03 | 10/4 | to do |
-| [32020R0761](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0761) | Reg 2020/761 | COM impl | laying down rules for the application of Regulations (EU) No 1306/2013, (EU) No 1308/2013 and (EU) No... | 02, 03 | 8/4 | to do |
-| [32019R1666](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1666) | Reg 2019/1666 | COM del | supplementing Regulation (EU) 2017/625 of the European Parliament and of the Council as regards conditions... | 02 | 7/0 | to do |
-| [31990R0028](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R0028) | Reg 28/90 | COM | concerning the classification of certain goods in the codes 1108 11 00, 1108 12 00, 1108 13 00 and 1108 14... | 02 | 2/4 | to do |
-| [32004R0384](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0384) | Reg 384/2004 | COM | concerning the classification of certain goods in the Combined Nomenclature | 02 | 0/6 | to do |
-| [32002R2375](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2375) | Reg 2375/2002 | COM | opening and providing for the administration of Community tariff quotas for common wheat of a quality... | 02 | 6/0 | to do |
+| CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
+|---|---|---|---|---|---:|---|---|
+| [32000R2032](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R2032) | Reg 2032/2000 | COM | on the nomenclature of countries and territories for the external trade statistics of the Community and... | 02 | 338/0 |  | to do |
+| [32015R2447](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2447) | Reg 2015/2447 | COM impl | laying down detailed rules for implementing certain provisions of Regulation (EU) No 952/2013 of the... | 02 | 232/47 |  | to do |
+| [32015R2446](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2446) | Reg 2015/2446 | COM del | supplementing Regulation (EU) No 952/2013 of the European Parliament and of the Council as regards... | 02 | 92/40 |  | to do |
+| [31970L0050](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31970L0050) | Dir 70/50 | COM | based on the provisions of Article 33 (7), on the abolition of measures which have an effect equivalent to... | 02 | 0/69 |  | to do |
+| [31999R2543](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999R2543) | Reg 2543/1999 | COM | on the nomenclature of countries and territories for the external trade statistics of the Community and... | 02 | 27/0 |  | to do |
+| [32001R2020](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R2020) | Reg 2020/2001 | COM | on the nomenclature of countries and territories for the external trade statistics of the Community and... | 02 | 23/0 |  | to do |
+| [32016R0341](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0341) | Reg 2016/341 | COM del | supplementing Regulation (EU) No 952/2013 of the European Parliament and of the Council as regards... | 02 | 17/5 |  | to do |
+| [31992R3513](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R3513) | Reg 3513/92 | COM | concerning the classification of certain goods in the combined nomenclature | 02 | 14/1 |  | to do |
+| [32010R0578](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0578) | Reg 578/2010 | COM | on the implementation of Council Regulation (EC) No 1216/2009 as regards the system of granting export... | 02, 11 | 14/0 |  | to do |
+| [32020R0760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0760) | Reg 2020/760 | COM del | supplementing Regulation (EU) No 1308/2013 of the European Parliament and of the Council as regards the... | 02, 03 | 10/4 |  | to do |
+| [32020R0761](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0761) | Reg 2020/761 | COM impl | laying down rules for the application of Regulations (EU) No 1306/2013, (EU) No 1308/2013 and (EU) No... | 02, 03 | 8/4 |  | to do |
+| [32019R1666](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1666) | Reg 2019/1666 | COM del | supplementing Regulation (EU) 2017/625 of the European Parliament and of the Council as regards conditions... | 02 | 7/0 |  | to do |
+| [31990R0028](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R0028) | Reg 28/90 | COM | concerning the classification of certain goods in the codes 1108 11 00, 1108 12 00, 1108 13 00 and 1108 14... | 02 | 2/4 |  | to do |
+| [32004R0384](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0384) | Reg 384/2004 | COM | concerning the classification of certain goods in the Combined Nomenclature | 02 | 0/6 |  | to do |
+| [32002R2375](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002R2375) | Reg 2375/2002 | COM | opening and providing for the administration of Community tariff quotas for common wheat of a quality... | 02 | 6/0 |  | to do |

@@ -908,16 +908,16 @@ structure ListAct where
   /-- Groups and entities it lists (or adds). -/
   entities : Nat
 
-/-- Implementing Regulation 2016/1127: list of 10 persons and 22 groups and entities, in force
-    14 July 2016 (day after publication, OJ L 188, 13.7.2016); repealed by Art. 2 of
-    Implementing Regulation 2017/150 from 29 January 2017 (day after publication, OJ L 23,
-    28.1.2017). -/
+/-- Implementing Regulation 2016/1127: list of 10 persons and 22 groups and entities (Art. 1 and
+    the Annex), in force 14 July 2016 (Art. 3: day after publication, OJ L 188, 13.7.2016);
+    repealed by Art. 2 of Implementing Regulation 2017/150 from 29 January 2017 (day after
+    publication, OJ L 23, 28.1.2017). -/
 def impl2016_1127 : ListAct := ⟨"32016R1127", ⟨2016, 7, 14⟩, some ⟨2017, 1, 29⟩, 10, 22⟩
 
 /-- Implementing Regulation 2023/2765: adds two persons (entries 14 and 15) to the list of
-    Implementing Regulation 2023/1505, in force on publication, 7 December 2023. Spent from
-    16 January 2024, when Implementing Regulation 2024/329 (Art. 2) repealed 2023/1505 and
-    re-established the list, including both persons. One was deleted by Implementing
+    Implementing Regulation 2023/1505 (Art. 1), in force on publication, 7 December 2023
+    (Art. 2). Spent from 16 January 2024, when Implementing Regulation 2024/329 (Art. 2)
+    repealed 2023/1505 and re-established the list, including both persons. One was deleted by Implementing
     Regulation 2025/206 (from 1 February 2025), the other by 2025/1578 (from 31 July 2025). -/
 def impl2023_2765 : ListAct := ⟨"32023R2765", ⟨2023, 12, 7⟩, some ⟨2024, 1, 16⟩, 2, 0⟩
 

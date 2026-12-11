@@ -59,7 +59,8 @@ open EuLaw.Time EuLaw.Time.Reg1182_71 EuLaw.Institutions.AccessToDocuments
 
 namespace Dir88_361
 
-/-- Annex I: the thirteen headings of the nomenclature of capital movements. -/
+/-- Annex I: the thirteen headings of the nomenclature of capital movements, by which Art. 1(1)
+    classifies the movements whose restrictions Member States must abolish. -/
 inductive Heading where
   /-- I: direct investments. -/
   | directInvestment
@@ -232,7 +233,8 @@ inductive Justification where
   /-- Art. 65(1)(a): tax distinction between taxpayers not in the same situation. -/
   | taxDistinction
   /-- Art. 65(1)(b): prevention of infringements (tax, prudential), declaration procedures,
-      public policy or public security. -/
+      public policy or public security (taken over from Art. 4 of the Directive, which reserved
+      the same measures and declaration procedures). -/
   | prudentialOrDeclarationOrPublicPolicy
   /-- Art. 64(1): third-country restriction existing on the grandfather date. -/
   | grandfathered
@@ -725,7 +727,9 @@ theorem closeOut_symm (a b : Nat) : (closeOut a b).2 = (closeOut b a).2 := by
 theorem closeOut_le (a b : Nat) : (closeOut a b).2 ≤ max a b := by
   unfold closeOut; split <;> simp <;> omega
 
-/-- Resolution regimes whose restrictions prevail over Arts. 4 to 7 (Art. 1(6)). -/
+/-- Resolution regimes whose restrictions prevail over Arts. 4 to 7 (Art. 1(6)); Art. 9a states
+    that the Directive is without prejudice to the same acts (and to Directive 2008/48/EC, not
+    modelled). -/
 inductive Regime where
   /-- Directive 2014/59/EU (BRRD), Title IV, Chapters V and VI. -/
   | brrd

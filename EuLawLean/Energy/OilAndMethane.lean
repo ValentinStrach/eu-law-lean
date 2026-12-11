@@ -81,7 +81,8 @@ deliveries (tonnes, bunkers excluded) of motor gasoline, aviation gasoline, gaso
 fuel, kerosene-type jet fuel, other kerosene, gas/diesel oil and fuel oil, multiplied by 1,2. -/
 def consumptionCOE (deliveries : Nat) : Nat := deliveries * 1200
 
-/-- Art. 3(2) and (3) (as amended by 2018/1581): the reference year for a given date. From
+/-- Art. 3(2) and (3) (as amended by 2018/1581), applied to stock levels by Art. 4(2): the
+reference year for a given date. From
 1 January to 30 June the data of the last year but one are used, otherwise the previous year. -/
 def referenceYear (d : Date) : Nat :=
   if d.month ≤ 6 then d.year - 2 else d.year - 1
@@ -154,7 +155,8 @@ def grossCOE (h : Holdings) (m : Method) : Nat :=
     | .allProducts => h.allProducts
     | .mainFuels => h.mainFuels) * m.factor
 
-/-- Annex III: emergency stock level in kg COE, after the 10 % reduction (rounded down). -/
+/-- Art. 4(1) and Annex III: emergency stock level in kg COE, after the 10 % reduction (rounded
+down). -/
 def emergencyLevel (h : Holdings) (m : Method) : Nat := grossCOE h m * 9 / 10
 
 /-- Annex III last paragraph: no 10 % reduction when specific stocks are considered separately. -/
@@ -221,7 +223,8 @@ def cseConditionsInTime (published periodStart : Date) : Bool :=
 /-- Last day of a month. -/
 def monthEnd (y m : Nat) : Date := ⟨y, m, daysInMonth y m⟩
 
-/-- Annex IV: monthly summary of Art. 3 stocks due within 55 days of the end of the month. -/
+/-- Art. 12(1) and Annex IV: monthly summary of Art. 3 stocks due within 55 days of the end of the
+month. -/
 def annexIVDeadline (y m : Nat) : Date := (monthEnd y m).addDays 55
 
 /-- Art. 13(3): summaries of specific stocks during the following calendar month (last day). -/

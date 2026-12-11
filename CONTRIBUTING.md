@@ -26,6 +26,11 @@ directive and its implementing regulation). It contains:
 - `EuLawLean/<Area>/<Module>Tests.lean`: concrete cases checked with `#guard` or `by decide`;
 - the two import lines appended to `EuLawLean.lean`;
 - one line for the act in the `MODELLED` table of `tools/coverage/coverage.py`;
+- the act's entry in `tools/coverage/articles/<batch>.json` (added, or updated when the pull
+  request extends an act already modelled): the articles in force, and those covered or partly
+  covered, following [`tools/coverage/articles/README.md`](tools/coverage/articles/README.md).
+  Every covered or partly covered article must be cited ("Art. N") in the act's modules, and
+  `python3 -I tools/coverage/check_articles.py` must pass (CI runs it);
 - a row in the table of the right section of `README.md` (or a new section).
 
 Then regenerate the coverage files and commit them with the rest:
@@ -34,7 +39,9 @@ Then regenerate the coverage files and commit them with the rest:
 python3 -I tools/coverage/coverage.py
 ```
 
-The script reads cached CELLAR data from `tools/coverage/data/`, so it needs no network.
+The script reads cached CELLAR data from `tools/coverage/data/`, so it needs no network. For a
+newly modelled act, first cache its article list with
+`python3 -I tools/coverage/articles.py fetch <CELEX>` (this one needs the network).
 
 ## 3. Get the law right first
 

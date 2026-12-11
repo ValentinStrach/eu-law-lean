@@ -246,7 +246,8 @@ inductive Ground where
   /-- Payment by the listed person due under a contract concluded before the listing. -/
   | priorContract
   /-- Crediting of frozen accounts, interest and payments due, provided they are frozen (by
-      law). -/
+      law): Art. 5 Reg 1183/2005, Art. 10 Reg 1284/2009, Art. 3 Reg 356/2010, Art. 10 Reg
+      224/2014, Art. 8 Reg 747/2014, Art. 7 Reg 2023/2147. -/
   | crediting
   deriving DecidableEq, Repr
 

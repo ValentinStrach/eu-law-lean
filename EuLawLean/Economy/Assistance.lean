@@ -505,7 +505,7 @@ def repowerRevenue : Nat := 20000000000
 /-- NextGenerationEU amount of the Facility in 2018 prices: EUR 672.5 billion. -/
 theorem total2018 : grants2018 + loans2018 = 672500000000 := by decide
 
-/-- Art. 11(1) and 12(2),(3): the non-repayable amount is split 70 % (allocated until
+/-- Arts. 11(1), 12(2) and 12(3): the non-repayable amount is split 70 % (allocated until
     31 December 2022) and 30 % (allocated in 2023); in 2018 prices, EUR 218.75 billion and
     EUR 93.75 billion. -/
 theorem split_70_30 :

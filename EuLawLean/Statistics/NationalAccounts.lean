@@ -253,9 +253,9 @@ def Table.voluntary : Table → Bool
   | .t1F => true
   | _ => false
 
-/-- Compulsory deadlines of Annex B, in chronological order. Where the overview and the table
-    details give several deadlines (for example "4/9" for tables 6 and 7, more detail or a full
-    revision at the later one), both are listed. Table 27: provisional data at t+85 days,
+/-- Compulsory deadlines of Annex B (time limits of Art. 3(1)), in chronological order. Where
+    the overview and the table details give several deadlines (for example "4/9" for tables 6
+    and 7, more detail or a full revision at the later one), both are listed. Table 27: provisional data at t+85 days,
     finalised data retransmitted at t+3 months (both compulsory). Table 28A: compulsory data at
     t+100 and t+283 days. -/
 def Table.deadlines : Table → List Deadline
@@ -1027,7 +1027,7 @@ theorem rescaling_preserves_rates (a b k : Nat) : a * k * b = b * k * a := by
 def priceReference (i : Index) (y : Nat) : RefPeriod :=
   if i.quarterly then .quarter (y - 1) 4 else .month (y - 1) 12
 
-/-- Laspeyres-type aggregation (Art. 2(14), 3(2)): pairs (weight, price relative). Numerator
+/-- Laspeyres-type aggregation (Arts. 2(14) and 3(2)): pairs (weight, price relative). Numerator
     `Σ w r` and denominator `Σ w`. -/
 def laspeyresNum : List (Nat × Nat) → Nat
   | [] => 0
@@ -1092,7 +1092,7 @@ def divisions : List (String × String) :=
 def covered (betweenHouseholds rentalToPrivateLandlord : Bool) : Bool :=
   !betweenHouseholds || rentalToPrivateLandlord
 
-/-- Art. 12, 13: Regulation 2494/95 governs data up to 2016 and is repealed from 1 January 2017;
+/-- Arts. 12 and 13: Regulation 2494/95 governs data up to 2016 and is repealed from 1 January 2017;
     Regulation 2016/792 applies from data for January 2017. -/
 def governedBy2016Regulation (y : Nat) : Bool := y ≥ 2017
 
@@ -1124,7 +1124,7 @@ def BasicInfo.all : List BasicInfo :=
   [.expenditureWeights, .rentals, .compensationOfEmployees, .temporalAdjustment, .consumerPrices,
    .equipmentPrices, .constructionPrices, .spatialAdjustment]
 
-/-- Annex I point 2.1: minimum frequency of new data, in years. -/
+/-- Art. 5(2) and Annex I point 2.1: minimum frequency of new data, in years. -/
 def BasicInfo.frequencyYears : BasicInfo → Nat
   | .expenditureWeights | .rentals | .compensationOfEmployees | .temporalAdjustment => 1
   | .consumerPrices | .equipmentPrices | .constructionPrices => 3
@@ -1171,8 +1171,8 @@ def maxContribution (eligibleCosts : Nat) : Nat := eligibleCosts * 70 / 100
 theorem maxContribution_le (c : Nat) : maxContribution c ≤ c := by
   unfold maxContribution; omega
 
-/-- Annex I point 5.3.2: each Member State's PPP process is assessed at least once every six
-    years. -/
+/-- Art. 7(1) and Annex I point 5.3.2: each Member State's PPP process is assessed at least
+    once every six years. -/
 def assessmentDue (lastAssessmentYear : Nat) : Nat := lastAssessmentYear + 6
 
 /-- Annex II (as replaced by Regulation 2024/3171, from 1 September 2025): number of basic

@@ -515,7 +515,7 @@ def previousEndDate : Date := ⟨2026, 11, 30⟩
 def firstListing : Date := ⟨2020, 2, 27⟩
 
 /-- Implementing Regulation (EU) 2025/487 (Art. 12(4) review), published 12 March 2025, in force
-    the following day (Art. 2): entry 1 deleted. -/
+    the following day (Art. 2): entry 1 deleted (Art. 1 and Annex). -/
 def implReg2025_487InForce : Date := ⟨2025, 3, 13⟩
 
 /-- Implementing Regulation (EU) 2025/2396, published 25 November 2025, in force the following
@@ -897,7 +897,7 @@ inductive Good where
   /-- Annex XIf: textiles (Art. 16h). -/
   | textiles
   /-- Annexes XIg to XIk: food and agricultural products, machinery and electrical equipment,
-      earth and stone, wood, vessels, import (Arts. 16j to 16n). -/
+      earth and stone, wood, vessels, import (Arts. 16j, 16k, 16l, 16m and 16n). -/
   | ungsr2397Imports
   /-- Annex XIl part A: industrial machinery, transport vehicles, iron, steel and other metals,
       export (Art. 16p). -/

@@ -542,7 +542,7 @@ inductive Limit904 where
   | ossIdentification
   /-- Art. 46(2), 46(3): OSS return data and payments: 10 days after the end of the month. -/
   | ossReturnAndPayment
-  /-- Art. 47e(2), 47f: IOSS return data and payments: 20 days after the end of the month. -/
+  /-- Arts. 47e(2) and 47f: IOSS return data and payments: 20 days after the end of the month. -/
   | iossReturnAndPayment
   /-- Art. 47i(5): records not received within 30 days of the request. -/
   | recordsRequest

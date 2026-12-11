@@ -176,9 +176,10 @@ def appliesOn (a : Act) (d : Date) : Bool :=
 def freezesSomebody (a : Act) : Bool :=
   listedCount a .un + listedCount a .autonomous > 0
 
-/-- SS Art. 22(4), Bu 13(4), Ma 12(4), Ni 13(4), GB 11(4), Tu 12(4): the autonomous list is
-    reviewed "at regular intervals and at least every 12 months". The UN list of South Sudan
-    follows the Sanctions Committee (Art. 20(3)) and has no Union review period. -/
+/-- SS Art. 22(4), Bu Art. 13(4), Ma Art. 12(4), Ni Art. 13(4), GB Art. 11(4), Tu Art. 12(4): the
+    autonomous list is reviewed "at regular intervals and at least every 12 months". The UN list
+    of South Sudan follows the Sanctions Committee (Art. 20(3)) and has no Union review
+    period. -/
 def reviewPeriodMonths : Annex → Option Nat
   | .autonomous => some 12
   | .un => none
@@ -480,8 +481,8 @@ def infoDeadline (a : Act) (hol : List Date) (authorisedOn : Date) : Option Nat 
 
 /-- What is added to a frozen account. -/
 inductive Addition where
-  /-- Funds transferred by third parties (SS 13(1), Bu 6(1), Ma 6(1), Ni 7(1), GB 6(2),
-      Tu 6(2)); the institution informs the authority without delay. -/
+  /-- Funds transferred by third parties (SS Art. 13(1), Bu Art. 6(1), Ma Art. 6(1), Ni Art.
+      7(1), GB Art. 6(2), Tu Art. 6(2)); the institution informs the authority without delay. -/
   | thirdPartyTransfer
   /-- Interest or other earnings. -/
   | interest
@@ -643,10 +644,12 @@ def nigerFailureToReport (hol : List Date) (listedOn : Date) (reportedOn : Optio
 def nigerForwardDeadline (hol : List Date) (receivedOn : Date) : Nat :=
   periodEnd hol receivedOn (.weeks 2)
 
-/-- Circumvention (SS 15, Bu 8, Ma 8, Ni 9(1), GB 2(3), Tu 2(3)): the Reg 269/2014 test. -/
+/-- Circumvention (SS Art. 15, Bu Art. 8, Ma Art. 8, Ni Art. 9(1), GB Art. 2(3), Tu Art. 2(3)):
+    the Reg 269/2014 test. -/
 def circumventionUnder (_a : Act) (p : Reg269.Participation) : Bool := Reg269.circumvents p
 
-/-- SS 17, Bu 10, Ma 10, Ni 11: the no-claims clause. Guinea-Bissau and Tunisia have none. -/
+/-- SS Art. 17, Bu Art. 10, Ma Art. 10, Ni Art. 11: the no-claims clause. Guinea-Bissau and
+    Tunisia have none. -/
 def hasNoClaims : Act → Bool
   | .guineaBissau | .tunisia => false
   | _ => true

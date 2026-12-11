@@ -380,7 +380,7 @@ inductive PhasingOut where
   | notApplicable | no | yes
   deriving DecidableEq, Repr
 
-/-- Annex: euro adoption date. -/
+/-- Annex (Art. 1a): euro adoption date. -/
 def adoption : Country → Date
   | belgium | germany | spain | france | ireland | italy | luxembourg | netherlands | austria
   | portugal | finland => ⟨1999, 1, 1⟩

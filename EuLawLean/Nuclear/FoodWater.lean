@@ -511,7 +511,7 @@ theorem radon_outcome_mono_level {l l' c : Nat} (hl : l ≤ l')
     analysis of other artificial radionuclides. -/
 def tritiumTriggersAnalysis (c : Nat) : Bool := decide (tritiumPV < c)
 
-/-! ### Screening for the indicative dose (Annex III, point 1) -/
+/-! ### Screening for the indicative dose (Art. 6(2), Annex III, point 1) -/
 
 /-- Annex III, point 1(b): recommended screening levels, gross alpha 0.1 Bq/l. -/
 def grossAlphaScreen : Nat := 100
@@ -647,7 +647,7 @@ theorem each_below_but_sum_fails :
     idFormulaHolds [(.ra226, 300)] = true ∧ idFormulaHolds [(.po210, 50)] = true ∧
       idFormulaHolds [(.ra226, 300), (.po210, 50)] = false := by decide
 
-/-! ### Monitoring frequencies (Annex II, point 6) -/
+/-! ### Monitoring frequencies (Art. 6(1), Annex II, point 6) -/
 
 /-- Annex II, point 6: minimum number of samples a year for a supply zone distributing or
     producing `v` litres a day (yearly average). 0 stands for "frequency decided by the Member
