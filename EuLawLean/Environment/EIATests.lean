@@ -290,6 +290,60 @@ private def ngo : ReviewClaim := {
   nationalStageReached := true,
   exhaustionRequiredByNationalLaw := true, priorAdministrativeReviewExhausted := true }
 
+-- Art. 11: apply national standing criteria and preserve both Gruber review routes.
+private def affectedNeighbour : ReviewClaim := {
+  otherwiseMemberOfPublicConcerned := true, sufficientInterestEstablished := true
+}
+
+#guard !affectedNeighbour.hasStanding .sufficientInterest
+#guard !NegativeScreeningReview.safeguardsMet {} affectedNeighbour .sufficientInterest
+#guard NegativeScreeningReview.safeguardsMet
+  { directChallengeAvailable := true } affectedNeighbour .sufficientInterest
+#guard NegativeScreeningReview.safeguardsMet
+  { screeningReviewOnConsentChallengeAvailable := true } affectedNeighbour .sufficientInterest
+#guard !NegativeScreeningReview.safeguardsMet
+  { screeningReviewOnConsentChallengeAvailable := true, screeningDecisionBindsClaimant := true }
+  affectedNeighbour .sufficientInterest
+#guard NegativeScreeningReview.safeguardsMet {} affectedNeighbour .maintainingImpairmentOfRight
+
+#guard ngo.ngoGroundProtected .nationalRuleImplementingEUEnvironmentalLaw
+#guard ngo.ngoGroundProtected .directlyEffectiveEUEnvironmentalRule
+#guard !ngo.ngoGroundProtected .other
+#guard !({ ngo with qualifyingEnvironmentalNGO := false }).ngoGroundProtected
+  .nationalRuleImplementingEUEnvironmentalLaw
+
+private def lawfulReviewGrounds : ReviewGroundsRules := {
+  defectsInCompletedAssessmentReviewable := true, defectsInCompletedScreeningReviewable := true
+}
+private def reasonableReviewCosts : ReviewCostAssessment := {
+  costsWithinClaimantResources := true, costsObjectivelyReasonable := true
+}
+private def fairReview : ReviewProcedure := {
+  independentImpartialBodyEstablishedByLaw := true,
+  substantiveAndProceduralLegalityReviewable := true,
+  fairEquitableTimelyAndNotProhibitivelyExpensive := true,
+  practicalAccessInformationPublic := true,
+  nationalStageReached := true,
+  exhaustionRequiredByNationalLaw := true,
+  priorAdministrativeReviewExhausted := true
+}
+
+#guard fairReview.legalSafeguardsMet true lawfulReviewGrounds reasonableReviewCosts
+#guard !fairReview.legalSafeguardsMet false lawfulReviewGrounds reasonableReviewCosts
+#guard !({ fairReview with practicalAccessInformationPublic := false }).legalSafeguardsMet
+  true lawfulReviewGrounds reasonableReviewCosts
+#guard !({ fairReview with independentImpartialBodyEstablishedByLaw := false }).legalSafeguardsMet
+  true lawfulReviewGrounds reasonableReviewCosts
+#guard !({ lawfulReviewGrounds with defectsInCompletedAssessmentReviewable := false }).safeguardsMet
+#guard !({ lawfulReviewGrounds with defectsInCompletedScreeningReviewable := false }).safeguardsMet
+#guard !({ lawfulReviewGrounds with groundsLimitedToThoseRaisedAdministratively := true }).safeguardsMet
+#guard !({ lawfulReviewGrounds with applicantMustProveDefectAffectedDecision := true }).safeguardsMet
+#guard !({ reasonableReviewCosts with costsWithinClaimantResources := false }).notProhibitivelyExpensive
+#guard !({ reasonableReviewCosts with costsObjectivelyReasonable := false }).notProhibitivelyExpensive
+#guard !reviewClaimReady ngo .sufficientInterest { fairReview with nationalStageReached := false }
+#guard reviewClaimReady ngo .sufficientInterest {
+  fairReview with exhaustionRequiredByNationalLaw := false, priorAdministrativeReviewExhausted := false }
+
 -- The two transitional tests are independent and the cutoff is exclusive.
 #guard screeningVersion (.occurredOn ⟨2017, 5, 15⟩) == .original
 #guard screeningVersion (.occurredOn ⟨2017, 5, 16⟩) == .amended
