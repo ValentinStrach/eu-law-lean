@@ -1187,6 +1187,8 @@ import EuLawLean.Migration.EUAA
 import EuLawLean.Migration.EUAATests
 import EuLawLean.Migration.EuLISA
 import EuLawLean.Migration.EuLISATests
+import EuLawLean.Migration.EntryExitSystem
+import EuLawLean.Migration.EntryExitSystemTests
 import EuLawLean.Social.FreeMovementWorkers
 import EuLawLean.Social.FreeMovementWorkersTests
 import EuLawLean.CivilJustice.RomeII
