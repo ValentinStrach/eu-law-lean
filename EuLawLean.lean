@@ -409,3 +409,5 @@ import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
 import EuLawLean.Social.EqualTreatmentSocialSecurity
 import EuLawLean.Social.EqualTreatmentSocialSecurityTests
+import EuLawLean.Social.GenderEquality
+import EuLawLean.Social.GenderEqualityTests
