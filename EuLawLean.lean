@@ -999,6 +999,8 @@ import EuLawLean.Finance.UCITS
 import EuLawLean.Finance.UCITSTests
 import EuLawLean.Fisheries.Baltic
 import EuLawLean.Fisheries.BalticTests
+import EuLawLean.Fisheries.CCAMLR
+import EuLawLean.Fisheries.CCAMLRTests
 import EuLawLean.Fisheries.CatchStatistics
 import EuLawLean.Fisheries.CatchStatisticsTests
 import EuLawLean.Programmes.Investment
