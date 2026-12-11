@@ -13017,6 +13017,43 @@
     ],
     "note": "Art. 1 (scope) is modelled but missing from the CELLAR article list because the consolidated text heads it 'Article l'."
   },
+  "31999L0094": {
+    "version": "01999L0094-20081211",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "2",
+      "5",
+      "9",
+      "10",
+      "12",
+      "13",
+      "14"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "note": "Annex I to IV checks are computed; qualitative duties are Boolean inputs, so Arts. 6, 7, 8 and 11 are partly covered."
+  },
   "32013R0608": {
     "version": "32013R0608",
     "articles": [
