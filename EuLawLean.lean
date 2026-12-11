@@ -283,6 +283,8 @@ import EuLawLean.Company.Audit
 import EuLawLean.Company.AuditTests
 import EuLawLean.IP.Enforcement
 import EuLawLean.IP.EnforcementTests
+import EuLawLean.IP.PlantVariety
+import EuLawLean.IP.PlantVarietyTests
 import EuLawLean.Company.Restructuring
 import EuLawLean.Company.RestructuringTests
 import EuLawLean.Copyright.InfoSoc
