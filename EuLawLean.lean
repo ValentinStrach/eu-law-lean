@@ -184,6 +184,8 @@ import EuLawLean.Agriculture.VegetableSeed
 import EuLawLean.Agriculture.VegetableSeedTests
 import EuLawLean.Agriculture.Organic
 import EuLawLean.Agriculture.OrganicTests
+import EuLawLean.Agriculture.POSEI
+import EuLawLean.Agriculture.POSEITests
 import EuLawLean.Agriculture.PlantHealth
 import EuLawLean.Agriculture.PlantHealthTests
 import EuLawLean.Agriculture.RuralDevelopment
