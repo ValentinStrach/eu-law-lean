@@ -433,3 +433,5 @@ import EuLawLean.Transport.PublicServiceContracts
 import EuLawLean.Transport.PublicServiceContractsTests
 import EuLawLean.CivilJustice.RomeI
 import EuLawLean.CivilJustice.RomeITests
+import EuLawLean.Procurement.Concessions
+import EuLawLean.Procurement.ConcessionsTests
