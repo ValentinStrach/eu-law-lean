@@ -1109,6 +1109,8 @@ import EuLawLean.Environment.MiningWaste
 import EuLawLean.Environment.MiningWasteTests
 import EuLawLean.Environment.GMO
 import EuLawLean.Environment.GMOTests
+import EuLawLean.Environment.GMOTransboundary
+import EuLawLean.Environment.GMOTransboundaryTests
 import EuLawLean.Environment.Groundwater
 import EuLawLean.Environment.GroundwaterTests
 import EuLawLean.Environment.INSPIRE
