@@ -1021,6 +1021,8 @@ import EuLawLean.Migration.FamilyReunification
 import EuLawLean.Migration.FamilyReunificationTests
 import EuLawLean.Migration.Frontex
 import EuLawLean.Migration.FrontexTests
+import EuLawLean.Migration.Interoperability
+import EuLawLean.Migration.InteroperabilityTests
 import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
 import EuLawLean.Migration.SchengenBorders
