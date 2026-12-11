@@ -212,6 +212,8 @@ import EuLawLean.Food.GeneralFoodLaw
 import EuLawLean.Food.FoodInformation
 import EuLawLean.Food.FoodSupplements
 import EuLawLean.Food.FoodSupplementsTests
+import EuLawLean.Food.GMFoodFeed
+import EuLawLean.Food.GMFoodFeedTests
 import EuLawLean.Food.Tests
 import EuLawLean.Health.Regime
 import EuLawLean.Health.CentralisedScope
