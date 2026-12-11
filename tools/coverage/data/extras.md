@@ -52,15 +52,15 @@ Modelled Commission acts:
 
 ### Treaty articles cited in the Lean code
 
-Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the generated `EuLawLean/CrossRef/Data/` is skipped), in forms such as "Art. 107(1) TFEU", "Article 16(4) TEU", "Art. 47 of the Charter", "Arts. 63 to 66 TFEU", "Art. 1 of Protocol No 12". Cited in the Lean code is not the same as formalised.
+Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the generated `EuLawLean/CrossRef/Data/` is skipped), in forms such as "Art. 107(1) TFEU", "Article 16(4) TEU", "Art. 47 of the Charter", "Arts. 63 to 66 TFEU", "Art. 1 of Protocol No 12". Cited in the Lean code is not the same as formalised. An article counts as modelled when it is named in a declaration docstring (`/-- ... -/`), which Lean attaches to the definition, theorem, structure or inductive type that models it; module headers and plain comments do not count.
 
-| Treaty | Articles cited | Numbered articles | Share | Files |
-|---|---:|---:|---:|---:|
-| TEU | 13 | 55 | 23.6 % | 28 |
-| TFEU | 108 | 358 | 30.2 % | 136 |
-| Charter | 22 | 54 | 40.7 % | 28 |
-| Euratom | 7 | 136 | 5.1 % | 4 |
-| Protocols (counted per protocol) | 6 | 37 | 16.2 % | 35 |
+| Treaty | Articles modelled | Articles cited | Numbered articles | Modelled share | Files |
+|---|---:|---:|---:|---:|---:|
+| TEU | 9 | 13 | 55 | 16.4 % | 28 |
+| TFEU | 84 | 108 | 358 | 23.5 % | 136 |
+| Charter | 11 | 22 | 54 | 20.4 % | 28 |
+| Euratom | 4 | 7 | 136 | 2.9 % | 4 |
+| Protocols (counted per protocol) | 4 | 6 | 37 | 10.8 % | 35 |
 
 Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55; TFEU: Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358; Charter: Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54; Euratom: Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136; Protocols: Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol.
 

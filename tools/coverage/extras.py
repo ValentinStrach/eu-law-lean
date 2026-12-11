@@ -11,7 +11,8 @@ dimensions worth monitoring:
   2. Treaty articles cited in the Lean code (TEU, TFEU, Charter of Fundamental Rights, Euratom
      Treaty, Protocols to the TEU and TFEU): every EuLawLean/**/*.lean file except the
      generated EuLawLean/CrossRef/Data/ (act titles), comments, docstrings and string literals
-     alike. Cited is not formalised: the counts say only that the article is named.
+     alike. Cited is not formalised: the counts say only that the article is named. Modelled
+     counts only the articles named in a declaration docstring (/-- ... -/).
   3. Case law of the Court of Justice, the General Court and the Civil Service Tribunal cited in
      the same files (C-123/45, T-150/26, F-1/10, C-4/07 P, joined cases and ranges, old style
      "Case 120/73", ECLI identifiers).
@@ -207,8 +208,9 @@ def treaty_articles(files=None):
     def add(t, art, f):
         cites[t].setdefault(art, set()).add(f)
 
-    for path in files:
-        text, f = lean_text(path), rel(path)
+    modelled = {t: set() for t in TREATY_ORDER}   # treaty -> articles cited in a declaration docstring
+
+    def scan(text, f, add):
         for m in ART_RE.finditer(text):
             nums = article_numbers(m.group("list"))
             if m.group("tfeu"):
@@ -239,6 +241,15 @@ def treaty_articles(files=None):
             if rx.search(text):
                 add("Protocols", f"No {pn}", f)
 
+    for path in files:
+        text, f = lean_text(path), rel(path)
+        scan(text, f, add)
+        # Modelled: named in a declaration docstring (/-- ... -/), which Lean attaches to the
+        # def, theorem, structure or inductive that follows it; module docs (/-! ... -/) and
+        # plain comments do not count.
+        docs = " ".join(re.findall(r"/--(.*?)-/", text, re.S))
+        scan(docs, f, lambda t, a, _f: modelled[t].add(a))
+
     def key(a):
         m = re.match(r"(?:No (\d+)(?:, Art\. )?)?(\d*)([a-z]*)", a)
         return tuple(int(x) if x and x.isdigit() else -1 for x in m.groups()[:2]) + (m.group(3),)
@@ -254,6 +265,8 @@ def treaty_articles(files=None):
             valid = [a for a in units if 1 <= int(re.match(r"\d+", a).group()) <= (225 if t == "Euratom" else total)]
         out[t] = {
             "total": total, "source": source, "cited": len(valid), "share": pct(len(valid), total),
+            "modelled": len([a for a in valid if a in modelled[t]]),
+            "modelled_share": pct(len([a for a in valid if a in modelled[t]]), total),
             "out_of_range": [a for a in units if a not in valid],
             "articles": {a: sorted(cites[t][a]) for a in sorted(cites[t], key=key)},
             "files": sorted(set().union(*cites[t].values())) if cites[t] else [],
@@ -518,12 +531,17 @@ def render(d):
           "Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the generated "
           "`EuLawLean/CrossRef/Data/` is skipped), in forms such as \"Art. 107(1) TFEU\", "
           "\"Article 16(4) TEU\", \"Art. 47 of the Charter\", \"Arts. 63 to 66 TFEU\", "
-          "\"Art. 1 of Protocol No 12\". Cited in the Lean code is not the same as formalised.", "",
-          "| Treaty | Articles cited | Numbered articles | Share | Files |", "|---|---:|---:|---:|---:|"]
+          "\"Art. 1 of Protocol No 12\". Cited in the Lean code is not the same as formalised. "
+          "An article counts as modelled when it is named in a declaration docstring (`/-- ... -/`), "
+          "which Lean attaches to the definition, theorem, structure or inductive type that models it; "
+          "module headers and plain comments do not count.", "",
+          "| Treaty | Articles modelled | Articles cited | Numbered articles | Modelled share | Files |",
+          "|---|---:|---:|---:|---:|---:|"]
     for name in TREATY_ORDER:
         x = t[name]
         unit = " (counted per protocol)" if name == "Protocols" else ""
-        L.append(f"| {name}{unit} | {x['cited']} | {x['total']} | {x['share']} | {len(x['files'])} |")
+        L.append(f"| {name}{unit} | {x['modelled']} | {x['cited']} | {x['total']} | {x['modelled_share']} | "
+                 f"{len(x['files'])} |")
     L += ["", "Denominators: " + "; ".join(f"{n}: {TREATIES[n][1]}" for n in TREATY_ORDER) + ".", ""]
     for name in TREATY_ORDER:
         x = t[name]

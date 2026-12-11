@@ -1614,10 +1614,10 @@ def progress_svg(main, dark=False):
     ex = json.load(open(os.path.join(DATA, "extras.json")))
     tr, cx = ex["treaties"], ex["crossref"]["all"]
     rows = [("Commission acts modelled", ex["commission"]["modelled"], ex["commission"]["total"]),
-            ("TFEU articles cited", tr["TFEU"]["cited"], tr["TFEU"]["total"]),
-            ("TEU articles cited", tr["TEU"]["cited"], tr["TEU"]["total"]),
-            ("Charter articles cited", tr["Charter"]["cited"], tr["Charter"]["total"]),
-            ("Euratom Treaty articles cited", tr["Euratom"]["cited"], tr["Euratom"]["total"]),
+            (f"TFEU articles modelled ({tr['TFEU']['cited']} cited)", tr["TFEU"]["modelled"], tr["TFEU"]["total"]),
+            (f"TEU articles modelled ({tr['TEU']['cited']} cited)", tr["TEU"]["modelled"], tr["TEU"]["total"]),
+            (f"Charter articles modelled ({tr['Charter']['cited']} cited)", tr["Charter"]["modelled"], tr["Charter"]["total"]),
+            (f"Euratom Treaty articles modelled ({tr['Euratom']['cited']} cited)", tr["Euratom"]["modelled"], tr["Euratom"]["total"]),
             ("Acts with cross-references checked", xr, n),
             ("Dangling-reference candidates reviewed", cx["reviewed"], cx["operative_candidates"])]
     H = 350 + 20 * len(notes) + 60 + 26 * len(rows) + 24

@@ -359,6 +359,8 @@
    "source": "Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55",
    "cited": 13,
    "share": "23.6 %",
+   "modelled": 9,
+   "modelled_share": "16.4 %",
    "out_of_range": [],
    "articles": {
     "2": [
@@ -458,6 +460,8 @@
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
    "cited": 108,
    "share": "30.2 %",
+   "modelled": 84,
+   "modelled_share": "23.5 %",
    "out_of_range": [],
    "articles": {
     "3": [
@@ -1065,6 +1069,8 @@
    "source": "Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54",
    "cited": 22,
    "share": "40.7 %",
+   "modelled": 11,
+   "modelled_share": "20.4 %",
    "out_of_range": [],
    "articles": {
     "1": [
@@ -1194,6 +1200,8 @@
    "source": "Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136",
    "cited": 7,
    "share": "5.1 %",
+   "modelled": 4,
+   "modelled_share": "2.9 %",
    "out_of_range": [],
    "articles": {
     "7": [
@@ -1231,6 +1239,8 @@
    "source": "Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol",
    "cited": 6,
    "share": "16.2 %",
+   "modelled": 4,
+   "modelled_share": "10.8 %",
    "out_of_range": [],
    "articles": {
     "No 3": [
