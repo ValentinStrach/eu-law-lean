@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 7 formalised, 9 partial (a few articles), 79 to do (formalised in Lean: 16.8 %). Articles: 167 of 1,698 covered (9.8 %), 88 partly, in the 16 of 16 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 7 formalised, 10 partial (a few articles), 78 to do (formalised in Lean: 17.9 %). Articles: 172 of 1,794 covered (9.6 %), 99 partly, in the 17 of 17 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -21,7 +21,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.20 Sectoral application
 
-79 acts, 68 to do.
+79 acts, 67 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R1060](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1060) | Reg 1060/2009 | EP+C | on credit rating agencies | 06 | 25/2 |  | to do |
 | [32009R1071](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1071) | Reg 1071/2009 | EP+C | establishing common rules concerning the conditions to be complied with to pursue the occupation of road... | 06, 07 | 16/33 |  | to do |
 | [32010L0013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0013) | Dir 2010/13 | EP+C | on the coordination of certain provisions laid down by law, regulation or administrative action in Member... | 06 | 28/71 |  | to do |
-| [32010R1093](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1093) | Reg 1093/2010 | EP+C | establishing a European Supervisory Authority (European Banking Authority), amending Decision... | 06, 10 | 350/70 |  | to do |
+| [32010R1093](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1093) | Reg 1093/2010 | EP+C | establishing a European Supervisory Authority (European Banking Authority), amending Decision... | 06, 10 | 350/70 | 5/96, 11 partly | partial: EBA Regulation as amended by 2019/2175, 2024/1620 and 2025/2088: scope (Art. 1(2), (3)), instruments and their effect (Art. 8(2)), RTS and ITS procedure with the Commission's three months (ITS extendable by one month), six-week resubmission, adoption without a draft and the RTS objection period of three plus three months (Arts. 10, 13 to 15), guidelines and recommendations with comply-or-explain in two months (Art. 16), breach of Union law with its two-month, ten-working-day and three-month limits and decisions to financial institutions (Art. 17), emergency decisions (Art. 18), binding mediation (Art. 19), Board of Supervisors majorities (Art. 44(1), (3b)), Board of Appeal majority, appeal and decision periods (Arts. 58(6), 60), reasoned advice (Art. 60a), court review (Art. 61, C-911/19); not modelled: governance and Management Board, peer reviews, information collection, colleges, systemic risk, budget, delegation and revocation (Arts. 11, 12) |
 | [32010R1094](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1094) | Reg 1094/2010 | EP+C | establishing a European Supervisory Authority (European Insurance and Occupational Pensions Authority),... | 06, 10 | 133/39 |  | to do |
 | [32010R1095](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1095) | Reg 1095/2010 | EP+C | establishing a European Supervisory Authority (European Securities and Markets Authority), amending... | 06, 10 | 412/13 |  | to do |
 | [32011L0061](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0061) | Dir 2011/61 | EP+C | on Alternative Investment Fund Managers and amending Directives 2003/41/EC and 2009/65/EC and Regulations... | 06 | 80/17 |  | to do |

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 5 formalised, 1 partial (a few articles), 123 to do (formalised in Lean: 4.7 %). Articles: 71 of 148 covered (48.0 %), 27 partly, in the 6 of 6 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 5 formalised, 2 partial (a few articles), 122 to do (formalised in Lean: 5.4 %). Articles: 80 of 180 covered (44.4 %), 42 partly, in the 7 of 7 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -150,7 +150,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.40 Air transport
 
-23 acts, 22 to do.
+23 acts, 21 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -164,7 +164,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32005R2111](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R2111) | Reg 2111/2005 | EP+C | on the establishment of a Community list of air carriers subject to an operating ban within the Community... | 07 | 17/3 |  | to do |
 | [32006L0093](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0093) | Dir 2006/93 | EP+C | on the regulation of the operation of aeroplanes covered by Part II, Chapter 3 , Volume 1 of Annex 16 to... | 07, 15 | 2/1 |  | to do |
 | [32008R0300](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0300) | Reg 300/2008 | EP+C | on common rules in the field of civil aviation security and repealing Regulation (EC) No 2320/2002 | 07 | 18/3 |  | to do |
-| [32008R1008](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1008) | Reg 1008/2008 | EP+C | on common rules for the operation of air services in the Community (Recast) | 07 | 43/89 |  | to do |
+| [32008R1008](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1008) | Reg 1008/2008 | EP+C | on common rules for the operation of air services in the Community (Recast) | 07 | 43/89 | 9/32, 15 partly | partial: air services Regulation as amended up to Delegated Regulation 2020/2115: licence requirement and exemptions (Art. 3); licence conditions with more than 50 % ownership and effective control by Member States or their nationals (Art. 4); financial conditions for new applicants: obligations for 24 months, three months of costs without income, three-year business plan, EUR 100 000 net capital for small aircraft and the EUR 3 million option (Art. 5); three-month repute documents (Art. 7(3)); review, resubmission, accounts, 10 % shareholding notice within 14 days (Art. 8); mandatory and discretionary suspension, temporary licence of 12 months, COVID-19 deferral (Art. 9); three-month decision (Art. 10(1)); mail insurance (Art. 11); third-country wet lease: safety, exceptional needs for seven months renewable once, seasonal and operational grounds, M2 agreements, reciprocity (Art. 13); intra-Community services (Art. 15); public service obligations: imposition, notices, exclusive access for four or five years, expiry after 12 months, seven-month emergency carrier, tender deadlines, compensation cap, document and decision deadlines (Arts. 16 to 18); traffic distribution within 90 minutes (Art. 19(2)); environmental measures of three years (Art. 20); emergency measures of 14 days with agreed prolongations and the COVID-19 window (Arts. 21, 21a); pricing freedom (Art. 22, C-487/12, C-290/16); final price, itemisation, every display and opt-in supplements (Art. 23, C-573/13); groundhandling derogations (Art. 24a); delegation end, repeal, entry into force (Arts. 25a, 27, 28); not modelled: AOC cooperation (Art. 6), registration (Art. 12), right to be heard (Art. 14), code shares (Art. 15(4) and (5)), qualitative PSO criteria (Art. 16(3)) and tender selection (Art. 17(7)), penalties, committee and cooperation (Arts. 24, 25, 25b, 26), Annex I |
 | [32009L0012](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0012) | Dir 2009/12 | EP+C | on airport charges | 07 | 7/12 |  | to do |
 | [32009R0080](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0080) | Reg 80/2009 | EP+C | on a Code of Conduct for computerised reservation systems and repealing Council Regulation (EEC) No 2299/89 | 07 | 2/1 |  | to do |
 | [32009R0487](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0487) | Reg 487/2009 | C | on the application of Article 81(3) of the Treaty to certain categories of agreements and concerted... | 07, 08 | 0/0 |  | to do |

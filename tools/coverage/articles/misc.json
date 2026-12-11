@@ -43,36 +43,6 @@
     ],
     "note": "Art. 6(1), site selection procedure (Arts. 4 and 5) and species Arts. 12 to 15 only in part."
   },
-  "31996R2185": {
-    "version": "31996R2185",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10"
-    ],
-    "covered": [
-      "10"
-    ],
-    "partly": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9"
-    ],
-    "note": "Grounds (Art. 2), reasons to think and strict necessity (Art. 5), good time (Art. 4), need to know (Art. 8(1)), resistance (Art. 9), national procedure and data protection are Boolean inputs; national access rights are an input to Art. 7."
-  },
   "32002R0178": {
     "version": "02002R0178-20260101",
     "articles": [
@@ -1219,34 +1189,6 @@
     ],
     "note": "Arts. 3, 4, 13, 16, 18 and 22 not modelled."
   },
-  "32015L1535": {
-    "version": "32015L1535",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
-    "covered": [
-      "7",
-      "11"
-    ],
-    "partly": [
-      "1",
-      "5",
-      "6",
-      "9"
-    ],
-    "note": "Arts. 1 and 5: classification findings are Boolean inputs and the content of notifications is not modelled; Art. 6: standstill periods, lapse and urgency modelled, reporting duties of Art. 6(2) and 6(7) not; Art. 9: scope of the reference duty modelled, the reference itself is a Boolean input."
-  },
   "32017R0745": {
     "version": "02017R0745-20261109",
     "articles": [
@@ -2306,45 +2248,6 @@
     ],
     "note": "Art. 3 scope fully modelled with legal qualifications (required, sets the framework, small area, likely significance) as inputs; Arts. 5 to 10 procedural duties are Boolean inputs; Art. 13(3) treats a first formal preparatory act on 21 July 2004 as subsequent; Art. 12(3) evaluation reports dated at seven-year intervals from 21 July 2006."
   },
-  "32002L0046": {
-    "version": "02002L0046-20251126",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "8",
-      "15",
-      "16"
-    ],
-    "partly": [
-      "4",
-      "5",
-      "6",
-      "7",
-      "9",
-      "10"
-    ],
-    "note": "Annexes I and II transcribed in full; no harmonised Art. 5 limits adopted, so limits are a parameter; qualitative labelling duties are Boolean inputs."
-  },
   "32004L0035": {
     "version": "02004L0035-20190626",
     "articles": [
@@ -2560,5 +2463,102 @@
       "52"
     ],
     "note": "Annex II cut-off criteria, Art. 4(7), approval periods, procedure time limits, zones, mutual recognition, comparative assessment, parallel trade, emergencies and data protection; Arts. 4 and 29 partly (criteria as inputs). Art. 30 applied until 14 June 2016."
+  },
+  "31996R2185": {
+    "version": "31996R2185",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "10"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "note": "Grounds (Art. 2), reasons to think and strict necessity (Art. 5), good time (Art. 4), need to know (Art. 8(1)), resistance (Art. 9), national procedure and data protection are Boolean inputs; national access rights are an input to Art. 7."
+  },
+  "32002L0046": {
+    "version": "02002L0046-20251126",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "8",
+      "15",
+      "16"
+    ],
+    "partly": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "10"
+    ],
+    "note": "Annexes I and II transcribed in full; no harmonised Art. 5 limits adopted, so limits are a parameter; qualitative labelling duties are Boolean inputs."
+  },
+  "32015L1535": {
+    "version": "32015L1535",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "7",
+      "11"
+    ],
+    "partly": [
+      "1",
+      "5",
+      "6",
+      "9"
+    ],
+    "note": "Arts. 1 and 5: classification findings are Boolean inputs and the content of notifications is not modelled; Art. 6: standstill periods, lapse and urgency modelled, reporting duties of Art. 6(2) and 6(7) not; Art. 9: scope of the reference duty modelled, the reference itself is a Boolean input."
   }
 }
