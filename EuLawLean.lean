@@ -955,6 +955,8 @@ import EuLawLean.Economy.EuroSurveillance
 import EuLawLean.Economy.EuroSurveillanceTests
 import EuLawLean.Economy.Capital
 import EuLawLean.Economy.CapitalTests
+import EuLawLean.Economy.ECBSanctions
+import EuLawLean.Economy.ECBSanctionsTests
 import EuLawLean.Economy.ECBStatistics
 import EuLawLean.Economy.ECBStatisticsTests
 import EuLawLean.Economy.EURI
