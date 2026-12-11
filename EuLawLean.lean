@@ -262,6 +262,8 @@ import EuLawLean.Social.PostingOfWorkers
 import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
 import EuLawLean.Trade.Measures
+import EuLawLean.Trade.SealProducts
+import EuLawLean.Trade.SealProductsTests
 import EuLawLean.Trade.Timeline
 import EuLawLean.Trade.AntiSubsidy
 import EuLawLean.Trade.Tests

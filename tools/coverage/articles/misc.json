@@ -4197,6 +4197,34 @@
     ],
     "note": "2007 Hague Protocol Arts. 1-8, 11, 14 read on CELLAR (annex to Decision 2009/941, CELEX 32009D0941) and modelled; territorial positions from recitals 46-48 of 32009R0004 and recitals 10-12 of 2009/941; Danish exclusion of Chapters III and VII stated as an assumption. CJEU case law not cited."
   },
+  "32009R1007": {
+    "version": "02009R1007-20151018",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "5a",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "8"
+    ],
+    "partly": [
+      "3",
+      "4a",
+      "6"
+    ],
+    "note": "Art. 3(1) conditions are qualitative Boolean inputs; implementing regulation under Art. 3(4) not read"
+  },
   "32004R0852": {
     "version": "02004R0852-20210324",
     "articles": [
