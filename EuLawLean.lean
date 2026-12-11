@@ -238,6 +238,8 @@ import EuLawLean.Customs.UCC
 import EuLawLean.Digital.AudiovisualMedia
 import EuLawLean.Digital.AudiovisualMediaTests
 import EuLawLean.Customs.LowValue
+import EuLawLean.Customs.MutualAssistance
+import EuLawLean.Customs.MutualAssistanceTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
