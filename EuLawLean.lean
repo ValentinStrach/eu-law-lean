@@ -237,6 +237,8 @@ import EuLawLean.Customs.CN2027
 import EuLawLean.Customs.UCC
 import EuLawLean.Digital.AudiovisualMedia
 import EuLawLean.Digital.AudiovisualMediaTests
+import EuLawLean.Digital.BEREC
+import EuLawLean.Digital.BERECTests
 import EuLawLean.Customs.LowValue
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
