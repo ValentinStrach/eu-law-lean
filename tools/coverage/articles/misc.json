@@ -4717,6 +4717,45 @@
     ],
     "note": "Version 01998L0005-20130701; Art. 10 reuses the compensation measures of Directive 2005/36 (Social/ProfessionalQualifications); UK titles counted until 31 December 2020."
   },
+  "31998L0006": {
+    "version": "01998L0006-20220528",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "6a",
+      "9",
+      "11",
+      "12",
+      "13"
+    ],
+    "partly": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10"
+    ],
+    "note": "Art. 6a modelled on price spells; the prior price is proved to be the lowest price applied in the reference period. Arts. 4(1), 5, 6, 7, 8 and 10 rely on Boolean findings or Member State options."
+  },
   "32004R0805": {
     "version": "02004R0805-20250501",
     "articles": [
