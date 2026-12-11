@@ -5628,6 +5628,53 @@
     ],
     "note": "Categories, procedures, small series, individual and end-of-series approvals, market surveillance tests, penalties and fines; technical requirements and safeguard procedures not modelled."
   },
+  "32018R0973": {
+    "version": "02018R0973-20190814",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "6",
+      "12",
+      "15",
+      "16",
+      "18",
+      "19"
+    ],
+    "partly": [
+      "3",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "14",
+      "17"
+    ],
+    "note": "Ranges of FMSY and reference points are inputs requested from ICES (Arts. 4(2), 6); the Regulation has no annex. Art. 7(1) read as the proportional ICES rule. No prior notification period or designated ports in the act (Joint Statement on control)."
+  },
   "32002L0053": {
     "version": "02002L0053-20040418",
     "articles": [
