@@ -32,7 +32,7 @@ Four Council Regulations, texts retrieved from CELLAR on 10 December 2026:
   Directive 80/836/Euratom (sealed source, activity, exemption levels of its Art. 4(a), (b),
   reporting duty of its Art. 3) was repealed by Directive 96/29/Euratom and that one by
   Directive 2013/59/Euratom (Art. 107), whose correlation table makes the references run to
-  2013/59 (sealed source Art. 4(83), exemption values of Annex VII, notification and
+  2013/59 (sealed source Art. 4(90), exemption values of Annex VII, notification and
   authorisation Arts. 25 to 29). The Art. 6 first return (third quarter 1993) and Art. 8 date
   (1 July 1993) are spent.
 * Reg. 2021/100: in force, programme period 1 January 2021 to 31 December 2027 (Art. 1(1)).
@@ -150,7 +150,7 @@ namespace Shipments
 
 /-- The kinds of radioactive substance the Regulation distinguishes (Art. 2). -/
 inductive Substance where
-  /-- A sealed source within the meaning of the basic safety standards (now Art. 4(83) of
+  /-- A sealed source within the meaning of the basic safety standards (now Art. 4(90) of
       Directive 2013/59/Euratom). -/
   | sealedSource
   /-- Art. 2: "other relevant source", a non-sealed radioactive substance intended for use of
