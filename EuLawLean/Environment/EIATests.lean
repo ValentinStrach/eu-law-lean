@@ -379,4 +379,36 @@ private def ngo : ReviewClaim := {
 example : directiveAddressee True := trivial
 example : ¬ directiveAddressee False := id
 
+-- Art. 14: verify the Annex VI row count, unique old labels and empty cells.
+#guard annexVICorrelation.length == 137
+#guard (annexVICorrelation.filterMap (·.repealedProvision)).length == 133
+#guard (annexVICorrelation.filterMap (·.codifiedProvision)).length == 135
+#guard (annexVICorrelation.filterMap (·.repealedProvision)).eraseDups.length == 133
+#guard (annexVICorrelation.filterMap (·.codifiedProvision)).eraseDups.length == 135
+#guard ((annexVICorrelation.filter (·.repealedProvision.isNone)).filterMap
+  (·.codifiedProvision)) == ["Article 14", "Article 15", "Annex V", "Annex VI"]
+
+#guard resolveAnnexVIReference ⟨2012, 2, 16⟩ "Article 2(2a)" == .repealNotInForce
+#guard resolveAnnexVIReference ⟨2012, 2, 30⟩ "Article 2(2a)" == .invalidDate
+#guard resolveAnnexVIReference directiveEntryIntoForce "Article 2(2a)" == .codified "Article 2(3)"
+#guard resolveAnnexVIReference directiveEntryIntoForce "Article 7(2)-7(5)" ==
+  .codified "Article 7(2)-7(5)"
+#guard resolveAnnexVIReference directiveEntryIntoForce "Article 10a, fourth and fifth paragraphs" ==
+  .codified "Article 11(4), first and second subparagraphs"
+#guard resolveAnnexVIReference directiveEntryIntoForce "Article 11(3)" ==
+  .noCorrespondingProvision
+#guard resolveAnnexVIReference directiveEntryIntoForce "Article 12(1)" ==
+  .noCorrespondingProvision
+#guard resolveAnnexVIReference directiveEntryIntoForce "Article 15" == .citationNotListed
+#guard resolveAnnexVIReference directiveEntryIntoForce "Annex I, point 22" ==
+  .codified "Annex I, point 24"
+#guard resolveAnnexVIReference directiveEntryIntoForce "Annex I, point 24" ==
+  .codified "Annex I, point 23"
+#guard resolveAnnexVIReference directiveEntryIntoForce "Annex II, point 2(d), third indent" ==
+  .codified "Annex II, point 2(d)(iii)"
+#guard resolveAnnexVIReference directiveEntryIntoForce "Annex III, point 2, third indent, point (h)" ==
+  .codified "Annex III, point 2(c)(viii)"
+#guard resolveAnnexVIReference directiveEntryIntoForce "Annex IV, point 7" ==
+  .codified "Annex IV, point 8"
+
 end EuLaw.Environment.EIA

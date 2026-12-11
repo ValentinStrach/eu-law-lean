@@ -11,8 +11,8 @@ The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside thi
 
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
 uses independently established qualitative qualifications and checks Annex I quantitative thresholds.
-Full national transposition, substantive environmental findings, the historical procedure and
-the Annex VI correlation table are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
+Full national transposition, substantive environmental findings and the historical assessment
+procedure are outside the coverage. Arts. 2(2)-(3), 5, 6, 8a, 9 and 11 are represented at
 the level of the procedural obligations stated below. Scientific evidence, reasonable time, significance,
 relevance, national rules and legal qualifications are inputs. A report heading marked present is
 evidence of presence only. Project inputs record qualifications for the whole project, including
@@ -1284,11 +1284,192 @@ def earlierDirectiveRepealInForce (date : Date) : Finding :=
   else .unknown
 
 /-- Art. 14: a reference to the repealed directive must be read as a reference to this
-    directive once repeal is effective. The Annex VI lookup of individual provisions
-    remains outside the model. -/
+    directive once repeal is effective. -/
 def mustReadAsCurrentDirective
     (date : Date) (refersToRepealedDirective : Finding) : Finding :=
   (earlierDirectiveRepealInForce date).and refersToRepealedDirective
+
+/-- Art. 14, Annex VI: one correlation row. An empty cell has no corresponding
+    provision on that side. Labels are citations in the English table. -/
+structure AnnexVIRow where
+  repealedProvision : Option String
+  codifiedProvision : Option String
+  deriving DecidableEq, Repr
+
+/-- Art. 14, Annex VI: the complete correlation table, retaining its grouped rows.
+    The right column refers to the 2011 codification. Later amendments to the text
+    of those provisions are outside this lookup. Source: CELEX 02011L0092-20140515,
+    Annex VI, printed pages 32 to 35 and the final continuation. -/
+def annexVICorrelation : List AnnexVIRow :=
+  [⟨some "Article 1(1)", some "Article 1(1)"⟩,
+   ⟨some "Article 1(2), first subparagraph", some "Article 1(2), introductory wording"⟩,
+   ⟨some "Article 1(2), second subparagraph, introductory wording", some "Article 1(2)(a), introductory wording"⟩,
+   ⟨some "Article 1(2), second subparagraph, first indent", some "Article 1(2), point (a), first indent"⟩,
+   ⟨some "Article 1(2), second subparagraph, second indent", some "Article 1(2), point (a), second indent"⟩,
+   ⟨some "Article 1(2), third subparagraph", some "Article 1(2), point (b)"⟩,
+   ⟨some "Article 1(2), fourth subparagraph", some "Article 1(2), point (c)"⟩,
+   ⟨some "Article 1(2), fifth subparagraph", some "Article 1(2), point (d)"⟩,
+   ⟨some "Article 1(2), sixth subparagraph", some "Article 1(2), point (e)"⟩,
+   ⟨some "Article 1(3)", some "Article 1(2), point (f)"⟩,
+   ⟨some "Article 1(4)", some "Article 1(3)"⟩,
+   ⟨some "Article 1(5)", some "Article 1(4)"⟩,
+   ⟨some "Article 2(1)", some "Article 2(1)"⟩,
+   ⟨some "Article 2(2)", some "Article 2(2)"⟩,
+   ⟨some "Article 2(2a)", some "Article 2(3)"⟩,
+   ⟨some "Article 2(3)", some "Article 2(4)"⟩,
+   ⟨some "Article 3, introductory wording", some "Article 3, introductory wording"⟩,
+   ⟨some "Article 3, first indent", some "Article 3, point (a)"⟩,
+   ⟨some "Article 3, second indent", some "Article 3, point (b)"⟩,
+   ⟨some "Article 3, third indent", some "Article 3, point (c)"⟩,
+   ⟨some "Article 3, fourth indent", some "Article 3, point (d)"⟩,
+   ⟨some "Article 4", some "Article 4"⟩,
+   ⟨some "Article 5(1)", some "Article 5(1)"⟩,
+   ⟨some "Article 5(2)", some "Article 5(2)"⟩,
+   ⟨some "Article 5(3), introductory wording", some "Article 5(3), introductory wording"⟩,
+   ⟨some "Article 5(3), first indent", some "Article 5(3), point (a)"⟩,
+   ⟨some "Article 5(3), second indent", some "Article 5(3), point (b)"⟩,
+   ⟨some "Article 5(3), third indent", some "Article 5(3), point (c)"⟩,
+   ⟨some "Article 5(3), fourth indent", some "Article 5(3), point (d)"⟩,
+   ⟨some "Article 5(3), fifth indent", some "Article 5(3), point (e)"⟩,
+   ⟨some "Article 5(4)", some "Article 5(4)"⟩,
+   ⟨some "Article 6", some "Article 6"⟩,
+   ⟨some "Article 7(1), introductory wording", some "Article 7(1), first subparagraph, introductory wording"⟩,
+   ⟨some "Article 7(1), point (a)", some "Article 7(1), first subparagraph, point (a)"⟩,
+   ⟨some "Article 7(1), point (b)", some "Article 7(1), first subparagraph, point (b)"⟩,
+   ⟨some "Article 7(1), final wording", some "Article 7(1), second subparagraph"⟩,
+   ⟨some "Article 7(2)-7(5)", some "Article 7(2)-7(5)"⟩,
+   ⟨some "Article 8", some "Article 8"⟩,
+   ⟨some "Article 9(1), introductory wording", some "Article 9, introductory wording"⟩,
+   ⟨some "Article 9(1), first indent", some "Article 9(1), point (a)"⟩,
+   ⟨some "Article 9(1), second indent", some "Article 9(1), point (b)"⟩,
+   ⟨some "Article 9(1), third indent", some "Article 9(1), point (c)"⟩,
+   ⟨some "Article 9(2)", some "Article 9(2)"⟩,
+   ⟨some "Article 10", some "Article 10"⟩,
+   ⟨some "Article 10a, first paragraph", some "Article 11(1)"⟩,
+   ⟨some "Article 10a, second paragraph", some "Article 11(2)"⟩,
+   ⟨some "Article 10a, third paragraph", some "Article 11(3)"⟩,
+   ⟨some "Article 10a, fourth and fifth paragraphs", some "Article 11(4), first and second subparagraphs"⟩,
+   ⟨some "Article 10a, sixth paragraph", some "Article 11(5)"⟩,
+   ⟨some "Article 11(1)", some "Article 12(1)"⟩,
+   ⟨some "Article 11(2)", some "Article 12(2)"⟩,
+   ⟨some "Article 11(3)", none⟩,
+   ⟨some "Article 11(4)", some "Article 12(3)"⟩,
+   ⟨some "Article 12(1)", none⟩,
+   ⟨some "Article 12(2)", some "Article 13"⟩,
+   ⟨none, some "Article 14"⟩,
+   ⟨none, some "Article 15"⟩,
+   ⟨some "Article 14", some "Article 16"⟩,
+   ⟨some "Annex I, point 1", some "Annex I, point 1"⟩,
+   ⟨some "Annex I, point 2, first indent", some "Annex I, point 2(a)"⟩,
+   ⟨some "Annex I, point 2, second indent", some "Annex I, point 2(b)"⟩,
+   ⟨some "Annex I, point 3(a)", some "Annex I, point 3(a)"⟩,
+   ⟨some "Annex I, point 3(b), introductory wording", some "Annex I, point 3(b), introductory wording"⟩,
+   ⟨some "Annex I, point 3(b), first indent", some "Annex I, point 3(b)(i)"⟩,
+   ⟨some "Annex I, point 3(b), second indent", some "Annex I, point 3(b)(ii)"⟩,
+   ⟨some "Annex I, point 3(b), third indent", some "Annex I, point 3(b)(iii)"⟩,
+   ⟨some "Annex I, point 3(b), fourth indent", some "Annex I, point 3(b)(iv)"⟩,
+   ⟨some "Annex I, point 3(b), fifth indent", some "Annex I, point 3(b)(v)"⟩,
+   ⟨some "Annex I, point 4, first indent", some "Annex I, point 4(a)"⟩,
+   ⟨some "Annex I, point 4, second indent", some "Annex I, point 4(b)"⟩,
+   ⟨some "Annex I, point 5", some "Annex I, point 5"⟩,
+   ⟨some "Annex I, point 6, introductory wording", some "Annex I, point 6, introductory wording"⟩,
+   ⟨some "Annex I, point 6(i)", some "Annex I, point 6(a)"⟩,
+   ⟨some "Annex I, point 6(ii)", some "Annex I, point 6(b)"⟩,
+   ⟨some "Annex I, point 6(iii)", some "Annex I, point 6(c)"⟩,
+   ⟨some "Annex I, point 6(iv)", some "Annex I, point 6(d)"⟩,
+   ⟨some "Annex I, point 6(v)", some "Annex I, point 6(e)"⟩,
+   ⟨some "Annex I, point 6(vi)", some "Annex I, point 6(f)"⟩,
+   ⟨some "Annex I, points 7-15", some "Annex I, points 7-15"⟩,
+   ⟨some "Annex I, point 16, introductory wording", some "Annex I, point 16, introductory wording"⟩,
+   ⟨some "Annex I, point 16, first indent", some "Annex I, point 16(a)"⟩,
+   ⟨some "Annex I, point 16, second indent", some "Annex I, point 16(b)"⟩,
+   ⟨some "Annex I, points 17-21", some "Annex I, points 17-21"⟩,
+   ⟨some "Annex I, point 22", some "Annex I, point 24"⟩,
+   ⟨some "Annex I, point 23", some "Annex I, point 22"⟩,
+   ⟨some "Annex I, point 24", some "Annex I, point 23"⟩,
+   ⟨some "Annex II, point 1", some "Annex II, point 1"⟩,
+   ⟨some "Annex II, point 2(a), (b) and (c)", some "Annex II, point 2(a), (b) and (c)"⟩,
+   ⟨some "Annex II, point 2(d), introductory wording", some "Annex II, point 2(d), introductory wording"⟩,
+   ⟨some "Annex II, point 2(d), first indent", some "Annex II, point 2(d)(i)"⟩,
+   ⟨some "Annex II, point 2(d), second indent", some "Annex II, point 2(d)(ii)"⟩,
+   ⟨some "Annex II, point 2(d), third indent", some "Annex II, point 2(d)(iii)"⟩,
+   ⟨some "Annex II, point 2(d), final wording", some "Annex II, point 2(d), final wording"⟩,
+   ⟨some "Annex II, point 2(e)", some "Annex II, point 2(e)"⟩,
+   ⟨some "Annex II, points 3-12", some "Annex II, points 3-12"⟩,
+   ⟨some "Annex II, point 13, first indent", some "Annex II, point 13(a)"⟩,
+   ⟨some "Annex II, point 13, second indent", some "Annex II, point 13(b)"⟩,
+   ⟨some "Annex III, point 1, introductory wording", some "Annex III, point 1, introductory wording"⟩,
+   ⟨some "Annex III, point 1, first indent", some "Annex III, point 1(a)"⟩,
+   ⟨some "Annex III, point 1, second indent", some "Annex III, point 1(b)"⟩,
+   ⟨some "Annex III, point 1, third indent", some "Annex III, point 1(c)"⟩,
+   ⟨some "Annex III, point 1, fourth indent", some "Annex III, point 1(d)"⟩,
+   ⟨some "Annex III, point 1, fifth indent", some "Annex III, point 1(e)"⟩,
+   ⟨some "Annex III, point 1, sixth indent", some "Annex III, point 1(f)"⟩,
+   ⟨some "Annex III, point 2, introductory wording", some "Annex III, point 2, introductory wording"⟩,
+   ⟨some "Annex III, point 2, first indent", some "Annex III, point 2(a)"⟩,
+   ⟨some "Annex III, point 2, second indent", some "Annex III, point 2(b)"⟩,
+   ⟨some "Annex III, point 2, third indent, introductory wording", some "Annex III, point 2(c), introductory wording"⟩,
+   ⟨some "Annex III, point 2, third indent, point (a)", some "Annex III, point 2(c)(i)"⟩,
+   ⟨some "Annex III, point 2, third indent, point (b)", some "Annex III, point 2(c)(ii)"⟩,
+   ⟨some "Annex III, point 2, third indent, point (c)", some "Annex III, point 2(c)(iii)"⟩,
+   ⟨some "Annex III, point 2, third indent, point (d)", some "Annex III, point 2(c)(iv)"⟩,
+   ⟨some "Annex III, point 2, third indent, point (e)", some "Annex III, point 2(c)(v)"⟩,
+   ⟨some "Annex III, point 2, third indent, point (f)", some "Annex III, point 2(c)(vi)"⟩,
+   ⟨some "Annex III, point 2, third indent, point (g)", some "Annex III, point 2(c)(vii)"⟩,
+   ⟨some "Annex III, point 2, third indent, point (h)", some "Annex III, point 2(c)(viii)"⟩,
+   ⟨some "Annex III, point 3, introductory wording", some "Annex III, point 3, introductory wording"⟩,
+   ⟨some "Annex III, point 3, first indent", some "Annex III, point 3(a)"⟩,
+   ⟨some "Annex III, point 3, second indent", some "Annex III, point 3(b)"⟩,
+   ⟨some "Annex III, point 3, third indent", some "Annex III, point 3(c)"⟩,
+   ⟨some "Annex III, point 3, fourth indent", some "Annex III, point 3(d)"⟩,
+   ⟨some "Annex III, point 3, fifth indent", some "Annex III, point 3(e)"⟩,
+   ⟨some "Annex IV, point 1, introductory wording", some "Annex IV, point 1, introductory wording"⟩,
+   ⟨some "Annex IV, point 1, first indent", some "Annex IV, point 1(a)"⟩,
+   ⟨some "Annex IV, point 1, second indent", some "Annex IV, point 1(b)"⟩,
+   ⟨some "Annex IV, point 1, third indent", some "Annex IV, point 1(c)"⟩,
+   ⟨some "Annex IV, points 2 and 3", some "Annex IV, points 2 and 3"⟩,
+   ⟨some "Annex IV, point 4, introductory wording", some "Annex IV, point 4, first subparagraph, introductory wording"⟩,
+   ⟨some "Annex IV, point 4, first indent", some "Annex IV, point 4, first subparagraph, point (a)"⟩,
+   ⟨some "Annex IV, point 4, second indent", some "Annex IV, point 4, first subparagraph, point (b)"⟩,
+   ⟨some "Annex IV, point 4, third indent", some "Annex IV, point 4, first subparagraph, point (c)"⟩,
+   ⟨some "Annex IV, point 4, final wording", some "Annex IV, point 5"⟩,
+   ⟨some "Annex IV, point 5", some "Annex IV, point 6"⟩,
+   ⟨some "Annex IV, point 6", some "Annex IV, point 7"⟩,
+   ⟨some "Annex IV, point 7", some "Annex IV, point 8"⟩,
+   ⟨none, some "Annex V"⟩,
+   ⟨none, some "Annex VI"⟩]
+
+/-- Art. 14, Annex VI: distinguish an unlisted citation from an explicit empty
+    cell in the codified column and from a repeal that has yet to take effect. -/
+inductive AnnexVIResolution where
+  | codified (provision : String)
+  | noCorrespondingProvision
+  | citationNotListed
+  | repealNotInForce
+  | invalidDate
+  deriving DecidableEq, Repr
+
+/-- Art. 14, Annex VI: resolve a reference to Directive 85/337/EEC at a given date.
+    Pass the English row label, including the group label for a grouped row.
+    This lookup does not parse free-form citations or decide the applicable
+    historical assessment procedure. -/
+def resolveAnnexVIReference (date : Date) (repealedProvision : String) : AnnexVIResolution :=
+  match earlierDirectiveRepealInForce date with
+  | .unknown => .invalidDate
+  | .no => .repealNotInForce
+  | .yes =>
+    match annexVICorrelation.find? (fun row => row.repealedProvision == some repealedProvision) with
+    | none => .citationNotListed
+    | some row =>
+      match row.codifiedProvision with
+      | none => .noCorrespondingProvision
+      | some provision => .codified provision
+
+/-- Art. 14: the table does not redirect an old citation before the repeal. -/
+theorem annexVIReferenceBeforeRepeal (date : Date) (provision : String)
+    (h : earlierDirectiveRepealInForce date = .no) :
+    resolveAnnexVIReference date provision = .repealNotInForce := by
+  simp [resolveAnnexVIReference, h]
 
 /-- Art. 16: membership at the relevant time determines the directive's addressees. -/
 def directiveAddressee (isMemberStateAtRelevantTime : Prop) : Prop :=
