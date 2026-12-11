@@ -50,6 +50,8 @@ import EuLawLean.Agriculture.AnimalKilling
 import EuLawLean.Agriculture.AnimalKillingTests
 import EuLawLean.Agriculture.AnimalTransport
 import EuLawLean.Agriculture.AnimalTransportTests
+import EuLawLean.Agriculture.BeetSeed
+import EuLawLean.Agriculture.BeetSeedTests
 import EuLawLean.Agriculture.BovineIdentification
 import EuLawLean.Agriculture.BovineIdentificationTests
 import EuLawLean.AIAct.Tests
