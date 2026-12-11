@@ -256,6 +256,54 @@
     ],
     "note": "2012 wording modelled: amendments by Directive 2026/1472 apply from 2 July 2028 (Art. 26b from 2 July 2030); amended articles are partly at most."
   },
+  "32013L0040": {
+    "version": "32013L0040",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "partly": [
+      "13",
+      "14"
+    ],
+    "note": "Arts. 13 and 14 (contact points, reporting channels, statistics) modelled as Boolean inputs, apart from the eight-hour period of Art. 13(1)."
+  },
   "32014L0042": {
     "version": "02014L0042-20140519",
     "articles": [
