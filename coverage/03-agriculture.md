@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 1 formalised, 4 partial (a few articles), 155 to do (formalised in Lean: 3.1 %). Articles: 29 of 569 covered (5.1 %), 20 partly, in the 5 of 5 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 1 formalised, 6 partial (a few articles), 153 to do (formalised in Lean: 4.4 %). Articles: 55 of 749 covered (7.3 %), 64 partly, in the 7 of 7 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -107,7 +107,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.50 Approximation of laws and health measures
 
-55 acts, 55 to do.
+55 acts, 53 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -154,8 +154,8 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R0767](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0767) | Reg 767/2009 | EP+C | on the placing on the market and use of feed, amending European Parliament and Council Regulation (EC) No... | 03 | 20/0 |  | to do |
 | [32009R1069](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1069) | Reg 1069/2009 | EP+C | Animal by-products Regulation | 03 | 76/24 |  | to do |
 | [32009R1099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1099) | Reg 1099/2009 | C | on the protection of animals at the time of killing | 03, 15 | 15/9 |  | to do |
-| [32009R1107](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1107) | Reg 1107/2009 | EP+C | concerning the placing of plant protection products on the market and repealing Council Directives... | 03 | 140/219 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/64)) |
-| [32012R0528](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0528) | Reg 528/2012 | EP+C | concerning the making available on the market and use of biocidal products | 03, 13 | 69/116 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/64)) |
+| [32009R1107](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1107) | Reg 1107/2009 | EP+C | concerning the placing of plant protection products on the market and repealing Council Directives... | 03 | 140/219 | 16/83, 13 partly | partial: Plant protection products: approval of active substances with the Annex II cut-off criteria (mutagen, carcinogen and reprotoxic 1A/1B, endocrine disruptors, POP, PBT, vPvB) and the Art. 4(7) derogation, candidates for substitution (Art. 24), low-risk (Art. 22) and basic substances (Art. 23), approval periods (Arts. 5 and 14), procedure time limits (Arts. 9 to 13), Annex I zones, zonal and mutual recognition time limits (Arts. 37 and 40 to 42), low-risk products (Art. 47), comparative assessment (Art. 50), parallel trade (Art. 52), emergency authorisations (Art. 53), data protection (Art. 59), with C-616/17; not modelled: dossiers and confidentiality (Arts. 7, 8, 10, 16 and 63 as amended by 2019/1381), safeners, synergists and co-formulants, withdrawal, adjuvants, minor uses, data sharing, labelling, controls and penalties (Chapters VII to X) |
+| [32012R0528](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0528) | Reg 528/2012 | EP+C | concerning the making available on the market and use of biocidal products | 03, 13 | 69/116 | 10/97, 31 partly | partial: Biocidal Products Regulation: product-types and main groups of Annex V, scope (Art. 2), approval of active substances with the exclusion criteria and derogation (Arts. 4, 5, 9), candidates for substitution and approval and renewal period ceilings (Arts. 10, 12), evaluation and renewal time limits (Arts. 7, 8, 13, 14), authorisation periods, general public bar and comparative assessment (Arts. 17, 19(4) and (5), 23), simplified, national, mutual recognition and Union authorisation routes with their time limits and Union eligibility phasing (Arts. 25 to 46), parallel trade (Art. 53), treated articles (Art. 58), data protection, letters of access and data sharing (Arts. 59 to 63) and the review-programme data protection ends of Art. 95(5) as amended by 2026/1165; not modelled: the Art. 19(1) conditions (inputs), summary of product characteristics, cancellation and amendment of authorisations, technical equivalence, derogations, labelling, advertising and information, the Agency, fees, and most transitional measures |
 | [32016R0429](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0429) | Reg 2016/429 | EP+C | on transmissible animal diseases and amending and repealing certain acts in the area of animal health... | 03 | 83/4 |  | to do; cross-references checked (agriculture) |
 | [32016R1012](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1012) | Reg 2016/1012 | EP+C | ‘Animal Breeding Regulation’ | 03 | 11/3 |  | to do |
 | [32016R2031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R2031) | Reg 2016/2031 | EP+C | on protective measures against pests of plants, amending Regulations (EU) No 228/2013, (EU) No 652/2014... | 03 | 40/2 |  | to do; cross-references checked (agriculture) |

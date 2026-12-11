@@ -629,6 +629,7 @@
      "EuLawLean/Institutions/Comitology.lean"
     ],
     "349": [
+     "EuLawLean/Environment/WaterFramework.lean",
      "EuLawLean/Regional/CPR2014.lean",
      "EuLawLean/Regional/CanaryIslands.lean",
      "EuLawLean/Regional/ERDF.lean",
@@ -680,6 +681,7 @@
     "EuLawLean/Economy/FiscalRules.lean",
     "EuLawLean/Economy/Misc.lean",
     "EuLawLean/Environment/Species.lean",
+    "EuLawLean/Environment/WaterFramework.lean",
     "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/GDPR/Fines.lean",
     "EuLawLean/IP/PlantVariety.lean",
@@ -858,12 +860,12 @@
   }
  },
  "case_law": {
-  "distinct": 483,
+  "distinct": 486,
   "by_court": {
-   "Court of Justice": 473,
+   "Court of Justice": 476,
    "General Court": 10
   },
-  "files": 153,
+  "files": 158,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1737,6 +1739,10 @@
    "C-419/13": [
     "EuLawLean/Copyright/InfoSoc.lean"
    ],
+   "C-461/13": [
+    "EuLawLean/Environment/WaterFramework.lean",
+    "EuLawLean/Environment/WaterFrameworkTests.lean"
+   ],
    "C-516/13": [
     "EuLawLean/Copyright/InfoSoc.lean"
    ],
@@ -2105,6 +2111,9 @@
    "C-411/17": [
     "EuLawLean/Environment/EIA.lean"
    ],
+   "C-450/17": [
+    "EuLawLean/Banking/SSM.lean"
+   ],
    "C-469/17": [
     "EuLawLean/Copyright/InfoSoc.lean"
    ],
@@ -2124,6 +2133,10 @@
    "C-516/17": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-616/17": [
+    "EuLawLean/Chemicals/PlantProtectionProducts.lean",
+    "EuLawLean/Chemicals/PlantProtectionProductsTests.lean"
    ],
    "C-637/17": [
     "EuLawLean/Competition/Damages.lean",
@@ -3307,8 +3320,17 @@
    "EuLawLean/AirPassenger/Reg261/Downgrading.lean": [
     "C-255/15"
    ],
+   "EuLawLean/Banking/SSM.lean": [
+    "C-450/17"
+   ],
    "EuLawLean/Chemicals/Articles.lean": [
     "C-106/14"
+   ],
+   "EuLawLean/Chemicals/PlantProtectionProducts.lean": [
+    "C-616/17"
+   ],
+   "EuLawLean/Chemicals/PlantProtectionProductsTests.lean": [
+    "C-616/17"
    ],
    "EuLawLean/Chemicals/Tests.lean": [
     "C-106/14"
@@ -3351,6 +3373,12 @@
    ],
    "EuLawLean/CrossRef/Report/Digital.lean": [
     "C-376/98"
+   ],
+   "EuLawLean/Environment/WaterFramework.lean": [
+    "C-461/13"
+   ],
+   "EuLawLean/Environment/WaterFrameworkTests.lean": [
+    "C-461/13"
    ],
    "EuLawLean/Finance/InterchangeFees.lean": [
     "C-304/16"
@@ -3761,6 +3789,10 @@
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
    ],
+   "C-461/13": [
+    "EuLawLean/Environment/WaterFramework.lean",
+    "EuLawLean/Environment/WaterFrameworkTests.lean"
+   ],
    "C-580/13": [
     "EuLawLean/IP/Enforcement.lean",
     "EuLawLean/IP/EnforcementTests.lean"
@@ -3917,6 +3949,10 @@
    "C-516/17": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-616/17": [
+    "EuLawLean/Chemicals/PlantProtectionProducts.lean",
+    "EuLawLean/Chemicals/PlantProtectionProductsTests.lean"
    ],
    "C-637/17": [
     "EuLawLean/Competition/Damages.lean",

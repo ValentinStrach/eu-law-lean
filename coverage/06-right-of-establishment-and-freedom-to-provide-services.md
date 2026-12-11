@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 7 formalised, 8 partial (a few articles), 80 to do (formalised in Lean: 15.8 %). Articles: 158 of 1,664 covered (9.5 %), 81 partly, in the 15 of 15 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 7 formalised, 9 partial (a few articles), 79 to do (formalised in Lean: 16.8 %). Articles: 167 of 1,698 covered (9.8 %), 88 partly, in the 16 of 16 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -21,7 +21,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.20 Sectoral application
 
-79 acts, 69 to do.
+79 acts, 68 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -62,7 +62,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32012R0648](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0648) | Reg 648/2012 | EP+C | on OTC derivatives, central counterparties and trade repositories | 06 | 105/16 |  | to do |
 | [32013L0036](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0036) | Dir 2013/36 | EP+C | on access to the activity of credit institutions and the prudential supervision of credit institutions and... | 06 | 237/144 | 5/190, 6 partly | partial: combined buffer requirement Arts. 128 to 140, buffer procedures, MDA and L-MDA Arts. 141 to 141b, P2R composition Art. 104a(4) |
 | [32013R0575](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0575) | Reg 575/2013 | EP+C | on prudential requirements for credit institutions and investment firms and amending Regulation (EU)... | 06 | 279/218 | 3/741, 3 partly | partial: own funds ratios Art. 92, output floor and phase-in Art. 465, leverage and G-SII leverage buffer, large exposures Arts. 392 and 395, LCR and NSFR thresholds, FRTB dates; risk weights not modelled |
-| [32013R1024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1024) | Reg 1024/2013 | C | conferring specific tasks on the European Central Bank concerning policies relating to the prudential... | 06 | 78/266 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/64)) |
+| [32013R1024](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1024) | Reg 1024/2013 | C | conferring specific tasks on the European Central Bank concerning policies relating to the prudential... | 06 | 78/266 | 9/34, 7 partly | partial: SSM Regulation (unamended): scope and participating Member States (Arts. 1, 2(1)), the nine tasks conferred exclusively on the ECB (Art. 4), macroprudential notices and objections (Art. 5), significance criteria with the EUR 30 billion, 20 % of GDP and EUR 5 billion thresholds, domestic relevance, cross-border, EFSF/ESM and three-most-significant rules and the particular-circumstances proviso, ECB take-over and task allocation to NCAs (Art. 6), close cooperation deadlines (Art. 7), authorisation with the ten working day objection period and withdrawal (Art. 14), qualifying holdings (Art. 15), triggers and powers (Art. 16, partly), penalty caps of twice the profits or 10 % of turnover (Art. 18), Administrative Board of Review (Art. 24), separation and Supervisory Board voting and non-objection (Arts. 25 and 26, partly), review and transitional dates (Arts. 32 to 34); not modelled: Arts. 3, 8 to 13, 17, 19 to 23 and 27 to 31, Art. 26(7) qualified majority, the ECB framework Regulation 468/2014 |
 | [32014L0017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0017) | Dir 2014/17 | EP+C | on credit agreements for consumers relating to residential immovable property and amending Directives... | 06, 15 | 16/39 |  | to do |
 | [32014L0049](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0049) | Dir 2014/49 | EP+C | on deposit guarantee schemes (recast) | 06 | 31/70 |  | to do |
 | [32014L0057](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0057) | Dir 2014/57 | EP+C | on criminal sanctions for market abuse (market abuse directive) | 06 | 7/11 |  | to do |
