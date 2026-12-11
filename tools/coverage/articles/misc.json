@@ -741,6 +741,49 @@
     ],
     "note": "Mandatory particulars, font size, allergens, QUID, net quantity, dates and nutrition declaration content."
   },
+  "32013L0048": {
+    "version": "32013L0048",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "2",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "15",
+      "16",
+      "17"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "6",
+      "12",
+      "13",
+      "18"
+    ],
+    "note": "Open concepts (proportionate, undue delay, best interests) are Boolean inputs; Arts. 4, 6, 12 and 13 only as Boolean duties."
+  },
   "32013R1308": {
     "version": "02013R1308-20260818",
     "articles": [
