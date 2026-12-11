@@ -265,6 +265,8 @@ import EuLawLean.Health.Regime
 import EuLawLean.Health.CentralisedScope
 import EuLawLean.Health.Cosmetics
 import EuLawLean.Health.CosmeticsTests
+import EuLawLean.Health.CrossBorderHealthcare
+import EuLawLean.Health.CrossBorderHealthcareTests
 import EuLawLean.Health.Authorisation
 import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
