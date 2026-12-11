@@ -16,7 +16,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31963L0474](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31963L0474) | Dir 63/474 | C | liberalising transfers in respect of invisible transactions not connected with the movement of goods,... | 06 | 0/1 |  | to do |
 | [31997L0009](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31997L0009) | Dir 97/9 | EP+C | on investor-compensation schemes | 06, 10 | 20/10 |  | to do |
 | [32001R2157](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001R2157) | Reg 2157/2001 | C | on the Statute for a European company (SE) | 06, 10, 13, 17 | 9/13 |  | to do |
-| [32006L0123](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0123) | Dir 2006/123 | EP+C | on services in the internal market | 06, 13 | 52/262 |  | to do |
+| [32006L0123](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0123) | Dir 2006/123 | EP+C | on services in the internal market | 06, 13 | 52/262 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/51)) |
 | [32016R1191](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1191) | Reg 2016/1191 | EP+C | on promoting the free movement of citizens by simplifying the requirements for presenting certain public... | 06, 19 | 2/4 |  | to do |
 
 ## 06.20 Sectoral application
