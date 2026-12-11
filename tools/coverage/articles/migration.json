@@ -104,6 +104,48 @@
     ],
     "version": "32008L0115"
   },
+  "32009L0052": {
+    "version": "32009L0052",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "11",
+      "18"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "13",
+      "14",
+      "16",
+      "17"
+    ],
+    "note": "never amended; the national financial sanction is a base amount plus an amount per worker; amounts are whole currency units and periods whole months; intent, gravity, knowledge and due diligence are Boolean inputs; Arts. 5(1), 6(2), (4), (5), 9(2), 13(1) to (3), 14(1), 16(2) and 17(2) not modelled"
+  },
   "32003L0109": {
     "articles": [
       "1",

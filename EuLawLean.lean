@@ -1155,6 +1155,8 @@ import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
 import EuLawLean.Migration.SISReturn
 import EuLawLean.Migration.SISReturnTests
+import EuLawLean.Migration.EmployerSanctions
+import EuLawLean.Migration.EmployerSanctionsTests
 import EuLawLean.Migration.SchengenBorders
 import EuLawLean.Migration.SchengenBordersTests
 import EuLawLean.Migration.StudentsResearchers
