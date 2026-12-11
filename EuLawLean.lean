@@ -509,6 +509,8 @@ import EuLawLean.Social.PartTimeWork
 import EuLawLean.Social.PartTimeWorkTests
 import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
+import EuLawLean.Budget.FinancialRegulation
+import EuLawLean.Budget.FinancialRegulationTests
 import EuLawLean.Budget.OLAF
 import EuLawLean.Budget.OLAFTests
 import EuLawLean.Budget.OnTheSpotChecks
