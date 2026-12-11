@@ -347,6 +347,8 @@ import EuLawLean.Food.GMFoodFeedTests
 import EuLawLean.Food.Tests
 import EuLawLean.Health.Regime
 import EuLawLean.Health.CentralisedScope
+import EuLawLean.Health.ClinicalTrials
+import EuLawLean.Health.ClinicalTrialsTests
 import EuLawLean.Health.Cosmetics
 import EuLawLean.Health.CosmeticsTests
 import EuLawLean.Health.CrossBorderHealthcare
