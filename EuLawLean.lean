@@ -1063,6 +1063,8 @@ import EuLawLean.Environment.InvasiveSpecies
 import EuLawLean.Environment.InvasiveSpeciesTests
 import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
+import EuLawLean.Transport.COSS
+import EuLawLean.Transport.COSSTests
 import EuLawLean.Transport.CleanVehicles
 import EuLawLean.Transport.CleanVehiclesTests
 import EuLawLean.Transport.ClassificationSocieties

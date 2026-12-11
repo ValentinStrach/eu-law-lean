@@ -591,6 +591,40 @@
     ],
     "note": "consolidated 01999L0062-20251224; Directive 2026/2610 (in force 17.12.2026) read and modelled only for the Art. 7ga(1) low-emission caps and Art. 8(3); Annex IIIc class 1 cells merged in the source and not encoded; Annex I top band read as inclusive"
   },
+  "32002R2099": {
+    "version": "02002R2099-20190726",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "8",
+      "9",
+      "10",
+      "12"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "7a",
+      "12"
+    ],
+    "partly": [
+      "1",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "note": "Art. 11 was deleted by Regulation 530/2012. Art. 5(2) evaluation and Art. 5(1) cooperation are Boolean inputs; Art. 7 first subparagraph (COSS exercises its powers) has no computed counterpart; Arts. 8 to 10 amend Regulations since repealed (613/91, 3051/95) or still listed (2978/94), only their Art. 5(6) periods are modelled."
+  },
   "32012L0034": {
     "version": "02012L0034-20190101",
     "articles": [
