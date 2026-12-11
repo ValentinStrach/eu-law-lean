@@ -22,7 +22,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32000R1760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R1760) | Reg 1760/2000 | EP+C | establishing a system for the identification and registration of bovine animals and regarding the... | 03 | 55/44 |  | to do |
+| [32000R1760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R1760) | Reg 1760/2000 | EP+C | establishing a system for the identification and registration of bovine animals and regarding the... | 03 | 55/44 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/149)) |
 | [32018R1091](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1091) | Reg 2018/1091 | EP+C | on integrated farm statistics and repealing Regulations (EC) No 1166/2008 and (EU) No 1337/2011 | 03 | 5/0 |  | to do |
 | [32022R2379](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2379) | Reg 2022/2379 | EP+C | on statistics on agricultural input and output, amending Commission Regulation (EC) No 617/2008 and... | 03 | 4/0 |  | to do |
 
