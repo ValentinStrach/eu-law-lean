@@ -1352,6 +1352,53 @@
     ],
     "note": "Scope, Annex I, Art. 2(8) opt-out, unmanned aircraft delegation, Arts. 70, 71 and 84; the substantive Chapter III Sections and the Agency are not modelled."
   },
+  "32019R2144": {
+    "version": "02019R2144-20260802",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "2",
+      "13",
+      "14",
+      "15",
+      "16",
+      "18",
+      "19"
+    ],
+    "partly": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "note": "Consolidated version 02019R2144-20260802 including Delegated Regulation 2025/1122 (M9); no later amending act recorded on CELLAR. Annex II transcribed cell by cell; the technical requirements of Arts. 4 to 11 are Boolean inputs, hence partial."
+  },
   "32010L0040": {
     "version": "02010L0040-20231220",
     "articles": [
