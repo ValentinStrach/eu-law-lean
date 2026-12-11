@@ -433,6 +433,8 @@ import EuLawLean.Institutions.HistoricalArchives
 import EuLawLean.Institutions.HistoricalArchivesTests
 import EuLawLean.Programmes.Erasmus
 import EuLawLean.Programmes.ErasmusTests
+import EuLawLean.Programmes.HorizonEurope
+import EuLawLean.Programmes.HorizonEuropeTests
 import EuLawLean.Institutions.OfficialJournal
 import EuLawLean.Institutions.OfficialJournalTests
 import EuLawLean.Institutions.Languages
