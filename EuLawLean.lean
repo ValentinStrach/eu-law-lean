@@ -831,6 +831,8 @@ import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
 import EuLawLean.Migration.Passports
 import EuLawLean.Migration.PassportsTests
+import EuLawLean.Migration.SeasonalWorkers
+import EuLawLean.Migration.SeasonalWorkersTests
 import EuLawLean.Migration.IntraCorporateTransfer
 import EuLawLean.Migration.IntraCorporateTransferTests
 import EuLawLean.Migration.BlueCard
