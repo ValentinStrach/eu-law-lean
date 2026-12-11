@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 5 formalised, 18 partial (a few articles), 106 to do (formalised in Lean: 17.8 %). Articles: 190 of 588 covered (32.3 %), 193 partly, in the 23 of 23 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 5 formalised, 19 partial (a few articles), 105 to do (formalised in Lean: 18.6 %). Articles: 193 of 729 covered (26.5 %), 202 partly, in the 24 of 24 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -150,7 +150,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.40 Air transport
 
-23 acts, 16 to do.
+23 acts, 15 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -172,7 +172,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32010R0996](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0996) | Reg 996/2010 | EP+C | on the investigation and prevention of accidents and incidents in civil aviation and repealing Directive... | 07 | 9/4 |  | to do |
 | [32014R0376](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0376) | Reg 376/2014 | EP+C | on the reporting, analysis and follow-up of occurrences in civil aviation, amending Regulation (EU) No... | 07 | 18/5 |  | to do |
 | [32014R0598](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0598) | Reg 598/2014 | EP+C | on the establishment of rules and procedures with regard to the introduction of noise-related operating... | 07, 15 | 2/1 |  | to do |
-| [32018R1139](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1139) | Reg 2018/1139 | EP+C | on common rules in the field of civil aviation and establishing a European Union Aviation Safety Agency,... | 07 | 36/9 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/306)) |
+| [32018R1139](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1139) | Reg 2018/1139 | EP+C | on common rules in the field of civil aviation and establishing a European Union Aviation Safety Agency,... | 07 | 36/9 | 3/141, 9 partly | partial: Scope of the EASA Basic Regulation (Art. 2(1), (3), (4), (6), (7), (8), (9)) with the Annex I classification of excluded aircraft (historic, research, amateur-built, ex-military, the light aircraft mass table, gyroplanes, replicas, balloons and airships, 70 kg aircraft, tethered aircraft), the light aircraft opt-out and its bars, aerodrome scope and exemption; definitions used (Art. 3); unmanned aircraft at a high level (Arts. 55 to 58, Annex IX point 4: registration above 80 J and marking); safeguard (Art. 70) and flexibility (Art. 71: no exemption from essential requirements, Agency assessment beyond eight months, three-month deadlines); fines up to 4 % and periodic penalties up to 2.5 % (Art. 84); repeal, transitional provisions and entry into force (Arts. 139 to 141). Not modelled: objectives and principles (Arts. 1, 4), the substantive Sections of Chapter III, the Agency (Chapter V), other enforcement, Annexes II to VIII. |
 | [32019R0712](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0712) | Reg 2019/712 | EP+C | on safeguarding competition in air transport, and repealing Regulation (EC) No 868/2004 | 07, 08, 11 | 2/0 |  | to do |
 | [32023R2405](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2405) | Reg 2023/2405 | EP+C | on ensuring a level playing field for sustainable air transport (ReFuelEU Aviation) | 07, 15 | 10/3 |  | to do |
 | [32024R2803](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R2803) | Reg 2024/2803 | EP+C | on the implementation of the Single European Sky (recast) | 07 | 3/0 |  | to do |

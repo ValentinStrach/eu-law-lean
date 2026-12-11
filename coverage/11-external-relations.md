@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 3 formalised, 3 partial (a few articles), 286 to do (formalised in Lean: 2.1 %). Articles: 34 of 183 covered (18.6 %), 44 partly, in the 6 of 6 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 3 formalised, 4 partial (a few articles), 285 to do (formalised in Lean: 2.4 %). Articles: 46 of 242 covered (19.0 %), 58 partly, in the 7 of 7 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -327,7 +327,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 11.70 Development policy
 
-16 acts, 16 to do.
+16 acts, 15 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -346,7 +346,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014R0539](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0539) | Reg 539/2014 | EP+C | on imports of rice originating in Bangladesh and repealing Council Regulation (EEC) No 3491/90 | 11 | 0/0 |  | to do |
 | [32015R0322](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0322) | Reg 2015/322 | C | on the implementation of the 11th European Development Fund | 11 | 12/0 |  | to do |
 | [32016R0793](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0793) | Reg 2016/793 | EP+C | to avoid trade diversion into the European Union of certain key medicines (codification) | 11 | 0/0 |  | to do |
-| [32018R1877](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1877) | Reg 2018/1877 | C | on the financial regulation applicable to the 11th European Development Fund, and repealing Regulation... | 11 | 3/34 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/306)) |
+| [32018R1877](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1877) | Reg 2018/1877 | C | on the financial regulation applicable to the 11th European Development Fund, and repealing Regulation... | 11 | 3/34 | 12/59, 14 partly | partial: Financial regulation of the 11th European Development Fund: entry into force and repeal of 2015/323 (Arts. 58, 59), principles without annuality, no loans, assigned revenue availability (Arts. 4, 7, 8), financial actors and substitution of the national authorising officer (Arts. 16 to 18, 26, 45), the contribution procedure in three instalments with the 15 October, 15 November, 21 January, 15 June and 10 October dates and the 21-day periods under Reg 1182/71, ceiling and annual amount limits, proportional shares, Commission and EIB parts (Art. 19), priority of previous EDFs and negative-interest compensation (Art. 20), late-payment interest at the ECB rate plus 2 points plus 0.25 point per month (Art. 21), commitment periods, extensions, decommitment and suspension with Art. 114 FR (Art. 24), payment time limits with Art. 116 FR (Art. 25), accounts, EIB reporting and discharge before 15 May n+2 on a Council recommendation via Art. 266 FR (Arts. 38, 39, 41, 44, 46, 47, 51, 52), transitional rules (Arts. 55 to 57); not modelled: definitions and references to 2018/1046 (Arts. 1 to 3, 5, 6, 9 to 15), other revenue operations (Arts. 22, 23), funding instruments, procurement, grants, trust funds and budget support (Arts. 27 to 37), audit and reporting details (Arts. 40, 42, 43, 48 to 50), balances of previous EDFs (Arts. 53, 54). |
 
 ## Most cited Commission acts of this chapter
 

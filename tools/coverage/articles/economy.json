@@ -23,42 +23,6 @@
     ],
     "version": "31988L0361"
   },
-  "31989R1553": {
-    "version": "01989R1553-20210101",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "13a",
-      "14"
-    ],
-    "covered": [
-      "1",
-      "3",
-      "4",
-      "8",
-      "9",
-      "10",
-      "13",
-      "14"
-    ],
-    "partly": [
-      "2",
-      "7",
-      "11",
-      "12",
-      "13a"
-    ],
-    "note": "Consolidated version 01989R1553-20210101 already includes Regulation 2021/769 (M3), which deleted Arts. 5 and 6. Arts. 7(2), (3) and 11 modelled as Boolean inputs or by reference to Art. 9; Art. 12(1), (2) not modelled."
-  },
   "31993R3603": {
     "articles": [
       "1",
@@ -3609,5 +3573,41 @@
       "10"
     ],
     "note": "Consolidated version 01998L0026-20240408 incorporates 2009/44, 2010/78, 648/2012, 909/2014, 2019/879 and 2024/886; no later amendment recorded. Art. 3(1) second subparagraph puts the burden of proof on the system operator. Qualitative findings (common rules, systemic risk, connection of collateral with a system) are Boolean inputs."
+  },
+  "31989R1553": {
+    "version": "01989R1553-20210101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "4",
+      "8",
+      "9",
+      "10",
+      "13",
+      "14"
+    ],
+    "partly": [
+      "2",
+      "7",
+      "11",
+      "12",
+      "13a"
+    ],
+    "note": "Consolidated version 01989R1553-20210101 already includes Regulation 2021/769 (M3), which deleted Arts. 5 and 6. Arts. 7(2), (3) and 11 modelled as Boolean inputs or by reference to Art. 9; Art. 12(1), (2) not modelled."
   }
 }
