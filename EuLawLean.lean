@@ -323,6 +323,8 @@ import EuLawLean.Competition.MergerProcedure
 import EuLawLean.Competition.DeMinimisNotice
 import EuLawLean.Competition.StateAidDeMinimis
 import EuLawLean.Competition.Tests
+import EuLawLean.Competition.TransparencyDirective
+import EuLawLean.Competition.TransparencyDirectiveTests
 import EuLawLean.Social.DrivingTime
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
