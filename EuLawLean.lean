@@ -1199,6 +1199,8 @@ import EuLawLean.Social.RoadTransportEnforcement
 import EuLawLean.Social.RoadTransportEnforcementTests
 import EuLawLean.Transport.RailPassengers
 import EuLawLean.Transport.RailPassengersTests
+import EuLawLean.Transport.RailSafety
+import EuLawLean.Transport.RailSafetyTests
 import EuLawLean.Transport.RailwayArea
 import EuLawLean.Transport.RailwayAreaTests
 import EuLawLean.Transport.RegistrationDocuments
