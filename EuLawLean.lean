@@ -120,6 +120,8 @@ import EuLawLean.Environment.UrbanWasteWater
 import EuLawLean.Environment.UrbanWasteWaterTests
 import EuLawLean.Environment.Waste
 import EuLawLean.Environment.WasteTests
+import EuLawLean.Environment.WaterFramework
+import EuLawLean.Environment.WaterFrameworkTests
 import EuLawLean.Institutions.AccessToDocuments
 import EuLawLean.Institutions.AccessToDocumentsTests
 import EuLawLean.Institutions.Comitology
