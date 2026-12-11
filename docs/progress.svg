@@ -7,13 +7,13 @@
 <text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6e7781">of their articles covered (4,809 of 22,783)</text>
 <defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath></defs>
 <rect x="32" y="176" width="576" height="18" rx="9" fill="#eef1f4"/>
-<g clip-path="url(#bar)"><rect x="32.00" y="176" width="4.08" height="18" fill="#1a5e2a"/><rect x="36.08" y="176" width="87.16" height="18" fill="#7cc68a"/><rect x="123.24" y="176" width="76.37" height="18" fill="#c98a12"/></g>
+<g clip-path="url(#bar)"><rect x="32.00" y="176" width="4.08" height="18" fill="#1a5e2a"/><rect x="36.08" y="176" width="89.78" height="18" fill="#7cc68a"/><rect x="125.86" y="176" width="73.75" height="18" fill="#c98a12"/></g>
 <rect x="32" y="214" width="13" height="13" rx="3" fill="#1a5e2a"/>
 <text x="52" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">14 complete</text>
 <rect x="162" y="214" width="13" height="13" rx="3" fill="#7cc68a"/>
-<text x="182" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">299 core provisions</text>
+<text x="182" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">308 core provisions</text>
 <rect x="342" y="214" width="13" height="13" rx="3" fill="#c98a12"/>
-<text x="362" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">262 partial</text>
+<text x="362" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">253 partial</text>
 <rect x="462" y="214" width="13" height="13" rx="3" fill="#eef1f4" stroke="#d0d7de"/>
 <text x="482" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">1,401 to do</text>
 <text x="32" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#6e7781">Basic regulations and directives in force on 10 December 2026.</text>
