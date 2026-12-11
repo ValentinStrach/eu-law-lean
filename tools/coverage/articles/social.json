@@ -3016,53 +3016,6 @@
     ],
     "version": "02019R0788-20240502"
   },
-  "32022L2041": {
-    "version": "32022L2041",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19"
-    ],
-    "covered": [
-      "2",
-      "3",
-      "15",
-      "18"
-    ],
-    "partly": [
-      "1",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "16",
-      "17"
-    ],
-    "note": "Read after C-19/23 (annulment of Art. 5(2), of 'including the elements referred to in paragraph 2' in Art. 5(1) and of the non-decrease condition in Art. 5(3)); qualitative duties are Boolean inputs; Art. 4(1) promotion measures and Art. 19 not modelled"
-  },
   "32023L0970": {
     "articles": [
       "1",
@@ -4956,28 +4909,6 @@
     ],
     "note": "Qualitative duties (Arts. 4, 5, 9 to 11, 20) are Boolean inputs; Art. 4 assessment is an input constrained by Art. 4(4)."
   },
-  "32014L0112": {
-    "version": "32014L0112",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6"
-    ],
-    "covered": [
-      "1",
-      "4",
-      "5",
-      "6"
-    ],
-    "partly": [
-      "2",
-      "3"
-    ],
-    "note": "Operative rules in the Annex (Agreement Paras. 1 to 17); Paras. 11, 13 and 14 partly as Boolean inputs, Paras. 15 and 16 not modelled."
-  },
   "32004L0113": {
     "version": "02004L0113-20260619",
     "articles": [
@@ -5465,5 +5396,74 @@
       "14"
     ],
     "note": "Status partial: Arts. 8 to 12 (confidentiality, cooperation, protection of representatives, enforcement, links with national bodies) are not modelled; Arts. 4(4) and 6(2) are Boolean inputs. Directive 2025/2450 read on CELLAR and modelled as a regime; not yet consolidated."
+  },
+  "32014L0112": {
+    "version": "32014L0112",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [
+      "2",
+      "3"
+    ],
+    "note": "Operative rules in the Annex (Agreement Paras. 1 to 17); Paras. 11, 13 and 14 partly as Boolean inputs, Paras. 15 and 16 not modelled."
+  },
+  "32022L2041": {
+    "version": "32022L2041",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "15",
+      "18"
+    ],
+    "partly": [
+      "1",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "16",
+      "17"
+    ],
+    "note": "Read after C-19/23 (annulment of Art. 5(2), of 'including the elements referred to in paragraph 2' in Art. 5(1) and of the non-decrease condition in Art. 5(3)); qualitative duties are Boolean inputs; Art. 4(1) promotion measures and Art. 19 not modelled"
   }
 }
