@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 3 formalised, 0 partial (a few articles), 126 to do (formalised in Lean: 2.3 %). Articles: 35 of 62 covered (56.5 %), 6 partly, in the 3 of 3 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 4 formalised, 0 partial (a few articles), 125 to do (formalised in Lean: 3.1 %). Articles: 50 of 93 covered (53.8 %), 10 partly, in the 4 of 4 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.30 Shipping
 
-33 acts, 33 to do.
+33 acts, 32 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -139,7 +139,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009L0045](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0045) | Dir 2009/45 | EP+C | on safety rules and standards for passenger ships (Recast) | 07 | 26/1 |  | to do |
 | [32009R0391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0391) | Reg 391/2009 | EP+C | on common rules and standards for ship inspection and survey organisations (recast) | 07 | 19/2 |  | to do |
 | [32009R0392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0392) | Reg 392/2009 | EP+C | on the liability of carriers of passengers by sea in the event of accidents | 07 | 5/3 |  | to do |
-| [32010R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1177) | Reg 1177/2010 | EP+C | concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation... | 07, 15 | 7/12 |  | to do; cross-references checked (transport); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/14)) |
+| [32010R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R1177) | Reg 1177/2010 | EP+C | concerning the rights of passengers when travelling by sea and inland waterway and amending Regulation... | 07, 15 | 7/12 | 15/31, 4 partly | core provisions: sea and inland waterway passenger rights: scope and exclusions (Art. 2, Union carrier Art. 3(e)), non-discrimination and no waiver, disabled persons and persons with reduced mobility (refusal grounds, accompanying person, Annex I options, 5 working days for reasons, 48-hour notification, 60-minute presentation, quality standards threshold, mobility equipment), information within 30 minutes, refreshments and accommodation (EUR 80, 3 nights), re-routing or reimbursement beyond 90 minutes within 7 days, compensation of 25 or 50 % by journey band with return halving, EUR 6 cut-off and one-month payment, Art. 20 exemption matrix and cruise exclusions, complaint time limits, dates; not modelled: performing parties, accessibility and information duties, season-ticket arrangements, enforcement bodies; cross-references checked (transport) |
 | [32014L0090](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0090) | Dir 2014/90 | EP+C | on marine equipment and repealing Council Directive 96/98/EC | 07 | 14/1 |  | to do |
 | [32015R0757](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0757) | Reg 2015/757 | EP+C | on the monitoring, reporting and verification of carbon dioxide emissions from maritime transport, and... | 07, 15 | 18/1 |  | to do |
 | [32016R1035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1035) | Reg 2016/1035 | EP+C | on protection against injurious pricing of vessels (codification) | 07, 11, 13 | 3/0 |  | to do |

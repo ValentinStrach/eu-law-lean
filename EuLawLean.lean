@@ -385,3 +385,5 @@ import EuLawLean.Finance.InterchangeFees
 import EuLawLean.Finance.InterchangeFeesTests
 import EuLawLean.Finance.CrossBorderPayments
 import EuLawLean.Finance.CrossBorderPaymentsTests
+import EuLawLean.Transport.SeaPassengers
+import EuLawLean.Transport.SeaPassengersTests
