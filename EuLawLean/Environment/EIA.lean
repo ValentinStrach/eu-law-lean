@@ -7,7 +7,7 @@ Source: <https://eur-lex.europa.eu/eli/dir/2011/92/oj>, consolidated text
 02011L0092-20140515 (<https://eur-lex.europa.eu/eli/dir/2011/92/2014-05-15/eng>).
 The version selectors implement Directive 2014/52/EU, Art. 3
 (<https://eur-lex.europa.eu/eli/dir/2014/52/oj>). The original procedure sections use the
-2011 text as published (CELEX 32011L0092, Arts. 2 to 11 and Annexes III and IV).
+2011 text as published (CELEX 32011L0092, Arts. 1 to 11 and Annexes III and IV).
 The proposal COM(2025) 984, procedure 2025/0391(COD), is pending and outside this model.
 
 Scope: Annex I and II headings, including changes and pilot projects. The general classifier
@@ -62,6 +62,59 @@ structure ProjectFacts where
     linked extension are evaluated as a single project when the facts establish that link. -/
 def ProjectFacts.isProject (p : ProjectFacts) : Finding :=
   p.constructionOrPhysicalWorks.or p.interventionInNaturalSurroundingsOrLandscape
+
+/-- Arts. 1(2)(c) and 2(1), C-411/17, paras. 82-94: the stage at which a
+    given effect must be assessed in a two-stage consent process. -/
+inductive EffectsAssessmentStage where
+  | principalDecision | implementingDecision | unresolved
+  deriving DecidableEq, Repr
+
+/-- Art. 2(1), C-411/17, paras. 85-86, and C-201/02, para. 52: the later
+    decision is an implementing decision confined to the parameters of the
+    principal decision. Use the implementing stage for an effect only when it
+    cannot be identified at the principal stage and can be identified later.
+    Unresolved identifiability at the principal stage cannot justify deferral. -/
+def effectsAssessmentStage (identifiableAtPrincipal identifiableAtImplementing : Finding) :
+    EffectsAssessmentStage :=
+  match identifiableAtPrincipal, identifiableAtImplementing with
+  | .yes, _ => .principalDecision
+  | .no, .yes => .implementingDecision
+  | _, _ => .unresolved
+
+/-- Art. 2(1), C-411/17, paras. 85-94: check that an effect was assessed before
+    the decision at the required stage. The input records actual completion
+    before the decision, rather than completion on the same calendar day. -/
+def stagedAssessmentTimingMet (identifiableAtPrincipal identifiableAtImplementing : Finding)
+    (assessedBeforePrincipal assessedBeforeImplementing : Bool) : Finding :=
+  match effectsAssessmentStage identifiableAtPrincipal identifiableAtImplementing with
+  | .principalDecision => if assessedBeforePrincipal then .yes else .no
+  | .implementingDecision => if assessedBeforeImplementing then .yes else .no
+  | .unresolved => .unknown
+
+/-- Arts. 1(2)(a), 2(1) and 4(1), C-411/17, paras. 90-94: evidence for work
+    linked to a project requiring assessment. The nature of that work and its
+    potential effects are separate findings at the principal-decision stage. -/
+structure LinkedWorkAssessment where
+  inextricablyLinkedToProject : Finding := .unknown
+  natureIdentifiableAtPrincipalStage : Finding := .unknown
+  effectsIdentifiableAtPrincipalStage : Finding := .unknown
+  assessedWithProjectBeforePrincipalDecision : Bool := false
+
+/-- Arts. 1(2)(a), 2(1) and 4(1), C-411/17, paras. 90-94: include identifiable
+    linked work at the principal stage. A negative finding on applicability
+    discharges only this particular inclusion check at this stage. -/
+def LinkedWorkAssessment.principalInclusionMet (record : LinkedWorkAssessment) : Finding :=
+  match record.inextricablyLinkedToProject.and
+    (record.natureIdentifiableAtPrincipalStage.and record.effectsIdentifiableAtPrincipalStage) with
+  | .no => .yes
+  | .unknown => .unknown
+  | .yes => if record.assessedWithProjectBeforePrincipalDecision then .yes else .no
+
+/-- Art. 2(1), C-411/17, paras. 85-89: completing an assessment only before the
+    implementing decision is too late for an effect identifiable earlier. -/
+theorem priorIdentifiableEffectCannotBeDeferred (identifiableAtImplementing : Finding) :
+    stagedAssessmentTimingMet .yes identifiableAtImplementing false true = .no := by
+  cases identifiableAtImplementing <;> rfl
 
 /-- Annex I(2)(b) and its footnote: facts relevant to reactor projects. The thermal load,
     when known, is a nonnegative rational number in watts, without rounding at 1 kW. -/
@@ -262,6 +315,14 @@ structure PurposeExclusion where
 def PurposeExclusion.applies (e : PurposeExclusion) : Bool :=
   e.caseSpecificDecision && e.providedUnderNationalLaw &&
     e.soleDefenceOrCivilEmergencyResponse && e.authorityFindsApplicationAdverseToThatPurpose
+
+/-- Original Art. 1(3): the national-defence ground requires a case-specific
+    decision under national law and a finding of adverse effect on the defence
+    purpose. The original text used the test of serving a national-defence purpose. -/
+def originalDefenceExclusionApplies (caseSpecificDecision providedUnderNationalLaw
+    servesNationalDefence applicationAdverseToThatPurpose : Bool) : Bool :=
+  caseSpecificDecision && providedUnderNationalLaw && servesNationalDefence &&
+    applicationAdverseToThatPurpose
 
 /-- Art. 2(4)(a)-(c): evidence for an exceptional exemption which covers the regular
     assessment or screening procedure. Narrower exemptions need provision-by-provision analysis. -/
@@ -1114,6 +1175,39 @@ def originalReportHeadingsCovered
      .nonTechnicalSummary]
   let additional := relevant.filter (fun item => reasonablyCompilable.contains item)
   allPresent (minimum ++ additional) supplied
+
+/-- Original Art. 1(4), C-411/17, paras. 104-110: findings on a specific
+    legislative act and the legislative process as a whole. Further decisions
+    that are necessary to entitle the developer to proceed prevent the exclusion. -/
+structure OriginalLegislativeConsent where
+  specificLegislativeAct : Bool := false
+  actEntitlesDeveloperToProceed : Bool := false
+  relevantProjectDetailsConsideredAndDefinitivelyAdopted : Bool := false
+  furtherDecisionsNeededToEntitleDeveloperToProceed : Bool := false
+  directiveObjectivesAchievedThroughLegislativeProcess : Bool := false
+  wholeProjectInformationBeforeAdoption : List OriginalReportItem := []
+
+/-- Original Art. 1(4) and Art. 5(3), C-411/17, paras. 104-114: the act must
+    itself authorise the project in sufficient detail. The legislative process
+    must also achieve the objectives of the Directive. The legislature must
+    have at least the original Art. 5(3) information for the whole project,
+    including any inextricably linked work that must be assessed at that stage.
+    The amended Art. 2(5) consultation waiver is a different procedure. -/
+def OriginalLegislativeConsent.exclusionApplies (record : OriginalLegislativeConsent) : Bool :=
+  record.specificLegislativeAct &&
+    record.actEntitlesDeveloperToProceed &&
+    record.relevantProjectDetailsConsideredAndDefinitivelyAdopted &&
+    !record.furtherDecisionsNeededToEntitleDeveloperToProceed &&
+    record.directiveObjectivesAchievedThroughLegislativeProcess &&
+    originalReportHeadingsCovered [] [] record.wholeProjectInformationBeforeAdoption
+
+/-- Original Art. 1(4), C-411/17, paras. 107 and 113: a legislative decision
+    alone cannot establish the exclusion when a further decision is needed to
+    entitle the developer to proceed. -/
+theorem legislativeStepNeedsFurtherConsent (record : OriginalLegislativeConsent)
+    (h : record.furtherDecisionsNeededToEntitleDeveloperToProceed = true) :
+    record.exclusionApplies = false := by
+  simp [OriginalLegislativeConsent.exclusionApplies, h]
 
 /-- Original Art. 5(1)-(4): information and scoping for a project subject to
     assessment. Supplementary information is considered when a requirement has
