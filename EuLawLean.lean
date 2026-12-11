@@ -339,3 +339,5 @@ import EuLawLean.Sanctions.Levant
 import EuLawLean.Sanctions.LevantTests
 import EuLawLean.Sanctions.AfricaA
 import EuLawLean.Sanctions.AfricaATests
+import EuLawLean.Sanctions.Thematic
+import EuLawLean.Sanctions.ThematicTests

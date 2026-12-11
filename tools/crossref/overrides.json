@@ -193,6 +193,22 @@
       "effective": "2025-05-29",
       "reason": "spent: Art. 14(2a) of Reg 36/2012, the provision its Annex IIb entry served, was removed when Regulation (EU) 2025/1098 Art. 1(1) replaced Art. 14, and Implementing Regulation (EU) 2025/1094 deleted the Annex IIb entry; its Annex II deletions are executed; CELLAR still flags it in force",
       "source": "http://data.europa.eu/eli/reg/2025/1098/oj"
+    },
+    {
+      "celex": "31999R1084",
+      "inForce": false,
+      "repealedBy": "32000R2228",
+      "effective": "2000-10-09",
+      "reason": "spent: list of competent authorities under Reg 900/1999 (FRY petroleum embargo); Reg 900/1999 was repealed and replaced by Art. 8 of Reg 2111/1999, itself repealed by Art. 1 of Reg 2228/2000; CELLAR still flags it in force",
+      "source": "http://publications.europa.eu/resource/celex/32000R2228"
+    },
+    {
+      "celex": "31999R1520",
+      "inForce": false,
+      "repealedBy": "31999R2151",
+      "effective": "1999-10-12",
+      "reason": "spent: lists under Art. 8 of Reg 1064/1999 (FRY flight ban); Reg 1064/1999 was repealed by Art. 8 of Reg 2151/1999, which has its own annexes, itself repealed by Art. 1 of Reg 2227/2000; CELLAR still flags it in force",
+      "source": "http://publications.europa.eu/resource/celex/31999R2151"
     }
   ]
 }
