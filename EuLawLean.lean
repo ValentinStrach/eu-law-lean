@@ -861,6 +861,8 @@ import EuLawLean.CriminalProcedure.InvestigationOrder
 import EuLawLean.CriminalProcedure.InvestigationOrderTests
 import EuLawLean.CriminalProcedure.LegalAid
 import EuLawLean.CriminalProcedure.LegalAidTests
+import EuLawLean.CriminalProcedure.MoneyLaunderingCrime
+import EuLawLean.CriminalProcedure.MoneyLaunderingCrimeTests
 import EuLawLean.CriminalProcedure.NonCashFraud
 import EuLawLean.CriminalProcedure.NonCashFraudTests
 import EuLawLean.CriminalProcedure.PNR
