@@ -709,6 +709,8 @@ import EuLawLean.CriminalProcedure.VictimsRights
 import EuLawLean.CriminalProcedure.VictimsRightsTests
 import EuLawLean.Company.CompanyLaw
 import EuLawLean.Company.CompanyLawTests
+import EuLawLean.Company.DueDiligence
+import EuLawLean.Company.DueDiligenceTests
 import EuLawLean.Company.Accounting
 import EuLawLean.Company.AccountingTests
 import EuLawLean.IP.TradeMark
