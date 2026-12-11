@@ -561,6 +561,8 @@ import EuLawLean.IP.PlantVariety
 import EuLawLean.IP.PlantVarietyTests
 import EuLawLean.Company.Restructuring
 import EuLawLean.Company.RestructuringTests
+import EuLawLean.Company.SEEmployeeInvolvement
+import EuLawLean.Company.SEEmployeeInvolvementTests
 import EuLawLean.Company.ShareholderRights
 import EuLawLean.Company.ShareholderRightsTests
 import EuLawLean.Company.SocietasEuropaea
