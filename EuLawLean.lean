@@ -587,6 +587,8 @@ import EuLawLean.Energy.Efficiency
 import EuLawLean.Energy.EfficiencyTests
 import EuLawLean.Energy.Statistics
 import EuLawLean.Energy.StatisticsTests
+import EuLawLean.Environment.AnimalsInScience
+import EuLawLean.Environment.AnimalsInScienceTests
 import EuLawLean.Energy.Electricity
 import EuLawLean.Energy.ElectricityTests
 import EuLawLean.Energy.FuelQuality
