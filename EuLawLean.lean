@@ -209,6 +209,8 @@ import EuLawLean.Environment.Seveso
 import EuLawLean.Environment.SevesoTests
 import EuLawLean.Environment.SewageSludge
 import EuLawLean.Environment.SewageSludgeTests
+import EuLawLean.Environment.SingleUsePlastics
+import EuLawLean.Environment.SingleUsePlasticsTests
 import EuLawLean.Environment.Species
 import EuLawLean.Environment.StrategicAssessment
 import EuLawLean.Environment.StrategicAssessmentTests
