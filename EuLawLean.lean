@@ -799,6 +799,8 @@ import EuLawLean.CriminalProcedure.EEvidence
 import EuLawLean.CriminalProcedure.EEvidenceTests
 import EuLawLean.CriminalProcedure.Facilitation
 import EuLawLean.CriminalProcedure.FacilitationTests
+import EuLawLean.CriminalProcedure.FinancialInformation
+import EuLawLean.CriminalProcedure.FinancialInformationTests
 import EuLawLean.CriminalProcedure.InformationSystemsAttacks
 import EuLawLean.CriminalProcedure.InformationSystemsAttacksTests
 import EuLawLean.CriminalProcedure.FreezingConfiscationOrders
