@@ -549,6 +549,8 @@ import EuLawLean.Finance.MotorInsurance
 import EuLawLean.Finance.MotorInsuranceTests
 import EuLawLean.Finance.PaymentServices
 import EuLawLean.Finance.PaymentServicesTests
+import EuLawLean.Finance.Prospectus
+import EuLawLean.Finance.ProspectusTests
 import EuLawLean.Finance.SolvencyII
 import EuLawLean.Finance.SolvencyIITests
 import EuLawLean.Finance.SustainableFinance
