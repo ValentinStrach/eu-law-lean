@@ -659,6 +659,8 @@ import EuLawLean.CivilJustice.Succession
 import EuLawLean.CivilJustice.SuccessionTests
 import EuLawLean.Procurement.Concessions
 import EuLawLean.Procurement.ConcessionsTests
+import EuLawLean.Procurement.DefenceProcurement
+import EuLawLean.Procurement.DefenceProcurementTests
 import EuLawLean.Procurement.Utilities
 import EuLawLean.Procurement.UtilitiesTests
 import EuLawLean.Procurement.UtilitiesRemedies
