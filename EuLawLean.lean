@@ -807,6 +807,8 @@ import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
 import EuLawLean.Migration.IntraCorporateTransfer
 import EuLawLean.Migration.IntraCorporateTransferTests
+import EuLawLean.Migration.BlueCard
+import EuLawLean.Migration.BlueCardTests
 import EuLawLean.Social.FreeMovementWorkers
 import EuLawLean.Social.FreeMovementWorkersTests
 import EuLawLean.CivilJustice.RomeII
