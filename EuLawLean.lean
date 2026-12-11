@@ -265,6 +265,8 @@ import EuLawLean.Banking.EBA
 import EuLawLean.Banking.EBATests
 import EuLawLean.Banking.EIOPA
 import EuLawLean.Banking.EIOPATests
+import EuLawLean.Banking.ESMA
+import EuLawLean.Banking.ESMATests
 import EuLawLean.Banking.PrudentialTests
 import EuLawLean.Chemicals.CLP
 import EuLawLean.Chemicals.CLPTests
