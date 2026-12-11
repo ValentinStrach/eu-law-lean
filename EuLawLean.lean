@@ -537,6 +537,8 @@ import EuLawLean.Migration.SchengenBorders
 import EuLawLean.Migration.SchengenBordersTests
 import EuLawLean.Migration.VisaCode
 import EuLawLean.Migration.VisaCodeTests
+import EuLawLean.Migration.TemporaryProtection
+import EuLawLean.Migration.TemporaryProtectionTests
 import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
 import EuLawLean.Social.FreeMovementWorkers
