@@ -90,6 +90,8 @@ import EuLawLean.MDR.PostMarket
 import EuLawLean.MDR.Vigilance
 import EuLawLean.Migration.AsylumProcedure
 import EuLawLean.Migration.AsylumProcedureTests
+import EuLawLean.Migration.AsylumMigrationManagement
+import EuLawLean.Migration.AsylumMigrationManagementTests
 import EuLawLean.Migration.ExpulsionRecognition
 import EuLawLean.Migration.ExpulsionRecognitionTests
 import EuLawLean.MDR.UDI
