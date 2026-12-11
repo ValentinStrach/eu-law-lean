@@ -276,6 +276,8 @@ import EuLawLean.InternalMarket.ToySafety
 import EuLawLean.InternalMarket.ToySafetyTests
 import EuLawLean.InternalMarket.VehicleTypeApproval
 import EuLawLean.InternalMarket.VehicleTypeApprovalTests
+import EuLawLean.InternalMarket.WeighingInstruments
+import EuLawLean.InternalMarket.WeighingInstrumentsTests
 import EuLawLean.CriminalProcedure.Eurojust
 import EuLawLean.CriminalProcedure.EurojustTests
 import EuLawLean.Institutions.Population2026
