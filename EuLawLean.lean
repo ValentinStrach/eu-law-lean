@@ -1077,6 +1077,8 @@ import EuLawLean.Finance.MarketAbuseSanctions
 import EuLawLean.Finance.MarketAbuseSanctionsTests
 import EuLawLean.Finance.CrossBorderPayments
 import EuLawLean.Finance.CrossBorderPaymentsTests
+import EuLawLean.Finance.DLTPilot
+import EuLawLean.Finance.DLTPilotTests
 import EuLawLean.Finance.EMIR
 import EuLawLean.Finance.EMIRTests
 import EuLawLean.Finance.EMoney
