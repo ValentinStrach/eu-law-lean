@@ -19,7 +19,8 @@ and this module models it as in force. `governing` switches to the recast on 1 A
 Art. 32(2) to (7) of the recast keep named provisions of 91/271 alive after that date; those
 continuations are modelled in `Continuation`.
 
-The recast's new targets are not modelled. In outline: collecting systems and secondary
+The recast's new targets are modelled in `UrbanWastewaterRecast`. In outline:
+collecting systems and secondary
 treatment extended to agglomerations of 1 000 p.e. and above by 31 December 2035 (its Arts. 3(2)
 and 6(3), with possible derogations); tertiary treatment (nitrogen and phosphorus removal) for
 plants of 150 000 p.e. and above by 31 December 2039, in stages from 2033 (its Art. 7(1)), and
