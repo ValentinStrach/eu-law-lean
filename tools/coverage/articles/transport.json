@@ -591,46 +591,6 @@
     ],
     "note": "consolidated 01999L0062-20251224; Directive 2026/2610 (in force 17.12.2026) read and modelled only for the Art. 7ga(1) low-emission caps and Art. 8(3); Annex IIIc class 1 cells merged in the source and not encoded; Annex I top band read as inclusive"
   },
-  "32004R0725": {
-    "version": "02004R0725-20090420",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15"
-    ],
-    "covered": [
-      "6",
-      "11",
-      "13",
-      "15"
-    ],
-    "partly": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "7",
-      "8",
-      "9",
-      "10",
-      "12",
-      "14"
-    ],
-    "note": "consolidated version 02004R0725-20090420 (Decision 2009/83 and Regulation 219/2009); Annexes modelled only for SOLAS XI-2/4.3, 6.1, 9.2, 9.3.3, Part A 7.5 and 19, Part B 13.6, 13.7, 18.5, 18.6; qualitative duties (Arts. 3(8), 4, 9(1), 9(3), 14) as Boolean inputs or not modelled"
-  },
   "32012L0034": {
     "version": "02012L0034-20190101",
     "articles": [
@@ -1796,54 +1756,6 @@
     ],
     "note": "Qualitative criteria (Annex I, seriousness, unacceptable threat) are Boolean inputs; the 5 % cap of Art. 6(3) is proved."
   },
-  "32009R0595": {
-    "version": "02009R0595-20200901",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "5a",
-      "5b",
-      "5c",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "13a",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18"
-    ],
-    "covered": [
-      "2",
-      "8",
-      "10",
-      "14",
-      "17",
-      "18"
-    ],
-    "partly": [
-      "3",
-      "4",
-      "5",
-      "5a",
-      "5b",
-      "5c",
-      "7",
-      "9",
-      "11",
-      "12",
-      "13a"
-    ],
-    "note": "Consolidated version 02009R0595-20200901 (last amendment Regulation 2019/1242); no later amending act on CELLAR. Repealed by Regulation 2024/1257 from 1 July 2031 (dates reused from Transport/Euro7). Annex I checked against the XHTML. Art. 6 deleted by Regulation 2018/858 but still cited in Arts. 8(3) and 14. Implementing-measure conditions and qualitative duties as Boolean inputs, hence partial."
-  },
   "32009L0021": {
     "version": "02009L0021-20250105",
     "articles": [
@@ -2974,5 +2886,93 @@
       "24"
     ],
     "note": "consolidated version 02016L0798-20201023 (Directive 2020/700 and Regulation 2020/1530); qualitative duties as Boolean inputs; Arts. 1, 5, 11, 13, 21, 26, 27a, 28, 30, 32, 36 and Annexes I, III to V not modelled"
+  },
+  "32009R0595": {
+    "version": "02009R0595-20200901",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "5c",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "2",
+      "8",
+      "10",
+      "14",
+      "17",
+      "18"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "5c",
+      "7",
+      "9",
+      "11",
+      "12",
+      "13a"
+    ],
+    "note": "Consolidated version 02009R0595-20200901 (last amendment Regulation 2019/1242); no later amending act on CELLAR. Repealed by Regulation 2024/1257 from 1 July 2031 (dates reused from Transport/Euro7). Annex I checked against the XHTML. Art. 6 deleted by Regulation 2018/858 but still cited in Arts. 8(3) and 14. Implementing-measure conditions and qualitative duties as Boolean inputs, hence partial."
+  },
+  "32004R0725": {
+    "version": "02004R0725-20090420",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "6",
+      "11",
+      "13",
+      "15"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12",
+      "14"
+    ],
+    "note": "consolidated version 02004R0725-20090420 (Decision 2009/83 and Regulation 219/2009); Annexes modelled only for SOLAS XI-2/4.3, 6.1, 9.2, 9.3.3, Part A 7.5 and 19, Part B 13.6, 13.7, 18.5, 18.6; qualitative duties (Arts. 3(8), 4, 9(1), 9(3), 14) as Boolean inputs or not modelled"
   }
 }

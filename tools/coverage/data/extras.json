@@ -463,12 +463,15 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 109,
-   "share": "30.4 %",
-   "modelled": 84,
-   "modelled_share": "23.5 %",
+   "cited": 112,
+   "share": "31.3 %",
+   "modelled": 86,
+   "modelled_share": "24.0 %",
    "out_of_range": [],
    "articles": {
+    "1": [
+     "EuLawLean/Agriculture/POSEI.lean"
+    ],
     "3": [
      "EuLawLean/Transport/FuelEUMaritime.lean"
     ],
@@ -477,6 +480,9 @@
     ],
     "7": [
      "EuLawLean/Regional/Interreg.lean"
+    ],
+    "12": [
+     "EuLawLean/Economy/Enforcement.lean"
     ],
     "13": [
      "EuLawLean/Agriculture/AnimalKilling.lean"
@@ -715,6 +721,7 @@
     ],
     "107": [
      "EuLawLean/Agriculture/AegeanIslands.lean",
+     "EuLawLean/Agriculture/POSEI.lean",
      "EuLawLean/Competition/AidEnabling.lean",
      "EuLawLean/Competition/StateAidDeMinimis.lean",
      "EuLawLean/Competition/StateAidProcedure.lean",
@@ -723,6 +730,7 @@
     ],
     "108": [
      "EuLawLean/Agriculture/AegeanIslands.lean",
+     "EuLawLean/Agriculture/POSEI.lean",
      "EuLawLean/Competition/AidEnabling.lean",
      "EuLawLean/Competition/StateAidDeMinimis.lean",
      "EuLawLean/Competition/StateAidProcedure.lean",
@@ -731,6 +739,7 @@
     ],
     "109": [
      "EuLawLean/Agriculture/AegeanIslands.lean",
+     "EuLawLean/Agriculture/POSEI.lean",
      "EuLawLean/Fisheries/EMFAF.lean"
     ],
     "110": [
@@ -767,6 +776,8 @@
     ],
     "126": [
      "EuLawLean/Economy/Assistance.lean",
+     "EuLawLean/Economy/Enforcement.lean",
+     "EuLawLean/Economy/EnforcementTests.lean",
      "EuLawLean/Economy/EuroSurveillance.lean",
      "EuLawLean/Economy/FiscalRules.lean"
     ],
@@ -835,6 +846,7 @@
     ],
     "238": [
      "EuLawLean/Digital/BEREC.lean",
+     "EuLawLean/Economy/Enforcement.lean",
      "EuLawLean/Economy/EuroSurveillance.lean",
      "EuLawLean/Environment/EEA.lean",
      "EuLawLean/Health/HTA.lean",
@@ -853,7 +865,8 @@
     ],
     "258": [
      "EuLawLean/Institutions/FundamentalRightsAgency.lean",
-     "EuLawLean/Procurement/Concessions.lean"
+     "EuLawLean/Procurement/Concessions.lean",
+     "EuLawLean/Programmes/BMVI.lean"
     ],
     "263": [
      "EuLawLean/Banking/EBA.lean",
@@ -897,6 +910,9 @@
      "EuLawLean/Procurement/DefenceProcurement.lean",
      "EuLawLean/Programmes/NDICI.lean"
     ],
+    "311": [
+     "EuLawLean/Economy/Enforcement.lean"
+    ],
     "325": [
      "EuLawLean/Institutions/Comitology.lean",
      "EuLawLean/Social/Whistleblowers.lean"
@@ -914,6 +930,7 @@
     ],
     "349": [
      "EuLawLean/Agriculture/LayingHens.lean",
+     "EuLawLean/Agriculture/POSEI.lean",
      "EuLawLean/Aviation/AirServices.lean",
      "EuLawLean/Aviation/ReFuelEU.lean",
      "EuLawLean/Environment/Landfill.lean",
@@ -948,6 +965,7 @@
     "EuLawLean/Agriculture/CMO/ExceptionalMeasures.lean",
     "EuLawLean/Agriculture/CMO/Intervention.lean",
     "EuLawLean/Agriculture/LayingHens.lean",
+    "EuLawLean/Agriculture/POSEI.lean",
     "EuLawLean/Agriculture/RuralDevelopment.lean",
     "EuLawLean/Aviation/AirServices.lean",
     "EuLawLean/Aviation/ReFuelEU.lean",
@@ -994,6 +1012,8 @@
     "EuLawLean/Economy/CapitalTests.lean",
     "EuLawLean/Economy/ECBStatistics.lean",
     "EuLawLean/Economy/EURI.lean",
+    "EuLawLean/Economy/Enforcement.lean",
+    "EuLawLean/Economy/EnforcementTests.lean",
     "EuLawLean/Economy/EuroSurveillance.lean",
     "EuLawLean/Economy/FiscalRules.lean",
     "EuLawLean/Economy/Misc.lean",
@@ -1043,6 +1063,7 @@
     "EuLawLean/Procurement/Concessions.lean",
     "EuLawLean/Procurement/DefenceProcurement.lean",
     "EuLawLean/Procurement/DefenceProcurementTests.lean",
+    "EuLawLean/Programmes/BMVI.lean",
     "EuLawLean/Programmes/EIT.lean",
     "EuLawLean/Programmes/IRIS.lean",
     "EuLawLean/Programmes/Investment.lean",
@@ -1389,13 +1410,13 @@
   }
  },
  "case_law": {
-  "distinct": 975,
+  "distinct": 977,
   "by_court": {
-   "Court of Justice": 959,
+   "Court of Justice": 961,
    "General Court": 14,
    "Civil Service Tribunal": 2
   },
-  "files": 526,
+  "files": 528,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -2001,6 +2022,9 @@
    "C-533/06": [
     "EuLawLean/Consumer/MisleadingAdvertising.lean",
     "EuLawLean/Consumer/MisleadingAdvertisingTests.lean"
+   ],
+   "C-45/07": [
+    "EuLawLean/Transport/ShipSecurity.lean"
    ],
    "C-48/07": [
     "EuLawLean/Tax/DirectTax.lean",
@@ -3234,6 +3258,9 @@
    "C-610/15": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-626/15": [
+    "EuLawLean/Fisheries/CCAMLR.lean"
    ],
    "C-629/15": [
     "EuLawLean/Health/Protection.lean"
@@ -7028,6 +7055,9 @@
    "EuLawLean/Finance/SettlementFinalityTests.lean": [
     "C-639/17"
    ],
+   "EuLawLean/Fisheries/CCAMLR.lean": [
+    "C-626/15"
+   ],
    "EuLawLean/Fisheries/IUU.lean": [
     "C-77/20"
    ],
@@ -7348,6 +7378,9 @@
    ],
    "EuLawLean/Transport/ShipPollutionTests.lean": [
     "C-15/17"
+   ],
+   "EuLawLean/Transport/ShipSecurity.lean": [
+    "C-45/07"
    ],
    "EuLawLean/Transport/TrainDrivers.lean": [
     "C-796/19"

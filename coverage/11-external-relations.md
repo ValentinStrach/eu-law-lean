@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 3 formalised, 11 partial (a few articles), 278 to do (formalised in Lean: 4.8 %). Articles: 114 of 498 covered (22.9 %), 176 partly, in the 14 of 14 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 3 formalised, 12 partial (a few articles), 277 to do (formalised in Lean: 5.1 %). Articles: 117 of 542 covered (21.6 %), 204 partly, in the 15 of 15 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -43,7 +43,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 11.40 Bilateral agreements with non-member countries
 
-74 acts, 74 to do.
+74 acts, 73 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -119,7 +119,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32023R0657](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0657) | Reg 2023/657 | EP+C | laying down rules for the exercise of the Union’s rights in the implementation and enforcement of the... | 11 | 0/0 |  | to do |
 | [32023R1231](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1231) | Reg 2023/1231 | EP+C | on specific rules relating to the entry into Northern Ireland from other parts of the United Kingdom of... | 11 | 1/0 |  | to do |
 | [32023R1479](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1479) | Reg 2023/1479 | C | laying down rules for the exercise of the Community’s rights in the implementation of the Trade and... | 11 | 0/0 |  | to do |
-| [32024R0792](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R0792) | Reg 2024/792 | EP+C | establishing the Ukraine Facility | 11, 18 | 15/0 |  | to do |
+| [32024R0792](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R0792) | Reg 2024/792 | EP+C | establishing the Ukraine Facility | 11, 18 | 15/0 | 3/44, 28 partly | partial: Ukraine Facility, Regulation (EU) 2024/792 as amended by Regulation (EU) 2026/468: the three pillars and the 2024-2027 period (Art. 1); the Art. 5 precondition, suspension and lifting; the budget (Art. 6: Ukraine Reserve up to EUR 17 billion with the 31/41/26/2 % indicative split and the 2,5 % administrative ceiling, loans up to EUR 33 billion, overall EUR 50 billion, Art. 7 contributions and Regulation 2026/467 amounts on top); agreements before funding (Art. 9(2)); eligibility and origin (Art. 11); carry-over (Art. 12(1)); exceptional financing (Art. 13); the Ukraine Plan: 20 % for sub-national authorities, measures from 2023, steps by 31 December 2027, the twelve assessment criteria, the Council implementing decision and amendments (Arts. 14 and 16 to 20); the Scoreboard dates (Art. 21); loans of up to 35 years, borrowing costs subsidy, pre-financing up to 7 % of the loans (Arts. 22 to 24); bridge financing of up to EUR 1,5 billion a month for January to June 2024 (Art. 25); payments: quarterly requests, assessment, three-week Council decision, withholding, 12-month notification and proportionate reduction (Art. 26); publication of recipients above EUR 100 000 (Art. 27); the 15 % SME and 20 % climate shares (Art. 28); the EUR 7,8 billion Ukraine Guarantee, EIB and External Action Guarantee shares, 70 % provisioning and the 30 % delegated change (Arts. 31 and 32); Pillar III provisioning (Art. 34(6)); Audit Board timing, Dialogue, evaluations, delegation and committee (Arts. 36, 37, 40 to 42); entry into force (Art. 44). Not modelled: definitions and objectives (Arts. 2 to 4), forms of funding (Art. 8), financing agreements (Art. 10), Pillar relations (Art. 15), Guarantee contributions, counterparts and grievances (Arts. 29, 30, 33), protection of financial interests (Art. 35), work programmes, monitoring and visibility (Arts. 38, 39, 43). |
 | [32026R2269](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2269) | Reg 2026/2269 | EP+C | on temporary trade-liberalisation measures applicable to certain products originating in the Republic of... | 11 | 0/0 |  | to do |
 
 ## 11.50 Action in favour of countries in transition
