@@ -156,6 +156,8 @@ import EuLawLean.InternalMarket.LawyersEstablishment
 import EuLawLean.InternalMarket.LawyersEstablishmentTests
 import EuLawLean.InternalMarket.LawyersServices
 import EuLawLean.InternalMarket.LawyersServicesTests
+import EuLawLean.InternalMarket.LowVoltage
+import EuLawLean.InternalMarket.LowVoltageTests
 import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
 import EuLawLean.InternalMarket.Standardisation
