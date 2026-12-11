@@ -749,6 +749,8 @@ import EuLawLean.CriminalProcedure.InvestigationOrder
 import EuLawLean.CriminalProcedure.InvestigationOrderTests
 import EuLawLean.CriminalProcedure.LegalAid
 import EuLawLean.CriminalProcedure.LegalAidTests
+import EuLawLean.CriminalProcedure.NonCashFraud
+import EuLawLean.CriminalProcedure.NonCashFraudTests
 import EuLawLean.CriminalProcedure.PNR
 import EuLawLean.CriminalProcedure.PNRTests
 import EuLawLean.CriminalProcedure.RightToInformation
