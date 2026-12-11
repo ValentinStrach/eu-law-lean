@@ -200,6 +200,8 @@ import EuLawLean.Agriculture.PlantHealth
 import EuLawLean.Agriculture.PlantHealthTests
 import EuLawLean.Agriculture.RuralDevelopment
 import EuLawLean.Agriculture.RuralDevelopmentTests
+import EuLawLean.Agriculture.SeedPotatoes
+import EuLawLean.Agriculture.SeedPotatoesTests
 import EuLawLean.Agriculture.CAP.DirectPayments
 import EuLawLean.Agriculture.CAP.Conditionality
 import EuLawLean.Agriculture.CAP.Tests
