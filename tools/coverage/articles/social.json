@@ -4247,40 +4247,6 @@
     ],
     "version": "01989L0391-20081211"
   },
-  "31991L0383": {
-    "version": "01991L0383-20070628",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "10a",
-      "11"
-    ],
-    "covered": [
-      "1",
-      "2",
-      "3",
-      "5",
-      "7",
-      "8",
-      "9",
-      "10",
-      "10a",
-      "11"
-    ],
-    "partly": [
-      "4",
-      "6"
-    ],
-    "note": "Consolidated 01991L0383-20070628 (M1: Directive 2007/30, Art. 10(3) deleted, Art. 10a inserted); no later amending act recorded by CELLAR. Art. 1 classification of fixed-term agency contracts under Art. 1(2), same-day information under Arts. 3 and 7, and the per-work reading of the Art. 5(1) option are assumptions."
-  },
   "32006R1367": {
     "version": "02006R1367-20230429",
     "articles": [
@@ -5152,5 +5118,39 @@
       "13"
     ],
     "note": "Arts. 4 to 8 qualitative duties as Boolean inputs; Arts. 11, 12 and 17 not modelled"
+  },
+  "31991L0383": {
+    "version": "01991L0383-20070628",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "11"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "11"
+    ],
+    "partly": [
+      "4",
+      "6"
+    ],
+    "note": "Consolidated 01991L0383-20070628 (M1: Directive 2007/30, Art. 10(3) deleted, Art. 10a inserted); no later amending act recorded by CELLAR. Art. 1 classification of fixed-term agency contracts under Art. 1(2), same-day information under Arts. 3 and 7, and the per-work reading of the Art. 5(1) option are assumptions."
   }
 }
