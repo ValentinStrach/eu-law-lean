@@ -389,3 +389,5 @@ import EuLawLean.Finance.CrossBorderPayments
 import EuLawLean.Finance.CrossBorderPaymentsTests
 import EuLawLean.Social.WorkLifeBalance
 import EuLawLean.Social.WorkLifeBalanceTests
+import EuLawLean.Transport.SeaPassengers
+import EuLawLean.Transport.SeaPassengersTests
