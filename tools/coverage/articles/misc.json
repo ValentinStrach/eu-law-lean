@@ -5236,6 +5236,54 @@
     ],
     "note": "Original text plus amending acts read on CELLAR; consolidated 02005R0396-20260819 not retrievable. Arts. 26, 27, 30 (2017/625) and 36, 37 (652/2014) are deleted but still in the cached article list."
   },
+  "32005R2111": {
+    "version": "02005R2111-20230411",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "14b",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "11",
+      "12",
+      "14",
+      "14a",
+      "14b",
+      "15",
+      "16",
+      "17"
+    ],
+    "partly": [
+      "1",
+      "7",
+      "9",
+      "13"
+    ],
+    "note": "Annex criteria, hearing, display and penalties are Boolean inputs; Art. 11(3) backstop proved to be at most boarding."
+  },
   "32009R1069": {
     "version": "02009R1069-20191214",
     "articles": [
