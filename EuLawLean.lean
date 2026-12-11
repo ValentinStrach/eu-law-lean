@@ -667,6 +667,8 @@ import EuLawLean.Programmes.DigitalEurope
 import EuLawLean.Programmes.DigitalEuropeTests
 import EuLawLean.Programmes.EDFFinancial
 import EuLawLean.Programmes.EDFFinancialTests
+import EuLawLean.Programmes.EU4Health
+import EuLawLean.Programmes.EU4HealthTests
 import EuLawLean.Digital.PoliticalAdvertising
 import EuLawLean.Digital.PoliticalAdvertisingTests
 import EuLawLean.Digital.RadioEquipment
