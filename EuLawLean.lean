@@ -1163,3 +1163,5 @@ import EuLawLean.Economy.BudgetaryFrameworks
 import EuLawLean.Economy.BudgetaryFrameworksTests
 import EuLawLean.MDR.IVDR
 import EuLawLean.MDR.IVDRTests
+import EuLawLean.Regional.ESFPlus
+import EuLawLean.Regional.ESFPlusTests
