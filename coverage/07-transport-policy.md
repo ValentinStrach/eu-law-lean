@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 4 formalised, 0 partial (a few articles), 125 to do (formalised in Lean: 3.1 %). Articles: 50 of 93 covered (53.8 %), 10 partly, in the 4 of 4 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 4 formalised, 1 partial (a few articles), 124 to do (formalised in Lean: 3.9 %). Articles: 62 of 134 covered (46.3 %), 22 partly, in the 5 of 5 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.20 Inland transport
 
-49 acts, 47 to do.
+49 acts, 46 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -102,7 +102,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R0503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0503) | Reg 2019/503 | EP+C | on certain aspects of railway safety and connectivity with regard to the withdrawal of the United Kingdom... | 07 | 0/0 |  | to do |
 | [32020R0698](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0698) | Reg 2020/698 | EP+C | laying down specific and temporary measures in view of the COVID‐19 outbreak concerning the renewal or... | 07 | 3/4 |  | to do |
 | [32021R0267](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0267) | Reg 2021/267 | EP+C | laying down specific and temporary measures in view of the persistence of the COVID-19 crisis concerning... | 07 | 0/2 |  | to do |
-| [32021R0782](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0782) | Reg 2021/782 | EP+C | on rail passengers’ rights and obligations (recast) | 07 | 5/1 |  | to do; cross-references checked (transport); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/14)) |
+| [32021R0782](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0782) | Reg 2021/782 | EP+C | on rail passengers’ rights and obligations (recast) | 07 | 5/1 | 12/41, 12 partly | partial: rail passengers' rights recast: scope and exemptions with the Art. 2(8) limits and the 2028 and 2030 phase-outs, through-tickets and the 75 % vendor liability, advance payments, Art. 18 reimbursement and re-routing (60 minutes, self-re-routing after 100 minutes, 30 days), Art. 19 compensation (25 % and 50 %, price base, delay outside the Union, EUR 4 threshold, Art. 19(9) and (10) exclusions, one month), Art. 20 assistance with the three-night cap, persons with reduced mobility (notification 24 hours or 36 until 30 June 2026, presentation time, reasons within five working days, accompanying person, mobility equipment), complaint and enforcement body time limits, dates; not modelled: the Annex I (CIV) liability rules of Arts. 13 and 17, the qualitative information and quality duties, season-ticket arrangements; cross-references checked (transport) |
 | [32022L1999](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L1999) | Dir 2022/1999 | EP+C | on uniform procedures for checks on the transport of dangerous goods by road (codification) | 07 | 0/0 |  | to do |
 | [32022L2561](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2561) | Dir 2022/2561 | EP+C | on the initial qualification and periodic training of drivers of certain road vehicles for the carriage of... | 07, 16 | 1/1 |  | to do |
 | [32022R1280](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1280) | Reg 2022/1280 | EP+C | laying down specific and temporary measures, in view of Russia’s invasion of Ukraine, concerning driver... | 07 | 0/0 |  | to do |
