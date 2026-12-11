@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 2 formalised, 0 partial (a few articles), 127 to do (formalised in Lean: 1.6 %). Articles: 17 of 28 covered (60.7 %), 0 partly, in the 2 of 2 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
+129 basic acts of the Parliament and Council or of the Council: 3 formalised, 0 partial (a few articles), 126 to do (formalised in Lean: 2.3 %). Articles: 35 of 62 covered (56.5 %), 6 partly, in the 3 of 3 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 7. Commission acts in this chapter: 157.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -54,7 +54,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 07.20 Inland transport
 
-49 acts, 48 to do.
+49 acts, 47 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -88,7 +88,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009R1072](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1072) | Reg 1072/2009 | EP+C | on common rules for access to the international road haulage market (recast) | 07 | 17/37 |  | to do |
 | [32010L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0035) | Dir 2010/35 | EP+C | on transportable pressure equipment and repealing Council Directives 76/767/EEC, 84/525/EEC, 84/526/EEC,... | 07 | 3/0 |  | to do |
 | [32010L0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0040) | Dir 2010/40 | EP+C | on the framework for the deployment of Intelligent Transport Systems in the field of road transport and... | 07 | 12/7 |  | to do |
-| [32011R0181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0181) | Reg 181/2011 | EP+C | concerning the rights of passengers in bus and coach transport and amending Regulation (EC) No 2006/2004 | 07, 15 | 10/7 |  | to do; cross-references checked (transport); claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/14)) |
+| [32011R0181](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0181) | Reg 181/2011 | EP+C | concerning the rights of passengers in bus and coach transport and amending Regulation (EC) No 2006/2004 | 07, 15 | 10/7 | 18/34, 6 partly | core provisions: bus and coach passengers: scope by service type, Member State points and the 250 km threshold, reduced sets for short regular and occasional services, Art. 2(4), 2(5), 16(2) and 18 exemptions with their time limits (Art. 2); tickets and non-discriminatory tariffs (Art. 4); performing parties and no waiver (Arts. 5, 6); EUR 220 000 and EUR 1 200 floors and full cost of mobility equipment (Arts. 7, 17); accident assistance and accommodation cap (Art. 8); right to transport, refusal grounds, remedies, companion, 5 working days (Arts. 9, 10); assistance with 36-hour notification and presentation times (Arts. 13, 14); re-routing or reimbursement above 120 minutes, 50 % compensation, payment times (Art. 19); 30-minute information (Art. 20(1)); assistance above 90 minutes on journeys over 3 hours, EUR 80 for 2 nights (Arts. 21, 23); complaint time limits (Art. 27); dates (Arts. 29, 31, 32, 34). Information, access conditions and enforcement bodies only in outline; cross-references checked (transport) |
 | [32012L0034](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0034) | Dir 2012/34 | EP+C | establishing a single European railway area (recast) | 07 | 1/60 |  | to do |
 | [32014L0045](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0045) | Dir 2014/45 | EP+C | on periodic roadworthiness tests for motor vehicles and their trailers and repealing Directive 2009/40/EC | 07, 13 | 17/7 |  | to do |
 | [32014L0047](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0047) | Dir 2014/47 | EP+C | on the technical roadside inspection of the roadworthiness of commercial vehicles circulating in the Union... | 07, 13 | 1/0 |  | to do |
