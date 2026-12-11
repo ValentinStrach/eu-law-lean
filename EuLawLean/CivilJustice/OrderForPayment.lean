@@ -76,7 +76,7 @@ United Kingdom is a third State today.
 * "Sent within 30 days" (Art. 16(2)) is checked on the date of sending. The "appropriate period"
   of Art. 18(1) for a statement to arrive is a number of days fixed by the court, an input.
 * Whether the European Small Claims Procedure is applicable (Art. 17(1)(a)) is an input: its
-  scope is set by Regulation 861/2007, which is not modelled here.
+  scope is set by Regulation 861/2007 (see `SmallClaims.eopContinuation`).
 * An opposition sent out of time has no effect under Art. 17; the order becomes enforceable and
   the defendant may seek review under Art. 20.
 -/
