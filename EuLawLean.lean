@@ -519,6 +519,8 @@ import EuLawLean.Energy.Nuclear
 import EuLawLean.Energy.NuclearTests
 import EuLawLean.Energy.Governance
 import EuLawLean.Energy.GovernanceTests
+import EuLawLean.Energy.Hydrocarbons
+import EuLawLean.Energy.HydrocarbonsTests
 import EuLawLean.Energy.REMIT
 import EuLawLean.Energy.REMITTests
 import EuLawLean.Energy.Efficiency
