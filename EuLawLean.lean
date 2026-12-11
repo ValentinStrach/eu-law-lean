@@ -215,6 +215,8 @@ import EuLawLean.Regional.BridgeForEU
 import EuLawLean.Regional.BridgeForEUTests
 import EuLawLean.Competition.Reg17Transition
 import EuLawLean.Competition.Reg17TransitionTests
+import EuLawLean.Competition.Reg2988_74
+import EuLawLean.Competition.Reg2988_74Tests
 import EuLawLean.Regional.HistoricMeasures
 import EuLawLean.Regional.HistoricMeasuresTests
 import EuLawLean.Regional.ERDF
