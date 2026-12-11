@@ -324,6 +324,8 @@ import EuLawLean.Competition.DeMinimisNotice
 import EuLawLean.Competition.StateAidDeMinimis
 import EuLawLean.Competition.Tests
 import EuLawLean.Social.DrivingTime
+import EuLawLean.Social.ELA
+import EuLawLean.Social.ELATests
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
 import EuLawLean.Social.RoadTransportWorkingTime
