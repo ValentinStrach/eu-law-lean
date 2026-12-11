@@ -289,6 +289,8 @@ import EuLawLean.Copyright.InfoSoc
 import EuLawLean.Copyright.InfoSocTests
 import EuLawLean.IP.UnitaryPatent
 import EuLawLean.IP.UnitaryPatentTests
+import EuLawLean.Institutions.Aarhus
+import EuLawLean.Institutions.AarhusTests
 import EuLawLean.Company.EEIG
 import EuLawLean.Company.EEIGTests
 import EuLawLean.Copyright.TermAndRights
