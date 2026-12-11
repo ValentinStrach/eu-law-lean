@@ -186,6 +186,8 @@ import EuLawLean.InternalMarket.LawyersServices
 import EuLawLean.InternalMarket.LawyersServicesTests
 import EuLawLean.InternalMarket.LowVoltage
 import EuLawLean.InternalMarket.LowVoltageTests
+import EuLawLean.InternalMarket.PressureEquipment
+import EuLawLean.InternalMarket.PressureEquipmentTests
 import EuLawLean.InternalMarket.Pyrotechnics
 import EuLawLean.InternalMarket.PyrotechnicsTests
 import EuLawLean.InternalMarket.ServicesDirective
