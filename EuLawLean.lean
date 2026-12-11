@@ -185,6 +185,8 @@ import EuLawLean.Environment.Noise
 import EuLawLean.Environment.NoiseTests
 import EuLawLean.Environment.PCB
 import EuLawLean.Environment.PCBTests
+import EuLawLean.Environment.Pesticides
+import EuLawLean.Environment.PesticidesTests
 import EuLawLean.Environment.PublicParticipation
 import EuLawLean.Environment.PublicParticipationTests
 import EuLawLean.Environment.Seveso
