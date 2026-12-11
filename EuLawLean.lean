@@ -1193,6 +1193,8 @@ import EuLawLean.Migration.FamilyReunification
 import EuLawLean.Migration.FamilyReunificationTests
 import EuLawLean.Migration.Frontex
 import EuLawLean.Migration.FrontexTests
+import EuLawLean.Migration.VictimPermit
+import EuLawLean.Migration.VictimPermitTests
 import EuLawLean.Migration.Interoperability
 import EuLawLean.Migration.InteroperabilityTests
 import EuLawLean.Migration.Return
