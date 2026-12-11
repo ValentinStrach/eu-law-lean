@@ -87,6 +87,8 @@ import EuLawLean.InternalMarket.ServicesDirectiveTests
 import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
 import EuLawLean.Institutions.PowerIndices
+import EuLawLean.Institutions.StaffRegulations
+import EuLawLean.Institutions.StaffRegulationsTests
 import EuLawLean.Institutions.Tests
 import EuLawLean.Digital.NIS2
 import EuLawLean.Digital.DORA
