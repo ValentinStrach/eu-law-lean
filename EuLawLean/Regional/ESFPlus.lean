@@ -1,4 +1,5 @@
 import EuLawLean.Regional.CPR2021
+import EuLawLean.Institutions.Comitology
 
 /-!
 # Regulation (EU) 2021/1057 establishing the European Social Fund Plus (ESF+)
@@ -46,6 +47,13 @@ version 02021R1057-20250920 retrieved from CELLAR on 11 December 2026
 * EaSI and final provisions: eligible entities (Art. 27), third countries (Art. 29),
   evaluation dates (Art. 34), delegated acts (Art. 37), the ESF+ Committee (Art. 39),
   transitional provisions and repeal (Arts. 40, 41), dates (Art. 42).
+* Strands and methods of implementation (Arts. 1, 3, 30), horizontal principles and the Charter
+  as checks (Arts. 6, 8, 28), programming of country-specific recommendations and social
+  innovation (Arts. 12, 14), staff costs (Art. 16(4)), indicators: annex per objective, output
+  baselines and targets, participant data (Arts. 17, 23, 32), principles and content of material
+  deprivation support (Arts. 19, 20, 22(2)), EaSI operational objectives, eligible actions, work
+  programme, third-country safeguards, audits and visibility (Arts. 25, 26, 31, 33, 35, 36), the
+  advisory procedure with `Comitology` (Arts. 23(4), 38).
 
 ## Arithmetic and assumptions
 
@@ -86,12 +94,18 @@ version 02021R1057-20250920 retrieved from CELLAR on 11 December 2026
   date of the first occurrence of damage, as in Art. 12b(1) and in the ERDF model.
 * Art. 22(1)(c): where both purchased food and food disposed of under Art. 16 of Regulation
   1308/2013 are distributed, the 7 % flat rate is applied to each basis and the two are added.
+* Arts. 7(2), 7(3), 7(6), 9(2): an "appropriate amount" is modelled only as a non-zero amount
+  (`appropriateAmount`); whether it is adequate is assessed when the programme is approved.
+* Arts. 26(2), 30(1): the lists of eligible actions and of forms of funding are introduced by
+  "in particular"; they are modelled as the listed items, without claiming they are exhaustive.
 * Facts such as whether a Member State is above the Union average, a region borders Russia,
-  Belarus or Ukraine, or a disaster was recognised are inputs.
+  Belarus or Ukraine, a disaster was recognised or an action pursues an objective are inputs.
 
-Not modelled: the EaSI operational objectives and actions (Arts. 25, 26) beyond their names, its
-work programme, monitoring and audits (Arts. 30 to 33, 35, 36), Annexes I to IV (indicators),
-the content of Arts. 1, 3, 6, 8, 12, 17, 20, 28 and 38.
+Not modelled: the content of Annexes I to IV (the indicators themselves), most definitions of
+Art. 2, the aims of Arts. 3(1), 3(2), 4(2), 6 second paragraph and 9(1), the Commission's
+monitoring and capacity-building tasks (Arts. 4(5), 14(5), 14(6)), respect for dignity
+(Art. 19(3)), access to registers (Art. 17(6)), the gravity of Charter infringements
+(Art. 8(3)), the reporting system of Art. 32 beyond its annex.
 -/
 
 namespace EuLaw.Regional.ESFPlus
@@ -968,5 +982,428 @@ def easiCompletionDate : Date := ⟨2027, 12, 31⟩
     application, in duly justified cases specified in the financing decision. -/
 def easiCostEligibleFrom (justifiedInFinancingDecision : Bool) (incurred applied : Date) : Bool :=
   decide (easiApplies ≤ incurred) && (decide (applied ≤ incurred) || justifiedInFinancingDecision)
+
+/-! ## Strands and methods of implementation (Arts. 1, 3, 30) -/
+
+/-- Art. 1: the ESF+ consists of two strands. -/
+inductive Strand where
+  /-- The ESF+ strand under shared management. -/
+  | sharedManagement
+  /-- The Employment and Social Innovation strand. -/
+  | easi
+  deriving DecidableEq, Repr
+
+/-- Arts. 3(3), 30(2): methods of implementation of the Union budget. -/
+inductive ManagementMode where
+  | shared | direct | indirect
+  deriving DecidableEq, Repr
+
+/-- Art. 3(3)(a): shared management for the first strand; Arts. 3(3)(b), 30(2): direct or
+    indirect management for the EaSI strand (Art. 62(1)(a) and (c) of the Financial
+    Regulation). -/
+def Strand.modes : Strand → List ManagementMode
+  | .sharedManagement => [.shared]
+  | .easi => [.direct, .indirect]
+
+/-- Art. 3(3): both strands pursue the specific objectives of Art. 4(1); only the EaSI strand
+    also pursues the operational objectives of Art. 25. -/
+def Strand.hasOperationalObjectives (s : Strand) : Bool := s == .easi
+
+/-- Art. 5(2), (3): the part of the envelope of each strand. -/
+def Strand.envelope : Strand → Nat
+  | .sharedManagement => ESFPlus.sharedManagement
+  | .easi => ESFPlus.easi
+
+/-- Arts. 1, 5: the two strands exhaust the envelope. -/
+theorem strands_cover_envelope :
+    Strand.sharedManagement.envelope + Strand.easi.envelope = envelope := by decide
+
+/-- Art. 3(3): no method of implementation is common to the two strands. -/
+theorem modes_exclusive (m : ManagementMode) :
+    (Strand.sharedManagement.modes.contains m && Strand.easi.modes.contains m) = false := by
+  cases m <;> decide
+
+/-- Art. 30(1), (3): forms of Union funding of the EaSI strand named in the text. -/
+inductive FundingForm where
+  | grant | prize | procurement
+  /-- Voluntary payment to an international organisation of which the Union is a member or in
+      whose work it participates. -/
+  | voluntaryPayment
+  /-- Art. 30(3): blending operation. -/
+  | blending
+  deriving DecidableEq, Repr
+
+/-- Art. 30(3): blending operations follow Regulation (EU) 2021/523 (InvestEU) and Title X of
+    the Financial Regulation. -/
+def FundingForm.underInvestEURules (f : FundingForm) : Bool := f == .blending
+
+/-- Art. 30(2) second subparagraph: for grants, the evaluation committee may be composed of
+    external experts. -/
+def FundingForm.externalExpertsAllowed (f : FundingForm) : Bool := f == .grant
+
+/-! ## Horizontal principles and the Charter (Arts. 6, 8, 28) -/
+
+/-- Art. 28(2): the grounds of discrimination to be prevented. -/
+inductive Ground where
+  | gender | racialOrEthnicOrigin | religionOrBelief | disability | age | sexualOrientation
+  deriving DecidableEq, Repr
+
+/-- Art. 28(2): all six grounds. -/
+def Ground.all : List Ground :=
+  [.gender, .racialOrEthnicOrigin, .religionOrBelief, .disability, .age, .sexualOrientation]
+
+/-- Art. 28(1), (2): the phases of EaSI operations in which the principles apply. -/
+inductive Phase where
+  | preparation | implementation | monitoring | reporting | evaluation
+  deriving DecidableEq, Repr
+
+/-- Art. 28(1), (2): gender equality and non-discrimination apply in every phase. -/
+def easiHorizontalDuty (_ : Phase) : Bool := true
+
+/-- Art. 6 first paragraph: a specific targeted action promotes a horizontal principle (Art. 9(2),
+    (3) CPR, Art. 28) and falls within an objective of the ESF+. -/
+def targetedActionOk (promotesHorizontalPrinciple withinEsfObjective : Bool) : Bool :=
+  promotesHorizontalPrinciple && withinEsfObjective
+
+/-- Art. 8(1): operations are selected and implemented in respect of the Charter. -/
+def charterOk (respectedAtSelection respectedInImplementation : Bool) : Bool :=
+  respectedAtSelection && respectedInImplementation
+
+/-- Art. 8(2): where a complaint may be lodged. -/
+inductive ComplaintChannel where
+  /-- Effective examination under Art. 69(7) CPR. -/
+  | memberState
+  /-- The general possibility to address complaints to the Commission. -/
+  | commission
+  deriving DecidableEq, Repr
+
+/-- Art. 8(2): the national complaint mechanism does not exclude a complaint to the
+    Commission. -/
+def complaintChannels : List ComplaintChannel := [.memberState, .commission]
+
+/-! ## Programming (Arts. 7, 9, 12, 14, 16) -/
+
+/-- Arts. 7(2), 7(3) first subparagraph, 7(6) first subparagraph, 9(2) first subparagraph: an
+    "appropriate amount" is at least a non-zero amount (assumption; adequacy is not modelled). -/
+def appropriateAmount (amount : Nat) : Bool := decide (0 < amount)
+
+/-- Art. 12: actions addressing country-specific recommendations are programmed under any
+    specific objective of Art. 4(1) and under one or more priorities, which may be multi-fund. -/
+def csrProgrammingOk (objectives : List SO) (priorities : Nat) : Bool :=
+  !objectives.isEmpty && decide (1 ≤ priorities)
+
+/-- Art. 14(4) first sentence: at least one priority dedicated to social innovation or to the
+    scaling up of innovative approaches (Art. 14(1), (2)), under points (a) to (l)
+    (Art. 14(3)). -/
+def innovationProgrammingOk (dedicatedPriorities : List (List SO)) : Bool :=
+  !dedicatedPriorities.isEmpty &&
+  dedicatedPriorities.all (fun os => os.all SO.innovationOrTransnational)
+
+/-- Art. 16(3): the specific additional allocation of outermost and Protocol 6 regions supports
+    the specific objectives of Art. 4(1), any of them. -/
+def additionalAllocationObjectiveOk (_ : SO) : Bool := true
+
+/-- Art. 16(4): direct staff costs are eligible if in line with the beneficiary's usual
+    remuneration practice for the category of function, or with national law, collective
+    agreements or official statistics. -/
+def staffCostEligible (usualRemunerationPractice lawAgreementOrStatistics : Bool) : Bool :=
+  usualRemunerationPractice || lawAgreementOrStatistics
+
+/-- Art. 14(3), (4): a social innovation priority cannot be programmed under point (m). -/
+theorem innovation_not_material_deprivation :
+    innovationProgrammingOk [[.a, .m]] = false ∧ innovationProgrammingOk [[.a, .h]] = true := by
+  decide
+
+/-! ## Indicators (Arts. 17, 23, 32) -/
+
+/-- Arts. 17(1), 17(2), 23(1), 32: the four annexes of indicators. -/
+inductive Annex where
+  /-- Annex I: general support (Art. 17(1)). -/
+  | annexI
+  /-- Annex II: point (l) targeting the most deprived (Art. 17(2)). -/
+  | annexII
+  /-- Annex III: material deprivation (Art. 23(1)). -/
+  | annexIII
+  /-- Annex IV: EaSI strand (Art. 32). -/
+  | annexIV
+  deriving DecidableEq, Repr
+
+/-- Arts. 17(1), 17(2), 23(1): the annex of common indicators of a priority under shared
+    management: Annex III for point (m), Annex II for point (l) where it targets the most
+    deprived under Art. 7(5), Annex I otherwise. -/
+def indicatorAnnex (s : SO) (mostDeprivedUnderArt7_5 : Bool) : Annex :=
+  match s with
+  | .m => .annexIII
+  | .l => if mostDeprivedUnderArt7_5 then .annexII else .annexI
+  | _ => .annexI
+
+/-- Art. 32: the EaSI strand reports on the indicators of Annex IV. -/
+def easiIndicatorAnnex : Annex := .annexIV
+
+/-- Arts. 17, 23, 32: Annex IV is never used under shared management, and Annex II only for
+    point (l). -/
+theorem annex_by_objective (s : SO) (b : Bool) :
+    indicatorAnnex s b ≠ .annexIV ∧ (indicatorAnnex s b = .annexII → s = .l) := by
+  cases s <;> cases b <;> simp [indicatorAnnex]
+
+/-- Art. 17(3): output indicators have a zero baseline and cumulative milestones and targets in
+    absolute numbers; the same rule as Art. 8(2) of the ERDF Regulation. -/
+def outputIndicatorOk (p : ERDF.OutputPlan) : Bool := p.ok
+
+/-- Art. 17(4): how a result target may be expressed. -/
+inductive TargetForm where
+  | absoluteNumber | percentage | qualitative
+  deriving DecidableEq, Repr
+
+/-- Art. 17(4): targets of common result indicators are absolute numbers or percentages;
+    programme-specific ones may be quantitative or qualitative. -/
+def resultTargetFormOk (common : Bool) (f : TargetForm) : Bool := !common || f != .qualitative
+
+/-- Art. 17(5): participant data are transmitted only when all the data required under point 1.1
+    of Annex I for that participant are available. -/
+def participantDataTransmissible (allRequiredDataAvailable : Bool) : Bool :=
+  allRequiredDataAvailable
+
+/-- Art. 23(2): reference values of the result indicators of a material deprivation priority
+    are established. -/
+def referenceValuesOk (established : Bool) : Bool := established
+
+/-! ## Principles and content of material deprivation support (Arts. 19, 20, 22) -/
+
+/-- A delivery of food or basic material assistance, for Art. 19(1), (2). -/
+structure Delivery where
+  /-- Art. 19(1): the food and goods conform to Union consumer product safety law. -/
+  conformsToProductSafety : Bool
+  /-- Art. 19(2) first subparagraph: chosen on objective criteria related to the needs of the
+      most deprived persons. -/
+  objectiveCriteria : Bool
+  /-- Art. 19(2) second subparagraph: provided indirectly, through vouchers or cards. -/
+  viaVoucher : Bool
+  /-- Art. 19(2) second subparagraph: the vouchers can be redeemed only against food or basic
+      material assistance. -/
+  voucherOnlyForAssistance : Bool
+  /-- Art. 19(2) second subparagraph: additional to national social benefits. -/
+  additionalToSocialBenefits : Bool
+  deriving Repr
+
+/-- Art. 19(1), (2): the principles a delivery must respect. -/
+def Delivery.ok (x : Delivery) : Bool :=
+  x.conformsToProductSafety && x.objectiveCriteria && x.additionalToSocialBenefits &&
+  (!x.viaVoucher || x.voucherOnlyForAssistance)
+
+/-- Art. 19(2) third subparagraph: food may come from products disposed of under Art. 16(2) of
+    Regulation 1308/2013 if that is economically the most favourable option and does not unduly
+    delay delivery. -/
+def interventionProductsOk (mostFavourableOption noUndueDelay : Bool) : Bool :=
+  mostFavourableOption && noUndueDelay
+
+/-- Art. 19(2) fourth subparagraph: proceeds of such a transaction are used for the most
+    deprived, in addition to the amounts already available to the programme. -/
+def availableWithProceeds (programmeAmount proceeds : Nat) : Nat := programmeAmount + proceeds
+
+/-- Art. 20(1), (2): a point (m) priority sets out the type of support, the main target groups
+    and the support schemes, and also the selection criteria where the programme is limited to
+    that support and its technical assistance. -/
+def priorityContentOk (typeOfSupport targetGroups schemes : Bool)
+    (programmeLimitedToDeprivation selectionCriteria : Bool) : Bool :=
+  typeOfSupport && targetGroups && schemes && (!programmeLimitedToDeprivation || selectionCriteria)
+
+/-- Art. 22(2): preparation and operating costs of voucher or card schemes are eligible under
+    technical assistance if borne by the managing authority or another public body that is not a
+    beneficiary distributing them, or if not covered by Art. 22(1)(c). -/
+def voucherCostsUnderTechnicalAssistance (borneByNonDistributingPublicBody notCoveredByPointC : Bool) :
+    Bool :=
+  borneByNonDistributingPublicBody || notCoveredByPointC
+
+/-- Art. 19(2): a voucher redeemable for anything else breaks the principles, whatever the
+    rest. -/
+theorem voucher_must_be_restricted (a b c : Bool) :
+    (⟨a, b, true, false, c⟩ : Delivery).ok = false := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-! ## EaSI strand: objectives, actions, work programme (Arts. 25, 26, 29, 31, 33, 35, 36) -/
+
+/-- Art. 25: the ten operational objectives of the EaSI strand, points (a) to (j). -/
+inductive OperationalObjective where
+  /-- (a) comparative analytical knowledge. -/
+  | a
+  /-- (b) information sharing, mutual learning, dialogue. -/
+  | b
+  /-- (c) social experimentation. -/
+  | c
+  /-- (d) voluntary geographical mobility of workers. -/
+  | d
+  /-- (e) microfinance for microenterprises. -/
+  | e
+  /-- (f) networking at Union level and institutional capacity. -/
+  | f
+  /-- (g) social enterprises and the social investment market. -/
+  | g
+  /-- (h) guidance for social infrastructure. -/
+  | h
+  /-- (i) transnational cooperation to transfer and scale up innovative solutions. -/
+  | i
+  /-- (j) international social and labour standards. -/
+  | j
+  deriving DecidableEq, Repr
+
+/-- Art. 25: all operational objectives. -/
+def OperationalObjective.all : List OperationalObjective :=
+  [.a, .b, .c, .d, .e, .f, .g, .h, .i, .j]
+
+/-- Art. 5(2): the EUR 175 million for transnational cooperation, although under shared
+    management, serve the operational objective of Art. 25(i). -/
+def transnationalObjective : OperationalObjective := .i
+
+/-- Art. 25: ten operational objectives. -/
+theorem operationalObjectives_length : OperationalObjective.all.length = 10 := rfl
+
+/-- Art. 26(2): the four categories of actions the EaSI strand may support. -/
+inductive ActionCategory where
+  /-- (a) analytical activities. -/
+  | analytical
+  /-- (b) policy implementation. -/
+  | policyImplementation
+  /-- (c) capacity building. -/
+  | capacityBuilding
+  /-- (d) communication and dissemination. -/
+  | communication
+  deriving DecidableEq, Repr
+
+/-- Art. 26(2): number of kinds of action listed ("in particular") under each category. -/
+def ActionCategory.listed : ActionCategory → Nat
+  | .analytical => 3
+  | .policyImplementation | .capacityBuilding | .communication => 4
+
+/-- Art. 26(1): only actions pursuing the objectives of Art. 3(1), (2), Art. 4(1) and Art. 25 are
+    eligible, whatever their category. -/
+def actionEligible (_ : ActionCategory) (pursuesObjectives : Bool) : Bool := pursuesObjectives
+
+/-- Art. 26(2): fifteen kinds of action are listed. -/
+theorem listed_actions :
+    ([.analytical, .policyImplementation, .capacityBuilding, .communication] :
+      List ActionCategory).foldr (fun c n => c.listed + n) 0 = 15 := by decide
+
+/-- Art. 29: the third countries to which the EaSI strand is open. -/
+inductive ThirdCountry where
+  /-- (a) EFTA members which are members of the EEA. -/
+  | eeaEfta
+  /-- (b) acceding countries, candidate countries and potential candidates. -/
+  | candidate
+  /-- (c) other third countries. -/
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 29: participation is by means of an agreement with the Union; for other third countries
+    the agreement must meet the four conditions of point (c). -/
+def participationOk (c : ThirdCountry) (agreement : Bool)
+    (fairBalance conditions noDecisionalPower protection : Bool) : Bool :=
+  agreement &&
+  match c with
+  | .other => otherAgreementOk fairBalance conditions noDecisionalPower protection
+  | _ => true
+
+/-- Art. 29 second paragraph: the contributions under point (c)(ii) are assigned revenue
+    (Art. 21(5) of the Financial Regulation). -/
+def contributionsAssignedRevenue (c : ThirdCountry) : Bool := c == .other
+
+/-- Art. 29: no third country participates without an agreement. -/
+theorem no_participation_without_agreement (c : ThirdCountry) (w x y z : Bool) :
+    participationOk c false w x y z = false := rfl
+
+/-- Art. 31(1), (2): the work programme is in line with the operational objectives of Art. 25
+    and the eligible actions of Art. 26, sets out the amount reserved for blending operations
+    where there are any, and is prepared after consulting the EaSI working group
+    (Art. 39(8)). -/
+def workProgrammeOk (inLineWithObjectives inLineWithActions : Bool)
+    (hasBlending blendingAmountStated workingGroupConsulted : Bool) : Bool :=
+  inLineWithObjectives && inLineWithActions && (!hasBlending || blendingAmountStated) &&
+  workingGroupConsulted
+
+/-- Art. 33: the bodies to which a participating third country must grant rights and access. -/
+inductive ControlBody where
+  | authorisingOfficer | olaf | courtOfAuditors
+  deriving DecidableEq, Repr
+
+/-- Art. 33: a third country participating by a decision under an international agreement or
+    another legal instrument grants the necessary rights and access to all three bodies (for
+    OLAF, including on-the-spot checks under Regulation 883/2013). -/
+def thirdCountryAccessOk (granted : List ControlBody) : Bool :=
+  granted.contains .authorisingOfficer && granted.contains .olaf && granted.contains .courtOfAuditors
+
+/-- Art. 35: audits on the use of the Union contribution form the basis of the overall assurance
+    (Art. 127 of the Financial Regulation), including those by persons not mandated by the
+    Union. -/
+def auditCountsForAssurance (_mandatedByUnion : Bool) : Bool := true
+
+/-- Art. 36(1): recipients acknowledge the origin of the funds and ensure the visibility of the
+    Union funding. -/
+def visibilityOk (acknowledgesOrigin ensuresVisibility : Bool) : Bool :=
+  acknowledgesOrigin && ensuresVisibility
+
+/-- Art. 36(2): EaSI resources also contribute to the corporate communication of the Union's
+    political priorities, as far as these relate to the objectives of Arts. 3(1), 3(2), 4(1)
+    and 25. -/
+def corporateCommunicationOk (relatedToEsfObjectives : Bool) : Bool := relatedToEsfObjectives
+
+/-! ## Committees (Arts. 23, 38, 39) and transition (Art. 41) -/
+
+/-- Arts. 23(4), 38(1), 38(2): the model of the structured survey of end recipients is adopted
+    by implementing act under the advisory procedure (Art. 4 of Regulation 182/2011), with the
+    committee of Art. 115(1) CPR. -/
+def surveyModelOutcome (b : EuLaw.Institutions.Ballot) : EuLaw.Institutions.Comitology.Outcome :=
+  EuLaw.Institutions.Comitology.advisoryOutcome b
+
+/-- Art. 38(2): under the advisory procedure the Commission may adopt the act whatever the
+    committee's vote. -/
+theorem survey_model_may_adopt (b : EuLaw.Institutions.Ballot) :
+    surveyModelOutcome b = .mayAdopt := rfl
+
+/-- Art. 39(2), (3): size of the ESF+ Committee: three members per Member State and one for
+    each organisation representing workers' or employers' organisations at Union level (their
+    number is not fixed by the text and is an input). -/
+def committeeSize (memberStates unionLevelOrganisations : Nat) : Nat :=
+  committeeMembersPerState * memberStates + unionLevelOrganisations
+
+/-- Art. 39(7): the committee sets up working groups for each strand, so at least one for each. -/
+def workingGroupsOk (sharedManagementGroups easiGroups : Nat) : Bool :=
+  decide (1 ≤ sharedManagementGroups) && decide (1 ≤ easiGroups)
+
+/-- Art. 39(5), (8): matters on which a consultation is required. -/
+inductive ConsultationMatter where
+  /-- Art. 39(5): planned use of technical assistance under Art. 35 CPR for the shared
+      management strand. -/
+  | technicalAssistanceUse
+  /-- Art. 39(5): other issues with an impact on Union-level strategies relevant to the ESF+. -/
+  | unionStrategies
+  /-- Art. 39(8): the EaSI work programme. -/
+  | easiWorkProgramme
+  deriving DecidableEq, Repr
+
+/-- Art. 39(5), (8): the ESF+ Committee is consulted, except on the EaSI work programme, where
+    the Commission consults the working group dealing with the EaSI strand. -/
+def consultsEasiWorkingGroup (m : ConsultationMatter) : Bool := m == .easiWorkProgramme
+
+/-- Art. 39(2), (3), (6): with 27 Member States and `n` Union-level organisations the committee
+    has 81 + n members; with one organisation on each side, 83 members, and an opinion needs 42
+    votes if all vote. -/
+theorem committee_27 (n : Nat) :
+    committeeSize 27 n = 81 + n ∧ opinionAdopted 42 (committeeSize 27 2) = true ∧
+    opinionAdopted 41 (committeeSize 27 2) = false := by
+  refine ⟨?_, by decide, by decide⟩
+  simp [committeeSize, committeeMembersPerState]
+
+/-- Art. 41(2): the EaSI envelope may also cover technical and administrative assistance for
+    the transition from Regulation 1296/2013. -/
+def transitionAssistanceCovered : Bool := true
+
+/-- Art. 41(4): repayments from the financial instruments of Regulation 1296/2013 are invested
+    in the social investment and skills policy window of InvestEU (Art. 8(1)(d) of Regulation
+    2021/523). -/
+def repaymentsDestination : String := "InvestEU social investment and skills policy window"
+
+/-- Art. 2(1)(11): a cross-border partnership involves bodies located in at least two Member
+    States. -/
+def isCrossBorderPartnership (memberStates : Nat) : Bool := decide (2 ≤ memberStates)
 
 end EuLaw.Regional.ESFPlus

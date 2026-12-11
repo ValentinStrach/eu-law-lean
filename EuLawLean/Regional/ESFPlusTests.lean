@@ -224,4 +224,90 @@ def food : FoodCosts := ⟨1000000, 0, false, none, 0, 5000, true⟩
 #guard !easiCostEligibleFrom false ⟨2021, 3, 1⟩ ⟨2021, 9, 1⟩
 #guard !easiCostEligibleFrom true ⟨2020, 12, 1⟩ ⟨2021, 9, 1⟩
 
+/-! ## Strands, principles and programming (Arts. 1, 3, 6, 8, 12, 14, 16, 28, 30) -/
+
+#guard Strand.sharedManagement.modes == [.shared]
+#guard Strand.easi.modes.contains .indirect && !Strand.easi.modes.contains .shared
+#guard Strand.easi.hasOperationalObjectives && !Strand.sharedManagement.hasOperationalObjectives
+#guard Strand.easi.envelope == 675731573
+#guard FundingForm.blending.underInvestEURules && !FundingForm.grant.underInvestEURules
+#guard FundingForm.grant.externalExpertsAllowed && !FundingForm.procurement.externalExpertsAllowed
+#guard Ground.all.length == 6
+#guard easiHorizontalDuty .evaluation
+#guard targetedActionOk true true && !targetedActionOk true false
+#guard charterOk true true && !charterOk true false
+#guard complaintChannels.length == 2
+#guard appropriateAmount 1 && !appropriateAmount 0
+-- country-specific recommendations under two objectives and one multi-fund priority
+#guard csrProgrammingOk [.a, .e] 1
+#guard !csrProgrammingOk [] 1 && !csrProgrammingOk [.a] 0
+#guard innovationProgrammingOk [[.b, .h]]
+#guard !innovationProgrammingOk []
+#guard additionalAllocationObjectiveOk .m
+#guard staffCostEligible false true && !staffCostEligible false false
+
+/-! ## Indicators (Arts. 17, 23, 32) -/
+
+#guard indicatorAnnex .a false == .annexI
+#guard indicatorAnnex .l false == .annexI
+#guard indicatorAnnex .l true == .annexII
+#guard indicatorAnnex .m false == .annexIII
+#guard easiIndicatorAnnex == .annexIV
+-- 1 200 participants by 2024 and 5 000 by 2029, from a zero baseline
+#guard outputIndicatorOk ⟨0, 1200, 5000⟩
+#guard !outputIndicatorOk ⟨300, 1200, 5000⟩
+#guard !outputIndicatorOk ⟨0, 5000, 1200⟩
+#guard resultTargetFormOk true .percentage && !resultTargetFormOk true .qualitative
+#guard resultTargetFormOk false .qualitative
+#guard !participantDataTransmissible false
+#guard referenceValuesOk true
+
+/-! ## Material deprivation principles (Arts. 19, 20, 22(2)) -/
+
+-- food parcels handed out directly
+#guard (⟨true, true, false, false, true⟩ : Delivery).ok
+-- electronic cards usable only for food and hygiene goods
+#guard (⟨true, true, true, true, true⟩ : Delivery).ok
+-- a card that also buys anything else, or aid replacing a social benefit
+#guard !(⟨true, true, true, false, true⟩ : Delivery).ok
+#guard !(⟨true, true, false, false, false⟩ : Delivery).ok
+#guard interventionProductsOk true true && !interventionProductsOk true false
+#guard availableWithProceeds 2000000 150000 == 2150000
+#guard priorityContentOk true true true false false
+#guard !priorityContentOk true true true true false
+#guard priorityContentOk true true true true true
+#guard voucherCostsUnderTechnicalAssistance true false
+#guard !voucherCostsUnderTechnicalAssistance false false
+
+/-! ## EaSI strand (Arts. 25, 26, 29, 31, 33, 35, 36) and committees (Arts. 38, 39, 41) -/
+
+#guard OperationalObjective.all.length == 10
+#guard transnationalObjective == .i
+#guard ActionCategory.analytical.listed == 3
+#guard actionEligible .capacityBuilding true && !actionEligible .capacityBuilding false
+-- an EEA EFTA State with an agreement; a candidate country without one
+#guard participationOk .eeaEfta true false false false false
+#guard !participationOk .candidate false true true true true
+-- another third country whose agreement would give it a say on the strand
+#guard !participationOk .other true true true false true
+#guard participationOk .other true true true true true
+#guard contributionsAssignedRevenue .other && !contributionsAssignedRevenue .eeaEfta
+#guard workProgrammeOk true true false false true
+#guard !workProgrammeOk true true true false true
+#guard !workProgrammeOk true true true true false
+#guard thirdCountryAccessOk [.olaf, .courtOfAuditors, .authorisingOfficer]
+#guard !thirdCountryAccessOk [.authorisingOfficer, .courtOfAuditors]
+#guard auditCountsForAssurance false
+#guard visibilityOk true true && !visibilityOk true false
+#guard corporateCommunicationOk true
+-- the survey model goes through the advisory procedure: adoptable even if every member votes
+-- against
+#guard surveyModelOutcome [(1, .against), (2, .against)] == .mayAdopt
+-- 27 Member States and four Union-level organisations (a hypothetical number)
+#guard committeeSize 27 4 == 85
+#guard workingGroupsOk 1 1 && !workingGroupsOk 2 0
+#guard consultsEasiWorkingGroup .easiWorkProgramme && !consultsEasiWorkingGroup .technicalAssistanceUse
+#guard transitionAssistanceCovered
+#guard isCrossBorderPartnership 2 && !isCrossBorderPartnership 1
+
 end EuLaw.Regional.ESFPlus.Tests
