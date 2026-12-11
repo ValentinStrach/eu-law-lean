@@ -6889,6 +6889,26 @@
     ],
     "note": "Seriousness, common interest, necessity and safeguards are Boolean inputs; Annex II A mapped onto the B data categories; periods under Reg 1182/71; C-755/21 P read on the pre-2022 wording of Art. 50(1)."
   },
+  "32016R1192": {
+    "version": "32016R1192",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "5"
+    ],
+    "partly": [
+      "2",
+      "4"
+    ],
+    "note": "Art. 2: Art. 50a(2) settlement power and Art. 62c only as Boolean inputs."
+  },
   "32008L0052": {
     "version": "32008L0052",
     "articles": [
