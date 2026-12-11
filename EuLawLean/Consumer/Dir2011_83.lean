@@ -21,7 +21,8 @@ period.
   expires 14 (or 30) days after the day on which the consumer receives it.
 * Art. 11(2) and Art. 11a(5): the right is exercised in time if the communication is sent before
   the period has expired.
-* Art. 16: exceptions.
+* Art. 16: exceptions, including separate assessment of the requested work, necessary
+  replacement parts and additional supplies during an urgent repair visit under point (h).
 
 Time limits are computed with Regulation (EEC, Euratom) No 1182/71, as recital 41 requires: the
 day of the event does not count, and a period ending on a Saturday, Sunday or public holiday ends
@@ -42,10 +43,10 @@ Assumptions:
 Not modelled: the conditions for being a distance or off-premises contract (Art. 2(7), (8)) and
 the scope exclusions of Art. 3(3); Art. 9(3) (performance during the period); the effects of
 withdrawal (Arts. 12 to 15); the financial services rules of Arts. 16a to 16e; the derogations
-that Member States may make from Art. 16(a), (b), (c) and (e) for unsolicited visits, and the
-partial withdrawal for additional services or goods under Art. 16(h). Withdrawing before the
-period starts (for example before delivery) is allowed in practice but not represented: the
-deadline is all that is computed.
+that Member States may make from Art. 16(a), (b), (c) and (e) for unsolicited visits or
+excursions, and the option in Art. 16, final paragraph, for paid repair services. Withdrawing
+before the period starts (for example before delivery) is allowed in practice but not
+represented: the deadline is all that is computed.
 -/
 
 namespace EuLaw.Consumer.Dir2011_83
@@ -95,6 +96,17 @@ inductive WithdrawalInfo where
   | notProvided
   deriving Repr
 
+/-- Art. 16(h): the service or good being assessed when the consumer specifically requested
+    a visit for urgent repairs or maintenance. Assess each supply separately, using the
+    applicable contract dates and exceptions for that supply.
+    See [Art. 16](https://eur-lex.europa.eu/eli/dir/2011/83/2026-09-27/eng#art_16). -/
+inductive RepairVisitSupply where
+  | requestedWork
+  | necessaryReplacementPart
+  | additionalService
+  | otherGood
+  deriving Repr
+
 /-- Art. 16: the exceptions, with the conditions that the facts must meet. -/
 inductive Exception where
   /-- (a) service fully performed; if the consumer must pay, performance began with prior
@@ -112,8 +124,9 @@ inductive Exception where
   | f_inseparablyMixed
   /-- (g) alcoholic beverages priced at conclusion, delivered after 30 days, market value. -/
   | g_alcoholicBeverages
-  /-- (h) urgent repairs or maintenance at the consumer's specific request. -/
-  | h_urgentRepairs
+  /-- Art. 16(h): the consumer specifically requested the urgent repair or maintenance visit.
+      A necessary replacement part is one actually used to carry out that work. -/
+  | h_urgentRepairs (supply : RepairVisitSupply := .requestedWork)
   /-- (i) sealed audio, video or software, unsealed after delivery. -/
   | i_sealedMediaUnsealed
   /-- (j) newspaper, periodical or magazine, unless a subscription. -/
@@ -132,6 +145,10 @@ inductive Exception where
 /-- Whether the conditions of the exception are met. -/
 def Exception.applies : Exception → Bool
   | .a_serviceFullyPerformed pays consent ack => !pays || (consent && ack)
+  | .h_urgentRepairs supply =>
+    match supply with
+    | .requestedWork | .necessaryReplacementPart => true
+    | .additionalService | .otherGood => false
   | .j_newspaper subscription => !subscription
   | .m_digitalContentStarted pays consent ack conf => !pays || (consent && ack && conf)
   | _ => true
@@ -304,6 +321,22 @@ theorem service_without_consent (ack : Bool) :
 /-- Art. 16(j): subscriptions to newspapers remain open to withdrawal. -/
 theorem newspaper_subscription : (Exception.j_newspaper true).applies = false := rfl
 
+/-- Art. 16(h): a notice within the normal time limit still cannot withdraw the specifically
+    requested work or a replacement part necessarily used in it. -/
+theorem requested_repair_excluded (hol : List Date) (c : Contract) (notifiedOn : Date)
+    (s : RepairVisitSupply) (hs : s = .requestedWork ∨ s = .necessaryReplacementPart) :
+    canWithdraw hol { c with exceptions := .h_urgentRepairs s :: c.exceptions } notifiedOn =
+      false := by
+  rcases hs with rfl | rfl <;> rfl
+
+/-- Art. 16(h): adding the urgent-visit ground for an additional service or good leaves the
+    withdrawal decision for that supply to its own deadline and any other applicable grounds. -/
+theorem additional_supply_keeps_withdrawal (hol : List Date) (c : Contract) (notifiedOn : Date)
+    (s : RepairVisitSupply) (hs : s = .additionalService ∨ s = .otherGood) :
+    canWithdraw hol { c with exceptions := .h_urgentRepairs s :: c.exceptions } notifiedOn =
+      canWithdraw hol c notifiedOn := by
+  rcases hs with rfl | rfl <;> rfl
+
 /-- Sending the withdrawal earlier never makes it late. -/
 theorem canWithdraw_earlier (hol : List Date) (c : Contract) {d₁ d₂ : Date} (h : d₁ ≤ d₂)
     (hw : canWithdraw hol c d₂ = true) : canWithdraw hol c d₁ = true := by
@@ -390,6 +423,19 @@ def coatTooLate : Contract := { coat with info := .providedLate ⟨2026, 12, 22�
 -- Art. 16(c): a made-to-measure suit cannot be returned.
 #guard !canWithdraw christmas2025 { coat with exceptions := [.c_personalisedGoods] }
   ⟨2025, 12, 20⟩
+
+/-- Art. 16(h): on 7 December a plumber makes a requested emergency repair and fits a
+    necessary valve. The consumer also buys a standard leak alarm delivered that day and
+    books an additional inspection. All contracts are concluded on the day of the visit. -/
+private def plumbingVisit (subject : Subject) (supply : RepairVisitSupply) : Contract :=
+  { subject, exceptions := [.h_urgentRepairs supply] }
+
+#guard !canWithdraw [] (plumbingVisit (.service ⟨2026, 12, 7⟩) .requestedWork) ⟨2026, 12, 10⟩
+#guard !canWithdraw [] (plumbingVisit (.singleGood ⟨2026, 12, 7⟩) .necessaryReplacementPart)
+  ⟨2026, 12, 10⟩
+#guard canWithdraw [] (plumbingVisit (.singleGood ⟨2026, 12, 7⟩) .otherGood) ⟨2026, 12, 10⟩
+#guard canWithdraw [] (plumbingVisit (.service ⟨2026, 12, 7⟩) .additionalService) ⟨2026, 12, 21⟩
+#guard !canWithdraw [] (plumbingVisit (.service ⟨2026, 12, 7⟩) .additionalService) ⟨2026, 12, 22⟩
 
 /-- Art. 16(m): a paid download started with consent and acknowledgement but without the
     trader's confirmation remains open to withdrawal. -/
