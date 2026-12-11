@@ -376,6 +376,8 @@ import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
 import EuLawLean.Health.SPC
 import EuLawLean.Health.Tests
+import EuLawLean.Health.TissuesCells
+import EuLawLean.Health.TissuesCellsTests
 import EuLawLean.Health.TobaccoProducts
 import EuLawLean.Health.TobaccoProductsTests
 import EuLawLean.IP.BiotechInventions
