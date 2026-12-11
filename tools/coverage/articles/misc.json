@@ -15508,6 +15508,59 @@
     ],
     "note": "Text 02024L2853-20241118 with the corrigendum of 7 May 2026 to Art. 2(1); evaluative findings are Boolean inputs."
   },
+  "32024R0903": {
+    "version": "32024R0903",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "covered": [
+      "3",
+      "23"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "note": "Qualitative duties (effects assessed, consultation, maintenance, licences, plan contents) are Boolean inputs. Art. 3(1) exemption read literally as limited to public sector bodies. CELLAR records no amending act and links no judgment."
+  },
   "32018R1724": {
     "version": "02018R1724-20260520",
     "articles": [
