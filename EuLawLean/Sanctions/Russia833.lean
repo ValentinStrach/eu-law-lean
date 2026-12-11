@@ -77,10 +77,10 @@ inputs; the competent authority's assessments ("strictly necessary", "reasonable
 inputs. Amounts are in euro cents, prices in US cents per barrel, quantities in tonnes,
 diamond weights in hundredths of a carat.
 
-Not modelled: the annex lists (goods, CN codes, entities, vessels); Arts. 3a, 3d, 3e, 3ea to
-3ec, 3i, 3l, 3q to 3qa, 3r, 3s to 3v, 5, 5aa to 5aj, 5ba, 5bb, 5h to 5m, 5o to 5q, 5s to 5w,
-11a to 11f, 12h (named project); penalties (Art. 8, national law and Directive (EU)
-2024/1226).
+The remaining operative articles (Arts. 3a, 3d, 3e, 3ea to 3ec, 3i, 3l, 3q to 3qa, 3r, 3s to
+3v, 5, 5aa to 5aj, 5ba to 5bc, 5h to 5m, 5o to 5q, 5s to 5w, 11a to 11f, 12d to 12h) are in
+`EuLawLean/Sanctions/Russia833B.lean`. Not modelled: the annex lists (goods, CN codes,
+entities, vessels) and penalties (Art. 8, national law and Directive (EU) 2024/1226).
 -/
 
 namespace EuLaw.Sanctions.Russia833
