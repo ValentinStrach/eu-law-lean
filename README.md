@@ -39,6 +39,11 @@ The list of modelled acts, with what each module covers, is in [MODULES.md](MODU
 Contributions are welcome: claim a chapter or an act still to do in [COVERAGE.md](COVERAGE.md),
 then open one pull request per act. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Legal reviews are wanted as much as new acts: almost no act has yet been checked against EUR-Lex
+by someone other than its author. Pick one of the most cited acts under
+[Legal review](COVERAGE.md#legal-review) and report with the
+[Legal review](../../issues/new?template=review.yml) issue template.
+
 ## Build
 
 Requires [elan](https://github.com/leanprover/elan). No Mathlib dependency.

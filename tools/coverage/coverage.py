@@ -1085,6 +1085,35 @@ def claims():
 CLAIMS = claims()
 
 
+REVIEW_LEVELS = ["ai-checked", "third-party", "expert"]
+HUMAN_REVIEW = ("third-party", "expert")
+
+
+def reviews():
+    """Highest review level per act (CELEX), from tools/coverage/reviews.json."""
+    path = os.path.join(ROOT, "tools", "coverage", "reviews.json")
+    best = {}
+    with open(path) as f:
+        for r in json.load(f)["reviews"]:
+            if r["level"] not in REVIEW_LEVELS:
+                raise ValueError(f"reviews.json: unknown level {r['level']!r} for {r['celex']}")
+            cur = best.get(r["celex"])
+            if cur is None or REVIEW_LEVELS.index(r["level"]) > REVIEW_LEVELS.index(cur["level"]):
+                best[r["celex"]] = r
+    return best
+
+
+REVIEWS = reviews()
+
+
+def review_cell(celex):
+    r = REVIEWS.get(celex)
+    if not r:
+        return "not reviewed"
+    label = {"ai-checked": "AI-checked", "third-party": "reviewed", "expert": "expert-reviewed"}[r["level"]]
+    return f"[{label}]({r['ref']})" if r.get("ref") else label
+
+
 def claim_note(key):
     c = CLAIMS.get(key)
     if not c:
@@ -1408,13 +1437,14 @@ def write(acts, labels, repertoire, excluded, warnings):
     # modelled
     w("## Modelled acts")
     w("")
-    w("| CELEX | Act | By | Short title | Status | Articles | Modules | Scope modelled |")
-    w("|---|---|---|---|---|---|---|---|")
+    w("| CELEX | Act | By | Short title | Status | Articles | Review | Modules | Scope modelled |")
+    w("|---|---|---|---|---|---|---|---|---|")
     for a in sorted([a for a in acts if a["status"] in ("formalised", "partial")],
                     key=lambda a: (a["group"] != "main", STATUSES.index(a["status"]), a["celex"])):
         st, mods, scope = MODELLED[a["celex"]]
         w(f"| [{a['celex']}]({eurlex(a['celex'])}) | {act_number(a['celex'])} | {a['by']} | "
-          f"{a['short'].replace('|', '/')} | {shown_status(a)} | {art_cell(a)} | `{mods}` | {scope} |")
+          f"{a['short'].replace('|', '/')} | {shown_status(a)} | {art_cell(a)} | {review_cell(a['celex'])} | "
+          f"`{mods}` | {scope} |")
     missing = sorted(set(MODELLED) - {a["celex"] for a in acts})
     if missing:
         w("")
@@ -1425,6 +1455,31 @@ def write(acts, labels, repertoire, excluded, warnings):
       "`tools/crossref/fetch.py` DOMAINS): "
       + ", ".join(f"{act_number(a['celex'])} ({a['short']})" for a in sorted(acts, key=lambda a: a["celex"])
                   if a["xref"] and a["status"] == "todo") + ".")
+    w("")
+
+    # reviews
+    started = [a for a in main if a["status"] in ("formalised", "partial")]
+    human = [a for a in started if REVIEWS.get(a["celex"], {}).get("level") in HUMAN_REVIEW]
+    ai = [a for a in started if REVIEWS.get(a["celex"], {}).get("level") == "ai-checked"]
+    w("## Legal review")
+    w("")
+    w(f"Of the {len(started)} started acts of the main list, {len(human)} have been reviewed by a person "
+      f"other than their author against EUR-Lex (of which "
+      f"{sum(1 for a in human if REVIEWS[a['celex']]['level'] == 'expert')} by an expert), and "
+      f"{len(ai)} were only checked by an AI assistant. Reviews are recorded in "
+      "`tools/coverage/reviews.json`; they never block a merge. To review an act, open an issue "
+      "with the [Legal review](../../issues/new?template=review.yml) template (see "
+      "[CONTRIBUTING.md](CONTRIBUTING.md)).")
+    w("")
+    wanted = sorted([a for a in started if a not in human], key=lambda a: -(a["cit3"] + a["cit6"]))[:20]
+    w("Review wanted: the started acts most cited by other acts and by case law that no person has "
+      "reviewed yet.")
+    w("")
+    w("| # | CELEX | Act | Short title | Status | Review | Cited by acts | Cited in case law |")
+    w("|---:|---|---|---|---|---|---:|---:|")
+    for i, a in enumerate(wanted, 1):
+        w(f"| {i} | [{a['celex']}]({eurlex(a['celex'])}) | {act_number(a['celex'])} | "
+          f"{a['short'].replace('|', '/')} | {shown_status(a)} | {review_cell(a['celex'])} | {a['cit3']} | {a['cit6']} |")
     w("")
 
     # methodology (the extras fragment goes before it, see the end of write)
@@ -1634,7 +1689,10 @@ def progress_svg(main, dark=False):
         notes.append(f'Chapters with every act started: {", ".join(full)} (of 20).')
     ex = json.load(open(os.path.join(DATA, "extras.json")))
     tr, cx = ex["treaties"], ex["crossref"]["all"]
-    rows = [("Commission acts modelled", ex["commission"]["modelled"], ex["commission"]["total"]),
+    reviewed = sum(1 for a in main if a["status"] in ("formalised", "partial")
+                   and REVIEWS.get(a["celex"], {}).get("level") in HUMAN_REVIEW)
+    rows = [("Started acts reviewed by a person", reviewed, done),
+            ("Commission acts modelled", ex["commission"]["modelled"], ex["commission"]["total"]),
             (f"TFEU articles modelled ({tr['TFEU']['cited']} cited)", tr["TFEU"]["modelled"], tr["TFEU"]["total"]),
             (f"TEU articles modelled ({tr['TEU']['cited']} cited)", tr["TEU"]["modelled"], tr["TEU"]["total"]),
             (f"Charter articles modelled ({tr['Charter']['cited']} cited)", tr["Charter"]["modelled"], tr["Charter"]["total"]),

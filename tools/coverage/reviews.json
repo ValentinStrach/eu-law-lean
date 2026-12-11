@@ -1,0 +1,14 @@
+{
+  "levels": {
+    "ai-checked": "Figures, dates, thresholds and exceptions compared with the CELLAR text by an AI assistant, not by a person.",
+    "third-party": "Reviewed against EUR-Lex by a person other than the author of the modules.",
+    "expert": "Reviewed by a lawyer working in the field of the act."
+  },
+  "reviews": [
+    {"celex": "31989R1553", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts: figures, dates, thresholds and counts against CELLAR, no discrepancy found; the logic was not audited line by line."},
+    {"celex": "32004R0852", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."},
+    {"celex": "32019R1111", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."},
+    {"celex": "32024L1760", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."},
+    {"celex": "32016L2102", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."}
+  ]
+}

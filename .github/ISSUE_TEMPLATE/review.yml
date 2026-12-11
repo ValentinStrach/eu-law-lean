@@ -1,0 +1,46 @@
+name: Legal review
+description: Report your review of an act's Lean modules against the text on EUR-Lex.
+title: "Review: "
+labels: ["legal review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Review an act you did not write: compare the Lean modules (figures, dates, time limits, thresholds, exceptions and their conditions) with the consolidated text on EUR-Lex. Acts that most need a review are listed under "Legal review" in [COVERAGE.md](https://github.com/ValentinStrach/eu-law-lean/blob/main/COVERAGE.md#legal-review). A maintainer records the review in `tools/coverage/reviews.json`; discrepancies are fixed in a pull request. See [CONTRIBUTING.md](https://github.com/ValentinStrach/eu-law-lean/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: act
+    attributes:
+      label: Act
+      description: CELEX number, for example 32016R0679.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Reviewer
+      options:
+        - "A person other than the author of the modules"
+        - "A lawyer working in the field of the act"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Text used
+      description: The consolidated version you compared with (its CELEX or date).
+    validations:
+      required: true
+  - type: textarea
+    id: articles
+    attributes:
+      label: Articles checked
+      description: Which articles or paragraphs you compared, all or a list.
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancies
+    attributes:
+      label: Discrepancies
+      description: Each difference between the Lean modules and the text, with the article and the Lean name. Write "none" if you found none.
+    validations:
+      required: true

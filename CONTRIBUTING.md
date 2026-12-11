@@ -80,7 +80,23 @@ In `MODELLED`, mark an act `formalised` only if the modules cover the mechanism 
 for, across its main operative chapters. Otherwise mark it `partial` and say in the scope what
 is left out. The rule is stated at the top of the table in `tools/coverage/coverage.py`.
 
-## 6. Commits and review
+## 6. Legal review
+
+Every act should be reviewed at least once by someone other than its author. Reviews never
+block a merge; they are recorded per act in [`tools/coverage/reviews.json`](tools/coverage/reviews.json)
+and shown in COVERAGE.md and on the progress card. The levels are:
+
+- `ai-checked`: compared with the CELLAR text by an AI assistant only (not counted as reviewed);
+- `third-party`: reviewed against EUR-Lex by a person other than the author;
+- `expert`: reviewed by a lawyer working in the field of the act.
+
+To review an act, pick one under "Legal review" in [COVERAGE.md](COVERAGE.md#legal-review)
+(the most cited acts not yet reviewed), compare its modules with the consolidated text, in
+particular figures, dates, time limits, thresholds and exceptions, and open an issue with the
+[Legal review](../../issues/new?template=review.yml) template. Discrepancies are fixed in a
+pull request; a maintainer then records the review.
+
+## 7. Commits and review
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), for
   example `feat(energy): add the Gas Storage Regulation`.
