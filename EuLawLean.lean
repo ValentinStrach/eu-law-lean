@@ -299,6 +299,8 @@ import EuLawLean.Food.NutritionHealthClaims
 import EuLawLean.Food.NutritionHealthClaimsTests
 import EuLawLean.Food.PesticideResidues
 import EuLawLean.Food.PesticideResiduesTests
+import EuLawLean.Food.SpecificGroups
+import EuLawLean.Food.SpecificGroupsTests
 import EuLawLean.Food.TSE
 import EuLawLean.Food.TSETests
 import EuLawLean.Food.FoodInformation
