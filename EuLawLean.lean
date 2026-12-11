@@ -639,6 +639,8 @@ import EuLawLean.Social.EqualTreatmentSocialSecurity
 import EuLawLean.Social.EqualTreatmentSocialSecurityTests
 import EuLawLean.Social.GenderEquality
 import EuLawLean.Social.GenderEqualityTests
+import EuLawLean.Social.GenderGoodsServices
+import EuLawLean.Social.GenderGoodsServicesTests
 import EuLawLean.Social.InformationConsultation
 import EuLawLean.Social.InformationConsultationTests
 import EuLawLean.Migration.FamilyReunification
