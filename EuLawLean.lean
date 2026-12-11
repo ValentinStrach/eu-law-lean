@@ -10,6 +10,8 @@ import EuLawLean.Aviation.AirServices
 import EuLawLean.Aviation.AirServicesTests
 import EuLawLean.Aviation.AirportCharges
 import EuLawLean.Aviation.AirportChargesTests
+import EuLawLean.Aviation.AviationWorkingTime
+import EuLawLean.Aviation.AviationWorkingTimeTests
 import EuLawLean.Aviation.CarrierLiability
 import EuLawLean.Aviation.CarrierLiabilityTests
 import EuLawLean.Aviation.GroundHandling
