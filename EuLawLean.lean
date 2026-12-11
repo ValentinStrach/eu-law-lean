@@ -667,6 +667,8 @@ import EuLawLean.Finance.InvestorCompensation
 import EuLawLean.Finance.InvestorCompensationTests
 import EuLawLean.Finance.MarketAbuse
 import EuLawLean.Finance.MarketAbuseTests
+import EuLawLean.Finance.MarketAbuseSanctions
+import EuLawLean.Finance.MarketAbuseSanctionsTests
 import EuLawLean.Finance.CrossBorderPayments
 import EuLawLean.Finance.CrossBorderPaymentsTests
 import EuLawLean.Finance.EMIR
