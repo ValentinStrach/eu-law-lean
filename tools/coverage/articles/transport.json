@@ -778,6 +778,56 @@
     ],
     "note": "Consolidated version 02009R1073-20130701 (with Regs 611/2012 and 517/2013); Art. 29 modelled as inserted into Art. 8(6a) of Reg 561/2006, the text in force is in Social/DrivingTime; C-482/23 (2025) upholds national time windows for occasional cabotage"
   },
+  "32010L0040": {
+    "version": "02010L0040-20231220",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "7a",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "15",
+      "16",
+      "17",
+      "18",
+      "18a",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "6a",
+      "10a",
+      "12",
+      "17",
+      "18",
+      "18a",
+      "19"
+    ],
+    "partly": [
+      "1",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "10"
+    ],
+    "note": "Annex II principles, the Art. 7a(2) conditions and the necessity test of Art. 10(1) are Boolean inputs; the TEN-T and urban node classification of a road is an input. Articles 13 and 14 are deleted. Rows whose fourth column refers to delegated acts carry no legacy obligation under the Directive itself."
+  },
   "31997R2027": {
     "version": "01997R2027-20020530",
     "articles": [

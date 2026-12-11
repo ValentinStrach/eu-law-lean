@@ -765,6 +765,8 @@ import EuLawLean.Transport.DrivingLicences
 import EuLawLean.Transport.DrivingLicencesTests
 import EuLawLean.Transport.EASA
 import EuLawLean.Transport.EASATests
+import EuLawLean.Transport.IntelligentTransport
+import EuLawLean.Transport.IntelligentTransportTests
 import EuLawLean.Transport.MaritimeCabotage
 import EuLawLean.Transport.MaritimeCabotageTests
 import EuLawLean.Transport.MaritimeServices
