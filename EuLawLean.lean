@@ -681,6 +681,8 @@ import EuLawLean.Culture.ReturnOfObjects
 import EuLawLean.Culture.ReturnOfObjectsTests
 import EuLawLean.CriminalProcedure.PresumptionOfInnocence
 import EuLawLean.CriminalProcedure.PresumptionOfInnocenceTests
+import EuLawLean.CriminalProcedure.ProtectionOrder
+import EuLawLean.CriminalProcedure.ProtectionOrderTests
 import EuLawLean.Programmes.CERV
 import EuLawLean.Programmes.CERVTests
 import EuLawLean.Institutions.HistoricalArchives
