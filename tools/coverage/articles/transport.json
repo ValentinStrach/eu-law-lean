@@ -1871,6 +1871,60 @@
     ],
     "note": "Art. 5(1): 36 months for all domains of at least four Member States, 24 months from the first contract for all domains of that State."
   },
+  "32019L0883": {
+    "version": "02019L0883-20190607",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "23",
+      "24",
+      "25"
+    ],
+    "partly": [
+      "4",
+      "10",
+      "13",
+      "14",
+      "18",
+      "19",
+      "22"
+    ],
+    "note": "Qualitative duties of Arts. 4, 10, 13 and 14 as Boolean inputs or lists; Arts. 12, 15 to 17, 20, 21 not modelled."
+  },
   "32009L0018": {
     "version": "02009L0018-20241226",
     "articles": [
