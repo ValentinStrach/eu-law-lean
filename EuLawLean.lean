@@ -68,6 +68,8 @@ import EuLawLean.MDR.ClinicalInvestigation
 import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.Quotas
+import EuLawLean.Fisheries.TechnicalMeasures
+import EuLawLean.Fisheries.TechnicalMeasuresTests
 import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.Tests
 import EuLawLean.Food.AddedNutrients
