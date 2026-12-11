@@ -190,6 +190,8 @@ import EuLawLean.InternalMarket.Accreditation
 import EuLawLean.InternalMarket.AccreditationTests
 import EuLawLean.InternalMarket.ConstructionProducts
 import EuLawLean.InternalMarket.ConstructionProductsTests
+import EuLawLean.InternalMarket.CriticalRawMaterials
+import EuLawLean.InternalMarket.CriticalRawMaterialsTests
 import EuLawLean.InternalMarket.AerosolDispensers
 import EuLawLean.InternalMarket.AerosolDispensersTests
 import EuLawLean.InternalMarket.Fertilisers
