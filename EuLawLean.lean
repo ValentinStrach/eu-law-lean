@@ -555,6 +555,8 @@ import EuLawLean.Digital.PoliticalAdvertising
 import EuLawLean.Digital.PoliticalAdvertisingTests
 import EuLawLean.Digital.RadioEquipment
 import EuLawLean.Digital.RadioEquipmentTests
+import EuLawLean.Digital.SingleDigitalGateway
+import EuLawLean.Digital.SingleDigitalGatewayTests
 import EuLawLean.Copyright.CollectiveManagement
 import EuLawLean.Copyright.CollectiveManagementTests
 import EuLawLean.Copyright.Databases
