@@ -1021,6 +1021,8 @@ import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
 import EuLawLean.Migration.Passports
 import EuLawLean.Migration.PassportsTests
+import EuLawLean.Migration.Qualification
+import EuLawLean.Migration.QualificationTests
 import EuLawLean.Migration.SeasonalWorkers
 import EuLawLean.Migration.SeasonalWorkersTests
 import EuLawLean.Migration.IntraCorporateTransfer
