@@ -1241,6 +1241,8 @@ import EuLawLean.Transport.RecognisedOrganisations
 import EuLawLean.Transport.RecognisedOrganisationsTests
 import EuLawLean.Transport.RegistrationDocuments
 import EuLawLean.Transport.RegistrationDocumentsTests
+import EuLawLean.Transport.RoRoStability
+import EuLawLean.Transport.RoRoStabilityTests
 import EuLawLean.Transport.RoadHaulage
 import EuLawLean.Transport.RoadHaulageTests
 import EuLawLean.Transport.RoadOperators

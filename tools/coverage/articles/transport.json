@@ -2566,6 +2566,46 @@
     ],
     "note": "Art. 11 was deleted by Regulation 530/2012. Art. 5(2) evaluation and Art. 5(1) cooperation are Boolean inputs; Art. 7 first subparagraph (COSS exercises its powers) has no computed counterpart; Arts. 8 to 10 amend Regulations since repealed (613/91, 3051/95) or still listed (2978/94), only their Art. 5(6) periods are modelled."
   },
+  "32003L0025": {
+    "version": "02003L0025-20230604",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "12",
+      "13",
+      "13a",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "8",
+      "9",
+      "10a",
+      "13",
+      "13a",
+      "14",
+      "15"
+    ],
+    "partly": [
+      "5",
+      "10",
+      "12"
+    ],
+    "note": "Annex I section B: operators lost in the plain text, read as additions; ln(N + 89,048) is an input. Art. 6 gap: an existing, already certified ship introduced after 5 December 2024 fits no paragraph."
+  },
   "32016L0797": {
     "version": "02016L0797-20260802",
     "articles": [
