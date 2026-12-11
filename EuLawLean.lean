@@ -1201,6 +1201,8 @@ import EuLawLean.Migration.VictimPermit
 import EuLawLean.Migration.VictimPermitTests
 import EuLawLean.Migration.Interoperability
 import EuLawLean.Migration.InteroperabilityTests
+import EuLawLean.Migration.InteroperabilityPolice
+import EuLawLean.Migration.InteroperabilityPoliceTests
 import EuLawLean.Migration.Return
 import EuLawLean.Migration.ReturnTests
 import EuLawLean.Migration.SISReturn
