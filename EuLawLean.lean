@@ -335,6 +335,8 @@ import EuLawLean.Company.LatePayment
 import EuLawLean.Company.LatePaymentTests
 import EuLawLean.Company.Audit
 import EuLawLean.Company.AuditTests
+import EuLawLean.Company.CommercialAgents
+import EuLawLean.Company.CommercialAgentsTests
 import EuLawLean.IP.Enforcement
 import EuLawLean.IP.EnforcementTests
 import EuLawLean.IP.PlantVariety
