@@ -104,48 +104,6 @@
     ],
     "version": "32008L0115"
   },
-  "32009L0052": {
-    "version": "32009L0052",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19"
-    ],
-    "covered": [
-      "3",
-      "4",
-      "7",
-      "8",
-      "9",
-      "11",
-      "18"
-    ],
-    "partly": [
-      "5",
-      "6",
-      "13",
-      "14",
-      "16",
-      "17"
-    ],
-    "note": "never amended; the national financial sanction is a base amount plus an amount per worker; amounts are whole currency units and periods whole months; intent, gravity, knowledge and due diligence are Boolean inputs; Arts. 5(1), 6(2), (4), (5), 9(2), 13(1) to (3), 14(1), 16(2) and 17(2) not modelled"
-  },
   "32003L0109": {
     "articles": [
       "1",
@@ -207,48 +165,6 @@
       "19a"
     ],
     "version": "02003L0109-20260612"
-  },
-  "32004L0081": {
-    "version": "32004L0081",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19"
-    ],
-    "covered": [
-      "3",
-      "6",
-      "8",
-      "13",
-      "14",
-      "16",
-      "17",
-      "18"
-    ],
-    "partly": [
-      "7",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
-    "note": "never amended; the reflection period is a whole number of days fixed by national law; validity and the reporting interval use addMonths; the Art. 8(1) assessments, public policy and fraud are Boolean inputs; Arts. 7(2) to (4), 10(b), (c), 11(2) and 12(1) not modelled"
   },
   "32009R0810": {
     "version": "02009R0810-20240628",
@@ -527,53 +443,6 @@
       "31"
     ],
     "note": "never amended; Art. 5(1)(b) to (e) and the Art. 7 facts are Boolean inputs; Art. 9(3), (4), (6), Art. 11(3), (6), Art. 15(1), (4) to (7), Art. 21(2), (4), (5), (10) and Art. 23(3) to (5) beyond the reply period not modelled"
-  },
-  "32024L1233": {
-    "version": "32024L1233",
-    "articles": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20",
-      "21"
-    ],
-    "covered": [
-      "3",
-      "4",
-      "5",
-      "8",
-      "11",
-      "12",
-      "17",
-      "18",
-      "19",
-      "20"
-    ],
-    "partly": [
-      "2",
-      "6",
-      "7",
-      "10",
-      "13",
-      "14"
-    ],
-    "note": "Recast of Directive 2011/98; Ireland and Denmark not bound; qualitative duties of Arts. 6 to 8, 13 and 14 are Boolean inputs"
   },
   "32014L0036": {
     "version": "32014L0036",
@@ -1049,5 +918,136 @@
       "32"
     ],
     "note": "Art. 5(1): three days from the making of the application; Art. 17(1): six months from registration; Art. 11(3): review within 15 days, release after 21."
+  },
+  "32024L1233": {
+    "version": "32024L1233",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "8",
+      "11",
+      "12",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "partly": [
+      "2",
+      "6",
+      "7",
+      "10",
+      "13",
+      "14"
+    ],
+    "note": "Recast of Directive 2011/98; Ireland and Denmark not bound; qualitative duties of Arts. 6 to 8, 13 and 14 are Boolean inputs"
+  },
+  "32009L0052": {
+    "version": "32009L0052",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "11",
+      "18"
+    ],
+    "partly": [
+      "5",
+      "6",
+      "13",
+      "14",
+      "16",
+      "17"
+    ],
+    "note": "never amended; the national financial sanction is a base amount plus an amount per worker; amounts are whole currency units and periods whole months; intent, gravity, knowledge and due diligence are Boolean inputs; Arts. 5(1), 6(2), (4), (5), 9(2), 13(1) to (3), 14(1), 16(2) and 17(2) not modelled"
+  },
+  "32004L0081": {
+    "version": "32004L0081",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "3",
+      "6",
+      "8",
+      "13",
+      "14",
+      "16",
+      "17",
+      "18"
+    ],
+    "partly": [
+      "7",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "note": "never amended; the reflection period is a whole number of days fixed by national law; validity and the reporting interval use addMonths; the Art. 8(1) assessments, public policy and fraud are Boolean inputs; Arts. 7(2) to (4), 10(b), (c), 11(2) and 12(1) not modelled"
   }
 }
