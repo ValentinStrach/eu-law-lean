@@ -336,6 +336,8 @@ import EuLawLean.Procurement.Tests
 import EuLawLean.Procurement.Remedies
 import EuLawLean.Procurement.RemediesTests
 import EuLawLean.CivilJustice.Jurisdiction
+import EuLawLean.CivilJustice.LegalAid
+import EuLawLean.CivilJustice.LegalAidTests
 import EuLawLean.CivilJustice.LisPendens
 import EuLawLean.CivilJustice.Maintenance
 import EuLawLean.CivilJustice.MaintenanceTests
