@@ -5819,6 +5819,51 @@
     ],
     "note": "Feed-ban derogations do allow some ruminant protein to ruminants (milk, hydrolysed protein from hides, bone spicules); only ruminant PAP and blood are never allowed. Small ruminant measures, Annex IX and the procedural articles are not modelled."
   },
+  "32002L0032": {
+    "version": "02002L0032-20191128",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "11",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "5",
+      "6",
+      "15",
+      "16"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "11",
+      "13",
+      "14"
+    ],
+    "note": "Annex I modelled for eight of its substances (arsenic, cadmium, lead, mercury, aflatoxin B1, hydrocyanic acid, dioxins, dioxins and DL-PCBs); Annex II in full."
+  },
   "32009L0081": {
     "version": "02009L0081-20260101",
     "articles": [
