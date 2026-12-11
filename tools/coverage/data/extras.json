@@ -767,12 +767,12 @@
   }
  },
  "case_law": {
-  "distinct": 396,
+  "distinct": 397,
   "by_court": {
-   "Court of Justice": 387,
+   "Court of Justice": 388,
    "General Court": 9
   },
-  "files": 96,
+  "files": 98,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1654,6 +1654,10 @@
    ],
    "C-299/16": [
     "EuLawLean/Tax/DirectTax.lean"
+   ],
+   "C-304/16": [
+    "EuLawLean/Finance/InterchangeFees.lean",
+    "EuLawLean/Finance/InterchangeFeesTests.lean"
    ],
    "C-306/16": [
     "EuLawLean/Social/WorkTimeTests.lean",
@@ -2710,6 +2714,12 @@
    "EuLawLean/Environment/EIA.lean": [
     "C-411/17"
    ],
+   "EuLawLean/Finance/InterchangeFees.lean": [
+    "C-304/16"
+   ],
+   "EuLawLean/Finance/InterchangeFeesTests.lean": [
+    "C-304/16"
+   ],
    "EuLawLean/Finance/Markets.lean": [
     "C-270/12"
    ],
@@ -2980,6 +2990,10 @@
    "C-194/16": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
     "EuLawLean/CivilJustice/Tests.lean"
+   ],
+   "C-304/16": [
+    "EuLawLean/Finance/InterchangeFees.lean",
+    "EuLawLean/Finance/InterchangeFeesTests.lean"
    ],
    "C-306/16": [
     "EuLawLean/Social/WorkTimeTests.lean",
