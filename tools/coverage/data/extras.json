@@ -524,7 +524,8 @@
      "EuLawLean/Programmes/Investment.lean"
     ],
     "157": [
-     "EuLawLean/Social/EqualTreatment.lean"
+     "EuLawLean/Social/EqualTreatment.lean",
+     "EuLawLean/Social/SelfEmployedEquality.lean"
     ],
     "193": [
      "EuLawLean/Environment/Species.lean"
@@ -645,6 +646,7 @@
     "EuLawLean/Sanctions/RussiaRegimes.lean",
     "EuLawLean/Security/SAFE.lean",
     "EuLawLean/Social/EqualTreatment.lean",
+    "EuLawLean/Social/SelfEmployedEquality.lean",
     "EuLawLean/Tax/DirectTax.lean"
    ]
   },

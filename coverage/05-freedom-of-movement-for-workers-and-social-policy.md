@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-115 basic acts of the Parliament and Council or of the Council: 7 formalised, 2 partial (a few articles), 106 to do (formalised in Lean: 7.8 %). Articles: 54 of 508 covered (10.6 %), 30 partly, in the 9 of 9 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
+115 basic acts of the Parliament and Council or of the Council: 8 formalised, 2 partial (a few articles), 105 to do (formalised in Lean: 8.7 %). Articles: 69 of 526 covered (13.1 %), 30 partly, in the 10 of 10 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 149.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -42,7 +42,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 05.20 Social policy
 
-96 acts, 89 to do.
+96 acts, 88 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -110,7 +110,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32009L0148](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0148) | Dir 2009/148 | EP+C | on the protection of workers from the risks related to exposure to asbestos at work (codified) | 05, 15 | 4/0 |  | to do |
 | [32009R0987](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0987) | Reg 987/2009 | EP+C | laying down the procedure for implementing Regulation (EC) No 883/2004 on the coordination of social... | 05 | 35/129 | 0/102, 2 partly | partial: posting and unemployment implementing rules |
 | [32010L0032](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0032) | Dir 2010/32 | C | implementing the Framework Agreement on prevention from sharp injuries in the hospital and healthcare... | 05 | 1/1 |  | to do |
-| [32010L0041](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0041) | Dir 2010/41 | EP+C | on the application of the principle of equal treatment between men and women engaged in an activity in a... | 05 | 8/9 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/10)) |
+| [32010L0041](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0041) | Dir 2010/41 | EP+C | on the application of the principle of equal treatment between men and women engaged in an activity in a... | 05 | 8/9 | 15/18 | core provisions: scope incl. assisting spouses and life partners (Art. 2), direct and indirect discrimination, harassment, instruction (Arts. 3, 4), positive action (Art. 5), company between spouses (Art. 6), social protection (Art. 7), maternity allowance of at least 14 weeks and its sufficiency benchmarks and services (Art. 8), defence of rights and uncapped compensation (Arts. 9, 10), non-regression (Art. 14), dates and the 2014 extension (Arts. 15 to 18), equality bodies moved to Directive 2024/1500; not modelled: Arts. 12, 13 |
 | [32013L0035](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0035) | Dir 2013/35 | EP+C | on the minimum health and safety requirements regarding the exposure of workers to the risks arising from... | 05 | 2/2 |  | to do |
 | [32013L0054](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0054) | Dir 2013/54 | EP+C | concerning certain flag State responsibilities for compliance with and enforcement of the Maritime Labour... | 05, 07 | 6/0 |  | to do |
 | [32013R1260](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1260) | Reg 1260/2013 | EP+C | on European demographic statistics | 05 | 4/0 |  | to do |
