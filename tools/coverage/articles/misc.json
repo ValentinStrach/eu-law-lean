@@ -4672,6 +4672,33 @@
     ],
     "note": "Version 01993R0095-20221026, the last consolidation; CELLAR records no amendment after 2022/2038. COVID-19 percentages read in the amending acts 2020/459, 2020/1477, 2021/250, 2021/1889 and 2022/255. Season dates follow the industry convention (last Sunday of March and October), checked against every boundary named in the amending acts."
   },
+  "31993R0696": {
+    "version": "01993R0696-20081211",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "7",
+      "9"
+    ],
+    "partly": [
+      "2",
+      "6"
+    ],
+    "note": "Annex Sections I to IV modelled; qualitative criteria (autonomy, control, ancillary conditions) as inputs; Art. 8 not modelled."
+  },
   "31998L0005": {
     "version": "01998L0005-20130701",
     "articles": [
