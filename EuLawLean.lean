@@ -423,6 +423,8 @@ import EuLawLean.Environment.EnvironmentalInformation
 import EuLawLean.Environment.EnvironmentalInformationTests
 import EuLawLean.Environment.EnvironmentalLiability
 import EuLawLean.Environment.EnvironmentalLiabilityTests
+import EuLawLean.Environment.GMO
+import EuLawLean.Environment.GMOTests
 import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
 import EuLawLean.Social.Insolvency
