@@ -405,3 +405,5 @@ import EuLawLean.Social.FixedTermWork
 import EuLawLean.Social.FixedTermWorkTests
 import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
+import EuLawLean.Migration.LongTermResidents
+import EuLawLean.Migration.LongTermResidentsTests
