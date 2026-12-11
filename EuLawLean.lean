@@ -1311,3 +1311,5 @@ import EuLawLean.MDR.IVDR
 import EuLawLean.MDR.IVDRTests
 import EuLawLean.Regional.ESFPlus
 import EuLawLean.Regional.ESFPlusTests
+import EuLawLean.Economy.Enforcement
+import EuLawLean.Economy.EnforcementTests
