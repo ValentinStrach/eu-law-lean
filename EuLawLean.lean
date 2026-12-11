@@ -1085,3 +1085,5 @@ import EuLawLean.Climate.ClimateLaw
 import EuLawLean.Climate.ClimateLawTests
 import EuLawLean.Economy.BudgetaryFrameworks
 import EuLawLean.Economy.BudgetaryFrameworksTests
+import EuLawLean.MDR.IVDR
+import EuLawLean.MDR.IVDRTests
