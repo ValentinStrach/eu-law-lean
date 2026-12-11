@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-95 basic acts of the Parliament and Council or of the Council: 4 formalised, 4 partial (a few articles), 87 to do (formalised in Lean: 8.4 %). Articles: 35 of 1,377 covered (2.5 %), 38 partly, in the 8 of 8 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
+95 basic acts of the Parliament and Council or of the Council: 5 formalised, 4 partial (a few articles), 86 to do (formalised in Lean: 9.5 %). Articles: 52 of 1,395 covered (3.7 %), 39 partly, in the 9 of 9 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 4. Commission acts in this chapter: 465.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -21,7 +21,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 06.20 Sectoral application
 
-79 acts, 72 to do.
+79 acts, 71 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -73,7 +73,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32014R0806](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0806) | Reg 806/2014 | EP+C | establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain... | 06, 10 | 47/669 | 1/114, 12 partly | core provisions: resolution conditions, FOLTF, tools, bail-in waterfall, NCWO, Fund 8 % / 5 %, MREL levels, SRF target; also as amended by 2026/808 |
 | [32014R1286](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R1286) | Reg 1286/2014 | EP+C | on key information documents for packaged retail and insurance-based investment products (PRIIPs) | 06 | 18/6 |  | to do |
 | [32015L2366](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2366) | Dir 2015/2366 | EP+C | on payment services in the internal market, amending Directives 2002/65/EC, 2009/110/EC and 2013/36/EU and... | 06, 10 | 55/37 |  | to do |
-| [32015R0751](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0751) | Reg 2015/751 | EP+C | on interchange fees for card-based payment transactions | 06 | 6/12 |  | to do; claimed by @fchihe ([issue](https://github.com/ValentinStrach/eu-law-lean/issues/9)) |
+| [32015R0751](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0751) | Reg 2015/751 | EP+C | on interchange fees for card-based payment transactions | 06 | 6/12 | 17/18, 1 partly | core provisions: Interchange Fee Regulation: scope and limited-use exclusions, Chapter II exclusions (commercial cards, cash withdrawals, three party schemes), three party schemes treated as four party (C-304/16) and the spent 3 % exemption, cross-border and domestic transactions and point of sale, 0.2 % debit and 0.3 % credit caps, domestic options (lower percentage with fixed maximum, EUR 0.05 flat fee with the scheme-wide proviso, spent weighted average), reference periods, anti-circumvention via net compensation, licensing, separation of scheme and processing, co-badging and brand choice, unblending, honour all cards, steering, information to payees, authorities, penalties and redress, universal cards, review and application dates |
 | [32015R2365](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R2365) | Reg 2015/2365 | EP+C | on transparency of securities financing transactions and of reuse and amending Regulation (EU) No 648/2012 | 06 | 29/0 |  | to do |
 | [32016L0097](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L0097) | Dir 2016/97 | EP+C | on insurance distribution (recast) | 06 | 13/18 |  | to do |
 | [32016R1011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1011) | Reg 2016/1011 | EP+C | on indices used as benchmarks in financial instruments and financial contracts or to measure the... | 06 | 22/15 |  | to do |

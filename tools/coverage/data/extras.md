@@ -152,9 +152,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**404 distinct cases** (395 Court of Justice, 9 General Court) are cited in 98 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**405 distinct cases** (396 Court of Justice, 9 General Court) are cited in 100 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 59 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (89):
+Cases cited in more than one file (90):
 
 | Case | Files |
 |---|---|
@@ -214,6 +214,7 @@ Cases cited in more than one file (89):
 | C-115/16 | `Tax/DirectTax.lean`, `Tax/DirectTaxTests.lean` |
 | C-116/16 | `Tax/DirectTax.lean`, `Tax/DirectTaxTests.lean` |
 | C-194/16 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/Tests.lean` |
+| C-304/16 | `Finance/InterchangeFees.lean`, `Finance/InterchangeFeesTests.lean` |
 | C-306/16 | `Social/WorkTimeTests.lean`, `Social/WorkingTime.lean` |
 | C-414/16 | `Social/EqualTreatment.lean`, `Social/EqualTreatmentTests.lean` |
 | C-684/16 | `Social/WorkTimeTests.lean`, `Social/WorkingTime.lean` |
@@ -248,7 +249,7 @@ Cases cited in more than one file (89):
 | C-713/23 | `Citizenship/FamilyMembers.lean`, `Citizenship/Tests.lean` |
 | C-311/24 | `Competition/UnfairTradingPractices.lean`, `Competition/UnfairTradingPracticesTests.lean` |
 
-<details><summary>Cases per file (98 files)</summary>
+<details><summary>Cases per file (100 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -337,6 +338,8 @@ Cases cited in more than one file (89):
 | `CrossRef/Basic.lean` | 1 |
 | `CrossRef/Report/Digital.lean` | 1 |
 | `Environment/EIA.lean` | 1 |
+| `Finance/InterchangeFees.lean` | 1 |
+| `Finance/InterchangeFeesTests.lean` | 1 |
 | `Finance/Markets.lean` | 1 |
 | `Health/Protection.lean` | 1 |
 | `Health/Tests.lean` | 1 |

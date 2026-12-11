@@ -381,3 +381,5 @@ import EuLawLean.Transport.BusPassengers
 import EuLawLean.Transport.BusPassengersTests
 import EuLawLean.Social.Insolvency
 import EuLawLean.Social.InsolvencyTests
+import EuLawLean.Finance.InterchangeFees
+import EuLawLean.Finance.InterchangeFeesTests
