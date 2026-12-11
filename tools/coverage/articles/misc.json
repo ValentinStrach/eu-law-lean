@@ -14611,6 +14611,50 @@
     ],
     "note": "Annex II tables are images in the CELLAR text; their boundaries were read on the EUR-Lex graphs of the consolidated version 02014L0068-20260530 and checked against Art. 4(1)."
   },
+  "32014R0251": {
+    "version": "02014R0251-20260318",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "6b",
+      "7",
+      "8",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "6a",
+      "6b",
+      "7",
+      "8",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "partly": [
+      "4",
+      "31",
+      "32"
+    ],
+    "note": "Arts. 9 to 30 deleted by Regulation 2021/2117. Annex II qualitative conditions (flavour, colour, origin of ingredients) are Boolean inputs; strengths, sugar, acidity, egg yolk and shares are computed."
+  },
   "32005R0183": {
     "version": "02005R0183-20220128",
     "articles": [
