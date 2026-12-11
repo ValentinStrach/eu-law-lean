@@ -147,6 +147,8 @@ import EuLawLean.Competition.AntitrustProcedureTests
 import EuLawLean.Competition.Fines
 import EuLawLean.Competition.AntitrustTests
 import EuLawLean.Banking.Waterfall
+import EuLawLean.Budget.EPPO
+import EuLawLean.Budget.EPPOTests
 import EuLawLean.Banking.Resolution
 import EuLawLean.Banking.SSM
 import EuLawLean.Banking.SSMTests
