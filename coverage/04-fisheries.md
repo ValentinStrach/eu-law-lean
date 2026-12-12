@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 5 formalised, 16 partial (a few articles), 206 to do (formalised in Lean: 9.3 %). Articles: 197 of 872 covered (22.6 %), 182 partly, in the 21 of 21 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 6 formalised, 15 partial (a few articles), 206 to do (formalised in Lean: 9.3 %). Articles: 197 of 872 covered (22.6 %), 182 partly, in the 21 of 21 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 

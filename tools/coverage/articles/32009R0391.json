@@ -1,0 +1,46 @@
+{
+  "32009R0391": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "4",
+      "6",
+      "15",
+      "16",
+      "19"
+    ],
+    "note": "Qualitative criteria (Annex I, seriousness, unacceptable threat) are Boolean inputs; the 5 % cap of Art. 6(3) is proved.",
+    "partly": [
+      "2",
+      "3",
+      "5",
+      "7",
+      "8",
+      "10",
+      "11",
+      "12",
+      "14a"
+    ],
+    "version": "02009R0391-20210101"
+  }
+}

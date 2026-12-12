@@ -1,0 +1,61 @@
+{
+  "32023R1805": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32"
+    ],
+    "covered": [
+      "2",
+      "4",
+      "20",
+      "21",
+      "22",
+      "23",
+      "32"
+    ],
+    "note": "Annex I and Annex IV formulas are images missing from the CELLAR text; reconstructed (the GHG penalty divisor and the RFNBO sign and condition are not attested), module Assumption 1",
+    "partly": [
+      "3",
+      "5",
+      "6",
+      "8",
+      "15",
+      "16",
+      "17",
+      "24",
+      "25",
+      "26"
+    ],
+    "version": "32023R1805"
+  }
+}

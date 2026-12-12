@@ -787,4 +787,37 @@ theorem mustAnswer_without_option (l : Option Date) (d : Date) : mustAnswer fals
 theorem mustAnswer_first (o : Bool) (d : Date) : mustAnswer o none d = true := by
   cases o <;> rfl
 
+/-! ## Arts. 1, 7(2) and 11 -/
+
+/-- Art. 1: the subject matter: rules facilitating workers' freedom of movement by reducing the
+    obstacles created by certain rules of supplementary pension schemes linked to employment. -/
+inductive SubjectMatter where
+  | supplementaryPensionObstaclesToMobility
+  deriving DecidableEq, Repr
+
+/-- Art. 7(2): existing levels of acquisition, preservation and information rights, before and
+    after transposition, as natural-number scores (higher is more favourable). -/
+structure ExistingLevels where
+  acquisition : Nat
+  preservation : Nat
+  information : Nat
+  deriving Repr
+
+/-- Art. 7(2): transposition may not be used as a reason to reduce any existing right; a
+    reduction justified by the transposition breaches the non-regression clause. -/
+def nonRegressionRespected (before after : ExistingLevels) (justifiedByTransposition : Bool) :
+    Bool :=
+  !justifiedByTransposition ||
+    (decide (before.acquisition ≤ after.acquisition) &&
+     decide (before.preservation ≤ after.preservation) &&
+     decide (before.information ≤ after.information))
+
+/-- Art. 7(2): keeping every level unchanged always respects the clause. -/
+theorem nonRegression_refl (l : ExistingLevels) (j : Bool) : nonRegressionRespected l l j = true := by
+  simp [nonRegressionRespected]
+
+/-- Art. 11: the Directive is addressed to the Member States; persons are bound only through the
+    national measures. -/
+def art11Addressees : List String := ["Member States"]
+
 end EuLaw.Social.PensionPortability

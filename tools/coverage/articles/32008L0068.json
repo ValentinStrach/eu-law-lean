@@ -1,0 +1,42 @@
+{
+  "32008L0068": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "7",
+      "8a",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "note": "consolidated 02008L0068-20260512; Delegated Directive 2026/2154 (in force 27.12.2026, 2027 editions of ADR/RID/ADN) read and modelled as the referenced edition; ADR/RID/ADN compliance is a Boolean input; Annex derogation lists sampled",
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "version": "02008L0068-20260512"
+  }
+}

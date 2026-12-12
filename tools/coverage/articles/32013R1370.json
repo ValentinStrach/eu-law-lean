@@ -1,0 +1,31 @@
+{
+  "32013R1370": {
+    "articles": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "1a",
+      "2",
+      "3"
+    ],
+    "note": "Only the intervention thresholds, prices and quantitative limits; sugar, export refunds and private storage not modelled.",
+    "partly": [],
+    "version": "02013R1370-20181019"
+  }
+}

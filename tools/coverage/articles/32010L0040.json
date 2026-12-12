@@ -1,0 +1,52 @@
+{
+  "32010L0040": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "7a",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "15",
+      "16",
+      "17",
+      "18",
+      "18a",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "6a",
+      "10a",
+      "12",
+      "17",
+      "18",
+      "18a",
+      "19"
+    ],
+    "note": "Annex II principles, the Art. 7a(2) conditions and the necessity test of Art. 10(1) are Boolean inputs; the TEN-T and urban node classification of a road is an input. Articles 13 and 14 are deleted. Rows whose fourth column refers to delegated acts carry no legacy obligation under the Directive itself.",
+    "partly": [
+      "1",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "10"
+    ],
+    "version": "02010L0040-20231220"
+  }
+}

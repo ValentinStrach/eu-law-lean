@@ -910,4 +910,21 @@ theorem media_ban_other_media :
 theorem professional_services_ban :
     nationalRuleCompatible .comparison { professionalServices := true } false true = true := rfl
 
+/-! ## Arts. 9 and 12: communication and addressees -/
+
+/-- Art. 9: a Member State communicated to the Commission the text of the main provisions of
+    national law it adopted in the field covered by the Directive. -/
+structure Art9Communication where
+  provisionsAdopted : Bool
+  textCommunicated : Bool
+  deriving Repr
+
+/-- Art. 9: the duty to communicate arises for every provision adopted in the field. -/
+def Art9Communication.compliant (c : Art9Communication) : Bool :=
+  !c.provisionsAdopted || c.textCommunicated
+
+/-- Art. 12: the Directive is addressed to the Member States; persons are bound only through the
+    national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.MisleadingAdvertising

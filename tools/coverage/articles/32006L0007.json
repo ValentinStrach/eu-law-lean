@@ -1,0 +1,47 @@
+{
+  "32006L0007": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "19"
+    ],
+    "note": "Percentile values are inputs (log10 formula of Annex II footnote 15 not computed). Annex II points 1 and 3 overlap (good on column C, poor on column D); classification read cumulatively. Arts. 7 to 9 only as Boolean triggers.",
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7",
+      "8",
+      "9",
+      "12",
+      "13",
+      "14",
+      "17",
+      "18"
+    ],
+    "version": "02006L0007-20140101"
+  }
+}

@@ -614,4 +614,25 @@ def equalityBodiesSwitch : Date := ⟨2026, 6, 19⟩
 def equalityBodyRegime (d : Date) : EqualityBodyRegime :=
   if equalityBodiesSwitch ≤ d then .dir2024_1500 else .formerArt11
 
+/-! ## Arts. 12, 13 and 19 -/
+
+/-- Arts. 12 and 13: the general duties of a Member State. -/
+structure GeneralDuties where
+  /-- Art. 12: equality between men and women is actively taken into account when formulating
+      and implementing laws, regulations, administrative provisions, policies and activities in
+      the areas of the Directive. -/
+  genderMainstreaming : Bool
+  /-- Art. 13: the provisions adopted under the Directive, with the relevant provisions already
+      in force, are brought by all appropriate means to the attention of the persons concerned
+      throughout the territory. -/
+  informationDisseminated : Bool
+  deriving Repr
+
+/-- Arts. 12 and 13: both duties are met. -/
+def GeneralDuties.met (g : GeneralDuties) : Bool := g.genderMainstreaming && g.informationDisseminated
+
+/-- Art. 19: the Directive is addressed to the Member States; persons are bound only through the
+    national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Social.SelfEmployedEquality

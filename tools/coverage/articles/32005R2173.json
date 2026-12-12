@@ -1,0 +1,37 @@
+{
+  "32005R2173": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "12"
+    ],
+    "note": "Licensing requirement, Annexes I to III, customs verification and dates modelled; Arts. 6, 7 and 11 only as Boolean inputs or a procedure reference; licence validity periods are inputs (not set by the Regulation).",
+    "partly": [],
+    "version": "02005R2173-20250708"
+  }
+}

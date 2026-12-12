@@ -1,0 +1,16 @@
+{
+  "32018R0032": {
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "2"
+    ],
+    "note": "Art. 1: all eight services and all 36 country/language term tables in the published EU Annex. The common classifier follows the Irish English definitions. Country-specific legal variations in definitions are not fully modelled. EEA-adapted tables and dates are identified separately. National list membership is an input.",
+    "partly": [
+      "1"
+    ],
+    "version": "32018R0032"
+  }
+}

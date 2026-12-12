@@ -1,0 +1,38 @@
+{
+  "32018R0033": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "19"
+    ],
+    "note": "Corrected English text including OJ L 221, 31.8.2018. Numerical and structural rules for flat unit tariffs and packages are modelled; not the entire layout, all tariff structures or the complete interest details.",
+    "partly": [
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "15"
+    ],
+    "version": "02018R0033-20180111"
+  }
+}

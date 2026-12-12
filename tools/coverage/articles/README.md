@@ -13,7 +13,7 @@ Repo: /Users/valentin/Documents/Code/eu-law-lean. Goal: monitor, for every model
 - Every covered or partly article must be cited in a docstring (or comment) of one of the act's Lean modules, as "Art. N", "Article N", "Arts. N and M", "Arts. N to M" or "Art. N(2)(a)".
 
 ## Data files
-- tools/coverage/articles/<group>.json, one file per contributor batch, merged by the tooling:
+- tools/coverage/articles/<CELEX>.json, one file per act, so that pull requests on different acts never touch the same file (the tooling merges them):
   {"<CELEX>": {"version": "<CELEX of the text used>", "articles": [all article ids in force], "covered": [...], "partly": [...], "note": "optional, short"}}
 - Keys sorted, lists in text order, JSON with indent 2, UTF-8, final newline.
 

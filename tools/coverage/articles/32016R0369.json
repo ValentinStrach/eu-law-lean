@@ -1,0 +1,30 @@
+{
+  "32016R0369": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "8",
+      "9"
+    ],
+    "note": "Arts. 1, 2(2), 3(3), 6 and 7(1) as Boolean inputs; the three-year refugee activation read with Reg 1182/71 Art. 3(2)(c).",
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7"
+    ],
+    "version": "02016R0369-20200201"
+  }
+}
