@@ -12339,6 +12339,34 @@
     ],
     "note": "Arts. 1, 5, 6, 9, 12, 18 and Annex I and II Parts B to E; Arts. 2, 3, 4, 7, 8, 10, 14 to 16 in part; Arts. 11, 13, 17 not modelled."
   },
+  "32004L0010": {
+    "version": "02004L0010-20090420",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "3a",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3a",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "partly": [
+      "3"
+    ],
+    "note": "Art. 3 as Boolean inputs; Annex I qualitative duties (facilities, apparatus, test systems, SOP content) as Boolean inputs."
+  },
   "32008R1334": {
     "version": "02008R1334-20260216",
     "articles": [

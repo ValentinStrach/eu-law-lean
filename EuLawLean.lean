@@ -702,6 +702,8 @@ import EuLawLean.Chemicals.CLP
 import EuLawLean.Chemicals.CLPTests
 import EuLawLean.Chemicals.Detergents
 import EuLawLean.Chemicals.DetergentsTests
+import EuLawLean.Chemicals.GoodLaboratoryPractice
+import EuLawLean.Chemicals.GoodLaboratoryPracticeTests
 import EuLawLean.Chemicals.Mercury
 import EuLawLean.Chemicals.MercuryTests
 import EuLawLean.Chemicals.PIC
