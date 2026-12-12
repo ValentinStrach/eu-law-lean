@@ -1287,6 +1287,8 @@ import EuLawLean.Finance.EMoney
 import EuLawLean.Finance.EMoneyTests
 import EuLawLean.Finance.EuSEF
 import EuLawLean.Finance.EuSEFTests
+import EuLawLean.Finance.EuVECA
+import EuLawLean.Finance.EuVECATests
 import EuLawLean.Finance.IORP
 import EuLawLean.Finance.IORPTests
 import EuLawLean.Finance.GreenBonds
