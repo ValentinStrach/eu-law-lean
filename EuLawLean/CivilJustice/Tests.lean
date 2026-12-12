@@ -401,6 +401,45 @@ def consumerRace : Dispute :=
 /- Art. 24 prevails even over an earlier exclusive-clause court (Weber, C-438/12). -/
 #guard (villa.proceeding [⟨DE, 1⟩, ⟨ES, 99⟩]).map (·.state) == some ES
 
+/- Art. 31(2) reserves Art. 26. The French company sues in France at 100. Its Dutch
+    counterparty pleads to the merits there at 200, then brings the same dispute before
+    the contractually designated Irish court at 300. -/
+private def frenchIrishCourts : List Seisure := [⟨FR, 100⟩, ⟨IE, 300⟩]
+private def submittedInFrance : Dispute :=
+  { b2bClause with appearance := some FR, appearanceMoment := some 200 }
+
+#guard submittedInFrance.proceeding frenchIrishCourts == some ⟨FR, 100⟩
+#guard !submittedInFrance.mustStay frenchIrishCourts ⟨FR, 100⟩
+#guard submittedInFrance.mustStay frenchIrishCourts ⟨IE, 300⟩
+#guard submittedInFrance.proceeding frenchIrishCourts.reverse == some ⟨FR, 100⟩
+
+/- Art. 31(2): France cannot gain this priority through a later submission, a timestamp
+    indistinguishable from the Irish filing, or a supposed appearance before its own filing.
+    A first defence which contests jurisdiction supplies no Art. 26 appearance. -/
+#guard { submittedInFrance with appearanceMoment := some 301 }.proceeding frenchIrishCourts == some ⟨IE, 300⟩
+#guard { submittedInFrance with appearanceMoment := some 300 }.proceeding frenchIrishCourts == some ⟨IE, 300⟩
+#guard { submittedInFrance with appearanceMoment := some 99 }.proceeding frenchIrishCourts == some ⟨IE, 300⟩
+#guard { submittedInFrance with appearanceMoment := none }.proceeding frenchIrishCourts == some ⟨IE, 300⟩
+#guard { submittedInFrance with appearance := none }.proceeding frenchIrishCourts == some ⟨IE, 300⟩
+#guard { submittedInFrance with appearance := some DE }.proceeding frenchIrishCourts == some ⟨IE, 300⟩
+#guard submittedInFrance.proceeding (⟨BE, 50⟩ :: frenchIrishCourts) == some ⟨IE, 300⟩
+
+/- Art. 26(2): a hotel sues its German guest in France. After the dispute arose, the
+    parties agreed to exclusive Irish jurisdiction (Art. 19(1)). The guest's first defence
+    in France matters only once the Art. 26(2) information has been given. -/
+private def guestDefence : Dispute :=
+  { hotelSues with
+    agreement := some { chosen := IE, afterDispute := true }
+    appearance := some FR
+    appearanceMoment := some 200 }
+#guard { guestDefence with informed := false }.proceeding frenchIrishCourts == some ⟨IE, 300⟩
+#guard { guestDefence with informed := true }.proceeding frenchIrishCourts == some ⟨FR, 100⟩
+
+/- Art. 24(1) and Art. 26(1): the claim instead concerns rights in rem in a Spanish villa.
+    Submission in France before the Irish and Spanish filings leaves Spain's priority intact. -/
+#guard { submittedInFrance with exclusive := some (.immovable ES) }.proceeding
+  (⟨ES, 500⟩ :: frenchIrishCourts) == some ⟨ES, 500⟩
+
 /-! ## Related actions (Art. 30) -/
 
 def related : RelatedActions :=

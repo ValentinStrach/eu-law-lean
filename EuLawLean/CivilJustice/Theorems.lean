@@ -267,32 +267,32 @@ theorem before_trans {a b c : Seisure} (h1 : d.before a b = true) (h2 : d.before
   rw [before_iff] at *; omega
 
 /-- The court that proceeds is one of the courts seised. -/
-theorem proceeding_mem : ∀ (l : List Seisure) (w : Seisure), d.proceeding l = some w → w ∈ l
-  | [], _, h => by simp [Dispute.proceeding] at h
+theorem selectCourt_mem : ∀ (l : List Seisure) (w : Seisure), d.selectCourt l = some w → w ∈ l
+  | [], _, h => by simp [Dispute.selectCourt] at h
   | s :: rest, w, h => by
-    simp only [Dispute.proceeding] at h
+    simp only [Dispute.selectCourt] at h
     split at h
     · cases h; simp
     · rename_i w' hw'
       split at h <;> cases h
       · simp
-      · exact List.mem_cons_of_mem _ (proceeding_mem rest _ hw')
+      · exact List.mem_cons_of_mem _ (selectCourt_mem rest _ hw')
 
 /-- Some court proceeds whenever a court is seised. -/
-theorem proceeding_isSome : ∀ (l : List Seisure), l ≠ [] → (d.proceeding l).isSome
+theorem selectCourt_isSome : ∀ (l : List Seisure), l ≠ [] → (d.selectCourt l).isSome
   | [], h => absurd rfl h
   | s :: rest, _ => by
-    simp only [Dispute.proceeding]
+    simp only [Dispute.selectCourt]
     split
     · rfl
     · split <;> rfl
 
 /-- The court that proceeds has priority over every court seised. -/
-theorem proceeding_min : ∀ (l : List Seisure) (w : Seisure), d.proceeding l = some w →
+theorem selectCourt_min : ∀ (l : List Seisure) (w : Seisure), d.selectCourt l = some w →
     ∀ s ∈ l, d.before w s = true
-  | [], _, h => by simp [Dispute.proceeding] at h
+  | [], _, h => by simp [Dispute.selectCourt] at h
   | s :: rest, w, h => by
-    simp only [Dispute.proceeding] at h
+    simp only [Dispute.selectCourt] at h
     intro x hx
     rcases List.mem_cons.mp hx with rfl | hx
     · split at h
@@ -302,10 +302,10 @@ theorem proceeding_min : ∀ (l : List Seisure) (w : Seisure), d.proceeding l = 
         · rcases before_total d x w with h' | h' <;> simp_all
     · split at h
       · rename_i hn
-        have := proceeding_isSome d rest (List.ne_nil_of_mem hx)
+        have := selectCourt_isSome d rest (List.ne_nil_of_mem hx)
         simp [hn] at this
       · rename_i w' hw'
-        have hmin := proceeding_min rest w' hw' x hx
+        have hmin := selectCourt_min rest w' hw' x hx
         split at h <;> cases h
         · exact before_trans d (by assumption) hmin
         · exact hmin
@@ -313,34 +313,79 @@ theorem proceeding_min : ∀ (l : List Seisure) (w : Seisure), d.proceeding l = 
 /-- Lis pendens determinism (Arts. 29, 31): if no two courts seised share both tier and moment
     of seising, the court that proceeds does not depend on the order in which the courts are
     listed: any two lists of the same courts give the same court. -/
-theorem proceeding_deterministic (l l' : List Seisure) (hperm : ∀ s, s ∈ l ↔ s ∈ l')
+theorem selectCourt_deterministic (l l' : List Seisure) (hperm : ∀ s, s ∈ l ↔ s ∈ l')
     (hinj : ∀ a ∈ l, ∀ b ∈ l, d.tier a = d.tier b → a.moment = b.moment → a = b) :
-    d.proceeding l = d.proceeding l' := by
-  cases hl : d.proceeding l with
+    d.selectCourt l = d.selectCourt l' := by
+  cases hl : d.selectCourt l with
   | none =>
     cases l with
     | nil =>
       cases l' with
       | nil => rfl
       | cons x xs => exact absurd ((hperm x).mpr (by simp)) (by simp)
-    | cons x xs => have := proceeding_isSome d (x :: xs) (by simp); simp [hl] at this
+    | cons x xs => have := selectCourt_isSome d (x :: xs) (by simp); simp [hl] at this
   | some w =>
-    have hw := proceeding_mem d l w hl
+    have hw := selectCourt_mem d l w hl
     have hne : l' ≠ [] := List.ne_nil_of_mem ((hperm w).mp hw)
-    obtain ⟨w', hw'⟩ := Option.isSome_iff_exists.mp (proceeding_isSome d l' hne)
-    have hw'l := (hperm w').mpr (proceeding_mem d l' w' hw')
-    have h1 := proceeding_min d l w hl w' hw'l
-    have h2 := proceeding_min d l' w' hw' w ((hperm w).mp hw)
+    obtain ⟨w', hw'⟩ := Option.isSome_iff_exists.mp (selectCourt_isSome d l' hne)
+    have hw'l := (hperm w').mpr (selectCourt_mem d l' w' hw')
+    have h1 := selectCourt_min d l w hl w' hw'l
+    have h2 := selectCourt_min d l' w' hw' w ((hperm w).mp hw)
     rw [before_iff] at h1 h2
     rw [hw', hinj w hw w' hw'l (by omega) (by omega)]
 
+/-- Art. 31(2) reserving Art. 26: the exception requires submission strictly before
+    seising of the court designated in the agreement. -/
+theorem submission_precedes_chosen_seising (l : List Seisure) (chosen : Seisure) (moment : Nat)
+    (hin : chosen ∈ l) (hc : d.exclusiveChoice = some chosen.state)
+    (hm : d.appearanceMoment = some moment) (hsub : d.priorSubmission l = true) :
+    moment < chosen.moment := by
+  simp only [Dispute.priorSubmission, hm, hc, Bool.and_eq_true] at hsub
+  have h := List.all_eq_true.mp hsub.1.2 chosen hin
+  simpa using h
+
+/-- Art. 29 and Art. 31(2): prior submission depends on the recorded events, not on the
+    order in which the concurrent proceedings were supplied. -/
+theorem priorSubmission_congr (l l' : List Seisure) (hmem : ∀ s, s ∈ l ↔ s ∈ l') :
+    d.priorSubmission l = d.priorSubmission l' := by
+  apply Bool.eq_iff_iff.mpr
+  cases hm : d.appearanceMoment <;> cases hc : d.exclusiveChoice <;>
+    simp [Dispute.priorSubmission, hm, hc, List.any_eq_true, List.all_eq_true, hmem]
+
+/-- Arts. 26, 29 and 31: the proceeding court belongs to the set seised. -/
+theorem proceeding_mem (l : List Seisure) (w : Seisure) :
+    d.proceeding l = some w → w ∈ l :=
+  selectCourt_mem (d.priorityContext l) l w
+
+/-- Arts. 29 and 31: some court proceeds if at least one is seised. -/
+theorem proceeding_isSome (l : List Seisure) : l ≠ [] → (d.proceeding l).isSome :=
+  selectCourt_isSome (d.priorityContext l) l
+
+/-- Arts. 26, 29 and 31: the selected court has priority in the full procedural context. -/
+theorem proceeding_min (l : List Seisure) (w : Seisure) (hw : d.proceeding l = some w) :
+    ∀ s ∈ l, (d.priorityContext l).before w s = true :=
+  selectCourt_min (d.priorityContext l) l w hw
+
+/-- Arts. 26, 29 and 31: with distinct keys, rearranging the list changes neither the effect
+    of the appearance nor the court which proceeds. -/
+theorem proceeding_deterministic (l l' : List Seisure) (hperm : ∀ s, s ∈ l ↔ s ∈ l')
+    (hinj : ∀ a ∈ l, ∀ b ∈ l, (d.priorityContext l).tier a = (d.priorityContext l).tier b →
+      a.moment = b.moment → a = b) : d.proceeding l = d.proceeding l' := by
+  have hc : d.priorityContext l = d.priorityContext l' := by
+    simp only [Dispute.priorityContext, priorSubmission_congr d l l' hperm]
+  unfold Dispute.proceeding
+  rw [← hc]
+  exact selectCourt_deterministic _ l l' hperm hinj
+
 /-- Art. 31(2) (reversing Gasser): absent Art. 24, the court designated by an exclusive
-    choice-of-court agreement proceeds even if seised after the others. -/
+    choice-of-court agreement proceeds even if seised after the others, unless a prior
+    submission in the first court displaced its priority under Art. 26. -/
 theorem chosen_court_priority (l : List Seisure) (c : Country) (m : Nat)
     (hex : d.exclusiveStates = []) (hch : d.exclusiveChoice = some c)
-    (hin : ⟨c, m⟩ ∈ l) : (d.proceeding l).map (·.state) = some c := by
+    (hin : ⟨c, m⟩ ∈ l) (hsub : d.priorSubmission l = false) : (d.proceeding l).map (·.state) = some c := by
   obtain ⟨w, hw⟩ := Option.isSome_iff_exists.mp (proceeding_isSome d l (List.ne_nil_of_mem hin))
   have h := proceeding_min d l w hw _ hin
+  simp only [Dispute.priorityContext, hsub, Bool.false_eq_true, ite_false] at h
   rw [before_iff] at h
   have ht : d.tier ⟨c, m⟩ = 1 := by simp [Dispute.tier, hex, hch]
   have hw1 : d.tier w = 1 := by
@@ -357,6 +402,11 @@ theorem art24_court_priority (l : List Seisure) (s : Seisure) (hin : s ∈ l)
     ∃ w, d.proceeding l = some w ∧ w.state ∈ d.exclusiveStates := by
   obtain ⟨w, hw⟩ := Option.isSome_iff_exists.mp (proceeding_isSome d l (List.ne_nil_of_mem hin))
   have h := proceeding_min d l w hw s hin
+  have hex : d.exclusiveStates.isEmpty = false := List.isEmpty_eq_false_iff.mpr (List.ne_nil_of_mem hs)
+  have hsub : d.priorSubmission l = false := by
+    cases hm : d.appearanceMoment <;> cases hc : d.exclusiveChoice <;>
+      simp [Dispute.priorSubmission, hm, hc, hex]
+  simp only [Dispute.priorityContext, hsub, Bool.false_eq_true, ite_false] at h
   rw [before_iff] at h
   have ht : d.tier s = 0 := by simp [Dispute.tier, hs]
   have hw0 : d.tier w = 0 := by omega
@@ -368,13 +418,23 @@ theorem art24_court_priority (l : List Seisure) (s : Seisure) (hin : s ∈ l)
 
 /-- Art. 29(1): with no exclusive court involved, the court first seised proceeds. -/
 theorem first_seised_proceeds (l : List Seisure) (w : Seisure)
-    (hall : ∀ s ∈ l, d.tier s = 2) (hw : d.proceeding l = some w) :
+    (hall : ∀ s ∈ l, (d.priorityContext l).tier s = 2) (hw : d.proceeding l = some w) :
     ∀ s ∈ l, w.moment ≤ s.moment := by
   intro s hs
   have h := proceeding_min d l w hw s hs
   have := hall s hs
   have := hall w (proceeding_mem d l w hw)
   rw [before_iff] at h; omega
+
+/-- Art. 31(2) reserving Art. 26: once submission in the first court displaces the
+    choice-of-court priority, the first seising controls under Art. 29(1). -/
+theorem prior_submission_first_seised (l : List Seisure) (w : Seisure)
+    (hex : d.exclusiveStates = []) (hsub : d.priorSubmission l = true)
+    (hw : d.proceeding l = some w) : ∀ s ∈ l, w.moment ≤ s.moment := by
+  apply first_seised_proceeds d l w _ hw
+  intro s _
+  have hx : ({ d with agreement := none } : Dispute).exclusiveStates = [] := hex
+  simp [Dispute.priorityContext, hsub, Dispute.tier, hx, Dispute.exclusiveChoice]
 
 end LisPendens
 

@@ -3,7 +3,13 @@ import EuLawLean.CivilJustice.Jurisdiction
 /-!
 # Brussels Ia: lis pendens, related actions (Arts. 29 to 32) and refusal of recognition (Art. 45)
 
-Source: as `EuLaw.CivilJustice.BrusselsIa` (consolidated version 02012R1215-20150226).
+Source: <https://eur-lex.europa.eu/eli/reg/2012/1215/2015-02-26/eng>,
+consolidated version 02012R1215-20150226. On Art. 26 and an earlier choice of court,
+see C-150/80 Elefanten Schuh, paras. 10 to 11 and 14 to 16, on the Brussels Convention:
+<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61980CJ0150>.
+For establishment of first-seised jurisdiction under the predecessor of Art. 29, see
+C-1/13 Cartier parfums, paras. 34 to 44:
+<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62013CJ0001>.
 
 * Art. 29(1), (3): proceedings with the same cause of action between the same parties in
   several Member States: any court other than the court first seised stays of its own motion
@@ -28,9 +34,22 @@ Source: as `EuLaw.CivilJustice.BrusselsIa` (consolidated version 02012R1215-2015
   actions and its law permits their consolidation. The definition of "related" (Art. 30(3)) is
   an input.
 
+Art. 31(2) preserves Art. 26. Where a defendant has already submitted to the first-seised
+court before the court named in the clause is seised, the clause gives the latter no
+priority in these proceedings. Art. 29 then applies. The comparison uses the moment of
+effective submission (including the Art. 26(2) information where required). A timely
+jurisdictional objection, including one accompanied by a defence on the merits in the
+alternative, is not submission. The model uses the territorial scope of Art. 26 stated in
+`Jurisdiction.lean`. The proceedings compared involve the same parties and cause of action,
+with one entry per Member State. The judgments above concern the predecessor instruments;
+the sequencing assumption here implements the reservation in the recast's Art. 31(2). Use a sufficiently fine common time unit. If the record
+does not establish which event came first, the model does not infer a prior submission.
+Subsequent agreements, withdrawal of proceedings and a chosen court's decision declining
+jurisdiction are outside this comparison.
+
 Priority rule modelled: the court that proceeds is the one with the least key
 (tier, moment of seising), where tier 0 is a court with exclusive jurisdiction under Art. 24,
-tier 1 the court designated by an exclusive agreement, tier 2 any other court. Assumption: two
+tier 1 the court designated by an exclusive agreement that retains priority, tier 2 any other court. Assumption: two
 courts with the same tier seised at the same moment are ordered by their position in the list
 (the Regulation has no rule for exact ties; Art. 32(2) requires the date to be noted).
 
@@ -72,13 +91,38 @@ def key (s : Seisure) : Nat × Nat := (d.tier s, s.moment)
 def before (a b : Seisure) : Bool :=
   d.tier a < d.tier b || (d.tier a == d.tier b && a.moment ≤ b.moment)
 
-/-- The court that proceeds; the others stay and then decline (Arts. 29(3), 31(1), 31(3)). -/
-def proceeding : List Seisure → Option Seisure
+/-- Art. 26 and Art. 31(2): a qualifying appearance in the first-seised court was effective
+    before the court named in the exclusive agreement was seised. Unknown or equal timestamps
+    do not establish this sequence. Art. 24 remains controlling. -/
+def priorSubmission (courts : List Seisure) : Bool :=
+  match d.appearanceMoment, d.exclusiveChoice with
+  | some moment, some chosen =>
+      d.defendantDomiciled && d.exclusiveStates.isEmpty &&
+        courts.any (fun s => s.state == chosen) &&
+        courts.all (fun s => s.state != chosen || moment < s.moment) &&
+        courts.any (fun first =>
+          first.state != chosen && d.appearanceFora.any (·.state == first.state) &&
+            first.moment ≤ moment &&
+            courts.all (fun s => s.state == first.state || first.moment < s.moment))
+  | _, _ => false
+
+/-- Art. 31(2): for the priority comparison alone, disregard a choice displaced by prior
+    submission. The temporary context is used only to compare concurrent proceedings. -/
+def priorityContext (courts : List Seisure) : Dispute :=
+  if d.priorSubmission courts then { d with agreement := none } else d
+
+/-- Arts. 29 and 31: select the court of lowest priority key after resolving the effect of
+    appearance for the whole set of concurrent proceedings. -/
+def selectCourt : List Seisure → Option Seisure
   | [] => none
   | s :: rest =>
-      match proceeding rest with
+      match selectCourt rest with
       | none => some s
       | some w => if d.before s w then some s else some w
+
+/-- Arts. 26, 29 and 31: the court that proceeds in concurrent proceedings. -/
+def proceeding (courts : List Seisure) : Option Seisure :=
+  (d.priorityContext courts).selectCourt courts
 
 /-- Whether the court `s` must stay its proceedings. -/
 def mustStay (l : List Seisure) (s : Seisure) : Bool := d.proceeding l != some s
