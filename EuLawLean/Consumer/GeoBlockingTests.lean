@@ -245,6 +245,21 @@ def bannedCharge : PaymentCase :=
 def debitCharge : PaymentCase :=
   { austrianAccount with condition := .charge 50 100 .unregulatedCard false }
 
+/-- Art. 5(3): a commercial card with a direct cost of EUR 2 and a hypothetical national
+    ceiling for this transaction, all amounts in cents. -/
+def limitedCharge (amount limit : Nat) : PaymentCase :=
+  { commercialCardCharge with condition := .charge amount 200 .unregulatedCard false (some limit) }
+
+/-- Art. 5(3): a merchant tries to justify a fee on an ordinary regulated debit card
+    solely because the card payment falls outside Regulation 260/2012. -/
+def regulatedCardCharge : PaymentCase :=
+  { polishCard with condition := .charge 50 100 .outsideReg260 false }
+
+/-- Art. 5(3): the trader accepts a transfer in Swedish kronor, outside Art. 1(1) of
+    Regulation 260/2012. The charge is at the direct-cost ceiling. -/
+def kronaTransfer : PaymentCase :=
+  { austrianAccount with method := .creditTransfer, condition := .charge 100 100 .outsideReg260 false }
+
 /-- Art. 1(3) and C-28/18, para. 36: Deutsche Bahn refuses SEPA direct debit to payers not resident
     in Germany; transport is excluded, and in 2017 the Regulation did not yet apply. -/
 def deutscheBahn : PaymentCase :=
@@ -260,6 +275,16 @@ def deutscheBahn : PaymentCase :=
 #guard !commercialCardCharge.breach
 #guard commercialCardOvercharge.breach
 #guard bannedCharge.breach
+#guard !(limitedCharge 100 100).breach
+#guard (limitedCharge 101 100).breach
+#guard !(limitedCharge 200 300).breach
+#guard (limitedCharge 201 300).breach
+#guard (limitedCharge 1 0).breach
+#guard regulatedCardCharge.breach
+#guard !kronaTransfer.breach
+#guard !({ kronaTransfer with method := .directDebit } : PaymentCase).breach
+-- Art. 5(1): the loss of the exception does not itself supply a prohibited ground.
+#guard !({ regulatedCardCharge with reason := .neutral } : PaymentCase).breach
 #guard debitCharge.breach
 #guard !deutscheBahn.breach
 #guard !({ deutscheBahn with ctx := railCtx } : PaymentCase).breach
