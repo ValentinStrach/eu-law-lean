@@ -1355,6 +1355,8 @@ import EuLawLean.Social.FreeMovementWorkers
 import EuLawLean.Social.FreeMovementWorkersTests
 import EuLawLean.CivilJustice.RomeII
 import EuLawLean.CivilJustice.RomeIITests
+import EuLawLean.CivilJustice.RomeIII
+import EuLawLean.CivilJustice.RomeIIITests
 import EuLawLean.Digital.EPrivacy
 import EuLawLean.Digital.EPrivacyTests
 import EuLawLean.Digital.ElectronicCommunications
