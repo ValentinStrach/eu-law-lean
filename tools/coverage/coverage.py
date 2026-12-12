@@ -1081,6 +1081,7 @@ MODELLED = {
     "32015R0061": ("partial", "Banking/LiquidityCoverage, LiquidityBuffer, RetailOutflows, LiquidityFlows", "Liquidity coverage ratio, reporting and stress, selected liquid assets, composition after unwind, retail deposits, selected receipts and inflow caps (Annexes I and II). Other instruments and non-retail outflows are external inputs"),
     "32019R1842": ("partial", "Climate/ActivityLevels, ActivityReports", "EU ETS activity and other parameter adjustments, expected levels, net threshold, cessation, reports, recovery and district heating. Attribution, other allocation formulas and administrative findings are inputs"),
     "32021R0447": ("formalised", "Climate/ETSBenchmarks2021", "2021 to 2025 EU ETS free allocation benchmarks, including the 2025 soda ash amendment. Historical averages, exact benchmark components, units and entry into force"),
+    "32024R3012": ("partial", "Climate/CarbonRemovals, CarbonCertification, CarbonUnits, CarbonGovernance", "Union carbon removal certification. Signed benefits and farming accounts, additionality and sustainability, verification, unit issuance and expiry, scheme dates and oversight. Methodology and professional findings are inputs"),
 }
 
 # Acts that CELLAR flags in force although most of their provisions are repealed: shown with a
