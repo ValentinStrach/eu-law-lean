@@ -42,12 +42,52 @@ private def nonHazardousExcess : WasteTransfer :=
 
 -- Art. 6(2), Decision (EU) 2026/2267, Arts. 4 and 6(1)-(2): the first
 -- year may be staggered. Later observations follow the Member State's choice.
-#guard memberStateStatusReportRequired .below 2029 2030 .annually false == some false
-#guard memberStateStatusReportRequired .equal 2030 2030 .firstObservation false == some true
-#guard memberStateStatusReportRequired .below 2028 2027 .firstObservation false == some true
-#guard memberStateStatusReportRequired .below 2029 2027 .firstObservation true == some false
-#guard memberStateStatusReportRequired .below 2029 2027 .annually true == some true
-#guard memberStateStatusReportRequired .above 2027 2027 .annually false == some false
-#guard memberStateStatusReportRequired .unknown 2027 2027 .annually false == none
+#guard memberStateStatusReportRequired .below 2029 2030 .annually none == some false
+#guard memberStateStatusReportRequired .equal 2030 2030 .firstObservationOrReturn none == some true
+#guard memberStateStatusReportRequired .below 2028 2027 .firstObservationOrReturn none == some true
+#guard memberStateStatusReportRequired .below 2029 2027 .firstObservationOrReturn
+  (some .below) == some false
+#guard memberStateStatusReportRequired .below 2029 2027 .firstObservationOrReturn
+  (some .above) == some true
+#guard memberStateStatusReportRequired .equal 2029 2027 .firstObservationOrReturn
+  (some .unknown) == none
+#guard memberStateStatusReportRequired .below 2029 2027 .annually (some .below) == some true
+#guard memberStateStatusReportRequired .above 2027 2027 .annually none == some false
+#guard memberStateStatusReportRequired .unknown 2027 2027 .annually none == none
+
+-- Art. 7(1), Decision (EU) 2026/2267, Arts. 1-2: reuse administrative
+-- information already reported under the IED and keep the two dates separate.
+#guard !administrativeItemRequired true true
+#guard administrativeItemRequired true false
+#guard administrativeItemRequired false true
+
+private def septemberSubmission : MemberStateSubmission := {
+  submittedOn := ⟨2028, 9, 30⟩
+  allRequiredDataIncluded := true
+  prescribedFormatUsed := true
+  harmonisedElectronicToolUsed := true
+}
+
+#guard septemberSubmission.safeguardsMet 2027 .administrative
+#guard !({ septemberSubmission with submittedOn := ⟨2028, 10, 1⟩ }).safeguardsMet
+  2027 .administrative
+#guard ({ septemberSubmission with submittedOn := ⟨2028, 11, 30⟩ }).safeguardsMet 2027 .thematic
+#guard !({ septemberSubmission with submittedOn := ⟨2028, 12, 1⟩ }).safeguardsMet 2027 .thematic
+#guard !({ septemberSubmission with submittedOn := ⟨2028, 11, 31⟩ }).safeguardsMet 2027 .thematic
+#guard !({ septemberSubmission with allRequiredDataIncluded := false }).safeguardsMet
+  2027 .administrative
+#guard !({ septemberSubmission with prescribedFormatUsed := false }).safeguardsMet
+  2027 .administrative
+#guard !({ septemberSubmission with harmonisedElectronicToolUsed := false }).safeguardsMet
+  2027 .administrative
+
+-- Art. 7(2): the period runs from actual completion, with weekend rollover.
+#guard portalIncorporationDeadline [] ⟨2028, 11, 30⟩ == ⟨2029, 1, 1⟩
+#guard portalIncorporationDeadline [⟨2029, 1, 1⟩] ⟨2028, 11, 30⟩ == ⟨2029, 1, 2⟩
+#guard portalIncorporationMet [] ⟨2028, 11, 30⟩ ⟨2029, 1, 1⟩ true true
+#guard !portalIncorporationMet [] ⟨2028, 11, 30⟩ ⟨2029, 1, 2⟩ true true
+#guard !portalIncorporationMet [] ⟨2028, 11, 30⟩ ⟨2028, 11, 29⟩ true true
+#guard !portalIncorporationMet [] ⟨2028, 11, 30⟩ ⟨2028, 12, 4⟩ false true
+#guard !portalIncorporationMet [] ⟨2028, 11, 30⟩ ⟨2028, 12, 4⟩ true false
 
 end EuLaw.Environment.IndustrialEmissionsPortal

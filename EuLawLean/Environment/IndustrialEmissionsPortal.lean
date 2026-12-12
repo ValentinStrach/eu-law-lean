@@ -1,13 +1,13 @@
-import EuLawLean.Time.Calendar
+import EuLawLean.Time.Reg1182_71
 
 /-!
 # Regulation (EU) 2024/1244: Industrial Emissions Portal
 
 Source: https://eur-lex.europa.eu/eli/reg/2024/1244/oj/eng (OJ L, 2 May 2024).
-This module covers the application dates, the waste-transfer threshold limb
-and below-threshold declarations. It uses Commission Implementing Decision
+This module covers the application dates, the waste-transfer threshold limb,
+below-threshold declarations and transmission to the Portal. It uses Commission Implementing Decision
 (EU) 2026/2267 (https://eur-lex.europa.eu/eli/dec_impl/2026/2267/oj/eng)
-for the declaration equivalence and Member State reporting frequency.
+for the declaration equivalence and Member State reporting format and timing.
 It takes waste classification, facility membership, transfer destinations
 and the applicable reporting thresholds as facts.
 -/
@@ -136,31 +136,103 @@ theorem equalThresholdNeedsDeclaration (nationalSystemWithoutThresholds
 /-- Art. 6(2), Implementing Decision (EU) 2026/2267, Art. 6(2): the
     Member State's choice for reporting the non-exceedance status. -/
 inductive BelowThresholdFrequency where
-  | annually | firstObservation
+  | annually | firstObservationOrReturn
   deriving DecidableEq, Repr
 
 /-- Art. 6(2), Implementing Decision (EU) 2026/2267, Arts. 4(1), 4(3)
     and 6(1)-(2): determine whether the Member State must report this item's
-    status. Supply the first applicable reporting year for the installation
-    and whether non-exceedance for the item was previously observed from
-    that year onward. An unknown comparison cannot confirm either outcome.
-    This checks the status report independently of administrative information. -/
+    status. Under periodic reporting, a first non-exceedance after an exceedance
+    triggers a new report. The optional prior status is for the preceding
+    applicable observation for the same item. Use none when there has been no
+    previous applicable observation and some .unknown when it is undetermined. -/
 def memberStateStatusReportRequired (status : ThresholdStatus) (reportingYear firstYear : Nat)
-    (frequency : BelowThresholdFrequency) (previousNonExceedanceObserved : Bool) : Option Bool :=
+    (frequency : BelowThresholdFrequency) (priorStatus : Option ThresholdStatus) : Option Bool :=
   if reportingYear < firstYear then some false
   else
     match status with
     | .unknown => none
     | .above => some false
     | .below | .equal =>
-      some (reportingYear == firstYear || frequency == .annually || !previousNonExceedanceObserved)
+      if reportingYear == firstYear || frequency == .annually then some true
+      else
+        match priorStatus with
+        | none | some .above => some true
+        | some .below | some .equal => some false
+        | some .unknown => none
 
 /-- Art. 6(2), Implementing Decision (EU) 2026/2267, Art. 6(1)-(2):
     a non-exceedance in the first reporting year needs a report under either frequency. -/
 theorem firstYearEqualThresholdStatusRequired (firstYear : Nat)
-    (frequency : BelowThresholdFrequency) (previousNonExceedanceObserved : Bool) :
-    memberStateStatusReportRequired .equal firstYear firstYear frequency
-      previousNonExceedanceObserved = some true := by
+    (frequency : BelowThresholdFrequency) (priorStatus : Option ThresholdStatus) :
+    memberStateStatusReportRequired .equal firstYear firstYear frequency priorStatus =
+      some true := by
   simp [memberStateStatusReportRequired]
+
+/-- Art. 6(2), second subparagraph: a return to the threshold triggers a new
+    status report even where the Member State chose the reduced frequency. -/
+theorem returnToThresholdRequiresStatusReport (reportingYear firstYear : Nat)
+    (h : firstYear ≤ reportingYear) :
+    memberStateStatusReportRequired .equal reportingYear firstYear .firstObservationOrReturn
+      (some .above) = some true := by
+  simp [memberStateStatusReportRequired, Nat.not_lt_of_ge h]
+
+/-- Art. 7(1), Implementing Decision (EU) 2026/2267, Arts. 1-2:
+    administrative and thematic information have separate reporting dates. -/
+inductive MemberStateReportKind where
+  | administrative | thematic
+  deriving DecidableEq, Repr
+
+/-- Art. 7(1), Implementing Decision (EU) 2026/2267, Arts. 1(2) and 2(2):
+    the named calendar deadlines fall in the year after the reporting year. -/
+def memberStateReportDeadline (reportingYear : Nat) : MemberStateReportKind → Date
+  | .administrative => ⟨reportingYear + 1, 9, 30⟩
+  | .thematic => ⟨reportingYear + 1, 11, 30⟩
+
+/-- Art. 7(1), Implementing Decision (EU) 2026/2267, Art. 1(3): an administrative
+    item for an installation subject to Directive 2010/75/EU need only be
+    included to the extent it has not already been reported under its Art. 72. -/
+def administrativeItemRequired (installationSubjectToIED alreadyReportedUnderIEDArt72 : Bool) :
+    Bool :=
+  !(installationSubjectToIED && alreadyReportedUnderIEDArt72)
+
+/-- Art. 7(1), Implementing Decision (EU) 2026/2267, Arts. 1-2: evidence for
+    an annual Member State submission. Completeness is relative to the data
+    due for that submission. Use the format established under the Art. 17(2)
+    examination procedure and the Commission's harmonised electronic tool. -/
+structure MemberStateSubmission where
+  submittedOn : Date
+  allRequiredDataIncluded : Bool := false
+  prescribedFormatUsed : Bool := false
+  harmonisedElectronicToolUsed : Bool := false
+
+/-- Art. 7(1), Implementing Decision (EU) 2026/2267, Arts. 1-2: check the
+    submission for one completed reporting year against its named deadline. -/
+def MemberStateSubmission.safeguardsMet (record : MemberStateSubmission)
+    (reportingYear : Nat) (kind : MemberStateReportKind) : Bool :=
+  decide (record.submittedOn.Valid ∧ reportingYear < record.submittedOn.year ∧
+    record.submittedOn ≤ memberStateReportDeadline reportingYear kind) &&
+    record.allRequiredDataIncluded && record.prescribedFormatUsed && record.harmonisedElectronicToolUsed
+
+/-- Art. 7(2), Regulation (EEC, Euratom) No 1182/71, Art. 3: the month runs
+    from completion of Member State reporting. The caller supplies the
+    applicable holidays and the actual completion date. -/
+def portalIncorporationDeadline (holidays : List Date) (reportingCompletedOn : Date) : Date :=
+  Reg1182_71.periodEndDate holidays reportingCompletedOn (.months 1)
+
+/-- Art. 7(2): Commission services incorporate all the reported data with the
+    assistance of the European Environment Agency within the applicable month. -/
+def portalIncorporationMet (holidays : List Date) (reportingCompletedOn incorporatedOn : Date)
+    (allReportedDataIncorporated agencyAssisted : Bool) : Bool :=
+  decide (reportingCompletedOn.Valid ∧ incorporatedOn.Valid ∧
+    reportingCompletedOn ≤ incorporatedOn ∧
+    incorporatedOn ≤ portalIncorporationDeadline holidays reportingCompletedOn) &&
+    allReportedDataIncorporated && agencyAssisted
+
+/-- Art. 7(2): an unassisted incorporation fails the procedure even if timely. -/
+theorem portalIncorporationNeedsAgencyAssistance (holidays : List Date)
+    (reportingCompletedOn incorporatedOn : Date) (allReportedDataIncorporated : Bool) :
+    portalIncorporationMet holidays reportingCompletedOn incorporatedOn
+      allReportedDataIncorporated false = false := by
+  simp [portalIncorporationMet]
 
 end EuLaw.Environment.IndustrialEmissionsPortal
