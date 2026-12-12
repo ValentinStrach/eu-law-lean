@@ -1,4 +1,5 @@
 import EuLawLean.Environment.IndustrialEmissionsPortal
+import EuLawLean.Institutions.Population2026
 
 namespace EuLaw.Environment.IndustrialEmissionsPortal
 
@@ -227,5 +228,62 @@ private def firstReview : ImplementationReview := {
 #guard predecessorReference "18a" == some (some "16")
 #guard predecessorReference "Annex II" == some (some "Annex II")
 #guard predecessorReference "99" == none
+
+-- Art. 15: the threshold target is inclusive and scoped per medium.
+#guard !annexIAlignmentWithinScope false true
+#guard annexIAlignmentWithinScope true true
+#guard ({
+  releasedFromAnnexIActivity := true
+  includedInSpecifiedWaterWatchList := true } : ListedPollutantBasis).matchesListedCase true
+#guard thresholdCaptureGoalMet 100 90
+#guard !thresholdCaptureGoalMet 100 89
+#guard !thresholdCaptureGoalMet 100 101
+#guard isHighHazardZeroThreshold true 0
+#guard !(AnnexIIChange.protocolAlignment true true false).withinScope
+#guard (AnnexIIChange.removePollutant false true).withinScope
+#guard firstAnnexIIActTimely ⟨2025, 12, 31⟩
+#guard !firstAnnexIIActTimely ⟨2026, 1, 1⟩
+
+-- Art. 16(2)-(3): either legislature can stop renewal and a later
+-- revocation date is preserved.
+#guard delegationTermStart 0 == ⟨2024, 5, 22⟩
+#guard delegationTermStart 1 == ⟨2029, 5, 22⟩
+#guard delegationReportDeadline == ⟨2028, 8, 22⟩
+#guard delegationRenewalOppositionDeadline 0 == ⟨2029, 2, 22⟩
+#guard delegationActiveOn 0 [] none ⟨2029, 5, 21⟩
+#guard !delegationActiveOn 0 [] none ⟨2029, 5, 22⟩
+#guard delegationActiveOn 1 [] none ⟨2029, 5, 22⟩
+#guard !delegationActiveOn 1 [⟨.council, 0, ⟨2029, 2, 22⟩⟩] none ⟨2029, 5, 22⟩
+#guard delegationActiveOn 1 [⟨.parliament, 0, ⟨2029, 2, 23⟩⟩] none ⟨2029, 5, 22⟩
+#guard !delegationActiveOn 2 [⟨.parliament, 0, ⟨2029, 2, 22⟩⟩] none ⟨2034, 5, 22⟩
+#guard delegationRevocationEffectiveOn ⟨2028, 3, 10⟩ none == ⟨2028, 3, 11⟩
+#guard delegationRevocationEffectiveOn ⟨2028, 3, 10⟩ (some ⟨2028, 3, 15⟩) == ⟨2028, 3, 15⟩
+#guard !delegationActiveOn 0 [] (some ⟨2028, 3, 15⟩) ⟨2028, 3, 15⟩
+
+-- Art. 16(4)-(6): silence, one or two clearances, extension and objections.
+private def delegatedAct : DelegatedActScrutiny := {
+  adoptedOn := ⟨2028, 1, 15⟩
+  notifiedOn := ⟨2028, 1, 15⟩
+  allMemberStatesDesignatedExpertsConsultedBeforeAdoption := true
+  immediateSimultaneousNotification := true
+}
+#guard delegatedAct.earliestScrutinyClearance [] == some ⟨2028, 3, 16⟩
+#guard ({ delegatedAct with extendedByParliamentOrCouncil := true }).earliestScrutinyClearance []
+  == some ⟨2028, 5, 16⟩
+#guard ({ delegatedAct with councilObjectedOn := some ⟨2028, 3, 15⟩ }).earliestScrutinyClearance [] == none
+#guard ({ delegatedAct with parliamentClearanceOn := some ⟨2028, 2, 1⟩ }).earliestScrutinyClearance []
+  == some ⟨2028, 3, 16⟩
+#guard ({ delegatedAct with
+  parliamentClearanceOn := some ⟨2028, 2, 1⟩
+  councilClearanceOn := some ⟨2028, 2, 5⟩ }).earliestScrutinyClearance [] == some ⟨2028, 2, 5⟩
+#guard ({ delegatedAct with immediateSimultaneousNotification := false }).earliestScrutinyClearance []
+  == none
+
+-- Art. 17: a no-opinion draft on health or safety cannot be adopted at this stage.
+private def abstainingCommittee := Institutions.ballot2026 (fun _ => .abstain)
+#guard portalExaminationOutcome .healthSafety true abstainingCommittee none == .cannotAdopt
+#guard portalExaminationOutcome .other true abstainingCommittee none == .mayAdopt
+#guard portalExaminationOutcome .other true
+  (Institutions.ballot2026 (fun _ => .inFavour)) none == .mustAdopt
 
 end EuLaw.Environment.IndustrialEmissionsPortal

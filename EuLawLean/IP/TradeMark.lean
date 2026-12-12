@@ -486,14 +486,34 @@ theorem applicationPrecedence_le (closed : List Date) (filing : Date) (c : Optio
       omega
     · exact Nat.le_refl _
 
-/-- Art. 38(1), (3): exhibition priority, six months from the first display; it does not extend
-    the Art. 34 period (`firstFilingPriorityEnd` is that period if a filing priority exists). -/
+/-- Art. 38(1),(3): the first display must already have taken place at filing.
+    At day precision the display can precede filing on the same day. The six-month
+    window cannot extend an existing Art. 34 priority period. This tests time
+    only, assuming a qualifying exhibition and a claim made with the application. -/
 def exhibitionPriorityValid (closed : List Date) (firstDisplay eutmFiling : Date)
     (firstFilingPriorityEnd : Option Nat) : Bool :=
-  decide (eutmFiling.toDays ≤ officeEnd closed firstDisplay 6) &&
+  decide (firstDisplay.toDays ≤ eutmFiling.toDays ∧
+    eutmFiling.toDays ≤ officeEnd closed firstDisplay 6) &&
     match firstFilingPriorityEnd with
     | some e => decide (eutmFiling.toDays ≤ e)
     | none => true
+
+/-- Art. 38(1). Office closures can move the deadline but never the first
+    day from which exhibition priority is available. -/
+theorem exhibition_window (closed : List Date) (display filing : Date) (limit : Option Nat)
+    (h : exhibitionPriorityValid closed display filing limit = true) :
+    display.toDays ≤ filing.toDays ∧ filing.toDays ≤ officeEnd closed display 6 := by
+  unfold exhibitionPriorityValid at h
+  rw [Bool.and_eq_true] at h
+  exact of_decide_eq_true h.1
+
+/-- Art. 38(3). A later exhibition cannot extend a filing-priority period. -/
+theorem exhibition_respects_priority (closed : List Date) (display filing : Date) (limit : Nat)
+    (h : exhibitionPriorityValid closed display filing (some limit) = true) :
+    filing.toDays ≤ limit := by
+  unfold exhibitionPriorityValid at h
+  rw [Bool.and_eq_true] at h
+  exact of_decide_eq_true h.2
 
 /-- When a seniority claim is made (Arts. 39, 40). -/
 inductive SeniorityStage where
@@ -507,14 +527,25 @@ inductive SeniorityStage where
 
 /-- Arts. 39(1), 40(1): seniority of an earlier national (or Benelux, or international with
     effect in a Member State) registration, identical mark, same proprietor, goods identical
-    with or contained in those of the earlier mark; Art. 39(2) time limit. -/
+    with or contained in those of the earlier mark. Art. 39(2): a separate claim
+    may follow filing later on the same day, but never on an earlier day. -/
 def seniorityAdmissible (closed : List Date) (identical sameProprietor goodsContained
     earlierRegistered : Bool) (filing : Date) : SeniorityStage → Bool
   | .withApplication | .afterRegistration =>
       identical && sameProprietor && goodsContained && earlierRegistered
   | .afterFiling c =>
       identical && sameProprietor && goodsContained && earlierRegistered &&
-        decide (c.toDays ≤ officeEnd closed filing 2)
+        decide (filing.toDays ≤ c.toDays ∧ c.toDays ≤ officeEnd closed filing 2)
+
+/-- Art. 39(2). A separate, pre-registration seniority claim must fall
+    between filing and the end of the two-month period. -/
+theorem seniority_window (closed : List Date) (identical owner goods registered : Bool)
+    (filing claim : Date)
+    (h : seniorityAdmissible closed identical owner goods registered filing (.afterFiling claim) = true) :
+    filing.toDays ≤ claim.toDays ∧ claim.toDays ≤ officeEnd closed filing 2 := by
+  simp only [seniorityAdmissible] at h
+  rw [Bool.and_eq_true] at h
+  exact of_decide_eq_true h.2
 
 /-- Art. 39(4): the seniority lapses if the earlier mark is declared invalid, or revoked with
     effect before the filing or priority date of the EU trade mark (`precedence`). -/
