@@ -1151,6 +1151,8 @@ import EuLawLean.Fisheries.CatchStatistics
 import EuLawLean.Fisheries.CatchStatisticsTests
 import EuLawLean.Fisheries.CatchStatisticsNWA
 import EuLawLean.Fisheries.CatchStatisticsNWATests
+import EuLawLean.Trade.NorthwestAtlantic
+import EuLawLean.Trade.NorthwestAtlanticTests
 import EuLawLean.Fisheries.CatchStatisticsOther
 import EuLawLean.Fisheries.CatchStatisticsOtherTests
 import EuLawLean.Fisheries.AquacultureStatistics
