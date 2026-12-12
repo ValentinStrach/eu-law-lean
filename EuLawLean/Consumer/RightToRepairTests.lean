@@ -17,7 +17,7 @@ open EuLaw.Time EuLaw.Consumer.RightToRepair
   Dir2019_771.Contract).amended
 
 private def dishwasher : ConsumerRepair :=
-  { consumerPurchaseOfGoods := true, defectOutsideSellerLiability := true,
+  { consumerPurchaseOfGoods := true, placedOnUnionMarket := true, defectOutsideSellerLiability := true,
     product := .householdDishwashers }
 
 -- Art. 1(2), (3), Art. 2(9): scope of the consumer repair rules.
@@ -69,28 +69,47 @@ private def request : RepairRequest :=
     coveredByApplicableRequirement := true, repairPossible := true }
 
 -- Art. 5(1) to (3): the actual requirement covers this dishwasher repair.
-#guard dishwasher.product.annexAct == some "32019R2022"
-#guard ProductGroup.domesticLocalSpaceHeaters.annexAct == some "32024R1103"
+-- Annex II as consolidated on 31 July 2026, in order (including the heater amendment).
+#guard ([.householdWashingMachinesAndWasherDryers, .householdDishwashers, .refrigeratingAppliances,
+    .electronicDisplays, .weldingEquipment, .vacuumCleaners, .serversAndDataStorage,
+    .mobilePhonesCordlessPhonesAndSlateTablets, .householdTumbleDryers,
+    .goodsWithLightMeansOfTransportBatteries, .domesticLocalSpaceHeaters] : List ProductGroup).map
+    ProductGroup.annexAct == ["32019R2023", "32019R2022", "32019R2019", "32019R2021", "32019R1784",
+      "32013R0666", "32019R0424", "32023R1670", "32023R2533", "32023R1542", "32024R1103"].map some
 #guard repairOutcome dishwasher request ⟨true, true, true⟩ == .repairRequired .manufacturer
 #guard repairOutcome dishwasher request ⟨false, true, true⟩ == .repairRequired .authorisedRepresentative
 #guard repairOutcome dishwasher request ⟨false, false, true⟩ == .repairRequired .importer
 #guard repairOutcome dishwasher request ⟨false, false, false⟩ == .repairRequired .distributor
 #guard repairOutcome desk request ⟨true, false, true⟩ == .outsideRepairDuty
+-- An EU-marketed battery-operated household dishwasher connectable to mains through a
+-- separately purchased AC/DC converter is excluded by Regulation 2019/2022, Art. 1(2)(b).
 #guard repairOutcome dishwasher { request with coveredByApplicableRequirement := false }
   ⟨false, true, true⟩ == .outsideRepairDuty
+
+-- Art. 5(1), recital 15 and Blue Guide 2.3: two units of the same model. In one case a
+-- non-Union trader supplies the unit to the Union market. The other unit was marketed only
+-- abroad, bought in person, then brought home for personal use. An EU manufacturer or representative
+-- cannot supply the missing market connection for that unit. An EU repairer may still supply the
+-- optional European Repair Information Form (Art. 4).
+private def personalImport := { dishwasher with placedOnUnionMarket := false }
+#guard repairOutcome dishwasher request ⟨false, true, false⟩ == .repairRequired .authorisedRepresentative
+#guard repairOutcome personalImport request ⟨false, true, false⟩ == .outsideRepairDuty
+#guard repairOutcome personalImport request ⟨true, false, false⟩ == .outsideRepairDuty
+#guard septemberForm.bindingTerms [] personalImport ⟨2026, 9, 4⟩ == some quoted
 
 -- Annex II point 10: an e-bike is listed, but the applicable requirement is a separate fact.
 -- Assume a request concerning its LMT battery that otherwise falls within Art. 11(5) of
 -- Regulation 2023/1542. That provision applies from 18 February 2027 under
 -- [Art. 96(2)(a)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng#art_96).
 private def eBike : ConsumerRepair := { dishwasher with product := .goodsWithLightMeansOfTransportBatteries }
-private def decemberBatteryRequest : RepairRequest :=
+private def batteryRequest (onDate : Date) : RepairRequest :=
   let applicableFrom := EuLaw.Environment.Batteries.appliesFrom .art11
-  { request with coveredByApplicableRequirement := decide (applicableFrom ≤ request.onDate) }
+  { request with onDate, coveredByApplicableRequirement := decide (applicableFrom ≤ onDate) }
 
 #guard eBike.product.annexAct == some "32023R1542"
-#guard !decemberBatteryRequest.coveredByApplicableRequirement
-#guard repairOutcome eBike decemberBatteryRequest ⟨true, false, false⟩ == .outsideRepairDuty
+#guard repairOutcome eBike (batteryRequest ⟨2026, 12, 12⟩) ⟨true, false, false⟩ == .outsideRepairDuty
+#guard repairOutcome eBike (batteryRequest ⟨2027, 2, 17⟩) ⟨true, false, false⟩ == .outsideRepairDuty
+#guard repairOutcome eBike (batteryRequest ⟨2027, 2, 18⟩) ⟨true, false, false⟩ == .repairRequired .manufacturer
 
 #guard repairOutcome dishwasher { request with consumerRequestsRepair := false }
   ⟨true, false, false⟩ == .outsideRepairDuty

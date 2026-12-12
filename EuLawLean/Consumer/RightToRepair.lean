@@ -10,7 +10,9 @@ including Delegated Directive (EU) 2026/74 adding domestic local space heaters t
 
 The model covers the scope of Arts. 1(2), (3) and 2(9), the optional repair information form,
 diagnostic costs, price quotation and acceptance (Art. 4(1) to (5)), and the request, terms and
-responsible operator under Art. 5(1) to (3). Annex II identifies eleven product groups. Whether a
+responsible operator under Art. 5(1) to (3). The duty concerns an individual good placed on
+the Union market, regardless of the manufacturer's establishment (recital 15). Annex II
+identifies eleven product groups. Whether a
 specific repair falls within an applicable requirement of the listed act is a separate input.
 An earlier third-party repair alone does not excuse a refusal (Art. 5(7)).
 
@@ -71,6 +73,10 @@ def ProductGroup.annexAct : ProductGroup → Option String
 structure ConsumerRepair where
   /-- The consumer purchased goods within Art. 2(5) of Directive 2019/771. -/
   consumerPurchaseOfGoods : Bool
+  /-- Art. 5(1), recital 15: the individual good was first made available on the Union market.
+      The facts of its supply determine this separately from where the manufacturer is established.
+      See also the [Commission's Blue Guide, section 2.3](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52022XC0629%2804%29). -/
+  placedOnUnionMarket : Bool
   waterGasOrElectricity : Bool := false
   defectOutsideSellerLiability : Bool
   product : ProductGroup
@@ -190,6 +196,8 @@ structure RepairRequest where
   onDate : Date
   consumerRequestsRepair : Bool
   coveredByApplicableRequirement : Bool
+  /-- Art. 5(1), recital 24: factual and legal possibility. Cost alone cannot establish
+      impossibility, including when spare parts are expensive. -/
   repairPossible : Bool
   previouslyRepairedByOthers : Bool := false
   deriving Repr
@@ -203,9 +211,11 @@ inductive RepairOutcome where
   deriving DecidableEq, Repr
 
 /-- Arts. 1(2), (3) and 5(1) to (3), (7): Annex II membership alone is insufficient. A duty
-    requires a consumer request and a repair within the applicable legal requirements. -/
+    requires a consumer request for an individual good placed on the Union market (recital 15)
+    and a repair within the applicable legal requirements. -/
 def repairOutcome (c : ConsumerRepair) (r : RepairRequest) (s : SupplyChain) : RepairOutcome :=
-  if c.inScopeOn r.onDate && r.consumerRequestsRepair && c.product.annexAct.isSome &&
+  if c.inScopeOn r.onDate && c.placedOnUnionMarket && r.consumerRequestsRepair &&
+      c.product.annexAct.isSome &&
       r.coveredByApplicableRequirement then
     if r.repairPossible then .repairRequired s.responsible else .refurbishedOfferOptional s.responsible
   else .outsideRepairDuty
@@ -217,6 +227,12 @@ def repairPerformanceCompliant (repairPrice : Nat) (reasonablePrice timelyFromRe
     (loanFee : Option Nat) (reasonableLoanFee : Bool) : Bool :=
   (repairPrice == 0 || reasonablePrice) && timelyFromReceiptOrAccess &&
     (match loanFee with | none => true | some cents => cents == 0 || reasonableLoanFee)
+
+/-- Art. 5(1) and recital 15: even for a listed product, no manufacturer or substitute
+    operator owes this repair duty for a unit never placed on the Union market. -/
+theorem no_duty_without_union_placement (c : ConsumerRepair) (r : RepairRequest) (s : SupplyChain)
+    (h : c.placedOnUnionMarket = false) : repairOutcome c r s = .outsideRepairDuty := by
+  simp [repairOutcome, h]
 
 /-- Art. 5(1): without an applicable repairability requirement there is no Art. 5 repair duty,
     even for an Annex II product. -/
