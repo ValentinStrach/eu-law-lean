@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 4,
-   "implementing": 10,
+   "delegated": 5,
+   "implementing": 11,
    "other (mostly pre-Lisbon)": 12
   },
-  "modelled": 26,
+  "modelled": 28,
   "modelled_by_status": {
-   "formalised": 7,
-   "partial": 19
+   "formalised": 13,
+   "partial": 15
   },
   "chapters": [
    {
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 3,
+    "modelled": 5,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -197,7 +197,7 @@
     "by": "COM",
     "kind": "other (mostly pre-Lisbon)",
     "chapter": "02",
-    "status": "partial",
+    "status": "formalised",
     "modules": "InternalMarket/MEQR",
     "title": "Commission Directive 70/50/EEC of 22 December 1969 based on the provisions of Article 33 (7), on the abolition of measures which have an effect equivalent to quantitative restrictions on imports and are not covered by other provisions adopted in pursuance of the EEC Treaty"
    },
@@ -207,7 +207,7 @@
     "by": "COM",
     "kind": "other (mostly pre-Lisbon)",
     "chapter": "03",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Food/GMOIdentifiers",
     "title": "Commission Regulation (EC) No 65/2004 of 14 January 2004 establishing a system for the development and assignment of unique identifiers for genetically modified organisms"
    },
@@ -287,7 +287,7 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "CivilJustice/SuccessionForms",
     "title": "Commission Implementing Regulation (EU) No 1329/2014 of 9 December 2014 establishing the Forms referred to in Regulation (EU) No 650/2012 of the European Parliament and of the Council on jurisdiction, applicable law, recognition and enforcement of decisions and acceptance and enforcement of authentic instruments in matters of succession and on the creation of a European Certificate of Succession"
    },
@@ -307,7 +307,7 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "CivilJustice/AccountPreservationForms",
     "title": "Commission Implementing Regulation (EU) 2016/1823 of 10 October 2016 establishing the forms referred to in Regulation (EU) No 655/2014 of the European Parliament and of the Council establishing a European Account Preservation Order procedure to facilitate cross-border debt recovery in civil and commercial matters"
    },
@@ -317,9 +317,19 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "CivilJustice/InsolvencyForms",
     "title": "Commission Implementing Regulation (EU) 2017/1105 of 12 June 2017 establishing the forms referred to in Regulation (EU) 2015/848 of the European Parliament and of the Council on insolvency proceedings"
+   },
+   {
+    "celex": "32018R0032",
+    "act": "Reg 2018/32",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "formalised",
+    "modules": "Finance/PaymentAccountTerms",
+    "title": "Commission Delegated Regulation (EU) 2018/32 of 28 September 2017 supplementing Directive 2014/92/EU of the European Parliament and of the Council with regard to regulatory technical standards for the Union standardised terminology for most representative services linked to a payment account (Text with EEA relevance. )"
    },
    {
     "celex": "32018R0033",
@@ -330,6 +340,16 @@
     "status": "partial",
     "modules": "Finance/StatementOfFees",
     "title": "Commission Implementing Regulation (EU) 2018/33 of 28 September 2017 laying down implementing technical standards with regard to the standardised presentation format of the statement of fees and its common symbol according to Directive 2014/92/EU of the European Parliament and of the Council (Text with EEA relevance. )"
+   },
+   {
+    "celex": "32018R0034",
+    "act": "Reg 2018/34",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "06",
+    "status": "partial",
+    "modules": "Finance/FeeInformationDocument",
+    "title": "Commission Implementing Regulation (EU) 2018/34 of 28 September 2017 laying down implementing technical standards with regard to the standardised presentation format of the fee information document and its common symbol according to Directive 2014/92/EU of the European Parliament and of the Council (Text with EEA relevance. )"
    },
    {
     "celex": "32019R0947",
