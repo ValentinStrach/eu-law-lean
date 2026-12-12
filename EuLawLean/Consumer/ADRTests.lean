@@ -176,6 +176,41 @@ def extended : ReplyPeriod :=
 #guard !mayPresumeRefusal .amended2025 { participationMandatory := true } [] ⟨2028, 10, 2⟩
   standard false ⟨2028, 12, 1⟩
 
+-- Art. 5(8): the entity accepts the laptop complaint. Invitation starts with the reform;
+-- it applies even if national law already requires this trader to participate.
+#guard !invitationRequired (versionAt ⟨2028, 9, 19⟩) {} laptop true
+#guard invitationRequired (versionAt ⟨2028, 9, 20⟩) {} laptop true
+#guard !invitationRequired .amended2025 {} laptop false
+#guard !invitationRequired .amended2025 {} dentist true
+#guard !replyDuty .amended2025 { participationMandatory := true }
+#guard !replyDuty .amended2025 { outcomeWithoutConsent := true }
+#guard !replyDuty .amended2025 { contractuallyCommitted := true }
+#guard !replyDuty .amended2025 { contactedByCompetentEntity := false }
+-- On a joint request accepted by the competent entity, a targeted third-country trader is
+-- invited under Art. 5(8). The EU-established trader's duty under Art. 5(9) does not follow.
+#guard invitationRequired .amended2025 {} marketplace true
+#guard !closureForSilenceCompliant {} marketplace {} [] ⟨2028, 10, 2⟩ standard false ⟨2028, 11, 14⟩ true
+
+-- Art. 5(9): a supposed extension from 20 working days to two cannot close the complaint on
+-- Thursday 5 October. An overlong, unreasonable or unnotified schedule does not justify closure.
+def twoDayExtension : ReplyPeriod := { extended with extendedTo := some 2 }
+#guard !twoDayExtension.valid
+#guard !mayPresumeRefusal .amended2025 {} [] ⟨2028, 10, 2⟩ twoDayExtension false ⟨2028, 10, 5⟩
+#guard !mayPresumeRefusal .amended2025 {} [] ⟨2028, 10, 2⟩ { workingDays := 0 } false ⟨2028, 10, 3⟩
+#guard !mayPresumeRefusal .amended2025 {} [] ⟨2028, 10, 2⟩ { standard with reasonable := false }
+  false ⟨2028, 11, 14⟩
+#guard !mayPresumeRefusal .amended2025 {} [] ⟨2028, 10, 2⟩ { extended with extendedTo := some 31 }
+  false ⟨2028, 12, 1⟩
+#guard !mayPresumeRefusal .amended2025 {} [] ⟨2028, 10, 2⟩ { extended with consumerInformed := false }
+  false ⟨2028, 11, 14⟩
+-- Entry into force in 2026 does not activate the new reply duty. For a valid extension in
+-- October 2028, the trader has all of 13 November. Closing on 14 November requires notice.
+#guard !closureForSilenceCompliant {} laptop {} [] ⟨2026, 10, 2⟩ standard false ⟨2026, 12, 1⟩ true
+#guard !closureForSilenceCompliant {} laptop {} [] ⟨2028, 10, 2⟩ extended false ⟨2028, 11, 13⟩ true
+#guard !closureForSilenceCompliant {} laptop {} [] ⟨2028, 10, 2⟩ extended true ⟨2028, 11, 14⟩ true
+#guard !closureForSilenceCompliant {} laptop {} [] ⟨2028, 10, 2⟩ extended false ⟨2028, 11, 14⟩ false
+#guard closureForSilenceCompliant {} laptop {} [] ⟨2028, 10, 2⟩ extended false ⟨2028, 11, 14⟩ true
+
 /-! ## Menini (C-75/16): mandatory mediation, lawyers, withdrawal -/
 
 def meniniAccess : CourtAccess :=
