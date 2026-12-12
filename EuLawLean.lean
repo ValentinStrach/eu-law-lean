@@ -1755,3 +1755,5 @@ import EuLawLean.Transport.DriverDeclarations
 import EuLawLean.Transport.DriverDeclarationsTests
 import EuLawLean.Transport.SeafarerTraining
 import EuLawLean.Transport.SeafarerTrainingTests
+import EuLawLean.Social.MaritimeLabour
+import EuLawLean.Social.MaritimeLabourTests
