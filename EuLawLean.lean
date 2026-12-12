@@ -322,6 +322,8 @@ import EuLawLean.InternalMarket.VehicleTypeApproval
 import EuLawLean.InternalMarket.VehicleTypeApprovalTests
 import EuLawLean.InternalMarket.WeighingInstruments
 import EuLawLean.InternalMarket.WeighingInstrumentsTests
+import EuLawLean.InternalMarket.MeasuringContainerBottles
+import EuLawLean.InternalMarket.MeasuringContainerBottlesTests
 import EuLawLean.CriminalProcedure.Eurojust
 import EuLawLean.CriminalProcedure.EurojustTests
 import EuLawLean.Institutions.Population2026
