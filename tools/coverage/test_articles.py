@@ -1,8 +1,12 @@
 """Offline regression tests for CELLAR article extraction. Run with python3 -I tools/coverage/test_articles.py."""
 
+import io
 import os
 import sys
 import unittest
+from unittest.mock import patch
+import urllib.error
+import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import articles
@@ -66,6 +70,70 @@ class ArticleExtractionTests(unittest.TestCase):
     def test_older_html_still_uses_the_line_parser(self):
         text = b'<html><body><p>Article 1<p>Original rule.<p>Article 2<p>(repealed)'
         self.assertEqual(articles.document_articles(text), (["1"], ["2"]))
+
+
+def formex(terms, lang="EN", extra=None):
+    doc = ('<CONS.ACT><INFO.CONSLEG CONSLEG.REF="2005R0396" START.DATE="20260819"/>'
+           f'<CONS.DOC><BIB.INSTANCE><LG.DOC>{lang}</LG.DOC></BIB.INSTANCE>'
+           f'<ENACTING.TERMS>{terms}</ENACTING.TERMS></CONS.DOC>'
+           '<CONS.ANNEX><ARTICLE IDENTIFIER="099"/></CONS.ANNEX></CONS.ACT>')
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as archive:
+        archive.writestr("act.doc.xml", "<DOC/>")
+        archive.writestr("act.xml", doc)
+        if extra is not None:
+            archive.writestr("second.xml", extra)
+    return buf.getvalue()
+
+
+class FormexTests(unittest.TestCase):
+    version = "02005R0396-20260819"
+    opening = '<?CLG.MDFO ID="O1" IDREF="C1" ACTION="DELETED"?>'
+    closing = '<?CLG.MDFC ID="C1" IDREF="O1"?>'
+
+    def test_whole_articles_and_deleted_division_but_not_partial_deletions_or_annex(self):
+        terms = ('<DIVISION>' + self.opening +
+                 '<ARTICLE IDENTIFIER="026"/><ARTICLE IDENTIFIER="027"/>' + self.closing +
+                 '<ARTICLE IDENTIFIER="028">' + self.opening + '<PARAG/><PARAG/>' +
+                 self.closing + '<PARAG>Remaining rule</PARAG></ARTICLE></DIVISION>' + self.opening +
+                 '<DIVISION><ARTICLE IDENTIFIER="036"/><ARTICLE IDENTIFIER="037"/></DIVISION>' +
+                 self.closing + '<ARTICLE IDENTIFIER="048A"><ALINEA>Text.</ALINEA></ARTICLE>')
+        self.assertEqual(articles.formex_articles(formex(terms), self.version),
+                         (["28", "48a"], ["26", "27", "36", "37"]))
+
+    def test_printed_deletion_marker_with_and_without_surviving_text(self):
+        terms = ('<ARTICLE IDENTIFIER="057B"><TI.ART>Article 57b</TI.ART>'
+                 '<ALINEA>(deleted)</ALINEA></ARTICLE>'
+                 '<ARTICLE IDENTIFIER="058"><ALINEA>(deleted)</ALINEA>'
+                 '<ALINEA>Surviving rule.</ALINEA></ARTICLE>')
+        self.assertEqual(articles.formex_articles(formex(terms), self.version), (["58"], ["57b"]))
+
+    def test_reject_ambiguous_or_incomplete_formex(self):
+        item = '<ARTICLE IDENTIFIER="001"><ALINEA>Text.</ALINEA></ARTICLE>'
+        for body in (formex(item, lang="FR"), formex(item, extra="<other/>"),
+                     formex(item + self.opening), formex(item * 2),
+                     formex("<QUOTE>" + item + "</QUOTE>")):
+            with self.subTest(length=len(body)), self.assertRaises(ValueError):
+                articles.formex_articles(body, self.version)
+        with self.assertRaises(ValueError):
+            articles.formex_articles(formex(item), "02005R0396-20260512")
+
+    def test_missing_html_retries_the_same_consolidation(self):
+        missing = urllib.error.HTTPError("url", 404, "missing", {}, None)
+        archive = formex('<ARTICLE IDENTIFIER="001"><ALINEA>Text.</ALINEA></ARTICLE>')
+        with patch.object(articles, "http_get", side_effect=[missing, archive]) as get:
+            self.assertEqual(articles.fetch_document(self.version), (["1"], []))
+            self.assertEqual(get.call_count, 2)
+            self.assertEqual(get.call_args[0][0], articles.RESOURCE + self.version)
+            self.assertEqual(get.call_args[0][1]["Accept"], "application/zip;mtype=fmx4")
+
+    def test_original_or_transient_error_does_not_trigger_formex(self):
+        for version, code in (("32005R0396", 404), (self.version, 503)):
+            missing = urllib.error.HTTPError("url", code, "unavailable", {}, None)
+            with patch.object(articles, "http_get", side_effect=missing) as get:
+                with self.assertRaises(urllib.error.HTTPError):
+                    articles.fetch_document(version)
+                get.assert_called_once()
 
 
 if __name__ == "__main__":

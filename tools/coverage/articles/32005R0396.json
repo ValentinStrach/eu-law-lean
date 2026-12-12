@@ -26,18 +26,13 @@
       "23",
       "24",
       "25",
-      "26",
-      "27",
       "28",
       "29",
-      "30",
       "31",
       "32",
       "33",
       "34",
       "35",
-      "36",
-      "37",
       "38",
       "39",
       "40",
@@ -63,7 +58,7 @@
       "49",
       "50"
     ],
-    "note": "Original text plus amending acts read on CELLAR; consolidated 02005R0396-20260819 not retrievable. Arts. 26, 27, 30 (2017/625) and 36, 37 (652/2014) are deleted but still in the cached article list.",
+    "note": "English consolidation from CELLAR Formex. Chapter VII (Arts. 36 and 37) deleted by 652/2014 Art. 50. Arts. 26, 27 and 30 deleted by 2017/625 Art. 155. Art. 28(3) survives.",
     "partly": [
       "3",
       "4",
@@ -82,6 +77,6 @@
       "35",
       "42"
     ],
-    "version": "32005R0396"
+    "version": "02005R0396-20260819"
   }
 }
