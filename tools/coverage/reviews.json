@@ -143,6 +143,126 @@
       "date": "2026-12-12",
       "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/792",
       "note": "Targeted check of Annex I, point 14; discrepancies fixed in #793."
+    },
+    {
+      "celex": "32003R0001",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/920",
+      "note": "Targeted check of Art. 9 commitments: proportionality and reopening; discrepancies fixed in #926."
+    },
+    {
+      "celex": "32004L0107",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/911",
+      "note": "Targeted check of public information and reporting window; discrepancies fixed in #913."
+    },
+    {
+      "celex": "32008L0050",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/908",
+      "note": "Targeted check of expiry of the PM10 exemption; discrepancies fixed in #912."
+    },
+    {
+      "celex": "32012R1215",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/842",
+      "note": "Targeted check of appearance before the court first seised; discrepancies fixed in #844."
+    },
+    {
+      "celex": "31992L0043",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/841",
+      "note": "Targeted check of site-specific objectives before an appropriate assessment; discrepancies fixed in #845."
+    },
+    {
+      "celex": "32006L0112",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/840",
+      "note": "Targeted check of distance sales under the margin schemes; discrepancies fixed in #843."
+    },
+    {
+      "celex": "32002R0178",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/837",
+      "note": "Targeted check of retailer withdrawal and recall duties; discrepancies fixed in #838."
+    },
+    {
+      "celex": "32019L0001",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/827",
+      "note": "Targeted check of national recovery of association fines; discrepancies fixed in #831."
+    },
+    {
+      "celex": "32000L0078",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/820",
+      "note": "Targeted check of reasonable accommodation (Bervidi, Nobel Plastiques); discrepancies fixed in #823."
+    },
+    {
+      "celex": "32003R0001",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/819",
+      "note": "Targeted check of recovery of an association fine from its members; discrepancies fixed in #821."
+    },
+    {
+      "celex": "32011R0182",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/814",
+      "note": "Targeted check of the second appeal deadline; discrepancies fixed in #815."
+    },
+    {
+      "celex": "32004L0038",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/813",
+      "note": "Targeted check of proof of an employment prospect (G.M.A.); discrepancies fixed in #822."
+    },
+    {
+      "celex": "32015R1589",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/812",
+      "note": "Targeted check of preliminary examination and notice; discrepancies fixed in #817."
+    },
+    {
+      "celex": "32018R0302",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/808",
+      "note": "Targeted check of payment charges under Art. 5; discrepancies fixed in #809."
+    },
+    {
+      "celex": "32014L0092",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/799",
+      "note": "Targeted check of refusal and termination of basic payment accounts; discrepancies fixed in #802."
     }
   ]
 }
