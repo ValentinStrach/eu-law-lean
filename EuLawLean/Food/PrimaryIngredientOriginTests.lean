@@ -29,24 +29,36 @@ private def coffee (indications : List Occurrence) : Label := {
   stock := newStock, largestSurface := 12_000, totalAmount := 100
   ingredients := [beans], occurrences := indications }
 
-#guard (coffee [madeInItaly [originText]]).meetsOriginRules sale
-#guard !(coffee [madeInItaly []]).meetsOriginRules sale
-#guard (coffee []).meetsOriginRules sale
-#guard (coffee [madeInItaly [{originText with content := .differentOrigin true}]]).meetsOriginRules sale
-#guard !(coffee [madeInItaly [{originText with content := .differentOrigin false}]]).meetsOriginRules sale
-#guard !(coffee [madeInItaly [{originText with content := .geographical (.union .eu) false}]]).meetsOriginRules sale
-#guard !(coffee [madeInItaly [{originText with expressedInWords := false}]]).meetsOriginRules sale
-#guard ({coffee [madeInItaly []] with stock := ⟨⟨2020, 3, 20⟩, ⟨2020, 3, 19⟩, true⟩} : Label).meetsOriginRules sale
-#guard ({coffee [madeInItaly []] with sectorWithinScope := false} : Label).meetsOriginRules sale
-#guard ({coffee [madeInItaly []] with ingredients := [{beans with originDiffers := false}]} : Label).meetsOriginRules sale
+#guard (coffee [madeInItaly [originText]]).meetsDisclosureDuty sale
+#guard !(coffee [madeInItaly []]).meetsDisclosureDuty sale
+#guard (coffee []).meetsDisclosureDuty sale
+#guard (coffee [madeInItaly [{originText with content := .differentOrigin true}]]).meetsDisclosureDuty sale
+#guard !(coffee [madeInItaly [{originText with content := .differentOrigin false}]]).meetsDisclosureDuty sale
+#guard !(coffee [madeInItaly [{originText with content := .geographical (.union .eu) false}]]).meetsDisclosureDuty sale
+#guard !(coffee [madeInItaly [{originText with expressedInWords := false}]]).meetsDisclosureDuty sale
+#guard ({coffee [madeInItaly []] with stock := ⟨⟨2020, 3, 20⟩, ⟨2020, 3, 19⟩, true⟩} : Label).meetsDisclosureDuty sale
+#guard ({coffee [madeInItaly []] with sectorWithinScope := false} : Label).meetsDisclosureDuty sale
+#guard ({coffee [madeInItaly []] with ingredients := [{beans with originDiffers := false}]} : Label).meetsDisclosureDuty sale
+
+-- Regulation 1169/2011 Arts. 7 and 36: a correct mandatory "non-EU" statement for beans
+-- grown in Brazil can be accompanied by a false "EU" assertion or an accurate farm-level
+-- detail. The same disclosure duty is met in both cases. The accuracy results differ.
+private def coffeeWithDetail (detail : Disclosure) : Label :=
+  coffee [madeInItaly [originText, {originText with content := detail}]]
+private def conflictingOrigins := coffeeWithDetail (.geographical (.union .eu) false)
+private def accurateFarmDetail := coffeeWithDetail (.geographical .other true)
+#guard conflictingOrigins.meetsDisclosureDuty sale
+#guard !conflictingOrigins.allIngredientOriginsAccurate
+#guard accurateFarmDetail.meetsDisclosureDuty sale
+#guard accurateFarmDetail.allIngredientOriginsAccurate
 
 -- A PDO or a registered origin mark excludes only that indication. An additional Italian
 -- flag can require accompanying words even on that same package.
 private def mark (s : OriginSign) : Occurrence := ⟨s, .nonScriptural, []⟩
-#guard (coffee [mark .protectedGI, mark .registeredOriginMark]).meetsOriginRules sale
-#guard !(coffee [mark .registeredOriginMark, mark .ordinaryOrigin]).meetsOriginRules sale
-#guard (coffee [mark (.customaryOrGeneric false), mark .doesNotGiveFoodOrigin]).meetsOriginRules sale
-#guard !(coffee [mark (.customaryOrGeneric true)]).meetsOriginRules sale
+#guard (coffee [mark .protectedGI, mark .registeredOriginMark]).meetsDisclosureDuty sale
+#guard !(coffee [mark .registeredOriginMark, mark .ordinaryOrigin]).meetsDisclosureDuty sale
+#guard (coffee [mark (.customaryOrGeneric false), mark .doesNotGiveFoodOrigin]).meetsDisclosureDuty sale
+#guard !(coffee [mark (.customaryOrGeneric true)]).meetsDisclosureDuty sale
 
 -- Art. 3: 75 % of 2.01 mm is 1.5075 mm. A declaration measuring 1.50 mm falls short.
 #guard heightOK 8_000 150 (.words 200)
@@ -58,9 +70,9 @@ private def mark (s : OriginSign) : Occurrence := ⟨s, .nonScriptural, []⟩
 #guard !heightOK 7_999 89 .nonScriptural
 #guard !heightOK 8_000 90 .nonScriptural
 #guard !heightOK 7_999 90 (.words 121)
-#guard (coffee [⟨.ordinaryOrigin, .nonScriptural, [{originText with xHeight := 120}]⟩]).meetsOriginRules sale
-#guard !(coffee [madeInItaly [{originText with sameField := false}]]).meetsOriginRules sale
-#guard !(coffee [madeInItaly [originText], madeInItaly []]).meetsOriginRules sale
+#guard (coffee [⟨.ordinaryOrigin, .nonScriptural, [{originText with xHeight := 120}]⟩]).meetsDisclosureDuty sale
+#guard !(coffee [madeInItaly [{originText with sameField := false}]]).meetsDisclosureDuty sale
+#guard !(coffee [madeInItaly [originText], madeInItaly []]).meetsDisclosureDuty sale
 
 -- Art. 2(a): different geographical levels cannot be substituted for a permitted level.
 -- A list of actual countries may include both a Member State and a third country.
@@ -89,9 +101,10 @@ private def almondText : PrintedDisclosure :=
 private def biscuits (disclosures : List PrintedDisclosure) : Label :=
   {coffee [] with ingredients := [flour, almonds], occurrences := [⟨.ordinaryOrigin, .words 180, disclosures⟩]}
 
-#guard !(biscuits [flourText]).meetsOriginRules sale
-#guard (biscuits [flourText, almondText]).meetsOriginRules sale
-#guard !(biscuits [flourText, {almondText with content := .differentOrigin true}]).meetsOriginRules sale
+#guard !(biscuits [flourText]).meetsDisclosureDuty sale
+#guard (biscuits [flourText, almondText]).meetsDisclosureDuty sale
+#guard !(biscuits [flourText, {almondText with content := .differentOrigin true}]).meetsDisclosureDuty sale
+#guard !(biscuits [flourText, almondText, {almondText with content := .differentOrigin true}]).allIngredientOriginsAccurate
 #guard !({flour with amount := 50} : Ingredient).isPrimary 100
 #guard flour.isPrimary 100
 #guard almonds.isPrimary 100

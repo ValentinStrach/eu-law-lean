@@ -13,13 +13,17 @@ is interpretative guidance. Its questions 2.4.6, 3.2 and 4.1 to 5.3 inform the r
 
 The check concerns a marketed unit and one claimed geographical origin of the final food,
 including every separate appearance of that claim. Evaluate distinct claimed origins separately.
-The input includes every candidate primary ingredient, identified by a unique key across the
-label, and the disclosures accompanying each appearance. A single declaration may cover
-several ingredients: associate it with each ingredient it actually identifies. Origins and
-the meaning of signs or wording for consumers are established facts. This module does not
-determine customs origin, the status of an intellectual property right, the truth of a supply
-chain claim, or compliance with other food information rules. Applicable sectoral exclusions
-are assessed separately, e.g. [Regulation 2019/787, Art. 14(2), on spirit drinks](https://eur-lex.europa.eu/eli/reg/2019/787/oj/eng).
+The input includes every candidate primary ingredient and every ingredient named in an origin
+statement, identified by a unique key across the label, and the disclosures accompanying each
+appearance. A single declaration may cover several ingredients and is associated with each
+ingredient it actually identifies. Origins and the meaning of signs or wording for consumers
+are established facts. The mandatory disclosure
+and the accuracy of all recorded ingredient-origin statements are assessed separately. Accuracy
+is one aspect of [Regulation 1169/2011, Arts. 7(1)(a) and 36(2)](https://eur-lex.europa.eu/eli/reg/2011/1169/2025-04-01/eng).
+The full assessment of whether information is misleading, ambiguous or confusing also depends
+on its overall presentation. Customs origin, protection of intellectual property, supply-chain
+evidence and other food information duties are outside this module. Applicable sectoral
+exclusions are assessed separately, e.g. [Regulation 2019/787, Art. 14(2), on spirit drinks](https://eur-lex.europa.eu/eli/reg/2019/787/oj/eng).
 -/
 
 namespace EuLaw.Food.PrimaryIngredientOrigin
@@ -112,8 +116,9 @@ def AreaDesignation.permitted : AreaDesignation → Bool
   | .mixedLevels | .other => false
 
 /-- Art. 2(a), (b): the information is either a truthful geographical designation or a
-    statement naming the ingredient and denying the origin claimed for the food, including
-    equivalent wording likely to convey the same meaning. The latter requires a difference. -/
+    statement asserting that the ingredient comes from elsewhere. For that statement the
+    Boolean records whether the wording identifies the ingredient and the claimed food origin
+    with the prescribed or equivalent meaning. The underlying difference is a separate fact. -/
 inductive Disclosure where
   | geographical (area : AreaDesignation) (accurateForIngredient : Bool)
   | differentOrigin (conveysDifferenceForThisIngredientAndFoodOrigin : Bool)
@@ -141,7 +146,7 @@ def heightOK (surface printed : Nat) (display : FoodOriginDisplay) : Bool :=
   | .nonScriptural => true
 
 /-- Arts. 2 and 3: one piece of primary-ingredient information accompanying a given occurrence
-    of the food origin. A word-like abbreviation must be intelligible without misleading local
+    of the food origin, including any associated voluntary origin details. A word-like abbreviation must be intelligible without misleading local
     consumers. A symbol alone does not supply the ingredient origin (Notice, question 5.1).
     "Same field" means readable from a single viewing point (Regulation 1169/2011 Art. 2(2)(k)). -/
 structure PrintedDisclosure where
@@ -180,19 +185,31 @@ structure Label where
 
 /-- Arts. 1 to 4: where a primary origin differs, each qualifying occurrence must inform the
     consumer about each primary ingredient, following Commission Notice questions 3.2 and 5.2.
-    If no primary origin differs there is no disclosure obligation under these rules. -/
-def Label.meetsOriginRules (label : Label) (sale : Date) : Bool :=
+    This checks for the presence of a sufficient disclosure. If no primary origin differs,
+    there is no disclosure obligation under these rules. Other statements can still be false. -/
+def Label.meetsDisclosureDuty (label : Label) (sale : Date) : Bool :=
   let primary := label.ingredients.filter (fun i => i.isPrimary label.totalAmount)
   if label.sectorWithinScope && rulesApplyOn sale label.stock && primary.any (·.originDiffers) then
     label.occurrences.all fun o =>
       !o.sign.inScope || primary.all (o.informs label.largestSurface)
   else true
 
+/-- Regulation 1169/2011 Arts. 7(1)(a) and 36(2), Commission Notice question 4.1: assess
+    the truth of every recorded assertion about ingredient origin, including voluntary details.
+    A geographical detail can be accurate at a level unsuitable for the mandatory designation.
+    A statement asserting a difference requires the named ingredient to come from elsewhere.
+    The input supplies each named ingredient. This test concerns factual accuracy only. -/
+def Label.allIngredientOriginsAccurate (label : Label) : Bool :=
+  label.occurrences.all fun o => o.disclosures.all fun d =>
+    match d.content with
+    | .geographical _ accurate => accurate
+    | .differentOrigin _ => label.ingredients.any fun i => i.key == d.ingredientKey && i.originDiffers
+
 /-- Arts. 1 and 2: the implementing rules impose no primary-ingredient declaration when
     the label gives no origin for the final food. Other origin obligations are independent. -/
 theorem no_food_origin_indication (label : Label) (sale : Date) :
-    ({label with occurrences := []}).meetsOriginRules sale = true := by
-  simp [Label.meetsOriginRules]
+    ({label with occurrences := []}).meetsDisclosureDuty sale = true := by
+  simp [Label.meetsDisclosureDuty]
 
 /-- Art. 2: an exact half alone cannot make an ingredient a primary ingredient. -/
 theorem equal_half_needs_qualitative_test (i : Ingredient) :
