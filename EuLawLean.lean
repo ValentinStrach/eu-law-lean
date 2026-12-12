@@ -1605,3 +1605,5 @@ import EuLawLean.Transport.HiredVehicles
 import EuLawLean.Transport.HiredVehiclesTests
 import EuLawLean.Social.RailWorkingTime
 import EuLawLean.Social.RailWorkingTimeTests
+import EuLawLean.Consumer.FootwearLabelling
+import EuLawLean.Consumer.FootwearLabellingTests
