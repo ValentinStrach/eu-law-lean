@@ -1687,3 +1687,5 @@ import EuLawLean.Programmes.ExpenditureChecks
 import EuLawLean.Programmes.ExpenditureChecksTests
 import EuLawLean.Time.FixedDates
 import EuLawLean.Time.FixedDatesTests
+import EuLawLean.Competition.ForeignSubsidyFilings
+import EuLawLean.Competition.ForeignSubsidyFilingsTests
