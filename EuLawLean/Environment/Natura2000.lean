@@ -1,7 +1,7 @@
 /-!
 # Directive 92/43/EEC (Habitats Directive): Natura 2000 sites and Art. 6(3) and (4)
 
-Source: consolidated version 01992L0043-20250714 (14 July 2025), retrieved from CELLAR
+Source: <https://eur-lex.europa.eu/eli/dir/1992/43/oj>. Consolidated version 01992L0043-20250714 (14 July 2025), retrieved from CELLAR
 (<http://publications.europa.eu/resource/celex/01992L0043-20250714>). Amended by the 1994 and
 2003 Acts of Accession, Directive 97/62/EC, Regulation (EC) No 1882/2003, Directive 2006/105/EC,
 Directive 2013/17/EU and Directive (EU) 2025/1237 (wolf, Annexes IV and V only). Arts. 3 to 7
@@ -55,6 +55,14 @@ Case law encoded:
   the screening stage.
 * C-521/12 Briels (15 May 2014): compensatory measures are not mitigation; a plan relying on
   them to conclude that integrity is not affected falls under Art. 6(4), not 6(3).
+* Joined Cases C-27/25 and C-356/25, Knocknamona (16 July 2026), paras 60-66, 75-84:
+  the appropriate assessment of an SPA requires previously adopted objectives specific to
+  it. Management and objective geographical exclusion may be established without them.
+  Within the area potentially affected, significance must be assessed against those objectives.
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025CJ0027>
+* C-304/05 Commission v Italy, paras 81-84: Art. 6(4) requires prior assessment of
+  the implications in light of the site's objectives, with the damage precisely identified.
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62005CJ0304>
 * C-117/03 Dragaggi (13 January 2005): proposed sites not yet on the Union list are not subject
   to Art. 6(3) and (4) (they require appropriate protective measures).
 
@@ -69,6 +77,11 @@ Assumptions:
 * Facts are inputs: whether a significant effect can be excluded on objective information,
   whether reasonable scientific doubt remains after the assessment, whether alternatives exist,
   whether the reasons are imperative and overriding, whether compensation is sufficient.
+* The operative ruling in Knocknamona concerns an SPA. Its Art. 6(3) reasoning on protected
+  sites (paras 60-66, 74-83) is applied here to all sites already subject to Art. 6(3).
+  Each site/project pair is assessed separately. Findings on significance and integrity
+  refer to the site's objectives once adopted. Prior adoption of site-specific objectives
+  and prior identification of the damage for an asserted derogation are explicit factual inputs.
 * `hostsPriority` is read as "the site hosts a priority habitat type or priority species that
   the plan or project affects" (Commission guidance, Managing Natura 2000 sites, C(2018) 7621,
   Section 3.7.4); SPAs host no priority bird species as such, since the Birds Directive has no
@@ -123,6 +136,9 @@ structure Site where
   /-- The site hosts a priority natural habitat type or priority species (asterisk in
       Annexes I and II) affected by the plan or project. -/
   hostsPriority : Bool
+  /-- Art. 6(3), Knocknamona, paras 72-75: at the time of the assessment the competent
+      authorities had already adopted specific conservation objectives for this site. -/
+  objectivesAdopted : Bool
   deriving DecidableEq, Repr
 
 /-! ## Art. 6(3): screening and appropriate assessment -/
@@ -143,27 +159,41 @@ structure Project where
   scientificDoubtRemains : Bool
   /-- The conclusion of no adverse effect relies on compensatory measures (Briels). -/
   integrityReliesOnCompensation : Bool
+  /-- Art. 6(3), Knocknamona, paras 80-84: the exclusion recorded above rests on an
+      objective delimitation of the geographical area of influence, ruling out *any*
+      risk to this site irrespective of its objectives (including plausible impact
+      pathways). Distance alone has no prescribed cutoff. -/
+  exclusionIsGeographical : Bool := false
   deriving DecidableEq, Repr
 
-/-- Screening, Art. 6(3) first sentence: "likely to have a significant effect" means that a
-    significant effect cannot be excluded on objective information, without counting
-    mitigation. -/
+/-- Art. 6(3), Waddenzee and People Over Wind: the recorded screening findings leave a
+    risk of significant effects, disregarding mitigation. Whether an exclusion can be used
+    for this site is checked by `screenedOut`. -/
 def likelySignificantEffect (p : Project) : Bool :=
   !p.significantEffectExcluded || p.exclusionReliesOnMitigation
 
-/-- Art. 6(3) first sentence: an appropriate assessment is required. -/
-def assessmentRequired (s : Site) (p : Project) : Bool :=
-  s.status.art6_3Applies && !p.managementOfSite && likelySignificantEffect p
+/-- Art. 6(3), Waddenzee and Knocknamona, paras 79-84: the site can be screened out without
+    mitigation. Without previously adopted objectives only a geographical exclusion can
+    establish this, not a finding of low significance within the area of influence. -/
+def screenedOut (s : Site) (p : Project) : Bool :=
+  !likelySignificantEffect p && (p.exclusionIsGeographical || s.objectivesAdopted)
 
-/-- Integrity of the site ascertained (Waddenzee standard): no reasonable scientific doubt
-    remains, and the conclusion does not rest on compensatory measures (Briels). -/
+/-- Art. 6(3) first sentence: the authority cannot dispense with assessment on this record.
+    If site objectives are missing and there is no geographical exclusion, a lawful
+    site-specific determination must await their adoption (see `route`). -/
+def assessmentRequired (s : Site) (p : Project) : Bool :=
+  s.status.art6_3Applies && !p.managementOfSite && !screenedOut s p
+
+/-- Art. 6(3): the scientific conclusion recorded for the project leaves no reasonable
+    doubt (Waddenzee) and does not rely on compensation (Briels). The separate
+    `art6_3Permits` decision checks the prior site-objectives requirement. -/
 def integrityAscertained (p : Project) : Bool :=
   !p.scientificDoubtRemains && !p.integrityReliesOnCompensation
 
 /-- Art. 6(3) second sentence: the authorities may agree under Art. 6(3) (either no assessment
     is required, or the assessment ascertained that integrity is not affected). -/
 def art6_3Permits (s : Site) (p : Project) : Bool :=
-  !assessmentRequired s p || integrityAscertained p
+  !assessmentRequired s p || (s.objectivesAdopted && integrityAscertained p)
 
 /-! ## Art. 6(4): derogation -/
 
@@ -208,11 +238,16 @@ structure Derogation where
   /-- All compensatory measures necessary to protect the overall coherence of Natura 2000 are
       taken. -/
   compensatoryMeasures : Bool
+  /-- Art. 6(4), Commission v Italy, paras 83-84: before consent, an Art. 6(3)
+      assessment identified the adverse implications for the site's conservation objectives
+      sufficiently precisely to weigh alternatives and reasons, and determine compensation. -/
+  damageIdentifiedByAssessment : Bool
   deriving DecidableEq, Repr
 
 /-- Art. 6(4): all conditions met. -/
 def art6_4Permits (s : Site) (d : Derogation) : Bool :=
-  s.status.art6_3Applies && d.noAlternative && d.compensatoryMeasures &&
+  s.status.art6_3Applies && s.objectivesAdopted && d.damageIdentifiedByAssessment &&
+    d.noAlternative && d.compensatoryMeasures &&
     d.reasons.any (Reason.admissible s d.commissionOpinion)
 
 /-- Art. 6(4) first subparagraph, last sentence: after an authorisation under Art. 6(4), the
@@ -230,6 +265,10 @@ inductive Route where
   | management
   /-- Screened out: no likely significant effect. -/
   | screenedOut
+  /-- Art. 6(3), Knocknamona, paras 75 and 80-84: the site is still under consideration
+      and lacks previously adopted site-specific objectives. The authority must await
+      those objectives to complete screening or any required appropriate assessment. -/
+  | awaitingSiteObjectives
   /-- Appropriate assessment ascertained no adverse effect on integrity. -/
   | integrityAscertained
   /-- Derogation under Art. 6(4). -/
@@ -242,7 +281,8 @@ inductive Route where
 def route (s : Site) (p : Project) (d : Derogation) : Route :=
   if !s.status.art6_3Applies then .outsideArt6_3
   else if p.managementOfSite then .management
-  else if !likelySignificantEffect p then .screenedOut
+  else if screenedOut s p then .screenedOut
+  else if !s.objectivesAdopted then .awaitingSiteObjectives
   else if integrityAscertained p then .integrityAscertained
   else if art6_4Permits s d then .derogation
   else .refused
@@ -259,14 +299,14 @@ def authorised (s : Site) (p : Project) (d : Derogation) : Bool :=
 theorem assessment_of_likely_effect (s : Site) (p : Project)
     (hs : s.status.art6_3Applies = true) (hm : p.managementOfSite = false)
     (he : likelySignificantEffect p = true) : assessmentRequired s p = true := by
-  simp [assessmentRequired, hs, hm, he]
+  simp [assessmentRequired, screenedOut, hs, hm, he]
 
 /-- People Over Wind: an exclusion relying on mitigation measures does not avoid the
     appropriate assessment. -/
 theorem mitigation_not_at_screening (s : Site) (p : Project)
     (hs : s.status.art6_3Applies = true) (hm : p.managementOfSite = false)
     (hmit : p.exclusionReliesOnMitigation = true) : assessmentRequired s p = true := by
-  simp [assessmentRequired, likelySignificantEffect, hs, hm, hmit]
+  simp [assessmentRequired, screenedOut, likelySignificantEffect, hs, hm, hmit]
 
 /-- Waddenzee: if reasonable scientific doubt remains after the appropriate assessment, the
     plan or project cannot be agreed under Art. 6(3). -/
@@ -292,7 +332,7 @@ theorem compensation_only_via_art6_4 (s : Site) (p : Project) (d : Derogation)
   have : art6_3Permits s p = false := by simp [art6_3Permits, integrityAscertained, hr, hc]
   simpa [authorised, this] using ha
 
-/-- Art. 6(4) requires all its conditions: no alternative solutions, compensatory measures and
+/-- Art. 6(4) requires no alternative solutions, compensatory measures and
     an admissible imperative reason. -/
 theorem art6_4_conditions (s : Site) (d : Derogation) (h : art6_4Permits s d = true) :
     d.noAlternative = true ∧ d.compensatoryMeasures = true ∧
@@ -319,12 +359,14 @@ theorem priority_economic_needs_opinion (s : Site) (d : Derogation)
     rw [he] at hr; simp at hr; subst hr; simp [Reason.priorityGround] at hg
   · rfl
 
-/-- At a non-priority site, social or economic IROPI suffice without a Commission opinion. -/
+/-- Art. 6(4), Commission v Italy, paras 81-84: following an assessment of the damage
+    against adopted objectives, non-priority sites admit other IROPI without an opinion. -/
 theorem nonpriority_economic_suffices (s : Site) (d : Derogation)
     (hs : s.status.art6_3Applies = true) (hp : s.hostsPriority = false)
+    (ho : s.objectivesAdopted = true) (hd : d.damageIdentifiedByAssessment = true)
     (hn : d.noAlternative = true) (hc : d.compensatoryMeasures = true)
     (he : Reason.otherIROPI ∈ d.reasons) : art6_4Permits s d = true := by
-  simp only [art6_4Permits, hs, hn, hc, Bool.true_and, List.any_eq_true]
+  simp only [art6_4Permits, hs, ho, hd, hn, hc, Bool.true_and, List.any_eq_true]
   exact ⟨_, he, by simp [Reason.admissible, hp]⟩
 
 /-- Art. 4(5) and Dragaggi: Art. 6(3) and (4) do not apply to a merely proposed site. -/
@@ -335,13 +377,45 @@ theorem proposed_site_outside_art6_3 (s : Site) (p : Project) (d : Derogation)
 /-- Art. 7: SPAs are subject to Art. 6(3) and (4). -/
 theorem spa_under_art6_3 : SiteStatus.spa.art6_3Applies = true := rfl
 
-/-- The route agrees with `authorised` inside the Art. 6(3) regime: a route other than
-    `refused` means authorised. -/
-theorem route_refused_iff (s : Site) (p : Project) (d : Derogation)
+/-- Art. 6(3), Knocknamona, paras 79-84: without site objectives, screening can exclude
+    this site only on a geographical basis independent of its objectives and mitigation. -/
+theorem screening_without_objectives_iff (s : Site) (p : Project) (ho : s.objectivesAdopted = false) :
+    screenedOut s p = true ↔ p.significantEffectExcluded = true ∧
+      p.exclusionReliesOnMitigation = false ∧ p.exclusionIsGeographical = true := by
+  simp [screenedOut, likelySignificantEffect, ho, and_assoc]
+
+/-- Art. 6(3), Knocknamona, paras 80-84, and Art. 6(4), Commission v Italy, para 83:
+    for a non-management project without a geographical exclusion, missing site-specific
+    objectives preclude consent, even with a favourable study or asserted derogation. -/
+theorem missing_objectives_block_consent (s : Site) (p : Project) (d : Derogation)
+    (hs : s.status.art6_3Applies = true) (hm : p.managementOfSite = false)
+    (ho : s.objectivesAdopted = false) (hg : p.exclusionIsGeographical = false) :
+    route s p d = .awaitingSiteObjectives ∧ authorised s p d = false := by
+  simp [route, authorised, art6_3Permits, art6_4Permits, assessmentRequired,
+    screenedOut, hs, hm, ho, hg]
+
+/-- Art. 6(4), Commission v Italy, paras 83-84: uncertainty about the site's integrity
+    cannot establish a derogation without a prior assessment identifying the damage. -/
+theorem derogation_requires_identified_damage (s : Site) (d : Derogation)
+    (h : art6_4Permits s d = true) : d.damageIdentifiedByAssessment = true := by
+  simp only [art6_4Permits, Bool.and_eq_true] at h
+  exact h.1.1.1.2
+
+/-- Art. 6(3) and (4): pending objectives and refusal both withhold consent on this record. -/
+theorem route_blocked_iff (s : Site) (p : Project) (d : Derogation)
     (hs : s.status.art6_3Applies = true) :
-    route s p d = .refused ↔ authorised s p d = false := by
+    route s p d = .refused ∨ route s p d = .awaitingSiteObjectives ↔
+      authorised s p d = false := by
   unfold route authorised art6_3Permits assessmentRequired
-  cases hm : p.managementOfSite <;> cases hl : likelySignificantEffect p <;>
-    cases hi : integrityAscertained p <;> cases h4 : art6_4Permits s d <;> simp_all
+  cases hm : p.managementOfSite <;> cases hg : screenedOut s p <;>
+    cases ho : s.objectivesAdopted <;> cases hi : integrityAscertained p <;>
+    cases h4 : art6_4Permits s d <;> simp_all [art6_4Permits]
+
+/-- Art. 6(3) and (4): when a decision is not awaiting site objectives, refusal is the
+    only route which withholds consent. -/
+theorem route_refused_iff (s : Site) (p : Project) (d : Derogation)
+    (hs : s.status.art6_3Applies = true) (h : route s p d ≠ .awaitingSiteObjectives) :
+    route s p d = .refused ↔ authorised s p d = false := by
+  simpa [h] using route_blocked_iff s p d hs
 
 end EuLaw.Environment.Natura2000
