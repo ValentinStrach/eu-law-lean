@@ -579,6 +579,8 @@ import EuLawLean.Trade.LiechtensteinSupplement
 import EuLawLean.Trade.LiechtensteinSupplementTests
 import EuLawLean.Trade.Kimberley
 import EuLawLean.Trade.KimberleyTests
+import EuLawLean.Trade.NorwayOrigin
+import EuLawLean.Trade.NorwayOriginTests
 import EuLawLean.Trade.Measures
 import EuLawLean.Trade.SealProducts
 import EuLawLean.Trade.SealProductsTests
