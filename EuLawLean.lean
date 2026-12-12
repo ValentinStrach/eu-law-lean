@@ -314,6 +314,8 @@ import EuLawLean.InternalMarket.ServicesDirective
 import EuLawLean.InternalMarket.ServicesDirectiveTests
 import EuLawLean.InternalMarket.Standardisation
 import EuLawLean.InternalMarket.StandardisationTests
+import EuLawLean.InternalMarket.Prepackages
+import EuLawLean.InternalMarket.PrepackagesTests
 import EuLawLean.InternalMarket.TechnicalRegulations
 import EuLawLean.InternalMarket.TechnicalRegulationsTests
 import EuLawLean.InternalMarket.ToySafety
