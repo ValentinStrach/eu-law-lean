@@ -22,6 +22,8 @@ Also read on CELLAR in this run:
   (e) and (f) (cybersecurity), and Delegated Regulation (EU) 2023/2444 (OJ L, 2023/2444,
   27.10.2023), which moved its date of application from 1 August 2024 to 1 August 2025 and
   corrected Art. 1(2) ("traffic data or location data").
+  The text used for the separate inventory is [02022R0030-20231027](https://eur-lex.europa.eu/eli/reg_del/2022/30/2023-10-27/eng).
+  See also [the repeal and recital 5](https://eur-lex.europa.eu/eli/reg_del/2026/339/oj/eng).
 * Delegated Regulation (EU) 2026/339 (OJ L, 2026/339, 29.4.2026), found by a CELLAR query for
   acts amending or repealing 2022/30 (only 2023/2444 and 2026/339 are returned): Art. 1 repeals
   Delegated Regulation 2022/30 with effect from 11 December 2027, the date the Cyber Resilience
@@ -663,6 +665,20 @@ inductive Requirement where
   | charging
   deriving DecidableEq, Repr
 
+/-- Delegated Regulation 2022/30, Art. 3: twentieth day following publication in
+OJ L 7 of 12 January 2022. -/
+def delegatedActInForce : Date :=
+  Institutions.OfficialJournal.entryIntoForce ⟨2022, 1, 12⟩ (some .twentiethDay)
+
+/-- Delegated Regulation 2023/2444, Arts. 1 and 3: the postponement entered into force
+on the day of its publication in the Official Journal. -/
+def postponementInForce : Date := ⟨2023, 10, 27⟩
+
+/-- Delegated Regulation 2026/339, Art. 2: the repealing act enters into force on the
+twentieth day following publication. Its Art. 1 sets a later date for the repeal. -/
+def repealingActInForce : Date :=
+  Institutions.OfficialJournal.entryIntoForce ⟨2026, 4, 29⟩ (some .twentiethDay)
+
 /-- Delegated Regulation 2022/30, Art. 3 as amended by Delegated Regulation 2023/2444: applies
 from 1 August 2025. -/
 def cyberDate : Date := ⟨2025, 8, 1⟩
@@ -673,6 +689,14 @@ def cyberOriginalDate : Date := ⟨2024, 8, 1⟩
 /-- Art. 1 of Delegated Regulation 2026/339: Delegated Regulation 2022/30 is repealed with effect
 from 11 December 2027. -/
 def cyberRepeal : Date := ⟨2027, 12, 11⟩
+
+/-- Art. 3 of 2022/30, Arts. 1 and 3 of 2023/2444 and Arts. 1 and 2 of 2026/339:
+the one-year postponement preceded the original start. The repealing act itself
+entered into force during the application period. -/
+theorem delegated_act_timeline :
+    delegatedActInForce < postponementInForce ∧ postponementInForce < cyberOriginalDate ∧
+    cyberOriginalDate.addMonths 12 = cyberDate ∧ cyberDate < repealingActInForce ∧
+    repealingActInForce < cyberRepeal := by decide
 
 /-- Recital 4 of Delegated Regulation 2026/339: the repeal takes effect on the date from which the
 Cyber Resilience Act applies in full (`CRA.applicationDate`, Art. 71(2) of Regulation
@@ -754,6 +778,37 @@ theorem no_cyber_from_repeal (f : CyberFacts) {d : Date} (h : cyberRepeal ≤ d)
   unfold cyberPoints
   have : ¬ (cyberDate ≤ d ∧ d < cyberRepeal) := fun h' => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h'.2 h)
   simp only [this, ite_false]
+
+/-- Arts. 1 to 3 of 2022/30 and recital 5 of 2026/339: which points concerning
+an earlier placement remain relevant to market surveillance on the assessment day?
+Use the first placing on the Union market, independently of any later resale.
+`none` means the item has not yet been placed. `some []` means no point under this
+delegated act. This does not decide compliance, sanctions or other applicable legislation. -/
+def pointsForReview (f : CyberFacts) (placed assessed : Date) : Option (List Point3) :=
+  if placed ≤ assessed then some (cyberPoints f placed) else none
+
+/-- Recital 5 of 2026/339: a later review of the same placement, even after repeal,
+does not change the applicable points. -/
+theorem review_stable (f : CyberFacts) {placed first later : Date}
+    (placedByFirst : placed ≤ first) (chronology : first ≤ later) :
+    pointsForReview f placed later = pointsForReview f placed first := by
+  have placedByLater : placed ≤ later := Nat.le_trans placedByFirst chronology
+  simp [pointsForReview, placedByFirst, placedByLater]
+
+/-- Art. 1 and recital 5 of 2026/339: after repeal a point that applied at placement
+is still relevant to a review, even though a new placement that day attracts none. -/
+theorem repeal_distinguishes_placements (f : CyberFacts) {placed assessed : Date} (p : Point3)
+    (applied : p ∈ cyberPoints f placed) (after : cyberRepeal ≤ assessed) :
+    (∃ points, pointsForReview f placed assessed = some points ∧ p ∈ points) ∧
+    pointsForReview f assessed assessed = some [] := by
+  have before : placed < cyberRepeal := by
+    apply Classical.byContradiction
+    intro h
+    have late : cyberRepeal ≤ placed := Nat.le_of_not_gt h
+    simp [no_cyber_from_repeal f late] at applied
+  have le : placed ≤ assessed := Nat.le_trans (Nat.le_of_lt before) after
+  exact ⟨⟨cyberPoints f placed, by simp [pointsForReview, le], applied⟩,
+    by simp [pointsForReview, no_cyber_from_repeal f after, show assessed ≤ assessed from Nat.le_refl _]⟩
 
 /-- Art. 3 of Delegated Regulation 2022/30 and Art. 1 of Delegated Regulation 2026/339: within
 the window the cybersecurity points only grow with the placing date. -/

@@ -172,6 +172,22 @@ def speaker : CyberFacts :=
 #guard cyberPoints speaker ⟨2027, 12, 11⟩ == []
 #guard requirements phone speaker ⟨2028, 1, 1⟩ == [.safety, .emc, .spectrum, .charging]
 #guard router.lowVoltageDirectiveApplies == false
+-- Art. 3 of 2022/30 and Arts. 1 and 2 of 2026/339: the two entry dates are distinct
+-- from the dates when the market-placement rules change.
+#guard delegatedActInForce == ⟨2022, 2, 1⟩
+#guard repealingActInForce == ⟨2026, 5, 19⟩
+#guard pointsForReview speaker cyberDate ⟨2025, 7, 31⟩ == none
+#guard pointsForReview speaker cyberOriginalDate cyberRepeal == some []
+#guard pointsForReview speaker ⟨2025, 7, 31⟩ cyberRepeal == some []
+#guard pointsForReview speaker cyberDate cyberDate == some [.d, .e, .f]
+#guard pointsForReview speaker cyberDate cyberRepeal == some [.d, .e, .f]
+#guard pointsForReview speaker repealingActInForce ⟨2028, 2, 1⟩ == some [.d, .e, .f]
+#guard pointsForReview speaker ⟨2027, 12, 10⟩ ⟨2028, 2, 1⟩ == some [.d, .e, .f]
+#guard pointsForReview speaker cyberRepeal ⟨2028, 2, 1⟩ == some []
+-- Art. 2 of 2022/30: review on a later date also preserves the original exceptions.
+#guard pointsForReview { speaker with medicalDevice := true } cyberDate cyberRepeal == some []
+#guard pointsForReview { speaker with aviationVehicleOrToll := true } cyberDate cyberRepeal == some [.d]
+
 -- A non-connected baby monitor processing personal data: point (e) only.
 def babyMonitor : CyberFacts :=
   { speaker with internetConnected := false, childcare := true, transfersMoney := false }
