@@ -418,8 +418,12 @@ structure Dispute where
   /-- Art. 26(1): the Member State whose court the defendant appeared before, other than to
       contest jurisdiction. -/
   appearance : Option Country := none
-  /-- Art. 26(2): a weaker-party defendant was informed of the right to contest jurisdiction. -/
+  /-- Art. 26(2): a weaker-party defendant was informed of the right to contest jurisdiction
+      and the consequences of entering or not entering an appearance. -/
   informed : Bool := true
+  /-- Arts. 26(1) and 31(2): when submission by that appearance was effective, on the same
+      timeline as seising. Omit when its timing has not been established. -/
+  appearanceMoment : Option Nat := none
   deriving Repr
 
 namespace Dispute
