@@ -1,6 +1,5 @@
 {
   "32026R0877": {
-    "version": "32026R0877",
     "articles": [
       "1",
       "2",
@@ -26,9 +25,10 @@
       "10",
       "11"
     ],
+    "note": "Article 1 includes production licences and risk-retaining assignments. Definitions of competing parties, relevant markets, connected undertakings, reciprocal licences and know-how are factual inputs. Articles 2 to 11 are applied to classified clauses and the relevant markets supplied. Art. 8 tracks each market's first excess separately. Art. 3 results can differ between named geographic product markets, each evaluated with all its applicable technology-market tests. The market definitions and associations are supplied. See Commission Guidelines paras. 107, 117 and 120, Example 2.",
     "partly": [
       "1"
     ],
-    "note": "Article 1 includes production licences and risk-retaining assignments. Definitions of competing parties, relevant markets, connected undertakings, reciprocal licences and know-how are factual inputs. Articles 2 to 11 are applied to classified clauses and the relevant markets supplied. Art. 8 tracks each market's first excess separately. Art. 3 results can differ between named geographic product markets, each evaluated with all its applicable technology-market tests. The market definitions and associations are supplied. See Commission Guidelines paras. 107, 117 and 120, Example 2."
+    "version": "32026R0877"
   }
 }
