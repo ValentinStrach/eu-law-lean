@@ -59,8 +59,8 @@ Pending proposals were not checked against their text; none is modelled.
   the same brand and category, with authentication fulfilled and in an accepted currency (1);
   withholding delivery until confirmation of initiation, where objectively justified (2; recital
   33); charges for cards whose interchange fees are not regulated under Chapter II of Regulation
-  2015/751 and for payment services outside Regulation 260/2012, unless national law has banned
-  them under Art. 62(5) of Directive 2015/2366, capped at the trader's direct costs (3).
+  2015/751 and for payment services outside Regulation 260/2012, subject to national prohibitions
+  or limits under Art. 62(5) of Directive 2015/2366 and to the trader's direct costs (3).
 * Art. 6: agreements restricting active sales, and passive sales restrictions on transactions
   outside Arts. 3 to 5, are not affected (1); provisions on passive sales obliging the trader to
   breach Arts. 3, 4 or 5 are automatically void (2; recital 34).
@@ -89,6 +89,15 @@ Pending proposals were not checked against their text; none is modelled.
   duty and does not revive the prohibitions.
 * Art. 5(3) is modelled as worded: a charge meeting its conditions is not prevented by Art. 5(1).
   Recital 32 speaks of "non-discriminatory charges"; the article does not say so.
+  I read a national limit as restricting the exception to the amount the applicable law permits
+  (recital 32). A ceiling in cents is an input for this transaction, after applying any national
+  calculation. No specific Member State's law is assumed. Non-monetary restrictions are outside
+  the model.
+* Art. 5(3): the two bases for charges correspond to the two exclusions in Art. 62(4) of
+  Directive 2015/2366 (02015L2366-20250117). Apply the interchange-fee test to card payments.
+  Otherwise, the ordinary exclusion of cards from Regulation 260/2012 under its Art. 1(2)(c)
+  (02012R0260-20240408) would allow charges even for cards with regulated interchange fees.
+  Classify a card used only to generate a transfer or direct debit by that underlying method.
 * Art. 4(3) concerns non-contractual national requirements; the absence of an obligation to
   deliver cross-border follows from the wording of Art. 4(1)(a) (delivery to a place the trader
   offers) and recital 28, not from Art. 4(3).
@@ -529,13 +538,12 @@ inductive ChargeBasis where
   | regulated
   deriving DecidableEq, Repr
 
-/-- Art. 5(3): the basis is one of the two limbs, the first only for cards. -/
-def ChargeBasis.exemptFor (m : Method) : ChargeBasis → Bool
-  | .unregulatedCard => match m with
-    | .card _ => true
-    | _ => false
-  | .outsideReg260 => true
-  | .regulated => false
+/-- Art. 5(3), read with Art. 62(4) PSD2: the service limb is for credit transfers and
+    direct debits. A card payment must satisfy the interchange-fee test. -/
+def ChargeBasis.exemptFor : Method → ChargeBasis → Bool
+  | .card _, .unregulatedCard => true
+  | .creditTransfer, .outsideReg260 | .directDebit, .outsideReg260 => true
+  | _, _ => false
 
 /-- Art. 5(1) to (3): the payment condition applied. -/
 inductive PaymentCondition where
@@ -545,8 +553,10 @@ inductive PaymentCondition where
       initiated, objectively justified or not. -/
   | withholdUntilConfirmed (objectivelyJustified : Bool)
   /-- Art. 5(3): a charge (in cents), against the trader's direct cost (in cents), on a basis,
-      where national law has or has not banned charges under Art. 62(5) of Directive 2015/2366. -/
+      subject to a national ban or a transaction-specific ceiling under Art. 62(5) of
+      Directive 2015/2366. An absent ceiling leaves the direct-cost cap in place. -/
   | charge (amountCents directCostCents : Nat) (basis : ChargeBasis) (nationalBan : Bool)
+      (nationalCapCents : Option Nat := none)
   /-- Art. 5(1): any other different condition, including refusal of the transaction. -/
   | different
   deriving DecidableEq, Repr
@@ -555,7 +565,8 @@ inductive PaymentCondition where
 def PaymentCondition.allowed (m : Method) : PaymentCondition → Bool
   | .same => true
   | .withholdUntilConfirmed justified => justified
-  | .charge amount cost basis ban => basis.exemptFor m && !ban && decide (amount ≤ cost)
+  | .charge amount cost basis ban cap =>
+    basis.exemptFor m && !ban && decide (amount ≤ min cost (cap.getD cost))
   | .different => false
 
 /-- Art. 5: a payment case. -/
@@ -617,22 +628,36 @@ theorem art5_2 (c : PaymentCase) (h : c.condition = .withholdUntilConfirmed true
     c.breach = false := by
   simp [PaymentCase.breach, PaymentCondition.allowed, h]
 
-/-- Art. 5(3): an allowed charge never exceeds the trader's direct cost. -/
+/-- Art. 5(3): an allowed charge never exceeds the trader's direct cost, even if a national
+    limit is higher. -/
 theorem art5_3_cap (m : Method) (a k : Nat) (b : ChargeBasis) (ban : Bool)
-    (h : (PaymentCondition.charge a k b ban).allowed m = true) : a ≤ k := by
+    {cap : Option Nat} (h : (PaymentCondition.charge a k b ban cap).allowed m = true) : a ≤ k := by
   simp only [PaymentCondition.allowed, Bool.and_eq_true, decide_eq_true_eq] at h
-  exact h.2
+  exact Nat.le_trans h.2 (Nat.min_le_left _ _)
+
+/-- Art. 5(3): an allowed charge also respects any lower national ceiling. -/
+theorem art5_3_national_cap (m : Method) (a k limit : Nat) (b : ChargeBasis) (ban : Bool)
+    (h : (PaymentCondition.charge a k b ban (some limit)).allowed m = true) : a ≤ limit := by
+  simp only [PaymentCondition.allowed, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact Nat.le_trans h.2 (Nat.min_le_right k limit)
 
 /-- Art. 5(3): a national ban under Art. 62(5) of Directive 2015/2366 removes the charge
-    exception. -/
-theorem art5_3_ban (m : Method) (a k : Nat) (b : ChargeBasis) :
-    (PaymentCondition.charge a k b true).allowed m = false := by
+    exception regardless of any monetary ceiling. -/
+theorem art5_3_ban (m : Method) (a k : Nat) (b : ChargeBasis) (cap : Option Nat := none) :
+    (PaymentCondition.charge a k b true cap).allowed m = false := by
   simp [PaymentCondition.allowed]
 
-/-- Art. 5(3): the exception for allowed charges is monotone; a lower charge is allowed too. -/
+/-- Art. 5(3): being outside Regulation 260/2012 alone never justifies a card surcharge. -/
+theorem art5_3_card_basis (same : Bool) (a k : Nat) (b : ChargeBasis) (ban : Bool)
+    {cap : Option Nat}
+    (h : (PaymentCondition.charge a k b ban cap).allowed (.card same) = true) :
+    b = .unregulatedCard := by
+  cases b <;> simp_all [PaymentCondition.allowed, ChargeBasis.exemptFor]
+
+/-- Art. 5(3): lowering a charge while keeping both ceilings fixed preserves the exception. -/
 theorem art5_3_mono (m : Method) (a a' k : Nat) (b : ChargeBasis) (ban : Bool) (ha : a' ≤ a)
-    (h : (PaymentCondition.charge a k b ban).allowed m = true) :
-    (PaymentCondition.charge a' k b ban).allowed m = true := by
+    {cap : Option Nat} (h : (PaymentCondition.charge a k b ban cap).allowed m = true) :
+    (PaymentCondition.charge a' k b ban cap).allowed m = true := by
   simp only [PaymentCondition.allowed, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
   exact ⟨h.1, Nat.le_trans ha h.2⟩
 
