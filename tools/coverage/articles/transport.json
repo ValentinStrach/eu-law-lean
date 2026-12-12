@@ -1415,6 +1415,34 @@
     ],
     "note": "Consolidated text 01991R3922-20120408 keeps only the articles and Annex I; Annexes II and III deleted (M4, M8). Subpart Q survives by reference (965/2012 Art. 8(2) as replaced by 83/2014) and is not modelled; flight time regime by operation and date, Art. 8 derogations and Commission deadlines modelled."
   },
+  "31992L0006": {
+    "version": "01992L0006-20021204",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8"
+    ],
+    "partly": [
+      "5",
+      "6a"
+    ],
+    "note": "Version 01992L0006-20021204 (Directive 2002/85 consolidated); compliance with Directives 92/24 and 88/77 and installer approval are Boolean inputs."
+  },
   "31996L0053": {
     "version": "01996L0053-20190814",
     "articles": [
