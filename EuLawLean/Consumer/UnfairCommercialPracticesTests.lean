@@ -167,12 +167,44 @@ def offsetClaim : Practice :=
 #guard assess ⟨2026, 9, 26⟩ offsetClaim == .notUnfair
 #guard assess ⟨2026, 9, 27⟩ offsetClaim == .unfair (.annexI .p4c)
 
-/- Point 14: EUR 600 from recruitment against EUR 400 from sales is a pyramid scheme; the reverse
-    is not. -/
-#guard listedFromFacts { pyramidConsideration := true, fromRecruitment := 60000, fromSales := 40000 }
-  == [.p14]
-#guard listedFromFacts { pyramidConsideration := true, fromRecruitment := 40000, fromSales := 60000 }
-  == []
+/-- Point 14: members pay for a promised return that depends on recruitment. Of EUR 1,000
+    promised to existing members, EUR 600 comes from entrants, EUR 400 from product sales. -/
+def paidRecruitment : ListedFacts :=
+  { pyramidConsideration := true, profitDependsOnRecruitment := true,
+    fromRecruitment := 60_000, fromSales := 40_000 }
+
+#guard listedFromFacts paidRecruitment == [.p14]
+#guard listedFromFacts { paidRecruitment with fromRecruitment := 40_000, fromSales := 60_000 } == []
+#guard listedFromFacts { paidRecruitment with pyramidConsideration := false } == []
+#guard listedFromFacts { paidRecruitment with profitDependsOnRecruitment := false } == []
+
+/-- C-515/12, 4finance, para. 33 (illustrative figures): a new customer pays one cent
+    to join. The trader pays a EUR 100 referral bonus, funding the remaining EUR 99.99
+    from its marketing budget. There are no product sales to fund the bonus. -/
+def sponsoredReferral : ListedFacts :=
+  { paidRecruitment with fromRecruitment := 1, fromSales := 0, fromOtherSources := 9_999 }
+
+#guard listedFromFacts sponsoredReferral == []
+#guard assess ⟨2026, 12, 1⟩ { annexI := listedFromFacts sponsoredReferral } == .notUnfair
+-- A misleading price in the very same promotion can still trigger Art. 6(1).
+#guard assess ⟨2026, 12, 1⟩ { falsePrice with annexI := listedFromFacts sponsoredReferral } ==
+  .unfair .misleadingAction
+-- A one-cent entry payment has no statutory minimum: many such payments can fund a return.
+#guard listedFromFacts { paidRecruitment with fromRecruitment := 100, fromSales := 0 } == [.p14]
+
+-- C-667/15, Loterie Nationale: the national court may find that entrants principally fund
+-- existing members through an intermediary pool. The source of the money remains material.
+#guard listedFromFacts { paidRecruitment with
+  fromRecruitment := 0, indirectlyFromNewMembers := 60_000 } == [.p14]
+#guard listedFromFacts { sponsoredReferral with
+  fromRecruitment := 0, indirectlyFromNewMembers := 1 } == []
+-- Where the court assesses capped winnings and entrants' recurrent stakes without allocating
+-- individual cents, a finding on the principal source can be supplied directly.
+def pooledReturns (mainlyFromEntrants : Bool) : ListedFacts :=
+  { pyramidConsideration := true, profitDependsOnRecruitment := true,
+    primaryNewMemberFundingFinding := some mainlyFromEntrants }
+#guard assess ⟨2026, 12, 1⟩ { annexI := listedFromFacts (pooledReturns true) } == .unfair (.annexI .p14)
+#guard listedFromFacts (pooledReturns false) == []
 
 /- Point 20: a "free" phone with a EUR 4.99 activation fee; postage alone is unavoidable. -/
 #guard listedFromFacts { describedAsFree := true, payableBeyondUnavoidable := 499 } == [.p20]
