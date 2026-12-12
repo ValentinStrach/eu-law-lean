@@ -5324,6 +5324,43 @@
     ],
     "note": "Art. 6 is in force but missing from the fetched article list (footnote marker in its heading); it is modelled. Annex I table not in the extracted text. Arts. 4(3), 4(5), 4(8), 7 and 8 Boolean; Art. 9a only periods, report, opposition and objection period; Art. 10 only the transposition date"
   },
+  "31990L0270": {
+    "version": "01990L0270-20190726",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "7",
+      "9"
+    ],
+    "partly": [
+      "3",
+      "6",
+      "8",
+      "10",
+      "10a",
+      "10b",
+      "11"
+    ],
+    "note": "Arts. 3, 6(1) and 8 Boolean; Annex requirements met as inputs; Art. 7 break figures and Art. 9(1) interval are national parameters; Arts. 10 to 10b dates only; Art. 11 transposition date only"
+  },
   "31998L0049": {
     "version": "31998L0049",
     "articles": [
