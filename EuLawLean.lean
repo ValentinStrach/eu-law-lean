@@ -1749,3 +1749,5 @@ import EuLawLean.Environment.AmbientExposure
 import EuLawLean.Environment.AmbientExposureTests
 import EuLawLean.Environment.AirQualityResponse
 import EuLawLean.Environment.AirQualityResponseTests
+import EuLawLean.Environment.MediumCombustion
+import EuLawLean.Environment.MediumCombustionTests
