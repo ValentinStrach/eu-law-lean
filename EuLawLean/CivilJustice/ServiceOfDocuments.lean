@@ -50,6 +50,8 @@ territorial position of Denmark and Ireland was not checked against them (see As
 * Art. 17: service by diplomatic agents or consular officers without coercion; a Member State
   may oppose it except for nationals of the Member State of origin.
 * Art. 18: postal service by registered letter with acknowledgement of receipt or equivalent.
+  For a document instituting proceedings, recital 30 and Henderson govern proof of delivery
+  and who may receive the document at the addressee's home for Art. 22(1)(b).
 * Art. 19: electronic service on a known address for service, with means available for domestic
   service under the law of the forum Member State, and (a) qualified electronic registered
   delivery plus prior express consent, or (b) prior express consent to email to a specified
@@ -81,6 +83,14 @@ territorial position of Denmark and Ireland was not checked against them (see As
 
 ## Case law (operative parts read on CELLAR)
 
+* [C-354/15 Henderson](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62015CJ0354)
+  (2 March 2017), operative part, point 2, and paragraphs 74 to 85 and 93 to 99: the court
+  assesses whether a replacement document gives equivalent proof of receipt and its
+  circumstances. The recipient of a substitute delivery and the addressee's opportunity to
+  rebut it matter. The judgment interprets Regulation 1393/2007. Recital 30 of the
+  [recast](https://eur-lex.europa.eu/eli/reg/2020/1784/oj/eng) expressly cites Henderson and
+  specifies household members or employees and the exception for personal service required by
+  the law of the forum for the document in question.
 * C-222/23 Toplofikatsia Sofia (16 May 2024), point 3 of the operative part: Art. 7 does not
   preclude a court with jurisdiction to issue an order for payment against a debtor reasonably
   believed to be domiciled in another Member State from seeking the assistance of that State's
@@ -116,6 +126,11 @@ Pending proposals were not checked against their text; none is modelled.
 * Art. 12(5) with Art. 19a: where the law requires service within a period, the date for the
   applicant is the date of service of the initial document under Art. 19a(2), as Art. 13(2)
   does not apply to Art. 19a (Art. 13(3)).
+* Arts. 18 and 22(1)(b): the postal assessment concerns one attempted delivery of the document
+  instituting proceedings or its equivalent. In a dispute the sender must establish lawful
+  service. The court's findings on the evidence and any rebuttal by the addressee are inputs.
+  Separate service under domestic law (Art. 22(1)(a)), the Art. 22(2) derogation and the rules
+  on language remain separate questions.
 * Art. 22(2)(b): the period considered adequate is given in months; a period shorter than six
   months counts as six; judgment may be given on a day after the period has ended.
 * Art. 22(4): a national deadline sooner than one year after the judgment is disregarded up to
@@ -575,7 +590,8 @@ structure MethodFacts where
   addressedOpposesArt17 : Bool
   /-- Art. 17(2): the addressee is a national of the Member State of origin. -/
   addresseeNationalOfOrigin : Bool
-  /-- Art. 18: registered letter with acknowledgement of receipt or equivalent. -/
+  /-- Art. 18: the postal method is registered letter with acknowledgement of receipt or
+      equivalent. Proof of a particular delivery for Art. 22(1)(b) is assessed separately. -/
   registeredWithAck : Bool
   /-- Arts. 19(1) and 19a(1): the person has a known address for service in another Member
       State. -/
@@ -664,6 +680,62 @@ def feeCompliant (fixedFee charged : Nat) : Bool := charged == fixedFee
 
 /-! ## Defendant not entering an appearance (Art. 22) -/
 
+/-- Art. 18, Henderson C-354/15, paras. 74 to 85: evidence for the postal delivery of the
+    document in question. For replacement documentary evidence the two findings are the
+    transmitting court's assessment against the guarantees of a returned acknowledgement. -/
+inductive PostalEvidence where
+  /-- Returned acknowledgement of receipt of the registered letter containing the document. -/
+  | acknowledgement
+  | otherDocument (receiptReliablyEstablished deliveryCircumstancesReliablyEstablished : Bool)
+  | noProofOfDelivery
+  deriving DecidableEq, Repr
+
+/-- Art. 18, Henderson C-354/15, operative part, point 2: the ordinary acknowledgement or
+    equivalent documentary proof of receipt and the circumstances of delivery. -/
+def PostalEvidence.sufficient : PostalEvidence → Bool
+  | .acknowledgement => true
+  | .otherDocument receipt circumstances => receipt && circumstances
+  | .noProofOfDelivery => false
+
+/-- Art. 18, recital 30: the addressee, a person living in the same household, a person
+    employed by the addressee at that home, or another person. -/
+inductive PostalRecipient where
+  | addressee | householdMember | employeeAtHome | other
+  deriving DecidableEq, Repr
+
+/-- Arts. 18 and 22(1)(b), recital 30 and Henderson C-354/15, paras. 93 to 99: facts
+    about the handover of a document instituting proceedings or its equivalent. -/
+structure PostalDelivery where
+  evidence : PostalEvidence
+  recipient : PostalRecipient
+  atAddresseesHome : Bool := false
+  adult : Bool := false
+  ableToAccept : Bool := false
+  willingToAccept : Bool := false
+  /-- Recital 30: forum law requires personal service for this particular document. -/
+  personalServiceRequired : Bool := false
+  /-- Henderson, para. 98: the addressee established that they could not effectively learn of
+      the proceedings, identify the subject and grounds of the claim, or prepare in time. -/
+  substituteDeliveryRebutted : Bool := false
+  deriving Repr
+
+/-- Arts. 18 and 22(1)(b), recital 30: can the court rely on this handover to establish
+    delivery to the defendant or the residence? Henderson C-354/15, operative part, point 2. -/
+def PostalDelivery.supportsActualDelivery (p : PostalDelivery) : Bool :=
+  p.evidence.sufficient && match p.recipient with
+    | .addressee => true
+    | .householdMember | .employeeAtHome =>
+      p.atAddresseesHome && p.adult && p.ableToAccept && p.willingToAccept &&
+        !p.personalServiceRequired && !p.substituteDeliveryRebutted
+    | .other => false
+
+/-- Art. 18, recital 30: even a documented handover to a substitute does not establish
+    delivery when forum law requires this document to be served in person. -/
+theorem personal_service_excludes_substitute (p : PostalDelivery)
+    (hp : p.personalServiceRequired = true) (hr : p.recipient ≠ .addressee) :
+    p.supportsActualDelivery = false := by
+  cases h : p.recipient <;> simp_all [PostalDelivery.supportsActualDelivery]
+
 /-- Art. 22(1) and (2): facts on a default judgment. -/
 structure DefaultFacts where
   /-- Art. 22(1): a document instituting proceedings (or equivalent) had to be transmitted to
@@ -700,10 +772,25 @@ def DefaultFacts.derogation (hol : List Date) (f : DefaultFacts) (judgment : Dat
   f.derogationCommunicated && f.transmittedByRegulationMethod && !f.certificateReceived &&
     f.reasonableEfforts && decide (periodEnd hol f.transmitted (.months f.minMonths) < judgment.toDays)
 
-/-- Art. 22(1) and (2): judgment may be given against the defendant on `judgment`. -/
-def DefaultFacts.judgmentAllowed (hol : List Date) (f : DefaultFacts) (judgment : Date) : Bool :=
+/-- Art. 22(1) and (2): judgment may be given against the defendant on `judgment`. When the
+    court assesses a particular postal handover for point (1)(b), use its evidence in place of
+    the general finding `actuallyDelivered`. Point (1)(a) and paragraph 2 are independent. -/
+def DefaultFacts.judgmentAllowed (hol : List Date) (f : DefaultFacts) (judgment : Date)
+    (postal : Option PostalDelivery := none) : Bool :=
+  let actual := match postal with
+    | none => f.actuallyDelivered
+    | some p => p.supportsActualDelivery
   !f.instituting || f.appeared ||
-    (f.sufficientTime && (f.domesticMethod || f.actuallyDelivered)) || f.derogation hol judgment
+    (f.sufficientTime && (f.domesticMethod || actual)) || f.derogation hol judgment
+
+/-- Arts. 18 and 22(1)(b): if the postal handover is the only basis for default judgment,
+    its proof of actual delivery and sufficient time for a defence are both necessary. -/
+theorem postal_default_requires_delivery_and_time (hol : List Date) (f : DefaultFacts)
+    (j : Date) (p : PostalDelivery) (hi : f.instituting = true) (ha : f.appeared = false)
+    (hm : f.domesticMethod = false) (hd : f.derogation hol j = false)
+    (hj : f.judgmentAllowed hol j (some p) = true) :
+    p.supportsActualDelivery = true ∧ f.sufficientTime = true := by
+  simpa [DefaultFacts.judgmentAllowed, hi, ha, hm, hd, and_comm] using hj
 
 /-- Art. 22(3): provisional or protective measures in justified cases of urgency, whatever
     paragraphs 1 and 2 say. -/
