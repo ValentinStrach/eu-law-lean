@@ -1,0 +1,50 @@
+{
+  "32009R0723": {
+    "version": "02009R0723-20131226",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "12",
+      "21"
+    ],
+    "partly": [
+      "2",
+      "7",
+      "10",
+      "11",
+      "13",
+      "14",
+      "16",
+      "17",
+      "20"
+    ],
+    "note": "Art. 11 uses a valid approval decision as input. Art. 20 covers the ordinary first committee stage under Regulation 182/2011. See the module for the associated host assumption."
+  }
+}

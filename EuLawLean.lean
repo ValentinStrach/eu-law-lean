@@ -1147,6 +1147,8 @@ import EuLawLean.Programmes.SpaceProgramme
 import EuLawLean.Programmes.SpaceProgrammeTests
 import EuLawLean.Programmes.UkraineFacility
 import EuLawLean.Programmes.UkraineFacilityTests
+import EuLawLean.Programmes.ERIC
+import EuLawLean.Programmes.ERICTests
 import EuLawLean.Statistics.NationalAccounts
 import EuLawLean.Statistics.NationalAccountsTests
 import EuLawLean.Statistics.StatisticalUnits
