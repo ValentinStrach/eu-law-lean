@@ -1569,9 +1569,9 @@
   }
  },
  "case_law": {
-  "distinct": 1069,
+  "distinct": 1070,
   "by_court": {
-   "Court of Justice": 1047,
+   "Court of Justice": 1048,
    "General Court": 20,
    "Civil Service Tribunal": 2
   },
@@ -3500,6 +3500,9 @@
    ],
    "C-315/15": [
     "EuLawLean/AirPassenger/Reg261/Extraordinary.lean"
+   ],
+   "C-354/15": [
+    "EuLawLean/CivilJustice/ServiceOfDocuments.lean"
    ],
    "C-360/15": [
     "EuLawLean/InternalMarket/ServicesDirective.lean",
@@ -6087,6 +6090,13 @@
     "C-83/11",
     "C-89/17"
    ],
+   "EuLawLean/CivilJustice/ServiceOfDocuments.lean": [
+    "C-222/23",
+    "C-354/15",
+    "C-384/14",
+    "C-389/23",
+    "C-519/13"
+   ],
    "EuLawLean/Competition/Damages.lean": [
     "C-163/21",
     "C-267/20",
@@ -6220,12 +6230,6 @@
     "C-135/15",
     "C-279/24",
     "C-64/12"
-   ],
-   "EuLawLean/CivilJustice/ServiceOfDocuments.lean": [
-    "C-222/23",
-    "C-384/14",
-    "C-389/23",
-    "C-519/13"
    ],
    "EuLawLean/CivilJustice/Succession.lean": [
     "C-218/16",

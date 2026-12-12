@@ -260,7 +260,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**1069 distinct cases** (1047 Court of Justice, 20 General Court, 2 Civil Service Tribunal) are cited in 594 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 73 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**1070 distinct cases** (1048 Court of Justice, 20 General Court, 2 Civil Service Tribunal) are cited in 594 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 73 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
 Cases cited in more than one file (490):
 
@@ -822,6 +822,7 @@ Cases cited in more than one file (490):
 | `Citizenship/CitizensInitiative.lean` | 5 |
 | `Citizenship/EPElections.lean` | 5 |
 | `Citizenship/FamilyMembers.lean` | 5 |
+| `CivilJustice/ServiceOfDocuments.lean` | 5 |
 | `Competition/Damages.lean` | 5 |
 | `Customs/IPEnforcement.lean` | 5 |
 | `Digital/OpenInternetTests.lean` | 5 |
@@ -842,7 +843,6 @@ Cases cited in more than one file (490):
 | `Aviation/AirportChargesTests.lean` | 4 |
 | `Citizenship/PermanentResidence.lean` | 4 |
 | `CivilJustice/RomeI.lean` | 4 |
-| `CivilJustice/ServiceOfDocuments.lean` | 4 |
 | `CivilJustice/Succession.lean` | 4 |
 | `Climate/CarLabelling.lean` | 4 |
 | `Competition/DamagesTests.lean` | 4 |
