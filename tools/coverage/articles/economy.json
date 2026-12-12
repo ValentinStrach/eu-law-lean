@@ -198,6 +198,37 @@
       "9a"
     ]
   },
+  "31998R2532": {
+    "version": "01998R2532-20150204",
+    "articles": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "4b",
+      "4c",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "4a",
+      "4c",
+      "7"
+    ],
+    "partly": [
+      "1a",
+      "3",
+      "4b",
+      "6"
+    ],
+    "note": "Consolidated version 01998R2532-20150204 includes the only amending act, 2015/159. Art. 4a(1)(a) read as the higher of the two caps, as in Banking/SSM. Art. 4c reuses Competition.Antitrust.Fines.Limitation (substantive kind). Proportionality, good faith and reasonableness are Boolean inputs."
+  },
   "31998R2866": {
     "version": "01998R2866-20260101",
     "articles": [
