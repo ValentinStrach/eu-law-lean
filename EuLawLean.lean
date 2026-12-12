@@ -1705,3 +1705,5 @@ import EuLawLean.Banking.LiquidityFlows
 import EuLawLean.Banking.LiquidityFlowsTests
 import EuLawLean.Banking.LiquidityCoverage
 import EuLawLean.Banking.LiquidityCoverageTests
+import EuLawLean.IP.TradeMarkApplications
+import EuLawLean.IP.TradeMarkApplicationsTests
