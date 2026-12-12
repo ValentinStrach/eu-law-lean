@@ -632,9 +632,9 @@ def commissionTARateBp : Nat := 10000
 def emergencyPrefinancingBp : Nat := 9500
 
 /-- Art. 25(5) and Art. 33(3): expenditure before the application is covered if not incurred
-    before 1 January 2021 (same rule as CERV, reused). -/
+    before 1 January 2021. Only the date comparison is shared with CERV. -/
 def emergencyCostEligibleInTime (incurred application : Date) : Bool :=
-  CERV.costEligibleInTime incurred application
+  CERV.costDateFloor incurred application
 
 /-- Art. 25(7): last day in force of an immediately applicable emergency financing decision
     (18 months, Assumption 7). -/

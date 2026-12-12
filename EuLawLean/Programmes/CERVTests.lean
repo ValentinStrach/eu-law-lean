@@ -100,10 +100,22 @@ def esfC : Contribution := ⟨"ESF+", 30000, [3]⟩
 #guard sealOfExcellence ⟨true, true, true⟩
 #guard !sealOfExcellence ⟨true, true, false⟩
 
--- Art. 7(10): costs of 1 March 2021 for an application of 15 June 2021: eligible.
-#guard costEligibleInTime ⟨2021, 3, 1⟩ ⟨2021, 6, 15⟩
--- Costs of December 2020: not eligible.
-#guard !costEligibleInTime ⟨2020, 12, 1⟩ ⟨2021, 6, 15⟩
+-- Art. 7(10) and recital 27: a civil society project began before the June 2021 call.
+-- The need to begin early and the limited continuity finding are separate conditions.
+#guard costEligibleInTime ⟨2021, 1, 1⟩ ⟨2021, 6, 15⟩ (.ongoingAction true true)
+#guard !costEligibleInTime ⟨2020, 12, 31⟩ ⟨2021, 6, 15⟩ (.ongoingAction true true)
+#guard costEligibleInTime ⟨2021, 3, 1⟩ ⟨2021, 6, 15⟩ (.ongoingAction true true)
+#guard !costEligibleInTime ⟨2021, 3, 1⟩ ⟨2021, 6, 15⟩ (.ongoingAction false true)
+#guard !costEligibleInTime ⟨2021, 3, 1⟩ ⟨2021, 6, 15⟩ .completedAction
+-- A February 2026 invoice predates a May application outside the start-up derogation.
+#guard !costEligibleInTime ⟨2026, 2, 1⟩ ⟨2026, 5, 5⟩ (.ongoingAction true false)
+#guard costEligibleInTime ⟨2026, 5, 5⟩ ⟨2026, 5, 5⟩ (.ongoingAction true false)
+#guard costEligibleInTime ⟨2026, 9, 1⟩ ⟨2026, 5, 5⟩ .prospectiveAction
+
+-- Financial Regulation Art. 196(4): the application date and the financial year both matter.
+#guard !costEligibleInTime ⟨2021, 3, 1⟩ ⟨2021, 6, 15⟩ (.operatingGrant ⟨2021, 1, 1⟩)
+#guard !costEligibleInTime ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ (.operatingGrant ⟨2026, 4, 1⟩)
+#guard costEligibleInTime ⟨2026, 4, 1⟩ ⟨2026, 3, 1⟩ (.operatingGrant ⟨2026, 4, 1⟩)
 
 /-! ## Association and eligible entities -/
 
