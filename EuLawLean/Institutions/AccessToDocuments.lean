@@ -3,7 +3,7 @@ import EuLawLean.Time.Reg1182_71
 /-!
 # Regulation (EC) No 1049/2001: public access to European Parliament, Council and Commission documents
 
-Source: OJ L 145, 31.5.2001, p. 43,
+Source: OJ L 145, 31.5.2001, p. 43, <https://eur-lex.europa.eu/eli/reg/2001/1049/oj>,
 <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32001R1049>, text retrieved from
 CELLAR on 10 December 2026. The Regulation has never been amended: the only consolidated version
 known to CELLAR is 02001R1049-20010603 (the original text, applicable from 3 December 2001).
@@ -43,13 +43,25 @@ Art. 6(2) (an extra exception for the protection of the environment itself) is n
   Art. 4(6) (partial access), Art. 4(7) (30 years).
 * Art. 7 and 8: time limits in working days, extension, confirmatory application, silence.
 * Art. 9(1) and (3): sensitive documents.
-* Art. 10(1): free copies under 20 A4 pages.
+* Art. 10(1)-(3): choice of access and existing formats, free access, the ceiling on
+  copying and sending charges, and referral to a document already released by the institution.
+  For Parliament's paper copies of unpublished documents, Art. 21 of the Bureau decision
+  of 28 November 2001 gives a further fee limit (consolidation of 16 July 2024,
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011D0722%2801%29-20240716>).
 * Case law: Bavarian Lager (C-28/08 P, privacy and data protection rules), Turco (C-39/05 P,
   legal advice in the legislative process), IFAW (C-64/05 P, Member State documents), and the
   list of general presumptions of confidentiality.
 
 ## Assumptions
 
+* Art. 10(1): English grants free copies below 20 A4 pages. French includes the twentieth page
+  (OJ L 145, 31.5.2001, p. 46: [EN](https://eur-lex.europa.eu/eli/reg/2001/1049/oj/eng/pdf#page=4),
+  [FR](https://eur-lex.europa.eu/eli/reg/2001/1049/oj/fra/pdf#page=4)).
+  The four corrigenda recorded in CELLAR as of 12 December 2026 concern Italian, Polish, Finnish
+  and Dutch. The default general ceiling follows the English wording. `maximumChargeCentsUnder`
+  exposes both textual readings without assigning a tariff according to the applicant's language.
+  Parliament's implementing decision exempts paper copies of unpublished documents up to and
+  including 20 pages under either reading.
 * Working days: Reg 1182/71 Art. 2(2) (not a Saturday, Sunday or public holiday of the
   institution). The holidays are a parameter: the list of the institution concerned, published
   each year in the OJ C series. "Within 15 working days from registration" is read as the 15th
@@ -672,11 +684,124 @@ theorem whole_procedure_bound (hol : List Date) (r received filed : Date)
     exact addWorkingDays_mono_start hol (by omega) 30
   omega
 
-/-! ## Art. 10(1): costs -/
+/-! ## Art. 10: access following an application -/
 
-/-- Art. 10(1): consultation on the spot, copies of fewer than 20 A4 pages and direct electronic
-    access are free; otherwise at most the real cost may be charged. -/
-def copyFree (pages : Nat) (electronic : Bool) : Bool := electronic || decide (pages < 20)
+/-- Art. 10(1) and (3): an applicant can ask to consult the document or receive a copy of
+    a particular version in a particular format, including electronic and accessible formats. -/
+inductive AccessChoice where
+  | consultOnSite
+  | copy (version format : String)
+  deriving DecidableEq, Repr
+
+/-- Art. 10(1) and (3): given the applicant's choices in order of preference, select the first
+    that can be supplied. A copy must exist in the requested combination of version and format.
+    For a database, include an output obtainable by ordinary use of existing, preprogrammed
+    search tools even if it has never been displayed. Extraction requiring
+    substantial investment or changes to the database or tools is a new document (Typke,
+    C-491/15 P, paras. 33-43, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62015CJ0491>).
+    If no listed choice can be met, other existing formats can be discussed with the applicant. -/
+def preferredAccess? (existingCopies : List (String × String)) (preferences : List AccessChoice) :
+    Option AccessChoice :=
+  preferences.find? fun
+    | .consultOnSite => true
+    | .copy version format => existingCopies.contains (version, format)
+
+/-- Art. 10(1) and (3): an available first-choice version and format takes precedence over
+    every fallback method in the applicant's list. -/
+theorem preferredAccess_firstCopy (existing : List (String × String)) (version format : String)
+    (rest : List AccessChoice) (h : (version, format) ∈ existing) :
+    preferredAccess? existing (.copy version format :: rest) = some (.copy version format) := by
+  simp [preferredAccess?, h]
+
+/-- Art. 10(1): routes subject to the charging rules. For a supplied copy, `some n` means
+    a copy of `n` A4 pages. Use `none` for other media such as a recording on tape. -/
+inductive AccessDelivery where
+  | onSite
+  | directElectronic
+  | throughRegister
+  | suppliedCopy (a4Pages : Option Nat)
+  deriving DecidableEq, Repr
+
+/-- The two readings of the free-copy threshold in Art. 10(1). -/
+inductive A4ThresholdReading where
+  /-- English: fewer than twenty A4 pages. -/
+  | underTwenty
+  /-- French: the number of copies does not exceed twenty A4 pages. -/
+  | upToTwenty
+  deriving DecidableEq, Repr
+
+/-- Art. 10(1): deliveries that must be free under the specified textual reading. -/
+def AccessDelivery.mustBeFreeUnder (delivery : AccessDelivery) (reading : A4ThresholdReading) : Bool :=
+  match delivery with
+  | .onSite | .directElectronic | .throughRegister => true
+  | .suppliedCopy (some pages) => match reading with
+    | .underTwenty => decide (pages < 20)
+    | .upToTwenty => decide (pages ≤ 20)
+  | .suppliedCopy none => false
+
+/-- Art. 10(1): the free deliveries under the English wording. -/
+def AccessDelivery.mustBeFree (delivery : AccessDelivery) : Bool := delivery.mustBeFreeUnder .underTwenty
+
+/-- Art. 10(1): the two textual readings disagree only for an A4 copy of exactly 20 pages. -/
+theorem free_readings_differ_iff (delivery : AccessDelivery) :
+    delivery.mustBeFreeUnder .underTwenty ≠ delivery.mustBeFreeUnder .upToTwenty ↔
+      delivery = .suppliedCopy (some 20) := by
+  cases delivery with
+  | onSite | directElectronic | throughRegister => simp [AccessDelivery.mustBeFreeUnder]
+  | suppliedCopy pages =>
+    cases pages with
+    | none => simp [AccessDelivery.mustBeFreeUnder]
+    | some n =>
+      by_cases h : n < 20 <;> by_cases k : n ≤ 20 <;>
+        simp [AccessDelivery.mustBeFreeUnder, h, k] <;> omega
+
+/-- Art. 10(1): free access for the choice between direct electronic access and an A4 copy. -/
+def copyFree (pages : Nat) (electronic : Bool) : Bool :=
+  if electronic then AccessDelivery.directElectronic.mustBeFree
+  else (AccessDelivery.suppliedCopy (some pages)).mustBeFree
+
+/-- Art. 10(1): the general ceiling under the specified reading, given actual production
+    and sending costs. An institution's implementing rules can further limit the charge. -/
+def maximumChargeCentsUnder (reading : A4ThresholdReading) (delivery : AccessDelivery)
+    (productionCents sendingCents : Nat) : Nat :=
+  if delivery.mustBeFreeUnder reading then 0 else productionCents + sendingCents
+
+/-- Art. 10(1): the Regulation's outer ceiling in cents under the English wording. -/
+def maximumChargeCents (delivery : AccessDelivery) (productionCents sendingCents : Nat) : Nat :=
+  maximumChargeCentsUnder .underTwenty delivery productionCents sendingCents
+
+/-- Art. 10(1): even for a chargeable delivery the institution can never recover more than
+    its actual production and sending costs combined. -/
+theorem maximumCharge_le_actualCosts (delivery : AccessDelivery) (production sending : Nat) :
+    maximumChargeCents delivery production sending ≤ production + sending := by
+  unfold maximumChargeCents maximumChargeCentsUnder
+  split <;> omega
+
+/-- Art. 10(1), Art. 18(1) and Parliament Bureau decision Art. 21(1)-(2): ceiling in
+    cents for paper A4 copies of unpublished European Parliament documents. The requested
+    documents must exceed 20 pages in total before a fee of 10 cents per page plus delivery
+    costs can be charged. The general actual-cost ceiling also applies (decision Art. 22).
+    Other media require a case-by-case assessment; published documents have their own pricing. -/
+def parliamentUnpublishedPaperCeilingCents (pages productionCents deliveryCents : Nat) : Nat :=
+  if pages ≤ 20 then 0
+  else min (10 * pages + deliveryCents)
+    (maximumChargeCents (.suppliedCopy (some pages)) productionCents deliveryCents)
+
+/-- Art. 10(1) and Parliament Bureau decision Arts. 21-22: the paper-copy fee can never
+    exceed the general ceiling even where actual costs are below the standard tariff. -/
+theorem parliamentPaperCeiling_le_general (pages production delivery : Nat) :
+    parliamentUnpublishedPaperCeilingCents pages production delivery ≤
+      maximumChargeCents (.suppliedCopy (some pages)) production delivery := by
+  unfold parliamentUnpublishedPaperCeilingCents
+  split
+  · exact Nat.zero_le _
+  · exact Nat.min_le_right _ _
+
+/-- Art. 10(2): the institution may direct the applicant to the document only where it
+    has itself already released it and the applicant can easily obtain it. A third party's
+    unauthorised publication alone is insufficient (Leino-Sandberg, C-761/18 P, paras. 44-46). -/
+def mayReferToReleasedDocument (releasedByInstitution easilyAccessibleToApplicant : Bool) : Bool :=
+  releasedByInstitution && easilyAccessibleToApplicant
 
 /-! ## Holidays (illustrative) -/
 

@@ -1,0 +1,35 @@
+{
+  "32018R0643": {
+    "version": "32018R0643",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "4",
+      "5",
+      "9",
+      "13"
+    ],
+    "partly": [
+      "3",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "note": "National figures by activity, detailed versus aggregate reporting, classification codes and annex schedules. Selected definitions, transmission deadlines, quality duties, delegation periods and the date of redirection of old references. No table layouts, dissemination, implementing procedures or detailed correlation table."
+  }
+}
