@@ -57,8 +57,12 @@ Periods are counted in whole months from delivery. Assumptions:
   national extensions beyond 12 months are the parameter `repairExtension`.
 * A second-hand shortening (Art. 10(6)) only applies when agreed and when the Member State has
   used the option; an agreed period longer than the national one has no shortening effect.
-* For a lack of conformity of the digital elements under continuous supply (Art. 10(2)), the
-  national period is applied to the two-year leg (Art. 10(3)).
+* For continuous digital supply, the applicable fixed period takes account of the contract
+  duration, national period, any agreed second-hand reduction and qualifying repair. A
+  second-hand agreement supplied for a digital defect is assumed to cover that component.
+* Art. 24(2) limits the liability and proof tests to contracts concluded from 1 January 2022.
+  The assessment assumes a consumer sale, the applicable expected lifespan and coherent
+  findings about the same defect. Separate national procedural limitation rules are not modelled.
 -/
 
 namespace EuLaw.Consumer.Dir2019_771
@@ -323,30 +327,57 @@ def extension (r : NationalRules) (c : Contract) : Nat :=
 def liabilityMonths (r : NationalRules) (c : Contract) : Option Nat :=
   (baseLiability r c).map (· + extension r c)
 
-/-- Art. 10(2): for the digital content or service supplied continuously, the seller is also
-    liable for lack of conformity occurring within the longer of the period for the goods and
-    the supply period. -/
+/-- Art. 10(2), (2a), (3), (6): for continuous digital supply, take the longer of the
+    ordinary national period and the promised supply period. A valid second-hand agreement
+    can shorten this period; a qualifying repair extends the resulting fixed period. -/
 def digitalLiabilityMonths (r : NationalRules) (c : Contract) : Option Nat :=
   match c.digital with
-  | .continuous d => (liabilityMonths r c).map (max d)
+  | .continuous d => liabilityMonths { r with liability := r.liability.map (max d) } c
   | _ => liabilityMonths r c
 
-/-- Art. 10: the seller is liable for a lack of conformity that becomes apparent on `apparentOn`
-    (existing at delivery for the goods). -/
-def sellerLiable (r : NationalRules) (c : Contract) (apparentOn : Date) : Bool :=
-  match liabilityMonths r c with
-  | some m => decide (apparentOn ≤ c.deliveredOn.addMonths m)
-  | none => true
+/-- Art. 10(1), (2): the component affected and the facts established about this defect.
+    The ordinary goods assessment assumes a defect existing at delivery unless specified.
+    For continuous digital supply, an independently established occurrence may qualify even
+    when the consumer discovers the defect later. -/
+structure DefectFacts where
+  digitalDefect : Bool := false
+  existedAtDelivery : Bool := true
+  occurredOn : Option Date := none
+  deriving Repr
 
-/-- Art. 11(1), (2): a lack of conformity apparent on `apparentOn` is presumed to have existed
-    at delivery. Art. 11(3): for continuously supplied digital elements, the seller bears the
-    burden for the whole period of Art. 10(2). -/
+/-- Art. 24(2): this Directive applies to sales contracts concluded from 1 January 2022. -/
+def salesApplicationDate : Date := ⟨2022, 1, 1⟩
+
+/-- Arts. 10, 11 and 24(2): the inclusive window from delivery for an in-scope contract,
+    with no upper time limit where the
+    national rules use the expected lifespan instead of a fixed period. -/
+private def withinMonthsOfDelivery (c : Contract) (months : Option Nat) (d : Date) : Bool :=
+  decide (salesApplicationDate ≤ c.concludedOn ∧ c.deliveredOn ≤ d) &&
+    months.all (fun m => decide (d ≤ c.deliveredOn.addMonths m))
+
+/-- Art. 10(1), (2): liability for an established lack of conformity. For a continuously
+    supplied digital element, either occurrence or manifestation in its own liability period
+    suffices. For the physical good or a single digital supply, the defect must exist at
+    delivery and become apparent within the goods period. National procedural time bars under
+    Art. 10(4) and (5), and the independent update obligation under Art. 7(3), are separate.
+    The duration of a liability period does not itself promise supply after the contract ends. -/
+def sellerLiable (r : NationalRules) (c : Contract) (apparentOn : Date)
+    (defect : DefectFacts := {}) : Bool :=
+  match c.digital, defect.digitalDefect with
+  | .continuous _, true =>
+      let within := withinMonthsOfDelivery c (digitalLiabilityMonths r c)
+      within apparentOn || defect.occurredOn.any (fun d => decide (d ≤ apparentOn) && within d)
+  | _, _ => defect.existedAtDelivery && withinMonthsOfDelivery c (liabilityMonths r c) apparentOn
+
+/-- Art. 11(1), (2): the period during which a lack of conformity is presumed to have
+    existed at delivery, assuming the presumption is compatible and unrebutted. Art. 11(3):
+    for continuous digital supply, this instead assigns the burden of showing conformity
+    during the period under Art. 10(2). Only manifestation triggers this allocation. -/
 def presumedAtDelivery (r : NationalRules) (c : Contract) (apparentOn : Date)
     (digitalDefect : Bool := false) : Bool :=
   match c.digital, digitalDefect with
-  | .continuous d, true =>
-      decide (apparentOn ≤ c.deliveredOn.addMonths (max 24 d))
-  | _, _ => decide (apparentOn ≤ c.deliveredOn.addMonths r.presumption)
+  | .continuous d, true => withinMonthsOfDelivery c (some (max 24 d)) apparentOn
+  | _, _ => withinMonthsOfDelivery c (some r.presumption) apparentOn
 
 /-- Art. 12: a notification sent on `notifiedOn` for a lack detected on `detectedOn` keeps the
     consumer's rights. -/
@@ -468,12 +499,16 @@ theorem repair_never_shortens (r : NationalRules) (c : Contract) {m m' : Nat}
     have : extension r { c with repaired := false } = 0 := by simp [extension]
     omega
 
-/-- Art. 10(2): with continuous supply, liability for the digital elements covers at least the
-    supply period and at least the period for the goods. -/
-theorem digital_covers_supply (r : NationalRules) (c : Contract) (d : Nat)
-    (hd : c.digital = .continuous d) {m : Nat} (hm : liabilityMonths r c = some m) :
-    digitalLiabilityMonths r c = some (max d m) := by
-  simp [digitalLiabilityMonths, hd, hm]
+/-- Art. 10(2), (2a), (3), (6): in the absence of an agreed second-hand reduction, a
+    qualifying repair extends the longer of the promised digital supply and national period. -/
+theorem digital_covers_supply (r : NationalRules) (c : Contract) (d n : Nat)
+    (hd : c.digital = .continuous d) (hn : r.liability = some n)
+    (hs : secondHandAgreed r c = none) :
+    digitalLiabilityMonths r c = some (max d n + extension r c) := by
+  simp only [digitalLiabilityMonths, hd, liabilityMonths, baseLiability, hn, Option.map_some]
+  change some ((match secondHandAgreed r c with
+    | some s => min (max d n) s | none => max d n) + extension r c) = _
+  rw [hs]
 
 /-- Art. 11: under lawful rules the presumption lasts one or two years. -/
 theorem presumption_one_or_two_years (r : NationalRules) (b : Bool) (hl : r.lawful b = true) :
@@ -490,11 +525,13 @@ theorem notify_same_day (r : NationalRules) (d : Date)
   · exact decide_eq_true (Date.toDays_le_addMonths hd _)
   · rfl
 
-/-- Without fixed time limit (lifespan regimes), the seller is liable whenever the lack becomes
-    apparent; the question is then whether it existed at delivery. -/
+/-- Art. 10(1), (3): in a lifespan regime, an established defect of the goods existing at
+    delivery may become apparent on any day from delivery, subject to the expected lifespan. -/
 theorem lifespan_always_liable (r : NationalRules) (c : Contract) (hr : r.liability = none)
-    (d : Date) : sellerLiable r c d = true := by
-  simp [sellerLiable, liabilityMonths, baseLiability, hr]
+    (d : Date) (hd : c.deliveredOn ≤ d) (hc : salesApplicationDate ≤ c.concludedOn) :
+    sellerLiable r c d = true := by
+  cases h : c.digital <;> simp [sellerLiable, h, withinMonthsOfDelivery, liabilityMonths,
+    baseLiability, hr, hd, hc]
 
 /-! ## Remedies (Art. 13) -/
 

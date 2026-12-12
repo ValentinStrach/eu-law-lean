@@ -110,6 +110,43 @@ def tv : Contract := { phone with digital := .continuous 48 }
 #guard digitalLiabilityMonths ireland tv == some 72
 #guard digitalLiabilityMonths germany { tv with digital := .continuous 12 } == some 24
 
+-- Art. 10(1), (2) and Art. 11(3): a meter sold with three years of continuous recording.
+-- A newly introduced recording error in month 30 is covered. Its plastic casing has the
+-- ordinary two-year period, even if a defect in the casing existed at delivery.
+private def meter : Contract :=
+  { concludedOn := ⟨2023, 1, 1⟩, deliveredOn := ⟨2023, 1, 1⟩, digital := .continuous 36 }
+private def recordingFault : DefectFacts := { digitalDefect := true, existedAtDelivery := false }
+#guard sellerLiable directiveMinimum meter ⟨2025, 7, 1⟩ recordingFault
+#guard !sellerLiable directiveMinimum meter ⟨2025, 7, 1⟩
+#guard !sellerLiable directiveMinimum meter ⟨2023, 3, 1⟩ { existedAtDelivery := false }
+#guard sellerLiable directiveMinimum meter ⟨2026, 1, 1⟩ recordingFault
+#guard !sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩ recordingFault
+-- The consumer discovers the corruption after the contract period. The log establishes its
+-- occurrence during the supply period. The late discovery does not shift the burden of proof.
+#guard sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩
+  { recordingFault with occurredOn := some ⟨2025, 12, 31⟩ }
+#guard !presumedAtDelivery directiveMinimum meter ⟨2026, 1, 2⟩ true
+#guard !sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩
+  { recordingFault with occurredOn := some ⟨2022, 12, 31⟩ }
+#guard !sellerLiable directiveMinimum meter ⟨2022, 12, 31⟩
+  { recordingFault with occurredOn := some ⟨2023, 1, 5⟩ }
+#guard !presumedAtDelivery directiveMinimum meter ⟨2022, 12, 31⟩ true
+#guard !sellerLiable directiveMinimum { meter with digital := .singleSupply } ⟨2023, 3, 1⟩
+  recordingFault
+-- Art. 24(2): unlike Directive 2019/770 on digital services, the sale has to be concluded
+-- on or after the cutoff, even if delivery and continuous digital supply take place later.
+#guard !sellerLiable directiveMinimum { meter with concludedOn := ⟨2021, 12, 31⟩ }
+  ⟨2025, 7, 1⟩ recordingFault
+#guard !presumedAtDelivery directiveMinimum { meter with concludedOn := ⟨2021, 12, 31⟩ }
+  ⟨2025, 7, 1⟩ true
+#guard sellerLiable directiveMinimum { meter with concludedOn := ⟨2022, 1, 1⟩ }
+  ⟨2025, 7, 1⟩ recordingFault
+-- Art. 10(2a), (6): a qualifying repair after the reform extends a four-year service to
+-- five years. A second-hand agreement covering the digital element can shorten its period.
+#guard digitalLiabilityMonths directiveMinimum { tv with repaired := true } == some 60
+#guard digitalLiabilityMonths germany { tv with secondHand := true, agreedSecondHand := some 12 }
+  == some 12
+
 /-! ## Burden of proof and notification -/
 
 #guard presumedAtDelivery germany phone ⟨2027, 9, 3⟩

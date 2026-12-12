@@ -2864,17 +2864,18 @@
       "5",
       "6",
       "8",
-      "10",
-      "11",
       "12",
       "13"
     ],
-    "note": "Art. 7 includes public statements and the seller defences, plus acceptance of particular deviations. Compliance with the applicable duration of the update duty in Art. 7(3) is a case input.",
+    "note": "Art. 7 includes public statements and the seller defences, plus acceptance of particular deviations. Compliance with the applicable duration of the update duty in Art. 7(3) is a case input. Art. 10 distinguishes occurrence and manifestation for continuous digital supply; separate national limitation periods are not computed. Art. 11 models the timing of the burden, assuming the ordinary presumption is compatible and unrebutted. Art. 24(2) gates the liability and proof tests by contract date.",
     "partly": [
       "7",
+      "10",
+      "11",
       "14",
       "15",
-      "16"
+      "16",
+      "24"
     ],
     "version": "02019L0771-20260731"
   },
