@@ -1653,3 +1653,5 @@ import EuLawLean.Competition.TerminalEquipment
 import EuLawLean.Competition.TerminalEquipmentTests
 import EuLawLean.Competition.MotorVehicleAgreements
 import EuLawLean.Competition.MotorVehicleAgreementsTests
+import EuLawLean.Competition.CommunicationsMarkets
+import EuLawLean.Competition.CommunicationsMarketsTests
