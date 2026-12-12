@@ -110,6 +110,43 @@ def tv : Contract := { phone with digital := .continuous 48 }
 #guard digitalLiabilityMonths ireland tv == some 72
 #guard digitalLiabilityMonths germany { tv with digital := .continuous 12 } == some 24
 
+-- Art. 10(1), (2) and Art. 11(3): a meter sold with three years of continuous recording.
+-- A newly introduced recording error in month 30 is covered. Its plastic casing has the
+-- ordinary two-year period, even if a defect in the casing existed at delivery.
+private def meter : Contract :=
+  { concludedOn := ⟨2023, 1, 1⟩, deliveredOn := ⟨2023, 1, 1⟩, digital := .continuous 36 }
+private def recordingFault : DefectFacts := { digitalDefect := true, existedAtDelivery := false }
+#guard sellerLiable directiveMinimum meter ⟨2025, 7, 1⟩ recordingFault
+#guard !sellerLiable directiveMinimum meter ⟨2025, 7, 1⟩
+#guard !sellerLiable directiveMinimum meter ⟨2023, 3, 1⟩ { existedAtDelivery := false }
+#guard sellerLiable directiveMinimum meter ⟨2026, 1, 1⟩ recordingFault
+#guard !sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩ recordingFault
+-- The consumer discovers the corruption after the contract period. The log establishes its
+-- occurrence during the supply period. The late discovery does not shift the burden of proof.
+#guard sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩
+  { recordingFault with occurredOn := some ⟨2025, 12, 31⟩ }
+#guard !presumedAtDelivery directiveMinimum meter ⟨2026, 1, 2⟩ true
+#guard !sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩
+  { recordingFault with occurredOn := some ⟨2022, 12, 31⟩ }
+#guard !sellerLiable directiveMinimum meter ⟨2022, 12, 31⟩
+  { recordingFault with occurredOn := some ⟨2023, 1, 5⟩ }
+#guard !presumedAtDelivery directiveMinimum meter ⟨2022, 12, 31⟩ true
+#guard !sellerLiable directiveMinimum { meter with digital := .singleSupply } ⟨2023, 3, 1⟩
+  recordingFault
+-- Art. 24(2): unlike Directive 2019/770 on digital services, the sale has to be concluded
+-- on or after the cutoff, even if delivery and continuous digital supply take place later.
+#guard !sellerLiable directiveMinimum { meter with concludedOn := ⟨2021, 12, 31⟩ }
+  ⟨2025, 7, 1⟩ recordingFault
+#guard !presumedAtDelivery directiveMinimum { meter with concludedOn := ⟨2021, 12, 31⟩ }
+  ⟨2025, 7, 1⟩ true
+#guard sellerLiable directiveMinimum { meter with concludedOn := ⟨2022, 1, 1⟩ }
+  ⟨2025, 7, 1⟩ recordingFault
+-- Art. 10(2a), (6): a qualifying repair after the reform extends a four-year service to
+-- five years. A second-hand agreement covering the digital element can shorten its period.
+#guard digitalLiabilityMonths directiveMinimum { tv with repaired := true } == some 60
+#guard digitalLiabilityMonths germany { tv with secondHand := true, agreedSecondHand := some 12 }
+  == some 12
+
 /-! ## Burden of proof and notification -/
 
 #guard presumedAtDelivery germany phone ⟨2027, 9, 3⟩
@@ -146,10 +183,58 @@ def tv : Contract := { phone with digital := .continuous 48 }
 #guard mustInformOfChoice phone
 #guard !mustInformOfChoice oldPhone
 
--- Conformity: an accepted deviation (Art. 7(5)) cures an objective defect, not a contractual one.
-#guard ({ normalQualities := false, deviationAccepted := true } : ConformityFacts).conforms
-#guard !({ contractFeatures := false, deviationAccepted := true } : ConformityFacts).conforms
+/-- Art. 7(1)(d), (5): at the sale of a display dishwasher, the consumer was specifically
+    informed of a scratch and expressly and separately accepted that scratch. -/
+private def scratchedPanel : ObjectiveDeviation := ⟨"scratched front panel", true, true⟩
+
+#guard ({ deviations := [scratchedPanel] } : ConformityFacts).conforms
+-- Art. 7(1)(c), (5): the installation instructions reasonably expected with this appliance
+-- are also missing. Accepting the scratch leaves this separate defect outstanding.
+#guard !({ deviations := [scratchedPanel], expectedAccessories := false } : ConformityFacts).conforms
+-- Art. 7(1)(d), (5): a second cosmetic defect in the same category was disclosed but the
+-- buyer did not expressly and separately accept it.
+#guard !({ deviations := [scratchedPanel, ⟨"chipped door finish", true, false⟩] } :
+  ConformityFacts).conforms
+-- Art. 7(5): assent without specific information about the particular deviation is insufficient.
+#guard !({ deviations := [{ scratchedPanel with specificallyInformed := false }] } :
+  ConformityFacts).conforms
+#guard !({ contractFeatures := false, deviations := [scratchedPanel] } : ConformityFacts).conforms
 #guard !({ incorrectInstallation := true } : ConformityFacts).conforms
+
+-- Art. 7(1)(d),(2): a laptop lasts the normal ten hours. Its producer advertised
+-- fifteen hours in the relevant use conditions, a performance the buyer could reasonably
+-- expect on those facts. The seller made no separate contractual promise.
+private def batteryLife : ObjectiveDeviation := ⟨"ten hours instead of the advertised fifteen", false, false⟩
+private def producerAd : PublicStatement := {}
+private def laptopWith (statements : List PublicStatement) : ConformityFacts :=
+  { statementShortfalls := [⟨batteryLife, statements⟩] }
+
+#guard !(laptopWith [producerAd]).conforms
+#guard (laptopWith []).conforms
+-- An unrelated reviewer's own estimate creates no seller obligation through Art. 7(1)(d).
+#guard (laptopWith [{ fromSellerOrEarlierLinkOrOnTheirBehalf := false }]).conforms
+-- Art. 7(2)(a): the seller proves both actual and reasonable ignorance of the producer's ad.
+#guard (laptopWith [{ sellerShowsUnaware := true, sellerShowsCouldNotReasonablyKnow := true }]).conforms
+#guard !(laptopWith [{ sellerShowsUnaware := true }]).conforms
+-- Art. 7(2)(b): the campaign was corrected comparably before the sale. A correction made
+-- only after the sale, or in a non-comparable way, does not discharge the seller.
+private def correctedAd : PublicStatement :=
+  { sellerShowsCorrectionByConclusion := true, sellerShowsSameOrComparableManner := true }
+#guard (laptopWith [correctedAd]).conforms
+#guard !(laptopWith [{ correctedAd with sellerShowsCorrectionByConclusion := false }]).conforms
+#guard !(laptopWith [{ correctedAd with sellerShowsSameOrComparableManner := false }]).conforms
+-- A still-current, independent fifteen-hour advertisement continues to support the expectation.
+#guard !(laptopWith [correctedAd, producerAd]).conforms
+-- Art. 7(2)(c): the seller establishes the purchase decision could not have been influenced.
+#guard (laptopWith [{ sellerShowsPurchaseCouldNotBeInfluenced := true }]).conforms
+-- Art. 7(5): specific acceptance of the battery shortfall can excuse it. Accepting a
+-- scratch does not excuse the battery, and a corrected ad cannot cure a separate update defect.
+private def acceptedBatteryLife : ObjectiveDeviation :=
+  { batteryLife with specificallyInformed := true, expresslyAndSeparatelyAccepted := true }
+#guard ({ statementShortfalls := [⟨acceptedBatteryLife, [producerAd]⟩] } : ConformityFacts).conforms
+#guard !{ (laptopWith [producerAd]) with deviations := [scratchedPanel] }.conforms
+#guard !{ (laptopWith [correctedAd]) with necessaryUpdates := false }.conforms
+#guard !{ (laptopWith [correctedAd]) with normalQualities := false }.conforms
 
 /-! ## Digital Content Directive (EU) 2019/770 -/
 
@@ -179,12 +264,82 @@ def cloud : Dir2019_770.Contract := { suppliedOn := ⟨2026, 9, 1⟩, supply := 
 #guard burdenOnTrader cloud ⟨2029, 8, 1⟩ false
 #guard updateMonths cloud == 36
 
+-- A consumer's cloud backup ran from 1 January through 31 December 2025. On opening
+-- the export on 10 January, the consumer discovers a corrupted file. The logs show the
+-- corruption occurred on 20 December. Art. 11(3) covers the defect; Art. 12(3) does
+-- not place the burden on the trader for a defect first apparent after the term.
+private def backup : Dir2019_770.Contract :=
+  { suppliedOn := ⟨2025, 1, 1⟩, supply := .continuous 12,
+    agreedContinuousTerm := some ⟨⟨2025, 1, 1⟩, ⟨2025, 12, 31⟩⟩ }
+private def discovery : Date := ⟨2026, 1, 10⟩
+#guard traderLiable {} backup discovery (some ⟨2025, 12, 20⟩)
+#guard !burdenOnTrader backup discovery false
+#guard !traderLiable {} backup discovery
+#guard !traderLiable {} backup discovery (some ⟨2026, 1, 1⟩)
+#guard !traderLiable {} backup discovery (some ⟨2024, 12, 31⟩)
+-- Manifestation is independently sufficient inside the term, including its last day.
+#guard traderLiable {} backup ⟨2025, 12, 31⟩
+#guard burdenOnTrader backup ⟨2025, 12, 31⟩ false
+#guard !traderLiable {} backup ⟨2026, 1, 1⟩
+#guard !burdenOnTrader backup ⟨2024, 12, 31⟩ false
+#guard !traderLiable {} backup ⟨2024, 12, 31⟩ (some ⟨2025, 1, 1⟩)
+-- Art. 24(2): only the continuing supply from 1 January 2022 is covered. The same
+-- date does not bring a single download already supplied in 2021 under the Directive.
+private def earlierBackup : Dir2019_770.Contract :=
+  { suppliedOn := ⟨2021, 12, 1⟩, supply := .continuous 2 }
+#guard !traderLiable {} earlierBackup ⟨2022, 2, 10⟩ (some ⟨2021, 12, 31⟩)
+#guard traderLiable {} earlierBackup ⟨2022, 2, 10⟩ (some ⟨2022, 1, 1⟩)
+#guard !burdenOnTrader earlierBackup ⟨2021, 12, 31⟩ false
+#guard burdenOnTrader earlierBackup ⟨2022, 1, 1⟩ false
+#guard !traderLiable {} { ebook with suppliedOn := ⟨2021, 12, 31⟩ } ⟨2022, 1, 1⟩
+#guard !burdenOnTrader { ebook with suppliedOn := ⟨2021, 12, 31⟩ } ⟨2022, 1, 1⟩ false
+-- No liability for manifestation before an individual supply. A known earlier occurrence
+-- cannot extend the two-year national manifestation period for a series of individual supplies.
+#guard !traderLiable {} ebook ⟨2026, 8, 31⟩
+#guard !traderLiable { liability := some 24 } { ebook with supply := .series } ⟨2028, 9, 2⟩
+  (some ebook.suppliedOn)
+
 -- Remedies: a free social network (data only) can be left even for a minor lack.
 #guard termination { cloud with pricePaid := false } { notCured := true, minor := true }
 #guard !termination cloud { notCured := true, minor := true }
 #guard priceReduction cloud { notCured := true, minor := true }
 #guard !priceReduction { cloud with pricePaid := false } { notCured := true }
 #guard !termination cloud {}
+
+-- A collaboratively made non-personal game map can also be played outside the service.
+private def sharedMap : ConsumerContent := { jointlyGenerated := true, othersCanStillUse := true }
+
+-- Art. 16(3)(d) and (4): other players may keep using the map. Its creator can request a copy.
+#guard !sharedMap.traderMustRefrain && sharedMap.mustMakeAvailable true
+#guard !sharedMap.mustMakeAvailable false
+#guard { sharedMap with othersCanStillUse := false }.traderMustRefrain
+#guard { sharedMap with jointlyGenerated := false }.traderMustRefrain
+
+-- Art. 16(3)(a) to (c): an exception shared by the two rules also excludes retrieval of a joint work.
+#guard !{ sharedMap with noOutsideUtility := true }.mustMakeAvailable true
+#guard !({ solelyUsageActivity := true } : ConsumerContent).traderMustRefrain
+#guard !({ aggregation := .inseparable } : ConsumerContent).mustMakeAvailable true
+#guard !({ aggregation := .disproportionateEffort } : ConsumerContent).mustMakeAvailable true
+#guard ({ aggregation := .separable } : ConsumerContent).mustMakeAvailable true
+
+-- A consumer-created, non-personal level file can also be used offline. An applicable
+-- court order forbids the trader to disclose this specific file to the consumer. It
+-- remains eligible under Art. 16(4), and the duty to refrain from using it still applies.
+private def levelFile : ConsumerContent := {}
+#guard levelFile.retrievable && levelFile.traderMustRefrain
+#guard !levelFile.mustMakeAvailable true (lawAllowsWithholding := true)
+-- A mere copyright assertion without an applicable right to withhold the file leaves the
+-- duty to make it available intact (recital 71).
+#guard levelFile.mustMakeAvailable true (lawAllowsWithholding := false)
+
+-- Art. 16(4): a timely and unhindered download in a common machine-readable format.
+private def mapDownload : Retrieval := ⟨0, true, true, true, true⟩
+#guard mapDownload.complies
+#guard !{ mapDownload with chargeCents := 1 }.complies
+#guard !{ mapDownload with withoutTraderHindrance := false }.complies
+#guard !{ mapDownload with withinReasonableTime := false }.complies
+#guard !{ mapDownload with commonlyUsedFormat := false }.complies
+#guard !{ mapDownload with machineReadableFormat := false }.complies
 
 end DCD
 
