@@ -1567,3 +1567,5 @@ import EuLawLean.CivilJustice.ProtectionMeasures
 import EuLawLean.CivilJustice.ProtectionMeasuresTests
 import EuLawLean.Statistics.RailTransport
 import EuLawLean.Statistics.RailTransportTests
+import EuLawLean.Statistics.InlandWaterways
+import EuLawLean.Statistics.InlandWaterwaysTests
