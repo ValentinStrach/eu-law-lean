@@ -1623,3 +1623,5 @@ import EuLawLean.CivilJustice.AccountPreservationForms
 import EuLawLean.CivilJustice.AccountPreservationFormsTests
 import EuLawLean.Programmes.Justice
 import EuLawLean.Programmes.JusticeTests
+import EuLawLean.Finance.StatementOfFees
+import EuLawLean.Finance.StatementOfFeesTests
