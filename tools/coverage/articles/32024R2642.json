@@ -1,0 +1,48 @@
+{
+  "32024R2642": {
+    "articles": [
+      "1",
+      "1a",
+      "1b",
+      "1c",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "1a",
+      "1b",
+      "1c",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "11",
+      "19"
+    ],
+    "note": "sectoral measures, freeze derogations and exemption, no claims and scope; freeze via ownership only, listed-person reporting (Art. 9(2), (3)), review (Art. 13(4)); listing criteria, circumvention, liability not modelled",
+    "partly": [
+      "2",
+      "9",
+      "13"
+    ],
+    "version": "02024R2642-20261116"
+  }
+}

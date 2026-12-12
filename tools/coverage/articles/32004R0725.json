@@ -1,0 +1,42 @@
+{
+  "32004R0725": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "6",
+      "11",
+      "13",
+      "15"
+    ],
+    "note": "consolidated version 02004R0725-20090420 (Decision 2009/83 and Regulation 219/2009); Annexes modelled only for SOLAS XI-2/4.3, 6.1, 9.2, 9.3.3, Part A 7.5 and 19, Part B 13.6, 13.7, 18.5, 18.6; qualitative duties (Arts. 3(8), 4, 9(1), 9(3), 14) as Boolean inputs or not modelled",
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12",
+      "14"
+    ],
+    "version": "02004R0725-20090420"
+  }
+}

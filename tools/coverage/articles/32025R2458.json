@@ -1,0 +1,45 @@
+{
+  "32025R2458": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "4",
+      "6",
+      "20",
+      "21"
+    ],
+    "note": "English OJ text. Corrigendum 32025R2458R(01) concerns Italian only. Annex schedule includes voluntary components. Art. 19 covers the handover and the country lists.",
+    "partly": [
+      "2",
+      "3",
+      "5",
+      "7",
+      "10",
+      "11",
+      "18",
+      "19"
+    ],
+    "version": "32025R2458"
+  }
+}

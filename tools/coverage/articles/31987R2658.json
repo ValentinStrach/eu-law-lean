@@ -1,0 +1,28 @@
+{
+  "31987R2658": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "3",
+      "12"
+    ],
+    "note": "Annex I (GIR, duties) is modelled in Customs/GIR, Duty, CN2027 but annexes are not articles.",
+    "partly": [
+      "1"
+    ],
+    "version": "01987R2658-20260101"
+  }
+}

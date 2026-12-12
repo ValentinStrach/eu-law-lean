@@ -1,0 +1,35 @@
+{
+  "31998L0049": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "note": "Art. 4 modelled as equal treatment of movers and comparable stayers; Art. 7 adequacy and Art. 9 procedure are Boolean inputs; Art. 12 addressees modelled",
+    "partly": [],
+    "version": "31998L0049"
+  }
+}

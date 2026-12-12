@@ -1,0 +1,40 @@
+{
+  "32014R0511": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "2",
+      "4",
+      "5",
+      "11",
+      "17"
+    ],
+    "note": "Original text, no amending act recorded. Date of entry into force of the Nagoya Protocol for the Union (12 October 2014) taken from the task, not from the Commission notice. Qualitative duties of Arts. 7 to 9 are Boolean inputs.",
+    "partly": [
+      "3",
+      "7",
+      "8",
+      "9",
+      "10",
+      "16"
+    ],
+    "version": "32014R0511"
+  }
+}

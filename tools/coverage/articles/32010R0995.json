@@ -1,0 +1,49 @@
+{
+  "32010R0995": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "15",
+      "17",
+      "21"
+    ],
+    "note": "FLEGT and CITES conditions, the Art. 6(1)(a) information items, mitigation adequacy and the Art. 8(2) requirements are Boolean inputs. C-370/23 and C-117/24 are modelled. Repeal from 30 December 2026 and transition to 31 December 2029 per Art. 37 of Regulation (EU) 2023/1115 (consolidated 02023R1115-20260918); the two regimes overlap on 31 December 2029 as read. Only amending act 2019/1010 is included.",
+    "partly": [
+      "3",
+      "6",
+      "7",
+      "8",
+      "10",
+      "11",
+      "18",
+      "19",
+      "20"
+    ],
+    "version": "02010R0995-20200101"
+  }
+}

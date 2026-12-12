@@ -1,0 +1,40 @@
+{
+  "32002L0014": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "5",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "note": "Arts. 1, 7 and 8 and the Art. 6(2) serious-harm test are Boolean inputs; Art. 3(3) deleted by Directive 2015/1794 is modelled as history.",
+    "partly": [
+      "1",
+      "4",
+      "6",
+      "7",
+      "8"
+    ],
+    "version": "02002L0014-20151009"
+  }
+}

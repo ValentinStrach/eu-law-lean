@@ -1,0 +1,49 @@
+{
+  "32022L2041": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "15",
+      "18"
+    ],
+    "note": "Read after C-19/23 (annulment of Art. 5(2), of 'including the elements referred to in paragraph 2' in Art. 5(1) and of the non-decrease condition in Art. 5(3)); qualitative duties are Boolean inputs; Art. 4(1) promotion measures and Art. 19 not modelled",
+    "partly": [
+      "1",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "16",
+      "17"
+    ],
+    "version": "32022L2041"
+  }
+}

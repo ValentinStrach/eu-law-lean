@@ -1,0 +1,38 @@
+{
+  "32000L0053": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "3",
+      "7",
+      "10",
+      "12"
+    ],
+    "note": "Repealed by Regulation (EU) 2026/1738 from 1 September 2028, with Art. 4(2) and Annex II surviving to 31 August 2032; Art. 2 only point 1, Art. 6 permits and depollution only, Arts. 8 and 9 deadlines only.",
+    "partly": [
+      "2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "9a"
+    ],
+    "version": "02000L0053-20230330"
+  }
+}

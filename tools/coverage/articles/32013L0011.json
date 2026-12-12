@@ -1,0 +1,55 @@
+{
+  "32013L0011": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "covered": [
+      "2",
+      "10",
+      "12",
+      "13",
+      "25",
+      "27"
+    ],
+    "note": "Amendments of Directive 2025/2647 modelled by date (application 20 September 2028). Art. 5(8)-(9) covers invitations, EU-established traders, valid initial and extended reply periods, and notice of closure for silence. National consequences of non-reply are outside scope. Qualitative duties of Arts. 5 to 9 are Boolean inputs; Art. 11 and Chapters III and IV mostly not modelled.",
+    "partly": [
+      "1",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "14",
+      "20"
+    ],
+    "version": "32013L0011"
+  }
+}

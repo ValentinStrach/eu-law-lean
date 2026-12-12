@@ -1,0 +1,33 @@
+{
+  "32002R1606": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "9",
+      "10",
+      "11"
+    ],
+    "note": "Art. 2 only as a kind plus an IASB flag; endorsement criteria (Art. 3(2)) and committee steps are Boolean inputs; only the Art. 5a(3) path of the scrutiny procedure (three months, Decision 1999/468 read).",
+    "partly": [
+      "2",
+      "3",
+      "6",
+      "7",
+      "8"
+    ],
+    "version": "02002R1606-20080410"
+  }
+}

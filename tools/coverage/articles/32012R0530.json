@@ -1,0 +1,37 @@
+{
+  "32012R0530": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11",
+      "12",
+      "13"
+    ],
+    "note": "MARPOL technical compliance (Regs 18 to 20, 28.6, CAS) is a Boolean input; Arts. 9 and 10 as Boolean duties.",
+    "partly": [
+      "9",
+      "10"
+    ],
+    "version": "32012R0530"
+  }
+}
