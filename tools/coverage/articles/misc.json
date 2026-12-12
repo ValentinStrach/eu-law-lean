@@ -6415,7 +6415,7 @@
       "14",
       "20"
     ],
-    "note": "Amendments of Directive 2025/2647 modelled by date (application 20 September 2028). Qualitative duties of Arts. 5 to 9 are Boolean inputs; Art. 11 and Chapters III and IV mostly not modelled."
+    "note": "Amendments of Directive 2025/2647 modelled by date (application 20 September 2028). Art. 5(8)-(9) covers invitations, EU-established traders, valid initial and extended reply periods, and notice of closure for silence. National consequences of non-reply are outside scope. Qualitative duties of Arts. 5 to 9 are Boolean inputs; Art. 11 and Chapters III and IV mostly not modelled."
   },
   "32008L0056": {
     "version": "02008L0056-20170607",
@@ -13158,6 +13158,7 @@
       "3",
       "5",
       "6",
+      "16",
       "18",
       "20",
       "21",
@@ -13169,6 +13170,7 @@
     "partly": [
       "4",
       "7",
+      "8",
       "10",
       "12",
       "13",
@@ -13193,7 +13195,7 @@
       "47",
       "49"
     ],
-    "note": "Urgency, likely success and appropriateness of security are Boolean findings; remedy grounds are enumerated inputs; Denmark not bound and Ireland bound per recitals 49 and 51; Art. 10(1) extension, Art. 24(8) conversion, Art. 33(5) and the without-delay duties not modelled."
+    "note": "Urgency, likely success and appropriateness of security are Boolean findings; remedy grounds are enumerated inputs; Denmark not bound and Ireland bound per recitals 49 and 51; Art. 16 covers parallel European filings, national declarations and notifications, and judicial assessment of grants. Art. 8(2)(m) covers the national-order declaration and implementation extent. Art. 10(1) extension, Art. 24(8) conversion, Art. 33(5) and other without-delay procedures not modelled."
   },
   "32004R0648": {
     "version": "02004R0648-20150601",
@@ -15685,7 +15687,7 @@
       "34",
       "35"
     ],
-    "note": "Version 02020R1784-20250501 with Reg 2023/2844 (Art. 19a); periods under Reg 1182/71; the implementing-act dates of Art. 37(2) and (3) are inputs; consent, sufficient time, reasonable efforts, no fault and prima facie defence are Boolean inputs."
+    "note": "Version 02020R1784-20250501 with Reg 2023/2844 (Art. 19a); for postal delivery under Arts. 18 and 22(1)(b), recital 30 and Henderson C-354/15 cover substitute recipients, equivalent documentary evidence and rebuttal; periods under Reg 1182/71; the implementing-act dates of Art. 37(2) and (3) are inputs; consent, sufficient time, reasonable efforts, no fault and prima facie defence are Boolean inputs."
   },
   "32024R1348": {
     "version": "02024R1348-20260227",
@@ -22348,15 +22350,14 @@
       "4",
       "5",
       "6",
+      "7",
       "8",
       "9",
       "10",
       "11",
       "12"
     ],
-    "partly": [
-      "7"
-    ],
+    "partly": [],
     "note": "Art. 7 penalties and legal action as Boolean inputs; promotional aim or effect of Art. 2(b), (c) is an input."
   },
   "32008L0090": {
@@ -23511,12 +23512,11 @@
       "3",
       "4",
       "5",
+      "6",
       "7",
       "8"
     ],
-    "partly": [
-      "6"
-    ],
+    "partly": [],
     "note": "CELLAR records no amending act; three corrigenda concern the SV, EL and PL versions only. Annexes I and II list four-digit headings only. Annex III form and the customs-code end-use procedure not modelled."
   },
   "32008R0767": {
@@ -23860,6 +23860,7 @@
     "covered": [
       "1",
       "2",
+      "3",
       "3a",
       "4",
       "5",
@@ -23867,9 +23868,7 @@
       "7",
       "8"
     ],
-    "partly": [
-      "3"
-    ],
+    "partly": [],
     "note": "Art. 3 as Boolean inputs; Annex I qualitative duties (facilities, apparatus, test systems, SOP content) as Boolean inputs."
   },
   "32002R2368": {
@@ -23976,13 +23975,12 @@
     "covered": [
       "1",
       "2",
+      "3",
+      "4",
       "5",
       "6"
     ],
-    "partly": [
-      "3",
-      "4"
-    ],
+    "partly": [],
     "note": "No dates in the text: EEC Treaty entry into force (1.1.1958) and end of transitional period (31.12.1969) are assumptions. Art. 3 proportionality and Art. 4(1) 'all necessary steps' are Boolean inputs."
   },
   "32019R0787": {

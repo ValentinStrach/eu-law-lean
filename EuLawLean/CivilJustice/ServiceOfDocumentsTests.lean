@@ -205,6 +205,52 @@ def longerPeriod : DefaultFacts := { noCertificate with adequateMonths := 8 }
 #guard appeared.judgmentAllowed [] ⟨2026, 2, 1⟩
 #guard provisionalMeasuresAllowed true
 
+-- Arts. 18 and 22(1)(b): the German court considers the postal evidence for its claim
+-- sent to Poland. There is time for a defence and no separate domestic service or derogation.
+private def postalClaim : DefaultFacts := { noDerogation with sufficientTime := true }
+private def housemate : PostalDelivery :=
+  { evidence := .acknowledgement, recipient := .householdMember, atAddresseesHome := true,
+    adult := true, ableToAccept := true, willingToAccept := true }
+private def onPostalEvidence (p : PostalDelivery) : Bool :=
+  postalClaim.judgmentAllowed [] ⟨2026, 2, 1⟩ (some p)
+
+-- A housemate living with the defendant need not be a relative. The next-door neighbour
+-- in the same block is a different case even if they accept and sign at the defendant's door.
+#guard onPostalEvidence housemate
+#guard !onPostalEvidence { housemate with recipient := .other }
+#guard !onPostalEvidence { housemate with adult := false }
+#guard !onPostalEvidence { housemate with willingToAccept := false }
+#guard !onPostalEvidence { housemate with ableToAccept := false }
+#guard !onPostalEvidence { housemate with atAddresseesHome := false }
+
+-- The original return slip is missing. The carrier supplies an equally reliable delivery
+-- record identifying the employee who received the letter at the home and how it was handed over.
+private def employee : PostalDelivery :=
+  { housemate with recipient := .employeeAtHome, evidence := .otherDocument true true }
+#guard onPostalEvidence employee
+#guard !onPostalEvidence { employee with evidence := .otherDocument true false }
+#guard !onPostalEvidence { employee with evidence := .otherDocument false true }
+#guard !onPostalEvidence { employee with evidence := .noProofOfDelivery }
+
+-- The addressee proves that the employee never passed on the claim and that they could
+-- not learn of the proceedings. A documented, otherwise qualifying handover no longer suffices.
+#guard !onPostalEvidence { employee with substituteDeliveryRebutted := true }
+-- Where forum law requires this claim to be served in person, delivery to the employee fails.
+-- The defendant's own receipt at their workplace satisfies the personal-service requirement.
+#guard !onPostalEvidence { employee with personalServiceRequired := true }
+#guard onPostalEvidence { evidence := .acknowledgement, recipient := .addressee,
+                          personalServiceRequired := true }
+
+-- Even proved delivery cannot make up for a hearing set too early for a defence.
+#guard !(noDerogation.judgmentAllowed [] ⟨2026, 2, 1⟩ (some housemate))
+-- Where the court examines the actual postal handover, a general delivery flag cannot
+-- replace missing proof. An independently established domestic service under (1)(a) can suffice.
+private def withoutProof : PostalDelivery := { housemate with evidence := .noProofOfDelivery }
+#guard !({ postalClaim with actuallyDelivered := true } : DefaultFacts).judgmentAllowed
+  [] ⟨2026, 2, 1⟩ (some withoutProof)
+#guard served.judgmentAllowed [] ⟨2026, 2, 1⟩ (some withoutProof)
+#guard noCertificate.judgmentAllowed [] ⟨2026, 7, 11⟩ (some withoutProof)
+
 def relief : ReliefFacts :=
   { instituting := true, defaultJudgment := true, noKnowledgeWithoutFault := true,
     primaFacieDefence := true, reasonableTime := true, statusOrCapacity := false,

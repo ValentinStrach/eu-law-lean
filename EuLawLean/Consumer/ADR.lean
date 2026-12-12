@@ -22,8 +22,9 @@ article. CELLAR records one amending act, read in full in this run:
   day following publication, so 19 January 2026. Art. 5(4)(b) to (f), the three-week notice,
   Art. 8, Art. 9, Art. 10 and Art. 12 are unchanged.
 
-The amended consolidated text was not available as a separate version; the model applies the
-amendments to the basic text itself, by date (`versionAt`).
+The future consolidation <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013L0011-20280920>
+was checked against Art. 1(4)(d) of Directive 2025/2647 on 12 December 2026. `versionAt` selects
+the original obligations until the application date of the amending measures.
 
 Pending proposals were not checked against their text; none is modelled.
 
@@ -48,11 +49,13 @@ Pending proposals were not checked against their text; none is modelled.
   complaint file; Art. 5(4), third subparagraph, and Art. 5(5): rules and thresholds must not
   significantly impair access. Amended Art. 5(4)(a): no disproportionate rules on the format or
   substance of the prior contact.
-* Art. 5(1a) (amended): third-country trader disputes on a joint request.
-* Art. 5(9) (amended): the trader replies within a reasonable period of at most 20 working
-  days, extendable for complex disputes or exceptional circumstances to at most 30; no duty
-  where participation is mandatory, outcomes need no consent, or the trader is contractually
-  committed; silence may be presumed a refusal.
+* Art. 5(1a) (amended): third-country traders may use ADR on a joint request. For Art. 5(8),
+  due acceptance under the entity's rules is an input, including any Art. 5(1a) conditions.
+* Art. 5(8)-(9) (amended): a competent entity taking up a complaint invites the trader even
+  where participation is mandatory. A contacted EU-established trader must reply unless an
+  exemption applies. The initial reasonable period is at most 20 working days. A valid
+  extension may give up to 30 working days in total. The entity may presume refusal after
+  silence and may close the case, informing the consumer accordingly.
 * Art. 6(3)(a) to (d) (and (aa) as amended): collegial body with parity, at least three years of
   office, three years of cooling-off.
 * Art. 7(2): annual activity reports; as amended, at least every two years.
@@ -82,7 +85,7 @@ Pending proposals were not checked against their text; none is modelled.
   requiring mediation as a condition of admissibility of court proceedings in disputes under
   Art. 2(1), provided that it does not prevent access to the judicial system; it precludes
   requiring consumers to be assisted by a lawyer and allowing withdrawal only for a valid reason.
-  Para. 262 lists the conditions (no binding decision, no substantial delay, suspension of
+  Para. 61 lists the conditions (no binding decision, no substantial delay, suspension of
   limitation, no or very low costs, not only electronic access, interim measures possible).
 * Bundesverband der Verbraucherzentralen, C-380/19, 25 June 2020: a trader whose general terms
   and conditions are accessible on its website must put the ADR information in those terms
@@ -106,7 +109,10 @@ Pending proposals were not checked against their text; none is modelled.
 * Art. 12: the national means (recital 45) is either suspension during the procedure or a period
   running from its end; the Directive only requires that expiry during the procedure does not
   bar proceedings, read as: the period has not expired at the end of the procedure.
-* The working days of Art. 5(9) run from the day the entity contacts the trader.
+* Art. 5(9): count whole working days after contact. Whether the period is reasonable is a
+  finding for the particular case. A record with no reply period or a defective extension does
+  not establish a deadline on which to base a presumption. National consequences of silence
+  and independent grounds for closing a case (recital 24 of Directive 2025/2647) are outside scope.
 * Evaluative findings (frivolous, serious impairment, nominal fee, highly complex dispute) are
   Boolean inputs.
 * Art. 20(6) as amended: the 1 November date applies to reports whose 9 July date falls on or
@@ -114,7 +120,7 @@ Pending proposals were not checked against their text; none is modelled.
 * Art. 6(3)(aa) as amended is read as a further condition for admitting trader-employed dispute
   resolvers under Art. 2(2)(a).
 
-Not modelled: Art. 3, Art. 4a, Arts. 5(2), 5(3), 5(6), 5(7), 5(8), Art. 6(1), (2), (4) to (6),
+Not modelled: Art. 3, Art. 4a, Arts. 5(2), 5(3), 5(6), 5(7), Art. 6(1), (2), (4) to (6),
 Art. 7(1) content, Art. 9(1) and 9(2)(b) to (d), Art. 11 (legality of imposed solutions),
 Arts. 15 to 19, Art. 20(1) to (5), Arts. 21 to 24 and 26.
 -/
@@ -580,9 +586,16 @@ def refusalNoticeInTime (hol : List Date) (fileReceived sent : Date) : Bool :=
 theorem refusalNotice_ge (hol : List Date) (d : Date) : d.toDays + 21 ≤ refusalNoticeDeadline hol d :=
   lastDay_le_periodEnd hol d (.weeks 3)
 
-/-! ## Trader reply (Art. 5(9) as amended) -/
+/-! ## Invitation, trader reply and silence (Art. 5(8)-(9) as amended) -/
 
-/-- Art. 5(9), third subparagraph (amended): the cases with no duty to reply. -/
+/-- Art. 5(8): the competent ADR entity must invite the trader once it has decided, under its
+    procedural rules, to consider an in-scope consumer complaint. This also covers traders
+    whose participation is mandatory. -/
+def invitationRequired (v : Version) (ms : NationalOptions) (d : Dispute)
+    (competentEntityTakesComplaint : Bool) : Bool :=
+  v == .amended2025 && inScope v ms d && competentEntityTakesComplaint
+
+/-- Art. 5(9), first and third subparagraphs (amended): contact with a trader and exemptions. -/
 structure ReplyContext where
   /-- (a) the trader's participation is mandatory. -/
   participationMandatory : Bool := false
@@ -590,17 +603,20 @@ structure ReplyContext where
   outcomeWithoutConsent : Bool := false
   /-- (c) the trader has committed contractually to use ADR. -/
   contractuallyCommitted : Bool := false
+  /-- Art. 5(9), first subparagraph: contact by a competent ADR entity about participation. -/
+  contactedByCompetentEntity : Bool := true
   deriving Repr
 
-/-- Art. 5(9) (amended text only): the trader must say whether it agrees to participate. -/
-def replyDuty (v : Version) (x : ReplyContext) : Bool :=
-  v == .amended2025 &&
+/-- Art. 5(9) (amended text only): a contacted trader established in the Union must say whether
+    it agrees to participate, subject to the three statutory exemptions. -/
+def replyDuty (v : Version) (x : ReplyContext) (establishedInUnion : Bool := true) : Bool :=
+  v == .amended2025 && x.contactedByCompetentEntity && establishedInUnion &&
     !(x.participationMandatory || x.outcomeWithoutConsent || x.contractuallyCommitted)
 
 /-- Art. 5(9), first subparagraph (amended): the reply period set by the entity, in working days,
     and any extension. -/
 structure ReplyPeriod where
-  /-- The reasonable period, in working days. -/
+  /-- The initial period, in whole working days. -/
   workingDays : Nat := 20
   /-- The extended period, in working days, if extended. -/
   extendedTo : Option Nat := none
@@ -608,17 +624,20 @@ structure ReplyPeriod where
   complexOrExceptional : Bool := false
   /-- The consumer was informed of the extension. -/
   consumerInformed : Bool := false
+  /-- Art. 5(9), first subparagraph: the initial period is reasonable in the circumstances. -/
+  reasonable : Bool := true
   deriving Repr
 
-/-- Art. 5(9), first subparagraph: at most 20 working days, extended only for complex disputes or
-    exceptional circumstances, to at most 30, with the consumer informed. -/
+/-- Art. 5(9), first and second subparagraphs: a reasonable period of at most 20 working days.
+    An extension for complexity or exceptional circumstances adds time, up to 30 working days
+    in total, and the entity informs the consumer. -/
 def ReplyPeriod.valid (p : ReplyPeriod) : Bool :=
-  decide (p.workingDays ≤ 20) &&
+  p.reasonable && decide (0 < p.workingDays ∧ p.workingDays ≤ 20) &&
     (match p.extendedTo with
      | none => true
-     | some n => p.complexOrExceptional && p.consumerInformed && decide (n ≤ 30))
+     | some n => p.complexOrExceptional && p.consumerInformed && decide (p.workingDays < n ∧ n ≤ 30))
 
-/-- Art. 5(9): the working days that apply (the extension, if any). -/
+/-- Art. 5(9): duration recorded by the entity. `valid` checks the period and any extension. -/
 def ReplyPeriod.effective (p : ReplyPeriod) : Nat := p.extendedTo.getD p.workingDays
 
 /-- Art. 5(9): day number of the end of the reply period, counted in working days (Reg 1182/71
@@ -629,8 +648,27 @@ def replyDeadline (hol : List Date) (contacted : Date) (p : ReplyPeriod) : Nat :
 /-- Art. 5(9), second subparagraph: after the period without reply the entity may presume a
     refusal and close the case. -/
 def mayPresumeRefusal (v : Version) (x : ReplyContext) (hol : List Date) (contacted : Date)
-    (p : ReplyPeriod) (replied : Bool) (today : Date) : Bool :=
-  replyDuty v x && !replied && decide (replyDeadline hol contacted p < today.toDays)
+    (p : ReplyPeriod) (replied : Bool) (today : Date) (establishedInUnion : Bool := true) : Bool :=
+  replyDuty v x establishedInUnion && p.valid && !replied && decide (replyDeadline hol contacted p < today.toDays)
+
+/-- Art. 5(9), second subparagraph: a completed closure on the basis of silence complies with
+    this paragraph if the entity could presume refusal and informed the consumer accordingly.
+    The contact date selects the version; the dispute supplies scope and establishment. -/
+def closureForSilenceCompliant (ms : NationalOptions) (d : Dispute) (x : ReplyContext)
+    (hol : List Date) (contacted : Date)
+    (p : ReplyPeriod) (replied : Bool) (closedOn : Date) (consumerInformed : Bool) : Bool :=
+  let v := versionAt contacted
+  inScope v ms d && mayPresumeRefusal v x hol contacted p replied closedOn
+    (d.establishment != .thirdCountry) && consumerInformed
+
+/-- Art. 5(9): an alleged extension shortening the initial period cannot support a presumed
+    refusal. The trader cannot lose any of the time originally allowed on that basis. -/
+theorem shortened_period_no_presumption (v : Version) (x : ReplyContext) (hol : List Date)
+    (contacted : Date) (p : ReplyPeriod) (n : Nat) (he : p.extendedTo = some n)
+    (hs : n < p.workingDays) (replied : Bool) (today : Date) :
+    mayPresumeRefusal v x hol contacted p replied today = false := by
+  have hn : ¬ p.workingDays < n := by omega
+  simp [mayPresumeRefusal, ReplyPeriod.valid, he, hn]
 
 /-- Art. 5(9): a valid reply period never exceeds 30 working days. -/
 theorem replyDeadline_le_thirty (hol : List Date) (d : Date) (p : ReplyPeriod)
@@ -712,7 +750,7 @@ theorem free_compliant (n : Bool) : feeCompliant 0 n = true := by simp [feeCompl
 
 /-! ## Mandatory ADR, lawyers and withdrawal (Arts. 1, 8(b), 9(2), Menini C-75/16) -/
 
-/-- Menini, C-75/16, para. 262: the conditions under which mandatory prior ADR preserves access to
+/-- Menini, C-75/16, para. 61: the conditions under which mandatory prior ADR preserves access to
     the judicial system. -/
 structure CourtAccess where
   /-- The procedure does not result in a decision binding on the parties. -/
@@ -729,7 +767,7 @@ structure CourtAccess where
   interimMeasuresPossible : Bool
   deriving Repr
 
-/-- Menini, C-75/16, para. 262: all the conditions are met. -/
+/-- Menini, C-75/16, para. 61: all the conditions are met. -/
 def CourtAccess.preserved (c : CourtAccess) : Bool :=
   c.nonBinding && c.noSubstantialDelay && c.suspendsLimitation && c.noOrVeryLowCosts &&
     c.notOnlyElectronic && c.interimMeasuresPossible
@@ -738,7 +776,7 @@ def CourtAccess.preserved (c : CourtAccess) : Bool :=
 structure NationalADRRules where
   /-- Art. 1, second sentence: ADR is a condition of admissibility of court proceedings. -/
   mandatoryBeforeCourt : Bool := false
-  /-- Menini, para. 262: the conditions on access to the courts. -/
+  /-- Menini, para. 61: the conditions on access to the courts. -/
   courtAccess : CourtAccess
   /-- Art. 8(b): the consumer must be assisted by a lawyer. -/
   lawyerRequired : Bool := false
