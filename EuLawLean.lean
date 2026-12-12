@@ -562,6 +562,8 @@ import EuLawLean.Trade.KimberleyTests
 import EuLawLean.Trade.Measures
 import EuLawLean.Trade.SealProducts
 import EuLawLean.Trade.SealProductsTests
+import EuLawLean.Trade.ChinaTrade
+import EuLawLean.Trade.ChinaTradeTests
 import EuLawLean.Trade.Timeline
 import EuLawLean.Trade.TradeBarriers
 import EuLawLean.Trade.TradeBarriersTests
