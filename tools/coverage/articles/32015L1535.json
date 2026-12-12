@@ -1,0 +1,30 @@
+{
+  "32015L1535": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "7",
+      "11"
+    ],
+    "note": "Arts. 1 and 5: classification findings are Boolean inputs and the content of notifications is not modelled; Art. 6: standstill periods, lapse and urgency modelled, reporting duties of Art. 6(2) and 6(7) not; Art. 9: scope of the reference duty modelled, the reference itself is a Boolean input.",
+    "partly": [
+      "1",
+      "5",
+      "6",
+      "9"
+    ],
+    "version": "32015L1535"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "32017L1371": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "5",
+      "7",
+      "12",
+      "16",
+      "17",
+      "19"
+    ],
+    "note": "Consolidated 02017L1371-20260531 (with Directive 2026/1021, to be transposed by 1 June 2028); original Arts. 7 and 12 also modelled; conduct definitions of Arts. 3, 4 and 6 as Boolean inputs.",
+    "partly": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "9",
+      "11",
+      "18"
+    ],
+    "version": "02017L1371-20260531"
+  }
+}

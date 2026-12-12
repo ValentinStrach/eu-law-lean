@@ -1,0 +1,44 @@
+{
+  "32007L0074": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "14"
+    ],
+    "note": "Non-commercial character (Art. 6) and frontier-zone reductions (Art. 13) not modelled; consolidated version 02007L0074-20071229 has no HTML, original used.",
+    "partly": [
+      "3",
+      "4",
+      "15",
+      "20"
+    ],
+    "version": "32007L0074"
+  }
+}

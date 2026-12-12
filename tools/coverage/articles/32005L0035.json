@@ -1,0 +1,44 @@
+{
+  "32005L0035": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "8d",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "10c",
+      "10d",
+      "12a",
+      "13",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "3",
+      "16",
+      "17"
+    ],
+    "note": "Consolidated version 02005L0035-20250105 includes Directive 2024/3101 (in force 5 January 2025, transposition by 6 July 2027), which deleted Arts. 5, 5a, 5b, 8a to 8c, 11, 12, 14 and 15; the Art. 4(1) exceptions are modelled with Marpol conditions as findings",
+    "partly": [
+      "2",
+      "4",
+      "6",
+      "7",
+      "8",
+      "8d",
+      "9",
+      "10",
+      "10a",
+      "12a"
+    ],
+    "version": "02005L0035-20250105"
+  }
+}

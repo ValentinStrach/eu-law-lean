@@ -1,0 +1,34 @@
+{
+  "32014R0654": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "7",
+      "8",
+      "12"
+    ],
+    "note": "Consolidated text 02014R0654-20210213 (M1 2015/1843, M2 2021/167, corrigendum OJ L 243, 18.9.2015). Art. 11 deleted by 2015/1843. Action necessary, Art. 4(3) criteria, Art. 9 notice and confidentiality and the Art. 5(1a) availability of measures are Boolean inputs; substantial equivalence uses a tolerance parameter. Art. 7(1) cites 'Article 3(1)(a) and (b)', read as Art. 3(a) and (b).",
+    "partly": [
+      "2",
+      "4",
+      "5",
+      "6",
+      "9",
+      "10"
+    ],
+    "version": "02014R0654-20210213"
+  }
+}

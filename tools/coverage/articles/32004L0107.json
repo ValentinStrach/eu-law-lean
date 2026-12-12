@@ -1,0 +1,33 @@
+{
+  "32004L0107": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "10",
+      "11"
+    ],
+    "note": "repealed by Directive 2024/2881 with effect from 12 December 2026; Art. 3(3) measures and Art. 7 content are Boolean inputs",
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8"
+    ],
+    "version": "02004L0107-20150918"
+  }
+}

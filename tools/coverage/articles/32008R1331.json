@@ -1,0 +1,44 @@
+{
+  "32008R1331": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "7",
+      "8",
+      "11",
+      "14",
+      "15",
+      "16"
+    ],
+    "note": "Extensions under Arts. 6(1), 8(1) and 10 counted in calendar days from the end of the original period; Art. 14(2) regulatory procedure read as the examination procedure under Art. 13(1)(c) of Regulation 182/2011; Art. 39(2) of Regulation 178/2002 an input.",
+    "partly": [
+      "2",
+      "3",
+      "6",
+      "9",
+      "10",
+      "12",
+      "13"
+    ],
+    "version": "02008R1331-20210327"
+  }
+}

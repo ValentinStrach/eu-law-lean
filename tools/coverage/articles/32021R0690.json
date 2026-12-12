@@ -1,0 +1,55 @@
+{
+  "32021R0690": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "covered": [
+      "1",
+      "5",
+      "10",
+      "12",
+      "13",
+      "21",
+      "23",
+      "25"
+    ],
+    "note": "Annexes I to IV not modelled except the Annex I point 2.1 calendar; Art. 4(4), Art. 9(1), Art. 18(1), Art. 20(4) and (5), Art. 24(2) and the first subparagraph of Art. 24(4) not modelled; qualitative conditions are Boolean inputs.",
+    "partly": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "9",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24"
+    ],
+    "version": "32021R0690"
+  }
+}

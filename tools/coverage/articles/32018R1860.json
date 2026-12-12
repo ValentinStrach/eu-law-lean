@@ -1,0 +1,52 @@
+{
+  "32018R1860": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "14",
+      "20"
+    ],
+    "note": "Art. 15 without paras. 4 and 6 (para. 2 a Boolean); Art. 17 access only by purpose; Art. 19 modelled for the list of applied articles and Art. 39 of Regulation 2018/1861 (review period); statistics as periodicities.",
+    "partly": [
+      "1",
+      "2",
+      "5",
+      "13",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "version": "02018R1860-20210803"
+  }
+}

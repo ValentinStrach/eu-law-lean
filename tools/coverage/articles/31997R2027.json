@@ -1,0 +1,27 @@
+{
+  "31997R2027": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "3a",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "3a",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "note": "Montreal limits are parameters; the 2026/2202 amendments (from 23.10.2027) are modelled as a second wording",
+    "partly": [],
+    "version": "01997R2027-20020530"
+  }
+}

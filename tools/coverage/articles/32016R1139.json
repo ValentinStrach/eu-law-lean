@@ -1,0 +1,55 @@
+{
+  "32016R1139": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "8a",
+      "9",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "19",
+      "20"
+    ],
+    "note": "Annexes deleted by Regulation 2019/472: ranges of FMSY and reference points are inputs. Art. 5(1) read as the proportional rule F = FMSY x SSB / MSY Btrigger (assumption, as for 2019/472).",
+    "partly": [
+      "4a",
+      "6",
+      "7",
+      "8",
+      "17",
+      "18"
+    ],
+    "version": "02016R1139-20240710"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "32018R0974": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "6",
+      "8",
+      "9",
+      "11",
+      "13"
+    ],
+    "note": "Territorial goods legs and transport categories. Tables, fields and NST code range, without full nomenclatures. Pilot milestones, dissemination benchmark, objection period and repeal date only for Arts. 5, 7, 10 and 12.",
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "7",
+      "10",
+      "12"
+    ],
+    "version": "32018R0974"
+  }
+}

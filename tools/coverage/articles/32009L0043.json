@@ -1,0 +1,51 @@
+{
+  "32009L0043": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "13b",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "13a",
+      "17",
+      "18",
+      "19"
+    ],
+    "note": "Original text and Directive 2026/2383 (applicable by 24 February 2028) both modelled; Annex as ML categories only; qualitative duties of Arts. 9(2), 10, 13b, 15 and 16 are inputs.",
+    "partly": [
+      "10",
+      "13",
+      "13b",
+      "15",
+      "16"
+    ],
+    "version": "02009L0043-20260605"
+  }
+}
