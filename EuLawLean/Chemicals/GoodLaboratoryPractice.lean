@@ -364,6 +364,14 @@ structure Verification where
 def art3Compliant (v : Verification) : Bool :=
   v.inspections && v.studyChecks && v.oecdRecommendations && v.authoritiesNotified
 
+/-- Art. 3(2), second sentence: once a Member State has notified its authorities, the Commission
+    informs the other Member States of them. -/
+def commissionMustInformOthers (v : Verification) : Bool := v.authoritiesNotified
+
+/-- Art. 3(2): the Commission's duty to inform follows the notification. -/
+theorem inform_after_notification (v : Verification) (h : v.authoritiesNotified = true) :
+    commissionMustInformOthers v = true := h
+
 /-! ## Arts. 3a and 4: adaptation and committee -/
 
 /-- Arts. 3a and 5(2) third subparagraph: the implementing measures the Commission may adopt. -/

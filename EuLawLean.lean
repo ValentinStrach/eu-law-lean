@@ -1617,5 +1617,7 @@ import EuLawLean.CivilJustice.SuccessionForms
 import EuLawLean.CivilJustice.SuccessionFormsTests
 import EuLawLean.Environment.IndustrialEmissionsPortal
 import EuLawLean.Environment.IndustrialEmissionsPortalTests
+import EuLawLean.CivilJustice.JudicialDigitalisation
+import EuLawLean.CivilJustice.JudicialDigitalisationTests
 import EuLawLean.CivilJustice.AccountPreservationForms
 import EuLawLean.CivilJustice.AccountPreservationFormsTests

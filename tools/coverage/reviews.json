@@ -5,10 +5,112 @@
     "expert": "Reviewed by a lawyer working in the field of the act."
   },
   "reviews": [
-    {"celex": "31989R1553", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts: figures, dates, thresholds and counts against CELLAR, no discrepancy found; the logic was not audited line by line."},
-    {"celex": "32004R0852", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."},
-    {"celex": "32019R1111", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."},
-    {"celex": "32024L1760", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."},
-    {"celex": "32016L2102", "level": "ai-checked", "by": "Claude (AI assistant)", "date": "2026-12-11", "note": "Sample audit of five acts, as above."}
+    {
+      "celex": "31989R1553",
+      "level": "ai-checked",
+      "by": "Claude (AI assistant)",
+      "date": "2026-12-11",
+      "note": "Sample audit of five acts: figures, dates, thresholds and counts against CELLAR, no discrepancy found; the logic was not audited line by line."
+    },
+    {
+      "celex": "32004R0852",
+      "level": "ai-checked",
+      "by": "Claude (AI assistant)",
+      "date": "2026-12-11",
+      "note": "Sample audit of five acts, as above."
+    },
+    {
+      "celex": "32019R1111",
+      "level": "ai-checked",
+      "by": "Claude (AI assistant)",
+      "date": "2026-12-11",
+      "note": "Sample audit of five acts, as above."
+    },
+    {
+      "celex": "32024L1760",
+      "level": "ai-checked",
+      "by": "Claude (AI assistant)",
+      "date": "2026-12-11",
+      "note": "Sample audit of five acts, as above."
+    },
+    {
+      "celex": "32016L2102",
+      "level": "ai-checked",
+      "by": "Claude (AI assistant)",
+      "date": "2026-12-11",
+      "note": "Sample audit of five acts, as above."
+    },
+    {
+      "celex": "32003L0004",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/738",
+      "note": "Targeted check of Art. 5 (charges); discrepancies fixed in #739."
+    },
+    {
+      "celex": "32008L0052",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/741",
+      "note": "Targeted check of Arts. 1 to 14; discrepancies fixed in #742."
+    },
+    {
+      "celex": "31993L0013",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/753",
+      "note": "Targeted check of Arts. 6 and 7(1); discrepancies fixed in #754."
+    },
+    {
+      "celex": "32019L1024",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/760",
+      "note": "Targeted check of Art. 12; discrepancies fixed in #761."
+    },
+    {
+      "celex": "32003L0008",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/763",
+      "note": "Targeted check of Arts. 2, 9 and 13; discrepancies fixed in #764."
+    },
+    {
+      "celex": "32015L2302",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/765",
+      "note": "Targeted check of Art. 13(7) and (8); discrepancies fixed in #766."
+    },
+    {
+      "celex": "32004R0805",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/767",
+      "note": "Targeted check of Arts. 4(2), 6, 7, 11, 24, 25; discrepancies fixed in #768."
+    },
+    {
+      "celex": "32023R0988",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/769",
+      "note": "Targeted check of Art. 36(2); discrepancies fixed in #770."
+    },
+    {
+      "celex": "32001R1049",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/771",
+      "note": "Targeted check of Arts. 4, 7 and 8; discrepancies fixed in #773."
+    }
   ]
 }
