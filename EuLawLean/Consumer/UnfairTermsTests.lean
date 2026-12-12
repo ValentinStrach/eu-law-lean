@@ -175,6 +175,64 @@ def gymRenewal : Term :=
 #guard !GreyItem.listed .g { marketLinked := true }
 #guard GreyItem.listed .q { marketLinked := true }
 
+/- Art. 6(1), Art. 7(1), Bank BPH, C-19/20: suppose the court finds a separately
+    assessable bank fee unfair and the agreement can continue without that obligation. -/
+private def separateFee : Severance := ⟨true, true, true, false⟩
+private def continuingLoan : Consequences := { canContinueWithout := true }
+#guard mayDisapplyElementAlone .minimum .b2c badTerm separateFee continuingLoan
+#guard !mayDisapplyElementAlone .minimum .b2c badTerm
+  { separateFee with deterrenceEnsuredByNationalLegislation := false } continuingLoan
+#guard !mayDisapplyElementAlone .minimum .b2c badTerm
+  { separateFee with separateObligation := false } continuingLoan
+#guard !mayDisapplyElementAlone .minimum .b2c badTerm
+  { separateFee with individuallyAssessable := false } continuingLoan
+-- C-80/21 to C-82/21: retaining a conversion formula by rewriting its substance.
+#guard !mayDisapplyElementAlone .minimum .b2c badTerm
+  { separateFee with changesSubstance := true } continuingLoan
+#guard !mayDisapplyElementAlone .minimum .b2c badTerm separateFee
+  { continuingLoan with consumerWaives := true }
+#guard !mayDisapplyElementAlone .minimum .b2c {} separateFee continuingLoan
+
+-- C-19/20, paras. 72 to 75: the court finds the default-interest uplift is an entire
+-- unfair term distinct from the ordinary interest obligation, although drafted together.
+-- The whole-term remedy needs no finding about national legislation on partial deletion.
+#guard !termBinds .minimum .b2c badTerm continuingLoan
+#guard termBinds .minimum .b2c
+  { subject := .price, transparency := .full } continuingLoan
+
+/- Art. 6(2), C-70/03: the parties chose non-Member law. The court found a close
+    connection. Even if that law would enforce this term, the EU minimum applies. -/
+private def connectedChoice : LawChoice := ⟨true, true⟩
+private def agreementDate : Date := ⟨2025, 6, 12⟩
+#guard !termBindsAfterChoice connectedChoice agreementDate .b2c badTerm continuingLoan true
+#guard !LawChoice.triggersSafeguard { connectedChoice with closeConnectionToMemberStates := false }
+  agreementDate .b2c
+#guard !LawChoice.triggersSafeguard { connectedChoice with nonMemberLawChosen := false }
+  agreementDate .b2c
+-- A contract concluded in Romania in October 2006 whose territorial connections were
+-- exclusively Romanian then. Later accession does not supply an EU connection at conclusion.
+#guard !LawChoice.triggersSafeguard ⟨true, false⟩ ⟨2006, 10, 5⟩ .b2c
+#guard !connectedChoice.triggersSafeguard agreementDate soleTrader
+#guard !connectedChoice.triggersSafeguard ⟨1994, 12, 31⟩ .b2c
+#guard termBindsAfterChoice connectedChoice agreementDate .b2c badTerm
+  { continuingLoan with consumerWaives := true } true
+#guard !termBindsAfterChoice connectedChoice agreementDate .b2c {} continuingLoan false
+
+-- Art. 2(b) and C-570/21 YYY: a bank lends to two people for a home renovation and
+-- to refinance one borrower's business debt. Suppose the court examines both the use
+-- of funds and the lender's condition that the debt be repaid, and finds the commercial
+-- purpose limited and nonpredominant. The second borrower acts exclusively privately.
+private def mixedBorrower := Parties.forNaturalPerson (.mixedUse false) true
+private def privateJointBorrower := Parties.forNaturalPerson .privateUse true
+#guard unfair .minimum mixedBorrower chfRepaymentOpaque
+#guard unfair .minimum privateJointBorrower chfRepaymentOpaque
+#guard !termBindsAfterChoice connectedChoice agreementDate mixedBorrower badTerm continuingLoan true
+-- A finding that business predominates changes the position of that borrower.
+#guard !unfair .minimum (.forNaturalPerson (.mixedUse true) true) chfRepaymentOpaque
+#guard !unfair .minimum (.forNaturalPerson .professionalUse true) chfRepaymentOpaque
+-- The Directive also requires a professional counterparty.
+#guard !unfair .minimum (.forNaturalPerson (.mixedUse false) false) chfRepaymentOpaque
+
 /-! ## Contra proferentem (Art. 5) -/
 
 /- An ambiguous cancellation fee in a telecom contract: "the remaining fees" can mean EUR 0 (only
