@@ -416,17 +416,13 @@ inductive Obligation where
   | knowHowConfidentiality
   deriving DecidableEq, Repr
 
-/-- Art. 5: the obligation is excluded from the exemption. -/
+/-- Art. 5. The premises exception in Art. 5(2) can relax the five-year ceiling.
+    Shorter occupancy does not shorten that ordinary ceiling. -/
 def Obligation.excluded : Obligation → Bool
   | .nonCompete n =>
-    if n.supplierPremises then
-      match n.months with
-      | none => true
-      | some m => decide (n.occupancyMonths < m)
-    else
-      match n.months with
-      | none => true
-      | some m => decide (60 < m)
+    match n.months with
+    | none => true
+    | some m => decide (60 < m) && !(n.supplierPremises && decide (m ≤ n.occupancyMonths))
   | .postTerm p =>
     !(p.competingGoods && p.limitedToPremises && p.indispensableForKnowHow &&
       decide (p.months ≤ 12))
@@ -487,7 +483,10 @@ structure Agreement where
   association : Option Association := none
   /-- Art. 2(3): IPR provisions are the primary object. -/
   ipPrimaryObject : Bool := false
-  /-- Art. 2(7): the subject matter falls within another BER (e.g. TTBER). -/
+  /-- Art. 2(3). An IP provision unrelated to use, sale or resale by the buyer or its
+      customers, or having the same object as a non-exempt restraint. -/
+  ipUnrelatedOrRestricted : Bool := false
+  /-- Art. 2(7). Another BER covers this subject matter without providing otherwise. -/
   otherBER : Bool := false
   restrictions : List Restriction := []
   obligations : List Obligation := []
@@ -495,7 +494,7 @@ structure Agreement where
 
 /-- Art. 2: the agreement is within the scope of the exemption. -/
 def Agreement.inScope (a : Agreement) : Bool :=
-  !a.otherBER && !a.ipPrimaryObject &&
+  !a.otherBER && !a.ipPrimaryObject && !a.ipUnrelatedOrRestricted &&
     (match a.association with
      | none => true
      | some as => as.ok) &&
@@ -1122,7 +1121,14 @@ theorem vber_hybrid (a : Vertical.Agreement) (hc : a.competitors = true)
 /-- VBER Art. 5(1)(a): a non-compete of at most five years (outside supplier premises) is
     exempted; one month more is excluded. -/
 theorem vber_non_compete (m : Nat) :
-    (Vertical.Obligation.nonCompete ⟨some m, false, 0⟩).excluded = decide (60 < m) := rfl
+    (Vertical.Obligation.nonCompete ⟨some m, false, 0⟩).excluded = decide (60 < m) := by
+  simp [Vertical.Obligation.excluded]
+
+/-- Art. 5(1)(a) and (2). For an ordinary fixed term of at most five years the length
+    of occupancy cannot itself exclude the obligation. -/
+theorem vber_short_term (m occupancy : Nat) (premises : Bool) (h : m ≤ 60) :
+    (Vertical.Obligation.nonCompete ⟨some m, premises, occupancy⟩).excluded = false := by
+  simp [Vertical.Obligation.excluded, Nat.not_lt.mpr h]
 
 /-- VBER Art. 5(1)(a): an indefinite non-compete is always excluded outside Art. 5(2). -/
 theorem vber_indefinite_excluded :
