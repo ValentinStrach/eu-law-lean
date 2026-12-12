@@ -578,6 +578,8 @@ import EuLawLean.Trade.DualUse
 import EuLawLean.Trade.DualUseTests
 import EuLawLean.Trade.ConflictMinerals
 import EuLawLean.Trade.ConflictMineralsTests
+import EuLawLean.Trade.IcelandOrigin
+import EuLawLean.Trade.IcelandOriginTests
 import EuLawLean.Trade.AntiTorture
 import EuLawLean.Trade.AntiTortureTests
 import EuLawLean.Trade.Tests
