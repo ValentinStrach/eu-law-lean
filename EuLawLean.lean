@@ -1619,3 +1619,5 @@ import EuLawLean.Environment.IndustrialEmissionsPortal
 import EuLawLean.Environment.IndustrialEmissionsPortalTests
 import EuLawLean.CivilJustice.JudicialDigitalisation
 import EuLawLean.CivilJustice.JudicialDigitalisationTests
+import EuLawLean.Finance.FeeInformationDocument
+import EuLawLean.Finance.FeeInformationDocumentTests
