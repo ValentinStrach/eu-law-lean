@@ -2,29 +2,29 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 4 formalised, 50 partial (a few articles), 106 to do (formalised in Lean: 33.8 %). Articles: 456 of 2,630 covered (17.3 %), 641 partly, in the 54 of 54 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 5 formalised, 52 partial (a few articles), 103 to do (formalised in Lean: 35.6 %). Articles: 472 of 2,682 covered (17.6 %), 657 partly, in the 57 of 57 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
 
 ## 03.05 General
 
-2 acts, 2 to do.
+2 acts, 1 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31996R1095](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31996R1095) | Reg 1095/96 | C | on the implementation of the concessions set out in Schedule CXL drawn up in the wake of the conclusion of... | 03, 11 | 5/0 |  | to do |
-| [32004R0138](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0138) | Reg 138/2004 | EP+C | on the economic accounts for agriculture in the Community | 03 | 9/0 |  | to do |
+| [32004R0138](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0138) | Reg 138/2004 | EP+C | on the economic accounts for agriculture in the Community | 03 | 9/0 | 5/9, 4 partly | core provisions: Economic accounts for agriculture: basic prices, signed balances and regional reconciliation, labour input, all 139 Annex II rows for the four transmission columns, valuations, NUTS 2 derogations, NACE transition, dissemination, quality cycle and delegated powers. Excludes detailed compilation methods, income indices, report forms, revocation and funding. |
 
 ## 03.07 Statistics
 
-3 acts, 2 to do.
+3 acts, 0 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [32000R1760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000R1760) | Reg 1760/2000 | EP+C | establishing a system for the identification and registration of bovine animals and regarding the... | 03 | 55/44 | 9/13, 3 partly | partial: Beef labelling (Title II and Title III; Title I on identification and registration deleted by Reg 2016/429 from 21 April 2021): definitions and CN scope (Art. 12), compulsory labelling with reference number, slaughterhouse and cutting hall, birth, rearing and slaughter, 'Origin: X' only where born, raised and slaughtered in X (Art. 13), minced beef derogation (Art. 14), third-country beef 'Origin: non-EU' (Art. 15), voluntary information (Art. 15a), penalties and market measures (Art. 22), competent authorities (Art. 22a), delegation periods and objection (Art. 22b), committee procedure (Art. 23), reports (Art. 23a), entry into force and application (Art. 25); not modelled: group size and simplified presentation rules in Commission acts under Art. 13(6), delegated acts under Arts. 14 and 15a, Art. 24 (repeal of Reg 820/97) |
-| [32018R1091](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1091) | Reg 2018/1091 | EP+C | on integrated farm statistics and repealing Regulations (EC) No 1166/2008 and (EU) No 1337/2011 | 03 | 5/0 |  | to do |
-| [32022R2379](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2379) | Reg 2022/2379 | EP+C | on statistics on agricultural input and output, amending Commission Regulation (EC) No 617/2008 and... | 03 | 4/0 |  | to do |
+| [32018R1091](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1091) | Reg 2018/1091 | EP+C | on integrated farm statistics and repealing Regulations (EC) No 1166/2008 and (EU) No 1337/2011 | 03 | 5/0 | 4/21, 4 partly | partial: Integrated farm statistics (Arts. 2, 3, 5 to 7, 10, 12 and 19, Annexes I and II): holdings and common land, livestock coefficients, physical thresholds, UAA and livestock coverage, frame adjustments, collection waves, sampling, module exemptions, reference periods and transmission deadlines. Excludes variable catalogues, estimation, quality assessment, ad hoc data and funding. |
+| [32022R2379](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2379) | Reg 2022/2379 | EP+C | on statistics on agricultural input and output, amending Commission Regulation (EC) No 617/2008 and... | 03 | 4/0 | 7/22, 8 partly | partial: Statistics on agricultural input and output (EU) 2022/2379. Statistical frame, exact coverage by domain and topic, Annex series, frequency exemptions, reference periods and the plant protection transition (Arts. 2 to 7, 9 and 14). Selected data, notification, quality report, funding, derogation and timing rules (Arts. 8, 10, 13, 16, 18, 21 and 22). Assumes qualified aggregates under 2018/1091. Omits most implementing details, quality assessment and legislative procedures. |
 
 ## 03.10 Basic provisions
 
