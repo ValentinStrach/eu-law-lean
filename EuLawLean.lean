@@ -1707,3 +1707,7 @@ import EuLawLean.Banking.LiquidityCoverage
 import EuLawLean.Banking.LiquidityCoverageTests
 import EuLawLean.IP.TradeMarkApplications
 import EuLawLean.IP.TradeMarkApplicationsTests
+import EuLawLean.Climate.ActivityLevels
+import EuLawLean.Climate.ActivityLevelsTests
+import EuLawLean.Climate.ActivityReports
+import EuLawLean.Climate.ActivityReportsTests
