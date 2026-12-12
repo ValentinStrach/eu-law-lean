@@ -282,6 +282,8 @@ import EuLawLean.InternalMarket.MeasuringInstruments
 import EuLawLean.InternalMarket.MeasuringInstrumentsTests
 import EuLawLean.InternalMarket.PressureEquipment
 import EuLawLean.InternalMarket.PressureEquipmentTests
+import EuLawLean.InternalMarket.ProportionalityTest
+import EuLawLean.InternalMarket.ProportionalityTestTests
 import EuLawLean.InternalMarket.Pyrotechnics
 import EuLawLean.InternalMarket.PyrotechnicsTests
 import EuLawLean.InternalMarket.ServicesDirective
