@@ -1713,3 +1713,7 @@ import EuLawLean.Climate.ETSMonitoring
 import EuLawLean.Climate.ETSMonitoringTests
 import EuLawLean.Climate.IncumbentAllocation
 import EuLawLean.Climate.IncumbentAllocationTests
+import EuLawLean.Climate.ActivityLevels
+import EuLawLean.Climate.ActivityLevelsTests
+import EuLawLean.Climate.ActivityReports
+import EuLawLean.Climate.ActivityReportsTests
