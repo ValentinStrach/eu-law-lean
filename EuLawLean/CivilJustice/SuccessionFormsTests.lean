@@ -97,4 +97,33 @@ private def identified := { parcel with propertyIdentifiedInCertificate := true 
 #guard ({ parcel with localLawRequiresIdentificationForCertificateAlone := false } :
   LandRegistration).identificationSatisfied .DE
 
+-- Form IV, Annex V (note 17). Only the two children below belong in slots A and B.
+-- The applicant, a former partner and a duplicate entitlement do not fill further places.
+private def family : List PossibleBeneficiary :=
+  [{ key := 1, applicant := true }, { key := 2, spouseOrPartnerOfDeceased := true },
+   { key := 3 }, { key := 4 }, { key := 3 }]
+private def threeChildren := family ++ [{ key := 5 }]
+#guard otherBeneficiaries family == [3, 4]
+#guard beneficiaryEntriesComplete [{ key := 3 }] (.formIV [.V]) (some 3) none [] == some true
+#guard beneficiaryEntriesComplete [{ key := 3 }] (.formIV [.V]) none none [3] == some false
+#guard beneficiaryEntriesComplete threeChildren (.formIV [.V]) none none [3, 4, 5] == some false
+#guard beneficiaryEntriesComplete threeChildren (.formIV [.V]) (some 3) (some 3) [4, 5] == some false
+#guard beneficiaryEntriesComplete threeChildren (.formIV [.V]) (some 5) (some 4) [3] == some true
+#guard beneficiaryEntriesComplete family (.formIV [.V]) (some 4) (some 3) [] == some true
+#guard beneficiaryEntriesComplete family (.formIV []) (some 3) (some 4) [] == some false
+#guard beneficiaryEntriesComplete threeChildren .other none none [] == none
+#guard beneficiaryEntriesComplete threeChildren (.formIV [.V]) (some 3) (some 4) [] == some false
+#guard beneficiaryEntriesComplete threeChildren (.formIV [.V]) (some 3) (some 4) [3] == some false
+#guard beneficiaryEntriesComplete threeChildren (.formIV [.V]) (some 3) (some 4) [5] == some true
+#guard beneficiaryEntriesComplete [] (.formIV []) none none [] == some true
+
+-- Form V, notes 11, 14 and 16. Two heirs need distinct entries. One is also executor.
+private def roles : List (CertifiedRole × Nat) :=
+  [(.heir, 3), (.heir, 4), (.directLegatee, 5), (.executorOrAdministrator, 3)]
+#guard certifiedEntriesComplete roles [(.IV, 3), (.IV, 4), (.V, 5), (.VI, 3)]
+#guard !certifiedEntriesComplete roles [(.IV, 3), (.IV, 3), (.V, 5), (.VI, 3)]
+#guard !certifiedEntriesComplete roles [(.IV, 3), (.IV, 4), (.V, 5)]
+#guard !certifiedEntriesComplete roles [(.IV, 3), (.IV, 4), (.IV, 5), (.VI, 3)]
+#guard certifiedEntriesComplete [(.directLegatee, 7), (.directLegatee, 8)] [(.V, 8), (.V, 7)]
+
 end EuLaw.CivilJustice.SuccessionForms.Tests

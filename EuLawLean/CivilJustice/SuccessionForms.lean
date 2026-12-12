@@ -14,8 +14,10 @@ especially Arts. 46, 47, 59 to 68 and 83(1).
 The model selects all five forms, distinguishes their production from their prescribed format,
 and checks the conditional attachments on the cover sheets of Forms IV and V. For a certificate
 sought to register a foreign immovable it also checks the identification requirement.
-The annex tests check which kinds of attachment must be included. They do not transcribe every
-field, verify personal details, or count additional sheets for several persons in one category.
+The cover-sheet tests check attachment types. The separate person checks below also test
+which other possible beneficiaries require an additional sheet on Form IV and whether each
+heir, direct legatee and person entrusted with powers is covered by the appropriate Form V
+annex. The checks do not transcribe every field or verify the underlying personal details.
 National competence, the substantive entitlement asserted, and verification of the information
 are separate from these form rules.
 
@@ -282,5 +284,91 @@ theorem conforming_certificate_identifies_immovable (u : CrossBorderUse) (c : Ce
   have hall := (Bool.and_eq_true_iff.mp h).2
   have he := List.all_eq_true.mp hall entry member
   simpa [LandRegistration.identificationSatisfied, bound, foreign, purpose, localLaw] using he
+
+/-! ## Entries for multiple persons on Forms IV and V -/
+
+/-- Art. 1(4), Form IV, Annex V, points 1 and 2, note 17 (pp. 35 to 37). Each key denotes
+    one person in this succession. Supply all known possible beneficiaries, in particular
+    all known direct descendants. Spouses and partners include former spouses and partners. -/
+structure PossibleBeneficiary where
+  key : Nat
+  applicant : Bool := false
+  spouseOrPartnerOfDeceased : Bool := false
+  deriving Repr
+
+/-- Art. 1(4), Form IV, Annex V: only other possible beneficiaries go in this annex.
+    Use each person's consistent key once even if they have more than one entitlement. -/
+def otherBeneficiaries (people : List PossibleBeneficiary) : List Nat :=
+  (people.filterMap fun p =>
+    if p.applicant || p.spouseOrPartnerOfDeceased then none else some p.key).eraseDups
+
+/-- Art. 1(4), Form IV, Annex V, points 1.1 and 2.1, note 17. Read the mandatory name boxes
+    as using A for one beneficiary and both A and B for two or more, in either order. A
+    supplement extends these places instead of replacing the entries on the printed form. -/
+private def printedEntriesPresent (required : List Nat) (a b : Option Nat) : Bool :=
+  match required, a, b with
+  | [], _, _ => true
+  | [key], some first, _ => first == key
+  | _ :: _ :: _, some first, some second =>
+    first != second && required.contains first && required.contains second
+  | _, _, _ => false
+
+/-- Art. 1(4), Form IV, Annex V, note 17: for more than two other possible beneficiaries,
+    attach a further sheet. Check the names represented in the two slots and any supplement,
+    without fixing how many entries a supplement holds. The annex and supplement tests do
+    not apply to a free-form application. -/
+def beneficiaryEntriesComplete (people : List PossibleBeneficiary) (format : ApplicationFormat)
+    (slotA slotB : Option Nat) (supplement : List Nat) : Option Bool :=
+  match format with
+  | .other => none
+  | .formIV attached =>
+    let required := otherBeneficiaries people
+    let entries := [slotA, slotB].filterMap id ++ supplement
+    some (required.isEmpty || (attached.contains .V && printedEntriesPresent required slotA slotB &&
+      (decide (required.length ≤ 2) || !supplement.isEmpty) && required.all entries.contains))
+
+/-- Art. 1(4), Form IV, Annex V, note 17: even with the right annex number, the two printed
+    places alone cannot suffice for three or more other possible beneficiaries. -/
+theorem extra_beneficiary_needs_supplement (ps : List PossibleBeneficiary)
+    (a : List ApplicationAnnex) (first second : Option Nat)
+    (many : 2 < (otherBeneficiaries ps).length) :
+    beneficiaryEntriesComplete ps (.formIV a) first second [] = some false := by
+  have nonempty : (otherBeneficiaries ps).isEmpty = false := by
+    cases h : otherBeneficiaries ps with
+    | nil => simp [h] at many
+    | cons => rfl
+  simp [beneficiaryEntriesComplete, nonempty, Nat.not_le.mpr many]
+
+/-- Art. 1(5), Form V, Annexes IV, V and VI: a person may need certification in more
+    than one capacity. A key denotes the same person across capacities. -/
+inductive CertifiedRole where
+  | heir | directLegatee | executorOrAdministrator
+  deriving DecidableEq, Repr
+
+/-- Art. 1(5), Form V, instructions 11, 14 and 16 on p. 56: which annex carries the
+    particulars for a given capacity. -/
+def CertifiedRole.annex : CertifiedRole → CertificateAnnex
+  | .heir => .IV
+  | .directLegatee => .V
+  | .executorOrAdministrator => .VI
+
+/-- Art. 1(5), Form V, notes 11, 14 and 16: check one person-specific entry for every
+    certified person and capacity. Each entry describes one completed annex or additional
+    sheet of that annex. An Annex VI reference to an heir or legatee already identified in
+    Annex IV or V counts as an Annex VI entry (boxes 1.2 and 1.3). Repeating a sheet for the
+    same person cannot account for another heir.
+    Other cover-sheet requirements remain with `certificateFormComplies`. -/
+def certifiedEntriesComplete (requested : List (CertifiedRole × Nat))
+    (sheets : List (CertificateAnnex × Nat)) : Bool :=
+  requested.all fun (role, key) => sheets.contains (role.annex, key)
+
+/-- Art. 1(5), Form V, Annex IV, note 11: every certified heir must have a matching entry
+    on the heir annex, even if the same person is also an executor. -/
+theorem each_heir_has_entry (requested : List (CertifiedRole × Nat))
+    (sheets : List (CertificateAnnex × Nat)) (key : Nat)
+    (included : (CertifiedRole.heir, key) ∈ requested)
+    (ok : certifiedEntriesComplete requested sheets = true) :
+    (CertificateAnnex.IV, key) ∈ sheets := by
+  simpa [CertifiedRole.annex] using List.all_eq_true.mp ok _ included
 
 end EuLaw.CivilJustice.SuccessionForms
