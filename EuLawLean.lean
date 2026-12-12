@@ -1651,3 +1651,5 @@ import EuLawLean.Competition.AgriculturalDeMinimis
 import EuLawLean.Competition.AgriculturalDeMinimisTests
 import EuLawLean.Competition.TerminalEquipment
 import EuLawLean.Competition.TerminalEquipmentTests
+import EuLawLean.Competition.MotorVehicleAgreements
+import EuLawLean.Competition.MotorVehicleAgreementsTests

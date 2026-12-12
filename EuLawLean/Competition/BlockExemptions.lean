@@ -544,12 +544,41 @@ inductive Restriction where
 structure Aftermarket where
   vber : Vertical.Agreement
   restrictions : List Restriction := []
+  /-- Arts. 3 and 4. Before June 2022, the conditions of Regulation 330/2010 were
+      established for the day assessed. For transition use the two findings below. -/
+  met330OnDay : Bool := false
+  /-- Regulation 2022/720 Art. 10. The agreement was in force on 31 May 2022. -/
+  inForceOn31May2022 : Bool := false
+  /-- Regulation 2022/720 Art. 10. It met Regulation 330/2010 on that date. -/
+  met330On31May2022 : Bool := false
+  /-- Arts. 3 and 4. The benefit of the general exemption has been withdrawn or
+      disapplied for this agreement, territory and day. -/
+  generalBenefitRemoved : Bool := false
+  /-- Regulation 2022/720 Art. 5, Vertical Guidelines para 246. All obligations excluded from
+      the general exemption can be severed from the remainder of this agreement. -/
+  excludedCanBeSevered : Bool := false
   deriving DecidableEq, Repr
 
-/-- Art. 4: exempt if the agreement meets the VBER (read as the 2022 VBER, Art. 4 referring to
-    330/2010) and contains no Art. 5 restriction, while the MVBER is in force. -/
+/-- Arts. 3 and 4. Apply the general rules for the date assessed. Conditions under
+    Regulation 330/2010 are historical findings. Use Regulation 2022/720 from June 2022,
+    including its Art. 10 transition through May 2023. See MotorVehicleAgreements. -/
+def Aftermarket.generalConditions (a : Aftermarket) (d : Date) : Bool :=
+  !a.generalBenefitRemoved &&
+    if d < BER.vber2022_720.start then a.met330OnDay
+    else (a.vber.exemptOn d && (a.excludedCanBeSevered ||
+           !a.vber.obligations.any Vertical.Obligation.excluded)) ||
+      Vertical.transitional a.inForceOn31May2022 a.met330On31May2022 d
+
+/-- Arts. 4, 5 and 8. The general conditions alone do not excuse the additional
+    aftermarket restrictions, including during the general transition. -/
 def Aftermarket.exemptOn (a : Aftermarket) (d : Date) : Bool :=
-  BER.mvber461_2010.inForce d && a.vber.exempt && a.restrictions.isEmpty
+  BER.mvber461_2010.inForce d && a.generalConditions d && a.restrictions.isEmpty
+
+/-- Art. 4 and Regulation 2022/720 Art. 10. The prior finding must be used for
+    assessments predating the replacement of the general regulation. -/
+theorem before_replacement (a : Aftermarket) (d : Date) (h : d < BER.vber2022_720.start) :
+    a.generalConditions d = (!a.generalBenefitRemoved && a.met330OnDay) := by
+  simp [Aftermarket.generalConditions, h]
 
 /-- Art. 3: from 1 June 2013, agreements for new motor vehicles fall under the general VBER
     only. -/
