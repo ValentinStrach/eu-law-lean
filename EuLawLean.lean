@@ -1709,3 +1709,5 @@ import EuLawLean.IP.TradeMarkApplications
 import EuLawLean.IP.TradeMarkApplicationsTests
 import EuLawLean.IP.TradeMarkOpposition
 import EuLawLean.IP.TradeMarkOppositionTests
+import EuLawLean.Climate.ETSMonitoring
+import EuLawLean.Climate.ETSMonitoringTests
