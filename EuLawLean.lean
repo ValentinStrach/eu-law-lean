@@ -1691,3 +1691,5 @@ import EuLawLean.Competition.ForeignSubsidyFilings
 import EuLawLean.Competition.ForeignSubsidyFilingsTests
 import EuLawLean.Competition.TechnologyTransfer
 import EuLawLean.Competition.TechnologyTransferTests
+import EuLawLean.Environment.PackagingMinimisation
+import EuLawLean.Environment.PackagingMinimisationTests
