@@ -152,10 +152,14 @@ def grantRoute (a : Applicant) (onDate : Date) (appropriationYear : Nat) (financ
 
 /-- Art. 10(1): a Justice contribution and contributions from other Union programmes (including
     shared management) may be combined on disjoint costs up to the action's total eligible
-    costs. The rules of each programme apply to its own contribution; amounts are in cents. -/
+    costs. The inputs describe contributions from Union programmes, identified by canonical
+    basic-act CELEX codes. This tests the cross-programme permission in Art. 10(1). The rules
+    of each programme apply to its own contribution; amounts are in cents. -/
 def cumulativeFundingPermitted (eligibleCostsCents : Nat) (justice : CERV.Contribution)
     (others : List CERV.Contribution) (correspondingProgrammeRulesMet : Bool) : Bool :=
-  correspondingProgrammeRulesMet && CERV.cumulativeOk eligibleCostsCents (justice :: others)
+  justice.programme == "32021R0693" && !others.isEmpty &&
+    others.all (fun c => c.programme != justice.programme) && correspondingProgrammeRulesMet &&
+    CERV.cumulativeOk eligibleCostsCents (justice :: others)
 
 /-- Art. 10(1): even where another programme pays some costs, no individual contribution may
     exceed the total eligible costs of the action. -/

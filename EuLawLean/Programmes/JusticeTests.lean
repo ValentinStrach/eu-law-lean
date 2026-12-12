@@ -61,12 +61,20 @@ def thirdCountry : CERV.Country := ⟨.other, false, some ⟨true, true, true, t
 -- Art. 10(1): Justice pays EUR 60,000 for training; ESF+ pays EUR 40,000 for documented
 -- separate interpretation costs. Moving the same training costs onto both grants fails even
 -- when their sum does not exceed EUR 100,000. Disjoint costs still face the overall cap.
-def trainingGrant : CERV.Contribution := ⟨"Justice", 6_000_000, [1]⟩
-def interpretationGrant : CERV.Contribution := ⟨"ESF+", 4_000_000, [2]⟩
+def trainingGrant : CERV.Contribution := ⟨"32021R0693", 6_000_000, [1]⟩
+def interpretationGrant : CERV.Contribution := ⟨"32021R1057", 4_000_000, [2]⟩
 #guard cumulativeFundingPermitted 10_000_000 trainingGrant [interpretationGrant] true
 #guard !cumulativeFundingPermitted 10_000_000 trainingGrant [{ interpretationGrant with costs := [1] }] true
 #guard !cumulativeFundingPermitted 10_000_000 trainingGrant [{ interpretationGrant with amount := 4_000_001 }] true
 #guard !cumulativeFundingPermitted 10_000_000 trainingGrant [interpretationGrant] false
+
+-- Two Justice grants for separate costs do not qualify for the cross-programme route. An
+-- ordinary single grant and two contributions without a Justice grant use other rules.
+#guard !cumulativeFundingPermitted 10_000_000 trainingGrant
+  [{ interpretationGrant with programme := trainingGrant.programme }] true
+#guard !cumulativeFundingPermitted 10_000_000 trainingGrant [] true
+#guard !cumulativeFundingPermitted 10_000_000 { trainingGrant with programme := "32021R1058" }
+  [interpretationGrant] true
 
 -- Art. 10(2): a justice proposal met the quality threshold but the call exhausted its budget.
 -- An actual label and the receiving programme's conditions are required for direct ESF+ support.
