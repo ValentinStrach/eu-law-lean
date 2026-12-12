@@ -9,11 +9,16 @@
       "6"
     ],
     "covered": [
+      "1",
       "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "note": "Art. 3 covers ordinary forward calendar periods, short hourly periods and the thirty-day conversion for fractions of months. Backward calculation, longer hourly periods and special counting exclusions are outside scope.",
+    "partly": [
       "3"
     ],
-    "note": "Arts. 4 and 5 (time limits for entry into force and acts at a set date) not modelled",
-    "partly": [],
-    "version": "31971R1182"
+    "version": "01971R1182-19710608"
   }
 }
