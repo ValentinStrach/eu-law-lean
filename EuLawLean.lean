@@ -1423,3 +1423,5 @@ import EuLawLean.Statistics.ESSPROS
 import EuLawLean.Statistics.ESSPROSTests
 import EuLawLean.Regional.ESF2014
 import EuLawLean.Regional.ESF2014Tests
+import EuLawLean.CivilJustice.ProtectionMeasures
+import EuLawLean.CivilJustice.ProtectionMeasuresTests
