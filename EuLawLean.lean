@@ -1623,6 +1623,8 @@ import EuLawLean.CivilJustice.AccountPreservationForms
 import EuLawLean.CivilJustice.AccountPreservationFormsTests
 import EuLawLean.Programmes.Justice
 import EuLawLean.Programmes.JusticeTests
+import EuLawLean.Programmes.SolidarityCorps
+import EuLawLean.Programmes.SolidarityCorpsTests
 import EuLawLean.Finance.StatementOfFees
 import EuLawLean.Finance.StatementOfFeesTests
 import EuLawLean.CivilJustice.InsolvencyForms
