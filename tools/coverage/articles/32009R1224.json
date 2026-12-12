@@ -21,6 +21,7 @@
       "15",
       "15a",
       "15b",
+      "16",
       "17",
       "19",
       "19a",
@@ -29,6 +30,7 @@
       "22",
       "23",
       "24",
+      "25",
       "26",
       "27",
       "29",
@@ -41,10 +43,8 @@
       "37",
       "38",
       "39",
-      "39a",
       "40",
       "41",
-      "41a",
       "42",
       "43",
       "44",
@@ -56,7 +56,6 @@
       "49c",
       "50",
       "54a",
-      "54d",
       "55",
       "56",
       "56a",
@@ -135,10 +134,10 @@
       "92",
       "105"
     ],
-    "note": "Logbook tolerances, point system and quota deductions only.",
+    "note": "Logbook tolerances, point system and quota deductions only. The changes deleting Arts. 16 and 25 and inserting Arts. 39a, 41a and 54d apply from 10 January 2028 under Regulation 2023/2842 Art. 7(7).",
     "partly": [
       "14"
     ],
-    "version": "02009R1224-20280110"
+    "version": "02009R1224-20260110"
   }
 }
