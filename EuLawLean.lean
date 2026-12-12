@@ -1271,6 +1271,8 @@ import EuLawLean.Transport.EASA
 import EuLawLean.Transport.EASATests
 import EuLawLean.Transport.InlandNavigationQualifications
 import EuLawLean.Transport.InlandNavigationQualificationsTests
+import EuLawLean.Transport.InlandWaterwayVessels
+import EuLawLean.Transport.InlandWaterwayVesselsTests
 import EuLawLean.Transport.FlagState
 import EuLawLean.Transport.FlagStateTests
 import EuLawLean.Transport.FuelEUMaritime
