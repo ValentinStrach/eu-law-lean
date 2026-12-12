@@ -1,5 +1,6 @@
 import EuLawLean.Time.Reg1182_71
-import EuLawLean.AirPassenger.Reg261
+import EuLawLean.AirPassenger.Regime
+import EuLawLean.AirPassenger.Reg2026_2202.Care
 
 /-!
 # Directive (EU) 2015/2302 on package travel and linked travel arrangements
@@ -52,7 +53,10 @@ still the text that applies on 11 December 2026. CELLAR records two amending act
   unavoidable and extraordinary circumstances. Art. 12(4): refunds within 14 days.
 * Art. 13(3): duty to remedy unless impossible or disproportionate; Art. 13(6): termination for a
   substantial lack of conformity not remedied; Art. 13(7) and (8): accommodation for at most three
-  nights unless Union passenger law gives longer, no limit for persons notified 48 hours before.
+  nights unless applicable Union passenger law gives longer. The limit does not apply to a
+  qualifying traveller or accompanying person whose particular needs were notified at least
+  48 hours before the start, or when the relevant transport provider cannot rely on the
+  circumstances to limit accommodation under applicable Union law.
 * Art. 14(1) to (6): price reduction; compensation and its three defences; contractual cap at
   least three times the price, not for personal injury or damage caused intentionally or with
   negligence; deduction of compensation under Reg. 261/2004 and the other passenger regulations;
@@ -72,6 +76,15 @@ still the text that applies on 11 December 2026. CELLAR records two amending act
   para. 34; that case is outside the model); Art. 12(2) to (4), read with
   Art. 4, precludes national legislation temporarily releasing organisers from refunding within
   14 days during a health crisis.
+* McDonagh, C-12/11, 31 January 2013, paras. 37-42 and 66:
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62011CJ0012>. Under the original
+  Regulation 261/2004, Arts. 5(1)(b) and 9, an air carrier must provide necessary care while
+  a passenger awaits rerouting even after an extraordinary cancellation. Under Art. 13(8)
+  of this Directive that carrier rule also affects the organiser. Regulation (EU) 2026/2202,
+  Art. 1(12), replaces the airline care rule from 23 October 2027 (Art. 3).
+  `CancelledReturnFlight.accommodationDue` selects the applicable air regime by scheduled
+  departure, following the assumption in `AirPassenger.Regime`. Directive 2026/1024 does
+  not amend Art. 13(7)-(8).
 * FTI Touristik, C-396/21, 12 January 2023: under Art. 14(1) the traveller is entitled to a price
   reduction where the lack of conformity is due to restrictions imposed at the destination against
   an infectious disease, even if the same restrictions applied at home and elsewhere; the
@@ -587,18 +600,84 @@ def mustRemedy (impossible disproportionate : Bool) : Bool :=
 def mayTerminateForNonConformity (substantial remediedInTime : Bool) : Bool :=
   substantial && !remediedInTime
 
-/-- Art. 13(7) and (8): nights of accommodation the organiser pays when return is impossible
-    because of unavoidable and extraordinary circumstances: at most three, or the longer period of
-    Union passenger law; no limit for persons with reduced mobility, pregnant women, unaccompanied
-    minors and persons needing medical assistance notified 48 hours before the start. -/
-def accommodationNights (needed unionPeriod : Nat) (vulnerableNotified : Bool) : Nat :=
-  if vulnerableNotified then needed else min needed (max 3 unionPeriod)
+/-- Art. 13(8): the traveller categories for the exception to the accommodation limit.
+    Reduced mobility is assessed under Art. 2(a) of Regulation 1107/2006. -/
+inductive AccommodationTraveller where
+  | ordinary | reducedMobility | companionOfPersonWithReducedMobility
+  | pregnant | unaccompaniedMinor | needsSpecificMedicalAssistance
+  deriving DecidableEq, Repr
 
-/-- Art. 13(7): without a longer Union period, at most three nights. -/
+/-- Art. 13(8), first sentence: the organiser received notice of the particular needs at
+    least 48 hours before the package started. For a companion, the relevant needs are those
+    of the person with reduced mobility whom the companion accompanies. `none` denotes no notice. -/
+def AccommodationTraveller.notifiedException (t : AccommodationTraveller)
+    (noticeHoursBeforeStart : Option Nat) : Bool :=
+  t != .ordinary && noticeHoursBeforeStart.any (fun hours => decide (48 ≤ hours))
+
+/-- Art. 13(8): for each listed category, notice exactly 48 hours before the start suffices. -/
+theorem notified_exception_iff (t : AccommodationTraveller) (h : t ≠ .ordinary) (hours : Nat) :
+    t.notifiedException (some hours) = true ↔ 48 ≤ hours := by
+  simp [AccommodationTraveller.notifiedException, h]
+
+/-- Art. 13(7)-(8): nights of necessary accommodation per traveller, of equivalent category
+    if possible, when unavoidable and extraordinary circumstances prevent the agreed return.
+    A longer Union passenger-rights period applies where relevant. Independently of notice of particular needs, the organiser cannot use
+    the cap if the relevant transport provider could not invoke those circumstances to limit
+    its accommodation liability under the applicable Union law. -/
+def accommodationNights (needed unionPeriod : Nat) (vulnerableNotified : Bool)
+    (carrierCannotInvokeCircumstances : Bool := false) : Nat :=
+  if vulnerableNotified || carrierCannotInvokeCircumstances then needed
+  else min needed (max 3 unionPeriod)
+
+/-- Art. 13(7): without a longer Union period or an Art. 13(8) exception, at most three nights. -/
 theorem accommodation_three_nights (needed : Nat) :
     accommodationNights needed 0 false ≤ 3 := by
-  simp only [accommodationNights, Bool.false_eq_true, ↓reduceIte]
-  exact Nat.le_trans (Nat.min_le_right _ _) (by decide)
+  exact Nat.min_le_right _ _
+
+/-- Art. 13(8), last sentence: the transport provider's inability to rely on the circumstances
+    preserves every necessary night independently of the traveller's category or notice. -/
+theorem carrier_exception_preserves_accommodation (needed unionPeriod : Nat) (notified : Bool) :
+    accommodationNights needed unionPeriod notified true = needed := by
+  simp [accommodationNights]
+
+/-- Art. 13(7)-(8): the agreed return cannot be provided because of unavoidable and
+    extraordinary circumstances. The return flight is covered by Union air passenger law,
+    has been cancelled, and the passenger is awaiting rerouting. `necessaryNights` counts
+    only accommodation genuinely required during that wait. -/
+structure CancelledReturnFlight where
+  scheduledDeparture : EuLaw.AirPassenger.Date
+  necessaryNights : Nat
+  traveller : AccommodationTraveller := .ordinary
+  noticeHoursBeforePackage : Option Nat := none
+  /-- Amended Reg. 261/2004, Arts. 6c(2) and 9(6): what the carrier proves about the cause. -/
+  carrierDefence : Option EuLaw.AirPassenger.Reg2026_2202.Defence := none
+  /-- Amended Reg. 261/2004, Art. 11(3), (10): the passenger or someone they accompany has
+      qualifying specific needs. This includes categories distinct from those in Art. 13(8)
+      of the Package Travel Directive, for example infants. -/
+  specificAirPassengerNeeds : Bool := false
+  deriving Repr
+
+/-- Art. 13(7)-(8): the organiser pays for every necessary night of the covered cancelled
+    return flight under original Reg. 261/2004, Arts. 5(1)(b) and 9 (C-12/11 McDonagh).
+    From 23 October 2027 the carrier's available limitation follows amended Arts. 9(6)
+    and 11(10). The package's own notified-needs exception remains independently effective. -/
+def CancelledReturnFlight.accommodationDue (f : CancelledReturnFlight) : Nat :=
+  let carrierCannotInvoke := match EuLaw.AirPassenger.applicableRegime f.scheduledDeparture with
+    | .reg261 => true
+    | .reg2026_2202 =>
+      -- Art. 9(6) tests only the defence and protected status; elapsed minutes affect other care.
+      !EuLaw.AirPassenger.Reg2026_2202.hotelCapApplies {
+        trigger := .cancellation, waiting := 0, nightsNeeded := f.necessaryNights,
+        defence := f.carrierDefence, specificNeeds := f.specificAirPassengerNeeds }
+  accommodationNights f.necessaryNights 0 (f.traveller.notifiedException f.noticeHoursBeforePackage)
+    carrierCannotInvoke
+
+/-- Art. 13(8), original Reg. 261/2004, Arts. 5 and 9: a carrier defence that defeats
+    monetary compensation leaves these necessary accommodation nights intact (C-12/11). -/
+theorem CancelledReturnFlight.necessaryNights_under_original_regime (f : CancelledReturnFlight)
+    (h : EuLaw.AirPassenger.applicableRegime f.scheduledDeparture = .reg261) :
+    f.accommodationDue = f.necessaryNights := by
+  simp [CancelledReturnFlight.accommodationDue, h, carrier_exception_preserves_accommodation]
 
 /-- Art. 14(1), as read in C-396/21: the price reduction, the value of the services not in
     conformity, unless the lack of conformity is attributable to the traveller. -/

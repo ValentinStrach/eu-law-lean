@@ -173,12 +173,44 @@ def tour : MinParticipants := ⟨8, 15, 336, 0, 504⟩
 #guard mustRemedy false false
 #guard !mustRemedy true false
 #guard mayTerminateForNonConformity true false
--- Volcanic ash: five nights needed, no longer Union period: three nights paid.
+-- Five necessary nights, with no longer Union period or applicable exception: three nights.
 #guard accommodationNights 5 0 false == 3
 -- Where Union passenger law applicable to the return gives four nights: four nights.
 #guard accommodationNights 5 4 false == 4
--- An unaccompanied minor notified 48 hours before: all five nights.
-#guard accommodationNights 5 0 true == 5
+-- A qualifying traveller's needs must be notified at least 48 hours before the start.
+-- This includes the person accompanying a traveller with reduced mobility.
+#guard accommodationNights 5 0
+  (AccommodationTraveller.unaccompaniedMinor.notifiedException (some 48)) == 5
+#guard accommodationNights 5 0
+  (AccommodationTraveller.companionOfPersonWithReducedMobility.notifiedException (some 48)) == 5
+#guard accommodationNights 5 0
+  (AccommodationTraveller.companionOfPersonWithReducedMobility.notifiedException (some 47)) == 3
+#guard !AccommodationTraveller.pregnant.notifiedException none
+#guard !AccommodationTraveller.ordinary.notifiedException (some 72)
+
+-- Seven necessary nights awaiting rerouting after volcanic ash closes the airspace.
+-- Even if the airline could not have avoided the disruption, original Reg. 261/2004
+-- imposes the full duty of care (McDonagh), so the organiser owes all seven nights.
+private def ashReturn : CancelledReturnFlight := {
+  scheduledDeparture := ⟨2026, 12, 12⟩, necessaryNights := 7,
+  carrierDefence := some {
+    circumstance := ⟨.annex .naturalDisaster, true⟩,
+    directCausalLink := true, allReasonableMeasures := true } }
+#guard ashReturn.accommodationDue == 7
+#guard ({ ashReturn with necessaryNights := 0 }).accommodationDue == 0
+#guard ({ ashReturn with scheduledDeparture := ⟨2027, 10, 22⟩ }).accommodationDue == 7
+
+-- The same facts on the first day of amended Art. 9(6) permit a three-night cap.
+private def revisedReturn := { ashReturn with scheduledDeparture := ⟨2027, 10, 23⟩ }
+#guard revisedReturn.accommodationDue == 3
+#guard ({ revisedReturn with carrierDefence := none }).accommodationDue == 7
+-- Two independent protections: an infant under amended air law, and a companion of
+-- a person with reduced mobility whose particular needs were notified to the organiser.
+#guard ({ revisedReturn with specificAirPassengerNeeds := true }).accommodationDue == 7
+#guard ({ revisedReturn with
+    traveller := .companionOfPersonWithReducedMobility, noticeHoursBeforePackage := some 48 }).accommodationDue == 7
+#guard ({ revisedReturn with
+    traveller := .companionOfPersonWithReducedMobility, noticeHoursBeforePackage := some 47 }).accommodationDue == 3
 
 -- C-396/21: pool and beach closed by COVID-19 rules on Gran Canaria, services worth EUR 300.
 #guard priceReduction false 30000 == 30000
