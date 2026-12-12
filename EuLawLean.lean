@@ -1741,3 +1741,5 @@ import EuLawLean.Climate.PermanentRemovalMethods
 import EuLawLean.Climate.PermanentRemovalMethodsTests
 import EuLawLean.Transport.MobileAirConditioning
 import EuLawLean.Transport.MobileAirConditioningTests
+import EuLawLean.Environment.PaintsVOC
+import EuLawLean.Environment.PaintsVOCTests
