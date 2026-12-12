@@ -1591,3 +1591,5 @@ import EuLawLean.CivilJustice.InsolvencyAvoidance
 import EuLawLean.CivilJustice.InsolvencyAvoidanceTests
 import EuLawLean.Statistics.PopulationHousing
 import EuLawLean.Statistics.PopulationHousingTests
+import EuLawLean.Consumer.Timeshare
+import EuLawLean.Consumer.TimeshareTests
