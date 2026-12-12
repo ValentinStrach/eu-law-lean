@@ -54,7 +54,11 @@ unamended, and nothing of the revision is modelled. Sources:
   justification (Case C-209/10 Post Danmark, ECLI:EU:C:2012:172, para. 42), after which the
   authority must still prove abuse; this is modelled like Art. 101(3).
 * Art. 9: recital 13 states that commitment decisions are not appropriate where the Commission
-  intends to impose a fine; this is a condition here.
+  intends to impose a fine. Under Commission v Alrosa (C-441/07 P, paras. 40 to 42) and
+  Orlen v Commission (C-255/22 P, paras. 44 to 47), the proportionality check takes as inputs
+  whether the undertakings actually offered a less onerous, adequate alternative and whether
+  the Commission took third-party interests into account. It imposes no duty on the Commission
+  to devise a less onerous alternative.
 * Art. 11(4): "no later than 30 days before" is a period calculated backwards, to which
   Reg 1182/71 Art. 3(4) does not apply; information on day `d` is in time if `d + 30` is not
   after the day of adoption.
@@ -227,7 +231,14 @@ def Art8.lawful (d : Art8) : Bool :=
 
 /-- Art. 9(2): grounds for reopening. -/
 inductive ReopenGround where
-  | materialChange | breachOfCommitments | incorrectInformation
+  | materialChange
+  | breachOfCommitments
+  /-- Art. 9(2)(c): a decision based on incorrect information provided by the parties. -/
+  | incorrectInformation (providedByParties formedBasisOfDecision : Bool)
+  /-- Art. 9(2)(c): a decision based on incomplete information provided by the parties. -/
+  | incompleteInformation (providedByParties formedBasisOfDecision : Bool)
+  /-- Art. 9(2)(c): a decision based on misleading information provided by the parties. -/
+  | misleadingInformation (providedByParties formedBasisOfDecision : Bool)
   deriving DecidableEq, Repr
 
 /-- Art. 9: commitment decisions. -/
@@ -240,13 +251,30 @@ structure Art9 where
   meetConcerns : Bool
   /-- Recital 13: the Commission intends to impose a fine. -/
   fineIntended : Bool := false
+  /-- Art. 9(1), C-441/07 P, para. 41: the undertakings offered a less onerous commitment
+      that also adequately addresses the preliminary concerns. -/
+  lessOnerousAdequateOffer : Bool
+  /-- Art. 9(1), C-441/07 P, para. 41 and C-255/22 P, paras. 46 and 47: the Commission
+      took third-party interests into account. -/
+  thirdPartyInterestsConsidered : Bool
   deriving DecidableEq, Repr
 
+/-- Art. 9(1) and recital 13: the conditions for a commitment decision, including the
+    proportionality check in C-441/07 P, para. 41 and C-255/22 P, paras. 44 to 47. -/
 def Art9.lawful (d : Art9) : Bool :=
-  d.intendsArt7 && d.preliminaryAssessment && d.meetConcerns && !d.fineIntended
+  d.intendsArt7 && d.preliminaryAssessment && d.meetConcerns && !d.fineIntended &&
+    !d.lessOnerousAdequateOffer && d.thirdPartyInterestsConsidered
 
-/-- Art. 9(2): the Commission may reopen only on the listed grounds. -/
-def mayReopen (grounds : List ReopenGround) : Bool := !grounds.isEmpty
+/-- Art. 9(2)(a) to (c): the Commission may reopen if at least one ground applies.
+    Under point (c), the information must have come from the parties and formed the basis
+    of the decision. -/
+def mayReopen (grounds : List ReopenGround) : Bool :=
+  grounds.any fun
+    | .materialChange | .breachOfCommitments => true
+    | .incorrectInformation providedByParties formedBasisOfDecision
+    | .incompleteInformation providedByParties formedBasisOfDecision
+    | .misleadingInformation providedByParties formedBasisOfDecision =>
+        providedByParties && formedBasisOfDecision
 
 /-- Art. 10: finding of inapplicability, on the Commission's own initiative, where the
     Community public interest so requires. -/
