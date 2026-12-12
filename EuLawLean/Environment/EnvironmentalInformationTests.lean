@@ -128,12 +128,50 @@ private def notice : RefusalNotice := { requestInWriting := true, writtenOrElect
 #guard !notice.compliant [] march2 none [.g1d_unfinished]
 #guard ({ notice with unfinishedDetails := true }).compliant [] march2 none [.g1d_unfinished]
 
--- Art. 5: in situ examination free; copies at 20 EUR against a reasonable 50 EUR.
+-- Art. 5: in situ examination free; copies at their 20 EUR cost against a reasonable 50 EUR.
 #guard !({ service := .inSituExamination, amountCents := 500, reasonableCapCents := 5000, schedulePublished := true } : Charge).lawful
 #guard ({ service := .registerAccess, amountCents := 0, reasonableCapCents := 0, schedulePublished := false } : Charge).lawful
-#guard ({ service := .supply, amountCents := 2000, reasonableCapCents := 5000, schedulePublished := true } : Charge).lawful
+#guard ({ service := .supply, amountCents := 2000, reasonableCapCents := 5000, schedulePublished := true, eligibleSupplyCostsCents := some 2000 } : Charge).lawful
 #guard !({ service := .supply, amountCents := 6000, reasonableCapCents := 5000, schedulePublished := true } : Charge).lawful
 #guard !({ service := .supply, amountCents := 2000, reasonableCapCents := 5000, schedulePublished := false } : Charge).lawful
+
+-- Art. 5(2), C-71/14: a council supplies a property-search result. Two bills with
+-- the same total and ceiling differ only in which work the overhead funded.
+private def propertySearchFee : Charge := {
+  service := .supply
+  amountCents := 2000
+  reasonableCapCents := 2000
+  eligibleSupplyCostsCents := some 2000
+  schedulePublished := true
+  costFactors := [.postageOrCopying, .answeringRequest, .overheadForAnsweringRequest]
+}
+#guard propertySearchFee.lawful
+#guard !({ propertySearchFee with
+  costFactors := [.postageOrCopying, .answeringRequest, .overheadForMaintainingDatabase] }).lawful
+#guard !({ propertySearchFee with costFactors := [.maintainingDatabase], amountCents := 1 }).lawful
+#guard !({ propertySearchFee with reasonableCapCents := 1999 }).lawful
+-- A council sets a EUR 20 tariff for an ordinary property search. Its substantiated supply
+-- costs, including attributable overheads, are EUR 8. The non-deterrent total is still too high.
+private def markedUpSearch : Charge := { propertySearchFee with eligibleSupplyCostsCents := some 800 }
+#guard markedUpSearch.assessment? == some false
+#guard ({ markedUpSearch with amountCents := 800 }).assessment? == some true
+#guard ({ markedUpSearch with eligibleSupplyCostsCents := none }).assessment? == none
+#guard ({ markedUpSearch with eligibleSupplyCostsCents := none, schedulePublished := false }).assessment? == some false
+
+-- Recital 18: a public weather service relies on commercial supply to continue collecting and
+-- publishing its observations. A market-based EUR 20 charge may exceed its EUR 8 supply cost.
+private def weatherServiceFee : Charge := { markedUpSearch with
+  commercialSupply := some { necessaryForContinuedCollectionAndPublication := true, chargeIsMarketBased := true } }
+#guard weatherServiceFee.assessment? == some true
+#guard ({ weatherServiceFee with commercialSupply := some ⟨false, true⟩ }).assessment? == some false
+#guard ({ weatherServiceFee with commercialSupply := some ⟨true, false⟩ }).assessment? == some false
+#guard ({ weatherServiceFee with amountCents := 800, commercialSupply := some ⟨false, true⟩ }).assessment? == some true
+#guard ({ weatherServiceFee with service := .inSituExamination }).assessment? == some false
+-- Art. 5(3): publication alone does not establish that the schedule and the circumstances
+-- of levying or waiving the fee have been made available to applicants.
+#guard !({ propertySearchFee with scheduleAvailable := false }).lawful
+#guard !({ propertySearchFee with levyAndWaiverConditionsDisclosed := false }).lawful
+#guard ({ propertySearchFee with amountCents := 0, schedulePublished := false }).lawful
 
 -- Art. 6(1): no answer, a late answer, an answer in time.
 #guard ignored [] march2 none none
