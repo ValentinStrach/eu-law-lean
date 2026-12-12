@@ -12,9 +12,10 @@ Regulation 2022/720 from 1 June 2022 in its
 For the one-year transition see Art. 10 of
 <https://eur-lex.europa.eu/eli/reg/2022/720/2024-02-11/eng>.
 
-The unit assessed is a vertical restraint. Assess the sale of a new vehicle and the
-aftermarket terms separately even in one contract. Failure to qualify does not determine
-an infringement. Earlier exemption conditions, indirect control and the object of a
+Assess the whole vertical agreement for the relevant activity. Where a contract includes
+both new vehicle sales and aftermarkets, the latter assessment must include every Art. 5
+clause of the agreement, even when examining an otherwise unobjectionable supply term.
+Failure to qualify does not determine an infringement. Earlier exemption conditions, indirect control and the object of a
 restriction, including effects of combinations of terms under the parties' control, are
 legal findings. The Art. 6 measure is assumed still effective for the day in question.
 -/
@@ -194,7 +195,7 @@ inductive Subject where
   deriving Repr
 
 /-- Arts. 1 to 6. The parties' facts and the general vertical conditions supplied in
-    `terms` include connected undertakings. Only list restrictions for this restraint.
+    `terms` include connected undertakings.
     Eligibility under 1400/2002 is supplied for new vehicles in the Art. 2 period.
     For the Art. 4 reference to the general conditions, this Regulation itself is not
     the disqualifying other BER in Art. 2(7) of Regulation 2022/720. -/
@@ -205,7 +206,9 @@ structure Case where
   subject : Subject
   terms : Aftermarket
   newVehicleMet1400 : Bool := false
-  clauses : List Clause := []
+  /-- Arts. 4 and 5. All relevant clauses of the agreement, including those affecting
+      other sales or services. Supply an explicit empty list if there are none. -/
+  agreementClauses : List Clause
   regulation : Option Disapplication := none
   deriving Repr
 
@@ -235,15 +238,15 @@ def Case.covered (c : Case) (day : Date) : Bool :=
   | .newVehicle1400 => applicable && c.newVehicleMet1400
   | .newVehicleGeneral => c.terms.generalConditions day
   | .aftermarket => applicable && c.terms.exemptOn day &&
-      (c.clauses.filterMap (Clause.ground c.supplier)).isEmpty
+      (c.agreementClauses.filterMap (Clause.ground c.supplier)).isEmpty
 
 /-- Art. 5. Any one of the classified aftermarket grounds removes the exemption. -/
 theorem ground_blocks (c : Case) (day : Date) (hr : c.route day = .aftermarket)
-    (cl : Clause) (g : Restriction) (h : cl ∈ c.clauses)
+    (cl : Clause) (g : Restriction) (h : cl ∈ c.agreementClauses)
     (hg : Clause.ground c.supplier cl = some g) : c.covered day = false := by
-  have hm : g ∈ c.clauses.filterMap (Clause.ground c.supplier) :=
+  have hm : g ∈ c.agreementClauses.filterMap (Clause.ground c.supplier) :=
     List.mem_filterMap.mpr ⟨cl, h, hg⟩
-  have hn : c.clauses.filterMap (Clause.ground c.supplier) ≠ [] :=
+  have hn : c.agreementClauses.filterMap (Clause.ground c.supplier) ≠ [] :=
     List.ne_nil_of_mem hm
   simp [Case.covered, hr, hn]
 

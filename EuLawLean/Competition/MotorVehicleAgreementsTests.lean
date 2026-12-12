@@ -36,6 +36,7 @@ private def base : Case :=
     vehicle := ⟨true, true, 4⟩
     supplier := 2
     subject := .repairOrMaintenance
+    agreementClauses := []
     terms := { vber := { supplierShares := [2000], buyerShares := [500] } } }
 
 #guard base.covered today
@@ -73,10 +74,16 @@ private def system : Distribution := ⟨true, true⟩
 private def partsBan : Clause :=
   .memberSaleBan system true .replacement (.repairer garage) true
 
+/- One contract for both servicing and spare parts. Even an ordinary parts discount
+   cannot retain the block exemption when the same contract contains the sales ban. -/
+private def mixed : Case := { base with agreementClauses := [partsBan] }
+#guard !mixed.covered today
+#guard !{ mixed with subject := .spareParts .necessaryConsumable }.covered today
+#guard { mixed with subject := .spareParts .necessaryConsumable, agreementClauses := [] }.covered today
+
 #guard partsBan.ground 2 == some .sparePartsToIndependentRepairers
 #guard partsBan.ground 1 == none
-#guard !{ base with clauses := [partsBan] }.covered today
-#guard { base with supplier := 1, clauses := [partsBan] }.covered today
+#guard { base with supplier := 1, agreementClauses := [partsBan] }.covered today
 #guard (Clause.memberSaleBan ⟨true, false⟩ true .replacement (.repairer garage) true).ground 2 == none
 #guard (Clause.memberSaleBan system false .replacement (.repairer garage) true).ground 2 == none
 #guard (Clause.memberSaleBan system true .fuel (.repairer garage) true).ground 2 == none
@@ -99,7 +106,7 @@ private def markBan : Clause := .markBan true true true
 #guard (Clause.markBan false true true).ground 2 == none
 #guard (Clause.markBan true false true).ground 2 == none
 #guard (Clause.markBan true true false).ground 2 == none
-#guard !{ base with clauses := [.markBan true false true, markBan] }.covered today
+#guard !{ base with agreementClauses := [.markBan true false true, markBan] }.covered today
 #guard !{ base with terms := { base.terms with restrictions := [.componentLogo] } }.covered today
 #guard !{ base with terms := { base.terms with generalBenefitRemoved := true } }.covered today
 #guard !{ base with terms := { vber := { base.terms.vber with buyerShares := [3001] } } }.covered today
@@ -120,7 +127,7 @@ private def transition : Case :=
 #guard transition.covered ⟨2022, 6, 1⟩
 #guard transition.covered ⟨2023, 5, 31⟩
 #guard !transition.covered ⟨2023, 6, 1⟩
-#guard !{ transition with clauses := [toolBan] }.covered ⟨2023, 5, 31⟩
+#guard !{ transition with agreementClauses := [toolBan] }.covered ⟨2023, 5, 31⟩
 #guard !{ transition with terms := { transition.terms with met330On31May2022 := false } }.covered
   ⟨2023, 5, 31⟩
 
