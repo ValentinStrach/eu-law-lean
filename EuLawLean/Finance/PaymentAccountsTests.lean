@@ -181,10 +181,24 @@ def withOption : MemberStateOptions := { noOptions with existingAccountRefusal :
 #guard !mayRefuse noOptions { asylumSeeker with status := .nonExpellable }
 #guard mayRefuse noOptions { asylumSeeker with status := .notCovered }
 
+-- A qualifying national anti-abuse rule applies to this applicant. A State may give its
+-- bank discretion or impose a duty. Only the latter requires refusal absent an AML issue.
+private def antiAbuseRule : MemberStateOptions := { noOptions with nationalRefusalCases := true }
+private def applicantInCase : Application := { asylumSeeker with nationalCase := true }
+#guard mayRefuse antiAbuseRule applicantInCase
+#guard !refusalMandatory applicantInCase antiAbuseRule .discretionary
+#guard refusalMandatory applicantInCase antiAbuseRule .mandatory
+#guard !refusalMandatory applicantInCase noOptions .mandatory
+#guard !refusalMandatory asylumSeeker antiAbuseRule .mandatory
+#guard refusalMandatory amlCase antiAbuseRule .discretionary
+
 -- Complete application on Monday 7 December 2026: decision by Monday 21 December.
 #guard Date.ofDays (accessDecisionDeadline [] ⟨2026, 12, 7⟩) == ⟨2026, 12, 21⟩
 -- On Friday 18 December, with Christmas closing days: Tuesday 5 January 2027.
 #guard Date.ofDays (accessDecisionDeadline xmas ⟨2026, 12, 18⟩) == ⟨2027, 1, 5⟩
+#guard accessDecisionTimely xmas ⟨2026, 12, 18⟩ ⟨2027, 1, 5⟩ true
+#guard !accessDecisionTimely xmas ⟨2026, 12, 18⟩ ⟨2027, 1, 6⟩ true
+#guard !accessDecisionTimely xmas ⟨2026, 12, 18⟩ ⟨2026, 12, 30⟩ false
 #guard !tyingAllowed .additionalService true
 #guard tyingAllowed .shares true && !tyingAllowed .shares false
 #guard !tyingAllowed .overdraft true
@@ -213,6 +227,19 @@ def withOption : MemberStateOptions := { noOptions with existingAccountRefusal :
 #guard !terminationLawful noOptions [.inactivity] ⟨2026, 12, 31⟩ ⟨2027, 2, 27⟩
 -- Fraudulent application: immediate (Art. 19(4)).
 #guard terminationLawful noOptions [.incorrectInformation] ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩
+-- The bank terminates on 15 January for deliberate illegal use, or for a false statement
+-- without which the applicant would have had no right to the account. Neither decision may
+-- schedule termination for December. A mistaken contact detail alone does not justify closure.
+#guard !terminationLawful noOptions [.illegalUse] ⟨2026, 1, 15⟩ ⟨2026, 12, 15⟩
+#guard !terminationLawful noOptions [.incorrectInformation true] ⟨2026, 1, 15⟩ ⟨2026, 12, 15⟩
+#guard !terminationLawful noOptions [.incorrectInformation false] ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩
+-- A second qualifying account remains a valid notice ground despite an immaterial error.
+#guard !terminationLawful noOptions [.incorrectInformation false, .secondAccount] ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩
+#guard terminationLawful noOptions [.incorrectInformation false, .secondAccount] ⟨2026, 1, 15⟩ ⟨2026, 3, 15⟩
+#guard terminationLawful noOptions [.secondAccount] ⟨2026, 1, 15⟩ ⟨2026, 3, 24⟩
+-- When the bank relies on an established immediate ground as well, the immediate rule governs.
+#guard terminationLawful noOptions [.illegalUse, .secondAccount] ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩
+#guard !terminationLawful noOptions [.illegalUse, .secondAccount] ⟨2026, 1, 15⟩ ⟨2026, 3, 15⟩
 -- National case without national law: unlawful (Art. 19(3)).
 #guard !terminationLawful noOptions [.nationalCase] ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩
 /-- Test fixture: Member State using the Art. 19(3) option. -/

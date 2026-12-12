@@ -13,8 +13,10 @@ ELI http://data.europa.eu/eli/dir/2014/92/oj.
 
 ## Version used
 
-Original text 32014L0092. CELLAR records no amending act and no corrigendum, and no
-consolidated version; the original text is the text applicable on 11 December 2026. The
+English OJ text 32014L0092. As checked on 12 December 2026, CELLAR lists no amending act.
+The three corrigenda concern other language versions. The consolidation 02014L0092-20140828
+is available in Czech. Arts. 16 and 19 were checked against the
+[English OJ](https://eur-lex.europa.eu/eli/dir/2014/92/oj/eng). The
 references to Directive 2007/64/EC (payment services) and Directive 2005/60/EC (money
 laundering) are kept as written in the text.
 
@@ -62,12 +64,13 @@ laundering) are kept as written in the text.
 * Art. 14(1)(a) to (e): information on the switching service.
 * Art. 16(2): right of access for consumers legally resident in the Union (including no fixed
   address and asylum seekers) and non-expellable consumers without residence permit; optional
-  genuine-interest requirement. Art. 16(3): decision at the latest 10 business days after a
-  complete application. Art. 16(4): mandatory refusal for money laundering or terrorist
-  financing. Art. 16(5): optional refusal where the consumer already holds a domestic account
-  with the Art. 17(1) services, save where he declares notice of closure. Art. 16(6): limited
-  national cases. Art. 16(7): written and free notice of the specific reason unless national
-  security, public policy or Directive 2005/60/EC preclude it. Art. 16(9): no tying.
+  genuine-interest requirement. Art. 16(3): decision without undue delay and at the latest
+  10 business days after a complete application. Art. 16(4): mandatory refusal for money
+  laundering or terrorist financing. Art. 16(5): optional refusal where the consumer already
+  holds a domestic account with the Art. 17(1) services, save where he declares notice of closure. Art. 16(6): limited
+  national cases may permit or require refusal. Art. 16(7): disclosure of the specific
+  reason unless national security, public policy or Directive 2005/60/EC preclude it.
+  Art. 16(9): no tying.
 * Art. 17(1): services (a) to (d); Art. 17(5): for (a), (b), (c) and (d)(ii) except credit
   cards, only reasonable fees irrespective of the number of operations; Art. 17(6): for direct
   debits, credit card payments and credit transfers, an optional minimum number of operations at
@@ -102,19 +105,22 @@ laundering) are kept as written in the text.
 7. Art. 17(6): above the national minimum number of operations, the fee is capped by the usual
    pricing only; without a national minimum every operation is at the reasonable fee (Art. 18(1)).
    The reasonable fee itself (Art. 18(3) criteria) is an input.
-8. Art. 19(4): where several grounds are invoked and one is (a) or (c), the termination may take
-   effect immediately; otherwise two months after the notice. Every ground invoked must be
-   available (a national case only where national law provides one under Art. 19(3)), although
-   Art. 19(2) needs only one condition to be met: the caller lists only the grounds relied on. "More than 24 consecutive months"
-   means strictly after the same day 24 months after the last transaction.
+8. Art. 19(2) to (4): once the bank terminates on ground (a) or qualifying ground (c), the
+   effect is immediate, represented at day resolution. Otherwise at least two months' notice
+   is required. For mixed grounds we apply the immediate rule when the bank relies on an
+   established (a) or (c) ground. At least one ground must qualify. The decision/notice date
+   is the date the bank acts, not the date when it discovered the facts. "More than 24
+   consecutive months" means strictly after the same day 24 months after the last transaction.
 9. Art. 29(2)(b) to (d) and Art. 3(5) run from the entry into force of the delegated act of
    Art. 3(4), taken as an input (it was not checked in this run).
 
 Pending proposals were not checked against their text; none is modelled.
 
 Not modelled: Art. 3 content of the lists, Art. 4(4) to (7) glossary and ITS, Art. 5(4) and
-(5), Art. 7(2) and (4), Art. 15, Art. 16(1), (8) and (10), Art. 17(2), (3), (4) and (7),
-Art. 18(3) and (4), Art. 19(1) and (5), Art. 20, Arts. 21 to 26 (authorities, cooperation,
+(5), Art. 7(2) and (4), Art. 15, Art. 16(1), (8) and (10), verification under Art. 16(5)
+and the notice formalities and complaint information under Art. 16(7), Art. 17(2), (3), (4)
+and (7), Art. 18(3) and (4), notice formalities under Art. 19(4), Art. 19(1) and (5),
+Art. 20, Arts. 21 to 26 (authorities, cooperation,
 dispute resolution, Art. 25 mechanism, penalties), Art. 31.
 -/
 
@@ -741,11 +747,13 @@ structure MemberStateOptions where
   genuineInterestRequired : Bool
   /-- Art. 16(5): refusal where the consumer holds a domestic account. -/
   existingAccountRefusal : Bool
-  /-- Art. 16(6): limited and specific national refusal cases identified. -/
+  /-- Art. 16(6): national law identifies limited and specific cases to facilitate free
+      access under Art. 25 or prevent abuse. -/
   nationalRefusalCases : Bool
   /-- Art. 17(6): minimum number of operations at reasonable fees. -/
   minimumOperations : Option Nat
-  /-- Art. 19(3): additional national termination cases identified. -/
+  /-- Art. 19(3): national law identifies additional limited and specific cases to prevent
+      abuse of the right to access a basic account. -/
   nationalTerminationCases : Bool
   deriving Repr
 
@@ -781,7 +789,7 @@ inductive RefusalGround where
   | moneyLaundering
   /-- Art. 16(5): existing domestic account (optional). -/
   | existingAccount
-  /-- Art. 16(6): national case (optional). -/
+  /-- Art. 16(6): applicable national case, whose effect depends on its national rule. -/
   | nationalCase
   deriving DecidableEq, Repr
 
@@ -798,8 +806,19 @@ def groundApplies (o : MemberStateOptions) (a : Application) : RefusalGround →
       o.existingAccountRefusal && a.holdsDomesticAccount && !a.declaredClosureNotice
   | .nationalCase => o.nationalRefusalCases && a.nationalCase
 
-/-- Art. 16(4): refusal is mandatory for money laundering or terrorist financing. -/
-def refusalMandatory (a : Application) : Bool := a.moneyLaunderingInfringement
+/-- Art. 16(6): a qualifying national rule either leaves refusal to the institution
+    or requires it in the particular case. -/
+inductive NationalRefusalEffect where
+  | discretionary | mandatory
+  deriving DecidableEq, Repr
+
+/-- Art. 16(4) and (6): refusal is compulsory for an AML infringement and for any applicable
+    national case in which the identified rule requires refusal. Without a national rule,
+    only the Union obligation under paragraph 4 applies. -/
+def refusalMandatory (a : Application) (o : MemberStateOptions := noOptions)
+    (nationalEffect : NationalRefusalEffect := .discretionary) : Bool :=
+  a.moneyLaunderingInfringement ||
+    (groundApplies o a .nationalCase && nationalEffect == .mandatory)
 
 /-- Art. 16(2) to (6): the credit institution may refuse only on a listed ground. -/
 def mayRefuse (o : MemberStateOptions) (a : Application) : Bool :=
@@ -819,7 +838,17 @@ theorem mayRefuse_iff (o : MemberStateOptions) (a : Application) :
 /-- Art. 16(4): a mandatory refusal is always a permitted refusal. -/
 theorem mandatory_implies_may (o : MemberStateOptions) (a : Application)
     (h : refusalMandatory a = true) : mayRefuse o a = true :=
-  (mayRefuse_iff o a).2 ⟨.moneyLaundering, h⟩
+  (mayRefuse_iff o a).2 ⟨.moneyLaundering, by simpa [refusalMandatory, groundApplies] using h⟩
+
+/-- Art. 16(4) and (6): a duty to refuse, including a national duty, always has a ground
+    on which refusal is permitted. -/
+theorem mandatory_under_national_rule_implies_may (o : MemberStateOptions) (a : Application)
+    (rule : NationalRefusalEffect) (h : refusalMandatory a o rule = true) :
+    mayRefuse o a = true := by
+  apply (mayRefuse_iff o a).2
+  rcases Bool.or_eq_true_iff.mp h with aml | national
+  · exact ⟨.moneyLaundering, aml⟩
+  · exact ⟨.nationalCase, (Bool.and_eq_true_iff.mp national).1⟩
 
 /-- Art. 16(5): a consumer who declares notice of closure of his account cannot be refused on
     the ground of that account. -/
@@ -837,6 +866,13 @@ theorem noOptions_must_open (a : Application) (h1 : hasRightOfAccess a.status = 
     days after receipt of a complete application. -/
 def accessDecisionDeadline (hol : List Date) (completeApplication : Date) : Nat :=
   addWorkingDays hol completeApplication.toDays 10
+
+/-- Art. 16(3): timeliness of the decision on a completed application, measured from its
+    receipt. Undue delay is assessed separately from the ten-business-day limit. -/
+def accessDecisionTimely (hol : List Date) (completeApplication decision : Date)
+    (withoutUndueDelay : Bool) : Bool :=
+  withoutUndueDelay && decide (completeApplication ≤ decision) &&
+    decide (decision.toDays ≤ accessDecisionDeadline hol completeApplication)
 
 /-- Art. 16(3): the deadline is a business day. -/
 theorem accessDecisionDeadline_isWorking (hol : List Date) (d : Date) :
@@ -950,8 +986,10 @@ inductive TerminationGround where
   | illegalUse
   /-- (b) no transaction for more than 24 consecutive months. -/
   | inactivity
-  /-- (c) incorrect information to obtain the account. -/
-  | incorrectInformation
+  /-- (c) incorrect information given to obtain the account. The ground qualifies only if the
+      correct facts would have excluded the right. The bare constructor denotes this established
+      statutory ground. -/
+  | incorrectInformation (correctFactsWouldExcludeRight : Bool := true)
   /-- (d) no longer legally resident in the Union. -/
   | noLongerResident
   /-- (e) second account with the Art. 17(1) services opened in the same Member State. -/
@@ -962,7 +1000,8 @@ inductive TerminationGround where
 
 /-- Art. 19(4): grounds (a) and (c) take effect immediately. -/
 def TerminationGround.immediate : TerminationGround → Bool
-  | .illegalUse | .incorrectInformation => true
+  | .illegalUse => true
+  | .incorrectInformation material => material
   | _ => false
 
 /-- Art. 19(4): only grounds (a) and (c) of Art. 19(2) take effect immediately. -/
@@ -975,8 +1014,10 @@ theorem immediate_iff (g : TerminationGround) :
 def inactivityGround (lastTransaction asOf : Date) : Bool :=
   decide (lastTransaction.addMonths 24 < asOf)
 
-/-- Art. 19(3): a ground is available only if national law provides for a national case. -/
+/-- Art. 19(2)(c) and (3): incorrect information must have affected entitlement, and a
+    national case requires a qualifying national rule. Other grounds are supplied as findings. -/
 def groundAvailable (o : MemberStateOptions) : TerminationGround → Bool
+  | .incorrectInformation material => material
   | .nationalCase => o.nationalTerminationCases
   | _ => true
 
@@ -985,10 +1026,21 @@ def groundAvailable (o : MemberStateOptions) : TerminationGround → Bool
 def earliestTermination (gs : List TerminationGround) (notice : Date) : Date :=
   if gs.any TerminationGround.immediate then notice else notice.addMonths 2
 
-/-- Art. 19(2) to (4): a termination on `effect` notified on `notice` is lawful. -/
+/-- Art. 19(2) to (4): the grounds and date of effect satisfy the termination rule.
+    The bank must have at least one valid ground. Once it acts on an immediate ground, effect
+    on a later day is excluded. Other notice formalities are assumed satisfied. -/
 def terminationLawful (o : MemberStateOptions) (gs : List TerminationGround)
     (notice effect : Date) : Bool :=
-  !gs.isEmpty && gs.all (groundAvailable o) && decide (earliestTermination gs notice ≤ effect)
+  gs.any (groundAvailable o) &&
+    if gs.any TerminationGround.immediate then effect == notice
+    else decide (notice.addMonths 2 ≤ effect)
+
+/-- Art. 19(4): when a bank terminates on a qualifying immediate ground, a lawful termination
+    takes effect on its decision date, including when another ground was also invoked. -/
+theorem immediate_termination_same_day (o : MemberStateOptions) (gs : List TerminationGround)
+    (notice effect : Date) (hi : gs.any TerminationGround.immediate = true)
+    (h : terminationLawful o gs notice effect = true) : effect = notice := by
+  simpa [terminationLawful, hi] using (Bool.and_eq_true_iff.mp h).2
 
 /-- Art. 19(2): without any ground there is no unilateral termination. -/
 theorem no_ground_no_termination (o : MemberStateOptions) (n e : Date) :
