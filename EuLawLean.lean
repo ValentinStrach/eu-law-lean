@@ -1737,3 +1737,5 @@ import EuLawLean.Climate.CarbonUnits
 import EuLawLean.Climate.CarbonUnitsTests
 import EuLawLean.Climate.CarbonGovernance
 import EuLawLean.Climate.CarbonGovernanceTests
+import EuLawLean.Climate.PermanentRemovalMethods
+import EuLawLean.Climate.PermanentRemovalMethodsTests
