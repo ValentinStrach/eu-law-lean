@@ -853,6 +853,8 @@ import EuLawLean.Citizenship.CitizensInitiative
 import EuLawLean.Citizenship.CitizensInitiativeTests
 import EuLawLean.Citizenship.EPElections
 import EuLawLean.Citizenship.EPElectionsTests
+import EuLawLean.Citizenship.PublicDocuments
+import EuLawLean.Citizenship.PublicDocumentsTests
 import EuLawLean.Regional.BridgeForEU
 import EuLawLean.Regional.BridgeForEUTests
 import EuLawLean.Competition.Reg17Transition
