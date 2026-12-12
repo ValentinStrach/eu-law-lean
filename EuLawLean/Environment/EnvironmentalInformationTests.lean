@@ -135,6 +135,26 @@ private def notice : RefusalNotice := { requestInWriting := true, writtenOrElect
 #guard !({ service := .supply, amountCents := 6000, reasonableCapCents := 5000, schedulePublished := true } : Charge).lawful
 #guard !({ service := .supply, amountCents := 2000, reasonableCapCents := 5000, schedulePublished := false } : Charge).lawful
 
+-- Art. 5(2), C-71/14: a council supplies a property-search result. Two bills with
+-- the same total and ceiling differ only in which work the overhead funded.
+private def propertySearchFee : Charge := {
+  service := .supply
+  amountCents := 2000
+  reasonableCapCents := 2000
+  schedulePublished := true
+  costFactors := [.postageOrCopying, .answeringRequest, .overheadForAnsweringRequest]
+}
+#guard propertySearchFee.lawful
+#guard !({ propertySearchFee with
+  costFactors := [.postageOrCopying, .answeringRequest, .overheadForMaintainingDatabase] }).lawful
+#guard !({ propertySearchFee with costFactors := [.maintainingDatabase], amountCents := 1 }).lawful
+#guard !({ propertySearchFee with reasonableCapCents := 1999 }).lawful
+-- Art. 5(3): publication alone does not establish that the schedule and the circumstances
+-- of levying or waiving the fee have been made available to applicants.
+#guard !({ propertySearchFee with scheduleAvailable := false }).lawful
+#guard !({ propertySearchFee with levyAndWaiverConditionsDisclosed := false }).lawful
+#guard ({ propertySearchFee with amountCents := 0, schedulePublished := false }).lawful
+
 -- Art. 6(1): no answer, a late answer, an answer in time.
 #guard ignored [] march2 none none
 #guard ignored [] march2 none (some ⟨2026, 4, 15⟩)

@@ -7,10 +7,12 @@ import EuLawLean.Time.Reg1182_71
 Source: Directive 2003/4/EC of the European Parliament and of the Council of 28 January 2003 on
 public access to environmental information and repealing Council Directive 90/313/EEC,
 OJ L 41, 14.2.2003, p. 26, ELI <http://data.europa.eu/eli/dir/2003/4/oj>. Version used: the
-original text, CELEX 32003L0004 (CELLAR records no amending act and no consolidated version;
-checked 11 December 2026). The reference to Directive 95/46/EC in Art. 4(2) is read as a
+original text, CELEX 32003L0004. CELLAR lists a base-date record (02003L0004-20030214) and
+no amending act as of 12 December 2026. The reference to Directive 95/46/EC in Art. 4(2) is read as a
 reference to Regulation (EU) 2016/679 under its Art. 94(2); the data protection rules are not
 modelled here (see `EuLawLean/GDPR/`).
+The Art. 5 charging rule follows East Sussex County Council, C-71/14, EU:C:2015:656,
+paras. 29 and 35 to 45: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0071>.
 
 ## Checked figures and rules
 * Art. 1: objectives (access on request, progressive dissemination); context only.
@@ -562,22 +564,60 @@ inductive Service where
   | supply
   deriving DecidableEq, Repr
 
+/-- Art. 5(2), C-71/14, paras. 35 to 41: factors used to calculate the fee for an
+    individual request. Overheads are classified by the work to which they are attributable. -/
+inductive CostFactor where
+  | postageOrCopying | answeringRequest | overheadForAnsweringRequest | otherSupplyCost
+  | maintainingDatabase | overheadForMaintainingDatabase | otherNonSupplyCost
+  deriving DecidableEq, Repr
+
+/-- Art. 5(2), C-71/14, paras. 36 to 41: only costs of supplying the requested information
+    are eligible. Searching for it and preparing the requested format count as answering. -/
+def CostFactor.recoverable : CostFactor → Bool
+  | .postageOrCopying | .answeringRequest | .overheadForAnsweringRequest | .otherSupplyCost => true
+  | .maintainingDatabase | .overheadForMaintainingDatabase | .otherNonSupplyCost => false
+
 /-- Art. 5: a charge, in cents. -/
 structure Charge where
   service : Service
   amountCents : Nat
-  /-- Art. 5(2): the reasonable amount (input). -/
+  /-- Art. 5(2), C-71/14, paras. 42 to 44: adjudicated reasonable ceiling taking both
+      the applicant's means and objective reasonableness in the public interest into account. -/
   reasonableCapCents : Nat
-  /-- Art. 5(3): a schedule of charges is published. -/
+  /-- Art. 5(3): the authority published its schedule of fees. -/
   schedulePublished : Bool
+  /-- Art. 5(2): cost factors included in the calculation. An aggregate figure given
+      without itemisation assumes its underlying costs all relate to supplying information. -/
+  costFactors : List CostFactor := []
+  /-- Art. 5(3): the published schedule is also made available to applicants. -/
+  scheduleAvailable : Bool := true
+  /-- Art. 5(3): the authority also publishes and makes available the circumstances
+      under which charges may be levied or waived. -/
+  levyAndWaiverConditionsDisclosed : Bool := true
   deriving Repr
 
-/-- Art. 5(1) to (3): the charge is lawful. -/
+/-- Art. 5(1) to (3), C-71/14, para. 29: a paid supply must pass both the cost-factor
+    and reasonable-amount tests, as well as the publication requirements. A zero charge
+    tests this transaction only, independently of fees charged to others by the authority. -/
 def Charge.lawful (c : Charge) : Bool :=
   match c.service with
   | .registerAccess | .inSituExamination => c.amountCents == 0
   | .supply => decide (c.amountCents ≤ c.reasonableCapCents) &&
-      (c.amountCents == 0 || c.schedulePublished)
+      (c.amountCents == 0 || (c.costFactors.all CostFactor.recoverable &&
+        c.schedulePublished && c.scheduleAvailable && c.levyAndWaiverConditionsDisclosed))
+
+/-- Art. 5(2), C-71/14, paras. 29, 37 and 41: an ineligible factor invalidates a
+    positive supply fee regardless of the total or the circumstances of publication. -/
+theorem non_supply_cost_invalidates (c : Charge) (hs : c.service = .supply)
+    (hp : 0 < c.amountCents) (f : CostFactor) (included : f ∈ c.costFactors)
+    (bad : f.recoverable = false) : c.lawful = false := by
+  have hall : c.costFactors.all CostFactor.recoverable = false := by
+    cases h : c.costFactors.all CostFactor.recoverable with
+    | false => rfl
+    | true =>
+      have good := List.all_eq_true.mp h f included
+      simp [bad] at good
+  simp [Charge.lawful, hs, Nat.ne_of_gt hp, hall]
 
 /-- Art. 5(1): any charge for in situ examination or register access is unlawful. -/
 theorem free_services (c : Charge) (hs : c.service ≠ .supply) (h : 0 < c.amountCents) :
