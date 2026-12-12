@@ -13,6 +13,10 @@ reference to Regulation (EU) 2016/679 under its Art. 94(2); the data protection 
 modelled here (see `EuLawLean/GDPR/`).
 The Art. 5 charging rule follows East Sussex County Council, C-71/14, EU:C:2015:656,
 paras. 29 and 35 to 45: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0071>.
+Recital 18 supplies the ordinary actual-cost benchmark and the particular case of market pricing.
+The council in East Sussex supplied information on a non-commercial basis. A standard fee based
+on average costs was uncontested (Opinion of Advocate General Sharpston, points 38 and 43:
+<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CC0071>).
 
 ## Checked figures and rules
 * Art. 1: objectives (access on request, progressive dissemination); context only.
@@ -39,8 +43,9 @@ paras. 29 and 35 to 45: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CEL
   Art. 4(4): partial access where the information under Art. 4(1)(d), (e) or 4(2) can be
   separated. Art. 4(5): refusal in writing or electronically (if the request was in writing or
   the applicant asks), within the Art. 3(2)(a) or (b) limit, with reasons and review information.
-* Art. 5(1): register access and in situ examination free; Art. 5(2): other charges not above a
-  reasonable amount; Art. 5(3): published schedule of charges.
+* Art. 5(1): register access and in situ examination free. Art. 5(2): eligible supply costs,
+  usual actual-cost limit, particular commercial supplies under recital 18, and a reasonable
+  total. Art. 5(3): publication and availability of the schedule and fee or waiver conditions.
 * Art. 6: administrative reconsideration or review (expeditious, free or inexpensive) and court
   review, binding final decisions, written reasons where access is refused.
 * Art. 7: active dissemination, minimum list (a) to (g), electronic availability not required
@@ -577,6 +582,14 @@ def CostFactor.recoverable : CostFactor → Bool
   | .postageOrCopying | .answeringRequest | .overheadForAnsweringRequest | .otherSupplyCost => true
   | .maintainingDatabase | .overheadForMaintainingDatabase | .otherNonSupplyCost => false
 
+/-- Recital 18: facts about an authority supplying information on a commercial basis.
+    Whether this particular amount is a market-based charge is a factual input. -/
+structure CommercialSupply where
+  /-- Commercial provision is necessary for the continued collection and publication of the information. -/
+  necessaryForContinuedCollectionAndPublication : Bool
+  chargeIsMarketBased : Bool
+  deriving Repr
+
 /-- Art. 5: a charge, in cents. -/
 structure Charge where
   service : Service
@@ -594,17 +607,42 @@ structure Charge where
   /-- Art. 5(3): the authority also publishes and makes available the circumstances
       under which charges may be levied or waived. -/
   levyAndWaiverConditionsDisclosed : Bool := true
+  /-- Recital 18: eligible actual costs for the material supplied, or the substantiated cost
+      basis of the standard tariff for this type of supply. `none` means unknown. -/
+  eligibleSupplyCostsCents : Option Nat := none
+  /-- Recital 18: `some` only when the authority supplies this information commercially. -/
+  commercialSupply : Option CommercialSupply := none
   deriving Repr
 
-/-- Art. 5(1) to (3), C-71/14, para. 29: a paid supply must pass both the cost-factor
-    and reasonable-amount tests, as well as the publication requirements. A zero charge
-    tests this transaction only, independently of fees charged to others by the authority. -/
-def Charge.lawful (c : Charge) : Bool :=
+/-- Art. 5 and recital 18: assess this transaction. A positive charge ordinarily cannot
+    exceed the eligible supply costs. A substantiated market-based price for necessary
+    commercial provision can exceed that benchmark. The amount must satisfy Art. 5(2) and
+    the authority must comply with Art. 5(3) on either basis. The reasonableness input must
+    reflect recital 18 in the commercial case. If the ordinary cost basis is unknown and
+    no other condition settles the result, return `none`. -/
+def Charge.assessment? (c : Charge) : Option Bool :=
   match c.service with
-  | .registerAccess | .inSituExamination => c.amountCents == 0
-  | .supply => decide (c.amountCents ≤ c.reasonableCapCents) &&
-      (c.amountCents == 0 || (c.costFactors.all CostFactor.recoverable &&
-        c.schedulePublished && c.scheduleAvailable && c.levyAndWaiverConditionsDisclosed))
+  | .registerAccess | .inSituExamination => some (c.amountCents == 0)
+  | .supply =>
+    if c.amountCents == 0 then some true
+    else if decide (c.amountCents ≤ c.reasonableCapCents) && c.costFactors.all CostFactor.recoverable &&
+        c.schedulePublished && c.scheduleAvailable && c.levyAndWaiverConditionsDisclosed then
+      if c.commercialSupply.any (fun s => s.necessaryForContinuedCollectionAndPublication &&
+          s.chargeIsMarketBased) then some true
+      else c.eligibleSupplyCostsCents.map (fun costs => decide (c.amountCents ≤ costs))
+    else some false
+
+/-- True if the supplied facts establish compliance. Use `assessment?` to distinguish a
+    breach (`some false`) from insufficient cost information (`none`). -/
+def Charge.lawful (c : Charge) : Bool := c.assessment? == some true
+
+/-- Art. 5(2) and recital 18: an ordinary supply fee above its eligible cost basis fails
+    even if the authority's other fee conditions are satisfied. -/
+theorem ordinary_fee_above_cost (c : Charge) (hs : c.service = .supply)
+    (hc : c.commercialSupply = none) (costs : Nat) (basis : c.eligibleSupplyCostsCents = some costs)
+    (over : costs < c.amountCents) : c.assessment? = some false := by
+  have positive : 0 < c.amountCents := by omega
+  simp [Charge.assessment?, hs, Nat.ne_of_gt positive, hc, basis, Nat.not_le.mpr over]
 
 /-- Art. 5(2), C-71/14, paras. 29, 37 and 41: an ineligible factor invalidates a
     positive supply fee regardless of the total or the circumstances of publication. -/
@@ -617,27 +655,21 @@ theorem non_supply_cost_invalidates (c : Charge) (hs : c.service = .supply)
     | true =>
       have good := List.all_eq_true.mp h f included
       simp [bad] at good
-  simp [Charge.lawful, hs, Nat.ne_of_gt hp, hall]
+  simp [Charge.lawful, Charge.assessment?, hs, Nat.ne_of_gt hp, hall]
 
 /-- Art. 5(1): any charge for in situ examination or register access is unlawful. -/
 theorem free_services (c : Charge) (hs : c.service ≠ .supply) (h : 0 < c.amountCents) :
     c.lawful = false := by
-  unfold Charge.lawful
   cases hc : c.service with
   | supply => exact absurd hc hs
-  | registerAccess => simp; omega
-  | inSituExamination => simp; omega
+  | registerAccess | inSituExamination => simp [Charge.lawful, Charge.assessment?, hc, Nat.ne_of_gt h]
 
 /-- Art. 5(2): a charge above the reasonable amount is unlawful. -/
 theorem charge_above_cap (c : Charge) (h : c.reasonableCapCents < c.amountCents) :
     c.lawful = false := by
-  unfold Charge.lawful
-  cases c.service with
-  | supply =>
-    rw [decide_eq_false (by omega : ¬ c.amountCents ≤ c.reasonableCapCents)]
-    simp
-  | registerAccess => simp; omega
-  | inSituExamination => simp; omega
+  have positive : 0 < c.amountCents := by omega
+  cases hs : c.service <;>
+    simp [Charge.lawful, Charge.assessment?, hs, Nat.ne_of_gt positive, Nat.not_le.mpr h]
 
 /-! ## Art. 6: access to justice -/
 
