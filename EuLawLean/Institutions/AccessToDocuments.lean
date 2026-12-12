@@ -45,6 +45,9 @@ Art. 6(2) (an extra exception for the protection of the environment itself) is n
 * Art. 9(1) and (3): sensitive documents.
 * Art. 10(1)-(3): choice of access and existing formats, free access, the ceiling on
   copying and sending charges, and referral to a document already released by the institution.
+  For Parliament's paper copies of unpublished documents, Art. 21 of the Bureau decision
+  of 28 November 2001 gives a further fee limit (consolidation of 16 July 2024,
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011D0722%2801%29-20240716>).
 * Case law: Bavarian Lager (C-28/08 P, privacy and data protection rules), Turco (C-39/05 P,
   legal advice in the legislative process), IFAW (C-64/05 P, Member State documents), and the
   list of general presumptions of confidentiality.
@@ -684,6 +687,10 @@ inductive AccessChoice where
 
 /-- Art. 10(1) and (3): given the applicant's choices in order of preference, select the first
     that can be supplied. A copy must exist in the requested combination of version and format.
+    For a database, include an output obtainable by ordinary use of existing, preprogrammed
+    search tools even if it has never been displayed. Extraction requiring
+    substantial investment or changes to the database or tools is a new document (Typke,
+    C-491/15 P, paras. 33-43, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62015CJ0491>).
     If no listed choice can be met, other existing formats can be discussed with the applicant. -/
 def preferredAccess? (existingCopies : List (String × String)) (preferences : List AccessChoice) :
     Option AccessChoice :=
@@ -718,8 +725,9 @@ def copyFree (pages : Nat) (electronic : Bool) : Bool :=
   if electronic then AccessDelivery.directElectronic.mustBeFree
   else (AccessDelivery.suppliedCopy (some pages)).mustBeFree
 
-/-- Art. 10(1): maximum charge in cents. The institution may charge any amount from zero
-    up to this ceiling. The inputs are the actual costs of producing and sending the copies. -/
+/-- Art. 10(1): the Regulation's outer ceiling in cents, given the actual costs of producing
+    and sending the copies. The amount an institution can bill also depends on its own
+    implementing rules under Art. 18(1). -/
 def maximumChargeCents (delivery : AccessDelivery) (productionCents sendingCents : Nat) : Nat :=
   if delivery.mustBeFree then 0 else productionCents + sendingCents
 
@@ -729,6 +737,26 @@ theorem maximumCharge_le_actualCosts (delivery : AccessDelivery) (production sen
     maximumChargeCents delivery production sending ≤ production + sending := by
   unfold maximumChargeCents
   split <;> omega
+
+/-- Art. 10(1), Art. 18(1) and Parliament Bureau decision Art. 21(1)-(2): ceiling in
+    cents for paper A4 copies of unpublished European Parliament documents. The requested
+    documents must exceed 20 pages in total before a fee of 10 cents per page plus delivery
+    costs can be charged. The general actual-cost ceiling also applies (decision Art. 22).
+    Other media require a case-by-case assessment; published documents have their own pricing. -/
+def parliamentUnpublishedPaperCeilingCents (pages productionCents deliveryCents : Nat) : Nat :=
+  if pages ≤ 20 then 0
+  else min (10 * pages + deliveryCents)
+    (maximumChargeCents (.suppliedCopy (some pages)) productionCents deliveryCents)
+
+/-- Art. 10(1) and Parliament Bureau decision Arts. 21-22: the paper-copy fee can never
+    exceed the general ceiling even where actual costs are below the standard tariff. -/
+theorem parliamentPaperCeiling_le_general (pages production delivery : Nat) :
+    parliamentUnpublishedPaperCeilingCents pages production delivery ≤
+      maximumChargeCents (.suppliedCopy (some pages)) production delivery := by
+  unfold parliamentUnpublishedPaperCeilingCents
+  split
+  · exact Nat.zero_le _
+  · exact Nat.min_le_right _ _
 
 /-- Art. 10(2): the institution may direct the applicant to the document only where it
     has itself already released it and the applicant can easily obtain it. A third party's
