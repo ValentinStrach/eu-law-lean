@@ -37,7 +37,9 @@ Art. 25 review of Directive 2019/771 (Art. 19(5) of Directive 2024/1799).
 
 Modelled:
 * Arts. 5 to 8: conformity requirements (subjective, objective, updates, installation), with
-  Art. 7(4) (updates not installed) and Art. 7(5) (accepted deviation).
+  public statements and the three seller defences under Art. 7(1)(d) and (2),
+  Art. 7(4) (updates not installed) and Art. 7(5) (accepted deviation). Compliance with
+  the applicable duration of the update duty in Art. 7(3) is a finding supplied by the caller.
 * Art. 10(1), (2), (2a), (3), (5a), (6): the liability period and the Member State options.
 * Art. 11: reversal of the burden of proof, one year or two years.
 * Art. 12: optional notification duty, at least two months.
@@ -55,8 +57,12 @@ Periods are counted in whole months from delivery. Assumptions:
   national extensions beyond 12 months are the parameter `repairExtension`.
 * A second-hand shortening (Art. 10(6)) only applies when agreed and when the Member State has
   used the option; an agreed period longer than the national one has no shortening effect.
-* For a lack of conformity of the digital elements under continuous supply (Art. 10(2)), the
-  national period is applied to the two-year leg (Art. 10(3)).
+* For continuous digital supply, the applicable fixed period takes account of the contract
+  duration, national period, any agreed second-hand reduction and qualifying repair. A
+  second-hand agreement supplied for a digital defect is assumed to cover that component.
+* Art. 24(2) limits the liability and proof tests to contracts concluded from 1 January 2022.
+  The assessment assumes a consumer sale, the applicable expected lifespan and coherent
+  findings about the same defect. Separate national procedural limitation rules are not modelled.
 -/
 
 namespace EuLaw.Consumer.Dir2019_771
@@ -65,7 +71,73 @@ open EuLaw.Time
 
 /-! ## Conformity (Arts. 5 to 8) -/
 
-/-- Facts on the goods relevant to conformity. Each field is `true` when the requirement is met. -/
+/-- Art. 7(5): one particular departure from an objective requirement of Art. 7(1) or (3).
+    Both findings concern this characteristic at the time the sales contract was concluded.
+    See [Art. 7](https://eur-lex.europa.eu/eli/dir/2019/771/2026-07-31/eng#art_7). -/
+structure ObjectiveDeviation where
+  characteristic : String
+  specificallyInformed : Bool
+  expresslyAndSeparatelyAccepted : Bool
+  deriving Repr, DecidableEq
+
+/-- Art. 7(5): the consumer received specific information and expressly and separately
+    accepted this deviation at the conclusion of the sales contract. -/
+def ObjectiveDeviation.accepted (d : ObjectiveDeviation) : Bool :=
+  d.specificallyInformed && d.expresslyAndSeparatelyAccepted
+
+/-- Art. 7(1)(d),(2): one public statement about the goods, including advertising and
+    labelling. The source must be the seller or an earlier link in the chain, including the
+    producer, or someone speaking on their behalf. The exception findings are facts the
+    seller has proved. An ordinary failure to notice a statement does not suffice. -/
+structure PublicStatement where
+  fromSellerOrEarlierLinkOrOnTheirBehalf : Bool := true
+  sellerShowsUnaware : Bool := false
+  sellerShowsCouldNotReasonablyKnow : Bool := false
+  sellerShowsCorrectionByConclusion : Bool := false
+  sellerShowsSameOrComparableManner : Bool := false
+  sellerShowsPurchaseCouldNotBeInfluenced : Bool := false
+  deriving Repr, DecidableEq
+
+/-- Art. 7(1)(d),(2)(a)-(c): whether this statement must be taken into account when
+    assessing the characteristics a consumer may reasonably expect, given the nature of the
+    goods. Each of the three defences is sufficient independently. -/
+def PublicStatement.bindsSeller (s : PublicStatement) : Bool :=
+  s.fromSellerOrEarlierLinkOrOnTheirBehalf &&
+    !((s.sellerShowsUnaware && s.sellerShowsCouldNotReasonablyKnow) ||
+      (s.sellerShowsCorrectionByConclusion && s.sellerShowsSameOrComparableManner) ||
+      s.sellerShowsPurchaseCouldNotBeInfluenced)
+
+/-- Art. 7(1)(d),(2),(5): an observed shortfall from one characteristic that would be
+    reasonably expected in light of the nature of the goods and the listed statements.
+    Each listed statement supports this finding on the facts if binding. A statement that
+    creates no such reasonable expectation supplies no basis for a shortfall.
+    Record the specific acceptance here if the seller invokes Art. 7(5) for this same
+    characteristic. -/
+structure PublicStatementShortfall where
+  departure : ObjectiveDeviation
+  supportingStatements : List PublicStatement
+  deriving Repr, DecidableEq
+
+/-- Art. 7(1)(d),(2),(5): a shortfall on the basis of public statements defeats objective
+    conformity when a supporting statement binds and the consumer did not validly accept
+    the departure. Another, ordinary basis for expecting the same quality remains separate. -/
+def PublicStatementShortfall.defeatsConformity (s : PublicStatementShortfall) : Bool :=
+  s.supportingStatements.any PublicStatement.bindsSeller && !s.departure.accepted
+
+/-- Art. 7(2): excusing a statement does not release the seller from a separate statement
+    supporting the same unaccepted shortfall. -/
+theorem binding_statement_still_counts (d : ObjectiveDeviation) (s : PublicStatement)
+    (others : List PublicStatement) (binding : s.bindsSeller = true) (unaccepted : d.accepted = false) :
+    (PublicStatementShortfall.mk d (s :: others)).defeatsConformity = true := by
+  simp [PublicStatementShortfall.defeatsConformity, binding, unaccepted]
+
+/-- Facts on the goods relevant to conformity. Record each particular deviation to be assessed
+    under Art. 7(5) in `deviations`. The objective requirement flags describe the remaining
+    characteristics. For example, an agreed scratch goes in the list and missing instructions
+    can be recorded by setting `expectedAccessories` to false. Use `statementShortfalls`
+    for particular departures assessed on the basis of a public statement, recording their
+    acceptance there once. Both lists describe observed departures other than issues
+    caused solely by qualifying non-installation of an update under Art. 7(4). -/
 structure ConformityFacts where
   /-- Art. 6(a): description, type, quantity, quality, functionality, compatibility,
       interoperability and other features required by the contract. -/
@@ -84,33 +156,39 @@ structure ConformityFacts where
   expectedAccessories : Bool := true
   /-- Art. 7(1)(d) as amended by Directive 2024/1799: quantity, qualities and features,
       including durability, repairability, functionality, compatibility and security, normal
-      for goods of the same type. -/
+      for goods of the same type and reasonably expected given their nature, independently
+      of any shortfalls recorded in the lists. -/
   normalQualities : Bool := true
-  /-- Art. 7(3): goods with digital elements receive the updates needed to stay in
-      conformity. -/
+  /-- Art. 7(3): the consumer is informed of and supplied with necessary updates (including
+      security updates) throughout the applicable period. Its duration is a case input. -/
   necessaryUpdates : Bool := true
-  /-- Art. 7(5): the consumer was specifically informed of a deviation from the objective
-      requirements and expressly and separately accepted it. -/
-  deviationAccepted : Bool := false
-  /-- Art. 7(4): the only defect results from an update the consumer failed to install in a
-      reasonable time, after being informed of it and its consequences, with adequate
-      instructions. -/
+  /-- Art. 7(5): a separate record for each particular deviation, including deviations
+      within the same objective requirement. -/
+  deviations : List ObjectiveDeviation := []
+  /-- Art. 7(4): any remaining lack of conformity is solely due to the consumer's failure
+      to install an update in a reasonable time, after being informed of the update and the
+      consequences, with adequate instructions. -/
   onlyUninstalledUpdate : Bool := false
   /-- Art. 8: incorrect installation by the seller, or by the consumer because of shortcomings
       in the instructions. -/
   incorrectInstallation : Bool := false
+  /-- Art. 7(1)(d),(2),(5): actual shortfalls potentially supported by public statements. -/
+  statementShortfalls : List PublicStatementShortfall := []
   deriving Repr, DecidableEq
 
 /-- Art. 6: subjective requirements met. -/
 def ConformityFacts.subjective (f : ConformityFacts) : Bool :=
   f.contractFeatures && f.particularPurpose && f.contractAccessories && f.contractUpdates
 
-/-- Art. 7(1) and (3): objective requirements met, or the deviation accepted under Art. 7(5),
-    or the defect due only to an update not installed (Art. 7(4)). -/
+/-- Art. 7(1)-(5): check ordinary deviations and statement-based shortfalls separately. The remaining
+    characteristics must meet the objective requirements, subject to the exclusion for a
+    defect caused solely by the failure to install an update under Art. 7(4). -/
 def ConformityFacts.objective (f : ConformityFacts) : Bool :=
-  f.deviationAccepted || f.onlyUninstalledUpdate ||
-    (f.normalPurpose && f.sample && f.expectedAccessories && f.normalQualities &&
-      f.necessaryUpdates)
+  f.deviations.all ObjectiveDeviation.accepted &&
+    !f.statementShortfalls.any PublicStatementShortfall.defeatsConformity &&
+    (f.onlyUninstalledUpdate ||
+      (f.normalPurpose && f.sample && f.expectedAccessories && f.normalQualities &&
+        f.necessaryUpdates))
 
 /-- Art. 5: the goods conform, Art. 8 counting incorrect installation as lack of conformity. -/
 def ConformityFacts.conforms (f : ConformityFacts) : Bool :=
@@ -122,12 +200,12 @@ theorem subjective_breach_not_cured (f : ConformityFacts) (h : f.subjective = fa
     f.conforms = false := by
   simp [ConformityFacts.conforms, h]
 
-/-- Art. 7(5): a deviation accepted expressly and separately is not a lack of conformity under
-    Art. 7(1) or (3). -/
-theorem accepted_deviation (f : ConformityFacts) (hs : f.subjective = true)
-    (ha : f.deviationAccepted = true) (hi : f.incorrectInstallation = false) :
-    f.conforms = true := by
-  simp [ConformityFacts.conforms, ConformityFacts.objective, hs, ha, hi]
+/-- Art. 7(5): adding a properly disclosed and accepted deviation leaves the assessment
+    of every other characteristic in place, including another deviation of the same kind. -/
+theorem accepted_deviation (f : ConformityFacts) (d : ObjectiveDeviation)
+    (ha : d.accepted = true) :
+    ({ f with deviations := d :: f.deviations }).conforms = f.conforms := by
+  simp [ConformityFacts.conforms, ConformityFacts.subjective, ConformityFacts.objective, ha]
 
 /-- Art. 8: incorrect installation attributable to the seller is a lack of conformity. -/
 theorem installation_is_nonconformity (f : ConformityFacts) (h : f.incorrectInstallation = true) :
@@ -249,30 +327,57 @@ def extension (r : NationalRules) (c : Contract) : Nat :=
 def liabilityMonths (r : NationalRules) (c : Contract) : Option Nat :=
   (baseLiability r c).map (· + extension r c)
 
-/-- Art. 10(2): for the digital content or service supplied continuously, the seller is also
-    liable for lack of conformity occurring within the longer of the period for the goods and
-    the supply period. -/
+/-- Art. 10(2), (2a), (3), (6): for continuous digital supply, take the longer of the
+    ordinary national period and the promised supply period. A valid second-hand agreement
+    can shorten this period; a qualifying repair extends the resulting fixed period. -/
 def digitalLiabilityMonths (r : NationalRules) (c : Contract) : Option Nat :=
   match c.digital with
-  | .continuous d => (liabilityMonths r c).map (max d)
+  | .continuous d => liabilityMonths { r with liability := r.liability.map (max d) } c
   | _ => liabilityMonths r c
 
-/-- Art. 10: the seller is liable for a lack of conformity that becomes apparent on `apparentOn`
-    (existing at delivery for the goods). -/
-def sellerLiable (r : NationalRules) (c : Contract) (apparentOn : Date) : Bool :=
-  match liabilityMonths r c with
-  | some m => decide (apparentOn ≤ c.deliveredOn.addMonths m)
-  | none => true
+/-- Art. 10(1), (2): the component affected and the facts established about this defect.
+    The ordinary goods assessment assumes a defect existing at delivery unless specified.
+    For continuous digital supply, an independently established occurrence may qualify even
+    when the consumer discovers the defect later. -/
+structure DefectFacts where
+  digitalDefect : Bool := false
+  existedAtDelivery : Bool := true
+  occurredOn : Option Date := none
+  deriving Repr
 
-/-- Art. 11(1), (2): a lack of conformity apparent on `apparentOn` is presumed to have existed
-    at delivery. Art. 11(3): for continuously supplied digital elements, the seller bears the
-    burden for the whole period of Art. 10(2). -/
+/-- Art. 24(2): this Directive applies to sales contracts concluded from 1 January 2022. -/
+def salesApplicationDate : Date := ⟨2022, 1, 1⟩
+
+/-- Arts. 10, 11 and 24(2): the inclusive window from delivery for an in-scope contract,
+    with no upper time limit where the
+    national rules use the expected lifespan instead of a fixed period. -/
+private def withinMonthsOfDelivery (c : Contract) (months : Option Nat) (d : Date) : Bool :=
+  decide (salesApplicationDate ≤ c.concludedOn ∧ c.deliveredOn ≤ d) &&
+    months.all (fun m => decide (d ≤ c.deliveredOn.addMonths m))
+
+/-- Art. 10(1), (2): liability for an established lack of conformity. For a continuously
+    supplied digital element, either occurrence or manifestation in its own liability period
+    suffices. For the physical good or a single digital supply, the defect must exist at
+    delivery and become apparent within the goods period. National procedural time bars under
+    Art. 10(4) and (5), and the independent update obligation under Art. 7(3), are separate.
+    The duration of a liability period does not itself promise supply after the contract ends. -/
+def sellerLiable (r : NationalRules) (c : Contract) (apparentOn : Date)
+    (defect : DefectFacts := {}) : Bool :=
+  match c.digital, defect.digitalDefect with
+  | .continuous _, true =>
+      let within := withinMonthsOfDelivery c (digitalLiabilityMonths r c)
+      within apparentOn || defect.occurredOn.any (fun d => decide (d ≤ apparentOn) && within d)
+  | _, _ => defect.existedAtDelivery && withinMonthsOfDelivery c (liabilityMonths r c) apparentOn
+
+/-- Art. 11(1), (2): the period during which a lack of conformity is presumed to have
+    existed at delivery, assuming the presumption is compatible and unrebutted. Art. 11(3):
+    for continuous digital supply, this instead assigns the burden of showing conformity
+    during the period under Art. 10(2). Only manifestation triggers this allocation. -/
 def presumedAtDelivery (r : NationalRules) (c : Contract) (apparentOn : Date)
     (digitalDefect : Bool := false) : Bool :=
   match c.digital, digitalDefect with
-  | .continuous d, true =>
-      decide (apparentOn ≤ c.deliveredOn.addMonths (max 24 d))
-  | _, _ => decide (apparentOn ≤ c.deliveredOn.addMonths r.presumption)
+  | .continuous d, true => withinMonthsOfDelivery c (some (max 24 d)) apparentOn
+  | _, _ => withinMonthsOfDelivery c (some r.presumption) apparentOn
 
 /-- Art. 12: a notification sent on `notifiedOn` for a lack detected on `detectedOn` keeps the
     consumer's rights. -/
@@ -394,12 +499,16 @@ theorem repair_never_shortens (r : NationalRules) (c : Contract) {m m' : Nat}
     have : extension r { c with repaired := false } = 0 := by simp [extension]
     omega
 
-/-- Art. 10(2): with continuous supply, liability for the digital elements covers at least the
-    supply period and at least the period for the goods. -/
-theorem digital_covers_supply (r : NationalRules) (c : Contract) (d : Nat)
-    (hd : c.digital = .continuous d) {m : Nat} (hm : liabilityMonths r c = some m) :
-    digitalLiabilityMonths r c = some (max d m) := by
-  simp [digitalLiabilityMonths, hd, hm]
+/-- Art. 10(2), (2a), (3), (6): in the absence of an agreed second-hand reduction, a
+    qualifying repair extends the longer of the promised digital supply and national period. -/
+theorem digital_covers_supply (r : NationalRules) (c : Contract) (d n : Nat)
+    (hd : c.digital = .continuous d) (hn : r.liability = some n)
+    (hs : secondHandAgreed r c = none) :
+    digitalLiabilityMonths r c = some (max d n + extension r c) := by
+  simp only [digitalLiabilityMonths, hd, liabilityMonths, baseLiability, hn, Option.map_some]
+  change some ((match secondHandAgreed r c with
+    | some s => min (max d n) s | none => max d n) + extension r c) = _
+  rw [hs]
 
 /-- Art. 11: under lawful rules the presumption lasts one or two years. -/
 theorem presumption_one_or_two_years (r : NationalRules) (b : Bool) (hl : r.lawful b = true) :
@@ -416,11 +525,13 @@ theorem notify_same_day (r : NationalRules) (d : Date)
   · exact decide_eq_true (Date.toDays_le_addMonths hd _)
   · rfl
 
-/-- Without fixed time limit (lifespan regimes), the seller is liable whenever the lack becomes
-    apparent; the question is then whether it existed at delivery. -/
+/-- Art. 10(1), (3): in a lifespan regime, an established defect of the goods existing at
+    delivery may become apparent on any day from delivery, subject to the expected lifespan. -/
 theorem lifespan_always_liable (r : NationalRules) (c : Contract) (hr : r.liability = none)
-    (d : Date) : sellerLiable r c d = true := by
-  simp [sellerLiable, liabilityMonths, baseLiability, hr]
+    (d : Date) (hd : c.deliveredOn ≤ d) (hc : salesApplicationDate ≤ c.concludedOn) :
+    sellerLiable r c d = true := by
+  cases h : c.digital <;> simp [sellerLiable, h, withinMonthsOfDelivery, liabilityMonths,
+    baseLiability, hr, hd, hc]
 
 /-! ## Remedies (Art. 13) -/
 

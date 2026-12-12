@@ -110,6 +110,43 @@ def tv : Contract := { phone with digital := .continuous 48 }
 #guard digitalLiabilityMonths ireland tv == some 72
 #guard digitalLiabilityMonths germany { tv with digital := .continuous 12 } == some 24
 
+-- Art. 10(1), (2) and Art. 11(3): a meter sold with three years of continuous recording.
+-- A newly introduced recording error in month 30 is covered. Its plastic casing has the
+-- ordinary two-year period, even if a defect in the casing existed at delivery.
+private def meter : Contract :=
+  { concludedOn := ⟨2023, 1, 1⟩, deliveredOn := ⟨2023, 1, 1⟩, digital := .continuous 36 }
+private def recordingFault : DefectFacts := { digitalDefect := true, existedAtDelivery := false }
+#guard sellerLiable directiveMinimum meter ⟨2025, 7, 1⟩ recordingFault
+#guard !sellerLiable directiveMinimum meter ⟨2025, 7, 1⟩
+#guard !sellerLiable directiveMinimum meter ⟨2023, 3, 1⟩ { existedAtDelivery := false }
+#guard sellerLiable directiveMinimum meter ⟨2026, 1, 1⟩ recordingFault
+#guard !sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩ recordingFault
+-- The consumer discovers the corruption after the contract period. The log establishes its
+-- occurrence during the supply period. The late discovery does not shift the burden of proof.
+#guard sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩
+  { recordingFault with occurredOn := some ⟨2025, 12, 31⟩ }
+#guard !presumedAtDelivery directiveMinimum meter ⟨2026, 1, 2⟩ true
+#guard !sellerLiable directiveMinimum meter ⟨2026, 1, 2⟩
+  { recordingFault with occurredOn := some ⟨2022, 12, 31⟩ }
+#guard !sellerLiable directiveMinimum meter ⟨2022, 12, 31⟩
+  { recordingFault with occurredOn := some ⟨2023, 1, 5⟩ }
+#guard !presumedAtDelivery directiveMinimum meter ⟨2022, 12, 31⟩ true
+#guard !sellerLiable directiveMinimum { meter with digital := .singleSupply } ⟨2023, 3, 1⟩
+  recordingFault
+-- Art. 24(2): unlike Directive 2019/770 on digital services, the sale has to be concluded
+-- on or after the cutoff, even if delivery and continuous digital supply take place later.
+#guard !sellerLiable directiveMinimum { meter with concludedOn := ⟨2021, 12, 31⟩ }
+  ⟨2025, 7, 1⟩ recordingFault
+#guard !presumedAtDelivery directiveMinimum { meter with concludedOn := ⟨2021, 12, 31⟩ }
+  ⟨2025, 7, 1⟩ true
+#guard sellerLiable directiveMinimum { meter with concludedOn := ⟨2022, 1, 1⟩ }
+  ⟨2025, 7, 1⟩ recordingFault
+-- Art. 10(2a), (6): a qualifying repair after the reform extends a four-year service to
+-- five years. A second-hand agreement covering the digital element can shorten its period.
+#guard digitalLiabilityMonths directiveMinimum { tv with repaired := true } == some 60
+#guard digitalLiabilityMonths germany { tv with secondHand := true, agreedSecondHand := some 12 }
+  == some 12
+
 /-! ## Burden of proof and notification -/
 
 #guard presumedAtDelivery germany phone ⟨2027, 9, 3⟩
@@ -146,10 +183,58 @@ def tv : Contract := { phone with digital := .continuous 48 }
 #guard mustInformOfChoice phone
 #guard !mustInformOfChoice oldPhone
 
--- Conformity: an accepted deviation (Art. 7(5)) cures an objective defect, not a contractual one.
-#guard ({ normalQualities := false, deviationAccepted := true } : ConformityFacts).conforms
-#guard !({ contractFeatures := false, deviationAccepted := true } : ConformityFacts).conforms
+/-- Art. 7(1)(d), (5): at the sale of a display dishwasher, the consumer was specifically
+    informed of a scratch and expressly and separately accepted that scratch. -/
+private def scratchedPanel : ObjectiveDeviation := ⟨"scratched front panel", true, true⟩
+
+#guard ({ deviations := [scratchedPanel] } : ConformityFacts).conforms
+-- Art. 7(1)(c), (5): the installation instructions reasonably expected with this appliance
+-- are also missing. Accepting the scratch leaves this separate defect outstanding.
+#guard !({ deviations := [scratchedPanel], expectedAccessories := false } : ConformityFacts).conforms
+-- Art. 7(1)(d), (5): a second cosmetic defect in the same category was disclosed but the
+-- buyer did not expressly and separately accept it.
+#guard !({ deviations := [scratchedPanel, ⟨"chipped door finish", true, false⟩] } :
+  ConformityFacts).conforms
+-- Art. 7(5): assent without specific information about the particular deviation is insufficient.
+#guard !({ deviations := [{ scratchedPanel with specificallyInformed := false }] } :
+  ConformityFacts).conforms
+#guard !({ contractFeatures := false, deviations := [scratchedPanel] } : ConformityFacts).conforms
 #guard !({ incorrectInstallation := true } : ConformityFacts).conforms
+
+-- Art. 7(1)(d),(2): a laptop lasts the normal ten hours. Its producer advertised
+-- fifteen hours in the relevant use conditions, a performance the buyer could reasonably
+-- expect on those facts. The seller made no separate contractual promise.
+private def batteryLife : ObjectiveDeviation := ⟨"ten hours instead of the advertised fifteen", false, false⟩
+private def producerAd : PublicStatement := {}
+private def laptopWith (statements : List PublicStatement) : ConformityFacts :=
+  { statementShortfalls := [⟨batteryLife, statements⟩] }
+
+#guard !(laptopWith [producerAd]).conforms
+#guard (laptopWith []).conforms
+-- An unrelated reviewer's own estimate creates no seller obligation through Art. 7(1)(d).
+#guard (laptopWith [{ fromSellerOrEarlierLinkOrOnTheirBehalf := false }]).conforms
+-- Art. 7(2)(a): the seller proves both actual and reasonable ignorance of the producer's ad.
+#guard (laptopWith [{ sellerShowsUnaware := true, sellerShowsCouldNotReasonablyKnow := true }]).conforms
+#guard !(laptopWith [{ sellerShowsUnaware := true }]).conforms
+-- Art. 7(2)(b): the campaign was corrected comparably before the sale. A correction made
+-- only after the sale, or in a non-comparable way, does not discharge the seller.
+private def correctedAd : PublicStatement :=
+  { sellerShowsCorrectionByConclusion := true, sellerShowsSameOrComparableManner := true }
+#guard (laptopWith [correctedAd]).conforms
+#guard !(laptopWith [{ correctedAd with sellerShowsCorrectionByConclusion := false }]).conforms
+#guard !(laptopWith [{ correctedAd with sellerShowsSameOrComparableManner := false }]).conforms
+-- A still-current, independent fifteen-hour advertisement continues to support the expectation.
+#guard !(laptopWith [correctedAd, producerAd]).conforms
+-- Art. 7(2)(c): the seller establishes the purchase decision could not have been influenced.
+#guard (laptopWith [{ sellerShowsPurchaseCouldNotBeInfluenced := true }]).conforms
+-- Art. 7(5): specific acceptance of the battery shortfall can excuse it. Accepting a
+-- scratch does not excuse the battery, and a corrected ad cannot cure a separate update defect.
+private def acceptedBatteryLife : ObjectiveDeviation :=
+  { batteryLife with specificallyInformed := true, expresslyAndSeparatelyAccepted := true }
+#guard ({ statementShortfalls := [⟨acceptedBatteryLife, [producerAd]⟩] } : ConformityFacts).conforms
+#guard !{ (laptopWith [producerAd]) with deviations := [scratchedPanel] }.conforms
+#guard !{ (laptopWith [correctedAd]) with necessaryUpdates := false }.conforms
+#guard !{ (laptopWith [correctedAd]) with normalQualities := false }.conforms
 
 /-! ## Digital Content Directive (EU) 2019/770 -/
 
