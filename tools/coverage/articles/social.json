@@ -2447,6 +2447,37 @@
     ],
     "version": "32014L0050"
   },
+  "32014L0054": {
+    "version": "32014L0054",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "9",
+      "10"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "note": "never amended; Arts. 3 to 7 partly (qualitative duties as inputs); Art. 11 not modelled"
+  },
   "32014L0059": {
     "articles": [
       "1",
