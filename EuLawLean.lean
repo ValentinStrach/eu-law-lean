@@ -1739,3 +1739,5 @@ import EuLawLean.Climate.CarbonGovernance
 import EuLawLean.Climate.CarbonGovernanceTests
 import EuLawLean.Climate.PermanentRemovalMethods
 import EuLawLean.Climate.PermanentRemovalMethodsTests
+import EuLawLean.Transport.DriverDeclarations
+import EuLawLean.Transport.DriverDeclarationsTests
