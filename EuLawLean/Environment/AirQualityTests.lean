@@ -47,11 +47,11 @@ def no2Zone2009 : ZoneYear := { objective := .no2Year, year := 2009, points := n
 def no2Zone2010 : ZoneYear := { objective := .no2Year, year := 2010, points := no2Stations }
 def no2Zone2012Postponed : ZoneYear :=
   { objective := .no2Year, year := 2012, points := no2Stations, postponedTo := some ⟨2015, 1, 1⟩ }
-#guard !no2Zone2009.art13Breach
-#guard no2Zone2010.art13Breach
-#guard !no2Zone2012Postponed.art13Breach
+#guard no2Zone2009.art13Breach == some false
+#guard no2Zone2010.art13Breach == some true
+#guard no2Zone2012Postponed.art13Breach == some false
 -- C-404/13 point 2: a plan without postponement does not cure the breach.
-#guard ({ no2Zone2010 with planUnder23 := true }).art13Breach
+#guard ({ no2Zone2010 with planUnder23 := true }).art13Breach == some true
 
 -- Art. 12: maintain levels below the limit values.
 #guard maintainDuty .no2Year [[32000], [38000]]
@@ -87,8 +87,8 @@ def no2Zone2012Postponed : ZoneYear :=
 -- exceedance period as short as possible runs from 11 June 2010, not from the end of 2009.
 def sofia2007 : ZoneYear := { objective := .pm10Day, year := 2007, points := [pm10Bad] }
 def sofia2014 : ZoneYear := { objective := .pm10Day, year := 2014, points := [pm10Bad] }
-#guard sofia2007.art13Breach
-#guard sofia2014.art13Breach
+#guard sofia2007.art13Breach == some true
+#guard sofia2014.art13Breach == some true
 #guard shortestPeriodDutyFrom .pm10Day none == ⟨2010, 6, 11⟩
 #guard planCommunicationDeadline 2007 == ⟨2009, 12, 31⟩
 #guard shortestPeriodDutyFrom .no2Year (some ⟨2015, 1, 1⟩) == ⟨2015, 1, 1⟩
@@ -118,6 +118,61 @@ def pm10Exempt : Postponement :=
 #guard pm10Exempt.conditionsMet
 #guard !({ pm10Exempt with pm10Ground := none }).conditionsMet
 #guard !({ pm10Exempt with newDeadline := ⟨2012, 1, 1⟩ }).withinPower
+-- Art. 22(2) and (4): once the cut-off arrives, the Commission's past silence still
+-- constitutes non-objection, but can no longer make an expired exemption effective.
+#guard postponementEffective [] pm10Exempt ⟨2011, 6, 10⟩
+#guard !postponementEffective [] pm10Exempt ⟨2011, 6, 11⟩
+#guard deemedSatisfied [] pm10Exempt ⟨2025, 1, 1⟩
+#guard !postponementEffective [] pm10Exempt ⟨2025, 1, 1⟩
+#guard !postponementEffective [] no2Post ⟨2015, 1, 1⟩
+
+-- C-336/16, paras. 109-115, and COM(2008) 403, para. 20: same 36 readings of 60 µg/m³.
+-- With an effective daily exemption they give a different answer before and after the
+-- cut-off. Each illustrative station-year is otherwise valid with no other excess days.
+private def datesFrom (start : Date) (n : Nat) : List Date := (List.range n).map start.addDays
+private def pm10Transition (points : List (List Nat)) (dates : List (List Date)) : ZoneYear :=
+  { objective := .pm10Day, year := 2011, points := points, dailyDates := dates,
+    postponedTo := some pm10Exempt.newDeadline }
+
+private def beforeJune := datesFrom ⟨2011, 4, 1⟩ 36
+private def fromJuly := datesFrom ⟨2011, 7, 1⟩ 36
+private def elevatedDays := [List.replicate 36 60000]
+#guard (pm10Transition elevatedDays [beforeJune]).pm10Breach .includingTemporaryMargin == some false
+#guard (pm10Transition elevatedDays [fromJuly]).art13Breach == some true
+#guard (pm10Transition elevatedDays [fromJuly]).pm10Breach .includingTemporaryMargin == some true
+#guard (pm10Transition elevatedDays []).art13Breach == none
+#guard (pm10Transition elevatedDays [List.replicate 36 ⟨2011, 7, 1⟩]).art13Breach == none
+#guard (pm10Transition elevatedDays [datesFrom ⟨2010, 7, 1⟩ 36]).art13Breach == none
+#guard (pm10Transition (elevatedDays ++ elevatedDays) [fromJuly]).art13Breach == some true
+#guard (pm10Transition (elevatedDays ++ elevatedDays) [beforeJune]).art13Breach == none
+
+-- 35 days at 76 before June plus one day of 60. Moving only the date of the
+-- last reading from 10 June to 11 June creates the 36th countable day for this station.
+private def mixedValues := [List.replicate 35 76000 ++ [60000]]
+private def withLastDay (last : Date) := [datesFrom ⟨2011, 4, 1⟩ 35 ++ [last]]
+#guard (pm10Transition mixedValues (withLastDay ⟨2011, 6, 10⟩)).pm10Breach .includingTemporaryMargin == some false
+#guard (pm10Transition mixedValues (withLastDay ⟨2011, 6, 11⟩)).pm10Breach .includingTemporaryMargin == some true
+#guard (pm10Transition mixedValues (withLastDay ⟨2011, 6, 11⟩)).art13Breach == some true
+-- A breach confined to the temporary regime is recorded under the combined test alone.
+#guard (pm10Transition [List.replicate 36 76000] [beforeJune]).art13Breach == some false
+#guard (pm10Transition [List.replicate 36 76000] [beforeJune]).pm10Breach .includingTemporaryMargin == some true
+#guard (pm10Transition [List.replicate 35 75000 ++ [50000]]
+  (withLastDay ⟨2011, 6, 11⟩)).pm10Breach .includingTemporaryMargin == some false
+-- Counts do not move between stations.
+#guard (pm10Transition [List.replicate 18 76000, List.replicate 18 60000]
+  [beforeJune.take 18, fromJuly.take 18]).pm10Breach .includingTemporaryMargin == some false
+
+-- COM(2008) 403, para. 20: if the *annual* PM10 limit is covered by the exemption, 48
+-- applies to the whole 2011 mean. From 2012 the annual limit is 40. A daily-only grant
+-- does not alter the annual limit. Whole-year annual means need no dates for daily samples.
+private def annualPM10 (year mean : Nat) (annualExemption : Option Date) : ZoneYear :=
+  { objective := .pm10Year, year := year, points := [[mean]], postponedTo := annualExemption }
+#guard (annualPM10 2011 48000 (some pm10Exempt.newDeadline)).pm10Breach .includingTemporaryMargin == some false
+#guard (annualPM10 2011 49000 (some pm10Exempt.newDeadline)).pm10Breach .includingTemporaryMargin == some true
+#guard (annualPM10 2011 49000 (some pm10Exempt.newDeadline)).art13Breach == some false
+#guard (annualPM10 2011 44000 none).art13Breach == some true
+#guard (annualPM10 2012 40000 (some pm10Exempt.newDeadline)).art13Breach == some false
+#guard (annualPM10 2012 41000 (some pm10Exempt.newDeadline)).art13Breach == some true
 -- No postponement for SO2.
 #guard !({ no2Post with objective := .so2Day }).withinPower
 -- Art. 22(3): NO2 annual at most 40 + 50 % during the postponement.

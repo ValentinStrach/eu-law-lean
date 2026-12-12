@@ -81,6 +81,10 @@ Checked figures and rules:
   stations by 1 January 2009. Art. 34: entry into force on the day of publication, 11 June 2008.
 
 Case law (operative parts read on CELLAR in this run):
+* C-336/16 Commission v Poland, paragraphs 109 to 115 and operative part, third indent:
+  the temporary PM10 daily tolerance applied up to and including 10 June 2011. See also
+  [COM(2008) 403, paragraphs 19-20](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52008DC0403)
+  for the transition-year daily count and annual mean.
 * C-404/13 ClientEarth (19 November 2014), points 1 and 2: a Member State must apply for
   postponement under Art. 22(1) when it is objectively apparent that conformity with the NO2
   limit values cannot be achieved by the deadline, without exception; a plan complying with the
@@ -113,7 +117,10 @@ Assumptions:
   so they are a function of the calendar year; for the pollutants whose limit values were already
   in force since 1 January 2005 no margin is "relevant" under Art. 23(1).
 * An annual limit value applies to a calendar year when its deadline (or postponed deadline) is
-  no later than 1 January of that year; so the PM10 exemption until 11 June 2011 covers 2011.
+  no later than 1 January of that year. An effective PM10 annual exemption to 11 June 2011 uses
+  the maximum margin for the whole 2011 annual mean (COM(2008) 403, paragraph 20). For the daily
+  objective the threshold changes on the actual deadline. The 35-day allowance runs once per
+  station for the entire calendar year. Data quality and completeness are inputs as above.
 * C-723/17 rules on calendar-year averaging periods; the module applies the same "any sampling
   point" test to the shorter averaging periods.
 * Annex II Section B: a list of yearly findings, most recent first, of which the first five
@@ -122,6 +129,10 @@ Assumptions:
 * Below the lower assessment threshold Annex V Section A requires no fixed sampling point.
 * Counts of sampling points "per" an area or population are rounded up.
 * Art. 20 and Art. 21: contributions are subtracted reading by reading.
+* In a mixed PM10 year, the ordinary test attributes a breach to the ordinary period where
+  the station exceeds the single allowance and at least one countable day falls on or after
+  expiry. COM(2008) 403, paragraph 20, specifies the shared count. It does not allocate
+  legal bases between periods. The combined assessment needs no attribution assumption.
 * The Commission's nine-month period under Art. 22(4) runs from receipt and is counted under
   Regulation 1182/71; an objection on the last day is in time. The postponement takes effect once
   the conditions are deemed satisfied; the five-year maximum and the 11 June 2011 end are limits
@@ -267,11 +278,16 @@ def sumList : List Nat → Nat
 /-- Helper for Arts. 6(5), 10(3)(c), Annex V: division rounded up. -/
 def ceilDiv (a b : Nat) : Nat := (a + b - 1) / b
 
+/-- Arts. 13(1), 22(3) and Annex XI: compare one concentration with the limit plus the
+    applicable margin without rounding. -/
+def Standard.aboveWith (s : Standard) (m : Margin) (v : Nat) : Bool :=
+  decide (s.value * (m.den + m.num) < v * m.den)
+
 /-- Arts. 13(1) and 23(1): the values of a year (hourly, daily, daily eight-hour maxima, or the
     annual mean, according to the averaging period) exceed the standard plus the margin `m` more
     often than allowed. -/
 def Standard.exceededWith (s : Standard) (m : Margin) (vals : List Nat) : Bool :=
-  decide (s.allowed < countIf (fun v => decide (s.value * (m.den + m.num) < v * m.den)) vals)
+  decide (s.allowed < countIf (s.aboveWith m) vals)
 
 /-- Art. 13(1): the standard is exceeded, without margin. -/
 def Standard.exceededBy (s : Standard) (vals : List Nat) : Bool := s.exceededWith Margin.zero vals
@@ -532,11 +548,84 @@ structure ZoneYear where
   postponedTo : Option Date := none
   /-- Whether an Art. 23 air quality plan exists. -/
   planUnder23 : Bool := false
+  /-- Arts. 13(1), 22(2)-(3): dates corresponding to `points` in the same station and reading
+      order, needed for daily PM10 when an exemption ends within the assessment year. -/
+  dailyDates : List (List Date) := []
   deriving Repr
 
-/-- Art. 13(1) (Art. 14(1) for critical levels): breach in the zone and year. -/
-def ZoneYear.art13Breach (z : ZoneYear) : Bool :=
-  appliesToYear (applicableDeadline z.objective z.postponedTo) z.year && zoneExceeds z.objective z.points
+/-- Arts. 13(1), 22(2)-(3), Annex XI: breach under the ordinary standard or under either
+    the ordinary or temporary standard. Daily assessment uses one annual allowance. -/
+inductive PM10Test where
+  | ordinaryLimit
+  | includingTemporaryMargin
+  deriving DecidableEq
+
+/-- Art. 22(2)-(3), Annex XI and COM(2008) 403 para. 20: for a station in the split year
+    count each day once against the standard for that day. Both periods share 35 permitted
+    days. The Court confirms the last day of the temporary margin in C-336/16, paras. 109-115.
+    Missing, duplicate, invalid or wrongly assigned dates cannot establish compliance. -/
+private def splitYearStation (test : PM10Test) (deadline : Date) (values : List Nat)
+    (dates : List Date) : Option Bool := do
+  if values.isEmpty || dates.length != values.length || !decide dates.Nodup ||
+      !dates.all (fun d => d.year == deadline.year && decide d.Valid) then none else
+    let s := standard .pm10Day
+    let (before, fromDeadline) := (dates.zip values).partition (fun (d, _) => decide (d < deadline))
+    let priorCount := before.countP (fun (_, v) => s.aboveWith (maxMargin .pm10Day) v)
+    let ordinaryCount := fromDeadline.countP (fun (_, v) => s.aboveWith Margin.zero v)
+    -- The ordinary period inherits the used allowance. An excess confined to the
+    -- exemption period concerns only the combined assessment under Art. 22(3).
+    return decide (s.allowed < priorCount + ordinaryCount) &&
+      (test == .includingTemporaryMargin || decide (0 < ordinaryCount))
+
+/-- Arts. 13(1), 22(2)-(3), Annex XI: the PM10 result for a daily or annual objective.
+    `postponedTo` records an exemption actually applicable to that objective and zone.
+    For daily means the ordinary test asks whether the shared allowance is exhausted and
+    a countable day occurs under the ordinary standard; the combined test also catches
+    excesses confined to the exemption period. In 2011 the annual mean uses 48 µg/m³ for the whole calendar year where the annual
+    derogation applied. Daily means instead change from 75 to 50 at the deadline. No result
+    for other pollutants, unusable station histories, or unresolved split-year dates.
+    The caller supplies validated station-year data after any applicable reporting precision
+    adjustment. Siting and data coverage remain external. -/
+def ZoneYear.pm10Breach (z : ZoneYear) (test : PM10Test) : Option Bool :=
+  if z.objective.pollutant != .pm10 then none else
+  let deadline := applicableDeadline z.objective z.postponedTo
+  if !appliesToYear (attainmentDate z.objective) z.year then some false
+  else if z.objective == .pm10Day && z.year == deadline.year &&
+      !appliesToYear deadline z.year then
+    let findings := z.points.zipIdx.map fun (vs, i) =>
+      splitYearStation test deadline vs (z.dailyDates[i]?.getD [])
+    if findings.contains (some true) then some true
+    else if !findings.isEmpty && z.dailyDates.length == z.points.length &&
+        findings.all (· == some false) then some false
+    else none
+  else
+    let ordinary := appliesToYear deadline z.year
+    let margin := if ordinary then Margin.zero else maxMargin z.objective
+    if !ordinary && test == .ordinaryLimit then some false
+    else if z.points.any (fun vs => (z.objective != .pm10Year || vs.length == 1) &&
+        (standard z.objective).exceededWith margin vs) then some true
+    else if z.points.isEmpty || z.points.any (fun vs =>
+        vs.isEmpty || (z.objective == .pm10Year && vs.length != 1)) then none
+    else some false
+
+/-- Arts. 13(1) and 22(2)-(3): the same one-station history with no dating evidence
+    cannot be treated as compliance in the 2011 daily transition. -/
+theorem undatedTransition (v : Nat) (vs : List Nat) (test : PM10Test) :
+    ({ objective := .pm10Day, year := 2011, points := [v :: vs],
+       postponedTo := some pm10ExemptionEnd } : ZoneYear).pm10Breach test = none := by
+  have h₁ : appliesToYear (attainmentDate .pm10Day) 2011 = true := by decide
+  have h₂ : appliesToYear pm10ExemptionEnd 2011 = false := by decide
+  simp [ZoneYear.pm10Breach, applicableDeadline, h₁, h₂, Objective.pollutant,
+    splitYearStation, List.zipIdx, show pm10ExemptionEnd.year = 2011 from rfl]
+
+/-- Art. 13(1) (Art. 14(1) for critical levels): ordinary-limit breach in the zone and
+    year. A PM10 daily series without dates in a mixed year cannot establish a negative.
+    For the combined ordinary and Art. 22(3) PM10 assessment use
+    `pm10Breach .includingTemporaryMargin`. -/
+def ZoneYear.art13Breach (z : ZoneYear) : Option Bool :=
+  if z.objective.pollutant == .pm10 then z.pm10Breach .ordinaryLimit
+  else some (appliesToYear (applicableDeadline z.objective z.postponedTo) z.year &&
+    zoneExceeds z.objective z.points)
 
 /-- C-404/13, point 2: an Art. 23 plan does not in itself establish compliance with Art. 13. -/
 theorem art13Breach_plan_irrelevant (z : ZoneYear) (b : Bool) :
@@ -600,7 +689,8 @@ structure Postponement where
   pm10Ground : Option PM10Ground := none
   /-- Art. 22(2): all appropriate measures were taken at national, regional and local level. -/
   allAppropriateMeasures : Bool := false
-  /-- Art. 22(4): date of receipt of the notification by the Commission. -/
+  /-- Art. 22(4), COM(2008) 403 para. 12: registration of the complete notification by
+      the Commission. The input assumes no pending request for supplementary information. -/
   received : Date
   /-- Art. 22(4): date of the Commission's objection, if any. -/
   objectionOn : Option Date := none
@@ -632,9 +722,18 @@ def deemedSatisfied (hol : List Date) (p : Postponement) (asOf : Date) : Bool :=
      | none => true
      | some o => decide (e < o))
 
-/-- Art. 22: the postponement or exemption has effect at `asOf`. -/
+/-- Art. 22(1)-(4): whether the postponement or exemption is currently effective on the
+    modelled non-objection-by-silence route. Express Commission decisions under COM(2008) 403
+    para. 12 may establish non-objection earlier and are outside this procedural test. -/
 def postponementEffective (hol : List Date) (p : Postponement) (asOf : Date) : Bool :=
-  p.withinPower && deemedSatisfied hol p asOf
+  p.withinPower && (deemedSatisfied hol p asOf && decide (asOf < p.newDeadline))
+
+/-- Art. 22(1)-(3): the temporary regime ends when the postponed attainment date arrives.
+    Non-objection by the Commission does not extend its lifespan. -/
+theorem expiredPostponement (hol : List Date) (p : Postponement) (d : Date) (h : p.newDeadline ≤ d) :
+    postponementEffective hol p d = false := by
+  have hd : ¬d < p.newDeadline := Nat.not_lt.mpr h
+  simp [postponementEffective, hd]
 
 /-- Art. 22(3): during the postponement the limit value plus the maximum margin of tolerance of
     Annex XI must not be exceeded at any sampling point. -/
@@ -869,8 +968,8 @@ def reportDeadline (y : Nat) : Date := ⟨y + 1, 9, 30⟩
 /-- Helper for Art. 13: adding a value never removes an exceedance. -/
 theorem exceededWith_cons (s : Standard) (m : Margin) (v : Nat) (vals : List Nat)
     (h : s.exceededWith m vals = true) : s.exceededWith m (v :: vals) = true := by
-  simp only [Standard.exceededWith, decide_eq_true_eq, countIf] at *
-  split <;> omega
+  simp only [Standard.exceededWith, decide_eq_true_eq] at *
+  exact Nat.lt_of_lt_of_le h (Nat.le_add_left _ _)
 
 /-- Art. 13(1) with C-723/17, point 2: one exceeding sampling point makes the zone exceed. -/
 theorem zoneExceeds_of_mem (o : Objective) (points : List (List Nat)) (vals : List Nat)
