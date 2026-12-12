@@ -263,6 +263,14 @@
       "date": "2026-12-12",
       "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/799",
       "note": "Targeted check of refusal and termination of basic payment accounts; discrepancies fixed in #802."
+    },
+    {
+      "celex": "32009R1072",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/929",
+      "note": "Targeted check of cabotage deadlines and the return after leaving a Member State; discrepancies fixed in #930."
     }
   ]
 }
