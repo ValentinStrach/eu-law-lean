@@ -78,4 +78,67 @@ private def excessiveExpiry : CertificatePeriod := { period with certifiedExpiry
 #guard !canInvokeEffect order .contact .belgium documents period period.issued true true [.manifestPublicPolicyConflict]
 #guard !canInvokeEffect order .contact .belgium documents period period.issued true true [.irreconcilableJudgment]
 
+-- Withdrawal Agreement Art. 67(3)(f): both UK-to-EU and EU-to-UK recognition use the
+-- date of the actual certificate. The date of the order alone does not preserve the route.
+private def historicalOrder (origin : RecognitionState) : CertificateMeasure :=
+  { order.forCertificate with origin, ordered := ⟨2020, 12, 15⟩, obligations := [.contact, .proximity] }
+private def ukOrder := historicalOrder .unitedKingdom
+private def frenchOrder := historicalOrder (.member .france)
+private def lastDayCertificate : CertificatePeriod := ⟨⟨2020, 12, 31⟩, ⟨2030, 12, 31⟩⟩
+private def firstDayCertificate : CertificatePeriod := ⟨⟨2021, 1, 1⟩, ⟨2030, 12, 31⟩⟩
+private def springUse : Date := ⟨2021, 3, 5⟩
+
+#guard canInvokeCertificateEffect ukOrder .contact (.member .france) documents lastDayCertificate
+  springUse true false []
+#guard canInvokeCertificateEffect frenchOrder .proximity .unitedKingdom documents lastDayCertificate
+  springUse true false []
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .france) documents firstDayCertificate
+  springUse true false []
+#guard !canInvokeCertificateEffect frenchOrder .contact .unitedKingdom documents firstDayCertificate
+  springUse true false []
+#guard !ukOrder.inScopeAtIssue (.member .france)
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .denmark) documents lastDayCertificate
+  springUse true false []
+#guard !canInvokeCertificateEffect ukOrder .contact .unitedKingdom documents lastDayCertificate
+  springUse true false []
+#guard !canInvokeCertificateEffect { frenchOrder with familyRegulationApplies := true } .contact
+  .unitedKingdom documents lastDayCertificate springUse true false []
+#guard !canInvokeCertificateEffect { ukOrder with ordered := ⟨2021, 1, 2⟩ } .contact
+  (.member .france) documents lastDayCertificate springUse true false []
+
+-- The cut-off was 23:00 in London. A UK certificate issued at 23:30 on 31 December
+-- still bears the December date, but its Brussels issue day is 1 January.
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .france) documents lastDayCertificate
+  springUse true false [] .next
+-- A UK source cannot turn a certificate dated 1 January into a pre-cutoff issue by
+-- claiming Brussels was a day behind London.
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .france) documents firstDayCertificate
+  springUse true false [] .previous
+-- In Helsinki, 00:30 on 1 January was still 23:30 on 31 December in Brussels.
+-- Recognition nevertheless runs from the date of issue on the certificate itself.
+private def finnishOrder := historicalOrder (.member .finland)
+#guard canInvokeCertificateEffect finnishOrder .contact .unitedKingdom documents firstDayCertificate
+  ⟨2022, 1, 1⟩ true false [] .previous
+#guard !canInvokeCertificateEffect finnishOrder .contact .unitedKingdom documents firstDayCertificate
+  ⟨2022, 1, 2⟩ true false [] .previous
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .france) documents lastDayCertificate
+  ⟨2026, 12, 12⟩ true false []
+
+-- The saving preserves the same per-obligation dossier, enforceability and refusal tests.
+#guard !canInvokeCertificateEffect ukOrder .enteringPlace (.member .france) documents lastDayCertificate
+  springUse true false []
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .france) documents lastDayCertificate
+  springUse false false []
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .france) documents lastDayCertificate
+  springUse true true [.irreconcilableJudgment]
+#guard canInvokeCertificateEffect ukOrder .proximity (.member .france) documents lastDayCertificate
+  springUse true true []
+#guard !canInvokeCertificateEffect frenchOrder .contact .unitedKingdom
+  { documents with validOriginCertificate := false } lastDayCertificate springUse true false []
+#guard !canInvokeCertificateEffect ukOrder .contact (.member .france) documents
+  { lastDayCertificate with certifiedExpiry := ⟨2021, 2, 28⟩ } springUse true false []
+-- A later certificate still circulates between two distinct participating EU-27 States.
+#guard canInvokeCertificateEffect frenchOrder .contact (.member .ireland) documents firstDayCertificate
+  springUse true false []
+
 end EuLaw.CivilJustice.ProtectionMeasures.Tests

@@ -9,10 +9,20 @@ Source: <https://eur-lex.europa.eu/eli/reg/2013/606/oj>. Consolidation 02013R060
 Regulation (EU) 2023/2844 amended the service rules in Arts. 8 and 11. The rules modelled
 here concern the civil measure itself and its use in another participating Member State.
 
-Scope is evaluated for today's EU-27. Ireland participates and Denmark does not (recitals
-40 and 41). Historical UK cases are outside this model. Whether a measure falls within the
-family-law exclusion of Art. 2(3) is an input: Regulation (EU) 2019/1111, Arts. 100 and 104,
-succeeds Regulation (EC) No 2201/2003 subject to the transitional rules.
+Ireland and the UK participated; Denmark did not (recitals 40 and 41). For recognition
+between the UK and a participating Member State, Withdrawal Agreement Art. 67(3)(f)
+preserves certificates actually issued before the transition ended on 31 December 2020
+(Art. 126, CELEX 02020W/TXT-20260203, checked on CELLAR,
+<https://eur-lex.europa.eu/eli/treaty/withd_2020/sign/eng>). The cutoff was midnight in
+Brussels, 23:00 in London (European Union (Withdrawal Agreement) Act 2020, s. 39(1),
+<https://www.legislation.gov.uk/ukpga/2020/1/section/39>).
+Where local dates differ, supply the Brussels day relative to the date of issue on the
+certificate. Its own date remains the starting point for the twelve months. The UK route
+models the EU and Withdrawal Agreement rules, independently of any unilateral recognition
+under national law. The territorial extensions of Withdrawal Agreement Art. 3 are not
+classified. Whether a measure falls within the family-law exclusion of Art. 2(3) is an input:
+Regulation (EU) 2019/1111, Arts. 100 and 104, succeeds Regulation (EC) No 2201/2003
+subject to the transitional rules.
 
 For Art. 4(3)-(4), the issuing authority records the expiry date on the certificate
 (Art. 7(h); Implementing Regulation (EU) No 939/2014, Annex I, fields 5, 11 and 12,
@@ -36,6 +46,50 @@ def entryIntoForce : Date := OfficialJournal.entryIntoForce ⟨2013, 6, 29⟩ no
 
 /-- Art. 22: applicable to orders made from this date, including proceedings begun earlier. -/
 def applicationDate : Date := ⟨2015, 1, 11⟩
+
+/-- Art. 3(5)-(6) and Withdrawal Agreement Art. 67(3)(f): the State of origin or the
+    State addressed. The default type of an order remains the existing EU-27 MemberState. -/
+inductive RecognitionState where
+  | member (state : MemberState)
+  | unitedKingdom
+  deriving DecidableEq, Repr
+
+/-- Withdrawal Agreement Arts. 67(3)(f) and 126: the Brussels day of actual issue relative
+    to the local issue date on the certificate. Supply the actual difference when use of the
+    local date would place the certificate on the other side of midnight in Brussels. -/
+inductive BrusselsIssueDay where
+  | previous | same | next
+  deriving DecidableEq, Repr
+
+/-- Withdrawal Agreement Art. 126: last Brussels calendar day of the transition. -/
+def transitionEnd : Date := ⟨2020, 12, 31⟩
+
+/-- Withdrawal Agreement Art. 67(3)(f): test the actual issue time against the cutoff, using
+    the Brussels day. Each admissible offset differs from the certificate date by at most a day. -/
+def BrusselsIssueDay.beforeCutoff (offset : BrusselsIssueDay) (issued : Date) : Bool :=
+  let day := match offset with
+    | .previous => issued.toDays - 1
+    | .same => issued.toDays
+    | .next => issued.toDays + 1
+  decide (day ≤ transitionEnd.toDays)
+
+/-- Art. 2(1)-(2), recitals 40-41 and Withdrawal Agreement Art. 67(3)(f): a UK route in
+    either direction needs a certificate issued after or on the order date and before cutoff.
+    For a UK issuer, Brussels cannot be on the previous calendar day. Two distinct
+    participating EU-27 States use the ordinary route at any issue date. -/
+def RecognitionState.crossBorder (origin addressed : RecognitionState) (ordered : Date)
+    (issued : Option Date) (brusselsDay : BrusselsIssueDay) : Bool :=
+  match origin, addressed with
+  | .member a, .member b => a != b && a != .denmark && b != .denmark
+  | .unitedKingdom, .member s | .member s, .unitedKingdom =>
+    s != .denmark && (origin != .unitedKingdom || brusselsDay != .previous) &&
+      issued.any (fun d => decide (ordered ≤ d) && brusselsDay.beforeCutoff d)
+  | .unitedKingdom, .unitedKingdom => false
+
+/-- Art. 2(2): neither route provides domestic recognition. -/
+theorem RecognitionState.domestic (s : RecognitionState) (d : Date) (issued : Option Date)
+    (offset : BrusselsIssueDay) : s.crossBorder s d issued offset = false := by
+  cases s <;> simp [RecognitionState.crossBorder]
 
 /-- Art. 3(1)(a)-(c): the qualifying obligations, each of which can be a prohibition or
     a restriction. The location category refers to places the protected person lives, works,
@@ -71,17 +125,41 @@ structure Measure where
   obligations : List ProtectiveObligation
   deriving DecidableEq, Repr
 
+/-- Arts. 2 and 3, Withdrawal Agreement Art. 67(3)(f): the same findings for a measure
+    whose origin can also be the UK. The EU-27 record and its constructor remain available. -/
+structure CertificateMeasure where
+  origin : RecognitionState
+  ordered : Date
+  authority : IssuingAuthority
+  civilMatter : Bool
+  familyRegulationApplies : Bool
+  lawfulUnderOriginLaw : Bool
+  bothNaturalPersons : Bool
+  protectsIntegrityAtRisk : Bool
+  obligations : List ProtectiveObligation
+  deriving DecidableEq, Repr
+
+/-- Arts. 2 and 3: keep all of the ordinary measure's findings when invoking a certificate. -/
+def Measure.forCertificate (m : Measure) : CertificateMeasure :=
+  { m with origin := .member m.origin }
+
 /-- Art. 2(1)-(3), Art. 3(1)-(4), Art. 22 and recital 41: eligible protection measure
     claimed in another participating Member State, classified by the date it was ordered. -/
-def Measure.inScope (m : Measure) (addressed : MemberState) : Bool :=
-  decide (applicationDate ≤ m.ordered) && m.origin != addressed &&
-    m.origin != .denmark && addressed != .denmark && m.civilMatter && !m.familyRegulationApplies &&
+def CertificateMeasure.inScopeAtIssue (m : CertificateMeasure)
+    (addressed : RecognitionState) (issued : Option Date := none) (brusselsDay : BrusselsIssueDay := .same) : Bool :=
+  decide (applicationDate ≤ m.ordered) &&
+    m.origin.crossBorder addressed m.ordered issued brusselsDay &&
+    m.civilMatter && !m.familyRegulationApplies &&
     m.authority.qualifies && m.lawfulUnderOriginLaw && m.bothNaturalPersons &&
     m.protectsIntegrityAtRisk && !m.obligations.isEmpty
 
+/-- Art. 2: the ordinary EU-27 scope test, independent of certificate issue date. -/
+def Measure.inScope (m : Measure) (addressed : MemberState) : Bool :=
+  m.forCertificate.inScopeAtIssue (.member addressed)
+
 /-- Art. 2(2): seeking recognition in the State of origin is always outside this mechanism. -/
 theorem domestic_outside_scope (m : Measure) : m.inScope m.origin = false := by
-  simp [Measure.inScope]
+  simp [Measure.inScope, Measure.forCertificate, CertificateMeasure.inScopeAtIssue, RecognitionState.domestic]
 
 /-- Art. 6(1)-(3): notice of the measure, defence rights on default, and the opportunity to
     challenge an ex parte measure under the law of the State of origin. Timely notice of the
@@ -178,23 +256,70 @@ theorem refusalRequired_iff (applied : Bool) (objections : List Objection) :
     The refusal grounds and current enforceability are assessed for that effect, so a ground
     affecting one obligation need not prevent recognition of another. National enforcement
     procedure remains governed by the law of the State addressed under Art. 4(5). -/
-def canInvokeEffect (m : Measure) (obligation : ProtectiveObligation) (addressed : MemberState)
+def canInvokeCertificateEffect (m : CertificateMeasure)
+    (obligation : ProtectiveObligation) (addressed : RecognitionState)
     (documents : InvocationDocuments)
     (period : CertificatePeriod) (day : Date) (originEnforceable appliedForRefusal : Bool)
-    (objections : List Objection) : Bool :=
-  m.inScope addressed && m.obligations.contains obligation && documents.complete &&
+    (objections : List Objection) (brusselsDay : BrusselsIssueDay := .same) : Bool :=
+  m.inScopeAtIssue addressed (some period.issued) brusselsDay && m.obligations.contains obligation && documents.complete &&
     period.effectiveOn day originEnforceable && !refusalRequired appliedForRefusal objections
 
 /-- Art. 4(4): successful invocation is impossible after the twelve-month calendar limit,
     even when the certificate records a later expiry. -/
+theorem certificateEffect_le_anniversary {m : CertificateMeasure}
+    {obligation : ProtectiveObligation} {addressed : RecognitionState} {documents : InvocationDocuments} {period : CertificatePeriod}
+    {day : Date} {enforceable applied : Bool} {objections : List Objection}
+    {brusselsDay : BrusselsIssueDay}
+    (h : canInvokeCertificateEffect m obligation addressed documents period day enforceable applied objections brusselsDay = true) :
+    day.toDays ≤ (period.issued.addMonths 12).toDays := by
+  simp only [canInvokeCertificateEffect, CertificatePeriod.effectiveOn, Bool.and_eq_true,
+    decide_eq_true_eq] at h
+  obtain ⟨⟨_, _, _, withinExpiry⟩, _⟩ := h
+  exact Nat.le_trans withinExpiry (calendarExpiry_le_anniversary _ _)
+
+/-- Withdrawal Agreement Art. 67(3)(f): any UK route requires timely actual issue. -/
+theorem RecognitionState.uk_requires_timely_issue (origin addressed : RecognitionState)
+    (ordered issued : Date) (offset : BrusselsIssueDay)
+    (uk : origin = .unitedKingdom ∨ addressed = .unitedKingdom)
+    (h : origin.crossBorder addressed ordered (some issued) offset = true) :
+    offset.beforeCutoff issued = true := by
+  cases origin <;> cases addressed <;> simp_all [RecognitionState.crossBorder]
+
+/-- Withdrawal Agreement Art. 67(3)(f) and Art. 4(4) of the Regulation: no UK route under
+    this saving can have recognition effects after 1 January 2022. A certificate issued to
+    the east of Brussels in the last hour could bear the local date 1 January 2021. -/
+theorem uk_effect_ends_by_2022 {m : CertificateMeasure} {addressed : RecognitionState}
+    {docs : InvocationDocuments} {period : CertificatePeriod} {day : Date}
+    {obligation : ProtectiveObligation} {enforceable applied : Bool} {objections : List Objection}
+    {offset : BrusselsIssueDay} (valid : period.issued.Valid)
+    (uk : m.origin = .unitedKingdom ∨ addressed = .unitedKingdom)
+    (h : canInvokeCertificateEffect m obligation addressed docs period day enforceable applied
+      objections offset = true) : day ≤ ⟨2022, 1, 1⟩ := by
+  have route : m.origin.crossBorder addressed m.ordered (some period.issued) offset = true := by
+    simp only [canInvokeCertificateEffect, CertificateMeasure.inScopeAtIssue, Bool.and_eq_true] at h
+    grind
+  have cutoff := RecognitionState.uk_requires_timely_issue _ _ _ _ _ uk route
+  have lastIssue : period.issued ≤ (⟨2021, 1, 1⟩ : Date) := by
+    change period.issued.toDays ≤ _
+    have hn : (⟨2021, 1, 1⟩ : Date).toDays = transitionEnd.toDays + 1 := by decide
+    rw [hn]
+    cases offset <;> simp only [BrusselsIssueDay.beforeCutoff, decide_eq_true_eq] at cutoff <;> omega
+  exact Nat.le_trans (certificateEffect_le_anniversary h)
+    (Date.addMonths_mono valid (by decide) lastIssue 12)
+
+/-- Arts. 4, 12 and 13: ordinary EU-27 invocation on the same per-obligation terms. -/
+def canInvokeEffect (m : Measure) (obligation : ProtectiveObligation) (addressed : MemberState)
+    (documents : InvocationDocuments) (period : CertificatePeriod) (day : Date)
+    (originEnforceable appliedForRefusal : Bool) (objections : List Objection) : Bool :=
+  canInvokeCertificateEffect m.forCertificate obligation (.member addressed) documents period day
+    originEnforceable appliedForRefusal objections
+
+/-- Art. 4(4): every successful EU-27 invocation falls within the statutory anniversary. -/
 theorem canInvokeEffect_le_anniversary {m : Measure} {obligation : ProtectiveObligation}
     {addressed : MemberState} {documents : InvocationDocuments} {period : CertificatePeriod}
     {day : Date} {enforceable applied : Bool} {objections : List Objection}
     (h : canInvokeEffect m obligation addressed documents period day enforceable applied objections = true) :
-    day.toDays ≤ (period.issued.addMonths 12).toDays := by
-  simp only [canInvokeEffect, CertificatePeriod.effectiveOn, Bool.and_eq_true,
-    decide_eq_true_eq] at h
-  obtain ⟨⟨_, _, _, withinExpiry⟩, _⟩ := h
-  exact Nat.le_trans withinExpiry (calendarExpiry_le_anniversary _ _)
+    day.toDays ≤ (period.issued.addMonths 12).toDays :=
+  certificateEffect_le_anniversary h
 
 end EuLaw.CivilJustice.ProtectionMeasures
