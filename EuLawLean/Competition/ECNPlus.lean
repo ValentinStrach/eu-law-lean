@@ -8,7 +8,8 @@ Source: Directive (EU) 2019/1 of the European Parliament and of the Council of 1
 to empower the competition authorities of the Member States to be more effective enforcers and
 to ensure the proper functioning of the internal market, OJ L 11, 14.1.2019, p. 3, CELEX
 32019L0001, retrieved from CELLAR on 10 December 2026,
-<http://publications.europa.eu/resource/celex/32019L0001>.
+<https://eur-lex.europa.eu/eli/dir/2019/1/oj/eng>.
+Arts. 14 and 15 checked against the English OJ text in CELLAR on 12 December 2026.
 
 ## Status as of 10 December 2026
 
@@ -61,9 +62,11 @@ Member States may set a higher maximum (COM(2024) 558, section 4.3).
   infringement, urgency), commitments (market test, reopening grounds).
 * Art. 13: substantive and procedural fines; Art. 13(5) parental liability through the notion of
   undertaking, with the Akzo presumption (C-97/08 P) and successors.
-* Art. 14: gravity and duration, consensual settlement compensation, Art. 14(3), (4) payment by
-  members of an insolvent association (the stages and exemption are those of Reg 1/2003
-  Art. 23(4), reused from `Fines`).
+* Art. 14: gravity and duration, consensual settlement compensation, call for contributions for
+  an insolvent association fined for an Art. 101 or 102 infringement using members' turnover.
+  If contributions are not made in full to the association by the NCA deadline, payment can
+  be required from represented undertakings and, after such a demand and where necessary
+  for full payment, from members active on the affected market (paras. 3 and 4).
 * Art. 15: the national maximum must be at least 10 % of total worldwide turnover; associations;
   each member's liability capped at its own maximum. A fixed-amount ceiling is never compliant.
 * Art. 16: periodic penalty payments, their purposes and accrual from the date appointed.
@@ -422,14 +425,40 @@ def FineRegime.associationMaximum (r : FineRegime) (ms : List Antitrust.Fines.Me
     applicable to it under Art. 15(1). -/
 def FineRegime.memberCap (r : FineRegime) (m : Antitrust.Fines.Member) : Nat := r.maximum m.turnover
 
-/-- Art. 14(3), (4): a demand addressed to a member of an insolvent association at a stage of
-    the cascade (decision-making bodies first, then members active on the market), with the
-    exemption for members which did not implement the decision and were unaware of it or
-    distanced themselves before the investigation; the stages and exemption are identical to
-    Reg 1/2003 Art. 23(4). -/
+/-- Art. 14(3), (4): facts immediately before a proposed additional demand on a member for
+    one imposed association fine. The ground distinguishes Art. 101 or 102 TFEU from a procedural
+    breach. Read the shared recovery fields for the national authority: `contributionDeadline`
+    is the NCA's last day and `contributionsPaidInTime` means contributions were made **in full
+    to the association** by that day. A partial contribution does not suffice.
+
+    `paid` is the sum already recovered on the fine from all sources as of the demand, including
+    late payments credited to it. `priorMemberLiability` is this undertaking's existing liability
+    across both stages, including sums already paid. An earlier board demand is an established
+    NCA demand under Art. 14(4), not the association's call under Art. 14(3); for same-day events
+    only a demand already made is recorded. Amounts in whole euros. -/
+structure AssociationRecovery extends Antitrust.Fines.Recovery where
+  ground : Ground
+  deriving Repr
+
+/-- Art. 14(3): the association must call for contributions if the substantive fine takes account
+    of members' turnover and the association is insolvent. -/
+def AssociationRecovery.mustCallForContributions (f : AssociationRecovery) : Bool :=
+  f.ground == .substantive &&
+    Antitrust.Fines.mustCallForContributions f.membersTurnoverUsed f.insolvent
+
+/-- Arts. 14(3), (4) and 15(2): whether this additional national demand is permitted.
+    The two stages and the member's proven non-implementation together with unawareness or active
+    distancing before the investigation are shared with Art. 23(4) of Regulation 1/2003. The
+    investigation and deadline here are national. Use the actual national Art. 15(1) maximum,
+    including for a member represented on the decision-making bodies but inactive on the market.
+    The imposed fine and any existing liabilities are inputs. For a test of compliance of the
+    national maximum itself see `FineRegime.compliant`. -/
 def demandLawful (r : FineRegime) (s : Antitrust.Fines.Stage) (m : Antitrust.Fines.Member)
-    (amount : Nat) : Bool :=
-  Antitrust.Fines.mayBeRequired s m && decide (amount ≤ r.memberCap m)
+    (amount : Nat) (f : AssociationRecovery) : Bool :=
+  f.ground == .substantive &&
+    (f.toRecovery.stageAvailable s && Antitrust.Fines.mayBeRequired s m && decide (0 < amount) &&
+      decide (f.paid + amount ≤ f.fine) &&
+      decide (f.priorMemberLiability + amount ≤ r.memberCap m))
 
 /-- Art. 14(1), (2): the amount before the national maximum, with an optional reduction for
     compensation paid under a consensual settlement (Art. 18(3) of Directive 2014/104/EU).
@@ -943,17 +972,58 @@ theorem fine_mono_duration (r : FineRegime) (t g m m' c : Nat) (h : m ≤ m') :
   have : g * m / 12 ≤ g * m' / 12 := Nat.div_le_div_right (Nat.mul_le_mul_left g h)
   omega
 
-/-- Arts. 14(4) and 15(2): a lawful demand to a member never exceeds that member's own maximum,
-    and exempt members cannot be asked to pay. -/
-theorem demand_le_memberCap (r : FineRegime) (s : Antitrust.Fines.Stage)
-    (m : Antitrust.Fines.Member) (a : Nat) (h : demandLawful r s m a = true) :
-    a ≤ r.memberCap m := by
-  simp only [demandLawful, Bool.and_eq_true, decide_eq_true_eq] at h
-  exact h.2
+/-- Art. 14(3), (4): a lawful demand always presupposes a fine for which a call for
+    contributions was mandatory, even if an undertaking would independently meet a stage's
+    membership criterion. -/
+theorem demand_requires_contribution_call (r : FineRegime) (s : Antitrust.Fines.Stage)
+    (m : Antitrust.Fines.Member) (a : Nat) (f : AssociationRecovery)
+    (h : demandLawful r s m a f = true) : f.mustCallForContributions = true := by
+  simp only [demandLawful, Antitrust.Fines.Recovery.stageAvailable,
+    Antitrust.Fines.directPaymentAvailable, Bool.and_eq_true] at h
+  simp only [AssociationRecovery.mustCallForContributions, Bool.and_eq_true]
+  grind
 
+/-- Arts. 14(4) and 15(2): neither changing stage nor splitting demands can reset the member's
+    national maximum; the additional demand must also fit within the unpaid fine. -/
+theorem demand_within_limits (r : FineRegime) (s : Antitrust.Fines.Stage)
+    (m : Antitrust.Fines.Member) (a : Nat) (f : AssociationRecovery)
+    (h : demandLawful r s m a f = true) :
+    f.paid + a ≤ f.fine ∧ f.priorMemberLiability + a ≤ r.memberCap m := by
+  simp only [demandLawful, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact ⟨h.2.1.2, h.2.2⟩
+
+/-- Art. 15(2): the amount of an individual demand also respects the national member maximum. -/
+theorem demand_le_memberCap (r : FineRegime) (s : Antitrust.Fines.Stage)
+    (m : Antitrust.Fines.Member) (a : Nat) (f : AssociationRecovery)
+    (h : demandLawful r s m a f = true) : a ≤ r.memberCap m := by
+  have cap := (demand_within_limits r s m a f h).2
+  omega
+
+/-- Art. 14(4), last sentence: the member proving the exemption cannot be required to pay. -/
 theorem exempt_member_not_required (r : FineRegime) (s : Antitrust.Fines.Stage)
-    (m : Antitrust.Fines.Member) (a : Nat) (h : m.exempt = true) : demandLawful r s m a = false := by
+    (m : Antitrust.Fines.Member) (a : Nat) (f : AssociationRecovery) (h : m.exempt = true) :
+    demandLawful r s m a f = false := by
   simp [demandLawful, Antitrust.Fines.exempt_not_required s m h]
+
+/-- Arts. 14(3), (4) and 15(2): for the same established facts, a substantive national fine
+    under a 10% regime without a fixed ceiling gives exactly the Commission's Art. 23(4)
+    demand test. Each authority's deadline, prior demand and investigation are its own. -/
+theorem demand_agrees_at_ten_percent (s : Antitrust.Fines.Stage) (m : Antitrust.Fines.Member)
+    (a : Nat) (facts : Antitrust.Fines.Recovery) :
+    demandLawful { percent := 10 } s m a { toRecovery := facts, ground := .substantive } =
+      Antitrust.Fines.demandLawful s m a facts := rfl
+
+/-- Art. 15(1), (2): a compliant national ceiling cannot bar an otherwise identical substantive
+    demand that fits the Commission's 10% limit. The converse fails for a higher national cap. -/
+theorem commission_demand_fits_national_regime (r : FineRegime) (compliant : r.compliant = true)
+    (s : Antitrust.Fines.Stage) (m : Antitrust.Fines.Member) (a : Nat)
+    (facts : Antitrust.Fines.Recovery) (h : Antitrust.Fines.demandLawful s m a facts = true) :
+    demandLawful r s m a { toRecovery := facts, ground := .substantive } = true := by
+  have cap : Antitrust.Fines.memberLiabilityCap m ≤ r.memberCap m :=
+    ge_commission_maximum r compliant m.turnover
+  simp only [Antitrust.Fines.demandLawful, Bool.and_eq_true, decide_eq_true_eq] at h
+  simp only [demandLawful, beq_self_eq_true, Bool.true_and, Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨h.1, Nat.le_trans h.2 cap⟩
 
 /-- Art. 16 and recital 41: no periodic penalty for a past infringement. -/
 theorem no_ppp_past (b : Bool) : pppAvailable b .pastInfringement = false := rfl
