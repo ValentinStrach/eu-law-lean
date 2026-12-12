@@ -13883,6 +13883,42 @@
     ],
     "note": "Annex criteria, hearing, display and penalties are Boolean inputs; Art. 11(3) backstop proved to be at most boarding."
   },
+  "32005R2173": {
+    "version": "02005R2173-20250708",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "8",
+      "9",
+      "10",
+      "11a",
+      "12"
+    ],
+    "partly": [
+      "6",
+      "7",
+      "11"
+    ],
+    "note": "Licensing requirement, Annexes I to III, customs verification and dates modelled; Arts. 6, 7 and 11 only as Boolean inputs or a procedure reference; licence validity periods are inputs (not set by the Regulation)."
+  },
   "32009L0031": {
     "version": "02009L0031-20181224",
     "articles": [
