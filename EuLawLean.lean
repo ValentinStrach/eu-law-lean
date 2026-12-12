@@ -1753,3 +1753,5 @@ import EuLawLean.Environment.MediumCombustion
 import EuLawLean.Environment.MediumCombustionTests
 import EuLawLean.Transport.DriverDeclarations
 import EuLawLean.Transport.DriverDeclarationsTests
+import EuLawLean.Transport.SeafarerTraining
+import EuLawLean.Transport.SeafarerTrainingTests
