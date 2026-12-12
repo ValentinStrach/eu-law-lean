@@ -28,6 +28,73 @@ private def nonHazardousExcess : WasteTransfer :=
 #guard !wasteThresholdLimbMet [nonHazardousRecovery, hazardousRecovery]
 #guard wasteThresholdLimbMet [nonHazardousExcess]
 
+-- Art. 6(1): only Annex II releases and facility waste can trigger the
+-- ordinary reporting duty. Waste water transfers still need their own data.
+#guard ordinaryOperatorReportingRequired [some true] [.release .land .above] (some false) ==
+  some true
+#guard ordinaryOperatorReportingRequired [some true] [.release .air .equal] (some false) ==
+  some false
+#guard ordinaryOperatorReportingRequired [some true] [.transferForWasteWaterTreatment .above]
+  (some false) == some false
+#guard ordinaryOperatorReportingRequired [some false] [.release .air .above] (some true) ==
+  some false
+#guard ordinaryOperatorReportingRequired [none, some true] [] (some true) == some true
+#guard ordinaryOperatorReportingRequired [none] [] (some true) == none
+#guard ordinaryOperatorReportingRequired [some true] [.release .water .unknown] (some false) ==
+  none
+#guard ordinaryOperatorReportingRequired [some true] [.release .water .above] none ==
+  some true
+#guard ordinaryOperatorReportingRequired [some true] [] none == none
+#guard (PollutantReportingItem.transferForWasteWaterTreatment .above).numericReportRequired
+  false == some true
+#guard (PollutantReportingItem.release .air .above).numericReportRequired true == some false
+#guard (PollutantReportingItem.release .land .equal).numericReportRequired false == some false
+#guard (PollutantReportingItem.release .land .unknown).numericReportRequired false == none
+
+#guard hazardousRecovery.reportingTreatment true true true == .wasteTransfer .recovery true
+#guard hazardousDisposal.reportingTreatment true true false == .wasteTransfer .disposal false
+#guard nonHazardousExcess.reportingTreatment true true true == .wasteTransfer .disposal false
+#guard hazardousRecovery.reportingTreatment false true true == .notReportableAsWasteTransfer
+#guard landTreatment.reportingTreatment false true false == .releaseToLand
+#guard deepInjection.reportingTreatment true false false == .notReportableAsWasteTransfer
+
+private def heldByAuthority : AnnualReportDatum := { alreadyAvailableToAuthority := true }
+private def suppliedToAuthority : AnnualReportDatum := { suppliedToAuthority := true }
+private def wasteReport : WasteTransferReport :=
+  { quantity := suppliedToAuthority, correctCode := heldByAuthority }
+
+#guard wasteReport.safeguardsMet (.wasteTransfer .recovery false) == some true
+#guard wasteReport.safeguardsMet (.wasteTransfer .recovery true) == some false
+#guard ({ wasteReport with
+  undertakingName := suppliedToAuthority
+  undertakingAddress := heldByAuthority
+  siteName := suppliedToAuthority
+  siteAddress := heldByAuthority }).safeguardsMet (.wasteTransfer .recovery true) == some true
+#guard wasteReport.safeguardsMet .releaseToLand == none
+
+private def operatorContext : AnnualOperatorContext where
+  applicableResourceData := [suppliedToAuthority, heldByAuthority]
+  productionVolume := suppliedToAuthority
+  operatingHours := heldByAuthority
+  additionalApplicableContext := []
+  etsDirectiveStatus := suppliedToAuthority
+  urbanWasteWaterDirectiveStatus := suppliedToAuthority
+  industrialEmissionsDirectiveStatus := heldByAuthority
+  sevesoDirectiveStatus := suppliedToAuthority
+  mediumCombustionPlantsDirectiveStatus := suppliedToAuthority
+  otherApplicableUnionLawStatuses := []
+  facilityIdentification := heldByAuthority
+
+#guard operatorContext.safeguardsMet
+#guard !({ operatorContext with applicableResourceData := [{}] }).safeguardsMet
+#guard !({ operatorContext with operatingHours := {} }).safeguardsMet
+#guard !({ operatorContext with otherApplicableUnionLawStatuses := [{}] }).safeguardsMet
+
+#guard rawMaterialsActSafeguardsMet ⟨2025, 12, 31⟩ true true true true false false
+#guard !rawMaterialsActSafeguardsMet ⟨2026, 10, 13⟩ true true true true false false
+#guard !rawMaterialsActSafeguardsMet ⟨2025, 12, 31⟩ true true true true true false
+#guard rawMaterialsActSafeguardsMet ⟨2025, 12, 31⟩ true true true true true true
+
 -- Art. 6(2), Decision (EU) 2026/2267, Art. 6(3): a measured hazardous
 -- waste total is an equivalent declaration only in the specified national system.
 #guard annualWasteThresholdStatus .hazardous [hazardousRecovery] == .below

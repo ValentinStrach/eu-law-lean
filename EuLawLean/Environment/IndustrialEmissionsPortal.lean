@@ -331,6 +331,161 @@ def annualWasteThresholdStatus (wasteClass : WasteClass) (transfers : List Waste
     ThresholdStatus :=
   thresholdStatus (annualWasteTransferKg wasteClass transfers) (annualWasteThresholdKg wasteClass)
 
+/-- Art. 6(1)(a): the three Annex II release media. -/
+inductive PollutantReleaseMedium where
+  | air | water | land
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1)(a) and (c): one applicable Annex II item for the installation
+    and year. For an off-site transfer for waste water treatment, use the
+    water-release column (1b). A dash in the applicable column gives no
+    item for this comparison. Unknown quantities remain unknown. -/
+inductive PollutantReportingItem where
+  | release (medium : PollutantReleaseMedium) (status : ThresholdStatus)
+  | transferForWasteWaterTreatment (status : ThresholdStatus)
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1)(a) and (c): the item needs a numeric report on strict
+    exceedance, unless its data are already available to the authority. -/
+def PollutantReportingItem.numericReportRequired (item : PollutantReportingItem)
+    (alreadyAvailableToAuthority : Bool) : Option Bool :=
+  if alreadyAvailableToAuthority then some false
+  else
+    match item with
+    | .release _ .unknown | .transferForWasteWaterTreatment .unknown => none
+    | .release _ .above | .transferForWasteWaterTreatment .above => some true
+    | _ => some false
+
+/-- Art. 6(1), opening clause: the caller supplies the determinations
+    for the activities at the installation under Annex I, including its
+    row-specific capacity conditions, and the complete applicable Annex II
+    items. An off-site transfer in waste water is not an independent trigger.
+    The waste trigger is assessed per facility and reporting year. Use an
+    unknown entry for an outstanding activity or pollutant determination. -/
+def ordinaryOperatorReportingRequired (annexIActivityQualifications : List (Option Bool))
+    (pollutantItems : List PollutantReportingItem)
+    (facilityWasteThresholdExceeded : Option Bool) : Option Bool := Id.run do
+  let releaseExceeds := pollutantItems.any fun
+    | .release _ .above => true
+    | _ => false
+  let releaseUnresolved := pollutantItems.any fun
+    | .release _ .unknown => true
+    | _ => false
+  let activityQualifies := annexIActivityQualifications.contains (some true)
+  let activityUnresolved := annexIActivityQualifications.contains none
+  let wasteExceeds := facilityWasteThresholdExceeded == some true
+  if (!activityQualifies && !activityUnresolved) ||
+      (!releaseExceeds && !releaseUnresolved && facilityWasteThresholdExceeded == some false) then
+    some false
+  else if activityQualifies && (releaseExceeds || wasteExceeds) then some true
+  else none
+
+/-- Art. 6(1)(b): R for recovery and D for disposal. -/
+inductive WasteOperationCode where
+  | recovery | disposal
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1)(b): the operator at the installation of origin reports land
+    treatment and deep injection as releases to land. For other waste
+    movements, the reporting class depends on the facility-year total. -/
+inductive WasteReportingTreatment where
+  | notReportableAsWasteTransfer
+  | releaseToLand
+  | wasteTransfer (code : WasteOperationCode) (requiresDestinationDetails : Bool)
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1)(b): distinguish R (recovery) and D (disposal). The
+    destination details apply to a transboundary movement of hazardous
+    waste and identify both the undertaking and the actual operations site. -/
+def WasteTransfer.reportingTreatment (transfer : WasteTransfer)
+    (classThresholdExceeded originatingInstallation transboundary : Bool) :
+    WasteReportingTreatment :=
+  match transfer.destination with
+  | .landTreatment | .deepInjection =>
+    if originatingInstallation then .releaseToLand else .notReportableAsWasteTransfer
+  | .recovery | .otherDisposal =>
+    if classThresholdExceeded then
+      .wasteTransfer (if transfer.destination matches .recovery then .recovery else .disposal)
+        (transboundary && transfer.wasteClass == .hazardous)
+    else .notReportableAsWasteTransfer
+
+/-- Art. 6(1), first subparagraph: the presence of a required data item
+    must be assessed separately for each item. A copy need not be provided
+    for an item already available to the competent authority. -/
+structure AnnualReportDatum where
+  alreadyAvailableToAuthority : Bool := false
+  suppliedToAuthority : Bool := false
+
+/-- Art. 6(1), first subparagraph: check one required item. -/
+def AnnualReportDatum.safeguardsMet (datum : AnnualReportDatum) : Bool :=
+  datum.alreadyAvailableToAuthority || datum.suppliedToAuthority
+
+/-- Art. 6(1)(b): required entries accompanying a reportable off-site waste
+    transfer. The code must match the recovery or disposal operation, and
+    each applicable field may be reused if the authority already has it. -/
+structure WasteTransferReport where
+  quantity : AnnualReportDatum
+  correctCode : AnnualReportDatum
+  undertakingName : AnnualReportDatum := {}
+  undertakingAddress : AnnualReportDatum := {}
+  siteName : AnnualReportDatum := {}
+  siteAddress : AnnualReportDatum := {}
+
+/-- Art. 6(1)(b): check an off-site waste transfer report. Land releases
+    are assessed separately under point (a). -/
+def WasteTransferReport.safeguardsMet (record : WasteTransferReport)
+    (treatment : WasteReportingTreatment) : Option Bool :=
+  match treatment with
+  | .wasteTransfer _ requiresDestinationDetails =>
+    some (record.quantity.safeguardsMet && record.correctCode.safeguardsMet &&
+      (!requiresDestinationDetails ||
+        (record.undertakingName.safeguardsMet && record.undertakingAddress.safeguardsMet &&
+          record.siteName.safeguardsMet && record.siteAddress.safeguardsMet)))
+  | _ => none
+
+/-- Art. 6(1)(d)-(g): annual data accompanying releases and transfers.
+    For Decision (EU) 2026/2267, Annexes IV and V, supply the items that
+    apply under the prescribed activity, units and reporting period; there
+    is no raw-material reporting threshold. Use one entry per applicable
+    water, energy and raw-material field. Context items are additional to
+    production volume and operating hours. -/
+structure AnnualOperatorContext where
+  applicableResourceData : List AnnualReportDatum
+  productionVolume : AnnualReportDatum
+  operatingHours : AnnualReportDatum
+  additionalApplicableContext : List AnnualReportDatum
+  etsDirectiveStatus : AnnualReportDatum
+  urbanWasteWaterDirectiveStatus : AnnualReportDatum
+  industrialEmissionsDirectiveStatus : AnnualReportDatum
+  sevesoDirectiveStatus : AnnualReportDatum
+  mediumCombustionPlantsDirectiveStatus : AnnualReportDatum
+  otherApplicableUnionLawStatuses : List AnnualReportDatum
+  facilityIdentification : AnnualReportDatum
+
+/-- Art. 6(1)(d)-(g): check all required context data for the reporting year. -/
+def AnnualOperatorContext.safeguardsMet (record : AnnualOperatorContext) : Bool :=
+  (record.applicableResourceData ++ [record.productionVolume, record.operatingHours] ++
+    record.additionalApplicableContext ++
+    [record.etsDirectiveStatus, record.urbanWasteWaterDirectiveStatus,
+      record.industrialEmissionsDirectiveStatus, record.sevesoDirectiveStatus,
+      record.mediumCombustionPlantsDirectiveStatus] ++
+    record.otherApplicableUnionLawStatuses ++ [record.facilityIdentification]).all
+      AnnualReportDatum.safeguardsMet
+
+/-- Art. 6(1), second subparagraph: the deadline for the Commission's
+    implementing act listing relevant raw materials. -/
+def rawMaterialsActAdoptionDeadline : Date := ⟨2025, 12, 31⟩
+
+/-- Art. 6(1), second subparagraph: check the implementing act's deadline,
+    procedure and contents, and the subsequent review and conditional revision.
+    The determination of whether revision is relevant is supplied as a fact. -/
+def rawMaterialsActSafeguardsMet (adoptedOn : Date) (typesAndUnitsSpecified
+    basedOnBATReferenceDocuments examinationProcedureFollowed reviewed
+    revisionRelevant revised : Bool) : Bool :=
+  decide (adoptedOn.Valid ∧ adoptedOn ≤ rawMaterialsActAdoptionDeadline) &&
+    typesAndUnitsSpecified && basedOnBATReferenceDocuments && examinationProcedureFollowed &&
+    reviewed && (!revisionRelevant || revised)
+
 /-- Art. 6(2), Implementing Decision (EU) 2026/2267, Art. 6(3): operator
     declaration outcome for one applicable release or transfer item. -/
 inductive OperatorDeclaration where
