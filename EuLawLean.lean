@@ -1575,3 +1575,5 @@ import EuLawLean.Transport.AirStatistics
 import EuLawLean.Transport.AirStatisticsTests
 import EuLawLean.Statistics.MaritimeTransport
 import EuLawLean.Statistics.MaritimeTransportTests
+import EuLawLean.CivilJustice.RegisteredPartnerships
+import EuLawLean.CivilJustice.RegisteredPartnershipsTests
