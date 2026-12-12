@@ -14,8 +14,8 @@
   },
   "modelled": 28,
   "modelled_by_status": {
-   "formalised": 8,
-   "partial": 20
+   "formalised": 13,
+   "partial": 15
   },
   "chapters": [
    {
@@ -197,7 +197,7 @@
     "by": "COM",
     "kind": "other (mostly pre-Lisbon)",
     "chapter": "02",
-    "status": "partial",
+    "status": "formalised",
     "modules": "InternalMarket/MEQR",
     "title": "Commission Directive 70/50/EEC of 22 December 1969 based on the provisions of Article 33 (7), on the abolition of measures which have an effect equivalent to quantitative restrictions on imports and are not covered by other provisions adopted in pursuance of the EEC Treaty"
    },
@@ -207,7 +207,7 @@
     "by": "COM",
     "kind": "other (mostly pre-Lisbon)",
     "chapter": "03",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Food/GMOIdentifiers",
     "title": "Commission Regulation (EC) No 65/2004 of 14 January 2004 establishing a system for the development and assignment of unique identifiers for genetically modified organisms"
    },
@@ -287,7 +287,7 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "CivilJustice/SuccessionForms",
     "title": "Commission Implementing Regulation (EU) No 1329/2014 of 9 December 2014 establishing the Forms referred to in Regulation (EU) No 650/2012 of the European Parliament and of the Council on jurisdiction, applicable law, recognition and enforcement of decisions and acceptance and enforcement of authentic instruments in matters of succession and on the creation of a European Certificate of Succession"
    },
@@ -307,7 +307,7 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "CivilJustice/AccountPreservationForms",
     "title": "Commission Implementing Regulation (EU) 2016/1823 of 10 October 2016 establishing the forms referred to in Regulation (EU) No 655/2014 of the European Parliament and of the Council establishing a European Account Preservation Order procedure to facilitate cross-border debt recovery in civil and commercial matters"
    },
@@ -317,7 +317,7 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "CivilJustice/InsolvencyForms",
     "title": "Commission Implementing Regulation (EU) 2017/1105 of 12 June 2017 establishing the forms referred to in Regulation (EU) 2015/848 of the European Parliament and of the Council on insolvency proceedings"
    },
