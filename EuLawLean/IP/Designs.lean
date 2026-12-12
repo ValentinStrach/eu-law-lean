@@ -99,8 +99,9 @@ Not modelled: Arts. 12(2) and 11(8) (spent transitional rules for acts and appli
 transposition), Art. 11(9) (invalidity after lapse or surrender), Art. 16 (relationship to
 other forms of protection, a saving clause), Art. 18 (Commission review), Art. 19(1) second
 subparagraph and 19(2) (reference and communication duties), Art. 21 (addressees), and of
-2024/2823 the procedural Chapter 3 (application, examination, renewal procedure) and the
-extended design and product definitions (animation, non-physical products).
+2024/2823 the extended design and product definitions (animation, non-physical products)
+and the other Chapter 3 procedures (application, examination, renewal). See
+`EuLawLean.IP.DesignPublication` for Art. 30 of the recast on deferred publication.
 -/
 
 namespace EuLaw.IP.Designs

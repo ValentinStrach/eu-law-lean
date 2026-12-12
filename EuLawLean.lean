@@ -1639,3 +1639,5 @@ import EuLawLean.Food.LotIdentification
 import EuLawLean.Food.LotIdentificationTests
 import EuLawLean.Finance.CrowdfundingTransition
 import EuLawLean.Finance.CrowdfundingTransitionTests
+import EuLawLean.IP.DesignPublication
+import EuLawLean.IP.DesignPublicationTests
