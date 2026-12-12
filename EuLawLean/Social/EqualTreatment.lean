@@ -33,14 +33,20 @@ import EuLawLean.Time.Reg1182_71
   age.
 * Art. 2(2)(a) direct discrimination; Art. 2(2)(b) indirect discrimination, unless (i)
   objectively justified by a legitimate aim with appropriate and necessary means, or (ii) for
-  disability, the employer is obliged under national law to take Art. 5 measures; Art. 2(3)
+  disability, national law requires appropriate Art. 5 measures to eliminate the disadvantage
+  (individual applications below, Nobel Plastiques and Bervidi); Art. 2(3)
   harassment; Art. 2(4) instruction to discriminate; Art. 2(5) national measures necessary for
   public security, public order, health or the rights of others (Prigge, C-447/09).
 * Art. 4(1) genuine and determining occupational requirement (legitimate objective,
   proportionate); Art. 4(2) occupational requirements of ethos-based organisations, as
   interpreted in Egenberger (C-414/16, 17 April 2018) and IR v JQ (C-68/17, 11 September 2018).
 * Art. 5 reasonable accommodation, with the concept of disability of HK Danmark (C-335/11 and
-  C-337/11, 11 April 2013).
+  C-337/11, 11 April 2013). Nobel Plastiques, C-397/18, 11 September 2019, paras. 59 to 75:
+  adequacy of measures before an individual disability-related selection dismissal.
+  Bervidi, C-38/24, 11 September 2025, paras. 66, 75 to 80: indirect discrimination by
+  association and accommodation of a parent assisting their child with a disability.
+  Judgments checked against CELLAR: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62018CJ0397>
+  and <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024CJ0038>.
 * Art. 6(1) justification of differences of treatment on grounds of age (Mangold, C-144/04;
   Palacios de la Villa, C-411/05; Age Concern England, C-388/07).
 * Art. 10 burden of proof, Art. 11 victimisation.
@@ -223,14 +229,50 @@ def AgeJustification.holds (a : AgeJustification) : Bool :=
 
 /-! ## Directive 2000/78/EC: discrimination -/
 
+/-- Arts. 2(2)(b) and 5, Bervidi (C-38/24, paras. 66, 80): the employee's own child and the
+    assistance the employee provides. Childhood disability is a separate finding from an
+    adult worker's long-term limitation in professional life. The Court did not define a
+    general class of caregivers (paras. 81 to 86). -/
+structure ChildCare where
+  childHasDisability : Bool
+  assistanceEnablesRequiredPrimaryCare : Bool
+  deriving DecidableEq, Repr
+
+/-- Bervidi, operative points 1 and 2: the assistance enables the child to receive the
+    primary care required because of the child's disability. Parenthood alone is insufficient. -/
+def ChildCare.qualifies (care : ChildCare) : Bool :=
+  care.childHasDisability && care.assistanceEnablesRequiredPrimaryCare
+
+/-- Art. 2(2)(b)(ii) and Art. 5, Nobel Plastiques (C-397/18, paras. 65 to 75): the national
+    court determines whether adjustments actually made before dismissal amounted to
+    reasonable accommodation, taking account of all evidence. -/
+inductive DismissalAccommodation where
+  | noneProvided | providedOnlyAfterDismissal | providedBeforeDismissal (appropriate : Bool)
+  deriving DecidableEq, Repr
+
+/-- Art. 2(2)(b)(ii): distinguish a challenge to a general criterion from the two individual
+    applications decided by the Court. The dismissal constructor concerns a worker found to
+    have a disability and selected on productivity, multi-skilling and absenteeism where
+    reasonable accommodation was in issue (Nobel Plastiques). It does not decide whether a
+    worker can perform the essential functions of a post even with reasonable accommodation
+    (recital 17, para. 74). In the parent case, the disadvantage input is the disadvantage
+    to the employee because of the assistance they provide, after any adjustments actually made
+    (Bervidi). The cases do not exhaust individual applications of the Directive. -/
+inductive IndirectContext where
+  | generalCriterion
+  | disabledWorkerSelectionDismissal (measures : DismissalAccommodation)
+  | parentAssistingChild (care : ChildCare)
+  deriving DecidableEq, Repr
+
 /-- The conduct complained of. -/
 inductive Conduct where
   /-- Art. 2(2)(a): less favourable treatment than another in a comparable situation, on the
       ground. -/
   | direct (comparable lessFavourable : Bool)
   /-- Art. 2(2)(b): an apparently neutral provision, criterion or practice puts persons sharing
-      the ground at a particular disadvantage. -/
-  | indirect (particularDisadvantage : Bool)
+      the ground at a particular disadvantage, or disadvantages the parent by association
+      in the circumstances established in Bervidi. -/
+  | indirect (particularDisadvantage : Bool) (context : IndirectContext := .generalCriterion)
   /-- Art. 2(3): unwanted conduct related to the ground with the purpose or effect of violating
       dignity and of creating an intimidating, hostile, degrading, humiliating or offensive
       environment. -/
@@ -243,8 +285,9 @@ inductive Conduct where
 structure Defences where
   /-- Art. 2(2)(b)(i): objective justification of the provision, criterion or practice. -/
   objective : Test := Test.none
-  /-- Art. 2(2)(b)(ii): for disability, the employer is obliged under national law to take
-      Art. 5 measures eliminating the disadvantage. -/
+  /-- Art. 2(2)(b)(ii): the employer, person or organisation is required under national law
+      to take appropriate Art. 5 measures to eliminate the disadvantage from this particular
+      provision, criterion or practice. An abstract duty to accommodate does not suffice. -/
   accommodationDuty : Bool := false
   /-- Art. 4(1). -/
   occupational : Option OccupationalRequirement := none
@@ -287,10 +330,19 @@ def Case.directExcused (c : Case) : Bool :=
   c.occupationalRequirement || c.ethosApplies || c.ageJustified ||
     c.defences.publicSecurityMeasure
 
-/-- Indirect discrimination is excluded by objective justification (Art. 2(2)(b)(i)), by the
-    duty of accommodation for disability (Art. 2(2)(b)(ii)), or by Art. 2(5). -/
+/-- Art. 2(2)(b)(i), (ii), (5): objective justification and the national public-interest
+    measure remain separate. For a general provision, point (ii) asks whether national law
+    obliges appropriate measures to eliminate its disadvantage. In the individual dismissal
+    in Nobel Plastiques (paras. 69 to 75), the court must additionally find that reasonable
+    accommodation was provided beforehand. For a parent under Bervidi, the obligation towards
+    the employee cannot itself excuse the disadvantage caused by their child's care needs. -/
 def Case.indirectExcused (c : Case) : Bool :=
-  c.defences.objective.holds || (c.ground == .disability && c.defences.accommodationDuty) ||
+  let accommodationDefence := match c.conduct with
+    | .indirect _ .generalCriterion => c.defences.accommodationDuty
+    | .indirect _ (.disabledWorkerSelectionDismissal (.providedBeforeDismissal true)) =>
+      c.defences.accommodationDuty
+    | _ => false
+  c.defences.objective.holds || (c.ground == .disability && accommodationDefence) ||
     c.defences.publicSecurityMeasure
 
 /-- Art. 2: whether the conduct is discrimination prohibited by Directive 2000/78/EC. -/
@@ -298,7 +350,12 @@ def Case.discrimination (c : Case) : Bool :=
   inScope c.ground c.field c.armedForces c.armedForcesExcluded &&
     match c.conduct with
     | .direct comparable lessFavourable => comparable && lessFavourable && !c.directExcused
-    | .indirect disadvantage => disadvantage && !c.indirectExcused
+    | .indirect disadvantage context =>
+      let applicable := match context with
+        | .generalCriterion => true
+        | .disabledWorkerSelectionDismissal _ => c.ground == .disability && c.field == .conditions
+        | .parentAssistingChild care => c.ground == .disability && care.qualifies
+      disadvantage && applicable && !c.indirectExcused
     | .harassment unwanted dignity environment => unwanted && dignity && environment
     | .instruction => true
 
@@ -326,6 +383,8 @@ structure Accommodation where
   needed : Bool
   disproportionateBurden : Bool
   remediedByPublicMeasures : Bool
+  /-- An appropriate accommodation for the identified need was actually provided; this can be
+      an effective alternative to the employee's requested adjustment (Bervidi, paras. 76 to 79). -/
   provided : Bool
   deriving DecidableEq, Repr
 
@@ -333,9 +392,13 @@ structure Accommodation where
 def Accommodation.required (a : Accommodation) : Bool :=
   a.needed && (!a.disproportionateBurden || a.remediedByPublicMeasures)
 
-/-- Breach of Art. 5 towards a person with a disability. -/
-def accommodationBreach (i : Impairment) (a : Accommodation) : Bool :=
-  i.disability && a.required && !a.provided
+/-- Art. 5: failure to provide necessary, reasonable accommodation for the employee's own
+    disability or the care of their child within Bervidi (paras. 75 to 80). Whether measures
+    are needed, appropriate and disproportionate in the individual case is for the court.
+    The findings concern the need arising from the pleaded basis. -/
+def accommodationBreach (i : Impairment) (a : Accommodation)
+    (care : Option ChildCare := none) : Bool :=
+  (i.disability || care.any ChildCare.qualifies) && a.required && !a.provided
 
 /-! ## Directive 2000/78/EC: burden of proof (Art. 10) and victimisation (Art. 11) -/
 
@@ -382,16 +445,50 @@ theorem not_covered_no_discrimination (c : Case) (h : c.ground.covered = false) 
 
 /-- Art. 2(2)(b)(i): indirect discrimination is excluded when the provision, criterion or
     practice is objectively justified (legitimate aim, appropriate and necessary means). -/
-theorem indirect_excluded_of_justified (c : Case) (d : Bool) (hc : c.conduct = .indirect d)
+theorem indirect_excluded_of_justified (c : Case) (d : Bool) {context : IndirectContext}
+    (hc : c.conduct = .indirect d context)
     (hj : c.defences.objective.holds = true) : c.discrimination = false := by
   simp [Case.discrimination, hc, Case.indirectExcused, hj]
 
-/-- Art. 2(2)(b)(ii): indirect disability discrimination is excluded where national law obliges
-    the employer to take Art. 5 measures. -/
+/-- Art. 2(2)(b)(ii): the criterion-level exception requires a national obligation to take
+    appropriate measures to eliminate this disadvantage. This theorem concerns the general
+    criterion, independently of any later individual selection dismissal. -/
 theorem indirect_disability_excluded_of_duty (c : Case) (d : Bool)
     (hc : c.conduct = .indirect d) (hg : c.ground = .disability)
     (hd : c.defences.accommodationDuty = true) : c.discrimination = false := by
   simp [Case.discrimination, hc, Case.indirectExcused, hg, hd]
+
+/-- Art. 2(2)(b)(ii), Nobel Plastiques, paras. 69 to 75: of the possible judicial findings in the
+    selection dismissal, only appropriate measures provided beforehand support this defence. -/
+theorem dismissal_accommodation_defence (c : Case) (m : DismissalAccommodation)
+    (hc : c.conduct = .indirect true (.disabledWorkerSelectionDismissal m))
+    (hg : c.ground = .disability) (duty : c.defences.accommodationDuty = true)
+    (noObjective : c.defences.objective.holds = false)
+    (noPublicMeasure : c.defences.publicSecurityMeasure = false) :
+    c.indirectExcused = (m == .providedBeforeDismissal true) := by
+  cases m with
+  | providedBeforeDismissal appropriate =>
+    cases appropriate <;> simp [Case.indirectExcused, hc, hg, duty, noObjective, noPublicMeasure]
+  | _ => simp [Case.indirectExcused, hc, noObjective, noPublicMeasure]
+
+/-- Arts. 1 and 2, Bervidi, operative point 1: a parent disadvantaged because they enable
+    the child's necessary primary care can establish indirect discrimination without a personal
+    disability. The mere existence of an accommodation duty cannot defeat that claim. -/
+theorem indirect_parent_discrimination (c : Case) (care : ChildCare) (disadvantage : Bool)
+    (hc : c.conduct = .indirect disadvantage (.parentAssistingChild care))
+    (hg : c.ground = .disability)
+    (hs : inScope .disability c.field c.armedForces c.armedForcesExcluded = true)
+    (noObjective : c.defences.objective.holds = false)
+    (noPublicMeasure : c.defences.publicSecurityMeasure = false) :
+    c.discrimination = (disadvantage && care.qualifies) := by
+  simp [Case.discrimination, hs, hc, Case.indirectExcused, hg, noObjective, noPublicMeasure]
+
+/-- Art. 5, Bervidi, operative point 2: where the parent's care meets the Court's conditions,
+    their personal impairment finding is irrelevant to the obligation. -/
+theorem accommodation_for_parent (i : Impairment) (a : Accommodation) (care : ChildCare)
+    (h : care.qualifies = true) :
+    accommodationBreach i a (some care) = (a.required && !a.provided) := by
+  simp [accommodationBreach, Option.any, h]
 
 /-- Direct discrimination is not excused by a general objective justification: a direct
     difference on grounds of sexual orientation remains discrimination even with a legitimate

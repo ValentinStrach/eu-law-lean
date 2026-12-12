@@ -89,8 +89,8 @@ def experienceJunior : Case :=
 #guard !experienceSenior.discrimination
 #guard experienceJunior.discrimination
 
-/-- Indirect disability discrimination excluded where national law imposes the duty of
-    accommodation (Art. 2(2)(b)(ii)). -/
+/-- Art. 2(2)(b)(ii): challenge to a general criterion where national law requires the employer
+    to take appropriate measures eliminating the disadvantage from that criterion. -/
 def disabilityIndirect : Case :=
   { ground := .disability, conduct := .indirect true, defences := { accommodationDuty := true } }
 #guard !disabilityIndirect.discrimination
@@ -127,6 +127,65 @@ def reducedHoursRefused : Accommodation := ⟨true, false, false, false⟩
 -- A costly adaptation is due when public subsidies cover the burden.
 #guard accommodationBreach ring ⟨true, true, true, false⟩
 #guard !accommodationBreach ring ⟨true, true, false, false⟩
+
+/-! ## Individual application of disability-related criteria and accommodation -/
+
+/-- Nobel Plastiques, C-397/18, paras. 59 to 75: an employer uses productivity, multi-skilling
+    and absenteeism to select staff for dismissal. The court finds that these criteria put
+    this worker with a disability at a particular disadvantage. Here adaptations are feasible
+    and national law requires them. The sufficiency of steps actually taken is contested. -/
+private def selectedForDismissal (measures : DismissalAccommodation) : Case :=
+  { ground := .disability, field := .conditions,
+    conduct := .indirect true (.disabledWorkerSelectionDismissal measures),
+    defences := { accommodationDuty := true } }
+
+#guard (selectedForDismissal .noneProvided).discrimination
+#guard (selectedForDismissal .providedOnlyAfterDismissal).discrimination
+-- Assignment to lighter pipes before dismissal: the court must decide whether this was
+-- sufficient in the individual case. The judgment leaves that fact to the national court.
+#guard (selectedForDismissal (.providedBeforeDismissal false)).discrimination
+#guard !(selectedForDismissal (.providedBeforeDismissal true)).discrimination
+-- An effective adjustment actually made does not create a national statutory obligation.
+#guard !({ selectedForDismissal (.providedBeforeDismissal true) with defences := {} } :
+    Case).indirectExcused
+-- Point (i) remains a separate defence when its conditions are established.
+#guard !({ selectedForDismissal .noneProvided with
+    defences := { objective := ⟨true, true, true⟩ } } : Case).discrimination
+
+/-- Bervidi, C-38/24, paras. 66 and 75 to 80: a station worker assists her child in receiving
+    disability-related afternoon care. The worker herself has no disability. In these examples
+    the court assesses the actual need, the effectiveness of the arrangements and the burden;
+    the Court of Justice did not award her the particular fixed shift she requested. -/
+private def stationWorker : Impairment := ⟨false, false⟩
+private def afternoonCare : ChildCare := ⟨true, true⟩
+private def fixedShift : Accommodation := ⟨true, false, false, false⟩
+
+#guard accommodationBreach stationWorker fixedShift (some afternoonCare)
+#guard !accommodationBreach stationWorker fixedShift
+#guard !accommodationBreach stationWorker fixedShift (some ⟨true, false⟩)
+#guard !accommodationBreach stationWorker fixedShift (some ⟨false, true⟩)
+-- The relief is for the care-related need. An appropriate alternative can fulfil it. An
+-- unremedied disproportionate burden defeats the obligation; sufficient public support counts.
+#guard !accommodationBreach stationWorker { fixedShift with needed := false } (some afternoonCare)
+#guard !accommodationBreach stationWorker { fixedShift with provided := true } (some afternoonCare)
+#guard !accommodationBreach stationWorker { fixedShift with disproportionateBurden := true }
+    (some afternoonCare)
+#guard accommodationBreach stationWorker ⟨true, true, true, false⟩ (some afternoonCare)
+
+/-- Bervidi, operative point 1: the apparently neutral rotating-shift rule particularly
+    disadvantages this employee because of the assistance she gives her child. -/
+private def rotatingShifts (care : ChildCare) (disadvantagedByCare : Bool) : Case :=
+  { ground := .disability, conduct := .indirect disadvantagedByCare (.parentAssistingChild care),
+    defences := { accommodationDuty := true } }
+
+#guard (rotatingShifts afternoonCare true).discrimination
+#guard !(rotatingShifts afternoonCare false).discrimination
+#guard !(rotatingShifts ⟨true, false⟩ true).discrimination
+#guard !(rotatingShifts ⟨false, true⟩ true).discrimination
+-- A finding that the particular rule is objectively justified under point (i) concerns
+-- the discrimination claim; entitlement to a reasonable accommodation is assessed separately.
+#guard !({ rotatingShifts afternoonCare true with
+    defences := { objective := ⟨true, true, true⟩ } } : Case).discrimination
 
 /-! ## Burden of proof and victimisation -/
 
