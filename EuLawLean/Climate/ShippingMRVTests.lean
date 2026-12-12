@@ -133,6 +133,42 @@ def year1 : AnnualData := { voyages := [v1, v2, v3], inPort := 25, atBerth := 20
 -- Art. 12(3-b) outermost-region voyages: 100 t of the intra-EU emissions excluded until 2030.
 #guard year1.etsEmissions 100 false 2026 == 225
 #guard year1.etsEmissions 100 false 2031 == 325
+-- Directive 2003/87/EC Art. 12(3-b), Maritime GD1 section 2.3.3: Lisbon, Funchal
+-- (Madeira), Porto. Both 50 t legs qualify. The 1 t in Lisbon, 3 t in Funchal and
+-- 2 t in Porto can all be related to a qualifying voyage. Only 4 t of the 6 t
+-- were at berth; the rest arose from related movements within port.
+private def portugalMainland : EtsPort := .member .PT false
+private def madeira : EtsPort := .member .PT true
+private def lisbon : PortActivity := {port := portugalMainland, tonnes := 1, outgoingTo := some madeira}
+private def funchal : PortActivity :=
+  {port := madeira, tonnes := 3, incomingFrom := some portugalMainland, outgoingTo := some portugalMainland}
+private def porto : PortActivity := {port := portugalMainland, tonnes := 2, incomingFrom := some madeira}
+private def madeiraItinerary : AnnualData :=
+  {voyages := [{v1 with co2e := 50}, {v1 with co2e := 50}], inPort := 6, atBerth := 4,
+   portActivities := [lisbon, funchal, porto]}
+#guard funchal.outermostRelatedTonnes == 3
+#guard madeiraItinerary.total == 106
+#guard madeiraItinerary.etsEmissions 100 false 2026 == 0
+#guard madeiraItinerary.etsEmissions 100 false 2030 == 0
+#guard madeiraItinerary.etsEmissions 100 false 2031 == 106
+#guard companyAggregate [madeiraItinerary.toEts 100 false] 2026 == 0
+-- A separate 4 t stop in Lisbon linked only to Spain and a third country still counts.
+private def unrelatedLisbon : PortActivity :=
+  {port := portugalMainland, tonnes := 4, incomingFrom := some (.member .ES false), outgoingTo := some .other}
+private def mixedItinerary : AnnualData :=
+  {madeiraItinerary with inPort := 10, portActivities := [lisbon, funchal, porto, unrelatedLisbon]}
+#guard mixedItinerary.etsEmissions 100 false 2026 == 4
+-- A mainland French call linked to Réunion qualifies. A voyage from the Canaries to
+-- Madeira fails the same-State condition, even though both endpoints are outermost.
+#guard (EtsPort.member .FR false).outermostVoyageTo (.member .FR true)
+#guard (EtsPort.member .PT true).outermostVoyageTo (.member .PT true)
+#guard !(EtsPort.member .ES true).outermostVoyageTo madeira
+#guard !(EtsPort.other.outermostVoyageTo madeira)
+-- A voyage can contribute no emissions to this reporting year while the associated
+-- port activity does. Cap that attribution against this year's in-port amount only.
+#guard ({voyages := [], inPort := 2, portActivities := [porto]} : AnnualData).etsEmissions 0 false 2030 == 0
+#guard (year1.toEts 0 false).outermostRelatedInPort == 0
+#guard ({year1 with inPort := 2, portActivities := [funchal]}).etsEmissions 0 false 2026 == 300
 -- Art. 11a: company aggregate equals the surrender obligation.
 #guard companyAggregate [year1.toEts 0 false, year1.toEts 0 true] 2026 ==
   Compliance.shippingObligation [year1.toEts 0 false, year1.toEts 0 true] 2026

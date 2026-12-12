@@ -859,10 +859,10 @@ theorem one_failure_no_measure (o f : Bool) : enforcement 1 o f = .none := by
 
 /-- Art. 2(1)(a), (b), (d): the shares of energy match the ETS shares of emissions of
     Art. 3ga of Directive 2003/87 (`Climate.Compliance.Ship.scope`) for at-berth,
-    intra-Union and third-country voyages; outermost regions differ (half here, phased in
-    the ETS). -/
+    intra-Union and third-country voyages, for a ship with no qualifying outermost
+    voyages or related port activities. -/
 theorem scope_matches_ets (a b c y : Nat) (ice : Bool) :
-    EuLaw.Climate.Compliance.Ship.scope ⟨a, b, c, 0, ice⟩ y =
+    EuLaw.Climate.Compliance.Ship.scope { intraEU := a, extraEU := b, atBerth := c, iceClass := ice } y =
       voyageShare .memberState .memberState * a + voyageShare .memberState .thirdCountry * b +
         berthShare .memberState * c := by
   simp [EuLaw.Climate.Compliance.Ship.scope, voyageShare, berthShare]
