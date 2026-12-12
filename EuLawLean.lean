@@ -1587,3 +1587,5 @@ import EuLawLean.Agriculture.IntegratedFarmStatistics
 import EuLawLean.Agriculture.IntegratedFarmStatisticsTests
 import EuLawLean.Agriculture.AgriculturalInputOutput
 import EuLawLean.Agriculture.AgriculturalInputOutputTests
+import EuLawLean.CivilJustice.InsolvencyAvoidance
+import EuLawLean.CivilJustice.InsolvencyAvoidanceTests
