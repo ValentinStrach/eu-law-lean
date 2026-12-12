@@ -195,6 +195,8 @@ private def restrictiveDeal : Arrangement :=
     finalTermsOnlineOn := some ⟨2023, 1, 2⟩ }
 #guard !arrangementLawful restrictiveDeal ⟨2023, 1, 1⟩
 #guard arrangementLawful restrictiveDeal ⟨2023, 1, 2⟩
+-- Art. 12(4), recital 50: later online availability does not cure an undue delay.
+#guard !arrangementLawful { restrictiveDeal with finalPublicationUndulyDelayed := true } ⟨2023, 1, 2⟩
 #guard !arrangementLawful { exclusive with kind := .restrictive, transparent := false } ⟨2023, 1, 2⟩
 -- An arrangement established before 16 July 2019 need not have been pre-published.
 #guard arrangementLawful { exclusive with established := ⟨2018, 1, 1⟩, publishedOnline := none } ⟨2023, 1, 1⟩
@@ -236,6 +238,26 @@ private def museumDeal : Arrangement :=
   ⟨2033, 3, 1⟩
 #guard arrangementLawful { digitisation with durationYears := 10 } ⟨2030, 1, 1⟩
 #guard !arrangementLawful { digitisation with durationYears := 10, freeCopy := false } ⟨2030, 1, 1⟩
+-- Art. 12(3): even one extra day beyond ten years requires a justified longer term.
+-- Its one-day year-11 review window is 1 March 2032 (first day outside exclusivity is 2 March).
+private def extraDay : Arrangement :=
+  { museumDeal with
+    digitisationEndExclusive := some ⟨2032, 3, 2⟩
+    digitisationReviewDates := some [] }
+#guard !arrangementLawful { extraDay with longerDigitisationPeriodJustified := false } ⟨2032, 3, 1⟩
+#guard digitisationReviewsCurrent extraDay ⟨2032, 3, 1⟩
+#guard !digitisationReviewsCurrent extraDay ⟨2032, 3, 2⟩
+#guard digitisationReviewsCurrent { extraDay with digitisationReviewDates := some [⟨2032, 3, 1⟩] }
+  ⟨2032, 3, 2⟩
+-- A seventeen-year term plus one day reaches the second review window.
+private def briefSecondWindow : Arrangement :=
+  { museumDeal with
+    digitisationEndExclusive := some ⟨2039, 3, 2⟩
+    digitisationReviewDates := some [⟨2032, 3, 1⟩] }
+#guard !digitisationReviewsCurrent briefSecondWindow ⟨2039, 3, 2⟩
+#guard digitisationReviewsCurrent
+  { briefSecondWindow with digitisationReviewDates := some [⟨2032, 3, 1⟩, ⟨2039, 3, 1⟩] }
+  ⟨2039, 3, 2⟩
 -- Art. 12(5): legacy arrangements.
 #guard legacyExistedOn .publicSectorBody = ⟨2013, 7, 17⟩
 #guard legacyTermination .publicSectorBody ⟨2050, 1, 1⟩ = ⟨2043, 7, 18⟩
