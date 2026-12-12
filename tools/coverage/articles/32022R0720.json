@@ -1,0 +1,34 @@
+{
+  "32022R0720": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "note": "Vertical agreements under Regulation 2022/720. The market-share and turnover calculations supply the existing exemption test. Joint control, market definition, the distribution system and classification of particular sales restrictions are findings. Art. 1 definitions and Art. 4 restrictions are not exhaustively classified. Exclusion of an exchange or clause assumes severability. Earlier eligibility under Regulation 330/2010 is an input.",
+    "partly": [
+      "1",
+      "4"
+    ],
+    "version": "02022R0720-20240211"
+  }
+}
