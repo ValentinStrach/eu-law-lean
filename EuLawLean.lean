@@ -1765,3 +1765,5 @@ import EuLawLean.Transport.TyreTread
 import EuLawLean.Transport.TyreTreadTests
 import EuLawLean.Transport.RoadsideInspections
 import EuLawLean.Transport.RoadsideInspectionsTests
+import EuLawLean.Transport.GoodsRoadChecks
+import EuLawLean.Transport.GoodsRoadChecksTests
