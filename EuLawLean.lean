@@ -1549,6 +1549,8 @@ import EuLawLean.Procurement.Utilities
 import EuLawLean.Procurement.UtilitiesTests
 import EuLawLean.Procurement.UtilitiesRemedies
 import EuLawLean.Procurement.UtilitiesRemediesTests
+import EuLawLean.Procurement.ElectronicInvoicing
+import EuLawLean.Procurement.ElectronicInvoicingTests
 import EuLawLean.Climate.ClimateLaw
 import EuLawLean.Climate.ClimateLawTests
 import EuLawLean.Economy.BudgetaryFrameworks
