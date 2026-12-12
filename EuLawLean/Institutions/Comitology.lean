@@ -8,6 +8,7 @@ Regulation (EU) No 182/2011 of the European Parliament and of the Council of 16 
 laying down the rules and general principles concerning mechanisms for control by Member States
 of the Commission's exercise of implementing powers (OJ L 55, 28.2.2011, p. 13, CELEX
 32011R0182), adopted under Art. 291(3) TFEU, in force since 1 March 2011 (Art. 16).
+ELI: https://eur-lex.europa.eu/eli/reg/2011/182/oj/eng
 
 ## Legal status on 10 December 2026
 
@@ -64,6 +65,9 @@ of the Commission's exercise of implementing powers (OJ L 55, 28.2.2011, p. 13, 
   majority opposing: the Commission consults the Member States and, 14 days at the earliest and
   1 month at the latest after the committee meeting, submits a draft to the appeal committee,
   which meets 14 days at the earliest and 1 month at the latest after that submission.
+  The Commission must also inform the members of the consultation results in the first
+  window. The two acts need not be simultaneous on this reading. Deadlines under the
+  relevant basic act remain applicable and are checked separately as an input.
 * Art. 6(1), (3): the appeal committee decides by the majority of Art. 5(1); positive opinion:
   the Commission adopts; no opinion: the Commission may adopt; negative opinion: it does not.
   Art. 6(4): for definitive multilateral safeguard measures, in the absence of a positive
@@ -329,7 +333,8 @@ def earliestMeeting (submission : Date) : Nat := submission.toDays + 14
 /-- Art. 3(7): earliest day of the appeal committee meeting, 14 days after referral. -/
 def appealEarliestMeeting (referral : Date) : Nat := referral.toDays + 14
 
-/-- Art. 3(7): latest day of the appeal committee meeting, 6 weeks after referral. -/
+/-- Art. 3(7): ordinary latest meeting, 6 weeks after referral. For the Art. 5(5)
+derogation use `appealMeetingInTime`. -/
 def appealLatestMeeting (hol : List Date) (referral : Date) : Nat :=
   periodEnd hol referral (.weeks 6)
 
@@ -349,6 +354,86 @@ def appealReferralDeadline (hol : List Date) (vote : Date) : Nat := periodEnd ho
 the earliest, 1 month at the latest after the committee meeting). -/
 def antiDumpingSubmissionWindow (hol : List Date) (meeting : Date) : Nat × Nat :=
   (meeting.toDays + 14, periodEnd hol meeting (.months 1))
+
+/-- Art. 5(5), second subparagraph: both successive windows run from day 14 to the
+    one-month deadline, each from its own starting event. -/
+def inAntiDumpingWindow (hol : List Date) (start event : Date) : Bool :=
+  let window := antiDumpingSubmissionWindow hol start
+  decide (window.1 ≤ event.toDays ∧ event.toDays ≤ window.2)
+
+/-- Arts. 3(7) and 5(3) to (5): timing of a meeting on a draft referred after
+    examination. An ordinary referral may justify meeting before day 14. The special
+    rule for a mandatory referral replaces both bounds, with no early-meeting proviso.
+    Assumes the referral itself is valid. Exceptional adoption under Art. 7 is separate. -/
+def appealMeetingInTime (hol : List Date) (outcome : Outcome) (submission meeting : Date)
+    (justifiedEarly : Bool := false) : Bool :=
+  match outcome with
+  | .referToAppeal => inAntiDumpingWindow hol submission meeting
+  | .cannotAdopt =>
+    let first := if justifiedEarly then submission.toDays else appealEarliestMeeting submission
+    decide (first ≤ meeting.toDays ∧ meeting.toDays ≤ appealLatestMeeting hol submission)
+  | .mayAdopt | .mustAdopt => false
+
+/-- Art. 5(5): dates of the Commission's steps and of the appeal meeting. A missing
+    consultation means the Commission did not consult the Member States. The dates of
+    informing the committee members and submitting the draft are recorded separately. -/
+structure AntiDumpingReferral where
+  committeeMeeting : Date
+  consultationsCompleted : Option Date
+  membersInformed : Date
+  draftSubmitted : Date
+  appealMeeting : Date
+  basicActDeadlinesMet : Bool
+  deriving Repr
+
+/-- Art. 5(5): did the Commission consult after the first meeting and by the time it
+    communicated results and submitted the draft? Dates have day precision, so steps
+    on the same day are assumed to follow the required sequence. -/
+def AntiDumpingReferral.consulted (r : AntiDumpingReferral) : Bool :=
+  r.consultationsCompleted.any fun d =>
+    decide (r.committeeMeeting ≤ d ∧ d ≤ r.membersInformed ∧ d ≤ r.draftSubmitted)
+
+/-- Art. 5(5): check the special procedure through the appeal meeting. No assessment
+    under this paragraph for any other vote, even on an anti-dumping draft. The later
+    opinion and its consequences are governed by Art. 6. -/
+def AntiDumpingReferral.check (r : AntiDumpingReferral) (hol : List Date)
+    (ctx : Context) (b : Ballot) : Option Bool :=
+  if examinationOutcome ctx b = .referToAppeal then
+    some (r.consulted && r.basicActDeadlinesMet &&
+      inAntiDumpingWindow hol r.committeeMeeting r.membersInformed &&
+      inAntiDumpingWindow hol r.committeeMeeting r.draftSubmitted &&
+      appealMeetingInTime hol .referToAppeal r.draftSubmitted r.appealMeeting)
+  else none
+
+/-- Art. 5(5): subject matter alone never triggers mandatory referral. It also
+    requires no opinion and opposition by a simple majority. -/
+theorem mandatory_referral_iff (ctx : Context) (b : Ballot) :
+    examinationOutcome ctx b = .referToAppeal ↔
+      examinationOpinion ctx.allParticipate b = .noOpinion ∧
+        ctx.subject = .antiDumping ∧ MajorityOpposes b := by
+  cases h : examinationOpinion ctx.allParticipate b <;> simp [examinationOutcome, h]
+  split <;> simp_all
+
+/-- Art. 5(5): the appeal meeting takes place at least 28 days after the committee
+    meeting, even if the draft is submitted at the earliest opportunity. -/
+theorem AntiDumpingReferral.minimum_interval (r : AntiDumpingReferral) (hol : List Date)
+    (ctx : Context) (b : Ballot) (h : r.check hol ctx b = some true) :
+    r.committeeMeeting.toDays + 28 ≤ r.appealMeeting.toDays := by
+  unfold check at h
+  split at h
+  · simp only [Option.some.injEq, Bool.and_eq_true, appealMeetingInTime,
+      inAntiDumpingWindow, antiDumpingSubmissionWindow] at h
+    have first := (of_decide_eq_true h.1.2).1
+    have second := (of_decide_eq_true h.2).1
+    omega
+  · contradiction
+
+/-- Art. 5(5), last sentence: observing the two windows cannot excuse missing
+    a deadline in the relevant basic act. -/
+theorem AntiDumpingReferral.basic_act_required (r : AntiDumpingReferral) (hol : List Date)
+    (ctx : Context) (b : Ballot) (h : r.basicActDeadlinesMet = false) :
+    r.check hol ctx b ≠ some true := by
+  simp [check, h]
 
 /-! ## Monotonicity relation -/
 

@@ -205,6 +205,49 @@ example : examinationOpinion true (ballot2026 fun _ => writtenVote .silent) = .p
 #guard (antiDumpingSubmissionWindow [] ⟨2023, 10, 13⟩).1 == (⟨2023, 10, 27⟩ : Date).toDays
 #guard (antiDumpingSubmissionWindow [] ⟨2023, 10, 13⟩).2 == (⟨2023, 11, 13⟩ : Date).toDays
 
+/-- Art. 5(5): hypothetical definitive anti-dumping measure, committee meeting
+    on 13 October. The Commission reports the results and submits on the last day.
+    The second window runs from 27 November to 13 December inclusive. -/
+def tradeReferral : AntiDumpingReferral :=
+  { committeeMeeting := ⟨2023, 10, 13⟩, consultationsCompleted := some ⟨2023, 10, 26⟩,
+    membersInformed := ⟨2023, 11, 13⟩, draftSubmitted := ⟨2023, 11, 13⟩,
+    appealMeeting := ⟨2023, 12, 13⟩, basicActDeadlinesMet := true }
+
+/-- Art. 5(5): the 14 least populous Member States oppose, without a qualified majority. -/
+def tradeCheck (r : AntiDumpingReferral) : Option Bool :=
+  r.check [] { subject := .antiDumping } smallStatesAgainst
+
+#guard tradeCheck tradeReferral == some true
+#guard tradeCheck { tradeReferral with appealMeeting := ⟨2023, 11, 27⟩ } == some true
+#guard tradeCheck { tradeReferral with appealMeeting := ⟨2023, 11, 26⟩ } == some false
+#guard tradeCheck { tradeReferral with appealMeeting := ⟨2023, 12, 14⟩ } == some false
+-- Different submission, same first meeting. The second deadline shifts to 11 December
+-- because 10 December is a Sunday (Regulation 1182/71, Art. 3(4)).
+#guard tradeCheck { tradeReferral with
+  draftSubmitted := ⟨2023, 11, 10⟩, membersInformed := ⟨2023, 11, 10⟩,
+  appealMeeting := ⟨2023, 12, 11⟩ } == some true
+#guard tradeCheck { tradeReferral with
+  draftSubmitted := ⟨2023, 11, 10⟩, membersInformed := ⟨2023, 11, 10⟩,
+  appealMeeting := ⟨2023, 12, 12⟩ } == some false
+-- The special rule applies to communicating the results as well as submitting the draft.
+#guard tradeCheck { tradeReferral with membersInformed := ⟨2023, 10, 26⟩ } == some false
+#guard tradeCheck { tradeReferral with membersInformed := ⟨2023, 11, 14⟩ } == some false
+#guard tradeCheck { tradeReferral with draftSubmitted := ⟨2023, 11, 14⟩ } == some false
+#guard tradeCheck { tradeReferral with consultationsCompleted := none } == some false
+#guard tradeCheck { tradeReferral with consultationsCompleted := some ⟨2023, 11, 14⟩ } == some false
+#guard tradeCheck { tradeReferral with basicActDeadlinesMet := false } == some false
+-- No special procedure on another subject, without majority opposition, or on a negative opinion.
+#guard tradeReferral.check [] {} smallStatesAgainst == none
+#guard tradeReferral.check [] { subject := .antiDumping } thirteenAgainst == none
+#guard tradeReferral.check [] { subject := .antiDumping } negativeVote == none
+-- Art. 5(3): on a negative opinion the ordinary six-week rule still applies.
+#guard appealMeetingInTime [] (examinationOutcome { subject := .antiDumping } negativeVote)
+  tradeReferral.draftSubmitted ⟨2023, 12, 14⟩
+-- Art. 3(7): justification can shorten only the ordinary wait, never predate submission.
+#guard appealMeetingInTime [] .cannotAdopt tradeReferral.draftSubmitted ⟨2023, 11, 20⟩ true
+#guard !appealMeetingInTime [] .cannotAdopt tradeReferral.draftSubmitted ⟨2023, 11, 12⟩ true
+#guard !appealMeetingInTime [] .referToAppeal tradeReferral.draftSubmitted ⟨2023, 11, 20⟩ true
+
 -- Art. 8: act adopted on Thursday 18 December 2025: submission to the committee by Friday
 -- 2 January 2026 (1 January is a holiday); in force at most until 18 June 2026.
 #guard Date.ofDays (art8SubmissionDeadline christmas2025 ⟨2025, 12, 18⟩) == ⟨2026, 1, 2⟩
