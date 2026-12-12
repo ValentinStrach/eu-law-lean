@@ -1,0 +1,42 @@
+{
+  "32022L1999": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "12",
+      "14",
+      "15"
+    ],
+    "note": "Administrative rules and reporting only. Article 2 uses the applicable ADR classification as an input. Article 4 selects the official checklist edition without reproducing its fields. Article 7 implements specified cross-border duties. Articles 11 and 13 cover delegation timing and the repeal date, respectively. Annex II risk assignments and the underlying national sanctions are factual inputs.",
+    "partly": [
+      "2",
+      "4",
+      "7",
+      "11",
+      "13"
+    ],
+    "version": "02022L1999-20260624"
+  }
+}
