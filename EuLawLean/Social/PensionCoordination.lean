@@ -580,7 +580,8 @@ theorem takenDifferentKind_independent_le (r : DivisorReading) (bs : List Subjec
     Member State such as the result of `awards`. -/
 def totalDue (aw : List (MemberState × Nat)) : Nat := total (aw.map (·.2))
 
-/-- Art. 58(1): a benefit is payable to the person under the legislation of that Member State. -/
+/-- Art. 58(1): a benefit is payable to the person under the legislation of that Member State,
+    here an amount due above zero. -/
 def payableIn (s : MemberState) (aw : List (MemberState × Nat)) : Bool :=
   aw.any fun p => p.1 == s && decide (0 < p.2)
 
