@@ -1,0 +1,21 @@
+{
+  "32021R2179": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Art. 1 provides the subject matter. Art. 2 is partial: submission and host receipt are modelled along with the document-control workflow. Detailed account administration, amendments, downloads, withdrawal, and implementation of communications and logging are outside scope. Arts. 3-4 are modelled at day precision; the declaration retention reference date and the purpose for continued processing are inputs.",
+    "partly": [
+      "2"
+    ],
+    "version": "32021R2179"
+  }
+}
