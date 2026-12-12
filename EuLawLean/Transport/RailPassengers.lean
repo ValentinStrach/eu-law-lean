@@ -12,8 +12,10 @@ import EuLawLean.AirPassenger.Reg261
 * Text used: the original Official Journal text, retrieved from CELLAR on 11 December 2026,
   <http://publications.europa.eu/resource/celex/32021R0782>. The only consolidated version
   CELLAR lists, 02021R0782-20210517, is dated the day of publication and is not served
-  (HTTP 404). No amending act was found in the repository's CELLAR text cache
-  (`tools/crossref/data/text/`), so the original text is used as the text in force.
+  (HTTP 404). Art. 17 and Annex I (CIV), Art. 32 were checked against the
+  [Official Journal text](https://eur-lex.europa.eu/eli/reg/2021/782/oj/eng) on 12 December
+  2026. Art. 5 of [Regulation (EU) 2026/2704](https://data.europa.eu/eli/reg/2026/2704/oj)
+  amends other provisions. Those amendments apply from 23 October 2027 (its Art. 6).
 * Regulation (EC) No 1371/2007 (OJ L 315, 3.12.2007, p. 14), the repealed predecessor, read for
   the old exemptions kept alive by Art. 2(3) (its Arts. 2 and 37).
 * Time limits are computed with Regulation (EEC, Euratom) No 1182/71 (`EuLaw.Time.Reg1182_71`).
@@ -47,6 +49,8 @@ this Regulation now provides such an exclusion; it is modelled below.
 * Art. 12: through-tickets, liability for missed connections, the 75 % compensation owed by
   ticket vendors and tour operators, the separate-contract notice and the 30-day payment.
 * Art. 15: advance payments (15 days, at least EUR 21 000 on death, offset and return).
+* Art. 17 and Annex I (CIV), Art. 32(1) and (2): reasonable accommodation and notification
+  expenses when a disrupted journey cannot reasonably continue the same day, and the defences.
 * Art. 18: the 60-minute trigger, the three options, self-re-routing after 100 minutes, the
   30-day reimbursement.
 * Art. 19: compensation of 25 % (60 to 119 minutes) and 50 % (120 minutes or more), the price
@@ -64,7 +68,8 @@ this Regulation now provides such an exclusion; it is modelled below.
 * Arts. 29(2), 37(2), 39, 40 and 41: report dates, delegation period, repeal and application.
 
 Not modelled: the liability rules of Chapter III, which Art. 13 refers to Annex I (CIV Uniform
-Rules), and Art. 17, which refers to CIV Art. 32 (Annex I); the qualitative information duties
+Rules); other delay losses under national law and the vehicle rule reserved by CIV Art. 32(3);
+the qualitative information duties
 (Arts. 8 to 10, 22(1), 30); service quality contents (Annex III); the enforcement organisation
 (Arts. 31(1) to (3), 34, 35); season-ticket compensation arrangements of Art. 19(2), which are
 left to each railway undertaking.
@@ -458,6 +463,66 @@ theorem excluded_causes_never_excuse :
 theorem avoidable_never_excuses :
     (Cause.extraordinary false).excuses = false ∧ (Cause.thirdParty false).excuses = false :=
   ⟨rfl, rfl⟩
+
+/-! ## Art. 17: damages for failure to keep to the timetable -/
+
+/-- Art. 17 and Annex I, CIV Art. 32(1): whether the passenger can reasonably continue the
+    journey the same day after a cancellation, late train or missed connection. This concerns
+    continuing the journey, even if arrival was always scheduled for the following day. -/
+inductive SameDayContinuation where
+  | possibleAndReasonable
+  | impossible
+  | possibleButUnreasonable
+  deriving DecidableEq, Repr
+
+/-- Art. 17 and Annex I, CIV Art. 32(2)(a), (c): the findings needed for an external
+    circumstance or third-party conduct to relieve the carrier of liability. -/
+structure CarrierPrecautions where
+  requiredCareTaken : Bool
+  causeUnavoidable : Bool
+  consequencesUnpreventable : Bool
+  deriving Repr
+
+/-- Art. 17 and Annex I, CIV Art. 32(2): the established cause to which the disruption is
+    legally attributable for the purpose of the carrier's defence. The evidence and the
+    attribution of responsibility between competing causes are outside the model. -/
+inductive TimetableGround where
+  | unrelatedToRailwayOperation (findings : CarrierPrecautions)
+  | passengerFault
+  | thirdPartyConduct (findings : CarrierPrecautions)
+  | otherUndertakingOnSameInfrastructure
+  deriving Repr
+
+/-- Art. 17 and Annex I, CIV Art. 32(2)(a) to (c): relief from the paragraph 1 liability.
+    Another undertaking using the same infrastructure cannot supply a third-party defence.
+    Point (c) preserves the carrier's right of recourse. -/
+def TimetableGround.excuses : TimetableGround → Bool
+  | .unrelatedToRailwayOperation f | .thirdPartyConduct f =>
+      f.requiredCareTaken && f.causeUnavoidable && f.consequencesUnpreventable
+  | .passengerFault => true
+  | .otherUndertakingOnSameInfrastructure => false
+
+/-- Art. 17 and Annex I, CIV Art. 32(1) and (2): damages in cents for reasonable accommodation
+    costs and reasonable expenses of notifying people expecting the passenger. The amounts are
+    the reasonable expenses incurred because of the disruption. Use `none` when no ground for
+    the carrier's defence has been established. Other harm is governed by
+    national law under CIV Art. 32(3), subject to CIV Art. 44 on vehicles. -/
+def timetableDamages (continuation : SameDayContinuation) (ground : Option TimetableGround)
+    (accommodation notification : Nat) : Nat :=
+  if continuation == .possibleAndReasonable || ground.any TimetableGround.excuses then 0
+  else accommodation + notification
+
+/-- Art. 17 and Annex I, CIV Art. 32(1): a technically available but unreasonable same-day
+    connection gives the same damages as the absence of a connection. -/
+theorem unreasonableContinuation_eq_impossible (ground : Option TimetableGround) (hotel call : Nat) :
+    timetableDamages .possibleButUnreasonable ground hotel call =
+      timetableDamages .impossible ground hotel call := rfl
+
+/-- Art. 17 and Annex I, CIV Art. 32(2)(c): the conduct of another undertaking on the same
+    infrastructure, on its own, yields the same damages as the absence of an established defence. -/
+theorem sameInfrastructure_preserves_damages (s : SameDayContinuation) (hotel call : Nat) :
+    timetableDamages s (some .otherUndertakingOnSameInfrastructure) hotel call =
+      timetableDamages s none hotel call := rfl
 
 /-! ## Art. 18: reimbursement and re-routing -/
 

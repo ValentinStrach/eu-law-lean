@@ -100,8 +100,46 @@ def msLetter (objection : List Ground) : Document :=
 #guard !presumedConfidential "C-57/16 P ClientEarth v Commission" false
 #guard presumptions.length == 12
 
--- Art. 10(1): 15 pages on paper free, 45 pages may be charged, electronic copies free.
+/-! ## Art. 10: delivery after access has been granted -/
+
+-- Art. 10(1): 15 pages on paper are free, 45 pages may be charged, direct electronic access is free.
 #guard copyFree 15 false && !copyFree 45 false && copyFree 45 true
+
+-- Art. 10(1): the English wording permits a charge from 20 A4 pages. The French wording
+-- includes exactly 20 in the free allowance. Both chargeable ceilings include postage.
+#guard maximumChargeCents (.suppliedCopy (some 19)) 95 85 == 0
+#guard maximumChargeCents (.suppliedCopy (some 20)) 100 85 == 185
+#guard maximumChargeCents (.suppliedCopy (some 21)) 105 85 == 190
+#guard maximumChargeCentsUnder .upToTwenty (.suppliedCopy (some 19)) 95 85 == 0
+#guard maximumChargeCentsUnder .upToTwenty (.suppliedCopy (some 20)) 100 85 == 0
+#guard maximumChargeCentsUnder .upToTwenty (.suppliedCopy (some 21)) 105 85 == 190
+#guard maximumChargeCents (.suppliedCopy none) 240 85 == 325
+#guard maximumChargeCents .onSite 100 0 == 0
+#guard maximumChargeCents .directElectronic 100 0 == 0
+#guard maximumChargeCents .throughRegister 100 0 == 0
+
+-- Parliament's Bureau decision, Art. 21, for paper copies of unpublished documents:
+-- no fee up to 20 pages inclusive; 21 pages at 10 cents each plus 85 cents postage.
+#guard parliamentUnpublishedPaperCeilingCents 19 95 85 == 0
+#guard parliamentUnpublishedPaperCeilingCents 20 100 85 == 0
+#guard parliamentUnpublishedPaperCeilingCents 21 420 85 == 295
+-- If actual copying costs only 105 cents, the general ceiling remains binding.
+#guard parliamentUnpublishedPaperCeilingCents 21 105 85 == 190
+
+-- Art. 10(2): a pointer suffices for a decision already on the institution's accessible
+-- website. A third-party leak alone, or a release inaccessible to this applicant, fails.
+#guard mayReferToReleasedDocument true true
+#guard !mayReferToReleasedDocument false true
+#guard !mayReferToReleasedDocument true false
+
+-- Art. 10(1) and (3): the signed decision exists in large print, but only the draft exists
+-- in Braille. Supply the applicant's next choice for the signed version.
+#guard preferredAccess? [("signed", "large print"), ("draft", "Braille")]
+    [.copy "signed" "Braille", .copy "signed" "large print", .consultOnSite] ==
+  some (.copy "signed" "large print")
+#guard preferredAccess? [("signed", "PDF")] [.consultOnSite, .copy "signed" "PDF"] ==
+  some .consultOnSite
+#guard preferredAccess? [("signed", "PDF")] [.copy "signed" "tape"] == none
 
 /-! ## Time limits -/
 

@@ -63,6 +63,63 @@ structure ProjectFacts where
 def ProjectFacts.isProject (p : ProjectFacts) : Finding :=
   p.constructionOrPhysicalWorks.or p.interventionInNaturalSurroundingsOrLandscape
 
+/-- Art. 1(1)-(2)(a): potentially significant environmental effects bring
+    qualifying public and private projects within the general scope. This
+    finding precedes the assessment of the obligations under Arts. 2 and 4. -/
+def ProjectFacts.withinGeneralScope (project : ProjectFacts)
+    (likelySignificantEffects : Finding) : Finding :=
+  project.isProject.and likelySignificantEffects
+
+/-- Art. 1(2)(b): the developer's two statutory capacities. -/
+inductive DeveloperCapacity where
+  | applicantForPrivateProject | publicAuthorityInitiatingProject
+  deriving DecidableEq, Repr
+
+/-- Art. 1(2)(c), (f), C-411/17, paras. 84-87: development consent is
+    the decision entitling the developer to proceed. Competence is founded on
+    Member State designation for the Directive's responsibilities, which may
+    be distributed across several authorities. Entitlement is established
+    under applicable national law. -/
+def isDevelopmentConsent (issuedByDesignatedAuthorities entitlesDeveloperToProceed : Bool) : Bool :=
+  issuedByDesignatedAuthorities && entitlesDeveloperToProceed
+
+/-- Art. 1(2)(d): persons and the groups recognised under national law or practice. -/
+inductive PublicParticipant where
+  | naturalPerson | legalPerson
+  | associationOrganisationOrGroup (recognisedUnderNationalLawOrPractice : Bool)
+  deriving DecidableEq, Repr
+
+/-- Art. 1(2)(d): natural and legal persons are included in the public. -/
+def PublicParticipant.isPublic : PublicParticipant → Bool
+  | .naturalPerson | .legalPerson => true
+  | .associationOrganisationOrGroup recognised => recognised
+
+/-- Art. 1(2)(e): facts about the participant's relationship to environmental
+    decision-making. NGO eligibility depends on promoting environmental
+    protection and meeting the applicable national-law requirements. -/
+structure PublicConcernFacts where
+  affected : Bool := false
+  likelyAffected : Bool := false
+  interestEstablished : Bool := false
+  environmentalNGO : Bool := false
+  meetsNationalNGORequirements : Bool := false
+
+/-- Art. 1(2)(e): a qualifying environmental NGO is deemed to have an
+    interest. The other grounds for being part of the public concerned remain
+    independently available. -/
+def PublicConcernFacts.isPublicConcerned (facts : PublicConcernFacts)
+    (participant : PublicParticipant) : Bool :=
+  participant.isPublic &&
+    (facts.affected || facts.likelyAffected || facts.interestEstablished ||
+      (facts.environmentalNGO && facts.meetsNationalNGORequirements))
+
+/-- Art. 1(2)(e): qualifying NGOs in the public can rely on deemed interest. -/
+theorem qualifyingPublicNGOIsConcerned (facts : PublicConcernFacts)
+    (participant : PublicParticipant) (hp : participant.isPublic = true)
+    (hn : facts.environmentalNGO = true) (hr : facts.meetsNationalNGORequirements = true) :
+    facts.isPublicConcerned participant = true := by
+  simp [PublicConcernFacts.isPublicConcerned, hp, hn, hr]
+
 /-- Arts. 1(2)(c) and 2(1), C-411/17, paras. 82-94: the stage at which a
     given effect must be assessed in a two-stage consent process. -/
 inductive EffectsAssessmentStage where
@@ -974,6 +1031,40 @@ structure AuthorityExamination where
   reasonedConclusionOnSignificantEffectsReached : Bool := false
   examinationAndConclusionPrecedeGrantOfConsent : Bool := false
   deriving Repr
+
+/-- Art. 1(2)(g)(i)-(v): evidence of the constituent steps in the amended
+    assessment process. The Art. 5 report, consultation safeguards and
+    Art. 8a decision content are subject to their own checks. -/
+structure AssessmentProcess where
+  developerReportPrepared : Bool := false
+  article6ConsultationsCarriedOut : Bool := false
+  article7ConsultationsRelevant : Bool := false
+  article7ConsultationsCarriedOut : Bool := false
+  reportExaminedByAuthority : Bool := false
+  supplementaryDeveloperInformationNeeded : Bool := false
+  supplementaryDeveloperInformationExamined : Bool := false
+  relevantConsultationInformationExamined : Bool := false
+  resultsOfExaminationUsedInConclusion : Bool := false
+  ownSupplementaryExaminationAppropriate : Bool := false
+  ownSupplementaryExaminationUsedInConclusion : Bool := false
+  reasonedConclusionOnSignificantEffectsReached : Bool := false
+  reasonedConclusionIntegratedIntoArticle8aDecision : Bool := false
+
+/-- Art. 1(2)(g)(i)-(v): the assessment is a process from the developer's
+    report to integration of the authority's reasoned conclusion. Conditional
+    consultation and supplementary examination steps apply where relevant. -/
+def AssessmentProcess.complete (record : AssessmentProcess) : Bool :=
+  record.developerReportPrepared && record.article6ConsultationsCarriedOut &&
+    (!record.article7ConsultationsRelevant || record.article7ConsultationsCarriedOut) &&
+    record.reportExaminedByAuthority &&
+    (!record.supplementaryDeveloperInformationNeeded ||
+      record.supplementaryDeveloperInformationExamined) &&
+    record.relevantConsultationInformationExamined &&
+    record.resultsOfExaminationUsedInConclusion &&
+    (!record.ownSupplementaryExaminationAppropriate ||
+      record.ownSupplementaryExaminationUsedInConclusion) &&
+    record.reasonedConclusionOnSignificantEffectsReached &&
+    record.reasonedConclusionIntegratedIntoArticle8aDecision
 
 /-- Art. 8a(1)-(6): decision information and subsequent implementation safeguards.
     Under Art. 8a(3) the decision containing the prescribed information may be issued in
