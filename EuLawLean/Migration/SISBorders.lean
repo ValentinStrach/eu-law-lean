@@ -128,9 +128,8 @@ Arts. 1, 2, 4 to 19 (architecture, costs, security, logs, training, eu-LISA), Ar
 38 (access by national authorities, Europol, Frontex teams, ETIAS Central Unit, except the data
 list of Art. 36c(4)), 43, 45, 47, 48, 51 to 62 (data protection, remedies, supervision,
 liability, penalties, statistics, delegation, committee) and Art. 63 (amendments to Regulation
-(EC) No 1987/2006). The text served as "Article 27b" in the consolidated version speaks of
-"SIS II" and of Regulation (EU) 2016/1624: it appears to be text inserted into Regulation (EC)
-No 1987/2006 by Art. 63, not an article of this Regulation, and it is not modelled. Art. 18b
+(EC) No 1987/2006). Art. 63 inserts Art. 27b into Regulation (EC) No 1987/2006.
+That provision is outside this Regulation's article inventory. Art. 18b
 refers to "Articles 36a and 36b" for ETIAS, while the ETIAS articles are 36b and 36c.
 -/
 

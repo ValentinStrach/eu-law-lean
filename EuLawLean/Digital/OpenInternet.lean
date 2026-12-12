@@ -20,9 +20,9 @@ to (7) of Art. 2, Art. 5a(7) to (11), Art. 5b and the expiry date of Art. 10(5),
 ## What is still in this Regulation
 
 * Art. 7 amended the roaming Regulation (EU) No 531/2012 (inserting its Arts. 6a to 6f). Those
-  provisions now live in the recast roaming Regulation (EU) 2022/612 and are not modelled here;
-  the CELLAR article list counts the inserted Arts. 6b to 6f of Regulation 531/2012 as if they
-  were articles of this Regulation. Art. 8 (amendment of Directive 2002/22/EC) was deleted by the
+  provisions now live in the recast roaming Regulation (EU) 2022/612. The quoted articles
+  belong to Regulation 531/2012 and are excluded from this Regulation's article inventory.
+  Art. 8 (amendment of Directive 2002/22/EC) was deleted by the
   EECC, which repealed that Directive. Art. 1(2) and Art. 10(2)(a), (b), (d) and
   10(4) concern the roaming amendments and are not modelled.
 
