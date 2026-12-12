@@ -9,13 +9,13 @@
   },
   "modelled_by_kind": {
    "delegated": 7,
-   "implementing": 13,
-   "other (mostly pre-Lisbon)": 12
+   "implementing": 14,
+   "other (mostly pre-Lisbon)": 19
   },
-  "modelled": 32,
+  "modelled": 40,
   "modelled_by_status": {
-   "formalised": 17,
-   "partial": 15
+   "formalised": 22,
+   "partial": 18
   },
   "chapters": [
    {
@@ -85,7 +85,7 @@
     "chapter": "08",
     "name": "Competition policy",
     "total": 17,
-    "modelled": 7,
+    "modelled": 15,
     "delegated": 0,
     "implementing": 3,
     "other (mostly pre-Lisbon)": 14
@@ -202,6 +202,16 @@
     "title": "Commission Directive 70/50/EEC of 22 December 1969 based on the provisions of Article 33 (7), on the abolition of measures which have an effect equivalent to quantitative restrictions on imports and are not covered by other provisions adopted in pursuance of the EEC Treaty"
    },
    {
+    "celex": "32002L0077",
+    "act": "Dir 2002/77",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "formalised",
+    "modules": "Competition/CommunicationsMarkets",
+    "title": "Commission Directive 2002/77/EC of 16 September 2002 on competition in the markets for electronic communications networks and services (Text with EEA relevance)"
+   },
+   {
     "celex": "32004R0065",
     "act": "Reg 65/2004",
     "by": "COM",
@@ -252,6 +262,26 @@
     "title": "Commission Directive 2006/111/EC of 16 November 2006 on the transparency of financial relations between Member States and public undertakings as well as on financial transparency within certain undertakings (Codified version)   (Text with EEA relevance)"
    },
    {
+    "celex": "32008L0063",
+    "act": "Dir 2008/63",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "formalised",
+    "modules": "Competition/TerminalEquipment",
+    "title": "Commission Directive 2008/63/EC of 20 June 2008 on competition in the markets in telecommunications terminal equipment (Codified version) (Text with EEA relevance)"
+   },
+   {
+    "celex": "32010R0461",
+    "act": "Reg 461/2010",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "formalised",
+    "modules": "Competition/BlockExemptions, MotorVehicleAgreements",
+    "title": "Commission Regulation (EU) No 461/2010 of 27 May 2010 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to categories of vertical agreements and concerted practices in the motor vehicle sector  (Text with EEA relevance)"
+   },
+   {
     "celex": "32012R0965",
     "act": "Reg 965/2012",
     "by": "COM",
@@ -272,6 +302,16 @@
     "title": "Commission Regulation (EU) No 912/2013 of 23 September 2013 implementing Regulation (EC) No 452/2008 of the European Parliament and of the Council concerning the production and development of statistics on education and lifelong learning, as regards statistics on education and training systems  Text with EEA relevance"
    },
    {
+    "celex": "32013R1408",
+    "act": "Reg 1408/2013",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "partial",
+    "modules": "Competition/AgriculturalDeMinimis",
+    "title": "Commission Regulation (EU) No 1408/2013 of 18 December 2013 on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to de minimis aid in the agriculture sector"
+   },
+   {
     "celex": "32014R0651",
     "act": "Reg 651/2014",
     "by": "COM",
@@ -280,6 +320,16 @@
     "status": "partial",
     "modules": "Competition/StateAidProcedure",
     "title": "Commission Regulation (EU) No 651/2014 of 17 June 2014 declaring certain categories of aid compatible with the internal market in application of Articles 107 and 108 of the Treaty  Text with EEA relevance"
+   },
+   {
+    "celex": "32014R0717",
+    "act": "Reg 717/2014",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "partial",
+    "modules": "Competition/FisheryDeMinimis",
+    "title": "Commission Regulation (EU) No 717/2014 of 27 June 2014 on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to de minimis aid in the fishery and aquaculture sector"
    },
    {
     "celex": "32014R0828",
@@ -300,6 +350,16 @@
     "status": "formalised",
     "modules": "CivilJustice/SuccessionForms",
     "title": "Commission Implementing Regulation (EU) No 1329/2014 of 9 December 2014 establishing the Forms referred to in Regulation (EU) No 650/2012 of the European Parliament and of the Council on jurisdiction, applicable law, recognition and enforcement of decisions and acceptance and enforcement of authentic instruments in matters of succession and on the creation of a European Certificate of Succession"
+   },
+   {
+    "celex": "32015R0840",
+    "act": "Reg 2015/840",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "08",
+    "status": "formalised",
+    "modules": "Programmes/ExpenditureChecks",
+    "title": "Commission Implementing Regulation (EU) 2015/840 of 29 May 2015 on controls carried out by Responsible Authorities pursuant to Regulation (EU) No 514/2014 of the European Parliament and of the Council laying down general provisions on the Asylum, Migration and Integration Fund and on the instrument for financial support for police cooperation, preventing and combating crime, and crisis management"
    },
    {
     "celex": "32015R1222",
@@ -402,6 +462,16 @@
     "title": "Commission Delegated Regulation (EU) 2022/30 of 29 October 2021 supplementing Directive 2014/53/EU of the European Parliament and of the Council with regard to the application of the essential requirements referred to in Article 3(3), points (d), (e) and (f), of that Directive (Text with EEA relevance)"
    },
    {
+    "celex": "32022R0720",
+    "act": "Reg 2022/720",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "formalised",
+    "modules": "Competition/BlockExemptions, VerticalAgreements",
+    "title": "Commission Regulation (EU) 2022/720 of 10 May 2022 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to categories of vertical agreements and concerted practices (Text with EEA relevance)"
+   },
+   {
     "celex": "32022R1172",
     "act": "Reg 2022/1172",
     "by": "COM del",
@@ -430,6 +500,16 @@
     "status": "partial",
     "modules": "Competition/MergerProcedure",
     "title": "Commission Implementing Regulation (EU) 2023/914 of 20 April 2023 implementing Council Regulation (EC) No 139/2004 on the control of concentrations between undertakings and repealing Commission Regulation (EC) No 802/2004 (Text with EEA relevance)"
+   },
+   {
+    "celex": "32023R1066",
+    "act": "Reg 2023/1066",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "partial",
+    "modules": "Competition/ResearchAgreements, BlockExemptions",
+    "title": "Commission Regulation (EU) 2023/1066 of 1 June 2023 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to certain categories of research and development agreements (Text with EEA relevance)"
    },
    {
     "celex": "32023R2831",
@@ -886,6 +966,8 @@
      "EuLawLean/Competition/ECNPlus.lean",
      "EuLawLean/Competition/Fines.lean",
      "EuLawLean/Competition/Reg2988_74.lean",
+     "EuLawLean/Competition/ResearchAgreements.lean",
+     "EuLawLean/Competition/VerticalAgreements.lean",
      "EuLawLean/Consumer/GeoBlocking.lean",
      "EuLawLean/Consumer/GeoBlockingTests.lean",
      "EuLawLean/Copyright/CollectiveManagement.lean",
@@ -1214,9 +1296,11 @@
     "EuLawLean/Competition/Fines.lean",
     "EuLawLean/Competition/MergerProcedure.lean",
     "EuLawLean/Competition/Reg2988_74.lean",
+    "EuLawLean/Competition/ResearchAgreements.lean",
     "EuLawLean/Competition/StateAidDeMinimis.lean",
     "EuLawLean/Competition/StateAidProcedure.lean",
     "EuLawLean/Competition/TransparencyDirective.lean",
+    "EuLawLean/Competition/VerticalAgreements.lean",
     "EuLawLean/Consumer/GeoBlocking.lean",
     "EuLawLean/Consumer/GeoBlockingTests.lean",
     "EuLawLean/Copyright/CollectiveManagement.lean",
@@ -1662,13 +1746,13 @@
   }
  },
  "case_law": {
-  "distinct": 1080,
+  "distinct": 1085,
   "by_court": {
-   "Court of Justice": 1058,
+   "Court of Justice": 1063,
    "General Court": 20,
    "Civil Service Tribunal": 2
   },
-  "files": 597,
+  "files": 600,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1771,6 +1855,9 @@
    "C-9/91": [
     "EuLawLean/Social/EqualTreatmentSocialSecurity.lean",
     "EuLawLean/Social/EqualTreatmentSocialSecurityTests.lean"
+   ],
+   "C-92/91": [
+    "EuLawLean/Competition/TerminalEquipment.lean"
    ],
    "C-68/93": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
@@ -2263,6 +2350,9 @@
    ],
    "C-342/05": [
     "EuLawLean/Environment/Species.lean"
+   ],
+   "C-380/05": [
+    "EuLawLean/Competition/CommunicationsMarkets.lean"
    ],
    "C-381/05": [
     "EuLawLean/Consumer/MisleadingAdvertising.lean",
@@ -4101,6 +4191,10 @@
    "C-139/18": [
     "EuLawLean/Institutions/CivilServiceTribunal.lean"
    ],
+   "C-142/18": [
+    "EuLawLean/Competition/CommunicationsMarkets.lean",
+    "EuLawLean/Competition/CommunicationsMarketsTests.lean"
+   ],
    "C-159/18": [
     "EuLawLean/AirPassenger/Reg261/Extraordinary.lean"
    ],
@@ -4118,6 +4212,10 @@
    "C-176/18": [
     "EuLawLean/IP/PlantVariety.lean",
     "EuLawLean/IP/PlantVarietyTests.lean"
+   ],
+   "C-193/18": [
+    "EuLawLean/Competition/CommunicationsMarkets.lean",
+    "EuLawLean/Competition/CommunicationsMarketsTests.lean"
    ],
    "C-197/18": [
     "EuLawLean/Environment/Nitrates.lean",
@@ -5071,6 +5169,10 @@
    ],
    "C-88/23": [
     "EuLawLean/InternalMarket/AerosolDispensers.lean"
+   ],
+   "C-92/23": [
+    "EuLawLean/Competition/CommunicationsMarkets.lean",
+    "EuLawLean/Competition/CommunicationsMarketsTests.lean"
    ],
    "C-126/23": [
     "EuLawLean/CriminalProcedure/VictimCompensation.lean",
@@ -6420,6 +6522,12 @@
     "C-22/02",
     "C-74/02"
    ],
+   "EuLawLean/Competition/CommunicationsMarkets.lean": [
+    "C-142/18",
+    "C-193/18",
+    "C-380/05",
+    "C-92/23"
+   ],
    "EuLawLean/Competition/DamagesTests.lean": [
     "C-267/20",
     "C-48/22",
@@ -6712,6 +6820,11 @@
     "C-210/06",
     "C-635/11",
     "C-706/22"
+   ],
+   "EuLawLean/Competition/CommunicationsMarketsTests.lean": [
+    "C-142/18",
+    "C-193/18",
+    "C-92/23"
    ],
    "EuLawLean/Competition/MergerProcedure.lean": [
     "C-449/21",
@@ -7699,6 +7812,9 @@
    ],
    "EuLawLean/Competition/StateAidProcedureTests.lean": [
     "C-465/20"
+   ],
+   "EuLawLean/Competition/TerminalEquipment.lean": [
+    "C-92/91"
    ],
    "EuLawLean/Competition/TransparencyDirectiveTests.lean": [
     "C-160/19"
@@ -9548,6 +9664,10 @@
     "EuLawLean/CivilJustice/SuccessionForms.lean",
     "EuLawLean/CivilJustice/SuccessionFormsTests.lean"
    ],
+   "C-142/18": [
+    "EuLawLean/Competition/CommunicationsMarkets.lean",
+    "EuLawLean/Competition/CommunicationsMarketsTests.lean"
+   ],
    "C-168/18": [
     "EuLawLean/Social/Insolvency.lean",
     "EuLawLean/Social/InsolvencyTests.lean"
@@ -9559,6 +9679,10 @@
    "C-176/18": [
     "EuLawLean/IP/PlantVariety.lean",
     "EuLawLean/IP/PlantVarietyTests.lean"
+   ],
+   "C-193/18": [
+    "EuLawLean/Competition/CommunicationsMarkets.lean",
+    "EuLawLean/Competition/CommunicationsMarketsTests.lean"
    ],
    "C-197/18": [
     "EuLawLean/Environment/Nitrates.lean",
@@ -10164,6 +10288,10 @@
    "C-19/23": [
     "EuLawLean/Social/MinimumWages.lean",
     "EuLawLean/Social/MinimumWagesTests.lean"
+   ],
+   "C-92/23": [
+    "EuLawLean/Competition/CommunicationsMarkets.lean",
+    "EuLawLean/Competition/CommunicationsMarketsTests.lean"
    ],
    "C-126/23": [
     "EuLawLean/CriminalProcedure/VictimCompensation.lean",
