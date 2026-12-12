@@ -52,7 +52,9 @@ recorded. Pending proposals were not checked against their text; none is modelle
   by a promotional statement must be determined on the basis of the prior price; para. 27: the
   reduced price cannot be equal to or higher than the prior price.
   For a general announcement covering shops with different prices, the Commission applies this
-  rule to each shop's own price history (Notice 2021/C 526/02, section 2.1, OJ C 526, p. 135,
+  rule to each shop's own public prices. Its guidance distinguishes genuinely individual offers,
+  new arrivals, seasonal restocking and uninterrupted progressive campaigns (Notice 2021/C 526/02,
+  sections 2.1, 2.3, 4.2 and 4.3, OJ C 526, pp. 135–140,
   <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021XC1229(06)>).
 * Art. 7: measures to inform the persons concerned of the national law.
 * Art. 8 (as replaced by Directive 2019/2161): effective, proportionate and dissuasive penalties;
@@ -84,12 +86,22 @@ recorded. Pending proposals were not checked against their text; none is modelle
   transitional period has no end date in the text).
 * Art. 6a(3): the different rule for perishable goods is modelled as a different reference
   period; Art. 6a(4): the shorter period applies only while the product has been on the market for
-  less than 30 days.
+  less than 30 days. A new arrival on continuous sale must have completed the applicable
+  reference period. A shorter fixed national period must be positive (Commission Notice
+  2021/C 526/02, section 4.2). A returning product can use a longer reference window with
+  at least 30 distinct days of offers. The optional national route allowing traders to choose
+  and disclose a shorter period for new arrivals is outside the model.
 * Art. 6a(5): "the price without the price reduction before the first application" is read as the
-  prior price computed under Art. 6a(2) on the day of the first reduction.
+  prior price computed on the day of the first reduction. The caller establishes the continuous
+  campaign, its start and each further reduction. Separate campaigns following a price increase
+  use the ordinary rule (Notice section 4.3).
 * Price history: the trader's prices are spells of days `[start, stop)`; a price is "applied
   during" the reference period if its spell has at least one day in the period. Where no price was
   applied in the period, no prior price exists and a reduction announcement cannot comply.
+  A single-shop history contains all public offers. The multi-shop entry point filters records
+  by shop and public availability. For restocking it checks the seller's chosen window;
+  whether the age of a previous season's price must also be disclosed under Art. 7 of the
+  Unfair Commercial Practices Directive is a separate, case-specific question.
 * C-330/23: an announced percentage complies if it is positive and does not exceed the reduction
   computed on the prior price (in basis points, rounded down); a "price highlight" without a
   percentage complies if the reduced price is below the prior price.
@@ -419,7 +431,7 @@ structure PriceSpell where
 
 /-- Art. 6a(2): the price was applied on at least one day of the period `[a, b)` (day numbers). -/
 def PriceSpell.overlaps (s : PriceSpell) (a b : Nat) : Bool :=
-  decide (s.start.toDays < b) && decide (a < s.stop.toDays)
+  decide (max a s.start.toDays < min b s.stop.toDays)
 
 /-- Art. 6a(2): the prices applied during the period `[a, b)`. -/
 def pricesIn (h : List PriceSpell) (a b : Nat) : List Nat :=
@@ -456,13 +468,14 @@ def Art6aOptions.valid (o : Art6aOptions) : Bool :=
   decide (30 ≤ o.period) &&
     (match o.newProductPeriod with
      | none => true
-     | some k => decide (k < o.period))
+     | some k => decide (0 < k ∧ k < o.period))
 
 /-- Art. 6a(3) and (4): the product reduced. -/
 structure Product where
   /-- Art. 6a(3): liable to deteriorate or expire rapidly. -/
   perishable : Bool := false
-  /-- Art. 6a(4): days on the market when the reduction is applied. -/
+  /-- Art. 6a(4), Commission Notice 2021/C 526/02, section 4.2: days since the same
+      trader first offered the product at the time of this step, assuming continuous sale. -/
   daysOnMarket : Nat := 365
   deriving DecidableEq, Repr
 
@@ -486,7 +499,8 @@ theorem referencePeriod_ge_30 (o : Art6aOptions) (p : Product) (hv : o.valid = t
 structure Announcement where
   /-- Day on which the (current step of the) reduction is applied. -/
   day : Date
-  /-- Art. 6a(5): the reduction is progressively increased. -/
+  /-- Art. 6a(5), Notice section 4.3: successive increases of the discount within the same
+      uninterrupted campaign, with no price increase in between. -/
   progressive : Bool := false
   /-- Art. 6a(5): day of the first application of the reduction. -/
   firstReductionDay : Date := day
@@ -502,11 +516,18 @@ structure Announcement where
 def referenceDay (o : Art6aOptions) (a : Announcement) : Date :=
   if o.progressiveRule && a.progressive then a.firstReductionDay else a.day
 
-/-- Art. 6a(2) to (5): the prior price for the announcement, given the history of the same
-    trader's product at the point of sale concerned. -/
+/-- Art. 6a(4) and (5): in an uninterrupted progressive campaign using the national
+    option, the initial reference price is fixed at the first reduction. Assess a new
+    product's age on that day even if it is over 30 days old at a later step. -/
+def productAtReference (o : Art6aOptions) (p : Product) (a : Announcement) : Product :=
+  { p with daysOnMarket := p.daysOnMarket - (a.day.toDays - (referenceDay o a).toDays) }
+
+/-- Art. 6a(2) to (5): the minimum in the selected window, given the history of the same
+    trader's product at the point of sale concerned. The separate test in `compliant` checks
+    that a new arrival has been on sale for the required period. -/
 def priorPrice (o : Art6aOptions) (p : Product) (h : List PriceSpell) (a : Announcement) :
     Option Nat :=
-  priorPriceOver h (referenceDay o a) (referencePeriod o p)
+  priorPriceOver h (referenceDay o a) (referencePeriod o (productAtReference o p a))
 
 /-- C-330/23: the reduction from the prior price, in basis points, rounded down. -/
 def reductionBp (prior reduced : Nat) : Nat := (prior - reduced) * 10000 / prior
@@ -518,39 +539,98 @@ def percentOk (prior : Nat) (a : Announcement) : Bool :=
   | none => true
   | some bp => decide (0 < bp) && decide (bp ≤ reductionBp prior a.reducedPrice)
 
+/-- Art. 6a(1)-(2), C-330/23: check the price shown and the reduction against the
+    reference price established for this announcement. -/
+def Announcement.matchesPrior (a : Announcement) (prior : Nat) : Bool :=
+  (a.indicatedPrior == prior) && decide (a.reducedPrice < prior) && percentOk prior a
+
 /-- Art. 6a(1) and (2), C-330/23: the announcement indicates the prior price, the reduced price is
     below it, and any percentage is computed on it. -/
 def compliant (o : Art6aOptions) (p : Product) (h : List PriceSpell) (a : Announcement) : Bool :=
   match priorPrice o p h a with
   | none => false
-  | some pp => (a.indicatedPrior == pp) && decide (a.reducedPrice < pp) && percentOk pp a
+  | some pp =>
+      let atReference := productAtReference o p a
+      decide (referencePeriod o atReference ≤ atReference.daysOnMarket) &&
+        a.matchesPrior pp
 
 /-- Art. 6a(1) and (2), Commission Notice 2021/C 526/02, section 2.1: a price for the same
     trader and product, at the physical or online shop identified by `pointOfSale`. -/
 structure PointOfSalePrice where
   pointOfSale : String
   spell : PriceSpell
+  /-- Art. 6a(2), Commission Notice section 2.3: include offers available to the public,
+      including an advertised short-term code accessible to many customers. An individual
+      birthday voucher or individually negotiated price is outside that public history. -/
+  publiclyAvailable : Bool := true
   deriving DecidableEq, Repr
 
 /-- Art. 6a(2), Commission Notice 2021/C 526/02, section 2.1: the price history for the shop
     in which the consumer sees the reduction. -/
 def historyAt (h : List PointOfSalePrice) (pointOfSale : String) : List PriceSpell :=
-  h.filterMap fun row => if row.pointOfSale = pointOfSale then some row.spell else none
+  h.filterMap fun row => if row.pointOfSale = pointOfSale && row.publiclyAvailable then some row.spell else none
 
-/-- Art. 6a(1) and (2), Commission Notice 2021/C 526/02, sections 2.1 and 2.2: check the
-    prices shown for one product at one point of sale covered by a general promotion. -/
+/-- Art. 6a(2), Commission Notice section 4.2: distinct days on which the same good was
+    offered in the reference window. Two overlapping public prices count the day once. -/
+def daysOffered (h : List PriceSpell) (endDay : Date) (window : Nat) : Nat :=
+  let first := endDay.toDays - window
+  (List.range' first (endDay.toDays - first)).countP fun d =>
+    h.any fun spell => spell.overlaps d (d + 1)
+
+/-- Art. 6a(2),(4), Notice section 4.2: the same seller resumes offering the same good
+    after an interruption. This ordinary (non-perishable) route uses the seller's selected
+    window, at least as long as the general reference period, with at least 30 days of
+    actual offers. The minimum includes every public price in that window. -/
+def resumedPriorPrice (o : Art6aOptions) (h : List PriceSpell) (a : Announcement)
+    (window : Nat) : Option Nat :=
+  let endDay := referenceDay o a
+  if max 30 o.period ≤ window ∧ 30 ≤ daysOffered h endDay window then
+    priorPriceOver h endDay window
+  else none
+
+/-- Art. 6a(2), Notice section 4.2: an eligible reference for a resumed offer is always
+    supported by at least 30 distinct days of offers in the seller's chosen window. -/
+theorem resumed_price_needs_thirty_days {o : Art6aOptions} {h : List PriceSpell} {a : Announcement}
+    {window prior : Nat} (eligible : resumedPriorPrice o h a window = some prior) :
+    30 ≤ daysOffered h (referenceDay o a) window := by
+  simp only [resumedPriorPrice] at eligible
+  split at eligible
+  · next valid => exact valid.2
+  · contradiction
+
+/-- Art. 6a(1)-(5), Notice sections 2.1–2.3 and 4.2: check one shop's general promotion.
+    For a continuous offer use the product's age. For the same ordinary good offered again
+    after an interruption, supply the chosen lookback in days. Its eligibility is established
+    from this shop's offers, independently of any shorter new-arrival option. -/
 def compliantAt (o : Art6aOptions) (p : Product) (h : List PointOfSalePrice) (pointOfSale : String)
-    (a : Announcement) : Bool :=
-  compliant o p (historyAt h pointOfSale) a
+    (a : Announcement) (resumedWindow : Option Nat := none) : Bool :=
+  let prices := historyAt h pointOfSale
+  match resumedWindow with
+  | none => compliant o p prices a
+  | some window => (resumedPriorPrice o prices a window).any a.matchesPrior
 
 /-- Art. 6a(2), Commission Notice 2021/C 526/02, section 2.1: a price applied at another
     shop anywhere in the trader's history cannot affect this shop's price reduction. -/
 theorem other_shop_preserves_compliance (o : Art6aOptions) (p : Product)
     (before after : List PointOfSalePrice) (row : PointOfSalePrice) (pointOfSale : String)
-    (other : row.pointOfSale ≠ pointOfSale) (a : Announcement) :
-    compliantAt o p (before ++ row :: after) pointOfSale a =
-      compliantAt o p (before ++ after) pointOfSale a := by
+    (other : row.pointOfSale ≠ pointOfSale) (a : Announcement) (resumedWindow : Option Nat := none) :
+    compliantAt o p (before ++ row :: after) pointOfSale a resumedWindow =
+      compliantAt o p (before ++ after) pointOfSale a resumedWindow := by
   simp [compliantAt, historyAt, other]
+
+/-- Art. 6a(2), Commission Notice section 2.3: a price offered privately to one customer
+    cannot change the prior price against which the general promotion is tested. -/
+theorem personal_offer_preserves_compliance (o : Art6aOptions) (p : Product)
+    (before after : List PointOfSalePrice) (shop : String) (s : PriceSpell) (a : Announcement)
+    (resumedWindow : Option Nat := none) :
+    compliantAt o p (before ++ ⟨shop, s, false⟩ :: after) shop a resumedWindow =
+      compliantAt o p (before ++ after) shop a resumedWindow := by
+  simp [compliantAt, historyAt]
+
+/-- Art. 6a(2), Notice section 4.2: repeating a record cannot add days to the offer history. -/
+theorem duplicate_spell_preserves_days (s : PriceSpell) (h : List PriceSpell) (d : Date) (w : Nat) :
+    daysOffered (s :: s :: h) d w = daysOffered (s :: h) d w := by
+  simp [daysOffered, List.any_cons]
 
 /-- Helper for Art. 6a(2): an empty list has no lowest price, and only it. -/
 theorem lowest_eq_none {l : List Nat} (h : lowest l = none) : l = [] := by
@@ -620,7 +700,7 @@ theorem priorPriceOver_antitone {h : List PriceSpell} {r : Date} {k₁ k₂ a b 
     b ≤ a := by
   obtain ⟨s, hs, ho, rfl⟩ := priorPriceOver_applied h₁
   apply priorPriceOver_le h₂ s hs
-  simp only [PriceSpell.overlaps, Bool.and_eq_true, decide_eq_true_eq] at ho ⊢
+  simp only [PriceSpell.overlaps, decide_eq_true_eq] at ho ⊢
   omega
 
 /-- Art. 6a(1) and (2), C-330/23 para. 27: in a compliant announcement, the indicated prior price
@@ -628,14 +708,14 @@ theorem priorPriceOver_antitone {h : List PriceSpell} {r : Date} {k₁ k₂ a b 
     period. -/
 theorem compliant_below_period {o : Art6aOptions} {p : Product} {h : List PriceSpell}
     {a : Announcement} (hc : compliant o p h a = true) (s : PriceSpell) (hs : s ∈ h)
-    (ho : s.overlaps ((referenceDay o a).toDays - referencePeriod o p)
+    (ho : s.overlaps ((referenceDay o a).toDays - referencePeriod o (productAtReference o p a))
       (referenceDay o a).toDays = true) :
     a.indicatedPrior ≤ s.price ∧ a.reducedPrice < s.price := by
   unfold compliant at hc
   split at hc
   · simp at hc
   · next pp hpp =>
-    simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
+    simp only [Announcement.matchesPrior, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
     have := priorPriceOver_le hpp s hs ho
     omega
 
@@ -652,7 +732,7 @@ theorem compliant_reduced_lt {o : Art6aOptions} {p : Product} {h : List PriceSpe
   unfold compliant at hc
   split at hc
   · simp at hc
-  · simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
+  · simp only [Announcement.matchesPrior, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
     omega
 
 /-- Art. 6a(5), witness history: 10.00 until 1 March 2024, 9.00 (first reduction) from 1 to
