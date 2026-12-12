@@ -1597,3 +1597,5 @@ import EuLawLean.Transport.RegistrationSigns
 import EuLawLean.Transport.RegistrationSignsTests
 import EuLawLean.Social.MigrantChildrenEducation
 import EuLawLean.Social.MigrantChildrenEducationTests
+import EuLawLean.Transport.ShipownerInsurance
+import EuLawLean.Transport.ShipownerInsuranceTests
