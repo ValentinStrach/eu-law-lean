@@ -1593,3 +1593,5 @@ import EuLawLean.Statistics.PopulationHousing
 import EuLawLean.Statistics.PopulationHousingTests
 import EuLawLean.Consumer.Timeshare
 import EuLawLean.Consumer.TimeshareTests
+import EuLawLean.Transport.RegistrationSigns
+import EuLawLean.Transport.RegistrationSignsTests
