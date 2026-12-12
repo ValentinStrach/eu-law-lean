@@ -73,7 +73,8 @@ def ruralProgramme2021 : Plan :=
 #guard scopeRoute ruralProgramme2021 == .mandatory
 
 -- Art. 3(2)(b): a recreation plan (other sector) likely to affect an SAC significantly.
-def sac : Natura2000.Site := { name := "Estuary SAC", status := .sac, hostsPriority := false }
+def sac : Natura2000.Site :=
+  { name := "Estuary SAC", status := .sac, hostsPriority := false, objectivesAdopted := true }
 def recreationFacts : Natura2000.Project :=
   { name := "Recreation plan", managementOfSite := false, significantEffectExcluded := false,
     exclusionReliesOnMitigation := false, scientificDoubtRemains := true,
@@ -84,7 +85,8 @@ def recreationPlan : Plan := { sector := .other, sites := [(sac, recreationFacts
 #guard scopeRoute recreationPlan == .mandatory
 
 -- Art. 3(2)(b): only a proposed site (not yet on the Union list): no Habitats trigger.
-def pSCI : Natura2000.Site := { name := "Proposed SCI", status := .proposedSCI, hostsPriority := false }
+def pSCI : Natura2000.Site :=
+  { name := "Proposed SCI", status := .proposedSCI, hostsPriority := false, objectivesAdopted := false }
 def recreationPlanPSCI : Plan := { sector := .other, sites := [(pSCI, recreationFacts)] }
 
 #guard scopeRoute recreationPlanPSCI == .outOfScope

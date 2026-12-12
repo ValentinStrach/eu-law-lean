@@ -16,7 +16,8 @@ open EuLaw.Time EuLaw.Environment.Natura2000 EuLaw.Environment.Species EuLaw.Env
 /-! ## Wind farm near an SPA (white-tailed eagle) -/
 
 /-- An SPA classified for the white-tailed eagle (Annex I); no priority habitat affected. -/
-def eagleSPA : Site := { name := "Coastal SPA", status := .spa, hostsPriority := false }
+def eagleSPA : Site :=
+  { name := "Coastal SPA", status := .spa, hostsPriority := false, objectivesAdopted := true }
 
 #guard Bird.whiteTailedEagle.spaTrigger
 #guard !Bird.commonBuzzard.spaTrigger
@@ -103,7 +104,8 @@ def eagleCollisionDerogation : Art9Derogation :=
 /-! ## Road through a priority habitat -/
 
 /-- An SAC hosting a priority habitat type (e.g. 91E0* alluvial forests). -/
-def alluvialSAC : Site := { name := "River SAC", status := .sac, hostsPriority := true }
+def alluvialSAC : Site :=
+  { name := "River SAC", status := .sac, hostsPriority := true, objectivesAdopted := true }
 
 /-- A bypass road crossing the priority habitat: adverse effect on integrity. -/
 def bypass : Project :=

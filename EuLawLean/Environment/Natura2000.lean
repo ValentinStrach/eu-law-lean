@@ -80,8 +80,8 @@ Assumptions:
 * The operative ruling in Knocknamona concerns an SPA. Its Art. 6(3) reasoning on protected
   sites (paras 60-66, 74-83) is applied here to all sites already subject to Art. 6(3).
   Each site/project pair is assessed separately. Findings on significance and integrity
-  refer to the site's objectives once adopted. For existing records the defaults assume
-  prior adoption and, for an asserted derogation, prior identification of the damage.
+  refer to the site's objectives once adopted. Prior adoption of site-specific objectives
+  and prior identification of the damage for an asserted derogation are explicit factual inputs.
 * `hostsPriority` is read as "the site hosts a priority habitat type or priority species that
   the plan or project affects" (Commission guidance, Managing Natura 2000 sites, C(2018) 7621,
   Section 3.7.4); SPAs host no priority bird species as such, since the Birds Directive has no
@@ -138,7 +138,7 @@ structure Site where
   hostsPriority : Bool
   /-- Art. 6(3), Knocknamona, paras 72-75: at the time of the assessment the competent
       authorities had already adopted specific conservation objectives for this site. -/
-  objectivesAdopted : Bool := true
+  objectivesAdopted : Bool
   deriving DecidableEq, Repr
 
 /-! ## Art. 6(3): screening and appropriate assessment -/
@@ -241,7 +241,7 @@ structure Derogation where
   /-- Art. 6(4), Commission v Italy, paras 83-84: before consent, an Art. 6(3)
       assessment identified the adverse implications for the site's conservation objectives
       sufficiently precisely to weigh alternatives and reasons, and determine compensation. -/
-  damageIdentifiedByAssessment : Bool := true
+  damageIdentifiedByAssessment : Bool
   deriving DecidableEq, Repr
 
 /-- Art. 6(4): all conditions met. -/
