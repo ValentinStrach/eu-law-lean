@@ -1139,6 +1139,8 @@ import EuLawLean.Environment.Landfill
 import EuLawLean.Environment.LandfillTests
 import EuLawLean.Environment.MarineStrategy
 import EuLawLean.Environment.MarineStrategyTests
+import EuLawLean.Environment.MaritimeSpatialPlanning
+import EuLawLean.Environment.MaritimeSpatialPlanningTests
 import EuLawLean.Environment.MiningWaste
 import EuLawLean.Environment.MiningWasteTests
 import EuLawLean.Environment.Nagoya
