@@ -1,0 +1,41 @@
+{
+  "32005R1552": {
+    "version": "02005R1552-20090807",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "16"
+    ],
+    "partly": [
+      "7",
+      "9",
+      "11",
+      "12",
+      "15"
+    ],
+    "note": "Includes Regulation 2025/447 for reference periods from 2030. Selected implementing rules from Regulation 198/2006. No detailed sample design, quality assessment, promotion of electronic methods, follow-up proposals or budget procedure."
+  }
+}

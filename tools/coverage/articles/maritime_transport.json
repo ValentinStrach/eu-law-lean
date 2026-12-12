@@ -1,0 +1,41 @@
+{
+  "32009L0042": {
+    "version": "02009L0042-20120101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "10c",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "6",
+      "8",
+      "13"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "10a",
+      "10b",
+      "10c"
+    ],
+    "note": "Current Annex VIII schedule and Art. 4(2)-(3) in full. Port list membership, precision and detailed coding are inputs. Selected delegation rules only."
+  }
+}
