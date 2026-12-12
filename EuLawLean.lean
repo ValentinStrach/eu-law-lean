@@ -1769,3 +1769,5 @@ import EuLawLean.Transport.GoodsRoadChecks
 import EuLawLean.Transport.GoodsRoadChecksTests
 import EuLawLean.Transport.DriverQualification
 import EuLawLean.Transport.DriverQualificationTests
+import EuLawLean.Transport.InlandCabotage
+import EuLawLean.Transport.InlandCabotageTests
