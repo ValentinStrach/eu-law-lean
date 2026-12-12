@@ -1775,3 +1775,5 @@ import EuLawLean.Transport.WaterwayChartering
 import EuLawLean.Transport.WaterwayCharteringTests
 import EuLawLean.Transport.NavigabilityLicences
 import EuLawLean.Transport.NavigabilityLicencesTests
+import EuLawLean.Transport.RhineMembership
+import EuLawLean.Transport.RhineMembershipTests
