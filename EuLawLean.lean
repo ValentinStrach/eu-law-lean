@@ -1405,3 +1405,5 @@ import EuLawLean.Regional.ESFPlus
 import EuLawLean.Regional.ESFPlusTests
 import EuLawLean.Economy.Enforcement
 import EuLawLean.Economy.EnforcementTests
+import EuLawLean.Statistics.ESSPROS
+import EuLawLean.Statistics.ESSPROSTests
