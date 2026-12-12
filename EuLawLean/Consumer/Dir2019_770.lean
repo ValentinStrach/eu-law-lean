@@ -11,26 +11,35 @@ Directive 2019/771 (Art. 3(4) of Directive 2019/770), see `Dir2019_771.lean`.
 
 Modelled:
 * Art. 8(2): updates during the supply period (continuous supply) or the period the consumer may
-  reasonably expect (single act or series of acts), with Art. 8(3) (updates not installed).
+  reasonably expect (single act or series of acts).
 * Art. 11(2): single act or series of acts of supply: liability for a lack of conformity existing
   at the time of supply; if national law limits liability to a period, it is at least two years
   from supply (without prejudice to Art. 8(2)(b)).
 * Art. 11(3): continuous supply: liability for a lack of conformity occurring or becoming
-  apparent during the supply period.
+  apparent during the contractual supply period, even if an established defect is discovered
+  later. National limitation periods for bringing proceedings are outside this calculation.
 * Art. 12(2), (3), (4): burden of proof on the trader for one year after a single supply and for
   the whole period of a continuous supply, unless the consumer's digital environment is
-  incompatible with requirements the trader made clear before the contract.
+  incompatible with requirements the trader made clear before the contract. The burden rule
+  uses the date of manifestation. The separate cooperation rule in Art. 12(5) is outside scope.
+* Art. 24(2): for these liability and proof rules, supply from 1 January 2022 is covered,
+  including the part of an ongoing service supplied from that date.
 * Art. 14: remedies: bringing into conformity first; price reduction only where a price is paid;
   termination not for a minor lack of conformity where a price is paid (Art. 14(6)), but
   available where the consumer pays with personal data only.
+* Art. 16(3) and (4): after termination, continued use by the trader and retrieval on request of
+  non-personal content provided or created by the consumer. Art. 16(2) refers personal data to
+  the GDPR. Recital 71 preserves rights of non-disclosure under applicable law; whether
+  such a right covers the requested item is an input.
 
 Correction to the brief: unlike Directive 2019/771, Art. 11(2) does not itself set a two-year
 liability period: the trader is liable for any lack of conformity existing at supply, and only a
 national time limit, if any, must be at least two years. That is `liability := none` below.
 Art. 12(2) sets the one-year presumption without a Member State option to extend it.
 
-Periods are counted in whole months from supply. Assumption: the period of Art. 8(2)(b) (what the
-consumer may reasonably expect) is a fact given in months.
+Periods are counted in whole months from supply unless the agreed first and last dates of
+a continuous contract are specified. The period of Art. 8(2)(b) (what the consumer may
+reasonably expect) is a fact given in months.
 -/
 
 namespace EuLaw.Consumer.Dir2019_770
@@ -59,6 +68,22 @@ def NationalRules.lawful (r : NationalRules) : Bool :=
   | some m => 24 ≤ m
   | none => true
 
+/-- Art. 24(2): Arts. 11 and 12 apply to supply occurring from this date.
+    <https://eur-lex.europa.eu/eli/dir/2019/770/oj/eng#art_24>. -/
+def applicationFrom : Date := ⟨2022, 1, 1⟩
+
+/-- Arts. 11(3) and 12(3): the first and last calendar days on which the contract
+    provides for continuous supply. -/
+structure ContinuousTerm where
+  firstDay : Date
+  lastDay : Date
+  deriving Repr
+
+/-- Arts. 11(3), 12(3) and 24(2): the day lies in the agreed term and in the period
+    covered by this Directive. -/
+def ContinuousTerm.covers (term : ContinuousTerm) (day : Date) : Bool :=
+  decide (applicationFrom ≤ day ∧ term.firstDay ≤ day ∧ day ≤ term.lastDay)
+
 /-- A contract for the supply of digital content or a digital service. -/
 structure Contract where
   suppliedOn : Date
@@ -68,7 +93,15 @@ structure Contract where
   /-- Art. 8(2)(b): the period during which the consumer may reasonably expect updates, for a
       single act or series of acts of supply. -/
   expectedUpdateMonths : Nat := 0
+  /-- Arts. 11(3) and 12(3): agreed calendar dates for continuous supply, if provided.
+      Otherwise the existing whole-month convention uses the first supply day through
+      its anniversary, inclusive. For individual acts, use the relevant act's supply date. -/
+  agreedContinuousTerm : Option ContinuousTerm := none
   deriving Repr
+
+/-- Arts. 11(3) and 12(3): use the period during which the service is due under the contract. -/
+def Contract.term (c : Contract) (months : Nat) : ContinuousTerm :=
+  c.agreedContinuousTerm.getD ⟨c.suppliedOn, c.suppliedOn.addMonths months⟩
 
 /-- Art. 11(2), (3): the liability window in months from supply; `none` means no time limit. -/
 def liabilityMonths (r : NationalRules) (c : Contract) : Option Nat :=
@@ -89,18 +122,43 @@ def burdenMonths (c : Contract) : Nat :=
   | .continuous d => d
   | _ => 12
 
-/-- Art. 12(2) to (4): the trader bears the burden of proving conformity for a lack apparent on
-    `apparentOn`, unless the consumer's environment is incompatible with requirements of which
-    the trader informed the consumer before the contract. -/
+/-- Art. 12(2) to (4): for a lack apparent within the applicable period, the trader bears
+    the burden of proving conformity, subject to the proven, previously disclosed
+    incompatibility in paragraph 4. This function assumes the consumer has not lost the
+    benefit of the rule under paragraph 5.
+    <https://eur-lex.europa.eu/eli/dir/2019/770/oj/eng#art_12>. -/
 def burdenOnTrader (c : Contract) (apparentOn : Date) (incompatibleEnvironmentInformed : Bool) :
     Bool :=
-  !incompatibleEnvironmentInformed && decide (apparentOn ≤ c.suppliedOn.addMonths (burdenMonths c))
+  !incompatibleEnvironmentInformed && match c.supply with
+    | .continuous months => (c.term months).covers apparentOn
+    | _ => decide (applicationFrom ≤ c.suppliedOn ∧ c.suppliedOn ≤ apparentOn ∧
+        apparentOn ≤ c.suppliedOn.addMonths (burdenMonths c))
 
-/-- Art. 11: the trader is liable for a lack apparent on `apparentOn`. -/
-def traderLiable (r : NationalRules) (c : Contract) (apparentOn : Date) : Bool :=
-  match liabilityMonths r c with
-  | some m => decide (apparentOn ≤ c.suppliedOn.addMonths m)
-  | none => true
+/-- Art. 11(2)-(3), Art. 24(2): for continuous supply, liability for a lack under
+    Arts. 7–9 follows if it occurred or became apparent during the covered term. Supply
+    an occurrence date only when established for this same lack, on or before discovery.
+    For individual acts a defect at the relevant supply (or an Art. 8(2)(b) update breach)
+    is assumed; a date of occurrence does not extend the national manifestation period.
+    <https://eur-lex.europa.eu/eli/dir/2019/770/oj/eng#art_11>. -/
+def traderLiable (r : NationalRules) (c : Contract) (apparentOn : Date)
+    (occurredOn : Option Date := none) : Bool :=
+  match c.supply with
+  | .continuous months =>
+      let term := c.term months
+      term.covers apparentOn || occurredOn.any fun day => term.covers day && decide (day ≤ apparentOn)
+  | _ =>
+      decide (applicationFrom ≤ c.suppliedOn ∧ c.suppliedOn ≤ apparentOn) &&
+        (liabilityMonths r c).all fun months => decide (apparentOn ≤ c.suppliedOn.addMonths months)
+
+/-- Art. 11(3): discovery after the end of continuous supply does not defeat liability for
+    a defect established to have occurred during the covered term. Art. 12(3) attaches the
+    trader's burden only to a defect that becomes apparent in that term. -/
+theorem continuous_occurrence_discovered_late (r : NationalRules) (c : Contract) (months : Nat)
+    (continuous : c.supply = .continuous months) (onset discovery : Date)
+    (withinTerm : (c.term months).covers onset = true)
+    (later : onset ≤ discovery) (outsideTerm : (c.term months).covers discovery = false) :
+    traderLiable r c discovery (some onset) = true ∧ burdenOnTrader c discovery false = false := by
+  simp [traderLiable, burdenOnTrader, continuous, withinTerm, later, outsideTerm]
 
 /-- Art. 11(2): under lawful national rules, liability for single or series supply lasts at
     least two years, or has no time limit. -/
@@ -204,5 +262,87 @@ theorem data_termination_even_if_minor (c : Contract) (f : RemedyFacts)
 theorem no_reduction_without_price (c : Contract) (f : RemedyFacts) (hp : c.pricePaid = false) :
     priceReduction c f = false := by
   simp [priceReduction, hp]
+
+/-! ## Consumer content after termination (Art. 16(3) and (4)) -/
+
+/-- Art. 16(3)(c): whether the trader aggregated the content with other data and, if so,
+    what it would take to separate it. -/
+inductive Aggregation where
+  | none
+  | separable
+  | disproportionateEffort
+  | inseparable
+  deriving DecidableEq, Repr
+
+/-- Art. 16(3) and (4): one item of non-personal content provided or created by the consumer
+    through use of the digital content or service. The termination is one to which Art. 16 applies. -/
+structure ConsumerContent where
+  /-- Art. 16(3)(a): the item has no utility outside the supplied content or service. -/
+  noOutsideUtility : Bool := false
+  /-- Art. 16(3)(b): the item relates only to the consumer's activity in the supplied
+      content or service. -/
+  solelyUsageActivity : Bool := false
+  aggregation : Aggregation := .none
+  /-- Art. 16(3)(d): the consumer and others generated the item together. -/
+  jointlyGenerated : Bool := false
+  /-- Art. 16(3)(d): other consumers can continue to use this item. -/
+  othersCanStillUse : Bool := false
+  deriving Repr
+
+/-- Art. 16(4), first subparagraph: an item eligible for retrieval under the Directive
+    falls outside the three exceptions in Art. 16(3)(a) to (c). -/
+def ConsumerContent.retrievable (c : ConsumerContent) : Bool :=
+  !(c.noOutsideUtility || c.solelyUsageActivity ||
+    c.aggregation == .disproportionateEffort || c.aggregation == .inseparable)
+
+/-- Art. 16(3)(a) to (d): whether the trader must refrain from using the item. -/
+def ConsumerContent.traderMustRefrain (c : ConsumerContent) : Bool :=
+  c.retrievable && !(c.jointlyGenerated && c.othersCanStillUse)
+
+/-- Art. 16(4), first subparagraph: the trader's duty to make the item available arises
+    on the consumer's request. Recital 71 preserves the trader's right under applicable law
+    to withhold specific content. Set `lawAllowsWithholding` only if applicable law actually
+    entitles or obliges this trader to withhold this item from this consumer. An unsupported
+    assertion by the trader does not establish that fact. The default assumes no such ground. -/
+def ConsumerContent.mustMakeAvailable (c : ConsumerContent) (requested : Bool)
+    (lawAllowsWithholding : Bool := false) : Bool :=
+  requested && c.retrievable && !lawAllowsWithholding
+
+/-- Art. 16(4), second subparagraph: terms on which the consumer can retrieve the item.
+    The charge is for retrieval, excluding costs of the consumer's own digital environment
+    such as network connection costs (recital 71).
+    A reasonable time is assessed on the facts of the case. -/
+structure Retrieval where
+  chargeCents : Nat
+  withoutTraderHindrance : Bool
+  withinReasonableTime : Bool
+  commonlyUsedFormat : Bool
+  machineReadableFormat : Bool
+  deriving Repr
+
+/-- Art. 16(4), second subparagraph: the five requirements for retrieval are cumulative. -/
+def Retrieval.complies (r : Retrieval) : Bool :=
+  r.chargeCents == 0 && r.withoutTraderHindrance && r.withinReasonableTime &&
+    r.commonlyUsedFormat && r.machineReadableFormat
+
+/-- Art. 16(3) and (4): if the trader must stop using an item and has no separate legal
+    ground to withhold it, the requesting consumer is entitled to have it made available. -/
+theorem retrievable_on_request_of_restricted_use (c : ConsumerContent)
+    (h : c.traderMustRefrain = true) : c.mustMakeAvailable true = true := by
+  cases hr : c.retrievable <;> simp_all [ConsumerContent.traderMustRefrain,
+    ConsumerContent.mustMakeAvailable]
+
+/-- Art. 16(4), recital 71: a legal right to withhold this particular item removes the
+    disclosure obligation even for an otherwise eligible item requested by the consumer. -/
+theorem no_disclosure_duty_when_withholding_lawful (c : ConsumerContent) :
+    c.mustMakeAvailable true true = false := by simp [ConsumerContent.mustMakeAvailable]
+
+/-- Art. 16(3)(d) and (4): a retrievable joint work still usable by others falls under the
+    continued-use exception. Absent a legal ground for withholding this work, the trader
+    must make it available to the requesting consumer. -/
+theorem joint_content_on_request (c : ConsumerContent) (hr : c.retrievable = true)
+    (hj : c.jointlyGenerated = true) (hu : c.othersCanStillUse = true) :
+    c.traderMustRefrain = false ∧ c.mustMakeAvailable true = true := by
+  simp [ConsumerContent.traderMustRefrain, ConsumerContent.mustMakeAvailable, hr, hj, hu]
 
 end EuLaw.Consumer.Dir2019_770
