@@ -177,11 +177,16 @@ structure Proceeding where
   sector : Sector := .general
   deriving Repr
 
-/-- Arts. 1, 2(4) and 84: the proceeding falls within the Regulation. -/
-def Proceeding.inScope (p : Proceeding) : Bool :=
-  participates p.state && appliesInTime p.opened && p.publicCollectiveInsolvency &&
+/-- Arts. 1 and 2(4): material conditions for the national proceeding, including Annex A
+    and the sector exclusions. -/
+def Proceeding.materiallyInScope (p : Proceeding) : Bool :=
+  p.publicCollectiveInsolvency &&
   (p.divestment || p.courtControl || p.qualifyingStay) && p.listedInAnnexA &&
   p.sector == .general
+
+/-- Arts. 1, 2(4) and 84: the proceeding falls within the Regulation. -/
+def Proceeding.inScope (p : Proceeding) : Bool :=
+  participates p.state && appliesInTime p.opened && p.materiallyInScope
 
 /-! ## Centre of main interests (Art. 3(1)) -/
 
