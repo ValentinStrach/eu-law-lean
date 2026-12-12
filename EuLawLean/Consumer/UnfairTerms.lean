@@ -40,9 +40,11 @@ Commercial Practices Directive; it is not adopted and is not modelled.
   Caja de Ahorros, C-484/08; national black lists).
 * Art. 5: plain language and contra proferentem, which does not apply in the collective
   proceedings of Art. 7(2).
-* Art. 6(1): an unfair term is not binding; the court may not revise it (Banco Español de
-  Crédito, C-618/10, para. 73; nor delete only part of it, Abanca, C-70/17 and C-179/17,
-  para. 64); the contract continues if, on an objective approach under national law, it can
+* Art. 6(1): an unfair term is not binding. The court cannot rewrite it, including by removing
+  words in a way that changes its substance (Banco Español de Crédito, C-618/10, para. 73,
+  and Abanca, C-70/17 and C-179/17, para. 64). A separate unfair obligation can be removed
+  on the conditions in Bank BPH (C-19/20, para. 80) and D.B.P. (C-80/21 to C-82/21,
+  paras. 61 to 64). The contract continues if, on an objective approach under national law, it can
   continue without the term (Pereničová, C-453/10, para. 32); otherwise it falls, unless the
   Kásler exception applies (C-26/13, paras. 80 to 85): where annulment would expose the consumer
   to particularly unfavourable consequences, the court may substitute a supplementary provision
@@ -50,6 +52,9 @@ Commercial Practices Directive; it is not adopted and is not modelled.
   (Dziubak, C-260/18, para. 62), and not where the consumer, duly informed, accepts the annulment
   (Dziubak, paras. 54 to 56 and 66 to 68). The consumer, duly informed, may waive the protection
   and keep the term (Pannon, C-243/08, para. 33).
+* Art. 6(2): choosing the law of a non-Member country cannot deprive a consumer of the
+  Directive's protection for a contract closely connected with the territory of the Member
+  States (Commission v Spain, C-70/03, paras. 32 and 33).
 * Ex officio review: Océano Grupo (C-240/98), Mostaza Claro (C-168/05), Pannon (C-243/08), Banco
   Español de Crédito (C-618/10, payment orders), Asturcom (C-40/08, enforcement of final arbitral
   awards only where national law allows comparable public-policy review).
@@ -79,7 +84,7 @@ Commercial Practices Directive; it is not adopted and is not modelled.
 * Art. 8b amounts are in whole euros; 4 % compliance is checked as `100 * max ≥ 4 * turnover`,
   with no rounding, and the smallest compliant maximum is `4 * turnover / 100` rounded up.
 
-Not modelled: Art. 6(2) (choice of a third-country law), Art. 7(3) (actions against several
+Not modelled: Art. 7(3) (actions against several
 traders), the Art. 8a information duty, national procedural rules on res judicata.
 -/
 
@@ -366,6 +371,58 @@ def contractSurvives (c : Consequences) : Bool := outcome c != .annul
 def termBinds (n : NationalLaw) (p : Parties) (t : Term) (c : Consequences) : Bool :=
   !unfair n p t || outcome c == .keepTerm
 
+/-- Art. 6(1) and Art. 7(1), C-19/20, para. 80: findings on a proposed removal of
+    one element of a term. The national court assesses the legal obligations and the
+    substance of the remainder rather than the layout or punctuation of the clause. -/
+structure Severance where
+  separateObligation : Bool
+  individuallyAssessable : Bool
+  deterrenceEnsuredByNationalLegislation : Bool
+  changesSubstance : Bool
+  deriving Repr
+
+/-- Art. 6(1), Art. 7(1), C-19/20, para. 80 and C-80/21 to C-82/21, paras. 62 to 64:
+    the conditions for disapplying this element alone under Bank BPH, leaving the rest
+    binding. Assess unfairness for the proposed obligation and consider whether the contract
+    can continue after that removal. A false result leaves whole-term remedies open. -/
+def mayDisapplyElementAlone (n : NationalLaw) (p : Parties) (element : Term)
+    (s : Severance) (c : Consequences) : Bool :=
+  unfair n p element && s.separateObligation && s.individuallyAssessable &&
+    s.deterrenceEnsuredByNationalLegislation && !s.changesSubstance && permitted c .disapply
+
+/-- Art. 6(1), C-19/20, para. 80: even a separately assessable obligation cannot be struck
+    alone if the proposed deletion would change the substance of the remaining term. -/
+theorem no_severance_altering_substance (n : NationalLaw) (p : Parties) (element : Term)
+    (s : Severance) (c : Consequences) (h : s.changesSubstance = true) :
+    mayDisapplyElementAlone n p element s c = false := by
+  simp [mayDisapplyElementAlone, h]
+
+/-- Art. 6(2): the choice and the court's finding about the contract's territorial links.
+    Under C-70/03, paras. 32 and 33, the finding can take account of different ties.
+    Residence and place of conclusion are not cumulative prerequisites. -/
+structure LawChoice where
+  nonMemberLawChosen : Bool
+  closeConnectionToMemberStates : Bool
+  deriving Repr
+
+/-- Arts. 2, 6(2) and 10(1): when the anti-evasion safeguard for a choice of law applies. -/
+def LawChoice.triggersSafeguard (choice : LawChoice) (concluded : Date) (p : Parties) : Bool :=
+  concludedInTime concluded && p.consumerContract &&
+    choice.nonMemberLawChosen && choice.closeConnectionToMemberStates
+
+/-- Art. 6(1)-(2): the effect of Art. 6(2) on one term. `otherwiseBinds` is the lawful
+    result after all other applicable rules, including Art. 6(1) where it already governs.
+    If the choice triggers the safeguard, the consumer retains the Directive's minimum as
+    well as any protection afforded by the governing law. -/
+def termBindsAfterChoice (choice : LawChoice) (concluded : Date) (p : Parties) (t : Term)
+    (c : Consequences) (otherwiseBinds : Bool) : Bool :=
+  otherwiseBinds && (!choice.triggersSafeguard concluded p || termBinds .minimum p t c)
+
+/-- Art. 6(2): the safeguard can preserve additional protection under the otherwise
+    applicable law. It can never make a term binding if that law already disapplies it. -/
+theorem choice_preserves_nonbinding (choice : LawChoice) (d : Date) (p : Parties)
+    (t : Term) (c : Consequences) : termBindsAfterChoice choice d p t c false = false := rfl
+
 /-- The amount the consumer owes under the term after the court's decision, given what the term
     stipulates, the moderated amount a court might propose, and the amount under the
     dispositive provision. -/
@@ -497,6 +554,15 @@ theorem unfair_never_binds (n : NationalLaw) (p : Parties) (t : Term) (c : Conse
     termBinds n p t c = false := by
   simp [termBinds, hu, outcome, hw]
   cases c.canContinueWithout <;> cases kaslerSubstitution c <;> simp
+
+/-- Art. 6(1)-(2): a connected choice of non-Member law cannot make an unfair term binding
+    on a protected consumer who has not waived the protection. -/
+theorem connected_choice_cannot_restore_unfair_term (choice : LawChoice) (d : Date) (p : Parties)
+    (t : Term) (c : Consequences) (otherwiseBinds : Bool)
+    (hs : choice.triggersSafeguard d p = true)
+    (hu : unfair .minimum p t = true) (hw : c.consumerWaives = false) :
+    termBindsAfterChoice choice d p t c otherwiseBinds = false := by
+  simp [termBindsAfterChoice, hs, unfair_never_binds .minimum p t c hu hw]
 
 /-- Whatever the remedy the court may order (other than the consumer's waiver), the consumer owes
     nothing under the unfair term itself, except where the Kásler substitution applies. -/
