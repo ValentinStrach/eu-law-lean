@@ -1337,13 +1337,14 @@
     ],
     "covered": [
       "9",
-      "10",
-      "16"
+      "10"
     ],
-    "note": "right of withdrawal only",
+    "note": "Art. 3(4) covers the optional low-value off-premises exclusion and related simultaneous payments. Right of withdrawal only; Art. 16(h) covers each supply during an urgent repair visit; the national options in the last two paragraphs of Art. 16 are outside the model",
     "partly": [
+      "3",
       "11",
-      "11a"
+      "11a",
+      "16"
     ],
     "version": "02011L0083-20260927"
   },
