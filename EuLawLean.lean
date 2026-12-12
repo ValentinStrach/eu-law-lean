@@ -511,6 +511,8 @@ import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
 import EuLawLean.Trade.ExportRules
 import EuLawLean.Trade.ExportRulesTests
+import EuLawLean.Trade.Enforcement
+import EuLawLean.Trade.EnforcementTests
 import EuLawLean.Trade.FDIScreening
 import EuLawLean.Trade.FDIScreeningTests
 import EuLawLean.Trade.GSP
