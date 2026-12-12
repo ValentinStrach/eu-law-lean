@@ -85,6 +85,8 @@ Distances are whole kilometres as the crow flies (`Nat`), amounts in euro cents.
    operation is not cabotage. Where the host Member State applies Art. 10(7) of that Regulation
    (as modelled in `EuLaw.Transport.RoadHaulage`), the national limits apply only if they are a
    valid Art. 10(7) rule (`Limits.validCombinedTransport`); an invalid rule is not opposable.
+   For a dated series, supply the public holidays of each relevant Member State to
+   `roadJourneyLawfulForEpisode`. Its default calendar accounts for weekends only.
 8. Art. 3: the Directive requires no document for own-account transport outside Art. 7; the stamp
    is required once the non-road leg has been completed. Art. 7: the exemption does not forbid
    carrying a compliant Art. 3 document, which then also evidences the non-road journey.
@@ -469,7 +471,7 @@ def art4Right (h : Haulier) (op : Operation) (j : RoadJourney) : Bool :=
     (Assumption 7): a road journey within a host Member State by a non-resident haulier is
     lawful. `nationalRule` is the host State's Art. 10(7) rule, if any, and `cabotageLawful l`
     states that the cabotage rules are met under limits `l` (for instance
-    `RoadHaulage.lawful l prior e`). -/
+    `RoadHaulage.lawful l prior e holidays`). -/
 def roadJourneyLawful (h : Haulier) (op : Operation) (j : RoadJourney)
     (nationalRule : Option Limits) (cabotageLawful : Limits → Bool) : Bool :=
   if art4Right h op j then
@@ -477,6 +479,14 @@ def roadJourneyLawful (h : Haulier) (op : Operation) (j : RoadJourney)
     | none => true
     | some l => !l.validCombinedTransport || cabotageLawful l
   else cabotageLawful RoadHaulage.standard
+
+/-- Art. 4 and Regulation 1072/2009, Arts. 8 and 10(7): apply the competent State's
+    public holidays when testing the underlying series of operations. The same calendar
+    applies whether this journey is subject to the standard or national limits. -/
+def roadJourneyLawfulForEpisode (h : Haulier) (op : Operation) (j : RoadJourney)
+    (nationalRule : Option Limits) (prior : List PriorCabotage) (e : Episode)
+    (holidays : RoadHaulage.Holidays := fun _ => []) : Bool :=
+  roadJourneyLawful h op j nationalRule (fun l => RoadHaulage.lawful l prior e holidays)
 
 /-- Art. 4 and C-246/22: without a national Art. 10(7) rule, a road journey forming part of a
     combined transport operation is outside the cabotage limits. -/
@@ -489,9 +499,10 @@ theorem art4_outside_cabotage (h : Haulier) (op : Operation) (j : RoadJourney)
     cabotage limits stays lawful whatever valid national Art. 10(7) rule applies. -/
 theorem lawful_of_standard (h : Haulier) (op : Operation) (j : RoadJourney)
     (rule : Option Limits) (prior : List PriorCabotage) (e : Episode)
-    (hs : RoadHaulage.lawful RoadHaulage.standard prior e = true) :
-    roadJourneyLawful h op j rule (fun l => RoadHaulage.lawful l prior e) = true := by
-  unfold roadJourneyLawful
+    {holidays : RoadHaulage.Holidays}
+    (hs : RoadHaulage.lawful RoadHaulage.standard prior e holidays = true) :
+    roadJourneyLawfulForEpisode h op j rule prior e holidays = true := by
+  unfold roadJourneyLawfulForEpisode roadJourneyLawful
   split
   · cases rule with
     | none => rfl

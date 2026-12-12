@@ -168,6 +168,50 @@ def noEntryAustria : Episode :=
 -- Art. 8(2), second subparagraph.
 #guard !lawful standard [] noEntryAustria
 
+-- Art. 8(2), Commission Q&A 11 and 14: on Thursday 7 May 2026, the vehicle
+-- completes its international delivery in Germany and enters France unladen later the
+-- same day. Without a local Friday holiday the three-day window runs through Monday.
+private def inFranceAfterEntry (incoming entered unload : Date) : Episode :=
+  { host := .germany, incomingUnloading := incoming,
+    ops := [⟨.france, unload, unload, some entered⟩] }
+
+private def mayFrance (unload : Date) : Episode :=
+  inFranceAfterEntry ⟨2026, 5, 7⟩ ⟨2026, 5, 7⟩ unload
+
+private def frenchMayHoliday : Holidays :=
+  fun state => if state == .france then [⟨2026, 5, 8⟩] else []
+
+#guard lawful standard [] (mayFrance ⟨2026, 5, 11⟩)
+#guard !lawful standard [] (mayFrance ⟨2026, 5, 12⟩)
+-- Friday 8 May is a French holiday: Monday and Tuesday are the two working days.
+#guard lawful standard [] (mayFrance ⟨2026, 5, 12⟩) frenchMayHoliday
+#guard !lawful standard [] (mayFrance ⟨2026, 5, 13⟩) frenchMayHoliday
+#guard !lawful standard [] (mayFrance ⟨2026, 5, 12⟩)
+  (fun state => if state == .germany then [⟨2026, 5, 8⟩] else [])
+
+-- The seven-day window also uses the calendar of the cabotage being tested. The last
+-- international unloading is on Tuesday 7 July in Germany; the French unloading on
+-- Wednesday 15 July benefits from the French holiday of Tuesday 14 July. The shorter
+-- three-day limit, from an unladen entry on Monday 13 July, is also satisfied.
+private def julyFrance : Episode :=
+  inFranceAfterEntry ⟨2026, 7, 7⟩ ⟨2026, 7, 13⟩ ⟨2026, 7, 15⟩
+
+private def frenchJulyHoliday : Holidays :=
+  fun state => if state == .france then [⟨2026, 7, 14⟩] else []
+
+#guard !lawful standard [] julyFrance
+#guard lawful standard [] julyFrance frenchJulyHoliday
+#guard !lawful standard [] julyFrance
+  (fun state => if state == .germany then [⟨2026, 7, 14⟩] else [])
+
+-- Art. 8(2a), Q&A 10 and 11: the prior French series ended on Wednesday 2 December.
+-- Its fourth subsequent day is Sunday 6 December. The prohibition lasts through Monday.
+private def decemberFrance (day : Date) : Episode :=
+  { host := .france, incomingUnloading := ⟨2026, 12, 6⟩, ops := [⟨.france, day, day, none⟩] }
+
+#guard !lawful standard [⟨.france, ⟨2026, 12, 2⟩⟩] (decemberFrance ⟨2026, 12, 7⟩)
+#guard lawful standard [⟨.france, ⟨2026, 12, 2⟩⟩] (decemberFrance ⟨2026, 12, 8⟩)
+
 -- Art. 8(2a): cooling-off after the witness (Germany ended 8 January 2026).
 /-- A new incoming carriage unloaded in Germany on 11 January 2026, with cabotage loaded on `d`. -/
 def nextSeries (d : Date) : Episode :=
@@ -189,8 +233,43 @@ def combined : Limits :=
 #guard !({ combined with coolingOffDays := 5 } : Limits).validCombinedTransport
 #guard !({ combined with periodDays := 5 } : Limits).validCombinedTransport
 #guard !lawful standard witness.priors (nextSeries ⟨2026, 1, 12⟩)
-#guard lawful combined witness.priors (nextSeries ⟨2026, 1, 12⟩)
+-- Friday 9 and Monday 12 January are the first two working days after Thursday 8.
+#guard !lawful combined witness.priors (nextSeries ⟨2026, 1, 12⟩)
+#guard lawful combined witness.priors (nextSeries ⟨2026, 1, 13⟩)
+-- After an earlier series ending Wednesday, the two-day option still permits Saturday
+-- cabotage where the normal four-day period would last until the end of Monday.
+private def saturdayGermany : Episode :=
+  { host := .germany, incomingUnloading := ⟨2026, 1, 9⟩,
+    ops := [⟨.germany, ⟨2026, 1, 10⟩, ⟨2026, 1, 10⟩, none⟩] }
+
+#guard lawful combined [⟨.germany, ⟨2026, 1, 7⟩⟩] saturdayGermany
+#guard !lawful standard [⟨.germany, ⟨2026, 1, 7⟩⟩] saturdayGermany
 #guard lawful combined [] { late with ops := [⟨.germany, ⟨2026, 1, 12⟩, ⟨2026, 1, 15⟩, none⟩] }
+
+-- Art. 8(2a), Commission Q10. Leaving France for Belgian cabotage triggers the
+-- French wait even where all three operations follow the same incoming carriage.
+private def backInFrance (d : Date) : Episode :=
+  ⟨.france, ⟨2026, 12, 1⟩,
+    [⟨.france, ⟨2026, 12, 2⟩, ⟨2026, 12, 2⟩, none⟩,
+     ⟨.belgium, ⟨2026, 12, 3⟩, ⟨2026, 12, 3⟩, some ⟨2026, 12, 3⟩⟩,
+     ⟨.france, d, d, none⟩]⟩
+
+#guard !lawful standard [] (backInFrance ⟨2026, 12, 4⟩)
+#guard !lawful standard [] (backInFrance ⟨2026, 12, 7⟩)
+#guard lawful standard [] (backInFrance ⟨2026, 12, 8⟩)
+#guard !lawful standard [] (backInFrance ⟨2026, 12, 9⟩)
+#guard lawful combined [] (backInFrance ⟨2026, 12, 7⟩)
+#guard lawful { combined with coolingOffDays := 0 } [] (backInFrance ⟨2026, 12, 4⟩)
+-- A hypothetical Monday holiday affects re-entry only if it is in France.
+#guard !lawful standard [] (backInFrance ⟨2026, 12, 8⟩)
+  (fun s => if s == .france then [⟨2026, 12, 7⟩] else [])
+#guard lawful standard [] (backInFrance ⟨2026, 12, 8⟩)
+  (fun s => if s == .belgium then [⟨2026, 12, 7⟩] else [])
+-- Consecutive French operations with no intervening exit are still permitted.
+#guard lawful standard [] ⟨.france, ⟨2026, 12, 1⟩,
+  [⟨.france, ⟨2026, 12, 2⟩, ⟨2026, 12, 2⟩, none⟩,
+   ⟨.france, ⟨2026, 12, 3⟩, ⟨2026, 12, 3⟩, none⟩,
+   ⟨.france, ⟨2026, 12, 4⟩, ⟨2026, 12, 4⟩, none⟩]⟩
 
 -- Art. 8(1), (5), (6).
 /-- A haulier with a Community licence whose driver holds an attestation if needed. -/
@@ -202,6 +281,8 @@ def lightOnly : Credentials :=
   { communityLicence := false, driverAttestationIfNeeded := true, entitledAtHome := true }
 
 #guard cabotagePermitted lorry ⟨2026, 1, 5⟩ licensed standard [] witness
+#guard cabotagePermitted lorry ⟨2026, 7, 15⟩ licensed standard [] julyFrance frenchJulyHoliday
+#guard !cabotagePermitted lorry ⟨2026, 7, 15⟩ licensed standard [] julyFrance
 #guard !cabotagePermitted lorry ⟨2026, 1, 5⟩ lightOnly standard [] witness
 #guard cabotagePermitted smallVan ⟨2026, 1, 5⟩ lightOnly standard [] witness
 -- Art. 8(5): exempt carriage still respects the three-operation limit.
@@ -222,6 +303,11 @@ def cmrNoPlates : Evidence := { cmr with numberPlates := false }
 #guard !evidenceSufficient cmr [cmr] [] false
 #guard inPrecedingFourDays ⟨2026, 1, 5⟩ ⟨2026, 1, 1⟩
 #guard !inPrecedingFourDays ⟨2026, 1, 5⟩ ⟨2025, 12, 31⟩
+-- Art. 8(3), Q&A 11 and 16: Thursday's retrospective window starts on the preceding
+-- Sunday. It contains three working days and the Sunday boundary is not moved.
+#guard inPrecedingFourDays ⟨2026, 12, 10⟩ ⟨2026, 12, 6⟩
+#guard !inPrecedingFourDays ⟨2026, 12, 10⟩ ⟨2026, 12, 5⟩
+#guard !inPrecedingFourDays ⟨2026, 12, 10⟩ ⟨2026, 12, 10⟩
 
 /-! ## Arts. 9, 10, 10a: host rules, safeguard, checks -/
 
