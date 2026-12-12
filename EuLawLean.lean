@@ -1613,3 +1613,5 @@ import EuLawLean.Statistics.HouseholdStatistics
 import EuLawLean.Statistics.HouseholdStatisticsTests
 import EuLawLean.Statistics.LabourMarket
 import EuLawLean.Statistics.LabourMarketTests
+import EuLawLean.CivilJustice.SuccessionForms
+import EuLawLean.CivilJustice.SuccessionFormsTests
