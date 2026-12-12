@@ -516,6 +516,57 @@ theorem noCommissionNoticeLeavesAnnexIAssessment (p : ProjectFacts) (purpose : P
   apply annexIAssessmentIndependentOfScreening p purpose e screen result hp hd
   simp [ExceptionalExemption.applies, ExceptionalExemption.nationalSafeguardsMet, hn]
 
+/-- Arts. 2(1) and 4(1)-(3), C-244/12: the ordinary prior assessment duty
+    for a project on the amended assessment route. An established likelihood
+    of significant effects overrides a negative or pending Annex II screening
+    outcome for this duty. Missing classification is inconclusive. An Art. 2(4)
+    outcome requires separate analysis of the provisions actually exempted,
+    since the route can also represent an exemption from screening alone. -/
+def AssessmentRoute.priorAssessmentRequired (route : AssessmentRoute)
+    (likelySignificantEffects : Finding) : Finding :=
+  match route with
+  | .assessmentRequired => .yes
+  | .screenedOut => likelySignificantEffects
+  | .screeningRequired =>
+    if likelySignificantEffects == .yes then .yes else .unknown
+  | .excludedUnderArt1_3 | .notAProject => .no
+  | .exemptUnderArt2_4 | .noModelledHeading | .unresolved => .unknown
+
+/-- Art. 2(1), C-411/17, paras. 82-94: evidence for the two prerequisites
+    that Member States must secure for a project requiring ordinary assessment.
+    For staged consent, completion is evaluated at the required stage for each
+    effect. A submitted report alone does not establish completion. -/
+structure PriorConsentRecord where
+  developmentConsentRequiredUnderApplicableRules : Finding := .unknown
+  assessmentCompletedBeforeConsentAtRequiredStages : Finding := .unknown
+
+/-- Art. 2(1): for a grant of development consent, check the substantive
+    requirement to subject the project to consent and the prior completion of
+    its assessment. A finding of .yes discharges this check only. Screening
+    procedure, assessment content, and other consent safeguards are checked
+    separately. An unresolved duty stays unresolved. -/
+def PriorConsentRecord.prerequisitesMet (record : PriorConsentRecord)
+    (route : AssessmentRoute) (likelySignificantEffects : Finding) : Finding :=
+  match route.priorAssessmentRequired likelySignificantEffects with
+  | .yes => record.developmentConsentRequiredUnderApplicableRules.and
+      record.assessmentCompletedBeforeConsentAtRequiredStages
+  | .no => .yes
+  | .unknown => .unknown
+
+/-- Art. 2(1), C-411/17, paras. 82-86: requiring consent does not cure a
+    missing or late assessment where prior assessment is mandatory. -/
+theorem mandatoryPriorAssessmentCannotFollowConsent (consentRequired : Finding) :
+    (PriorConsentRecord.mk consentRequired .no).prerequisitesMet .assessmentRequired .unknown =
+      .no := by
+  cases consentRequired <;> rfl
+
+/-- Arts. 2(1) and 4(2)-(3), C-244/12: a negative screening outcome does not
+    discharge the prior assessment duty when likely significant effects are
+    established. -/
+theorem significantEffectsDespiteNegativeScreening (record : PriorConsentRecord) :
+    record.prerequisitesMet .screenedOut .yes =
+      record.prerequisitesMet .assessmentRequired .yes := rfl
+
 /-- Annex III(1)-(3): criteria relevant to both case-by-case screening and setting
     national thresholds. Location includes the full list of sensitive area types. -/
 inductive ScreeningCriterion where
