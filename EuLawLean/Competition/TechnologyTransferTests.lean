@@ -105,8 +105,45 @@ private def history (yearsAbove : Nat) : MarketHistory :=
 #guard { live with history := history 4 }.assess ⟨2031, 12, 31⟩ == .ordinary
 #guard { live with history := history 5 }.assess ⟨2032, 1, 1⟩ == .noBlockExemption
 #guard { live with history := history 4 }.assess ⟨2032, 1, 1⟩ == .insufficientEvidence
-#guard !marketsWithin 3000 [[2000, 3100, 2000, 2000, 2000, 2000], [2000, 2000, 2000, 2000, 2000, 3100]]
+#guard marketsWithin 3000 [[2000, 3100, 2000, 2000, 2000, 2000], [2000, 2000, 2000, 2000, 2000, 3100]]
 #guard !marketsWithin 3000 [[2000, 3100], [2000]]
+
+/- Art. 3, Art. 8(e) and Guidelines paras. 107 and 117. The licence is used to
+   manufacture pumps in two geographic product markets. The licensor's local shares below
+   are percentages, and the licensee has 10% throughout. -/
+private def years (shares : List Nat) : List ReferenceYears :=
+  shares.map (fun share => .preceding (annual share 10 100))
+
+private def stableTechnology := years [15, 15, 15, 15, 15, 15]
+private def west : ProductMarket :=
+  ⟨"Western pump market", 2026, years [20, 31, 20, 20, 20, 20], [stableTechnology]⟩
+private def east : ProductMarket :=
+  ⟨"Eastern pump market", 2026, years [20, 20, 20, 20, 20, 31], [stableTechnology]⟩
+private def lastYear : Date := ⟨2031, 12, 31⟩
+
+-- The western share fell back below 30%; the eastern share has just crossed 30%.
+-- Both markets qualify. Moving the first crossing on either market does not exhaust
+-- the other market's grace.
+#guard { live with productMarkets := [west, east] }.assess lastYear == .ordinary
+
+-- A high western technology share has now exhausted its own grace. Although the western
+-- product share is only 20%, this local product/technology combination fails. The eastern
+-- product keeps the exemption. The whole agreement cannot be given either uniform result.
+private def westWithHighTechnology : ProductMarket :=
+  { west with technologies := [years [20, 31, 31, 31, 31, 31]] }
+private def pumpLicence : Case := { live with productMarkets := [westWithHighTechnology, east] }
+#guard pumpLicence.assess lastYear == .variesByProductMarket
+#guard pumpLicence.outcomesByProductMarket lastYear ==
+  [("Western pump market", .noBlockExemption), ("Eastern pump market", .ordinary)]
+
+-- Even within one product scope, an earlier excess in its product-market test does not
+-- consume the technology market's grace. Both tests now pass.
+#guard { live with productMarkets := [{ west with technologies := [east.product] }] }.assess lastYear == .ordinary
+
+-- Missing evidence on one applicable technology market does not erase the other
+-- geographic product market's established protection.
+#guard { live with productMarkets := [{ west with technologies := [[]] }, east] }.outcomesByProductMarket lastYear ==
+  [("Western pump market", .insufficientEvidence), ("Eastern pump market", .ordinary)]
 
 /- Art. 6 and Art. 7: an actual intervention matters. Half the market is insufficient;
    the Commission's regulation cannot apply until six months after adoption. -/

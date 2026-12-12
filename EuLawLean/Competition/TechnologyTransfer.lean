@@ -7,15 +7,17 @@ Original OJ text of 16 April 2026, published on 21 April, CELEX 32026R0877. CELL
 lists no later consolidation or amending act as at 12 December 2026.
 Source:
 <https://eur-lex.europa.eu/eli/reg/2026/877/oj>. The Commission's Technology Transfer
-Guidelines, especially paragraphs 111 to 120, 155 and 171 to 176, illustrate the rules
+Guidelines, especially paragraphs 107, 111 to 120, 155 and 171 to 176, illustrate the rules
 <https://eur-lex.europa.eu/eli/C/2026/2323/oj>.
 
 The existing agreement model supplies the material scope, hardcore restrictions and
 excluded clauses. This module derives the market inputs from sales evidence and tests
 the applicable protection on a date. At this entry point the dated sales evidence and the
 list of rights supply the share histories and rights status of the underlying agreement.
-All affected product, technology and geographic
-markets must be supplied. The definition of each market, the counterfactual competitive
+An assessment of one geographic product market requires the product-market evidence
+and every applicable technology-market test for that product. Each threshold history has
+its own grace period. For a licence covering separate product markets, supply named scopes
+and read the result for each. The single-scope interface checks all its rows together. The definition of each market, the counterfactual competitive
 relationship, connected undertakings, representativeness and findings about the clauses
 are inputs. The result concerns this block exemption and the Art. 10 transition.
 An individual assessment under Article 101 TFEU is outside the model.
@@ -108,7 +110,8 @@ def ReferenceYears.thresholdInput (years : ReferenceYears) (competitors : Bool) 
   let relevant := if competitors then a + b else max a b
   return relevant.ceil.toNat
 
-/-- Art. 3 and Art. 8(b),(e). Each row is one relevant market, starting in the first
+/-- Art. 3 and Art. 8(b),(e). The rows are the tests needed for one geographic product
+    market, starting in the first
     assessment year under the applicable threshold (at conclusion if unchanged). When
     the parties become competitors apply the 20% test at the change (Guidelines para. 111).
     Sales used for an assessment year precede that year. -/
@@ -124,6 +127,21 @@ def MarketHistory.rows (h : MarketHistory) (year : Nat) (competitors : Bool) :
   if h.markets.isEmpty || year < h.firstAssessmentYear ||
       !h.markets.all (fun m => h.firstAssessmentYear + m.length == year + 1) then none
   else h.markets.mapM (fun m => m.mapM (fun y => y.thresholdInput competitors))
+
+/-- Art. 3 and Art. 8(d)-(e), Guidelines paras. 107 and 117. Identify one geographic
+    product market and its required tests. Each applicable technology row concerns rights
+    used in products sold in this market. Its first excess is tracked separately. -/
+structure ProductMarket where
+  name : String
+  firstAssessmentYear : Nat
+  product : List ReferenceYears
+  technologies : List (List ReferenceYears)
+  deriving Repr
+
+/-- Art. 3 and Art. 8. The product test and all relevant technology tests for this product
+    must pass. An empty product row leaves the evidence incomplete. -/
+def ProductMarket.history (m : ProductMarket) : MarketHistory :=
+  ⟨m.firstAssessmentYear, m.product :: m.technologies⟩
 
 /-- Art. 2(2). The technology rights at the date of assessment. Disclosure caused by
     the licensee preserves the exemption for the agreement's remaining duration. -/
@@ -171,6 +189,7 @@ def Disapplication.applies (r : Disapplication) (day : Date) : Bool :=
 inductive Result where
   | outsidePeriod | outsideArticle101_1 | noBlockExemption | insufficientEvidence
   | ordinary | remainder (excludedClauses : Nat) | transitional | currentOrTransitional
+  | variesByProductMarket
   deriving BEq, DecidableEq, Repr
 
 /-- Art. 2(1),(2), Arts. 6, 7 and 10. Prior-law compliance is assessed on 30 April
@@ -179,19 +198,24 @@ structure Case where
   agreement : Agreement
   restrictsUnderArticle101_1 : Bool
   licensedRights : List RightState
-  history : MarketHistory
+  /-- Single-scope input when no named product markets are supplied. -/
+  history : MarketHistory := ⟨0, []⟩
   inForce30Apr2026 : Bool := false
   met316On30Apr2026 : Bool := false
   withdrawal : Option Withdrawal := none
   incompatibleEffectsInDecisionTerritory : Bool := false
   disapplication : Option Disapplication := none
+  /-- Alternative to the single-scope history for agreements covering multiple product markets.
+      All other findings in this case, including the reach of any intervention, must apply
+      to each named market. Assess separate cases where those findings differ. -/
+  productMarkets : List ProductMarket := []
   deriving Repr
 
 /-- Art. 2 with Arts. 3 to 11. Assess a live agreement on a date. Where evidence for
     current shares is unavailable but grandfathering is established, protection is known
     without classifying it as ordinary or transitional. An intervention can still remove
     ordinary protection. Absence of the safe harbour leaves Article 101 assessment open. -/
-def Case.assess (c : Case) (day : Date) : Result := Id.run do
+private def Case.assessHistory (c : Case) (history : MarketHistory) (day : Date) : Result := Id.run do
   if !BER.ttber2026_877.inForce day then return .outsidePeriod
   if !c.agreement.agreementInForce then return .noBlockExemption
   if !c.restrictsUnderArticle101_1 then return .outsideArticle101_1
@@ -202,7 +226,7 @@ def Case.assess (c : Case) (day : Date) : Result := Id.run do
   let withdrawn := c.withdrawal.any (fun w => w.applies day c.incompatibleEffectsInDecisionTerritory)
   if !a.eligibleAsideFromShares then
     return if legacy then .transitional else .noBlockExemption
-  let some rows := c.history.rows day.year a.competitorsNow
+  let some rows := history.rows day.year a.competitorsNow
     | if withdrawn && !legacy then return .noBlockExemption
       return if legacy && !withdrawn then .currentOrTransitional else .insufficientEvidence
   let tested := { a with combinedShares := rows, individualShares := rows }
@@ -210,9 +234,34 @@ def Case.assess (c : Case) (day : Date) : Result := Id.run do
   if withdrawn then return .noBlockExemption
   if tested.severedCount == 0 then return .ordinary else return .remainder tested.severedCount
 
+/-- Art. 3 and Art. 8, Guidelines para. 107. A licence may retain its block exemption
+    on one product market after losing it on another. Keep the results in input order,
+    with one name identifying each geographic product market. -/
+def Case.outcomesByProductMarket (c : Case) (day : Date) : List (String × Result) :=
+  c.productMarkets.map (fun m => (m.name, c.assessHistory m.history day))
+
+/-- Arts. 2-11, Guidelines para. 107. For a single supplied scope, assess all applicable
+    market tests. For named product markets return their common result, or expose a
+    difference via `outcomesByProductMarket`. Give each named scope a distinct label. -/
+def Case.assess (c : Case) (day : Date) : Result :=
+  match c.outcomesByProductMarket day with
+  | [] => c.assessHistory c.history day
+  | (_, first) :: rest =>
+    if rest.all (fun (_, outcome) => outcome == first) then first else .variesByProductMarket
+
+/-- Art. 3 and Art. 8(e), Guidelines para. 107. Adding another product market cannot
+    change a previously listed market's result or consume its grace period. -/
+theorem product_market_outcomes_append (c : Case) (day : Date) (first more : List ProductMarket) :
+    ({ c with productMarkets := first ++ more } : Case).outcomesByProductMarket day =
+      ({ c with productMarkets := first } : Case).outcomesByProductMarket day ++
+      ({ c with productMarkets := more } : Case).outcomesByProductMarket day := by
+  simp only [Case.outcomesByProductMarket, List.map_append]
+  rfl
+
 /-- Art. 2(3). For purchases by the licensee or ancillary IP/know-how transfers to
     it, coverage extends only to the part directly related to producing or selling the
-    contract products. The clause itself must survive the Arts. 4 and 5 analysis. -/
+    contract products. The clause itself must survive the Arts. 4 and 5 analysis. When
+    market results differ, apply this test to the outcome for the market concerned. -/
 def ancillaryUnderArticle2 (outcome : Result) (directlyRelated clauseItselfCovered : Bool) : Bool :=
   match outcome with
   | .ordinary | .remainder _ => directlyRelated && clauseItselfCovered

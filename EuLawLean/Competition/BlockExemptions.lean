@@ -729,7 +729,8 @@ structure Agreement where
   withinOtherBER : Bool := false
   /-- Per relevant market, combined share history (competitors). -/
   combinedShares : List (List Nat) := []
-  /-- Per relevant market and party, individual share history (non-competitors). -/
+  /-- One row per relevant market for non-competitors: the larger of the two parties'
+      individual shares in each assessment year. -/
   individualShares : List (List Nat) := []
   restrictions : List Restriction := []
   obligations : List Obligation := []
@@ -746,20 +747,17 @@ structure Agreement where
 def Agreement.competitorList (a : Agreement) : Bool :=
   a.competitorsNow && (a.competitorsAtConclusion || a.materiallyAmended)
 
-/-- Art. 3 and Art. 8(b),(e). Each row concerns a relevant market (or one party on
-    that market) and covers the same consecutive assessment years, starting when the
-    applicable threshold was first tested (at conclusion if the relationship is unchanged).
-    The input for each assessment year is based on the preceding calendar year's sales,
-    or on the prescribed three-year average. Missing market evidence cannot certify exemption.
-    The first excess on any market starts the agreement's single period. In the shared
-    helper's length convention the first above-threshold assessment counts as one, with
-    three more years following it (Guidelines, para. 120, Example 2). -/
+/-- Art. 3 and Art. 8(b),(e), Guidelines paras. 107, 117 and 120, Example 2. Each
+    relevant market has its own first excess. The year of that excess and the next three
+    assessment years are protected if the threshold was initially satisfied. A positive
+    result requires every supplied row to pass; a failure only concerns the tested scope.
+    Rows start in the first year under the applicable threshold and end in the same year. -/
 def marketsWithin (threshold : Nat) (markets : List (List Nat)) : Bool :=
   match markets with
   | [] => false
   | first :: rest =>
     !first.isEmpty && rest.all (fun m => m.length == first.length) &&
-      withinThreshold threshold (1 + 3) (rest.foldl (List.zipWith max) first)
+      markets.all (withinThreshold threshold (1 + 3))
 
 /-- Art. 3 and Art. 8(e). Combined shares for current competitors. Each party's share
     separately for non-competitors. Rows must include every relevant market. -/
