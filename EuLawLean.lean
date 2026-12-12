@@ -1603,3 +1603,5 @@ import EuLawLean.Transport.InlandCompetition
 import EuLawLean.Transport.InlandCompetitionTests
 import EuLawLean.Transport.HiredVehicles
 import EuLawLean.Transport.HiredVehiclesTests
+import EuLawLean.Social.RailWorkingTime
+import EuLawLean.Social.RailWorkingTimeTests
