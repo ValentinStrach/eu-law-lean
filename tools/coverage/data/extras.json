@@ -8,13 +8,13 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 5,
+   "delegated": 6,
    "implementing": 13,
    "other (mostly pre-Lisbon)": 12
   },
-  "modelled": 30,
+  "modelled": 31,
   "modelled_by_status": {
-   "formalised": 15,
+   "formalised": 16,
    "partial": 15
   },
   "chapters": [
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 5,
+    "modelled": 6,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -400,6 +400,16 @@
     "status": "partial",
     "modules": "Agriculture/CAP/Conditionality",
     "title": "Commission Delegated Regulation (EU) 2022/1172 of 4 May 2022 supplementing Regulation (EU) 2021/2116 of the European Parliament and of the Council with regard to the integrated administration and control system in the common agricultural policy and the application and calculation of administrative penalties for conditionality"
+   },
+   {
+    "celex": "32022R1988",
+    "act": "Reg 2022/1988",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "formalised",
+    "modules": "Finance/CrowdfundingTransition, Crowdfunding",
+    "title": "Commission Delegated Regulation (EU) 2022/1988 of 12 July 2022 extending the transitional period for continuing to provide crowdfunding services in accordance with national law as referred to in Article 48(1) of Regulation (EU) 2020/1503 of the European Parliament and of the Council (Text with EEA relevance)"
    },
    {
     "celex": "32023R0914",

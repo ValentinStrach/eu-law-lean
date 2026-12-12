@@ -63,8 +63,8 @@ undermine the interests of economic operators and so to distort competition
   non-zero digit after the division digits, so this reading never misplaces a code.
 * Hierarchy: code `a` is above code `b` when `b` begins with the significant digits of `a`
   (prefix order). The check digit plays no part in the hierarchy.
-* Check digit: the text does not describe the algorithm, so it is carried as data (a digit from
-  0 to 9) and never computed or validated.
+* Check digit: the text does not describe the algorithm. The digit is carried as data and
+  compared with the published digit in the division 30 main-vocabulary catalogue.
 * The intermediate code of the tree need not itself be listed: Annex I lists 34510000-5 "Ships"
   and 34511100-3 "Marine patrol vessels" but no 34511000 (`excerpt3451`).
 * Supplementary codes: every one of the 903 codes in Annex I has the form two letters, two
@@ -74,8 +74,8 @@ undermine the interests of economic operators and so to distort competition
   in `EuLaw.Institutions.Comitology`); how its Art. 5a continues to operate for this Regulation
   is not modelled. Only the list of provisions named by Art. 3 is recorded.
 
-Not modelled: the individual codes of the main and supplementary vocabularies, the check-digit
-algorithm, the full correspondence tables (a few entries are transcribed), and the use of the CPV
+Not modelled: a full catalogue of main codes outside division 30 or of supplementary codes,
+individual office item descriptions, a check-digit algorithm, the full correspondence tables (a few entries are transcribed), and the use of the CPV
 in notices, which comes from the procurement Directives (Art. 23 of Directive 2014/24, Art. 27 of
 Directive 2014/23), not from this Regulation. Also not modelled: the footnotes (1) to (6) at the
 end of the main vocabulary (exclusions under Directives 2004/18/EC and 2004/17/EC: rail transport
@@ -416,6 +416,138 @@ theorem parent_not_always_listed :
     parent 34511100 = some 34511000 ∧
     (excerpt3451.map (·.code)).contains 34511000 = false ∧
     IsAncestor 34510000 34511100 := by decide
+
+/-! ## Art. 1(2), Annex I: published main codes of division 30 -/
+
+/-- Art. 1(2), Annex I, main vocabulary: all 401 number/check-digit pairs in division 30
+    (office and computing machinery, equipment and supplies except furniture and software
+    packages). Source: <https://eur-lex.europa.eu/eli/reg/2002/2195/2022-07-10/eng>. In the
+    English CELLAR XHTML for `02002R2195-20220710`, select the main vocabulary table in
+    Annex I headed ‘CPV code’ and ‘Description’. Read the leading eight digits, hyphen and
+    one check digit from the first cell of each row. Keep rows whose eight-digit number
+    starts with `30`, in source order. This excludes the correspondence tables. -/
+def officeCatalogue : Array MainCode := #[
+  ⟨30000000, 9⟩, ⟨30100000, 0⟩, ⟨30110000, 3⟩, ⟨30111000, 0⟩, ⟨30120000, 6⟩, ⟨30121000, 3⟩,
+  ⟨30121100, 4⟩, ⟨30121200, 5⟩, ⟨30121300, 6⟩, ⟨30121400, 7⟩, ⟨30121410, 0⟩, ⟨30121420, 3⟩,
+  ⟨30121430, 6⟩, ⟨30122000, 0⟩, ⟨30122100, 1⟩, ⟨30122200, 2⟩, ⟨30123000, 7⟩, ⟨30123100, 8⟩,
+  ⟨30123200, 9⟩, ⟨30123300, 0⟩, ⟨30123400, 1⟩, ⟨30123500, 2⟩, ⟨30123600, 3⟩, ⟨30123610, 6⟩,
+  ⟨30123620, 9⟩, ⟨30123630, 2⟩, ⟨30124000, 4⟩, ⟨30124100, 5⟩, ⟨30124110, 8⟩, ⟨30124120, 1⟩,
+  ⟨30124130, 4⟩, ⟨30124140, 7⟩, ⟨30124150, 0⟩, ⟨30124200, 6⟩, ⟨30124300, 7⟩, ⟨30124400, 8⟩,
+  ⟨30124500, 9⟩, ⟨30124510, 2⟩, ⟨30124520, 5⟩, ⟨30124530, 8⟩, ⟨30125000, 1⟩, ⟨30125100, 2⟩,
+  ⟨30125110, 5⟩, ⟨30125120, 8⟩, ⟨30125130, 1⟩, ⟨30130000, 9⟩, ⟨30131000, 6⟩, ⟨30131100, 7⟩,
+  ⟨30131200, 8⟩, ⟨30131300, 9⟩, ⟨30131400, 0⟩, ⟨30131500, 1⟩, ⟨30131600, 2⟩, ⟨30131700, 3⟩,
+  ⟨30131800, 4⟩, ⟨30132000, 3⟩, ⟨30132100, 4⟩, ⟨30132200, 5⟩, ⟨30132300, 6⟩, ⟨30133000, 0⟩,
+  ⟨30133100, 1⟩, ⟨30140000, 2⟩, ⟨30141000, 9⟩, ⟨30141100, 0⟩, ⟨30141200, 1⟩, ⟨30141300, 2⟩,
+  ⟨30141400, 3⟩, ⟨30142000, 6⟩, ⟨30142100, 7⟩, ⟨30142200, 8⟩, ⟨30144000, 0⟩, ⟨30144100, 1⟩,
+  ⟨30144200, 2⟩, ⟨30144300, 3⟩, ⟨30144400, 4⟩, ⟨30145000, 7⟩, ⟨30145100, 8⟩, ⟨30150000, 5⟩,
+  ⟨30151000, 2⟩, ⟨30152000, 9⟩, ⟨30160000, 8⟩, ⟨30161000, 5⟩, ⟨30162000, 2⟩, ⟨30163000, 9⟩,
+  ⟨30163100, 0⟩, ⟨30170000, 1⟩, ⟨30171000, 8⟩, ⟨30172000, 5⟩, ⟨30173000, 2⟩, ⟨30174000, 9⟩,
+  ⟨30175000, 6⟩, ⟨30176000, 3⟩, ⟨30177000, 0⟩, ⟨30178000, 7⟩, ⟨30179000, 4⟩, ⟨30180000, 4⟩,
+  ⟨30181000, 1⟩, ⟨30182000, 8⟩, ⟨30190000, 7⟩, ⟨30191000, 4⟩, ⟨30191100, 5⟩, ⟨30191110, 8⟩,
+  ⟨30191120, 1⟩, ⟨30191130, 4⟩, ⟨30191140, 7⟩, ⟨30191200, 6⟩, ⟨30191400, 8⟩, ⟨30192000, 1⟩,
+  ⟨30192100, 2⟩, ⟨30192110, 5⟩, ⟨30192111, 2⟩, ⟨30192112, 9⟩, ⟨30192113, 6⟩, ⟨30192121, 5⟩,
+  ⟨30192122, 2⟩, ⟨30192123, 9⟩, ⟨30192124, 6⟩, ⟨30192125, 3⟩, ⟨30192126, 0⟩, ⟨30192127, 7⟩,
+  ⟨30192130, 1⟩, ⟨30192131, 8⟩, ⟨30192132, 5⟩, ⟨30192133, 2⟩, ⟨30192134, 9⟩, ⟨30192150, 7⟩,
+  ⟨30192151, 4⟩, ⟨30192152, 1⟩, ⟨30192153, 8⟩, ⟨30192154, 5⟩, ⟨30192155, 2⟩, ⟨30192160, 0⟩,
+  ⟨30192170, 3⟩, ⟨30192200, 3⟩, ⟨30192300, 4⟩, ⟨30192310, 7⟩, ⟨30192320, 0⟩, ⟨30192330, 3⟩,
+  ⟨30192340, 6⟩, ⟨30192350, 9⟩, ⟨30192400, 5⟩, ⟨30192500, 6⟩, ⟨30192600, 7⟩, ⟨30192700, 8⟩,
+  ⟨30192800, 9⟩, ⟨30192900, 0⟩, ⟨30192910, 3⟩, ⟨30192920, 6⟩, ⟨30192930, 9⟩, ⟨30192940, 2⟩,
+  ⟨30192950, 5⟩, ⟨30193000, 8⟩, ⟨30193100, 9⟩, ⟨30193200, 0⟩, ⟨30193300, 1⟩, ⟨30193400, 2⟩,
+  ⟨30193500, 3⟩, ⟨30193600, 4⟩, ⟨30193700, 5⟩, ⟨30193800, 6⟩, ⟨30193900, 7⟩, ⟨30194000, 5⟩,
+  ⟨30194100, 6⟩, ⟨30194200, 7⟩, ⟨30194210, 0⟩, ⟨30194220, 3⟩, ⟨30194300, 8⟩, ⟨30194310, 1⟩,
+  ⟨30194320, 4⟩, ⟨30194400, 9⟩, ⟨30194500, 0⟩, ⟨30194600, 1⟩, ⟨30194700, 2⟩, ⟨30194800, 3⟩,
+  ⟨30194810, 6⟩, ⟨30194820, 9⟩, ⟨30194900, 4⟩, ⟨30195000, 2⟩, ⟨30195100, 3⟩, ⟨30195200, 4⟩,
+  ⟨30195300, 5⟩, ⟨30195400, 6⟩, ⟨30195500, 7⟩, ⟨30195600, 8⟩, ⟨30195700, 9⟩, ⟨30195800, 0⟩,
+  ⟨30195900, 1⟩, ⟨30195910, 4⟩, ⟨30195911, 1⟩, ⟨30195912, 8⟩, ⟨30195913, 5⟩, ⟨30195920, 7⟩,
+  ⟨30195921, 4⟩, ⟨30196000, 9⟩, ⟨30196100, 0⟩, ⟨30196200, 1⟩, ⟨30196300, 2⟩, ⟨30197000, 6⟩,
+  ⟨30197100, 7⟩, ⟨30197110, 0⟩, ⟨30197120, 3⟩, ⟨30197130, 6⟩, ⟨30197200, 8⟩, ⟨30197210, 1⟩,
+  ⟨30197220, 4⟩, ⟨30197221, 1⟩, ⟨30197300, 9⟩, ⟨30197310, 2⟩, ⟨30197320, 5⟩, ⟨30197321, 2⟩,
+  ⟨30197330, 8⟩, ⟨30197400, 0⟩, ⟨30197500, 1⟩, ⟨30197510, 4⟩, ⟨30197600, 2⟩, ⟨30197610, 5⟩,
+  ⟨30197620, 8⟩, ⟨30197621, 5⟩, ⟨30197630, 1⟩, ⟨30197640, 4⟩, ⟨30197641, 1⟩, ⟨30197642, 8⟩,
+  ⟨30197643, 5⟩, ⟨30197644, 2⟩, ⟨30197645, 9⟩, ⟨30198000, 3⟩, ⟨30198100, 4⟩, ⟨30199000, 0⟩,
+  ⟨30199100, 1⟩, ⟨30199110, 4⟩, ⟨30199120, 7⟩, ⟨30199130, 0⟩, ⟨30199140, 3⟩, ⟨30199200, 2⟩,
+  ⟨30199210, 5⟩, ⟨30199220, 8⟩, ⟨30199230, 1⟩, ⟨30199240, 4⟩, ⟨30199300, 3⟩, ⟨30199310, 6⟩,
+  ⟨30199320, 9⟩, ⟨30199330, 2⟩, ⟨30199340, 5⟩, ⟨30199400, 4⟩, ⟨30199410, 7⟩, ⟨30199500, 5⟩,
+  ⟨30199600, 6⟩, ⟨30199700, 7⟩, ⟨30199710, 0⟩, ⟨30199711, 7⟩, ⟨30199712, 4⟩, ⟨30199713, 1⟩,
+  ⟨30199720, 3⟩, ⟨30199730, 6⟩, ⟨30199731, 3⟩, ⟨30199740, 9⟩, ⟨30199750, 2⟩, ⟨30199760, 5⟩,
+  ⟨30199761, 2⟩, ⟨30199762, 9⟩, ⟨30199763, 6⟩, ⟨30199770, 8⟩, ⟨30199780, 1⟩, ⟨30199790, 4⟩,
+  ⟨30199791, 1⟩, ⟨30199792, 8⟩, ⟨30199793, 5⟩, ⟨30200000, 1⟩, ⟨30210000, 4⟩, ⟨30211000, 1⟩,
+  ⟨30211100, 2⟩, ⟨30211200, 3⟩, ⟨30211300, 4⟩, ⟨30211400, 5⟩, ⟨30211500, 6⟩, ⟨30212000, 8⟩,
+  ⟨30212100, 9⟩, ⟨30213000, 5⟩, ⟨30213100, 6⟩, ⟨30213200, 7⟩, ⟨30213300, 8⟩, ⟨30213400, 9⟩,
+  ⟨30213500, 0⟩, ⟨30214000, 2⟩, ⟨30215000, 9⟩, ⟨30215100, 0⟩, ⟨30216000, 6⟩, ⟨30216100, 7⟩,
+  ⟨30216110, 0⟩, ⟨30216120, 3⟩, ⟨30216130, 6⟩, ⟨30216200, 8⟩, ⟨30216300, 9⟩, ⟨30220000, 7⟩,
+  ⟨30221000, 4⟩, ⟨30230000, 0⟩, ⟨30231000, 7⟩, ⟨30231100, 8⟩, ⟨30231200, 9⟩, ⟨30231300, 0⟩,
+  ⟨30231310, 3⟩, ⟨30231320, 6⟩, ⟨30232000, 4⟩, ⟨30232100, 5⟩, ⟨30232110, 8⟩, ⟨30232120, 1⟩,
+  ⟨30232130, 4⟩, ⟨30232140, 7⟩, ⟨30232150, 0⟩, ⟨30232600, 0⟩, ⟨30232700, 1⟩, ⟨30233000, 1⟩,
+  ⟨30233100, 2⟩, ⟨30233110, 5⟩, ⟨30233120, 8⟩, ⟨30233130, 1⟩, ⟨30233131, 8⟩, ⟨30233132, 5⟩,
+  ⟨30233140, 4⟩, ⟨30233141, 1⟩, ⟨30233150, 7⟩, ⟨30233151, 4⟩, ⟨30233152, 1⟩, ⟨30233153, 8⟩,
+  ⟨30233160, 0⟩, ⟨30233161, 7⟩, ⟨30233170, 3⟩, ⟨30233180, 6⟩, ⟨30233190, 9⟩, ⟨30233300, 4⟩,
+  ⟨30233310, 7⟩, ⟨30233320, 0⟩, ⟨30234000, 8⟩, ⟨30234100, 9⟩, ⟨30234200, 0⟩, ⟨30234300, 1⟩,
+  ⟨30234400, 2⟩, ⟨30234500, 3⟩, ⟨30234600, 4⟩, ⟨30234700, 5⟩, ⟨30236000, 2⟩, ⟨30236100, 3⟩,
+  ⟨30236110, 6⟩, ⟨30236111, 3⟩, ⟨30236112, 0⟩, ⟨30236113, 7⟩, ⟨30236114, 4⟩, ⟨30236115, 1⟩,
+  ⟨30236120, 9⟩, ⟨30236121, 6⟩, ⟨30236122, 3⟩, ⟨30236123, 0⟩, ⟨30236200, 4⟩, ⟨30237000, 9⟩,
+  ⟨30237100, 0⟩, ⟨30237110, 3⟩, ⟨30237120, 6⟩, ⟨30237121, 3⟩, ⟨30237130, 9⟩, ⟨30237131, 6⟩,
+  ⟨30237132, 3⟩, ⟨30237133, 0⟩, ⟨30237134, 7⟩, ⟨30237135, 4⟩, ⟨30237136, 1⟩, ⟨30237140, 2⟩,
+  ⟨30237200, 1⟩, ⟨30237210, 4⟩, ⟨30237220, 7⟩, ⟨30237230, 0⟩, ⟨30237240, 3⟩, ⟨30237250, 6⟩,
+  ⟨30237251, 3⟩, ⟨30237252, 0⟩, ⟨30237253, 7⟩, ⟨30237260, 9⟩, ⟨30237270, 2⟩, ⟨30237280, 5⟩,
+  ⟨30237290, 8⟩, ⟨30237295, 3⟩, ⟨30237300, 2⟩, ⟨30237310, 5⟩, ⟨30237320, 8⟩, ⟨30237330, 1⟩,
+  ⟨30237340, 4⟩, ⟨30237350, 7⟩, ⟨30237360, 0⟩, ⟨30237370, 3⟩, ⟨30237380, 6⟩, ⟨30237400, 3⟩,
+  ⟨30237410, 6⟩, ⟨30237420, 9⟩, ⟨30237430, 2⟩, ⟨30237440, 5⟩, ⟨30237450, 8⟩, ⟨30237460, 1⟩,
+  ⟨30237461, 8⟩, ⟨30237470, 4⟩, ⟨30237475, 9⟩, ⟨30237480, 7⟩, ⟨30238000, 6⟩]
+
+/-- Art. 1(2), Annex I, main vocabulary: the published check digit for a division 30 number,
+    if listed. This lookup uses the table directly. -/
+def officeCheckDigit? (number : Nat) : Option Nat :=
+  (officeCatalogue.find? (fun c => c.code == number)).map MainCode.check
+
+/-- Art. 1(2), Annex I: membership of a submitted main code in the portion of the official
+    catalogue checked here. A well-formed code in another division requires that division's
+    catalogue. An invalid code has bad syntax or fails to match the division 30 table. -/
+inductive CatalogueStatus where
+  | published | invalid | outsideDivision
+  deriving DecidableEq, Repr
+
+/-- Art. 1(2), Annex I: check the full main code, including its published check digit.
+    `MainCode.wellFormed` continues to check syntax for any division. -/
+def MainCode.officeStatus (c : MainCode) : CatalogueStatus :=
+  if !c.wellFormed then .invalid
+  else if division c.code != 30 then .outsideDivision
+  else if officeCheckDigit? c.code == some c.check then .published else .invalid
+
+/-- Art. 1(2), Annex I: parse a printed code using the existing syntax and check its
+    division 30 membership. An ill-formed submission cannot match a published code. -/
+def officeCodeStatus (text : String) : CatalogueStatus :=
+  match MainCode.parse text with
+  | none => .invalid
+  | some c => c.officeStatus
+
+/-- Art. 1(2), Annex I: a published office code has precisely the check digit of the
+    listed item. Sharing the eight-digit number is insufficient. -/
+theorem published_office_check_digit {c : MainCode} (ok : c.officeStatus = .published) :
+    officeCheckDigit? c.code = some c.check := by
+  unfold MainCode.officeStatus at ok
+  generalize he : officeCheckDigit? c.code = digit at ok ⊢
+  split at ok
+  · cases ok
+  · split at ok
+    · cases ok
+    · split at ok
+      · rename_i h
+        exact beq_iff_eq.mp h
+      · cases ok
+
+/-- Art. 1(2), Annex I: a syntactically valid code in another division never receives an
+    invalidity finding from the office catalogue. -/
+theorem other_division_outside_office (c : MainCode) (wf : c.wellFormed = true)
+    (other : division c.code ≠ 30) : c.officeStatus = .outsideDivision := by
+  simp [MainCode.officeStatus, wf, other]
+
+/-- Art. 1(2), Annex I: changing only the check digit of a published office item cannot
+    yield another published item. -/
+theorem published_office_digit_unique (number a b : Nat)
+    (ha : (MainCode.mk number a).officeStatus = .published)
+    (hb : (MainCode.mk number b).officeStatus = .published) : a = b :=
+  Option.some.inj ((published_office_check_digit ha).symm.trans (published_office_check_digit hb))
 
 /-! ## Annex I, point 3: the supplementary vocabulary -/
 

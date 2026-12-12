@@ -8,11 +8,14 @@ never consolidated. The numerator is the hand-reviewed lists under tools/coverag
 Consolidated versions: CELLAR works of type act_consolidated linked to the basic act by the CDM
 property cdm:act_consolidated_based_on_resource_legal, with their date cdm:act_consolidated_date
 (SPARQL endpoint https://publications.europa.eu/webapi/rdf/sparql). The latest version dated on
-or before today is used (later ones only anticipate future amendments). The English text is
+or before today with an English expression is used (later ones anticipate future amendments).
+The English text is
 fetched from http://publications.europa.eu/resource/celex/<CELEX> (content negotiation, XHTML
 for recent texts, HTML for old ones). In structured XHTML, each numbered article has its own
 subdivision in the enacting terms. Older or incompletely marked texts use the line-based
 heuristic up to the first annex. Empty articles and deletion placeholders are excluded.
+If CELLAR returns 404 for a consolidation in HTML, try its English Formex archive before
+falling back to an older version. Only a single matching consolidated act is supported.
 
 Each result is cached as tools/coverage/data/articles/<CELEX>.json (plain JSON, committed), so
 reruns are offline; --refresh refetches.
@@ -26,6 +29,7 @@ Usage:
 import ast
 import glob
 import html.parser
+import io
 import json
 import os
 import re
@@ -35,6 +39,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "data", "articles")
@@ -62,7 +67,7 @@ def http_get(url, headers, tries=3):
             with urllib.request.urlopen(req, timeout=300) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code == 404 or i == tries - 1:
+            if e.code in (404, 406) or i == tries - 1:
                 raise
             log(f"  retry after error: {e}")
         except Exception as e:
@@ -75,7 +80,7 @@ def http_get(url, headers, tries=3):
 # ---------------------------------------------------------------- consolidated versions
 
 def consolidated_versions(celexes):
-    """{celex: [(date, consolidated celex), ...] sorted by date} for basic acts."""
+    """Consolidations with an English expression, sorted by date for each basic act."""
     out = {c: [] for c in celexes}
     xs = sorted(celexes)
     for i in range(0, len(xs), 40):
@@ -84,7 +89,9 @@ def consolidated_versions(celexes):
                  f"SELECT DISTINCT ?c ?cc ?d WHERE {{ VALUES ?c {{ {values} }}\n"
                  "?w cdm:resource_legal_id_celex ?c .\n"
                  "?v cdm:act_consolidated_based_on_resource_legal ?w ;\n"
-                 "   cdm:resource_legal_id_celex ?cc ; cdm:act_consolidated_date ?d . }")
+                 "   cdm:resource_legal_id_celex ?cc ; cdm:act_consolidated_date ?d .\n"
+                 "?e cdm:expression_belongs_to_work ?v ;\n"
+                 "   cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> . }")
         url = ENDPOINT + "?" + urllib.parse.urlencode({"query": query})
         body = http_get(url, {"Accept": "application/sparql-results+json"})
         for r in json.loads(body)["results"]["bindings"]:
@@ -247,6 +254,85 @@ def write_json(path, obj):
         f.write("\n")
 
 
+def formex_articles(archive, version):
+    """Stream the enacting terms of a single English Formex consolidation, not its annexes."""
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        docs = [f for f in bundle.infolist()
+                if f.filename.endswith(".xml") and not f.filename.endswith(".doc.xml")]
+        if len(docs) != 1:
+            raise ValueError("expected one Formex document")
+        with bundle.open(docs[0]) as source:
+            return _formex_terms(source, version)
+
+
+def _formex_terms(source, version):
+    path, articles, deleted, seen = [], [], [], set()
+    # CLG.MDFO and CLG.MDFC are paired XML processing instructions. A deletion
+    # can span several sibling articles or an entire division. A deletion that
+    # starts inside an article (e.g. paragraphs 1 and 2 of Art. 28 of 396/2005)
+    # does not delete the article.
+    spans = set()
+    terms = ["CONS.ACT", "CONS.DOC", "ENACTING.TERMS"]
+    matched = english = False
+    for event, elem in ET.iterparse(source, events=("start", "end", "pi")):
+        if event == "pi":
+            if elem.text.startswith(("CLG.MDFO ", "CLG.MDFC ")):
+                marker = ET.fromstring("<" + elem.text + "/>")
+                if marker.tag == "CLG.MDFO" and marker.get("ACTION") == "DELETED":
+                    spans.add(marker.attrib["ID"])
+                elif marker.tag == "CLG.MDFC":
+                    spans.discard(marker.attrib["IDREF"])
+            continue
+        if event == "start":
+            path.append(elem.tag)
+            if path == ["CONS.ACT", "INFO.CONSLEG"]:
+                matched = version == "0{}-{}".format(elem.get("CONSLEG.REF"), elem.get("START.DATE"))
+            elif path[:3] == terms and elem.tag == "ARTICLE":
+                if any(tag != "DIVISION" for tag in path[3:-1]):
+                    raise ValueError("unexpected nested Formex article")
+                ident = elem.attrib["IDENTIFIER"]
+                if not re.fullmatch(r"0*[1-9][0-9]*[a-zA-Z]{0,3}", ident):
+                    raise ValueError("unsupported Formex article identifier")
+                aid = ident.lstrip("0").lower()
+                if aid in seen:
+                    raise ValueError("duplicate Formex article")
+                seen.add(aid)
+                at_start = spans.copy()
+            continue
+        if path[:3] == terms and elem.tag == "ARTICLE":
+            if spans != at_start:
+                raise ValueError("deletion crosses a Formex article boundary")
+            # Some consolidations keep the heading and print just "(deleted)" as the body.
+            contents = [clean("".join(child.itertext())) for child in elem
+                        if child.tag not in ("TI.ART", "STI.ART")]
+            omitted = all(DELETED_RE.fullmatch(line) for line in contents)
+            (deleted if spans or omitted else articles).append(aid)
+        if path == ["CONS.ACT", "CONS.DOC", "BIB.INSTANCE", "LG.DOC"]:
+            english = elem.text == "EN"
+        if path == terms:
+            if not (matched and english and articles) or spans:
+                raise ValueError("mismatched or incomplete Formex consolidation")
+            return articles, deleted
+        path.pop()
+        if "ARTICLE" not in path:
+            elem.clear()
+    raise ValueError("missing Formex enacting terms")
+
+
+def fetch_document(version):
+    """Keep the original HTML path unless this specific consolidation has no HTML."""
+    try:
+        body = http_get(RESOURCE + version, HEADERS)
+    except urllib.error.HTTPError as error:
+        if error.code != 404 or not version.startswith("0"):
+            raise
+        log(f"  {version}: HTML unavailable, trying Formex")
+        archive = http_get(RESOURCE + version, {"Accept": "application/zip;mtype=fmx4",
+                                                "Accept-Language": "eng"})
+        return formex_articles(archive, version)
+    return document_articles(body)
+
+
 def fetch(celexes, refresh=False, versions=None):
     """Fetch and cache the article lists of the given basic acts; returns {celex: result}."""
     todo = [c for c in celexes if refresh or not os.path.exists(cache_path(c))]
@@ -261,11 +347,10 @@ def fetch(celexes, refresh=False, versions=None):
         res = None
         for v in cands:
             try:
-                body = http_get(RESOURCE + v, HEADERS)
+                arts, deleted = fetch_document(v)
             except Exception as e:
                 log(f"  {c}: {v} not fetched ({e})")
                 continue
-            arts, deleted = document_articles(body)
             if arts:
                 res = {"version": v, "articles": arts, "deleted": deleted}
                 break

@@ -51,6 +51,7 @@
       "46",
       "47",
       "48",
+      "48a",
       "49",
       "50",
       "51",
@@ -76,13 +77,13 @@
       "30",
       "34b"
     ],
-    "note": "Mostly Annex I mixture classification and label format; most articles not modelled.",
+    "note": "Mostly Annex I classification and label format. The July 2026 consolidation prints Art. 48a, counted here as a heading only. Application of 2024/2865 Art. 1(27) is deferred to 1 January 2028 by 2025/2439 Art. 1(c). Art. 48a is not marked covered.",
     "partly": [
       "10",
       "31",
       "34a",
       "61"
     ],
-    "version": "02008R1272-20270201"
+    "version": "02008R1272-20260701"
   }
 }

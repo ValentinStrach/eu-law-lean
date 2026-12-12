@@ -7,13 +7,14 @@
       "4"
     ],
     "covered": [
-      "1",
       "2",
       "3",
       "4"
     ],
-    "note": "Annex I structure and divisions only; codes and correspondence tables not transcribed",
-    "partly": [],
+    "note": "Art. 1 is partial: all 401 division 30 main codes and their published check digits, the main hierarchy, divisions and supplementary groups are modelled. Individual office descriptions, complete catalogues in other divisions and the supplementary vocabulary, and the full correspondence tables remain outside scope.",
+    "partly": [
+      "1"
+    ],
     "version": "02002R2195-20220710"
   }
 }
