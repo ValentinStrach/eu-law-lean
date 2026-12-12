@@ -1659,3 +1659,5 @@ import EuLawLean.Competition.ResearchAgreements
 import EuLawLean.Competition.ResearchAgreementsTests
 import EuLawLean.Competition.FisheryDeMinimis
 import EuLawLean.Competition.FisheryDeMinimisTests
+import EuLawLean.Programmes.ExpenditureChecks
+import EuLawLean.Programmes.ExpenditureChecksTests
