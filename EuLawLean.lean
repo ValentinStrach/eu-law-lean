@@ -1631,3 +1631,5 @@ import EuLawLean.Finance.PaymentAccountTerms
 import EuLawLean.Finance.PaymentAccountTermsTests
 import EuLawLean.Finance.FeeInformationDocument
 import EuLawLean.Finance.FeeInformationDocumentTests
+import EuLawLean.Food.GlutenStatements
+import EuLawLean.Food.GlutenStatementsTests
