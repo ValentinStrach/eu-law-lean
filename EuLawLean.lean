@@ -1583,3 +1583,5 @@ import EuLawLean.Statistics.RoadFreight
 import EuLawLean.Statistics.RoadFreightTests
 import EuLawLean.Statistics.AgriculturalAccounts
 import EuLawLean.Statistics.AgriculturalAccountsTests
+import EuLawLean.Agriculture.IntegratedFarmStatistics
+import EuLawLean.Agriculture.IntegratedFarmStatisticsTests
