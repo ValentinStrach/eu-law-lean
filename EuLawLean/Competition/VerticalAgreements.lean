@@ -151,6 +151,20 @@ def associationFromLedgers (retailersOfGoods : Bool) (members : List (List (List
 
 /-! ## Scope and effect -/
 
+/-- Art. 5 and Vertical Guidelines (2022/C 248/01), para 246. An excluded obligation
+    can leave a protected remainder only if it can be severed from that remainder.
+    The input concerns all excluded obligations. When no such obligation exists
+    severability is immaterial. -/
+def Agreement.eligibleRemainder (a : Agreement) (severable : Bool) : Bool :=
+  a.exempt && (severable || !a.obligations.any Obligation.excluded)
+
+/-- Art. 5. Even a single inseparable excluded obligation removes the ordinary
+    exemption of the remainder without a separate hardcore restriction. -/
+theorem inseparable_blocks (a : Agreement) (o : Obligation) (hm : o ∈ a.obligations)
+    (he : o.excluded = true) : a.eligibleRemainder false = false := by
+  have ha : a.obligations.any Obligation.excluded = true := List.any_eq_true.mpr ⟨o, hm, he⟩
+  simp [Agreement.eligibleRemainder, ha]
+
 /-- Art. 2(5). Both findings concern this particular information exchange. -/
 structure Exchange where
   directlyRelatedToImplementation : Bool
@@ -159,15 +173,16 @@ structure Exchange where
 
 /-- Art. 2(4) to (6). In dual distribution check the exchange separately. A failure
     here leaves the assessment of the other terms of the agreement unchanged. -/
-def Agreement.dualExchangeCovered (a : Agreement) (x : Exchange) : Bool :=
-  a.competitors && a.exempt && x.directlyRelatedToImplementation &&
+def Agreement.dualExchangeCovered (a : Agreement) (x : Exchange)
+    (severable := false) : Bool :=
+  a.competitors && a.eligibleRemainder severable && x.directlyRelatedToImplementation &&
     x.necessaryToImproveProductionOrDistribution
 
 /-- Art. 2(5). For otherwise exempt competing parties both conditions are necessary
     and together sufficient for coverage of an exchange under the exception. -/
 theorem exchange_iff (a : Agreement) (x : Exchange) (hc : a.competitors = true)
-    (he : a.exempt = true) :
-    a.dualExchangeCovered x = true ↔ x.directlyRelatedToImplementation = true ∧
+    (severable : Bool) (he : a.eligibleRemainder severable = true) :
+    a.dualExchangeCovered x severable = true ↔ x.directlyRelatedToImplementation = true ∧
       x.necessaryToImproveProductionOrDistribution = true := by
   simp [Agreement.dualExchangeCovered, hc, he]
 
@@ -221,22 +236,23 @@ structure Measures where
 
 /-- Arts. 2 to 9 and Art. 11. Neither the possibility of withdrawal nor market coverage
     alone ends the exemption. This is the ordinary route, excluding transitional relief. -/
-def Agreement.protectedOn (a : Agreement) (day : Date) (m : Measures) : Bool :=
-  a.exemptOn day &&
+def Agreement.protectedOn (a : Agreement) (day : Date) (m : Measures)
+    (severable := false) : Bool :=
+  BER.vber2022_720.inForce day && a.eligibleRemainder severable &&
     !(m.withdrawal.any (mayWithdraw true m.incompatibleEffects)) &&
     !(m.network.any (·.applies day))
 
 /-- Art. 10. Only agreements which need the old regime use the transitional route.
     The two facts about Regulation 330/2010 are assessed at 31 May 2022. -/
 def Agreement.transitionOnly (a : Agreement) (day : Date)
-    (inForceAtCutoff metOldRules : Bool) : Bool :=
-  !a.exempt && transitional inForceAtCutoff metOldRules day
+    (inForceAtCutoff metOldRules : Bool) (severable := false) : Bool :=
+  !a.eligibleRemainder severable && transitional inForceAtCutoff metOldRules day
 
 /-- Arts. 10 and 11. The ordinary route and transitional relief are disjoint. -/
 theorem no_transition_when_protected (a : Agreement) (day : Date) (m : Measures)
-    (h : a.protectedOn day m = true) (old met : Bool) :
-    a.transitionOnly day old met = false := by
-  simp [Agreement.protectedOn, Agreement.exemptOn] at h
+    (severable : Bool) (h : a.protectedOn day m severable = true) (old met : Bool) :
+    a.transitionOnly day old met severable = false := by
+  simp [Agreement.protectedOn] at h
   simp [Agreement.transitionOnly, h.1.1.2]
 
 end EuLaw.Competition.BlockExemptions.Vertical

@@ -142,6 +142,20 @@ private def regulation : NetworkMeasure :=
 #guard producer.protectedOn ⟨2026, 7, 14⟩ { network := some regulation }
 #guard !producer.protectedOn ⟨2026, 7, 15⟩ { network := some regulation }
 
+/- Art. 5. A post-term ban of two years is excluded. It only leaves a protected
+   remainder if the term can be severed. The direct-channel term is then retained. -/
+private def tied : Agreement :=
+  { producer with obligations := [.postTerm ⟨true, true, true, 24⟩, .narrowParity] }
+
+#guard !tied.protectedOn today {}
+#guard tied.protectedOn today {} true
+#guard tied.exemptObligations == [.narrowParity]
+#guard !tied.dualExchangeCovered ⟨true, true⟩
+#guard tied.dualExchangeCovered ⟨true, true⟩ true
+#guard !tied.protectedOn today decision true
+#guard tied.transitionOnly ⟨2022, 6, 1⟩ true true
+#guard !tied.transitionOnly ⟨2022, 6, 1⟩ true true true
+
 /-! ## Arts. 10 and 11. Ordinary and transitional dates -/
 
 /- Test the time window with assumed prior eligibility, without deciding the old regime. -/
