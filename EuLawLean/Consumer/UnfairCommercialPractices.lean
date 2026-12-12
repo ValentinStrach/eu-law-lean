@@ -53,6 +53,11 @@ to amend this Directive as well; it is not adopted and is not modelled.
 * Art. 5(4) and (5) and Annex I: the 47 practices of the blacklist (31 original, 4 added by
   2019/2161, 12 added by 2024/825), each with the version that introduced it; a listed practice is
   unfair without any case-by-case assessment. Concrete checks for points 4c, 14, 20 and 23b.
+  For point 14 the promise of profit must depend on introducing consumers, and the compensation
+  must be funded principally by new members' contributions. Any amount of financial
+  consideration can qualify. An indirect financial link can suffice.
+  [4finance, C-515/12, paras. 20 to 33](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62012CJ0515),
+  [Loterie Nationale, C-667/15, paras. 19 and 27 to 34](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62015CJ0667).
 * The order of the test: Annex I, then misleading (Arts. 6 and 7) or aggressive (Arts. 8 and 9)
   practices, then the general clause of Art. 5(2). Following CHS Tour Services (C-435/11,
   operative part), a practice that meets Art. 6(1) is unfair without any separate finding that it
@@ -99,9 +104,13 @@ to amend this Directive as well; it is not adopted and is not modelled.
   Art. 7(2).
 * The original wording of Art. 7(4)(d) also listed the complaint handling policy; that point is
   represented in all versions by the same item.
-* Annex I, point 14: "primarily" is read as compensation from recruitment strictly exceeding
-  compensation from sales or consumption; point 20: any amount payable beyond the unavoidable costs
-  of responding and of delivery defeats a "free" description.
+* Annex I, point 14: for a complete breakdown of the promised compensation, the model uses
+  a strict majority of its funding as a numerical reading of “primarily”. Count each source
+  once, including sponsor funds. The judgments set no numerical threshold. For schemes such as
+  a pooled drawing with capped winnings, the caller can instead supply the court's factual
+  finding on principal funding, including an established indirect link.
+* Annex I, point 20: any amount payable beyond the unavoidable costs of responding and of
+  delivery defeats a "free" description.
 * Art. 13 amounts are in whole euros, as in `UnfairTerms` whose rule is reused: the smallest
   compliant maximum is 4 % of turnover rounded up.
 
@@ -655,9 +664,11 @@ structure ListedFacts where
   ghgImpactClaim : Bool := false
   /-- Annex I, point 4c: the claim is based on the offsetting of emissions. -/
   basedOnOffsetting : Bool := false
-  /-- Annex I, point 14: the consumer gives consideration for the opportunity of compensation. -/
+  /-- Annex I, point 14 and C-515/12: the consumer gives financial consideration for the
+      promised opportunity to obtain a commercial advantage, however small the entry payment. -/
   pyramidConsideration : Bool := false
-  /-- Annex I, point 14: compensation derived from introducing other consumers, in cents. -/
+  /-- Annex I, point 14: compensation funded directly by new members' financial contributions,
+      in cents. A bonus paid upon recruitment is attributed to its actual funding source. -/
   fromRecruitment : Nat := 0
   /-- Annex I, point 14: compensation derived from sales or consumption, in cents. -/
   fromSales : Nat := 0
@@ -670,12 +681,45 @@ structure ListedFacts where
   statesReviewsGenuine : Bool := false
   /-- Annex I, point 23b: the trader took reasonable and proportionate steps to check that. -/
   reasonableReviewChecks : Bool := false
+  /-- Annex I, point 14: realising the promised return depends on further consumers joining. -/
+  profitDependsOnRecruitment : Bool := false
+  /-- Annex I, point 14 and C-667/15: amount indirectly funded by new members, in cents. -/
+  indirectlyFromNewMembers : Nat := 0
+  /-- Annex I, point 14 and C-515/12: compensation funded from other sources, such as a
+      trader's advertising budget, excluding amounts already attributed to members or sales. -/
+  fromOtherSources : Nat := 0
+  /-- Annex I, point 14: the court's finding as to whether new members principally fund the
+      promised return, directly or indirectly. Supply this in place of a monetary breakdown
+      when the primary source has been established from the scheme's economic structure. -/
+  primaryNewMemberFundingFinding : Option Bool := none
   deriving DecidableEq, Repr
+
+/-- Annex I, point 14: assess financial consideration, a recruitment-dependent opportunity
+    to gain, and the funding of the promised compensation (C-515/12 and C-667/15). -/
+def ListedFacts.pyramidScheme (f : ListedFacts) : Bool :=
+  let primarilyFromNewMembers := f.primaryNewMemberFundingFinding.getD <|
+    decide (f.fromSales + f.fromOtherSources < f.fromRecruitment + f.indirectlyFromNewMembers)
+  f.pyramidConsideration && f.profitDependsOnRecruitment && primarilyFromNewMembers
+
+/-- Annex I, point 14 and C-667/15: the result is the same when new members contribute the
+    same amount indirectly instead of directly. -/
+theorem pyramid_indirect_funding_counts (f : ListedFacts) (cents : Nat) :
+    ({ f with fromRecruitment := 0, indirectlyFromNewMembers := cents } : ListedFacts).pyramidScheme =
+      ({ f with fromRecruitment := cents, indirectlyFromNewMembers := 0 } : ListedFacts).pyramidScheme := by
+  simp [ListedFacts.pyramidScheme]
+
+/-- Annex I, point 14 and C-515/12: where the amounts are itemised, a recruitment bonus
+    financed principally or equally by other sources fails the funding test. -/
+theorem pyramid_requires_primary_funding (f : ListedFacts)
+    (itemised : f.primaryNewMemberFundingFinding = none)
+    (minority : f.fromRecruitment + f.indirectlyFromNewMembers ≤ f.fromSales + f.fromOtherSources) :
+    f.pyramidScheme = false := by
+  simp [ListedFacts.pyramidScheme, itemised, Nat.not_lt_of_ge minority]
 
 /-- Annex I, points 4c, 14, 20 and 23b: the points matched by the facts. -/
 def listedFromFacts (f : ListedFacts) : List BlacklistItem :=
   (if f.ghgImpactClaim && f.basedOnOffsetting then [.p4c] else [])
-  ++ (if f.pyramidConsideration && decide (f.fromSales < f.fromRecruitment) then [.p14] else [])
+  ++ (if f.pyramidScheme then [.p14] else [])
   ++ (if f.describedAsFree && decide (0 < f.payableBeyondUnavoidable) then [.p20] else [])
   ++ (if f.statesReviewsGenuine && !f.reasonableReviewChecks then [.p23b] else [])
 
