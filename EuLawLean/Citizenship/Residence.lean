@@ -3,8 +3,9 @@ import EuLawLean.Time.Reg1182_71
 /-!
 # Directive 2004/38/EC: right of residence, Arts. 6 to 14
 
-Source: consolidated version 02004L0038-20110616 (see `FamilyMembers.lean` for the legal
-status; these provisions are unchanged since 2004).
+Source: consolidated version 02004L0038-20110616,
+https://eur-lex.europa.eu/eli/dir/2004/38/2011-06-16/eng (see `FamilyMembers.lean` for the
+legal status; these provisions are unchanged since 2004).
 
 * Art. 6: a right of residence for up to three months, without conditions other than a valid
   identity card or passport (a valid passport for third-country family members).
@@ -34,9 +35,9 @@ status; these provisions are unchanged since 2004).
   initiated, the marriage or partnership had lasted at least three years, including one year in
   the host Member State. (b) to (d): custody, difficult circumstances (domestic violence),
   access rights to a minor child in the host State.
-* Art. 14(4)(b): a citizen who entered to seek employment may not be expelled as long as he can
-  provide evidence that he is continuing to seek employment and has a genuine chance of being
-  engaged.
+* Art. 14(4)(b) and Art. 45 TFEU: a citizen who entered to seek work has a reasonable period
+  starting at registration as a jobseeker. During it the host State may seek evidence of the
+  job search; only after expiry may it also demand evidence of a genuine chance of employment.
 
 ## Case law
 
@@ -53,8 +54,10 @@ status; these provisions are unchanged since 2004).
   `EqualTreatment.lean`).
 * Antonissen, C-292/89 (26 February 1991): a job-seeker can be required to leave after a
   reasonable period (six months there) unless he provides evidence of continuing to seek work
-  with genuine chances. The six months are not in the Directive and are not modelled; the facts
-  are an input.
+  with genuine chances. G.M.A., C-710/19 (17 December 2020), paras. 34 to 38, 42 and 46, and
+  the operative part: registration starts the period, which may overlap the Art. 6 period.
+  Six months from registration appears in principle sufficient; the Court did not set a
+  uniform minimum. Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62019CJ0710.
 * NA, C-115/15 (30 June 2016): for Art. 13(2)(a) the marriage must have lasted until the
   initiation of the divorce proceedings, and the Union citizen must still reside in the host
   State until then (an input here).
@@ -96,7 +99,8 @@ structure Situation where
   resourcesDeclaration : Bool := false
   /-- Art. 7(1)(d), 7(2): family member of a citizen meeting (a), (b) or (c). -/
   familyOfQualifyingCitizen : Bool := false
-  /-- Art. 14(4)(b): seeking employment with a genuine chance of being engaged. -/
+  /-- Art. 14(4)(b): assessed facts of continuing to seek employment with a genuine chance
+      of being engaged. Used when no dated registration history is supplied. -/
   jobseekerWithChance : Bool := false
   /-- Art. 14(1): has become an unreasonable burden on the social assistance system. -/
   unreasonableBurden : Bool := false
@@ -132,15 +136,37 @@ def art7Basis (s : Situation) : Option Basis :=
 /-- Art. 6: the first three months end on this date (excluded). -/
 def initialEnd (arrival : Date) : Date := arrival.addMonths 3
 
+/-- Art. 14(4)(b), Art. 45 TFEU and C-710/19 G.M.A.: a Union citizen who entered the host
+    State to seek employment and registered there as a jobseeker. `reasonableThrough` is the
+    last day of the reasonable period reckoned from this registration, determined
+    in the host State's circumstances. Both dates concern the same stay and the end is on or
+    after registration. The two findings concern the assessment date, including evidence
+    if requested. No particular document or uniform duration is prescribed here. -/
+structure RegisteredJobSearch where
+  registeredOn : Date
+  reasonableThrough : Date
+  continuingSearch : Bool
+  genuineChance : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 14(4)(b), C-710/19 paras. 37, 46 and operative part: differentiate the evidence
+    permitted during the reasonable period from that permitted after it. Before registration
+    this dated route is not yet established. -/
+def RegisteredJobSearch.protectedOn (r : RegisteredJobSearch) (d : Date) : Bool :=
+  decide (r.registeredOn ≤ d) && r.continuingSearch &&
+    (decide (d ≤ r.reasonableThrough) || r.genuineChance)
+
 /-- Arts. 6, 7 and 14: the basis of residence on date `d` for a citizen who arrived on
     `arrival`. Art. 7 is checked first; in the first three months, Art. 6 applies unless the
-    person has become an unreasonable burden (Art. 14(1)). -/
-def basis (arrival d : Date) (s : Situation) : Basis :=
+    person has become an unreasonable burden (Art. 14(1)). For a registered jobseeker,
+    supply the dated search facts; otherwise the existing combined finding applies. This
+    classifies the residence basis; restrictions under Chapter VI are assessed separately. -/
+def basis (arrival d : Date) (s : Situation) (search : Option RegisteredJobSearch := none) : Basis :=
   match art7Basis s with
   | some b => b
   | none =>
       if d < initialEnd arrival && !s.unreasonableBurden then .initial
-      else if s.jobseekerWithChance then .jobseeker
+      else if (search.map (fun r => r.protectedOn d)).getD s.jobseekerWithChance then .jobseeker
       else .none
 
 /-! ## Art. 7(3): retention of worker status -/
@@ -271,12 +297,33 @@ theorem basis_initial_ne_none (arrival d : Date) (s : Situation) (hd : d < initi
   · simp [hd, hb]
 
 /-- Dano, C-333/13: after three months, a citizen who is neither active, nor self-sufficient,
-    nor a student, nor a family member, nor a job-seeker, has no right of residence under the
-    Directive. -/
+    nor a student, nor a family member, has no modelled residence basis when neither a combined
+    jobseeker finding nor a dated job search is supplied. -/
 theorem basis_none (arrival d : Date) (s : Situation) (h7 : art7Basis s = none)
     (hd : ¬ d < initialEnd arrival) (hj : s.jobseekerWithChance = false) :
     basis arrival d s = .none := by
   simp [basis, h7, hd, hj]
+
+/-- Art. 14(4)(b), C-710/19: during the reasonable period the registered citizen's search
+    suffices, whatever the separate finding on prospects of engagement. -/
+theorem protection_during_reasonable_period (r : RegisteredJobSearch) (d : Date)
+    (registered : r.registeredOn ≤ d) (within : d ≤ r.reasonableThrough) :
+    r.protectedOn d = r.continuingSearch := by
+  simp [RegisteredJobSearch.protectedOn, registered, within]
+
+/-- Art. 14(4)(b), C-710/19: after that period a registered jobseeker may be required to
+    establish both the continuing search and genuine chances of engagement. -/
+theorem protection_after_reasonable_period (r : RegisteredJobSearch) (d : Date)
+    (registered : r.registeredOn ≤ d) (expired : ¬ d ≤ r.reasonableThrough) :
+    r.protectedOn d = (r.continuingSearch && r.genuineChance) := by
+  simp [RegisteredJobSearch.protectedOn, registered, expired]
+
+/-- Arts. 6, 7 and 14(4)(b): once the initial residence period ends, a qualifying dated
+    search supplies the residence basis for a citizen with no Art. 7 basis. -/
+theorem basis_of_registered_search (arrival d : Date) (s : Situation) (r : RegisteredJobSearch)
+    (h7 : art7Basis s = none) (afterInitial : ¬ d < initialEnd arrival) (qualified : r.protectedOn d = true) :
+    basis arrival d s (some r) = .jobseeker := by
+  simp [basis, h7, afterInitial, qualified]
 
 /-- Art. 7(3): employed for more than one year and registered, the status is retained without
     a time limit. -/
