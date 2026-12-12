@@ -209,6 +209,13 @@
       "effective": "1999-10-12",
       "reason": "spent: lists under Art. 8 of Reg 1064/1999 (FRY flight ban); Reg 1064/1999 was repealed by Art. 8 of Reg 2151/1999, which has its own annexes, itself repealed by Art. 1 of Reg 2227/2000; CELLAR still flags it in force",
       "source": "http://publications.europa.eu/resource/celex/31999R2151"
+    },
+    {
+      "celex": "32013R1311",
+      "inForce": false,
+      "effective": "2021-01-01",
+      "reason": "spent: lays down the MFF for the years 2014-2020 only (Art. 1 and Annex); the extension of Art. 25 second paragraph was not triggered because Council Regulation 2020/2093 laying down the MFF 2021-2027 was adopted on 17 December 2020, before 31 December 2020, and applies from 1 January 2021; the run-off windows of Arts. 8, 9(2), 10(1) and 11(2) (n+1 to n+3) ended with 2023; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R1311-20200417"
     }
   ]
 }

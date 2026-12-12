@@ -2,7 +2,7 @@
 # Regulation (EU) No 1215/2012 (Brussels Ia): international jurisdiction
 
 Source: consolidated version 02012R1215-20150226, retrieved from CELLAR on 10 December 2026
-(<http://publications.europa.eu/resource/celex/02012R1215-20150226>), the latest consolidated
+(<https://eur-lex.europa.eu/eli/reg/2012/1215/2015-02-26/eng>), the latest consolidated
 version. The Regulation applies from 10 January 2015 (Art. 81). It has been amended only by
 Regulation (EU) No 542/2014 (Arts. 71a to 71d: the Unified Patent Court and the Benelux Court of
 Justice are "courts of a Member State") and Commission Delegated Regulation (EU) 2015/281
@@ -57,7 +57,12 @@ court ("the courts for the place"); that venue rule is not modelled.
 * Art. 17(1)(c): C-585/08 and C-144/09 Pammer and Hotel Alpenhof (list of indicia of
   "directing" activities; mere accessibility of a website is not enough); C-190/11 Muhlleitner
   (no need for a distance contract); C-218/12 Emrek (no causal link needed between the website
-  and the conclusion of the contract).
+  and the conclusion of the contract). C-297/14 Hobohm, paras. 33 to 40: a later contract may
+  qualify through a close link to a previous contract within the directed activity.
+* Art. 17(1): for mixed-purpose contracts, the professional element must be negligible to
+  qualify for consumer jurisdiction ([Milivojević, C-630/17](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62017CJ0630)).
+  The court may also consider a legitimate impression arising from the person's conduct
+  ([Wurth Automotive, C-177/22](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0177)).
 * Art. 13(2) with Art. 11(1)(b): C-463/06 FBTO v Odenbreit (the injured party may sue the
   insurer directly at its own domicile).
 * Arts. 15, 19, 23: C-154/11 Mahamdia (an agreement cannot take away the weaker party's fora;
@@ -75,8 +80,10 @@ court ("the courts for the place"); that venue rule is not modelled.
 * Places (delivery, provision of services, event, damage, centre of interests, workplace) and
   qualifications (contract or tort, directed activities, large risks, formal and substantive
   validity of an agreement, Art. 24 object) are inputs.
-* Pammer: "directing" is presumed when at least one listed indicium is present. The Court asks
-  for an overall assessment; the indicia are evidence, not a test.
+* Pammer: assess the professional's intention before the contract was concluded. Circumstantial
+  evidence such as a neutral domain needs an overall assessment by the national court. Where
+  this remains open, the computed fora include only grounds established on the supplied facts.
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62008CJ0585>.
 * An agreement departing from Sections 3 to 5 that is not permitted may still be relied on by
   the weaker party as an additional forum (Mahamdia), whether worded as exclusive or not.
 * Art. 26 is applied to defendants domiciled in a Member State only (Art. 6(1) does not list
@@ -149,6 +156,12 @@ inductive Person where
       administration, (c) principal place of business. -/
   | legal (statutorySeat centralAdministration principalPlace : Country)
   deriving DecidableEq, Repr
+
+/-- Art. 17(1), C-630/17 Milivojević, para. 88: only a natural person can contract as
+    a consumer under Section 4. -/
+def Person.isNatural : Person → Bool
+  | .natural _ => true
+  | .legal .. => false
 
 /-- All the States where the party is domiciled. -/
 def Person.domiciles : Person → List Country
@@ -228,21 +241,52 @@ structure Indicia where
   itineraryFromAbroad : Bool := false
   /-- Mention of an international clientele from other Member States. -/
   internationalClientele : Bool := false
-  /-- A language or currency other than those generally used in the trader's State. -/
+  /-- Reservation and confirmation in a different language, or use of a currency other than
+      that generally used in the trader's State (Pammer, paras. 84 and 93). -/
   foreignLanguageOrCurrency : Bool := false
-  /-- Expenditure on an internet referencing service for consumers in other Member States. -/
+  /-- Pammer, para. 81: paid search placement specifically intended to reach consumers in
+      other Member States including the State of this consumer's domicile. -/
   searchEngineTargeting : Bool := false
   /-- Mere accessibility of the website in the consumer's State (para. 94: not sufficient). -/
   accessible : Bool := false
+  /-- Pammer, para. 81: before conclusion the trader expressly offered the relevant services
+      or goods in the consumer's Member State, naming that State. -/
+  expresslyOffersInConsumerState : Bool := false
+  /-- Art. 17(1)(c), Pammer, paras. 83 to 85 and 92 to 93: the national court's overall
+      finding on targeting this State before conclusion, including evidence outside the list. -/
+  courtFinding : Option Bool := none
   deriving DecidableEq, Repr
 
-/-- Assumption: directing is presumed when at least one indicium (other than accessibility) is
-    present. -/
-def Indicia.directs (i : Indicia) : Bool :=
-  i.internationalNature || i.foreignDialCode || i.otherTopLevelDomain || i.itineraryFromAbroad ||
-    i.internationalClientele || i.foreignLanguageOrCurrency || i.searchEngineTargeting
+/-- Art. 17(1)(c), Pammer, paras. 76 to 85 and 92 to 94: clear expressions of intention
+    establish targeting. An international phone code or a neutral domain can support a
+    finding, yet neither automatically establishes it. `none` leaves that assessment open.
+    Mere access to the site, with no other evidence, does not establish targeting. -/
+def Indicia.directedActivity? (i : Indicia) : Option Bool :=
+  match i.courtFinding with
+  | some finding => some finding
+  | none =>
+      if i.expresslyOffersInConsumerState || i.searchEngineTargeting then some true
+      else if i.internationalNature || i.foreignDialCode || i.otherTopLevelDomain ||
+          i.itineraryFromAbroad || i.internationalClientele || i.foreignLanguageOrCurrency then none
+      else some false
 
-/-- A contract concluded by a consumer for a purpose outside his trade or profession. -/
+/-- Art. 17(1)(c): targeting of the consumer's State is established on the supplied facts. -/
+def Indicia.directs (i : Indicia) : Bool := i.directedActivity? == some true
+
+/-- Art. 17(1)(c): the relationship of the disputed contract to the relevant activity. -/
+inductive ActivityLink where
+  | unrelated
+  | withinActivity
+  /-- C-297/14 Hobohm, paras. 33 to 40 (on the predecessor, Art. 15(1)(c) of Regulation
+      44/2001). The national court finds a close link to an earlier contract: relevant indicia
+      include the same parties in law or fact, the same specific subject and economic objective,
+      and a second contract complementing the first to achieve that objective. The targeting
+      evidence concerns the earlier activity.
+      <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0297>. -/
+  | closelyLinkedToEarlierContract
+  deriving DecidableEq, Repr
+
+/-- Art. 17: facts about a natural person invoking jurisdiction for a consumer contract. -/
 structure ConsumerContract where
   /-- Art. 17(1)(a): sale of goods on instalment credit terms. -/
   instalmentSale : Bool := false
@@ -256,13 +300,29 @@ structure ConsumerContract where
   transport : Bool := false
   /-- Art. 17(3): for an inclusive price, a combination of travel and accommodation. -/
   packageTravel : Bool := false
+  /-- Art. 17(1)(c): no link to the activity is presumed from the trader's presence or advertising. -/
+  activityLink : ActivityLink := .unrelated
+  /-- Art. 17(1), C-630/17 Milivojević, paras. 89 to 94: the court finds a professional
+      purpose beyond a negligible part of the transaction, even if private use predominates.
+      Consider current and intended future use at conclusion (C-177/22 Wurth Automotive). -/
+  nonnegligibleProfessionalUse : Bool := false
+  /-- Art. 17(1), C-464/01 Gruber, paras. 51 to 54 and C-177/22 Wurth Automotive:
+      the person's conduct gave the counterparty, acting in good faith, the legitimate
+      impression that this was a business transaction. A delivery address or job title is
+      evidence whose significance the court evaluates in context. -/
+  createdLegitimateBusinessImpression : Bool := false
   deriving DecidableEq, Repr
 
-/-- Art. 17(1) and (3): Section 4 applies. No causal link (Emrek) and no distance contract
-    (Muhlleitner) is required. -/
+/-- Art. 17(1) and (3): Section 4 applies. The connection to the activity in point (c)
+    does not require the trader's website to have caused the sale (Emrek, C-218/12), or the
+    contract to have been concluded at a distance (Muhlleitner, C-190/11). -/
 def ConsumerContract.qualifies (k : ConsumerContract) : Bool :=
-  (!k.transport || k.packageTravel) &&
-    (k.instalmentSale || k.creditForGoods || k.pursuesInConsumerState || k.indicia.directs)
+  let withinRelevantActivity := match k.activityLink with
+    | .unrelated => false
+    | .withinActivity => k.pursuesInConsumerState || k.indicia.directs
+    | .closelyLinkedToEarlierContract => k.indicia.directs
+  !k.nonnegligibleProfessionalUse && !k.createdLegitimateBusinessImpression &&
+    (!k.transport || k.packageTravel) && (k.instalmentSale || k.creditForGoods || withinRelevantActivity)
 
 /-! ## Regimes -/
 
@@ -370,7 +430,8 @@ variable (d : Dispute)
     general rules. -/
 def effRegime : Regime :=
   match d.regime with
-  | .consumer w k => if k.qualifies then .consumer w k else .general
+  | .consumer w k =>
+      if k.qualifies && (if w then d.claimant else d.defendant).isNatural then .consumer w k else .general
   | r => r
 
 /-- Whether the weaker party (Sections 3 to 5) is the claimant; `none` under the general

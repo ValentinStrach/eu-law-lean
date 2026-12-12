@@ -11,6 +11,9 @@ Art. 9(1a) and the 30-day option in Arts. 9(2) and 10(2), new wording of Art. 16
 Directive (EU) 2023/2673 adds the withdrawal function (Art. 11a), which does not change the
 period.
 
+* Art. 3(4) and recital 28: Member States may exclude small off-premises contracts. Add the
+  payments for related contracts the consumer concludes at the same time. The threshold does
+  not apply to distance contracts. See the [Commission guidance, section 1.8](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021XC1229%2804%29).
 * Art. 9(1): 14 days to withdraw, save where Art. 16 applies.
 * Art. 9(1a): Member States may extend the period to 30 days for contracts concluded during
   unsolicited visits to the consumer's home or commercial excursions (`thirtyDays`).
@@ -21,7 +24,8 @@ period.
   expires 14 (or 30) days after the day on which the consumer receives it.
 * Art. 11(2) and Art. 11a(5): the right is exercised in time if the communication is sent before
   the period has expired.
-* Art. 16: exceptions.
+* Art. 16: exceptions, including separate assessment of the requested work, necessary
+  replacement parts and additional supplies during an urgent repair visit under point (h).
 
 Time limits are computed with Regulation (EEC, Euratom) No 1182/71, as recital 41 requires: the
 day of the event does not count, and a period ending on a Saturday, Sunday or public holiday ends
@@ -29,6 +33,9 @@ at the end of the next working day. Public holidays are those of the Member Stat
 are a parameter.
 
 Assumptions:
+* Art. 28(2) applies the Directive to contracts concluded after 13 June 2014. The caller
+  selects a contract governed by the modelled version and supplies any national Art. 3(4)
+  rule applicable at conclusion. The model assesses withdrawal under the Directive.
 * The "end of the initial withdrawal period" in Art. 10(1) is the end computed under
   Regulation 1182/71, after its Art. 3(4) extension, and the 12 months run from that day.
 * The 12-month window of Art. 10(2) is itself a period under Regulation 1182/71.
@@ -42,10 +49,10 @@ Assumptions:
 Not modelled: the conditions for being a distance or off-premises contract (Art. 2(7), (8)) and
 the scope exclusions of Art. 3(3); Art. 9(3) (performance during the period); the effects of
 withdrawal (Arts. 12 to 15); the financial services rules of Arts. 16a to 16e; the derogations
-that Member States may make from Art. 16(a), (b), (c) and (e) for unsolicited visits, and the
-partial withdrawal for additional services or goods under Art. 16(h). Withdrawing before the
-period starts (for example before delivery) is allowed in practice but not represented: the
-deadline is all that is computed.
+that Member States may make from Art. 16(a), (b), (c) and (e) for unsolicited visits or
+excursions, and the option in Art. 16, final paragraph, for paid repair services. Withdrawing
+before the period starts (for example before delivery) is allowed in practice but not
+represented: the deadline is all that is computed.
 -/
 
 namespace EuLaw.Consumer.Dir2011_83
@@ -95,6 +102,17 @@ inductive WithdrawalInfo where
   | notProvided
   deriving Repr
 
+/-- Art. 16(h): the service or good being assessed when the consumer specifically requested
+    a visit for urgent repairs or maintenance. Assess each supply separately, using the
+    applicable contract dates and exceptions for that supply.
+    See [Art. 16](https://eur-lex.europa.eu/eli/dir/2011/83/2026-09-27/eng#art_16). -/
+inductive RepairVisitSupply where
+  | requestedWork
+  | necessaryReplacementPart
+  | additionalService
+  | otherGood
+  deriving Repr
+
 /-- Art. 16: the exceptions, with the conditions that the facts must meet. -/
 inductive Exception where
   /-- (a) service fully performed; if the consumer must pay, performance began with prior
@@ -112,8 +130,9 @@ inductive Exception where
   | f_inseparablyMixed
   /-- (g) alcoholic beverages priced at conclusion, delivered after 30 days, market value. -/
   | g_alcoholicBeverages
-  /-- (h) urgent repairs or maintenance at the consumer's specific request. -/
-  | h_urgentRepairs
+  /-- Art. 16(h): the consumer specifically requested the urgent repair or maintenance visit.
+      A necessary replacement part is one actually used to carry out that work. -/
+  | h_urgentRepairs (supply : RepairVisitSupply := .requestedWork)
   /-- (i) sealed audio, video or software, unsealed after delivery. -/
   | i_sealedMediaUnsealed
   /-- (j) newspaper, periodical or magazine, unless a subscription. -/
@@ -132,9 +151,45 @@ inductive Exception where
 /-- Whether the conditions of the exception are met. -/
 def Exception.applies : Exception → Bool
   | .a_serviceFullyPerformed pays consent ack => !pays || (consent && ack)
+  | .h_urgentRepairs supply =>
+    match supply with
+    | .requestedWork | .necessaryReplacementPart => true
+    | .additionalService | .otherGood => false
   | .j_newspaper subscription => !subscription
   | .m_digitalContentStarted pays consent ack conf => !pays || (consent && ack && conf)
   | _ => true
+
+/-- Art. 3(4): use the smallest monetary unit of the applicable threshold for all amounts.
+    For a non-euro currency, supply the legally applicable equivalent of EUR 50 in that
+    unit. The model does not select a national currency conversion or exchange rate. -/
+inductive PaymentUnit where
+  | euroCents
+  | nationalCurrency (fiftyEuroEquivalent : Nat)
+  deriving Repr
+
+/-- Art. 3(4): maximum value the Member State may choose in the given unit. -/
+def PaymentUnit.maximumThreshold : PaymentUnit → Nat
+  | .euroCents => 5000
+  | .nationalCurrency equivalent => equivalent
+
+/-- Art. 3(4) and recital 28: an adopted national low-value rule and the transaction
+    assessed under it. A distance contract has `offPremises = false`. List only the other
+    payments owed by this consumer under contracts with related subjects concluded at the
+    same time. The payment for the contract being assessed is recorded separately. -/
+structure LowValueAssessment where
+  offPremises : Bool
+  unit : PaymentUnit := .euroCents
+  threshold : Nat
+  withinMaximum : threshold ≤ unit.maximumThreshold
+  /-- Total the consumer commits to pay under this contract, including all instalments
+      over an agreed subscription term. -/
+  payment : Nat
+  otherSimultaneousRelatedPayments : List Nat := []
+  deriving Repr
+
+/-- Art. 3(4): the inclusive national threshold applies to the combined payment. -/
+def LowValueAssessment.excludes (a : LowValueAssessment) : Bool :=
+  a.offPremises && decide (a.payment + a.otherSimultaneousRelatedPayments.sum ≤ a.threshold)
 
 /-- A distance or off-premises contract. -/
 structure Contract where
@@ -145,6 +200,8 @@ structure Contract where
   /-- Art. 9(1a): the Member State extends the period to 30 days for this contract (unsolicited
       visit to the consumer's home or commercial excursion). -/
   thirtyDays : Bool := false
+  /-- Art. 3(4): `none` where the applicable law has not adopted the optional exclusion. -/
+  lowValue : Option LowValueAssessment := none
   deriving Repr
 
 /-! ## Deadline -/
@@ -180,10 +237,11 @@ def withdrawalDeadline (hol : List Date) (c : Contract) : Nat :=
 def withdrawalDeadlineDate (hol : List Date) (c : Contract) : Date :=
   Date.ofDays (withdrawalDeadline hol c)
 
-/-- Art. 16: some exception removes the right of withdrawal. -/
-def excluded (c : Contract) : Bool := c.exceptions.any Exception.applies
+/-- Arts. 3(4) and 16: a scope exclusion or a withdrawal exception precludes this right. -/
+def excluded (c : Contract) : Bool :=
+  c.exceptions.any Exception.applies || c.lowValue.any LowValueAssessment.excludes
 
-/-- Arts. 9, 10, 11(2) and 16: a withdrawal sent on `notifiedOn` is in time. -/
+/-- Arts. 3(4), 9, 10, 11(2) and 16: a withdrawal sent on `notifiedOn` is in time. -/
 def canWithdraw (hol : List Date) (c : Contract) (notifiedOn : Date) : Bool :=
   !excluded c && notifiedOn.toDays ≤ withdrawalDeadline hol c
 
@@ -291,10 +349,24 @@ theorem withdrawalDeadline_isWorking (hol : List Date) (c : Contract) :
     · rw [Nat.max_def]; split <;> exact periodEnd_isWorking _ _ _
     · exact periodEnd_isWorking _ _ _
 
-/-- Art. 16: where an exception applies, there is no right of withdrawal. -/
+/-- Arts. 3(4) and 16: an excluded contract has no withdrawal right under this Directive. -/
 theorem excluded_no_withdrawal (hol : List Date) (c : Contract) (h : excluded c = true)
     (d : Date) : canWithdraw hol c d = false := by
   simp [canWithdraw, h]
+
+/-- Art. 3(4): an eligible low-value off-premises sale cannot be withdrawn under this
+    Directive, regardless of the period or any other exceptions. -/
+theorem low_value_excludes_withdrawal (hol : List Date) (c : Contract) (a : LowValueAssessment)
+    (d : Date) (h : a.excludes = true) :
+    canWithdraw hol { c with lowValue := some a } d = false := by
+  simp [canWithdraw, excluded, Option.any, h]
+
+/-- Art. 3(4): adopting a national threshold never changes withdrawal for a distance sale. -/
+theorem distance_unaffected_by_threshold (hol : List Date) (c : Contract) (a : LowValueAssessment)
+    (d : Date) (h : a.offPremises = false) :
+    canWithdraw hol { c with lowValue := some a } d = canWithdraw hol { c with lowValue := none } d := by
+  simp [canWithdraw, excluded, LowValueAssessment.excludes, Option.any, h]
+  rfl
 
 /-- Art. 16(a): a paid service performed without the consumer's prior express consent stays
     open to withdrawal. -/
@@ -303,6 +375,22 @@ theorem service_without_consent (ack : Bool) :
 
 /-- Art. 16(j): subscriptions to newspapers remain open to withdrawal. -/
 theorem newspaper_subscription : (Exception.j_newspaper true).applies = false := rfl
+
+/-- Art. 16(h): a notice within the normal time limit still cannot withdraw the specifically
+    requested work or a replacement part necessarily used in it. -/
+theorem requested_repair_excluded (hol : List Date) (c : Contract) (notifiedOn : Date)
+    (s : RepairVisitSupply) (hs : s = .requestedWork ∨ s = .necessaryReplacementPart) :
+    canWithdraw hol { c with exceptions := .h_urgentRepairs s :: c.exceptions } notifiedOn =
+      false := by
+  rcases hs with rfl | rfl <;> rfl
+
+/-- Art. 16(h): adding the urgent-visit ground for an additional service or good leaves the
+    withdrawal decision for that supply to its own deadline and any other applicable grounds. -/
+theorem additional_supply_keeps_withdrawal (hol : List Date) (c : Contract) (notifiedOn : Date)
+    (s : RepairVisitSupply) (hs : s = .additionalService ∨ s = .otherGood) :
+    canWithdraw hol { c with exceptions := .h_urgentRepairs s :: c.exceptions } notifiedOn =
+      canWithdraw hol c notifiedOn := by
+  rcases hs with rfl | rfl <;> rfl
 
 /-- Sending the withdrawal earlier never makes it late. -/
 theorem canWithdraw_earlier (hol : List Date) (c : Contract) {d₁ d₂ : Date} (h : d₁ ≤ d₂)
@@ -390,6 +478,48 @@ def coatTooLate : Contract := { coat with info := .providedLate ⟨2026, 12, 22�
 -- Art. 16(c): a made-to-measure suit cannot be returned.
 #guard !canWithdraw christmas2025 { coat with exceptions := [.c_personalisedGoods] }
   ⟨2025, 12, 20⟩
+
+-- Art. 3(4): in Austria a plumber, booked the previous day, makes a separate EUR 20 sale
+-- at the consumer's home. The Austrian FAGG, § 1(2)(1), excludes up to EUR 50 inclusive.
+-- The figures refer to the additional sale. The earlier repair contract is not simultaneous.
+-- <https://ris.bka.gv.at/eli/bgbl/i/2014/33/P1/NOR40279239>
+private def smallAlarm : Contract := {
+  subject := .singleGood ⟨2026, 12, 4⟩
+  exceptions := [.h_urgentRepairs .otherGood]
+}
+private def austrianSale : LowValueAssessment := {
+  offPremises := true, threshold := 5000, withinMaximum := by decide, payment := 2000
+}
+private def alarmWithdrawal (rule : Option LowValueAssessment) : Bool :=
+  canWithdraw [] { smallAlarm with lowValue := rule } ⟨2026, 12, 7⟩
+
+#guard alarmWithdrawal none
+#guard !alarmWithdrawal (some austrianSale)
+#guard !alarmWithdrawal (some { austrianSale with payment := 5000 })
+#guard alarmWithdrawal (some { austrianSale with payment := 5001 })
+#guard alarmWithdrawal (some { austrianSale with offPremises := false })
+-- Another related contract worth EUR 40 is made simultaneously. The total is EUR 60.
+#guard alarmWithdrawal (some { austrianSale with otherSimultaneousRelatedPayments := [4000] })
+-- A Member State can choose a lower threshold. Figures below use the same local minor unit.
+#guard alarmWithdrawal (some {
+  offPremises := true
+  unit := .nationalCurrency 25000
+  threshold := 10000
+  withinMaximum := by decide
+  payment := 10001 })
+
+/-- Art. 16(h): on 7 December a plumber makes a requested emergency repair and fits a
+    necessary valve. The consumer also buys a standard leak alarm delivered that day and
+    books an additional inspection. All contracts are concluded on the day of the visit. -/
+private def plumbingVisit (subject : Subject) (supply : RepairVisitSupply) : Contract :=
+  { subject, exceptions := [.h_urgentRepairs supply] }
+
+#guard !canWithdraw [] (plumbingVisit (.service ⟨2026, 12, 7⟩) .requestedWork) ⟨2026, 12, 10⟩
+#guard !canWithdraw [] (plumbingVisit (.singleGood ⟨2026, 12, 7⟩) .necessaryReplacementPart)
+  ⟨2026, 12, 10⟩
+#guard canWithdraw [] (plumbingVisit (.singleGood ⟨2026, 12, 7⟩) .otherGood) ⟨2026, 12, 10⟩
+#guard canWithdraw [] (plumbingVisit (.service ⟨2026, 12, 7⟩) .additionalService) ⟨2026, 12, 21⟩
+#guard !canWithdraw [] (plumbingVisit (.service ⟨2026, 12, 7⟩) .additionalService) ⟨2026, 12, 22⟩
 
 /-- Art. 16(m): a paid download started with consent and acknowledgement but without the
     trader's confirmation remains open to withdrawal. -/

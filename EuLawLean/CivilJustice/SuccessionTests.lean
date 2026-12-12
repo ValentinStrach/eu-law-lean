@@ -112,6 +112,26 @@ def swissProc : Proceedings := { seisedOn := ⟨2025, 9, 1⟩ }
 #guard ground { swissResident with nationalities := [US] } swissProc IT == some .assetsOnly
 #guard ground swissResident swissProc CH == none
 
+-- A French national left Italy for Switzerland two years before death, with assets in both
+-- France and Italy. France takes the whole succession under Art. 10(1)(a), so Italy has
+-- jurisdiction under neither Art. 10(1)(b) nor the local-assets rule of Art. 10(2).
+private def previouslyInItaly : Deceased :=
+  { swissResident with previousResidence := some (IT, ⟨2023, 5, 1⟩) }
+
+#guard ground previouslyInItaly swissProc FR == some .subsidiary
+#guard ground previouslyInItaly swissProc IT == none
+-- With both nationalities each forum satisfies Art. 10(1)(a) on its own terms.
+private def dualNational := { previouslyInItaly with nationalities := [FR, IT] }
+#guard ground dualNational swissProc IT == some .subsidiary
+#guard ground dualNational swissProc FR == some .subsidiary
+-- A nationality without local assets, or one from a non-participating State even with assets,
+-- leaves Italy's Art. 10(1)(b) jurisdiction intact.
+#guard ground { previouslyInItaly with assets := [IT] } swissProc IT == some .subsidiary
+#guard ground { previouslyInItaly with nationalities := [DK, IE], assets := [DK, IE, IT] }
+  swissProc IT == some .subsidiary
+-- Italy's whole-estate jurisdiction under (1)(b) also excludes a French assets-only forum.
+#guard ground { previouslyInItaly with nationalities := [US] } swissProc FR == none
+
 -- Art. 10(1)(b): previous residence in Austria, five years
 def formerAustrian : Deceased :=
   { death := ⟨2024, 6, 1⟩, residence := US, nationalities := [US], assets := [AT],
@@ -126,6 +146,31 @@ def necProc : Proceedings :=
   { seisedOn := ⟨2025, 1, 1⟩, thirdStateImpossible := true, sufficientConnection := [EL] }
 #guard ground noAssets necProc EL == some .necessitatis
 #guard ground noAssets { necProc with thirdStateImpossible := false } EL == none
+
+-- Arts. 7 and 11: a French national living abroad chooses French law in a will. All assets
+-- are in the third State, where proceedings are impossible. The French court has a sufficient
+-- connection (a finding). A law choice alone leaves the exceptional forum available.
+private def frenchLawAbroad : Deceased :=
+  { noAssets with
+    nationalities := [FR]
+    assets := [TR]
+    choice := some { law := FR, madeOn := ⟨2020, 1, 1⟩, nationalitiesAtChoice := [FR] } }
+private def emergency : Proceedings := { necProc with sufficientConnection := [FR, EL] }
+#guard chosenMS frenchLawAbroad == some FR
+#guard ground frenchLawAbroad emergency FR == some .necessitatis
+#guard ground frenchLawAbroad { emergency with agreement := some FR, agreementForm := false }
+  FR == some .necessitatis
+#guard ground frenchLawAbroad { emergency with thirdStateImpossible := false } FR == none
+#guard ground frenchLawAbroad emergency DE == none
+
+-- Express acceptance or a valid court agreement places jurisdiction in France and excludes
+-- necessity elsewhere. An estate asset in France independently supplies an Art. 10 forum.
+#guard ground frenchLawAbroad { emergency with accepted := true } FR == some .chosenLaw
+#guard ground frenchLawAbroad { emergency with accepted := true } EL == none
+#guard ground frenchLawAbroad { emergency with agreement := some FR } FR == some .agreement
+#guard ground frenchLawAbroad { emergency with agreement := some FR } EL == none
+#guard ground { frenchLawAbroad with assets := [TR, FR] } emergency FR == some .subsidiary
+#guard ground { frenchLawAbroad with assets := [TR, FR] } emergency EL == none
 
 -- Ireland and Denmark courts never have jurisdiction under the Regulation
 #guard ground { ee with residence := IE } eeProc IE == none
