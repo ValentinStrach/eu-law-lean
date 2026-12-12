@@ -1595,3 +1595,5 @@ import EuLawLean.Consumer.Timeshare
 import EuLawLean.Consumer.TimeshareTests
 import EuLawLean.Transport.RegistrationSigns
 import EuLawLean.Transport.RegistrationSignsTests
+import EuLawLean.Social.MigrantChildrenEducation
+import EuLawLean.Social.MigrantChildrenEducationTests
