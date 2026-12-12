@@ -1263,6 +1263,8 @@ import EuLawLean.Transport.LCategoryVehicles
 import EuLawLean.Transport.LCategoryVehiclesTests
 import EuLawLean.Transport.MarineAccidents
 import EuLawLean.Transport.MarineAccidentsTests
+import EuLawLean.Transport.MarineEquipment
+import EuLawLean.Transport.MarineEquipmentTests
 import EuLawLean.Transport.MaritimeCabotage
 import EuLawLean.Transport.MaritimeCabotageTests
 import EuLawLean.Transport.MaritimeServices
