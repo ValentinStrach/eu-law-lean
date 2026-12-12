@@ -1645,3 +1645,5 @@ import EuLawLean.Consumer.OnlineContentPortability
 import EuLawLean.Consumer.OnlineContentPortabilityTests
 import EuLawLean.Competition.VerticalAgreements
 import EuLawLean.Competition.VerticalAgreementsTests
+import EuLawLean.Transport.ElectronicFreightInformation
+import EuLawLean.Transport.ElectronicFreightInformationTests
