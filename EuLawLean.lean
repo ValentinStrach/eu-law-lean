@@ -569,6 +569,8 @@ import EuLawLean.Trade.Asean
 import EuLawLean.Trade.AseanTests
 import EuLawLean.Trade.ImportRegime
 import EuLawLean.Trade.ImportRegimeTests
+import EuLawLean.Trade.NorwayAccession
+import EuLawLean.Trade.NorwayAccessionTests
 import EuLawLean.Trade.ImportRules
 import EuLawLean.Trade.ImportRulesTests
 import EuLawLean.Trade.LiechtensteinSupplement
