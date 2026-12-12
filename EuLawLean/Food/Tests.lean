@@ -99,10 +99,55 @@ def listeriaRecall : RecallFacts :=
   { withdraw := true, informAuthority := true, informConsumers := true,
     recallFromConsumers := true, cooperate := false }
 
-/- A supermarket that merely sells the cheese withdraws it and cooperates. -/
-#guard duties { listeriaRecall with role := .passiveDistributor } ==
+/-- Art. 19(1) and (2). The supermarket has sold the cheese in its original packaging. -/
+def retailSale : RecallFacts := { listeriaRecall with role := .passiveDistributor }
+
+#guard duties retailSale ==
+  { withdraw := true, informAuthority := true, informConsumers := true,
+    recallFromConsumers := true, cooperate := true }
+
+/- Art. 19(1). Effective alternative measures remove only the need for a recall. -/
+#guard duties { retailSale with otherMeasuresSufficient := true } ==
+  { withdraw := true, informAuthority := true, informConsumers := true,
+    recallFromConsumers := false, cooperate := true }
+
+/-- Art. 19(1) and (2). A shop sent visibly spoiled but non-injurious food to another
+    shop. No units reached consumers. Art. 19(3) is not the ground for the notification. -/
+def onwardSupply : RecallFacts :=
+  { retailSale with mayBeInjurious := false, mayHaveReachedConsumer := false }
+
+#guard duties onwardSupply ==
   { withdraw := true, informAuthority := true, informConsumers := false,
     recallFromConsumers := false, cooperate := true }
+
+/- Art. 19(2). The same shipment is still on the first shop's shelves. -/
+#guard duties { onwardSupply with leftControl := false } ==
+  { withdraw := true, informAuthority := false, informConsumers := false,
+    recallFromConsumers := false, cooperate := true }
+
+/- Art. 19(3). A health concern about stock held for sale triggers notice even before
+   the operator suspects non-compliance with the safety requirements. -/
+#guard duties { onwardSupply with
+    leftControl := false, nonCompliant := false, mayBeInjurious := true } ==
+  { withdraw := false, informAuthority := true, informConsumers := false,
+    recallFromConsumers := false, cooperate := false }
+
+/-- Art. 19(3) and (4). Both dairy and supermarket worked with the authorities. -/
+def response : AuthorityResponse :=
+  { preventiveActionReported := true, cooperationMayAddressRisk := true,
+    obstructedCooperation := false, supplied := true, riskAction := true, collaborated := true }
+
+#guard authorityFollowUpCompliant retailSale response
+#guard authorityFollowUpCompliant listeriaRecall response
+#guard !authorityFollowUpCompliant retailSale { response with preventiveActionReported := false }
+#guard !authorityFollowUpCompliant listeriaRecall { response with obstructedCooperation := true }
+#guard !authorityFollowUpCompliant listeriaRecall { response with collaborated := false }
+#guard !authorityFollowUpCompliant onwardSupply { response with collaborated := false }
+#guard authorityFollowUpCompliant onwardSupply { response with preventiveActionReported := false }
+#guard authorityFollowUpCompliant onwardSupply
+  { response with riskAction := false, collaborated := false }
+#guard authorityFollowUpCompliant { onwardSupply with leftControl := false }
+  { response with supplied := false, collaborated := false }
 
 /- Mislabelled weight only (no health risk), still in the warehouse: no duty under Art. 19. -/
 #guard duties { role := .initial, nonCompliant := false, leftControl := false,
