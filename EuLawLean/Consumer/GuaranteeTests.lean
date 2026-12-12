@@ -179,12 +179,82 @@ def cloud : Dir2019_770.Contract := { suppliedOn := ⟨2026, 9, 1⟩, supply := 
 #guard burdenOnTrader cloud ⟨2029, 8, 1⟩ false
 #guard updateMonths cloud == 36
 
+-- A consumer's cloud backup ran from 1 January through 31 December 2025. On opening
+-- the export on 10 January, the consumer discovers a corrupted file. The logs show the
+-- corruption occurred on 20 December. Art. 11(3) covers the defect; Art. 12(3) does
+-- not place the burden on the trader for a defect first apparent after the term.
+private def backup : Dir2019_770.Contract :=
+  { suppliedOn := ⟨2025, 1, 1⟩, supply := .continuous 12,
+    agreedContinuousTerm := some ⟨⟨2025, 1, 1⟩, ⟨2025, 12, 31⟩⟩ }
+private def discovery : Date := ⟨2026, 1, 10⟩
+#guard traderLiable {} backup discovery (some ⟨2025, 12, 20⟩)
+#guard !burdenOnTrader backup discovery false
+#guard !traderLiable {} backup discovery
+#guard !traderLiable {} backup discovery (some ⟨2026, 1, 1⟩)
+#guard !traderLiable {} backup discovery (some ⟨2024, 12, 31⟩)
+-- Manifestation is independently sufficient inside the term, including its last day.
+#guard traderLiable {} backup ⟨2025, 12, 31⟩
+#guard burdenOnTrader backup ⟨2025, 12, 31⟩ false
+#guard !traderLiable {} backup ⟨2026, 1, 1⟩
+#guard !burdenOnTrader backup ⟨2024, 12, 31⟩ false
+#guard !traderLiable {} backup ⟨2024, 12, 31⟩ (some ⟨2025, 1, 1⟩)
+-- Art. 24(2): only the continuing supply from 1 January 2022 is covered. The same
+-- date does not bring a single download already supplied in 2021 under the Directive.
+private def earlierBackup : Dir2019_770.Contract :=
+  { suppliedOn := ⟨2021, 12, 1⟩, supply := .continuous 2 }
+#guard !traderLiable {} earlierBackup ⟨2022, 2, 10⟩ (some ⟨2021, 12, 31⟩)
+#guard traderLiable {} earlierBackup ⟨2022, 2, 10⟩ (some ⟨2022, 1, 1⟩)
+#guard !burdenOnTrader earlierBackup ⟨2021, 12, 31⟩ false
+#guard burdenOnTrader earlierBackup ⟨2022, 1, 1⟩ false
+#guard !traderLiable {} { ebook with suppliedOn := ⟨2021, 12, 31⟩ } ⟨2022, 1, 1⟩
+#guard !burdenOnTrader { ebook with suppliedOn := ⟨2021, 12, 31⟩ } ⟨2022, 1, 1⟩ false
+-- No liability for manifestation before an individual supply. A known earlier occurrence
+-- cannot extend the two-year national manifestation period for a series of individual supplies.
+#guard !traderLiable {} ebook ⟨2026, 8, 31⟩
+#guard !traderLiable { liability := some 24 } { ebook with supply := .series } ⟨2028, 9, 2⟩
+  (some ebook.suppliedOn)
+
 -- Remedies: a free social network (data only) can be left even for a minor lack.
 #guard termination { cloud with pricePaid := false } { notCured := true, minor := true }
 #guard !termination cloud { notCured := true, minor := true }
 #guard priceReduction cloud { notCured := true, minor := true }
 #guard !priceReduction { cloud with pricePaid := false } { notCured := true }
 #guard !termination cloud {}
+
+-- A collaboratively made non-personal game map can also be played outside the service.
+private def sharedMap : ConsumerContent := { jointlyGenerated := true, othersCanStillUse := true }
+
+-- Art. 16(3)(d) and (4): other players may keep using the map. Its creator can request a copy.
+#guard !sharedMap.traderMustRefrain && sharedMap.mustMakeAvailable true
+#guard !sharedMap.mustMakeAvailable false
+#guard { sharedMap with othersCanStillUse := false }.traderMustRefrain
+#guard { sharedMap with jointlyGenerated := false }.traderMustRefrain
+
+-- Art. 16(3)(a) to (c): an exception shared by the two rules also excludes retrieval of a joint work.
+#guard !{ sharedMap with noOutsideUtility := true }.mustMakeAvailable true
+#guard !({ solelyUsageActivity := true } : ConsumerContent).traderMustRefrain
+#guard !({ aggregation := .inseparable } : ConsumerContent).mustMakeAvailable true
+#guard !({ aggregation := .disproportionateEffort } : ConsumerContent).mustMakeAvailable true
+#guard ({ aggregation := .separable } : ConsumerContent).mustMakeAvailable true
+
+-- A consumer-created, non-personal level file can also be used offline. An applicable
+-- court order forbids the trader to disclose this specific file to the consumer. It
+-- remains eligible under Art. 16(4), and the duty to refrain from using it still applies.
+private def levelFile : ConsumerContent := {}
+#guard levelFile.retrievable && levelFile.traderMustRefrain
+#guard !levelFile.mustMakeAvailable true (lawAllowsWithholding := true)
+-- A mere copyright assertion without an applicable right to withhold the file leaves the
+-- duty to make it available intact (recital 71).
+#guard levelFile.mustMakeAvailable true (lawAllowsWithholding := false)
+
+-- Art. 16(4): a timely and unhindered download in a common machine-readable format.
+private def mapDownload : Retrieval := ⟨0, true, true, true, true⟩
+#guard mapDownload.complies
+#guard !{ mapDownload with chargeCents := 1 }.complies
+#guard !{ mapDownload with withoutTraderHindrance := false }.complies
+#guard !{ mapDownload with withinReasonableTime := false }.complies
+#guard !{ mapDownload with commonlyUsedFormat := false }.complies
+#guard !{ mapDownload with machineReadableFormat := false }.complies
 
 end DCD
 
