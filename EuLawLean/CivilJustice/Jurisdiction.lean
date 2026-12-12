@@ -76,8 +76,10 @@ court ("the courts for the place"); that venue rule is not modelled.
 * Places (delivery, provision of services, event, damage, centre of interests, workplace) and
   qualifications (contract or tort, directed activities, large risks, formal and substantive
   validity of an agreement, Art. 24 object) are inputs.
-* Pammer: "directing" is presumed when at least one listed indicium is present. The Court asks
-  for an overall assessment; the indicia are evidence, not a test.
+* Pammer: assess the professional's intention before the contract was concluded. Circumstantial
+  evidence such as a neutral domain needs an overall assessment by the national court. Where
+  this remains open, the computed fora include only grounds established on the supplied facts.
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62008CJ0585>.
 * An agreement departing from Sections 3 to 5 that is not permitted may still be relied on by
   the weaker party as an additional forum (Mahamdia), whether worded as exclusive or not.
 * Art. 26 is applied to defendants domiciled in a Member State only (Art. 6(1) does not list
@@ -229,19 +231,37 @@ structure Indicia where
   itineraryFromAbroad : Bool := false
   /-- Mention of an international clientele from other Member States. -/
   internationalClientele : Bool := false
-  /-- A language or currency other than those generally used in the trader's State. -/
+  /-- Reservation and confirmation in a different language, or use of a currency other than
+      that generally used in the trader's State (Pammer, paras. 84 and 93). -/
   foreignLanguageOrCurrency : Bool := false
-  /-- Expenditure on an internet referencing service for consumers in other Member States. -/
+  /-- Pammer, para. 81: paid search placement specifically intended to reach consumers in
+      other Member States including the State of this consumer's domicile. -/
   searchEngineTargeting : Bool := false
   /-- Mere accessibility of the website in the consumer's State (para. 94: not sufficient). -/
   accessible : Bool := false
+  /-- Pammer, para. 81: before conclusion the trader expressly offered the relevant services
+      or goods in the consumer's Member State, naming that State. -/
+  expresslyOffersInConsumerState : Bool := false
+  /-- Art. 17(1)(c), Pammer, paras. 83 to 85 and 92 to 93: the national court's overall
+      finding on targeting this State before conclusion, including evidence outside the list. -/
+  courtFinding : Option Bool := none
   deriving DecidableEq, Repr
 
-/-- Assumption: directing is presumed when at least one indicium (other than accessibility) is
-    present. -/
-def Indicia.directs (i : Indicia) : Bool :=
-  i.internationalNature || i.foreignDialCode || i.otherTopLevelDomain || i.itineraryFromAbroad ||
-    i.internationalClientele || i.foreignLanguageOrCurrency || i.searchEngineTargeting
+/-- Art. 17(1)(c), Pammer, paras. 76 to 85 and 92 to 94: clear expressions of intention
+    establish targeting. An international phone code or a neutral domain can support a
+    finding, yet neither automatically establishes it. `none` leaves that assessment open.
+    Mere access to the site, with no other evidence, does not establish targeting. -/
+def Indicia.directedActivity? (i : Indicia) : Option Bool :=
+  match i.courtFinding with
+  | some finding => some finding
+  | none =>
+      if i.expresslyOffersInConsumerState || i.searchEngineTargeting then some true
+      else if i.internationalNature || i.foreignDialCode || i.otherTopLevelDomain ||
+          i.itineraryFromAbroad || i.internationalClientele || i.foreignLanguageOrCurrency then none
+      else some false
+
+/-- Art. 17(1)(c): targeting of the consumer's State is established on the supplied facts. -/
+def Indicia.directs (i : Indicia) : Bool := i.directedActivity? == some true
 
 /-- Art. 17(1)(c): the relationship of the disputed contract to the relevant activity. -/
 inductive ActivityLink where

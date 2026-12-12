@@ -63,14 +63,14 @@ def deliveryCH : Dispute := { carTrim with claim := .saleOfGoods CH AT }
 def rehder : Dispute :=
   { claimant := .natural AT, defendant := .legal LV LV LV,
     claim := .services [DE, LT] LV,
-    regime := .consumer true { transport := true, activityLink := .withinActivity, indicia := { otherTopLevelDomain := true } } }
+    regime := .consumer true { transport := true, activityLink := .withinActivity, indicia := { expresslyOffersInConsumerState := true } } }
 
 #guard exactly rehder [LV, DE, LT] [AT]
 
 /- A package (flight and hotel for an inclusive price) is covered by Section 4: then the
     consumer may sue at home. -/
 def packageK : ConsumerContract :=
-  { transport := true, packageTravel := true, activityLink := .withinActivity, indicia := { otherTopLevelDomain := true } }
+  { transport := true, packageTravel := true, activityLink := .withinActivity, indicia := { expresslyOffersInConsumerState := true } }
 
 #guard ({ rehder with regime := .consumer true packageK } : Dispute).competent AT
 
@@ -120,7 +120,7 @@ def bolagRemoval : Dispute :=
     and an international clientele; a German guest. -/
 def alpenhofIndicia : Indicia :=
   { internationalNature := true, itineraryFromAbroad := true, internationalClientele := true,
-    accessible := true }
+    accessible := true, courtFinding := some true }
 
 /-- The guest sues the hotel: Austria or Germany (Art. 18(1)). -/
 def guestSues : Dispute :=
@@ -161,6 +161,17 @@ private def followUpContract (evidence : Indicia) : Dispute :=
 #guard exactly (followUpContract { searchEngineTargeting := true }) [DE, ES] [AT]
 #guard exactly (followUpContract { accessible := true }) [ES] [DE]
 
+-- A Spanish broker uses a .com address without offering services expressly in Germany.
+-- A German court can weigh this evidence. The address alone proves no German forum.
+private def neutralDomain : Indicia := { otherTopLevelDomain := true, accessible := true }
+#guard neutralDomain.directedActivity? == none
+#guard exactly (followUpContract neutralDomain) [ES] [DE]
+#guard exactly (followUpContract { neutralDomain with courtFinding := some true }) [DE, ES] [AT]
+#guard exactly (followUpContract { neutralDomain with courtFinding := some false }) [ES] [DE]
+-- Expressly offering the service in Germany is clear evidence under Pammer para. 81.
+#guard exactly (followUpContract { expresslyOffersInConsumerState := true }) [DE, ES] [AT]
+#guard (Indicia.directedActivity? { accessible := true }) == some false
+
 /-- The hotel sues the guest for an unpaid bill: only Germany (Art. 18(2)), despite a pre-dispute
     clause designating the Austrian courts (Art. 19), and although Austria is the place of the
     services under Art. 7(1)(b). -/
@@ -198,7 +209,7 @@ def movedConsumer : Dispute :=
     18(1)); otherwise French national law applies (outcome `residual`). -/
 def usShop : Dispute :=
   { claimant := .natural FR, defendant := .legal US US US,
-    regime := .consumer true { activityLink := .withinActivity, indicia := { foreignLanguageOrCurrency := true } } }
+    regime := .consumer true { activityLink := .withinActivity, indicia := { expresslyOffersInConsumerState := true, foreignLanguageOrCurrency := true } } }
 
 #guard jurisdiction usShop == .residual [{ state := FR }]
 
