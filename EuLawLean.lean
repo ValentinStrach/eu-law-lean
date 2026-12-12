@@ -1391,6 +1391,8 @@ import EuLawLean.Migration.VisaList
 import EuLawLean.Migration.VisaListTests
 import EuLawLean.Migration.TemporaryProtection
 import EuLawLean.Migration.TemporaryProtectionTests
+import EuLawLean.Migration.VIS
+import EuLawLean.Migration.VISTests
 import EuLawLean.Migration.LongTermResidents
 import EuLawLean.Migration.LongTermResidentsTests
 import EuLawLean.Migration.Passports
