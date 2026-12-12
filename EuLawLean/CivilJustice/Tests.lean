@@ -151,6 +151,29 @@ private def unrelatedRepair : Dispute :=
   { unrelatedRepair with claim := .other, regime := .consumer true { creditForGoods := true } }
   [DE, AT] [FR]
 
+-- Art. 17(1), C-630/17 Milivojević: a loan finances repairs to a house that will also
+-- be used for paid tourist accommodation. Suppose the lender targets the borrower's State.
+-- Even if most of the house is private, a judicial finding of non-negligible business use
+-- defeats the consumer ground; a negligible professional purpose can qualify.
+private def renovationLoan (businessUse legitimateImpression : Bool) : Dispute :=
+  { claimant := .natural HR, defendant := .legal AT AT AT, claim := .services [AT] AT
+    regime := .consumer true {
+      activityLink := .withinActivity, indicia := { expresslyOffersInConsumerState := true }
+      nonnegligibleProfessionalUse := businessUse
+      createdLegitimateBusinessImpression := legitimateImpression } }
+#guard exactly (renovationLoan true false) [AT] [HR]
+#guard exactly (renovationLoan false false) [HR, AT] [DE]
+-- Gruber: the applicant's conduct can give a good-faith lender a legitimate impression
+-- of professional dealing despite the negligible actual use.
+#guard exactly (renovationLoan false true) [AT] [HR]
+-- A company invoking the consumer section as claimant cannot gain a home forum. A
+-- company sued as defendant cannot exclude the ordinary forum for performance in Austria.
+#guard exactly { renovationLoan false false with claimant := .legal HR HR HR } [AT] [HR]
+#guard exactly { renovationLoan false false with
+    claimant := .legal AT AT AT, defendant := .legal HR HR HR,
+    regime := .consumer false { activityLink := .withinActivity, pursuesInConsumerState := true } }
+  [AT, HR] [DE]
+
 -- Art. 17(1)(c), C-297/14 Hobohm: a Spanish broker directed its property business to Germany.
 -- If the court finds the later contract to complete the same apartment is closely linked to
 -- the brokerage contract, the German consumers can also sue at home on that later contract.

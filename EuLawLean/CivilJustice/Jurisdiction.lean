@@ -59,6 +59,10 @@ court ("the courts for the place"); that venue rule is not modelled.
   (no need for a distance contract); C-218/12 Emrek (no causal link needed between the website
   and the conclusion of the contract). C-297/14 Hobohm, paras. 33 to 40: a later contract may
   qualify through a close link to a previous contract within the directed activity.
+* Art. 17(1): for mixed-purpose contracts, the professional element must be negligible to
+  qualify for consumer jurisdiction ([Milivojević, C-630/17](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62017CJ0630)).
+  The court may also consider a legitimate impression arising from the person's conduct
+  ([Wurth Automotive, C-177/22](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0177)).
 * Art. 13(2) with Art. 11(1)(b): C-463/06 FBTO v Odenbreit (the injured party may sue the
   insurer directly at its own domicile).
 * Arts. 15, 19, 23: C-154/11 Mahamdia (an agreement cannot take away the weaker party's fora;
@@ -152,6 +156,12 @@ inductive Person where
       administration, (c) principal place of business. -/
   | legal (statutorySeat centralAdministration principalPlace : Country)
   deriving DecidableEq, Repr
+
+/-- Art. 17(1), C-630/17 Milivojević, para. 88: only a natural person can contract as
+    a consumer under Section 4. -/
+def Person.isNatural : Person → Bool
+  | .natural _ => true
+  | .legal .. => false
 
 /-- All the States where the party is domiciled. -/
 def Person.domiciles : Person → List Country
@@ -276,7 +286,7 @@ inductive ActivityLink where
   | closelyLinkedToEarlierContract
   deriving DecidableEq, Repr
 
-/-- A contract concluded by a consumer for a purpose outside his trade or profession. -/
+/-- Art. 17: facts about a natural person invoking jurisdiction for a consumer contract. -/
 structure ConsumerContract where
   /-- Art. 17(1)(a): sale of goods on instalment credit terms. -/
   instalmentSale : Bool := false
@@ -292,6 +302,15 @@ structure ConsumerContract where
   packageTravel : Bool := false
   /-- Art. 17(1)(c): no link to the activity is presumed from the trader's presence or advertising. -/
   activityLink : ActivityLink := .unrelated
+  /-- Art. 17(1), C-630/17 Milivojević, paras. 89 to 94: the court finds a professional
+      purpose beyond a negligible part of the transaction, even if private use predominates.
+      Consider current and intended future use at conclusion (C-177/22 Wurth Automotive). -/
+  nonnegligibleProfessionalUse : Bool := false
+  /-- Art. 17(1), C-464/01 Gruber, paras. 51 to 54 and C-177/22 Wurth Automotive:
+      the person's conduct gave the counterparty, acting in good faith, the legitimate
+      impression that this was a business transaction. A delivery address or job title is
+      evidence whose significance the court evaluates in context. -/
+  createdLegitimateBusinessImpression : Bool := false
   deriving DecidableEq, Repr
 
 /-- Art. 17(1) and (3): Section 4 applies. The connection to the activity in point (c)
@@ -302,7 +321,8 @@ def ConsumerContract.qualifies (k : ConsumerContract) : Bool :=
     | .unrelated => false
     | .withinActivity => k.pursuesInConsumerState || k.indicia.directs
     | .closelyLinkedToEarlierContract => k.indicia.directs
-  (!k.transport || k.packageTravel) && (k.instalmentSale || k.creditForGoods || withinRelevantActivity)
+  !k.nonnegligibleProfessionalUse && !k.createdLegitimateBusinessImpression &&
+    (!k.transport || k.packageTravel) && (k.instalmentSale || k.creditForGoods || withinRelevantActivity)
 
 /-! ## Regimes -/
 
@@ -410,7 +430,8 @@ variable (d : Dispute)
     general rules. -/
 def effRegime : Regime :=
   match d.regime with
-  | .consumer w k => if k.qualifies then .consumer w k else .general
+  | .consumer w k =>
+      if k.qualifies && (if w then d.claimant else d.defendant).isNatural then .consumer w k else .general
   | r => r
 
 /-- Whether the weaker party (Sections 3 to 5) is the claimant; `none` under the general

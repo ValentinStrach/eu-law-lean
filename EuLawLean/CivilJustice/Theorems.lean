@@ -96,8 +96,15 @@ theorem immovable_only_situs (d : Dispute) (s : Country) (hs : d.matter = .civil
     advertising or an establishment in the consumer's State cannot engage point (c).
     Instalment sales and credit financing goods remain independent grounds. -/
 theorem unrelated_contract_qualifies_iff (k : ConsumerContract) (h : k.activityLink = .unrelated) :
-    k.qualifies = true ↔ (k.transport = false ∨ k.packageTravel = true) ∧
+    k.qualifies = true ↔ k.nonnegligibleProfessionalUse = false ∧
+      k.createdLegitimateBusinessImpression = false ∧ (k.transport = false ∨ k.packageTravel = true) ∧
       (k.instalmentSale = true ∨ k.creditForGoods = true) := by
+  simp [ConsumerContract.qualifies, h, and_assoc]
+
+/-- Art. 17(1), C-630/17: even proven targeting of the consumer's State cannot overcome
+    a non-negligible business purpose for the contract. -/
+theorem professional_use_excludes_consumer_forum (k : ConsumerContract)
+    (h : k.nonnegligibleProfessionalUse = true) : k.qualifies = false := by
   simp [ConsumerContract.qualifies, h]
 
 /-! ## Consumer protection cannot be waived before the dispute -/
@@ -105,10 +112,10 @@ theorem unrelated_contract_qualifies_iff (k : ConsumerContract) (h : k.activityL
 /-- A pre-dispute agreement (not between parties of the same State designating it) is not
     permitted by Art. 19. -/
 theorem consumer_predispute_not_permitted (d : Dispute) (w : Bool) (k : ConsumerContract)
-    (hk : k.qualifies = true) (hr : d.regime = .consumer w k) (a : Agreement)
+    (heff : d.effRegime = .consumer w k) (a : Agreement)
     (ha : a.afterDispute = false) (hsame : a.sameStateAtConclusion ≠ some a.chosen) :
     d.agreementPermitted a = false := by
-  simp [Dispute.agreementPermitted, Dispute.effRegime, hr, hk, ha, hsame]
+  simp [Dispute.agreementPermitted, heff, ha, hsame]
 
 /-- Arts. 18(2) and 19: a consumer domiciled in a Member State can be sued only there, whatever
     choice-of-court clause the trader put in the contract before the dispute (absent Art. 24 and
@@ -121,7 +128,7 @@ theorem consumer_sued_only_at_home (d : Dispute) (c : Country) (k : ConsumerCont
       a.afterDispute = false ∧ a.sameStateAtConclusion ≠ some a.chosen)
     (hap : d.appearance = none) :
     (jurisdiction d).states = [c] := by
-  have heff : d.effRegime = .consumer false k := by simp [Dispute.effRegime, hr, hk]
+  have heff : d.effRegime = .consumer false k := by simp [Dispute.effRegime, hr, hk, hd, Person.isNatural]
   have hwc : d.weakClaimant = false := by
     simp [Dispute.weakClaimant, Dispute.weakIsClaimant, heff]
   have hbase : d.regulationFora = [{ state := c }] := by
@@ -132,7 +139,7 @@ theorem consumer_sued_only_at_home (d : Dispute) (c : Country) (k : ConsumerCont
     | none => rfl
     | some a =>
       have ⟨h1, h2⟩ := ha a hag
-      have hp := consumer_predispute_not_permitted d false k hk hr a h1 h2
+      have hp := consumer_predispute_not_permitted d false k heff a h1 h2
       simp [hp, hwc]
   have hdom : d.defendantDomiciled = true := by
     simp [Dispute.defendantDomiciled, hwc, hd, Person.euDomiciled, Person.euDomiciles,
@@ -152,9 +159,9 @@ theorem consumer_home_forum (d : Dispute) (c : Country) (k : ConsumerContract)
     (ha : ∀ a, d.agreement = some a →
       a.afterDispute = false ∧ a.sameStateAtConclusion ≠ some a.chosen) :
     c ∈ (jurisdiction d).states := by
-  have heff : d.effRegime = .consumer true k := by simp [Dispute.effRegime, hr, hk]
+  have heff : d.effRegime = .consumer true k := by simp [Dispute.effRegime, hr, hk, hcl, Person.isNatural]
   have hnp : ∀ a, d.agreement = some a → d.agreementPermitted a = false := fun a hag =>
-    consumer_predispute_not_permitted d true k hk hr a (ha a hag).1 (ha a hag).2
+    consumer_predispute_not_permitted d true k heff a (ha a hag).1 (ha a hag).2
   have hmem : ({ state := c } : Forum) ∈ d.regulationFora := by
     simp only [Dispute.regulationFora, heff, ite_true, hcl, Person.domiciles]
     exact List.mem_append_right _ (mem_fullAt (List.mem_singleton_self c) hc)
@@ -171,12 +178,12 @@ theorem consumer_home_forum (d : Dispute) (c : Country) (k : ConsumerContract)
 /-- Art. 31(4) is built in: a pre-dispute exclusive clause in a consumer contract gives the
     designated court no priority under Art. 31(2). -/
 theorem consumer_clause_no_priority (d : Dispute) (w : Bool) (k : ConsumerContract)
-    (hk : k.qualifies = true) (hr : d.regime = .consumer w k)
+    (heff : d.effRegime = .consumer w k)
     (ha : ∀ a, d.agreement = some a →
       a.afterDispute = false ∧ a.sameStateAtConclusion ≠ some a.chosen) :
     d.exclusiveChoice = none :=
   exclusiveChoice_none d fun a hag =>
-    consumer_predispute_not_permitted d w k hk hr a (ha a hag).1 (ha a hag).2
+    consumer_predispute_not_permitted d w k heff a (ha a hag).1 (ha a hag).2
 
 /-! ## Some court is always competent against an EU defendant -/
 
