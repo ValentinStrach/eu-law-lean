@@ -74,6 +74,30 @@ def domestic : Exemption := .domesticAdditional ⟨2024, 12, 3⟩ ⟨2029, 12, 3
 -- Six years would be too long.
 #guard !decide (Exemption.domesticAdditional ⟨2024, 12, 3⟩ ⟨2030, 12, 3⟩).WellFormed
 
+/-! ## Art. 17 and Annex I (CIV), Art. 32: damages after a missed connection -/
+
+-- A delay causes the passenger to miss the last train. The reasonable hotel and phone
+-- expenses are EUR 94 and EUR 1.50. The passenger's ticket price does not enter the sum.
+#guard timetableDamages .impossible none 9400 150 == 9550
+-- The carrier could offer a reasonable connection later that day.
+#guard timetableDamages .possibleAndReasonable none 9400 150 == 0
+-- A connection technically exists but cannot reasonably be required in the circumstances.
+#guard timetableDamages .possibleButUnreasonable none 9400 150 == 9550
+-- An external event was unavoidable, but the carrier could have prevented its consequences.
+#guard timetableDamages .impossible (some (.unrelatedToRailwayOperation ⟨true, true, false⟩))
+  9400 150 == 9550
+#guard timetableDamages .impossible (some (.unrelatedToRailwayOperation ⟨true, true, true⟩))
+  9400 150 == 0
+-- The third party acted unavoidably, but the carrier failed to take the required care.
+#guard timetableDamages .impossible (some (.thirdPartyConduct ⟨false, true, true⟩)) 9400 150 == 9550
+#guard timetableDamages .impossible (some (.thirdPartyConduct ⟨true, false, true⟩)) 9400 150 == 9550
+#guard timetableDamages .impossible (some (.thirdPartyConduct ⟨true, true, true⟩)) 9400 150 == 0
+-- Another undertaking's train broke down on the shared line. Its conduct alone cannot excuse
+-- the carrier.
+#guard timetableDamages .impossible (some .otherUndertakingOnSameInfrastructure) 9400 150 == 9550
+-- A missed connection attributable to the passenger's own fault.
+#guard timetableDamages .impossible (some .passengerFault) 9400 150 == 0
+
 /-! ## Art. 19: compensation -/
 
 -- A EUR 60 ticket, 75 minutes late: 25 %.
