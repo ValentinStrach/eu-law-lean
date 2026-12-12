@@ -53,6 +53,18 @@ time limits of Arts. 29(2) and 36(4) are taken from the consolidated text.
 * Art. 14(1): account information only for a creditor with a title: enforceable, or not yet
   enforceable with a substantial amount and an urgent need.
 * Arts. 15 and 8(2)(g): interest always, costs only with a title.
+* Art. 16(1), (4): no simultaneous applications to different courts by the creditor for a
+  European Order for the same claim against the same debtor. If informed of an equivalent
+  national order already obtained, the court assesses whether issue remains appropriate in full
+  or in part. Art. 13(2)(c) requires a subsequent finding that a breach of Art. 16 caused
+  inappropriate or excessive issue.
+* Art. 16(2), (3): the filing includes a declaration even where the creditor has no
+  equivalent national application to report. During the European issuing proceedings the
+  creditor reports national grants and their subsequent implementation without delay, and
+  also reports relevant rejections. Art. 8(2)(m) requires the extent of implementation of a
+  national order already obtained at the date of filing. Implementing Regulation 2016/1823,
+  Annex I, section 13 provides the corresponding form. [Application form](https://eur-lex.europa.eu/eli/reg_impl/2016/1823/oj/eng).
+  [Consolidated Regulation](https://eur-lex.europa.eu/eli/reg/2014/655/2025-05-01/eng).
 * Art. 17(4): never more than the amount applied for.
 * Art. 18: decision by the end of the 10th working day after lodging or completion without a
   title, the 5th with a title, the 5th after an oral hearing; without delay once security is
@@ -131,9 +143,9 @@ time limits of Arts. 29(2) and 36(4) are taken from the consolidated text.
   Regulation 1182/71.
 * Art. 10(1): the extension at the debtor's request is not modelled.
 
-Not modelled: the forms and the content of the application and the Order (Arts. 8, 19), taking
-of evidence (Art. 9), parallel applications (Art. 16), recognition and enforcement procedure
-(Arts. 22, 23), ranking (Art. 32), the information duties and committee (Arts. 50 to 53).
+Not modelled: the forms and the remaining content of the application and Order (Arts. 8, 19), taking
+of evidence (Art. 9), recognition and enforcement procedure (Arts. 22, 23), ranking (Art. 32),
+the information duties and committee (Arts. 50 to 53).
 Pending proposals were not checked against their text; none is modelled.
 -/
 
@@ -338,7 +350,124 @@ theorem orderForPayment_noTitle : orderForPaymentPending.hasTitle = false := rfl
     Brussels Ia (Regulation 1215/2012), when it applies. -/
 def substanceFromBrusselsIa (d : Dispute) : List Country := (jurisdiction d).states
 
-/-- An application for a Preservation Order (Arts. 3, 5, 6 and 7). Amounts in cents. -/
+/-- Art. 16(1): another European Preservation Order application by this creditor, compared
+    with the filing under consideration. Court identity is distinct from Member State identity. -/
+structure OtherEuropeanApplication where
+  differentCourt : Bool
+  simultaneous : Bool
+  sameDebtor : Bool
+  sameClaim : Bool
+  deriving Repr
+
+/-- Art. 16(1): all four comparisons must hold for the prohibition to apply. -/
+def OtherEuropeanApplication.prohibitedParallel (p : OtherEuropeanApplication) : Bool :=
+  p.differentCourt && p.simultaneous && p.sameDebtor && p.sameClaim
+
+/-- Art. 16(2): status of an application lodged with another court or authority for an
+    equivalent national order against the same debtor for the same claim. `lodged` includes
+    a filing without a grant or a rejection on either specified ground. -/
+inductive NationalApplicationStatus where
+  | lodged | granted | rejectedInadmissible | rejectedUnfounded
+  deriving DecidableEq, Repr
+
+/-- Art. 8(2)(m): statement of how far a granted national order has been implemented.
+    An accurate statement can specify that nothing has yet been preserved. -/
+inductive ImplementationStatement where
+  | missing | accurate | inaccurate
+  deriving DecidableEq, Repr
+
+/-- Art. 16(2), Art. 8(2)(m): compare facts and declaration for one national file, identified
+    by its court or authority and reference. Include each actual or declared file once.
+    `none` means no such application on that side of the comparison. -/
+structure NationalFilingEntry where
+  actual : Option NationalApplicationStatus
+  declared : Option NationalApplicationStatus
+  /-- Art. 8(2)(m): the extent stated for the national order, if obtained. -/
+  implementationStatement : ImplementationStatement := .missing
+  deriving Repr
+
+/-- Art. 16(3): developments during the European issuing proceedings concerning an equivalent
+    national order against the same debtor for the same claim. The implementation event
+    concerns a grant obtained during those proceedings, as in the first sentence. -/
+inductive NationalDevelopment where
+  | filed | granted | subsequentImplementation | rejectedInadmissible | rejectedUnfounded
+  deriving DecidableEq, Repr
+
+/-- Art. 16(3): whether the creditor informed the European court of this development.
+    Timeliness is a finding in the circumstances, without a fixed number of days. -/
+inductive NationalNotice where
+  | notGiven | withoutDelay | later
+  deriving DecidableEq, Repr
+
+/-- Art. 16(3): one development and the notice actually given to the court. Include each
+    subsequent implementation separately. -/
+structure NationalUpdate where
+  event : NationalDevelopment
+  notice : NationalNotice
+  deriving Repr
+
+/-- Art. 16(3): the first sentence expressly requires notice without delay. The second
+    requires reporting a rejection without specifying that timing. A new national filing
+    alone does not trigger a further notification under this paragraph. -/
+def NationalUpdate.dutyMet (u : NationalUpdate) : Bool :=
+  match u.event with
+  | .filed => true
+  | .granted | .subsequentImplementation => u.notice == .withoutDelay
+  | .rejectedInadmissible | .rejectedUnfounded => u.notice != .notGiven
+
+/-- Art. 16(2), (3): the creditor's declaration at filing and later information. Lists include
+    only national measures equivalent in effect, against this debtor for this claim.
+    The default represents an express negative declaration with no relevant national file. -/
+structure NationalReporting where
+  declarationMade : Bool := true
+  filings : List NationalFilingEntry := []
+  updates : List NationalUpdate := []
+  deriving Repr
+
+/-- Art. 16(2): an express declaration that accurately accounts for every relevant filing. -/
+def NationalReporting.declarationComplete (r : NationalReporting) : Bool :=
+  r.declarationMade && r.filings.all (fun f => f.actual == f.declared)
+
+/-- Art. 8(2)(m): the application must also state the extent of implementation for each
+    national grant. This is a separate form-content requirement. -/
+def NationalReporting.formDeclarationComplete (r : NationalReporting) : Bool :=
+  r.declarationComplete &&
+    r.filings.all (fun f => f.actual != some .granted || f.implementationStatement == .accurate)
+
+/-- Arts. 8(2)(m), 17(1), (3): the court can see whether the declaration is present and
+    whether an implementation extent was stated for each reported grant. This filing check
+    does not assume the court already knows about a concealed grant or an inaccurate statement.
+    A visible omission may be completed or rectified under Art. 17(3). -/
+def NationalReporting.declarationPresentOnForm (r : NationalReporting) : Bool :=
+  r.declarationMade && r.filings.all (fun f => f.declared != some .granted ||
+    f.implementationStatement != .missing)
+
+/-- Art. 16(4): whether the creditor's actual communications have informed the court of a
+    national grant. Even a late communication informs the court once received. -/
+def NationalReporting.grantReported (r : NationalReporting) : Bool :=
+  (r.declarationMade && r.filings.any (fun f => f.declared == some .granted)) ||
+    r.updates.any (fun u => u.notice != .notGiven &&
+      (u.event == .granted || u.event == .subsequentImplementation))
+
+/-- Art. 16(4): if the court is informed of an equivalent national order already obtained for
+    the same debtor and claim, it assesses all the circumstances. A national application that
+    is merely pending or rejected does not itself trigger this assessment. The findings below
+    are supplied by the court. No automatic deduction of national frozen funds is made. -/
+inductive NationalOrderReview where
+  | noGrantReported
+  | awaitingAssessment
+  | fullAppropriate
+  | appropriateUpTo (cents : Nat)
+  | inappropriate
+  deriving DecidableEq, Repr
+
+/-- Art. 16(4): whether a positive European Order can proceed at this stage. -/
+def NationalOrderReview.permitsIssue : NationalOrderReview → Bool
+  | .noGrantReported | .fullAppropriate => true
+  | .appropriateUpTo cents => cents != 0
+  | .awaitingAssessment | .inappropriate => false
+
+/-- An application for a Preservation Order (Arts. 3, 5, 6, 7 and 16). Amounts in cents. -/
 structure Application where
   /-- Art. 3(2): date of lodging. -/
   lodged : Date
@@ -364,7 +493,20 @@ structure Application where
   urgentNeed : Bool
   /-- Art. 7(2): likely success on the substance. -/
   likelySuccess : Bool := false
+  /-- Art. 16(1): other European applications by the creditor at the time of this filing. -/
+  otherEuropeanApplications : List OtherEuropeanApplication := []
+  /-- Art. 16(4): state of the seised court's assessment of any reported national grant. -/
+  nationalOrderReview : NationalOrderReview := .noGrantReported
+  /-- Art. 16(2), (3): the creditor's declaration and notifications to the seised court. -/
+  nationalReporting : NationalReporting := {}
   deriving Repr
+
+/-- Art. 16(4): a grant disclosed by the creditor requires an assessment even if no separate
+    judicial finding has yet been supplied. The court may also be informed by another source. -/
+def Application.nationalReviewPermitsIssue (a : Application) : Bool :=
+  match a.nationalOrderReview with
+  | .noGrantReported => !a.nationalReporting.grantReported
+  | review => review.permitsIssue
 
 /-- Art. 6(1), (2): without a title, the consumer debtor's domicile only, otherwise the courts
     with jurisdiction on the substance. -/
@@ -421,13 +563,32 @@ theorem conditions_mono_title (b : Basis) (t : Title) (ht : t.requiresPayment = 
   simp [conditionsMet, Basis.hasTitle, ht] at *
   exact h.1
 
-/-! ## Issuing (Arts. 2, 3, 4(6), 6, 7, 54) -/
+/-! ## Issuing (Arts. 2, 3, 4(6), 6, 7, 16, 54) -/
 
-/-- Arts. 2, 3, 4(6), 6, 7 and 54: the court seised may issue the Order. -/
+/-- Eligibility on the modelled grounds. Art. 16(1) concerns the creditor's filing of this
+    application. It does not determine the remedy against an Order already issued. -/
 def Application.issuable (a : Application) : Bool :=
-  appliesOn a.lodged && a.claim.inScope && bound a.creditorDomicile &&
+  appliesOn a.lodged &&
+    !(a.otherEuropeanApplications.any OtherEuropeanApplication.prohibitedParallel) &&
+    a.nationalReporting.declarationPresentOnForm && a.nationalReviewPermitsIssue &&
+    a.claim.inScope && bound a.creditorDomicile &&
     crossBorder a.court a.creditorDomicile a.accounts &&
     a.competentStates.contains a.court && conditionsMet a.basis a.urgentNeed a.likelySuccess
+
+/-- Art. 16(1): one qualifying parallel European application bars this filing. -/
+theorem parallel_application_bars_issue (a : Application) (p : OtherEuropeanApplication)
+    (hp : p ∈ a.otherEuropeanApplications) (h : p.prohibitedParallel = true) :
+    a.issuable = false := by
+  have hAny : a.otherEuropeanApplications.any OtherEuropeanApplication.prohibitedParallel = true :=
+    List.any_eq_true.mpr ⟨p, hp, h⟩
+  simp [Application.issuable, hAny]
+
+/-- Art. 16(4): once the creditor has reported a national grant, issue must await the
+    court's assessment, even if the remaining conditions are met. -/
+theorem reported_national_grant_needs_assessment (a : Application)
+    (reported : a.nationalReporting.grantReported = true)
+    (unassessed : a.nationalOrderReview = .noGrantReported) : a.issuable = false := by
+  simp [Application.issuable, Application.nationalReviewPermitsIssue, reported, unassessed]
 
 /-- Art. 7(1): an issuable application shows urgency. -/
 theorem issuable_urgent (a : Application) (h : a.issuable = true) : a.urgentNeed = true := by
@@ -519,6 +680,23 @@ def orderAmount (applied justified : Nat) : Nat := min applied justified
 /-- Art. 17(4), second subparagraph. -/
 theorem orderAmount_le_applied (applied justified : Nat) :
     orderAmount applied justified ≤ applied := Nat.min_le_left _ _
+
+/-- Arts. 16(1), (4) and 17(4): amount issuable at this stage, in cents. Zero means no
+    amount can currently be issued, including while a required assessment is pending. -/
+def Application.issuableAmount (a : Application) (applied justified : Nat) : Nat :=
+  if a.issuable then
+    match a.nationalOrderReview with
+    | .appropriateUpTo cents => min (orderAmount applied justified) cents
+    | _ => orderAmount applied justified
+  else 0
+
+/-- The Art. 16(4) assessment can only reduce the Art. 17(4) amount. -/
+theorem issuableAmount_le_orderAmount (a : Application) (applied justified : Nat) :
+    a.issuableAmount applied justified ≤ orderAmount applied justified := by
+  unfold Application.issuableAmount
+  split
+  · cases a.nationalOrderReview <;> simp [Nat.min_le_left]
+  · exact Nat.zero_le _
 
 /-! ## Time limits for the decision (Arts. 18 and 45) -/
 
@@ -630,19 +808,37 @@ inductive LiabilityEvent where
   | noProceedings (settled : Bool)
   /-- Art. 13(2)(b): failure to request the release of over-preserved amounts (Art. 27). -/
   | noReleaseRequest
-  /-- Art. 13(2)(c): breach of the duties of Art. 16. -/
-  | parallelApplicationBreach
+  /-- Art. 13(2)(c): an Art. 16 breach. The input records a subsequent finding that this
+      breach caused issue to be inappropriate or appropriate only for a lower amount. -/
+  | parallelApplicationBreach (inappropriateOrExcessiveIssueDueToBreach : Bool)
   /-- Art. 13(2)(d): failure as to service or translation. -/
   | serviceOrTranslation
   /-- Art. 13(1): any other damage, fault to be proved by the debtor. -/
   | other
   deriving DecidableEq, Repr
 
-/-- Art. 13(1), (2): the creditor's fault is presumed (rebuttable). -/
+/-- Art. 13(1), (2): rebuttable EU presumption of creditor fault. The debtor's damage and
+    its causal link to the Order are separate. Additional national grounds under Art. 13(3)
+    are outside this predicate. -/
 def LiabilityEvent.faultPresumed : LiabilityEvent → Bool
   | .noProceedings settled => !settled
-  | .noReleaseRequest | .parallelApplicationBreach | .serviceOrTranslation => true
+  | .parallelApplicationBreach causalFinding => causalFinding
+  | .noReleaseRequest | .serviceOrTranslation => true
   | .other => false
+
+/-- Art. 13(2)(c): apply the rebuttable fault presumption to an Art. 16(1), (2) or (3)
+    breach by the creditor. The later causal finding concerns the unjustified issue or amount.
+    Art. 16(4) is the court's duty. An incomplete declaration is not by itself a rejection:
+    Art. 17(3) separately provides for completion or rectification of Art. 8 information. -/
+def Application.parallelApplicationsFaultPresumed (a : Application) (causalFinding : Bool) : Bool :=
+  let creditorBreach := a.otherEuropeanApplications.any OtherEuropeanApplication.prohibitedParallel ||
+    !a.nationalReporting.declarationComplete || !a.nationalReporting.updates.all NationalUpdate.dutyMet
+  creditorBreach && (LiabilityEvent.parallelApplicationBreach causalFinding).faultPresumed
+
+/-- Art. 13(2)(c): even a reporting breach cannot by itself establish the EU fault presumption. -/
+theorem no_parallel_presumption_without_causal_finding (a : Application) :
+    a.parallelApplicationsFaultPresumed false = false := by
+  simp [Application.parallelApplicationsFaultPresumed, LiabilityEvent.faultPresumed]
 
 /-- Art. 13(4): law applicable to the creditor's liability: the Member State of enforcement;
     with several, the debtor's habitual residence among them, failing that the closest
