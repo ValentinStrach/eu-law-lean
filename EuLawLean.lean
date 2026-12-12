@@ -1015,6 +1015,8 @@ import EuLawLean.Fisheries.CCAMLR
 import EuLawLean.Fisheries.CCAMLRTests
 import EuLawLean.Fisheries.CatchStatistics
 import EuLawLean.Fisheries.CatchStatisticsTests
+import EuLawLean.Fisheries.CatchStatisticsNWA
+import EuLawLean.Fisheries.CatchStatisticsNWATests
 import EuLawLean.Programmes.Investment
 import EuLawLean.Programmes.InvestmentTests
 import EuLawLean.Programmes.LIFE
