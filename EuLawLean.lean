@@ -1655,3 +1655,5 @@ import EuLawLean.Competition.MotorVehicleAgreements
 import EuLawLean.Competition.MotorVehicleAgreementsTests
 import EuLawLean.Competition.CommunicationsMarkets
 import EuLawLean.Competition.CommunicationsMarketsTests
+import EuLawLean.Competition.ResearchAgreements
+import EuLawLean.Competition.ResearchAgreementsTests
