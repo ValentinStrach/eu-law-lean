@@ -295,7 +295,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**1105 distinct cases** (1077 Court of Justice, 26 General Court, 2 Civil Service Tribunal) are cited in 618 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 74 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**1108 distinct cases** (1080 Court of Justice, 26 General Court, 2 Civil Service Tribunal) are cited in 620 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 74 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
 Cases cited in more than one file (508):
 
@@ -810,7 +810,7 @@ Cases cited in more than one file (508):
 | T-551/24 | `IP/TradeMarkOpposition.lean`, `IP/TradeMarkOppositionTests.lean` |
 | T-180/25 | `Climate/IncumbentAllocation.lean`, `Climate/IncumbentAllocationTests.lean`, `Climate/NeutralityPlans.lean` |
 
-<details><summary>Cases per file (618 files)</summary>
+<details><summary>Cases per file (620 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -1147,6 +1147,7 @@ Cases cited in more than one file (508):
 | `Transport/CoachBusTests.lean` | 2 |
 | `Transport/CombinedTransport.lean` | 2 |
 | `Transport/CombinedTransportTests.lean` | 2 |
+| `Transport/InlandCabotage.lean` | 2 |
 | `Transport/MaritimeCabotage.lean` | 2 |
 | `Transport/PortStateControl.lean` | 2 |
 | `Transport/RegistrationDocuments.lean` | 2 |
@@ -1430,6 +1431,7 @@ Cases cited in more than one file (508):
 | `Transport/Tractors.lean` | 1 |
 | `Transport/TrainDrivers.lean` | 1 |
 | `Transport/VehicleGeneralSafety.lean` | 1 |
+| `Transport/WaterwayChartering.lean` | 1 |
 | `Transport/WeightsDimensions.lean` | 1 |
 | `Transport/WeightsDimensionsTests.lean` | 1 |
 

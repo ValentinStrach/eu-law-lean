@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 4 formalised, 18 partial (a few articles), 270 to do (formalised in Lean: 7.5 %). Articles: 178 of 668 covered (26.6 %), 260 partly, in the 22 of 22 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 9 formalised, 18 partial (a few articles), 265 to do (formalised in Lean: 9.2 %). Articles: 195 of 685 covered (28.5 %), 260 partly, in the 27 of 27 modelled acts that have an article list; 7 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -43,7 +43,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 11.40 Bilateral agreements with non-member countries
 
-74 acts, 73 to do.
+74 acts, 68 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -51,12 +51,12 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31972R2760](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31972R2760) | Reg 2760/72 | C | concluding the additional protocol and the financial protocol signed on 23 November 1970 and annexed to... | 11 | 0/59 |  | to do |
 | [31972R2840](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31972R2840) | Reg 2840/72 | C | concluding an Agreement between the European Economic Community and the Swiss Confederation and adopting... | 11 | 13/4 |  | to do |
 | [31973R0681](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R0681) | Reg 681/73 | C | on the conclusion of the Protocol fixing certain provisions relating to the Agreement between the European... | 11 | 0/0 |  | to do |
-| [31973R1691](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R1691) | Reg 1691/73 | C | concluding an agreement between the European economic community and the kingdom of Norway and adopting... | 11 | 10/4 |  | to do |
+| [31973R1691](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R1691) | Reg 1691/73 | C | concluding an agreement between the European economic community and the kingdom of Norway and adopting... | 11 | 10/4 | 4/4 | complete: Norway trade agreement, including annexes, protocols and Final Act declarations: Community approval, notification under instrument Art. 36, Joint Committee representation, entry into force |
 | [31973R2682](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R2682) | Reg 2682/73 | C | on the conclusion of the interim Agreement between the European Economic Community and Turkey consequent... | 11 | 0/0 |  | to do |
 | [31973R3476](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3476) | Reg 3476/73 | C | approving the exchange of letters rectifying article 3 of Protocol No 1 to the Agreement between the... | 11 | 0/0 |  | to do |
 | [31974R0152](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R0152) | Reg 152/74 | C | concluding an Agreement between the European Economic Community and the Lebanese Republic | 11 | 1/0 |  | to do |
 | [31974R0153](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R0153) | Reg 153/74 | C | on the conclusion of the Protocol fixing certain provisions relating to the Agreement between the European... | 11 | 0/0 |  | to do |
-| [31975R0897](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0897) | Reg 897/75 | C | concluding the Supplementary Protocol to the Agreement between the European Economic Community and the... | 11 | 0/0 |  | to do |
+| [31975R0897](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0897) | Reg 897/75 | C | concluding the Supplementary Protocol to the Agreement between the European Economic Community and the... | 11 | 0/0 | 3/3 | complete: Iceland supplementary protocol: Community approval, designation and grant of full powers, entry into force |
 | [31975R1274](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R1274) | Reg 1274/75 | C | concluding the Agreement between the European Economic Community and the State of Israel | 11 | 1/2 |  | to do |
 | [31975R2411](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R2411) | Reg 2411/75 | C | on the conclusion of the Agreement between the European Economic Community and the United Mexican States | 11 | 0/0 |  | to do |
 | [31976R1503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1503) | Reg 1503/76 | C | concluding the commercial cooperation Agreement between the European Economic Community and the Islamic... | 11 | 0/0 |  | to do |
@@ -70,15 +70,15 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31978R2215](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2215) | Reg 2215/78 | C | concerning the conclusion of the Cooperation Agreement between the European Economic Community and the... | 11 | 0/0 |  | to do |
 | [31978R2216](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2216) | Reg 2216/78 | C | concerning the conclusion of the Cooperation Agreement between the European Economic Community and the... | 11 | 0/0 |  | to do |
 | [31978R2217](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2217) | Reg 2217/78 | C | concerning the conclusion of the Additional Protocol to the Agreement between the European Economic... | 11 | 0/0 |  | to do |
-| [31980R1440](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R1440) | Reg 1440/80 | C | concerning the conclusion of the Cooperation Agreement between the European Economic Community and... | 11 | 0/1 |  | to do |
+| [31980R1440](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R1440) | Reg 1440/80 | C | concerning the conclusion of the Cooperation Agreement between the European Economic Community and... | 11 | 0/1 | 3/3 | complete: Cooperation with Indonesia, Malaysia, the Philippines, Singapore and Thailand: Community approval, notification under instrument Art. 8, entry into force |
 | [31980R3338](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3338) | Reg 3338/80 | C | on the conclusion of the Agreement on the establishment of the Joint Committee and the Agreement on trade... | 11 | 0/0 |  | to do |
 | [31982R2613](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2613) | Reg 2613/82 | C | on the conclusion of the Framework Agreement for cooperation between the European Economic Community and... | 11 | 0/0 |  | to do |
 | [31983R1457](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R1457) | Reg 1457/83 | C | on the conclusion of the Agreement in the form of an exchange of letters concerning Article 10 of the... | 11 | 0/0 |  | to do |
 | [31984R1591](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1591) | Reg 1591/84 | C | concerning the conclusion of the Cooperation Agreement between the European Economic Community, of the one... | 11 | 0/1 |  | to do |
 | [31984R3565](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3565) | Reg 3565/84 | C | concerning the conclusion of the Third Additional Protocol to the Agreement between the European Economic... | 11 | 0/0 |  | to do |
 | [31985R0226](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R0226) | Reg 226/85 | C | concerning the conclusion of the Cooperation Agreement between the European Economic Community and the... | 11 | 0/0 |  | to do |
-| [31985R0743](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R0743) | Reg 743/85 | C | concerning the conclusion of the Protocol on the extension of the Cooperation Agreement between the... | 11 | 0/0 |  | to do |
-| [31985R2616](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R2616) | Reg 2616/85 | C | concerning the conclusion of a Trade and Economic Cooperation Agreement between the European Economic... | 11 | 3/0 |  | to do |
+| [31985R0743](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R0743) | Reg 743/85 | C | concerning the conclusion of the Protocol on the extension of the Cooperation Agreement between the... | 11 | 0/0 | 3/3 | complete: Protocol extending the ASEAN cooperation agreement to Brunei Darussalam: Community approval, notification of completion of Community procedures, entry into force |
+| [31985R2616](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R2616) | Reg 2616/85 | C | concerning the conclusion of a Trade and Economic Cooperation Agreement between the European Economic... | 11 | 3/0 | 4/4 | complete: Trade and economic cooperation agreement with China: Community approval, notification under instrument Art. 18, Joint Committee representation, entry into force |
 | [31986R1196](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R1196) | Reg 1196/86 | C | on the conclusion of the Agreement for commercial, economic and development cooperation between the... | 11 | 0/0 |  | to do |
 | [31986R2009](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R2009) | Reg 2009/86 | C | concerning the conclusion of the Cooperation Agreement between the European Economic Community, of the one... | 11 | 0/0 |  | to do |
 | [31992R0518](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31992R0518) | Reg 518/92 | C | on certain procedures for applying the Interim Agreement on trade and trade-related matters between the... | 11 | 7/0 |  | to do |

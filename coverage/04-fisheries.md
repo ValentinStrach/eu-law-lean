@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 7 formalised, 15 partial (a few articles), 205 to do (formalised in Lean: 9.7 %). Articles: 207 of 883 covered (23.4 %), 186 partly, in the 22 of 22 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 12 formalised, 15 partial (a few articles), 200 to do (formalised in Lean: 11.9 %). Articles: 222 of 898 covered (24.7 %), 186 partly, in the 27 of 27 modelled acts that have an article list; 7 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -143,22 +143,22 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.20 External relations
 
-114 acts, 114 to do.
+114 acts, 109 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [31978R3179](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R3179) | Reg 3179/78 | C | concerning the conclusion by the European Economic Community of the Convention on Future Multilateral... | 04, 11 | 54/3 |  | to do |
-| [31980R2211](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2211) | Reg 2211/80 | C | on the conclusion of the Agreement on fisheries between the European Economic Community and the Government... | 04, 11 | 7/3 |  | to do |
+| [31978R3179](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R3179) | Reg 3179/78 | C | concerning the conclusion by the European Economic Community of the Convention on Future Multilateral... | 04, 11 | 54/3 | 3/3 | complete: Convention on Future Multilateral Cooperation in the Northwest Atlantic Fisheries: Community approval, mandatory deposit of approval with Canada, entry into force |
+| [31980R2211](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2211) | Reg 2211/80 | C | on the conclusion of the Agreement on fisheries between the European Economic Community and the Government... | 04, 11 | 7/3 | 3/3 | complete: Fisheries agreement with Denmark and the Faroese Home Government: Community approval, notification under instrument Art. 11, entry into force |
 | [31980R2212](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2212) | Reg 2212/80 | C | on the conclusion of the Agreement between the Government of the Republic of Senegal and the European... | 04, 11 | 0/1 |  | to do |
 | [31980R2213](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2213) | Reg 2213/80 | C | on the conclusion of the Agreement between the Government of the Republic of Guinea Bissau and the... | 04, 11 | 3/2 |  | to do |
-| [31980R2214](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2214) | Reg 2214/80 | C | on the conclusion of the Agreement on fisheries between the European Economic Community and the Kingdom of... | 04, 11 | 2/1 |  | to do |
+| [31980R2214](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R2214) | Reg 2214/80 | C | on the conclusion of the Agreement on fisheries between the European Economic Community and the Kingdom of... | 04, 11 | 2/1 | 3/3 | complete: Fisheries agreement with Norway: Community approval, notification under instrument Art. 12, entry into force |
 | [31983R0707](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R0707) | Reg 707/83 | C | on the conclusion of the Agreement between the European Economic Community and the Government of the... | 04, 11 | 0/0 |  | to do |
 | [31983R0971](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R0971) | Reg 971/83 | C | on the conclusion of the Agreement between the European Economic Community and the Government of the... | 04, 11 | 3/0 |  | to do |
 | [31984R0477](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R0477) | Reg 477/84 | C | concerning the conclusion of the Agreement between the European Economic Community and the Government of... | 04, 11 | 2/0 |  | to do |
 | [31984R1966](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1966) | Reg 1966/84 | C | concerning the conclusion of the Agreement between the European Economic Community and the Government of... | 04, 11 | 1/0 |  | to do |
 | [31985R0223](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R0223) | Reg 223/85 | C | on the conclusion of the Agreement on fisheries between the European Economic Community, on the one hand,... | 04, 11 | 1/1 |  | to do |
 | [31985R0225](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R0225) | Reg 225/85 | C | laying down certain specific measures in connection with the special arrangements on fisheries applicable... | 04 | 2/0 |  | to do |
-| [31985R1172](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R1172) | Reg 1172/85 | C | on the conclusion of the Agreement in the form of an exchange of letters between the European Economic... | 04, 11 | 0/0 |  | to do |
+| [31985R1172](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R1172) | Reg 1172/85 | C | on the conclusion of the Agreement in the form of an exchange of letters between the European Economic... | 04, 11 | 0/0 | 3/3 | complete: Salmon fishing exchange of letters with Denmark and the Faroese Home Government: Community approval, designation of signatories, entry into force |
 | [31985R1554](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R1554) | Reg 1554/85 | C | on the conclusion of the Agreement between the European Economic Community and the Government of the... | 04, 11 | 1/0 |  | to do |
 | [31986R0568](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R0568) | Reg 568/86 | C | concerning the application of Protocol No 4, annexed to the Act of Accession of Spain and Portugal, with... | 04 | 0/0 |  | to do |
 | [31987R1580](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R1580) | Reg 1580/87 | C | concerning the conclusion of the Agreement between the European Economic Community and the Government of... | 04, 11 | 1/0 |  | to do |
@@ -172,7 +172,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31993R0519](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0519) | Reg 519/93 | C | on the conclusion of the Agreement on fisheries relations between the European Economic Community and the... | 04, 11 | 0/0 |  | to do |
 | [31993R0520](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0520) | Reg 520/93 | C | on the conclusion of the Agreement on fisheries relations between the European Economic Community and the... | 04, 11 | 0/0 |  | to do |
 | [31993R0521](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R0521) | Reg 521/93 | C | on the conclusion of the Agreement on fisheries relations between the European Economic Community and the... | 04, 11 | 0/0 |  | to do |
-| [31993R1737](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R1737) | Reg 1737/93 | C | on the conclusion of the Agreement on fisheries and the marine environment between the European Economic... | 04, 11 | 3/0 |  | to do |
+| [31993R1737](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R1737) | Reg 1737/93 | C | on the conclusion of the Agreement on fisheries and the marine environment between the European Economic... | 04, 11 | 3/0 | 3/3 | complete: Iceland fisheries and marine environment agreement by exchange of letters: Community approval, designation of a signatory, entry into force |
 | [31993R3329](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R3329) | Reg 3329/93 | C | concerning the conclusion of an Agreement on fisheries between the European Economic Community and the... | 04, 11 | 0/0 |  | to do |
 | [31993R3447](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R3447) | Reg 3447/93 | C | on the conclusion of the Agreement between the European Economic Community and the Argentine Republic on... | 04, 11 | 1/2 |  | to do |
 | [31993R3675](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R3675) | Reg 3675/93 | C | on the conclusion of the Agreement in the form of exchanges of letters between the European Community and... | 04, 11 | 0/0 |  | to do |

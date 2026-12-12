@@ -1918,13 +1918,13 @@
   }
  },
  "case_law": {
-  "distinct": 1105,
+  "distinct": 1108,
   "by_court": {
-   "Court of Justice": 1077,
+   "Court of Justice": 1080,
    "General Court": 26,
    "Civil Service Tribunal": 2
   },
-  "files": 618,
+  "files": 620,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -2403,6 +2403,9 @@
     "EuLawLean/Health/MedicinePricing.lean",
     "EuLawLean/Health/MedicinePricingTests.lean"
    ],
+   "C-266/03": [
+    "EuLawLean/Transport/InlandCabotage.lean"
+   ],
    "C-276/03": [
     "EuLawLean/Competition/StateAidProcedure.lean"
    ],
@@ -2420,6 +2423,9 @@
    ],
    "C-410/03": [
     "EuLawLean/Social/SeafarersWorkingTime.lean"
+   ],
+   "C-433/03": [
+    "EuLawLean/Transport/InlandCabotage.lean"
    ],
    "C-436/03": [
     "EuLawLean/Company/SCE.lean"
@@ -3808,6 +3814,9 @@
    ],
    "C-79/15": [
     "EuLawLean/Sanctions/Terrorism.lean"
+   ],
+   "C-92/15": [
+    "EuLawLean/Transport/WaterwayChartering.lean"
    ],
    "C-99/15": [
     "EuLawLean/IP/Enforcement.lean"
@@ -7910,6 +7919,10 @@
     "C-246/22",
     "C-444/99"
    ],
+   "EuLawLean/Transport/InlandCabotage.lean": [
+    "C-266/03",
+    "C-433/03"
+   ],
    "EuLawLean/Transport/MaritimeCabotage.lean": [
     "C-205/99",
     "C-251/04"
@@ -8763,6 +8776,9 @@
    ],
    "EuLawLean/Transport/VehicleGeneralSafety.lean": [
     "C-296/22"
+   ],
+   "EuLawLean/Transport/WaterwayChartering.lean": [
+    "C-92/15"
    ],
    "EuLawLean/Transport/WeightsDimensions.lean": [
     "C-127/17"

@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 3 formalised, 10 partial (a few articles), 116 to do (formalised in Lean: 10.1 %). Articles: 87 of 1,018 covered (8.5 %), 140 partly, in the 13 of 13 modelled acts that have an article list; 1 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
+129 basic acts of the Parliament and Council or of the Council: 12 formalised, 10 partial (a few articles), 107 to do (formalised in Lean: 17.1 %). Articles: 113 of 1,044 covered (10.8 %), 140 partly, in the 22 of 22 modelled acts that have an article list; 10 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -37,7 +37,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.20 Basic customs instruments
 
-34 acts, 33 to do.
+34 acts, 30 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -49,9 +49,9 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31982R1534](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R1534) | Reg 1534/82 | C | on the application of Decision No 5/81 of the EEC- Switzerland Joint Committee amending Protocols 1 and 2... | 02, 11 | 0/0 |  | to do |
 | [31982R3618](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R3618) | Reg 3618/82 | C | on the application of Decision No 3/82 of the EEC-Norway Joint Committee amending Protocols 1 and 2 to the... | 02, 11 | 0/0 |  | to do |
 | [31983R3627](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31983R3627) | Reg 3627/83 | C | on the application of Decision No 1/83 of the EEC-Israel Cooperation Council amending Article 30 of... | 02 | 0/0 |  | to do |
-| [31984R3388](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3388) | Reg 3388/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 |  | to do |
-| [31984R3391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3391) | Reg 3391/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 |  | to do |
-| [31984R3392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3392) | Reg 3392/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 |  | to do |
+| [31984R3388](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3388) | Reg 3388/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 | 3/3 | complete: Exchange of letters consolidating and modifying Protocol 3 with Norway: Community approval, designation of a signatory, entry into force |
+| [31984R3391](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3391) | Reg 3391/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 | 3/3 | complete: Exchange of letters consolidating and modifying Protocol 3 with Switzerland: Community approval, designation of a signatory, entry into force |
+| [31984R3392](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R3392) | Reg 3392/84 | C | concerning the conclusion of the Agreement in the form of an exchange of letters consolidating and... | 02, 11 | 0/0 | 3/3 | complete: Exchange of letters consolidating and modifying Protocol 3 with Iceland: Community approval, designation of a signatory, entry into force |
 | [31987R0678](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R0678) | Reg 678/87 | C | on the application of the system of certificates of origin provided for under the International Coffee... | 02 | 0/0 |  | to do |
 | [31988R4264](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R4264) | Reg 4264/88 | C | on the application of Decision No 1/88 of the EEC-Cyprus Association Council amending, as a consequence of... | 02 | 0/0 |  | to do |
 | [31989R2840](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2840) | Reg 2840/89 | C | on the implementation of Decision No 1/89 of the EEC- Iceland Joint Committee amending Protocol 3... | 02 | 0/0 |  | to do |
@@ -134,21 +134,21 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.40 Specific customs rules
 
-32 acts, 29 to do.
+32 acts, 24 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31972R2842](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31972R2842) | Reg 2842/72 | C | concluding an Agreement between the European Economic Community and the Republic of Iceland and adopting... | 02, 11 | 4/0 |  | to do |
 | [31973R0428](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R0428) | Reg 428/73 | C | on the application of Decisions Nos 5/72 and 4/72 of the Association Council provided for by the Agreement... | 02 | 22/0 |  | to do |
 | [31973R3573](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3573) | Reg 3573/73 | C | on the application of Decision No 2/73 of the EEC/Turkey Association Council amending Decision No 5/72 of... | 02 | 0/0 |  | to do |
-| [31975R0900](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0900) | Reg 900/75 | C | concluding the Supplementary Protocol to the Agreement between the European Economic Community and the... | 02, 11 | 0/0 |  | to do |
-| [31975R0901](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0901) | Reg 901/75 | C | concluding the Supplementary Protocol to the Additional Agreement concerning the validity, for the... | 02, 11 | 0/0 |  | to do |
+| [31975R0900](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0900) | Reg 900/75 | C | concluding the Supplementary Protocol to the Agreement between the European Economic Community and the... | 02, 11 | 0/0 | 3/3 | complete: Swiss supplementary protocol: Community approval, designation and grant of full powers, entry into force |
+| [31975R0901](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0901) | Reg 901/75 | C | concluding the Supplementary Protocol to the Additional Agreement concerning the validity, for the... | 02, 11 | 0/0 | 3/3 | complete: Supplementary protocol to the additional agreement on Swiss treaty coverage of Liechtenstein: Community approval, designation and grant of full powers, entry into force |
 | [31977R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1177) | Reg 1177/77 | C | on the conclusion of the Agreement between the European Economic Community, the Swiss Confederation and... | 02, 11 | 0/0 |  | to do |
 | [31977R1291](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1291) | Reg 1291/77 | C | on the conclusion of the Agreement in the form of an Exchange of Letters on the amendment of the Agreement... | 02, 11 | 0/1 |  | to do |
 | [31977R3026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R3026) | Reg 3026/77 | C | on the conclusion of the Supplementary Protocol to the Association Agreement between the European Economic... | 02, 11 | 0/0 |  | to do |
-| [31980R3395](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3395) | Reg 3395/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 |  | to do |
-| [31980R3396](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3396) | Reg 3396/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 |  | to do |
-| [31980R3398](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3398) | Reg 3398/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 |  | to do |
+| [31980R3395](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3395) | Reg 3395/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | 3/3 | complete: Iceland additional protocol on Greek accession: Community approval, notification under instrument Art. 12, entry into force |
+| [31980R3396](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3396) | Reg 3396/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | 3/3 | complete: Norway additional protocol on Greek accession: Community approval, notification under instrument Art. 13, entry into force |
+| [31980R3398](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3398) | Reg 3398/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | 3/3 | complete: Swiss additional protocol on Greek accession: Community approval, notification under instrument Art. 12, entry into force |
 | [31981R1492](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R1492) | Reg 1492/81 | C | on the conclusion of the Agreement on the text in the Greek language of the Agreement between the European... | 02, 11 | 0/0 |  | to do |
 | [31982R0161](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R0161) | Reg 161/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 |  | to do |
 | [31982R2690](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2690) | Reg 2690/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 |  | to do |
@@ -191,12 +191,12 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.70 International customs cooperation
 
-3 acts, 3 to do.
+3 acts, 2 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31976R3237](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R3237) | Reg 3237/76 | C | on the advance implementation of the Technical Annexes and the advance use of the specimen TIR carnet of... | 02, 07 | 0/0 |  | to do |
-| [31978R2112](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2112) | Reg 2112/78 | C | concerning the conclusion of the Customs Convention on the international transport of goods under cover of... | 02, 07, 11 | 7/21 |  | to do |
+| [31978R2112](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2112) | Reg 2112/78 | C | concerning the conclusion of the Customs Convention on the international transport of goods under cover of... | 02, 07, 11 | 7/21 | 2/2 | complete: Geneva TIR Convention of 14 November 1975: Community approval, authority to deposit ratification under Art. 52(1)(b), entry into force |
 | [31984R1262](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1262) | Reg 1262/84 | C | concerning the conclusion of the International Convention on the Harmonization of Frontier Controls of Goods | 02, 11 | 4/0 |  | to do |
 
 ## Most cited Commission acts of this chapter
