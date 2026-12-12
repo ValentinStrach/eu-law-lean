@@ -1,0 +1,25 @@
+{
+  "32013R1408": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "8"
+    ],
+    "note": "The 16 December 2024 consolidation incorporates Regulation 2025/1989. Art. 2(2) control links are computed; activity classifications are inputs. Art. 3 uses the complete Annex and both rolling ceilings; gross valuation, discounting and merger/split attribution are inputs. Art. 7(4) and the fixed-maximum ceiling rule in (5) are modelled; historic regimes and transitional declarations are outside scope.",
+    "partly": [
+      "2",
+      "3",
+      "7"
+    ],
+    "version": "02013R1408-20241216"
+  }
+}
