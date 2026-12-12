@@ -118,6 +118,9 @@ private def claims := { application with claimsAtFiling := [.priority true true 
 #guard { application with claimsAtFiling := [.priority true true true true, .exhibition true true true,
   .seniority true true true true true] }.claimNoticesComplete
 #guard !{ application with claimsAtFiling := [.exhibition true false true] }.claimNoticesComplete
+-- Art. 2(1)(h) and EUTMR Art. 39(2). The number and filing date are separate.
+#guard !(ClaimNotice.seniority true true (earlierFilingDate := false) true true).complete
+#guard !(ClaimNotice.seniority true true (earlierFilingDate := true) false true).complete
 #guard !{ application with claimsAtFiling := [.seniority true true false true true] }.claimNoticesComplete
 #guard application.review ⟨2017, 9, 30⟩ ⟨2026, 12, 12⟩ == none
 #guard application.review ⟨2017, 10, 1⟩ ⟨2018, 5, 13⟩ == none

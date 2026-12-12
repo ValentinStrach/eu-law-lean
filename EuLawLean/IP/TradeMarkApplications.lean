@@ -223,11 +223,14 @@ def languagesValid (first second : Language) : Bool :=
 
 /-- Art. 2(1)(f)-(h): particulars of each optional claim made with the application. Point (f) specifies the date and country.
 For an ordinary priority claim EUTMR Art. 35(1) additionally requires the earlier file number as well as date and
-country. For seniority the effective date is the earlier registration's, not its filing date. -/
+country. For seniority, read the effective date wording in Art. 2(1)(h) in light of
+EUTMR Art. 39(2) and EUIPO Guidelines, Part B, Section 2, point 13.2: require the filing
+date of the earlier registration in the declaration. The later examination of evidence
+can check both filing and registration dates. -/
 inductive ClaimNotice where
   | priority (declared date country number : Bool)
   | exhibition (declared exhibitionName firstDisplayDate : Bool)
-  | seniority (declared states effectiveDate registrationNumber goodsOrServices : Bool)
+  | seniority (declared states earlierFilingDate registrationNumber goodsOrServices : Bool)
   deriving Repr
 
 /-- Art. 2(1)(f)-(h): missing optional claim particulars are distinguished from deficiencies
