@@ -22350,15 +22350,14 @@
       "4",
       "5",
       "6",
+      "7",
       "8",
       "9",
       "10",
       "11",
       "12"
     ],
-    "partly": [
-      "7"
-    ],
+    "partly": [],
     "note": "Art. 7 penalties and legal action as Boolean inputs; promotional aim or effect of Art. 2(b), (c) is an input."
   },
   "32008L0090": {
@@ -23513,12 +23512,11 @@
       "3",
       "4",
       "5",
+      "6",
       "7",
       "8"
     ],
-    "partly": [
-      "6"
-    ],
+    "partly": [],
     "note": "CELLAR records no amending act; three corrigenda concern the SV, EL and PL versions only. Annexes I and II list four-digit headings only. Annex III form and the customs-code end-use procedure not modelled."
   },
   "32008R0767": {
@@ -23862,6 +23860,7 @@
     "covered": [
       "1",
       "2",
+      "3",
       "3a",
       "4",
       "5",
@@ -23869,9 +23868,7 @@
       "7",
       "8"
     ],
-    "partly": [
-      "3"
-    ],
+    "partly": [],
     "note": "Art. 3 as Boolean inputs; Annex I qualitative duties (facilities, apparatus, test systems, SOP content) as Boolean inputs."
   },
   "32002R2368": {
@@ -23978,13 +23975,12 @@
     "covered": [
       "1",
       "2",
+      "3",
+      "4",
       "5",
       "6"
     ],
-    "partly": [
-      "3",
-      "4"
-    ],
+    "partly": [],
     "note": "No dates in the text: EEC Treaty entry into force (1.1.1958) and end of transitional period (31.12.1969) are assumptions. Art. 3 proportionality and Art. 4(1) 'all necessary steps' are Boolean inputs."
   },
   "32019R0787": {
