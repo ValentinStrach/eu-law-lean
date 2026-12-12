@@ -247,4 +247,54 @@ def withTermination : MemberStateOptions := { noOptions with nationalTermination
 #guard terminationLawful withTermination [.nationalCase] ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩
 #guard !terminationLawful noOptions [] ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩
 
+-- A bank decides on 15 January to close an inactive account and informs the consumer on
+-- 1 February. The notice explains the complaint procedure and the right to contact each body,
+-- and supplies contact details for both. The notice period runs from 1 February.
+private def januaryDecision : Date := ⟨2026, 1, 15⟩
+private def aprilEffect : Date := ⟨2026, 4, 1⟩
+private def februaryNotice : TerminationNotice :=
+  { informedOn := ⟨2026, 2, 1⟩, written := true, freeOfCharge := true, groundsGiven := true,
+    justificationGiven := true, disclosureRestriction := none, complaintProcedureAvailable := true,
+    complaintProcedureExplained := true, competentAuthority := ⟨true, true⟩,
+    designatedADRBody := ⟨true, true⟩ }
+private def inactiveAccountNotice (n : TerminationNotice) : Bool :=
+  terminationWithNoticeLawful noOptions [.inactivity] januaryDecision aprilEffect (some n)
+#guard inactiveAccountNotice februaryNotice
+#guard !terminationWithNoticeLawful noOptions [.inactivity] januaryDecision ⟨2026, 3, 15⟩
+  (some februaryNotice)
+#guard !terminationWithNoticeLawful noOptions [.inactivity] januaryDecision aprilEffect none
+#guard !inactiveAccountNotice { februaryNotice with groundsGiven := false }
+#guard !inactiveAccountNotice { februaryNotice with justificationGiven := false }
+
+-- A public-policy conflict precludes disclosing the grounds. The consumer must still
+-- receive a written, free notification and advice on how to challenge the decision.
+private def restrictedNotice : TerminationNotice :=
+  { februaryNotice with groundsGiven := false, justificationGiven := false,
+                        disclosureRestriction := some .publicPolicy }
+#guard inactiveAccountNotice restrictedNotice
+#guard inactiveAccountNotice { restrictedNotice with disclosureRestriction := some .nationalSecurity }
+#guard !inactiveAccountNotice { restrictedNotice with written := false }
+#guard !inactiveAccountNotice { restrictedNotice with freeOfCharge := false }
+#guard !inactiveAccountNotice { restrictedNotice with complaintProcedureExplained := false }
+#guard !inactiveAccountNotice { restrictedNotice with competentAuthority := ⟨true, false⟩ }
+#guard !inactiveAccountNotice { restrictedNotice with designatedADRBody := ⟨false, true⟩ }
+-- If there is no complaint procedure to describe, the remaining advice is still required.
+#guard inactiveAccountNotice { restrictedNotice with
+  complaintProcedureAvailable := false, complaintProcedureExplained := false }
+#guard !inactiveAccountNotice { restrictedNotice with
+  complaintProcedureAvailable := false, designatedADRBody := ⟨true, false⟩ }
+
+-- Deliberate illegal use permits the bank to terminate immediately. A later notice cannot
+-- shift the effective date to February. Paragraph 5 also applies to an immediate termination.
+#guard terminationWithNoticeLawful noOptions [.illegalUse] januaryDecision januaryDecision
+  (some { februaryNotice with informedOn := januaryDecision, groundsGiven := false, justificationGiven := false })
+#guard !terminationWithNoticeLawful noOptions [.illegalUse] januaryDecision februaryNotice.informedOn
+  (some februaryNotice)
+#guard !terminationWithNoticeLawful noOptions [.illegalUse] januaryDecision januaryDecision
+  (some { februaryNotice with informedOn := januaryDecision, competentAuthority := ⟨false, true⟩ })
+-- If the bank also invokes an established ordinary notice ground, its written, free
+-- notification obligations still apply under the stated mixed-grounds reading.
+#guard !terminationWithNoticeLawful noOptions [.illegalUse, .secondAccount] januaryDecision januaryDecision
+  (some { februaryNotice with informedOn := januaryDecision, freeOfCharge := false })
+
 end EuLaw.Finance.PaymentAccounts.Tests

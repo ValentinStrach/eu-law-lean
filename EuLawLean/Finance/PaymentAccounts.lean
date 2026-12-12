@@ -78,7 +78,9 @@ laundering) are kept as written in the text.
 * Art. 18(1) and (2): free of charge or reasonable fee; reasonable fees for non-compliance.
 * Art. 19(2)(a) to (e): termination grounds, (b) no transaction for more than 24 consecutive
   months; Art. 19(3): national cases; Art. 19(4): two months' notice for (b), (d), (e) and
-  national cases, immediate effect for (a) and (c).
+  national cases, immediate effect for (a) and (c). The combined decision and notification
+  check covers written reasons and justification free of charge, the disclosure exception
+  and Art. 19(5) complaint procedures and contact information.
 * Art. 27(1): Member State information by 18 September 2018 and every two years; Art. 28(1):
   Commission report by 18 September 2019.
 * Art. 29(1): transposition and application from 18 September 2016; Art. 29(2)(a): Art. 3 from
@@ -108,9 +110,15 @@ laundering) are kept as written in the text.
 8. Art. 19(2) to (4): once the bank terminates on ground (a) or qualifying ground (c), the
    effect is immediate, represented at day resolution. Otherwise at least two months' notice
    is required. For mixed grounds we apply the immediate rule when the bank relies on an
-   established (a) or (c) ground. At least one ground must qualify. The decision/notice date
-   is the date the bank acts, not the date when it discovered the facts. "More than 24
-   consecutive months" means strictly after the same day 24 months after the last transaction.
+   established (a) or (c) ground. At least one ground must qualify. For a notice ground
+   the two months run from informing the consumer. For an immediate ground the date of effect
+   is the date the bank terminates. "More than 24 consecutive months" means strictly after
+   the same day 24 months after the last transaction.
+   We read "unless such disclosure" as permitting the grounds and justification to be
+   withheld for national security or public policy. For a notice ground we still check a
+   written, free notification, including when a qualifying immediate ground is also relied on.
+   Art. 19(5) applies to both types of termination. It sets no separate deadline for notifying
+   an immediate termination. Formalities under any other applicable law are outside this check.
 9. Art. 29(2)(b) to (d) and Art. 3(5) run from the entry into force of the delegated act of
    Art. 3(4), taken as an input (it was not checked in this run).
 
@@ -119,7 +127,7 @@ Pending proposals were not checked against their text; none is modelled.
 Not modelled: Art. 3 content of the lists, Art. 4(4) to (7) glossary and ITS, Art. 5(4) and
 (5), Art. 7(2) and (4), Art. 15, Art. 16(1), (8) and (10), verification under Art. 16(5)
 and the notice formalities and complaint information under Art. 16(7), Art. 17(2), (3), (4)
-and (7), Art. 18(3) and (4), notice formalities under Art. 19(4), Art. 19(1) and (5),
+and (7), Art. 18(3) and (4), the Art. 19(1) framework-contract cross-reference,
 Art. 20, Arts. 21 to 26 (authorities, cooperation,
 dispute resolution, Art. 25 mechanism, penalties), Art. 31.
 -/
@@ -1034,6 +1042,66 @@ def terminationLawful (o : MemberStateOptions) (gs : List TerminationGround)
   gs.any (groundAvailable o) &&
     if gs.any TerminationGround.immediate then effect == notice
     else decide (notice.addMonths 2 ≤ effect)
+
+/-- Art. 19(4): grounds on which disclosure of the reasons would conflict with a protected
+    objective. The bank's preference for confidentiality is insufficient. -/
+inductive DisclosureRestriction where
+  | nationalSecurity | publicPolicy
+  deriving DecidableEq, Repr
+
+/-- Art. 19(5): the notification explains the right to contact a particular body and
+    gives its relevant contact details. -/
+structure RecourseContact where
+  rightExplained : Bool
+  detailsGiven : Bool
+  deriving Repr
+
+/-- Art. 19(4) and (5): the notification of the bank's decision, as received by the consumer.
+    A disclosure restriction is a finding about disclosure in this particular case. -/
+structure TerminationNotice where
+  informedOn : Date
+  written : Bool
+  freeOfCharge : Bool
+  groundsGiven : Bool
+  justificationGiven : Bool
+  disclosureRestriction : Option DisclosureRestriction
+  complaintProcedureAvailable : Bool
+  complaintProcedureExplained : Bool
+  competentAuthority : RecourseContact
+  designatedADRBody : RecourseContact
+  deriving Repr
+
+/-- Art. 19(5): the procedure to challenge the termination is explained if one exists.
+    Advice and relevant contact details for both bodies are unconditional. -/
+def TerminationNotice.recourseAdviceComplete (n : TerminationNotice) : Bool :=
+  (!n.complaintProcedureAvailable || n.complaintProcedureExplained) &&
+    n.competentAuthority.rightExplained && n.competentAuthority.detailsGiven &&
+    n.designatedADRBody.rightExplained && n.designatedADRBody.detailsGiven
+
+/-- Art. 19(2) to (5): assess the grounds, date of effect and the notification actually given.
+    For immediate termination `decided` is the day the bank terminates. A notice period runs
+    from `informedOn`. For an invoked qualifying notice ground, check written and free notice
+    even when the reasons may be withheld. All notifications must supply the Art. 19(5) advice. -/
+def terminationWithNoticeLawful (o : MemberStateOptions) (gs : List TerminationGround)
+    (decided effect : Date) (notification : Option TerminationNotice) : Bool :=
+  match notification with
+  | none => false
+  | some n =>
+    let timingFrom := if gs.any TerminationGround.immediate then decided else n.informedOn
+    let usesNoticeGround := gs.any fun g => groundAvailable o g && !g.immediate
+    let reasonsOk := n.disclosureRestriction.isSome || (n.groundsGiven && n.justificationGiven)
+    n.recourseAdviceComplete && decide (decided ≤ n.informedOn) &&
+      terminationLawful o gs timingFrom effect &&
+      (!usesNoticeGround || (n.written && n.freeOfCharge && reasonsOk))
+
+/-- Art. 19(5): every termination accepted by the combined check includes the complaint
+    and contact advice, including where reasons are withheld under Art. 19(4). -/
+theorem termination_requires_recourse_advice (o : MemberStateOptions) (gs : List TerminationGround)
+    (decided effect : Date) (n : TerminationNotice)
+    (h : terminationWithNoticeLawful o gs decided effect (some n) = true) :
+    n.recourseAdviceComplete = true := by
+  simp only [terminationWithNoticeLawful, Bool.and_eq_true] at h
+  exact h.1.1.1
 
 /-- Art. 19(4): when a bank terminates on a qualifying immediate ground, a lawful termination
     takes effect on its decision date, including when another ground was also invoked. -/
