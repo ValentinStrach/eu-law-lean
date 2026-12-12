@@ -193,6 +193,13 @@ private def continuingLoan : Consequences := { canContinueWithout := true }
   { continuingLoan with consumerWaives := true }
 #guard !mayDisapplyElementAlone .minimum .b2c {} separateFee continuingLoan
 
+-- C-19/20, paras. 72 to 75: the court finds the default-interest uplift is an entire
+-- unfair term distinct from the ordinary interest obligation, although drafted together.
+-- The whole-term remedy needs no finding about national legislation on partial deletion.
+#guard !termBinds .minimum .b2c badTerm continuingLoan
+#guard termBinds .minimum .b2c
+  { subject := .price, transparency := .full } continuingLoan
+
 /- Art. 6(2), C-70/03: the parties chose non-Member law. The court found a close
     connection. Even if that law would enforce this term, the EU minimum applies. -/
 private def connectedChoice : LawChoice := ⟨true, true⟩

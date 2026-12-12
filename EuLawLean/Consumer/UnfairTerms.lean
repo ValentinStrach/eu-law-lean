@@ -384,7 +384,10 @@ structure Severance where
 /-- Art. 6(1), Art. 7(1), C-19/20, para. 80 and C-80/21 to C-82/21, paras. 62 to 64:
     the conditions for disapplying this element alone under Bank BPH, leaving the rest
     binding. Assess unfairness for the proposed obligation and consider whether the contract
-    can continue after that removal. A false result leaves whole-term remedies open. -/
+    can continue after that removal. A false result leaves whole-term remedies open. For
+    example, unfair default interest and ordinary interest may be distinct terms even if
+    drafted together. Disapply the whole default-interest term through the ordinary remedy
+    (C-19/20, paras. 72 to 75, citing C-96/16 and C-94/17). -/
 def mayDisapplyElementAlone (n : NationalLaw) (p : Parties) (element : Term)
     (s : Severance) (c : Consequences) : Bool :=
   unfair n p element && s.separateObligation && s.individuallyAssessable &&
