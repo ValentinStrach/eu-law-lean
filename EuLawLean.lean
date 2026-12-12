@@ -368,6 +368,8 @@ import EuLawLean.Competition.TransparencyDirectiveTests
 import EuLawLean.Social.DrivingTime
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
+import EuLawLean.Social.ELA
+import EuLawLean.Social.ELATests
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
 import EuLawLean.Social.WorkersFreeMovement
