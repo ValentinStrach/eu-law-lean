@@ -876,4 +876,37 @@ def art62Compliant (chargedOnForeign chargedOnDomestic : Nat) : Bool :=
     Arts. 1, 2, 6, 9, 10 and 11 apply from 1 January 2009, when 69/355 is repealed (Art. 16). -/
 def appliesFrom : Date := ⟨2009, 1, 1⟩
 
+/-! ## Directive 86/560/EEC, Arts. 6 to 8: report, provisions ceasing to have effect, addressees -/
+
+/-- Art. 5(1) of Directive 86/560: the date by which the Directive is brought into force. -/
+def thirteenthImplementationDate : Date := ⟨1988, 1, 1⟩
+
+/-- Art. 6 of Directive 86/560: the Commission reports, after consulting the Member States,
+    within three years of the Art. 5 date, in particular on Art. 2(2). -/
+def thirteenthReportDeadline : Date := ⟨1991, 1, 1⟩
+
+/-- Art. 7 of Directive 86/560: the provisions that cease to have effect. -/
+inductive Thirteenth7Ceasing where
+  /-- The last sentence of Art. 17(4) of Directive 77/388/EEC. -/
+  | sixthDirective17_4LastSentence
+  /-- Art. 8 of Directive 79/1072/EEC. -/
+  | eighthDirective8
+  deriving DecidableEq, Repr
+
+/-- Art. 7 of Directive 86/560: in a Member State, the provisions cease to have effect from the
+    date it implemented the Directive and at all events from 1 January 1988. -/
+def thirteenthCeasedOn (implemented : Option Date) (d : Date) : Bool :=
+  decide (thirteenthImplementationDate ≤ d) ||
+    match implemented with
+    | some i => decide (i ≤ d)
+    | none => false
+
+/-- Art. 7 of Directive 86/560: from 1 January 1988 they have ceased everywhere. -/
+theorem thirteenth_ceased_after_deadline (i : Option Date) (d : Date)
+    (h : thirteenthImplementationDate ≤ d) : thirteenthCeasedOn i d = true := by
+  simp [thirteenthCeasedOn, h]
+
+/-- Art. 8 of Directive 86/560: addressed to the Member States. -/
+def thirteenthAddressees : List String := ["Member States"]
+
 end EuLaw.Tax.OldIndirect

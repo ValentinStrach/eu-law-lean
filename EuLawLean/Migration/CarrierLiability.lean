@@ -185,4 +185,24 @@ def proceedingsCompliant (defence appeal : Bool) : Bool := defence && appeal
 theorem no_appeal_not_compliant (d : Bool) : proceedingsCompliant d false = false := by
   cases d <;> rfl
 
+/-! ## Arts. 1, 7(2), 7(3) and 9 -/
+
+/-- Art. 1: the Directive supplements Art. 26 of the Schengen Convention and defines conditions
+    for its implementation; it does not replace it. -/
+def art1Supplements : String := "Art. 26 of the Convention implementing the Schengen Agreement"
+
+/-- Art. 7(2) and (3): the form of the national measures. -/
+structure Art7Form where
+  /-- Art. 7(2): reference to the Directive in the measures or on their official publication. -/
+  referenceMade : Bool
+  /-- Art. 7(3): the main provisions communicated to the Commission. -/
+  mainProvisionsCommunicated : Bool
+  deriving Repr
+
+/-- Art. 7(2) and (3): both formal requirements are met. -/
+def Art7Form.ok (f : Art7Form) : Bool := f.referenceMade && f.mainProvisionsCommunicated
+
+/-- Art. 9: addressed to the Member States in accordance with the EC Treaty. -/
+def art9Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.CarrierLiability

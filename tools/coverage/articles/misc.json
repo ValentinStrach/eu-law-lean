@@ -6064,18 +6064,19 @@
     "covered": [
       "1",
       "2",
+      "3",
       "4",
       "5",
       "6",
       "7",
       "8",
+      "9",
       "10",
-      "11"
+      "11",
+      "12"
     ],
-    "partly": [
-      "3"
-    ],
-    "note": "Art. 3 factors and the evaluative findings of Art. 4 are Boolean inputs; Arts. 9 and 12 not modelled."
+    "partly": [],
+    "note": "Art. 3 factors and the evaluative findings of Art. 4 are Boolean inputs; Arts. 9 and 12 modelled."
   },
   "32019L1024": {
     "version": "32019L1024",
@@ -8311,16 +8312,15 @@
       "1",
       "2",
       "3",
+      "4",
+      "5",
+      "6",
       "7",
       "8",
       "9",
       "10"
     ],
-    "partly": [
-      "4",
-      "5",
-      "6"
-    ],
+    "partly": [],
     "note": "Arts. 4, 5 and 6: remedy, data protection and the prior examination are Boolean inputs. Art. 7 is detailed through Council Decision 2004/191, read on CELLAR. Ireland is not mentioned in the Directive."
   },
   "32020L1828": {
@@ -11890,13 +11890,12 @@
       "4"
     ],
     "covered": [
-      "4"
-    ],
-    "partly": [
       "1",
       "2",
-      "3"
+      "3",
+      "4"
     ],
+    "partly": [],
     "note": "Annex I structure and divisions only; codes and correspondence tables not transcribed"
   },
   "32013L0029": {
@@ -13521,14 +13520,13 @@
       "5"
     ],
     "covered": [
+      "1",
+      "2",
+      "3",
       "4",
       "5"
     ],
-    "partly": [
-      "1",
-      "2",
-      "3"
-    ],
+    "partly": [],
     "note": "Art. 1 implements the annexed Agreement: Clauses 3, 8(2) and 9 in full, Clauses 4(1)(b), 5, 6, 7 and 8(3) as Boolean inputs, Clause 8(1) not modelled."
   },
   "32018R0302": {
@@ -21023,17 +21021,16 @@
     ],
     "covered": [
       "1",
+      "2",
+      "3",
       "4",
       "5",
+      "6",
       "7",
       "8",
       "9"
     ],
-    "partly": [
-      "2",
-      "3",
-      "6"
-    ],
+    "partly": [],
     "note": "Art. 2(1) toxicological unacceptability and Art. 2(2) ALARA, Art. 3 consultation and Art. 6 annual report only as inputs or constants; no maximum level modelled."
   },
   "32004R0851": {
@@ -22153,17 +22150,16 @@
       "3",
       "4",
       "5",
+      "6",
+      "7",
       "8",
       "9",
       "10",
+      "11",
       "11a",
       "12"
     ],
-    "partly": [
-      "6",
-      "7",
-      "11"
-    ],
+    "partly": [],
     "note": "Licensing requirement, Annexes I to III, customs verification and dates modelled; Arts. 6, 7 and 11 only as Boolean inputs or a procedure reference; licence validity periods are inputs (not set by the Regulation)."
   },
   "32014R0609": {
@@ -24360,18 +24356,17 @@
       "9"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
       "4",
+      "5",
       "6",
       "7",
       "8",
       "9"
     ],
-    "partly": [
-      "1",
-      "2",
-      "5"
-    ],
+    "partly": [],
     "note": "Annexes I and II replaced by Regulation 849/2010 and amended by Regulation 2025/447 (NACE Rev. 2.1 from reference year 2026); Annex III not modelled; no delegated acts (regulatory procedure with scrutiny)"
   },
   "32021R1147": {
@@ -24469,14 +24464,13 @@
     "covered": [
       "1",
       "2",
+      "3",
       "4",
+      "5",
+      "6",
       "7"
     ],
-    "partly": [
-      "3",
-      "5",
-      "6"
-    ],
+    "partly": [],
     "note": "Arts. 3(b), 5(4), 6(3) and 6(5): 'as soon as possible' and 'immediately' are Boolean inputs. Annex points 5 and 6 are images; letters read as A to Z capitals and the slashed zero accepted as 0."
   },
   "32015R0757": {

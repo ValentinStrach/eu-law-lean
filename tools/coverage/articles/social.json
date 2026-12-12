@@ -1279,13 +1279,16 @@
       "8",
       "9",
       "10",
+      "12",
+      "13",
       "14",
       "15",
       "16",
       "17",
-      "18"
+      "18",
+      "19"
     ],
-    "note": "Art. 11 deleted by Directive 2024/1500 from 19 June 2026; Arts. 12, 13 and 19 not modelled",
+    "note": "Art. 11 deleted by Directive 2024/1500 from 19 June 2026; Arts. 12, 13 and 19 modelled as duties and addressees",
     "partly": [],
     "version": "02010L0041-20260619"
   },
@@ -2434,19 +2437,20 @@
       "11"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
       "5",
       "6",
+      "7",
       "8",
       "9",
-      "10"
+      "10",
+      "11"
     ],
-    "note": "Art. 7(2) (non-regression), Art. 6(5) and Art. 8(2) not modelled; Arts. 1 and 11 not operative",
-    "partly": [
-      "7"
-    ],
+    "note": "Art. 7(2) non-regression modelled with scores; Art. 6(5) and Art. 8(2) not modelled; Arts. 1 and 11 modelled",
+    "partly": [],
     "version": "32014L0050"
   },
   "32014L0059": {
@@ -5318,15 +5322,15 @@
       "4",
       "5",
       "6",
-      "8",
-      "10",
-      "11"
-    ],
-    "partly": [
       "7",
-      "9"
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
     ],
-    "note": "Art. 4 modelled as equal treatment of movers and comparable stayers; Art. 7 adequacy and Art. 9 procedure are Boolean inputs; Art. 12 not operative"
+    "partly": [],
+    "note": "Art. 4 modelled as equal treatment of movers and comparable stayers; Art. 7 adequacy and Art. 9 procedure are Boolean inputs; Art. 12 addressees modelled"
   },
   "32003R0859": {
     "version": "32003R0859",

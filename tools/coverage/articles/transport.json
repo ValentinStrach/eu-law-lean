@@ -368,14 +368,13 @@
       "4",
       "5",
       "6",
+      "7",
+      "8",
+      "9",
       "10",
       "11"
     ],
-    "partly": [
-      "7",
-      "8",
-      "9"
-    ],
+    "partly": [],
     "note": "Consolidated version 01992R3577-20130701; the only amendment is the Croatian Act of Accession (Art. 6(4) to (6)). All Art. 6 derogations have expired. The Euros register was never approved. Art. 2(5) disturbance criteria are Boolean inputs."
   },
   "32009R1072": {
@@ -792,16 +791,15 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
+      "3a",
       "5",
+      "6",
       "7",
       "8"
     ],
-    "partly": [
-      "2",
-      "3a",
-      "6"
-    ],
+    "partly": [],
     "note": "Montreal limits are parameters; the 2026/2202 amendments (from 23.10.2027) are modelled as a second wording"
   },
   "32008L0068": {
@@ -3279,17 +3277,16 @@
       "2",
       "3",
       "5",
+      "6",
       "6a",
       "6b",
       "7",
+      "7a",
+      "7b",
       "8",
       "9"
     ],
-    "partly": [
-      "6",
-      "7a",
-      "7b"
-    ],
+    "partly": [],
     "note": "Art. 4 deleted. Art. 6 first to third indents are Boolean inputs."
   },
   "32009R0392": {

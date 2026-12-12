@@ -6,11 +6,10 @@
       "2"
     ],
     "covered": [
+      "1",
       "2"
     ],
-    "partly": [
-      "1"
-    ],
+    "partly": [],
     "note": "The English OJ text and the French consolidation 02016R1823-20161019 were checked. All nine forms are assigned to their procedural uses. Selected Annex I bank identification and inquiry rules and Annex II distribution of Parts A and B are modelled; other individual form fields are outside the model."
   }
 }

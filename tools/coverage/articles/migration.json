@@ -1271,16 +1271,17 @@
       "9"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
       "5",
       "6",
-      "8"
+      "7",
+      "8",
+      "9"
     ],
-    "partly": [
-      "7"
-    ],
+    "partly": [],
     "note": "original text, never amended; amounts are whole euros; dissuasiveness and the protection bar of Art. 4(2) are Boolean inputs"
   }
 }
