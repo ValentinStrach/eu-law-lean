@@ -15,6 +15,8 @@ original text is the text in force. Recitals 33 and 34 were read: Ireland and th
 Kingdom took part; Denmark is not bound. For applications involving the United Kingdom,
 Art. 69(1)(a) of the [Withdrawal Agreement, consolidated 3 February 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02020W%2FTXT-20260203)
 preserves applications received by the receiving authority before the end of the transition.
+For historical applications Art. 2(3) uses membership at submission, including the
+[2004, 2007 and 2013 accessions](https://european-union.europa.eu/principles-countries-history/eu-enlargement_en).
 Dates used for that cutoff are Brussels dates (31 December 2020 ends at 23:00 UK time).
 A request for an acknowledgement within seven days under Art. 69(1)(a) can establish timely
 receipt; it does not extend the receipt deadline. Domestic assistance may go further (Art. 19),
@@ -199,6 +201,15 @@ def boundForReceipt (receipt : Option Date) (s : Country) : Bool :=
   if s == .UK then receipt.any (fun d => decide (entryIntoForce ≤ d ∧ d < ⟨2021, 1, 1⟩))
   else bound s
 
+/-- Art. 2(1), (3): the earliest date the State can participate while the Directive is in
+    force. For States joining after publication, this is their accession date. Denmark and
+    third States remain excluded separately by `boundForReceipt`. -/
+private def earliestParticipation : Country → Date
+  | .CY | .CZ | .EE | .HU | .LV | .LT | .MT | .PL | .SK | .SI => ⟨2004, 5, 1⟩
+  | .BG | .RO => ⟨2007, 1, 1⟩
+  | .HR => ⟨2013, 7, 1⟩
+  | _ => entryIntoForce
+
 /-- Art. 2(1): domicile or habitual residence in a participating State other than the venue. -/
 private def crossBorderAmong (participates : Country → Bool) (k : Connections) (s : Country) : Bool :=
   participates s && k.states.any (fun c => participates c && c != s)
@@ -250,7 +261,8 @@ def History.asOf (h : History) (d : Date) : Option Connections :=
 def crossBorderAt (h : History) (submitted : Date) (v : Venue)
     (received : Option Date := none) : Bool :=
   let receipt := received.filter (fun d => decide (submitted ≤ d))
-  (h.asOf submitted).any (fun k => crossBorderAmong (boundForReceipt receipt) k v.state)
+  let participates := fun s => boundForReceipt receipt s && decide (earliestParticipation s ≤ submitted)
+  (h.asOf submitted).any (fun k => crossBorderAmong participates k v.state)
 
 /-- Helper for Art. 2(3): a later entry does not change the connections at an earlier date. -/
 theorem asOf_append_later (h : History) {d d' : Date} (k : Connections) (hlt : d < d') :

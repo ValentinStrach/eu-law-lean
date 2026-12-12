@@ -156,6 +156,20 @@ private def frenchClaim : Application :=
 #guard applicable FR UK true .hague1980 (some ⟨2020, 12, 31⟩) == .directive
 #guard applicable FR UK true .hague1980 (some ⟨2021, 1, 1⟩) == .hague1980
 
+-- Art. 2(3): the applicant must have a qualifying connection on filing. Croatia's
+-- accession between filing and UK receipt cannot retrospectively make the claim cross-border.
+private def croatianClaim : Application :=
+  { londonClaim with
+    history := [(⟨2012, 1, 1⟩, ⟨[HR], some HR⟩)]
+    submitted := ⟨2013, 6, 30⟩
+    receivingAuthorityReceipt := some ⟨2013, 7, 2⟩ }
+#guard !croatianClaim.withinDirective
+#guard Application.withinDirective { croatianClaim with submitted := ⟨2013, 7, 1⟩ }
+#guard !crossBorderAt [(⟨2006, 1, 1⟩, ⟨[RO], none⟩)] ⟨2006, 12, 31⟩ (.court FR)
+#guard crossBorderAt [(⟨2006, 1, 1⟩, ⟨[RO], none⟩)] ⟨2007, 1, 1⟩ (.court FR)
+#guard !crossBorderAt [(⟨2003, 2, 1⟩, polishResident)] ⟨2004, 4, 30⟩ (.court DE)
+#guard crossBorderAt [(⟨2003, 2, 1⟩, polishResident)] ⟨2004, 5, 1⟩ (.court DE)
+
 -- The same applicant in Danish courts: outside the Directive
 #guard !Application.mustGrant noOptions { salplachta with venue := .court DK }
 -- A legal person: outside the Directive (C-279/09: Art. 47 of the Charter instead)
