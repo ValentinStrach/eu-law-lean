@@ -1027,6 +1027,8 @@ import EuLawLean.Economy.VATOwnResources
 import EuLawLean.Economy.VATOwnResourcesTests
 import EuLawLean.Energy.ACER
 import EuLawLean.Energy.ACERTests
+import EuLawLean.Energy.CACM
+import EuLawLean.Energy.CACMTests
 import EuLawLean.Economy.FiscalRules
 import EuLawLean.Economy.FiscalRulesTests
 import EuLawLean.Economy.MinimumReserves
