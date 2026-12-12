@@ -1,0 +1,82 @@
+{
+  "jurisdiction": "EU",
+  "scope": [
+    "regulations",
+    "directives",
+    "decisions"
+  ],
+  "as_of": "2026-12-11",
+  "as_known_on": "2026-12-11",
+  "sources": [
+    {
+      "name": "eu-law-lean, cross-reference findings",
+      "url": "https://github.com/ValentinStrach/eu-law-lean",
+      "commit": "6b4056de8b00c777ab439d3a541aa9b366b6614a",
+      "file": "EuLawLean/CrossRef/Data/Digital.lean",
+      "sha256": "5f95bef16a471dc699ed09f378edf5e4d832d9500f365fc0a4a86d5d1dcfabe4",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "name": "eu-law-lean, cross-reference findings",
+      "url": "https://github.com/ValentinStrach/eu-law-lean",
+      "commit": "6b4056de8b00c777ab439d3a541aa9b366b6614a",
+      "file": "EuLawLean/CrossRef/Data/Consumer.lean",
+      "sha256": "e8505f7dd9b99cff7811d7a8c99414746db45e6444414b5be9344495bd0155ce",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "name": "eu-law-lean, cross-reference findings",
+      "url": "https://github.com/ValentinStrach/eu-law-lean",
+      "commit": "6b4056de8b00c777ab439d3a541aa9b366b6614a",
+      "file": "EuLawLean/CrossRef/Data/Transport.lean",
+      "sha256": "257144d8c8d78bf9002976b7978e5e0ab49d25d835634f0719d11fed8ad46704",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "name": "eu-law-lean, cross-reference findings",
+      "url": "https://github.com/ValentinStrach/eu-law-lean",
+      "commit": "6b4056de8b00c777ab439d3a541aa9b366b6614a",
+      "file": "EuLawLean/CrossRef/Data/Agriculture.lean",
+      "sha256": "54605131002372c68fe8bfc547ff48330873f66982bfcc3743e9c48eef45600a",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "name": "eu-law-lean, cross-reference findings",
+      "url": "https://github.com/ValentinStrach/eu-law-lean",
+      "commit": "6b4056de8b00c777ab439d3a541aa9b366b6614a",
+      "file": "EuLawLean/CrossRef/Data/All.lean",
+      "sha256": "e05d8ed1229b56905361fcb8a71a4062bcad40cb3187d270eb08f9b1a23ff16d",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "name": "eu-law-lean, cross-reference findings",
+      "url": "https://github.com/ValentinStrach/eu-law-lean",
+      "commit": "6b4056de8b00c777ab439d3a541aa9b366b6614a",
+      "file": "reports/2026-12-all-eu-law-dangling-references-preliminary.md",
+      "sha256": "18e105d59d92381df4ebbbcadaf978ac0bf86634f3885f0ead52865d174d8906",
+      "retrieved": "2026-12-11"
+    },
+    {
+      "name": "Cellar, the Publications Office of the European Union, SPARQL endpoint",
+      "register": "cellar",
+      "url": "https://publications.europa.eu/webapi/rdf/sparql",
+      "retrieved": "2026-12-11",
+      "note": "Act metadata only: entry into force, end of validity, in-force flag, repealed by. No text was read to date a row."
+    },
+    {
+      "name": "The run these rows come from",
+      "url": "https://github.com/checkablelaw/vlrs/tree/main/runs/eu",
+      "retrieved": "2026-12-11",
+      "note": "Run on eu-law-lean at 1a04dd41b1b63a928e2643bde9588a707b856429; only rows whose pair is still in the same list at 6b4056de8b00c777ab439d3a541aa9b366b6614a are kept here."
+    }
+  ],
+  "levels": [
+    "references"
+  ],
+  "prover": "none (Cellar metadata lookups)",
+  "results": "results/",
+  "licence": {
+    "code": "Apache-2.0",
+    "data": "Apache-2.0"
+  }
+}
