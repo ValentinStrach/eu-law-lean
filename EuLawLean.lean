@@ -1739,3 +1739,7 @@ import EuLawLean.Climate.CarbonGovernance
 import EuLawLean.Climate.CarbonGovernanceTests
 import EuLawLean.Climate.PermanentRemovalMethods
 import EuLawLean.Climate.PermanentRemovalMethodsTests
+import EuLawLean.Social.PostingDrivers
+import EuLawLean.Social.PostingDriversTests
+import EuLawLean.Social.DriverControls
+import EuLawLean.Social.DriverControlsTests
