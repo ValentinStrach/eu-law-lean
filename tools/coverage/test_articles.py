@@ -99,6 +99,28 @@ class ArticleExtractionTests(unittest.TestCase):
         text = document(article("13", "<p>An old HTML entity: &nbsp;</p>"))
         self.assertEqual(articles.document_articles(text), (["13"], []))
 
+    def test_legacy_quoted_heading_in_amendment_list(self):
+        # 02018R1861-20210803 Art. 63 quotes Articles 27a and 27b of the earlier act.
+        text = (b'<html><body><p class="title-article-norm">Article 63</p>'
+                b'<div><p>The following provisions are inserted:</p>'
+                b'<p class="title-article-quoted">&#8216;Article 27a</p><p>First.</p>'
+                b'<p class="title-article-quoted">Article <span>27b</span></p><p>Second.</p></div>'
+                b'<p class="title-article-norm">Article 64</p><p>Final.</p></body></html>')
+        self.assertEqual(articles.document_articles(text), (["63", "64"], []))
+
+    def test_legacy_quote_does_not_mask_real_deleted_article(self):
+        text = (b'<html><body><p class="title-article-norm">Article 1</p>'
+                b'<div><p class="title-article-quoted">Article 3</p><p>Quoted rule.</p></div>'
+                b'<p class="title-article-norm">Article 2</p><p>Own rule.</p>'
+                b'<p class="title-article-norm">Article 3</p><p>(deleted)</p></body></html>')
+        self.assertEqual(articles.document_articles(text), (["1", "2"], ["3"]))
+
+    def test_legacy_unclassified_heading_preserves_flat_scan(self):
+        text = (b'<html><body><p class="title-article-norm">Article 1</p><p>Rule.</p>'
+                b'<p class="title-article-quoted">Article 5</p><p>Quoted.</p>'
+                b'<p>Article 2</p><p>Not marked.</p></body></html>')
+        self.assertEqual(articles.document_articles(text), (["1", "5", "2"], []))
+
     def test_older_html_still_uses_the_line_parser(self):
         text = b'<html><body><p>Article 1<p>Original rule.<p>Article 2<p>(repealed)'
         self.assertEqual(articles.document_articles(text), (["1"], ["2"]))
