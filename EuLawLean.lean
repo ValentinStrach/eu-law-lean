@@ -1685,3 +1685,7 @@ import EuLawLean.Competition.FisheryDeMinimis
 import EuLawLean.Competition.FisheryDeMinimisTests
 import EuLawLean.Programmes.ExpenditureChecks
 import EuLawLean.Programmes.ExpenditureChecksTests
+import EuLawLean.Banking.FundSpreading
+import EuLawLean.Banking.FundSpreadingTests
+import EuLawLean.Banking.FundDeferral
+import EuLawLean.Banking.FundDeferralTests
