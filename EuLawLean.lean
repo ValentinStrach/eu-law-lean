@@ -1773,3 +1773,5 @@ import EuLawLean.Transport.InlandCabotage
 import EuLawLean.Transport.InlandCabotageTests
 import EuLawLean.Transport.WaterwayChartering
 import EuLawLean.Transport.WaterwayCharteringTests
+import EuLawLean.Transport.NavigabilityLicences
+import EuLawLean.Transport.NavigabilityLicencesTests
