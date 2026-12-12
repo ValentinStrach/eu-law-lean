@@ -1,0 +1,32 @@
+{
+  "32018R0034": {
+    "version": "02018R0034-20180111",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "8",
+      "11",
+      "14"
+    ],
+    "partly": [
+      "7",
+      "9",
+      "10"
+    ],
+    "note": "Fixed tariffs with per-instance, monthly, quarterly, half-yearly or yearly prices. One document at a time; the national list, service and charging-case identities, and applicable annual cost are inputs. Typography, including Art. 7(5) as corrected, the remaining template particulars and the national cost calculation are outside scope."
+  }
+}

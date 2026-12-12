@@ -1629,3 +1629,5 @@ import EuLawLean.CivilJustice.InsolvencyForms
 import EuLawLean.CivilJustice.InsolvencyFormsTests
 import EuLawLean.Finance.PaymentAccountTerms
 import EuLawLean.Finance.PaymentAccountTermsTests
+import EuLawLean.Finance.FeeInformationDocument
+import EuLawLean.Finance.FeeInformationDocumentTests
