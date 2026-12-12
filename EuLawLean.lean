@@ -1739,3 +1739,9 @@ import EuLawLean.Climate.CarbonGovernance
 import EuLawLean.Climate.CarbonGovernanceTests
 import EuLawLean.Climate.PermanentRemovalMethods
 import EuLawLean.Climate.PermanentRemovalMethodsTests
+import EuLawLean.Environment.AmbientAir
+import EuLawLean.Environment.AmbientAirTests
+import EuLawLean.Environment.AmbientExposure
+import EuLawLean.Environment.AmbientExposureTests
+import EuLawLean.Environment.AirQualityResponse
+import EuLawLean.Environment.AirQualityResponseTests
