@@ -41,7 +41,9 @@ Art. 6(2) (an extra exception for the protection of the environment itself) is n
 * Art. 4(1) (absolute exceptions), Art. 4(2) and (3) (exceptions yielding to an overriding public
   interest), Art. 4(4) (consultation of third parties), Art. 4(5) as read in IFAW,
   Art. 4(6) (partial access), Art. 4(7) (30 years).
-* Art. 7 and 8: time limits in working days, extension, confirmatory application, silence.
+* Arts. 7 and 8: working-day limits and extensions, confirmatory applications, silence, written
+  reasons and notice of remedies for express refusals. An applicant may treat an initial refusal
+  omitting the confirmatory notice as definitive (C-351/20 P, Dragnea, paras. 63-64 and 76).
 * Art. 9(1) and (3): sensitive documents.
 * Art. 10(1)-(3): choice of access and existing formats, free access, the ceiling on
   copying and sending charges, and referral to a document already released by the institution.
@@ -90,11 +92,19 @@ Art. 6(2) (an extra exception for the protection of the environment itself) is n
   ground in that case.
 * Sensitive documents (Art. 9(3)): released only with the consent of the originator; without it
   every part is withheld (whether or not an exception would also apply).
-* A reply sent after the time limit counts, for the applicant's remedies, as no reply: Art. 7(4)
-  (confirmatory application) and Art. 8(3) (deemed negative reply). A later express reply is not
-  modelled. A confirmatory application is registered on the day it is made.
+* `initialStatus` and `finalStatus` report the position at expiry of the respective time limit.
+  A later express reply does not erase the silence at that point. The separate Dragnea test
+  considers an initial refusal once the applicant receives it, including after expiry. Subsequent
+  replacement of an implied confirmatory refusal is outside the model. A confirmatory application
+  is assumed registered on the day it is made.
 * Art. 7(2) sets no time limit for a confirmatory application made after silence under Art. 7(4);
   `confirmatoryApplicationDeadline` is only for a reply.
+* An informal agreement about a large request under Art. 6(3) does not extend the statutory
+  deadlines in Arts. 7 and 8 (C-127/13 P, Strack, paras. 24-28,
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62013CJ0127>).
+* The procedure assumes a qualifying request for identifiable documents. The applicant need not
+  state a reason or cite the Regulation (Art. 6(1), Dragnea, paras. 67-72). Acknowledgment of
+  receipt, prompt handling and actual delivery within the reply period are outside these tests.
 
 Not modelled: Art. 4(3) "decision has not been taken" (the two subparagraphs are separate
 grounds, the user picks the right one); Art. 6 (clarification, fair solution), Arts. 5, 11 to
@@ -610,6 +620,58 @@ def finalStatus (deadline : Nat) : Option (Date × Outcome) → FinalStatus
 def FinalStatus.remediesAvailable : FinalStatus → Bool
   | .fullyGranted => false
   | .refused | .deemedRefusal => true
+
+/-- Arts. 7(1) and 8(1): the information required in a refusal depends on its stage. -/
+inductive ApplicationStage where
+  | initial | confirmatory
+  deriving DecidableEq, Repr
+
+/-- Arts. 7(1) and 8(1): the communicated substantive reply to an access request. Its outcome
+    records the institution's decision. A receipt, request for clarification or extension notice
+    is not a substantive reply. -/
+structure ExpressReply where
+  outcome : Outcome
+  written : Bool
+  reasonsForRefusalGiven : Bool
+  informsOfConfirmatoryApplication : Bool := false
+  informsOfCourtAction : Bool := false
+  informsOfOmbudsman : Bool := false
+  deriving Repr
+
+/-- Arts. 7(1) and 8(1): compliance with the written-reasons and information duties for total
+    or partial refusal. A full grant triggers neither refusal duty. Actual delivery to the
+    applicant under Art. 10 is a separate obligation. -/
+def ExpressReply.refusalRequirementsMet (r : ExpressReply) (stage : ApplicationStage) : Bool :=
+  r.outcome == .fullAccess || (r.written && r.reasonsForRefusalGiven && match stage with
+    | .initial => r.informsOfConfirmatoryApplication
+    | .confirmatory => r.informsOfCourtAction && r.informsOfOmbudsman)
+
+/-- Art. 7(1)-(2), C-351/20 P, Dragnea, paras. 63-64 and 76: when an initial refusal omits
+    the notice of confirmatory review, the applicant can regard the institution's position as
+    definitive and bring an annulment action against that reply. The date is receipt, not the
+    deadline for the institution's response. This tests that specific basis for challenging the
+    act, independently of other admissibility requirements, the merits, or the choice to seek
+    confirmatory review. <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62020CJ0351> -/
+def initialRefusalDefinitiveForMissingNotice (asOf : Date) (received : Option (Date × ExpressReply)) :
+    Bool :=
+  received.any fun (day, r) =>
+    decide (day ≤ asOf) && r.outcome != .fullAccess && !r.informsOfConfirmatoryApplication
+
+/-- Art. 7(1), Dragnea, paras. 63-64 and 76: even a reasoned refusal fails the information
+    duty if it omits confirmatory review. The applicant may treat it as definitive upon receipt. -/
+theorem reasons_do_not_replace_confirmatory_notice (r : ExpressReply) (received asOf : Date)
+    (byDate : received ≤ asOf) (refusal : r.outcome ≠ .fullAccess)
+    (noNotice : r.informsOfConfirmatoryApplication = false) :
+    r.refusalRequirementsMet .initial = false ∧
+      initialRefusalDefinitiveForMissingNotice asOf (some (received, r)) = true := by
+  simp [ExpressReply.refusalRequirementsMet, initialRefusalDefinitiveForMissingNotice,
+    byDate, refusal, noNotice]
+
+/-- Art. 7(4), C-351/20 P, Dragnea, para. 63: initial silence allows confirmatory review at
+    expiry, but supplies no express refusal that the applicant can treat as definitive. -/
+theorem initial_silence_no_express_act (deadline : Nat) (asOf : Date) :
+    (initialStatus deadline none).confirmatoryAvailable = true ∧
+      initialRefusalDefinitiveForMissingNotice asOf none = false := ⟨rfl, rfl⟩
 
 /-! ## Theorems on time limits -/
 

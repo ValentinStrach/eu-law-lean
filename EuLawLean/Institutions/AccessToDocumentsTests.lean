@@ -185,6 +185,51 @@ def bigExtension : Extension := { exceptional := true, detailedReasons := true,
   == .deemedRefusal
 #guard (finalStatus 0 none).remediesAvailable
 
+-- A reasoned initial refusal concerning a sensitive document (Art. 9(3)). The merits of
+-- withholding it for lack of the originator's consent are separate from the applicant's
+-- right to challenge it. January 6 is the last day for the initial reply.
+private def sensitiveFile : Document := { parts := [{}], ageYears := 1, sensitive := some .secret }
+private def refusalWithNotice : ExpressReply := {
+  outcome := decision sensitiveFile, written := true, reasonsForRefusalGiven := true,
+  informsOfConfirmatoryApplication := true }
+private def refusalWithoutNotice := { refusalWithNotice with informsOfConfirmatoryApplication := false }
+private def jan6 : Date := ⟨2027, 1, 6⟩
+private def jan8 : Date := ⟨2027, 1, 8⟩
+#guard refusalWithNotice.outcome == .refusal && refusalWithNotice.refusalRequirementsMet .initial
+#guard (initialStatus jan6.toDays (some (jan6, refusalWithNotice.outcome))).confirmatoryAvailable
+#guard !initialRefusalDefinitiveForMissingNotice jan6 (some (jan6, refusalWithNotice))
+#guard !({ refusalWithNotice with written := false } : ExpressReply).refusalRequirementsMet .initial
+#guard !({ refusalWithNotice with reasonsForRefusalGiven := false } : ExpressReply).refusalRequirementsMet .initial
+-- Dragnea: a partial or total initial refusal without notice can be treated as definitive.
+#guard !refusalWithoutNotice.refusalRequirementsMet .initial
+#guard initialRefusalDefinitiveForMissingNotice jan6 (some (jan6, refusalWithoutNotice))
+#guard initialRefusalDefinitiveForMissingNotice jan6
+    (some (jan6, { refusalWithoutNotice with outcome := .partialAccess }))
+-- Consent permits full access to this file. Omission of the notice in a grant triggers no
+-- refusal duty or direct challenge on the Dragnea ground.
+private def grantWithConsent := { refusalWithoutNotice with
+  outcome := decision { sensitiveFile with originatorConsent := true }, reasonsForRefusalGiven := false }
+#guard grantWithConsent.outcome == .fullAccess && grantWithConsent.refusalRequirementsMet .initial
+#guard !initialRefusalDefinitiveForMissingNotice jan6 (some (jan6, grantWithConsent))
+-- At expiry on January 6, silence opens confirmatory review. The unnotified refusal actually
+-- received January 8 can be challenged on the Dragnea ground only once it has been received.
+#guard initialStatus jan6.toDays (some (jan8, refusalWithoutNotice.outcome)) == .noTimelyReply
+#guard !initialRefusalDefinitiveForMissingNotice jan6 none
+#guard !initialRefusalDefinitiveForMissingNotice jan6 (some (jan8, refusalWithoutNotice))
+#guard initialRefusalDefinitiveForMissingNotice jan8 (some (jan8, refusalWithoutNotice))
+-- At the confirmatory stage, information about both avenues is required even if one of them
+-- is enough for the applicant's purposes.
+private def confirmatoryRefusal := { refusalWithoutNotice with
+  informsOfCourtAction := true, informsOfOmbudsman := true }
+#guard confirmatoryRefusal.refusalRequirementsMet .confirmatory
+#guard !({ confirmatoryRefusal with informsOfOmbudsman := false } : ExpressReply).refusalRequirementsMet .confirmatory
+#guard !({ confirmatoryRefusal with informsOfCourtAction := false } : ExpressReply).refusalRequirementsMet .confirmatory
+#guard (finalStatus jan6.toDays (some (jan6, confirmatoryRefusal.outcome))).remediesAvailable
+-- Strack: even if the applicant agrees to wait for a response on January 28, the single
+-- valid extension until January 27 still controls the position at expiry.
+#guard finalStatus (replyDeadline commissionHolidays2026 ⟨2026, 12, 7⟩ (some bigExtension))
+    (some (⟨2027, 1, 28⟩, confirmatoryRefusal.outcome)) == .deemedRefusal
+
 example : replyDeadline commissionHolidays2026 ⟨2026, 12, 7⟩ none
     ≤ addWorkingDays commissionHolidays2026 (Date.toDays ⟨2026, 12, 7⟩) 30 :=
   replyDeadline_le_30 _ _ _
