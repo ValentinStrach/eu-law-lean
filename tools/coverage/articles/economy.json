@@ -4817,6 +4817,58 @@
     ],
     "note": "Original text (no amending act recorded by CELLAR). Qualitative conditions of Arts. 4, 5 and 7 and the refusal grounds are Boolean inputs; withdrawal grounds (d) and (e) read literally as strictly above the Art. 3(2) and 3(3) thresholds (an admission that exactly reaches EUR 6 billion breaches Art. 3(2) without ground (d))."
   },
+  "32022R2463": {
+    "version": "32022R2463",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "12",
+      "13",
+      "16",
+      "17",
+      "21"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "8",
+      "9",
+      "10",
+      "11",
+      "14",
+      "15",
+      "18",
+      "19",
+      "20"
+    ],
+    "note": "Original text 32022R2463 (no amendment recorded by CELLAR). Amounts in cents. The MFF amendment of Art. 4(1) third subparagraph and Art. 6(f) is read as Art. 2(3) second subparagraph of Regulation 2020/2093 (inserted by 2022/2496); its date of application is a parameter. GNI keys are inputs; precondition and MoU conditions are Boolean inputs. Recital 67 (no principal repayment before 2033) is recorded but not a legal test."
+  },
   "32024L1640": {
     "version": "32024L1640",
     "articles": [
