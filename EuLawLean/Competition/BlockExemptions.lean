@@ -555,6 +555,9 @@ structure Aftermarket where
   /-- Arts. 3 and 4. The benefit of the general exemption has been withdrawn or
       disapplied for this agreement, territory and day. -/
   generalBenefitRemoved : Bool := false
+  /-- Regulation 2022/720 Art. 5, Vertical Guidelines para 246. All obligations excluded from
+      the general exemption can be severed from the remainder of this agreement. -/
+  excludedCanBeSevered : Bool := false
   deriving DecidableEq, Repr
 
 /-- Arts. 3 and 4. Apply the general rules for the date assessed. Conditions under
@@ -563,7 +566,8 @@ structure Aftermarket where
 def Aftermarket.generalConditions (a : Aftermarket) (d : Date) : Bool :=
   !a.generalBenefitRemoved &&
     if d < BER.vber2022_720.start then a.met330OnDay
-    else a.vber.exemptOn d ||
+    else (a.vber.exemptOn d && (a.excludedCanBeSevered ||
+           !a.vber.obligations.any Vertical.Obligation.excluded)) ||
       Vertical.transitional a.inForceOn31May2022 a.met330On31May2022 d
 
 /-- Arts. 4, 5 and 8. The general conditions alone do not excuse the additional

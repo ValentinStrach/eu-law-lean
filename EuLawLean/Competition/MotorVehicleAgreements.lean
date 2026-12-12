@@ -9,6 +9,7 @@ extended the period and changed Art. 7.
 Arts. 3 and 4 retain the number 330/2010. The Commission explains the replacement by
 Regulation 2022/720 from 1 June 2022 in its
 [review](https://competition-policy.ec.europa.eu/sectors/manufacturing-basic-industries/review-motor-vehicle-block-exemption-regulation_en).
+For severability see the Vertical Guidelines (2022/C 248/01), para 246.
 For the one-year transition see Art. 10 of
 <https://eur-lex.europa.eu/eli/reg/2022/720/2024-02-11/eng>.
 
@@ -228,7 +229,8 @@ def Case.route (c : Case) (day : Date) : Route :=
     | .repairOrMaintenance => .aftermarket
     | .other => .outside
 
-/-- Arts. 2 to 6. The historical continuation and aftermarket exemption are under this
+/-- Arts. 2 to 6. This result is for the agreement after severance of any separable
+    excluded obligations, never an individual excluded obligation. The historical continuation and aftermarket exemption are under this
     Regulation. Art. 3 instead refers new vehicles to the general block exemption, whose
     own measures must be reflected in the general findings. -/
 def Case.covered (c : Case) (day : Date) : Bool :=
@@ -239,6 +241,28 @@ def Case.covered (c : Case) (day : Date) : Bool :=
   | .newVehicleGeneral => c.terms.generalConditions day
   | .aftermarket => applicable && c.terms.exemptOn day &&
       (c.agreementClauses.filterMap (Clause.ground c.supplier)).isEmpty
+
+/-- Art. 4 and Regulation 2022/720 Art. 5. Which particular obligations retain the
+    exemption after the general transition? Earlier regimes require historical evidence
+    for the individual clause, outside this query. The empty list means no listed
+    obligation is covered under this Regulation. -/
+def Case.coveredObligations (c : Case) (day : Date) : Option (List Vertical.Obligation) :=
+  if day < (⟨2023, 6, 1⟩ : Date) then none
+  else if c.covered day then some c.terms.vber.exemptObligations else some []
+
+/-- Art. 4 and Regulation 2022/720 Art. 5. Even when the remainder is exempt, an
+    excluded obligation never appears among the individually protected terms. -/
+theorem excluded_not_covered (c : Case) (day : Date) (os : List Vertical.Obligation)
+    (h : c.coveredObligations day = some os) (o : Vertical.Obligation) (he : o.excluded = true) :
+    o ∉ os := by
+  unfold Case.coveredObligations at h
+  split at h
+  · contradiction
+  split at h
+  · cases h
+    simp [Vertical.Agreement.exemptObligations, he]
+  · cases h
+    simp
 
 /-- Art. 5. Any one of the classified aftermarket grounds removes the exemption. -/
 theorem ground_blocks (c : Case) (day : Date) (hr : c.route day = .aftermarket)

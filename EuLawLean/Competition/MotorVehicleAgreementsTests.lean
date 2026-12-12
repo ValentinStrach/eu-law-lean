@@ -111,6 +111,24 @@ private def markBan : Clause := .markBan true true true
 #guard !{ base with terms := { base.terms with generalBenefitRemoved := true } }.covered today
 #guard !{ base with terms := { vber := { base.terms.vber with buyerShares := [3001] } } }.covered today
 
+/- Art. 4 and Regulation 2022/720 Art. 5. An excessive post-term non-compete falls
+   outside the exemption. A separate permitted term survives only if severable. -/
+private def excess : Vertical.Obligation := .postTerm ⟨true, true, true, 24⟩
+private def valid : Vertical.Obligation := .nonCompete ⟨some 24, false, 0⟩
+private def separable : Case :=
+  { base with terms :=
+    { vber := { base.terms.vber with obligations := [valid, excess] }
+      excludedCanBeSevered := true } }
+private def inseparable : Case :=
+  { separable with terms := { separable.terms with excludedCanBeSevered := false } }
+
+#guard separable.covered today
+#guard separable.coveredObligations today == some [valid]
+#guard !inseparable.covered today
+#guard inseparable.coveredObligations today == some []
+#guard { separable with agreementClauses := [partsBan] }.coveredObligations today == some []
+#guard separable.coveredObligations ⟨2023, 5, 31⟩ == none
+
 /- The post-2022 record cannot by itself establish the exemption on 31 May 2022. -/
 #guard !base.covered ⟨2022, 5, 31⟩
 #guard { base with terms := { base.terms with met330OnDay := true } }.covered ⟨2022, 5, 31⟩
