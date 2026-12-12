@@ -175,6 +175,9 @@ def paidRecruitment : ListedFacts :=
 
 #guard listedFromFacts paidRecruitment == [.p14]
 #guard listedFromFacts { paidRecruitment with fromRecruitment := 40_000, fromSales := 60_000 } == []
+-- Under the itemised strict-majority reading, move one cent across a balanced split.
+#guard listedFromFacts { paidRecruitment with fromRecruitment := 50_000, fromSales := 50_000 } == []
+#guard listedFromFacts { paidRecruitment with fromRecruitment := 50_001, fromSales := 49_999 } == [.p14]
 #guard listedFromFacts { paidRecruitment with pyramidConsideration := false } == []
 #guard listedFromFacts { paidRecruitment with profitDependsOnRecruitment := false } == []
 
