@@ -1121,6 +1121,8 @@ import EuLawLean.Finance.UCITS
 import EuLawLean.Finance.UCITSTests
 import EuLawLean.Fisheries.Baltic
 import EuLawLean.Fisheries.BalticTests
+import EuLawLean.Fisheries.BluefinTuna
+import EuLawLean.Fisheries.BluefinTunaTests
 import EuLawLean.Fisheries.CCAMLR
 import EuLawLean.Fisheries.CCAMLRTests
 import EuLawLean.Fisheries.CatchStatistics
