@@ -109,14 +109,35 @@ def fullMeasures : Art3Measures := ⟨true, true, true⟩
 
 -- Art. 5(1): reporting.
 #guard reportDeadline 2024 == ⟨2025, 9, 30⟩
-#guard !reportOwed 2007
-#guard reportOwed 2008
+#guard reportOwed 2007 == some false
+#guard reportOwed 2008 == some true
+#guard reportOwed 2025 == some true
+#guard reportBasis 2026 == .transitionYear && reportOwed 2026 == none
+#guard reportBasis 2027 == .recastArticle23 && reportOwed 2027 == some false
+#guard reportOwed 2030 == some false
+#guard reportDeadline 2026 == ⟨2027, 9, 30⟩
 #guard (ExceedanceReport.mk true true true true true).complete
 #guard !(ExceedanceReport.mk true true true false true).complete
 
 -- Art. 7: public information.
-#guard (PublicInfo.mk true true false true).compliant false
-#guard !(PublicInfo.mk true true false true).compliant true
+-- A 2025 bulletin on a zone below the nickel target must still assess the target and
+-- explain health and environmental effects. No reasons or map of an exceedance are needed.
+private def nickelBulletin : PublicInfo where
+  concentrations := true
+  depositionRates := true
+  exceedanceDetails := false
+  measuresToOrganisations := true
+  assessmentAgainstTarget := true
+  healthAndEnvironmentEffects := true
+#guard nickelBulletin.compliant false
+#guard !({nickelBulletin with assessmentAgainstTarget := false} : PublicInfo).compliant false
+#guard !({nickelBulletin with healthAndEnvironmentEffects := false} : PublicInfo).compliant false
+#guard !nickelBulletin.compliant true
+#guard ({nickelBulletin with exceedanceDetails := true} : PublicInfo).compliant true
+#guard !({nickelBulletin with exceedanceDetails := true, measuresToOrganisations := false} : PublicInfo).compliant true
+-- An older record affirming the whole combined field carries its original conclusions.
+#guard (PublicInfo.mk true true true true).compliant false
+#guard !(PublicInfo.mk true true false true).compliant false
 
 -- Arts. 8, 10 and 11; Directive 2024/2881, Arts. 30 to 32.
 #guard entryIntoForce == ⟨2005, 2, 15⟩
