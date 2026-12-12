@@ -9063,6 +9063,60 @@
     ],
     "note": "Assessment aspects, consent conditions and Part II compliance are Boolean inputs; substantial modifications, Annexes and Chapters VIII to XIX are not modelled."
   },
+  "32014R0609": {
+    "version": "02014R0609-20220503",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "13b",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7",
+      "8",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "13b",
+      "15",
+      "17"
+    ],
+    "partly": [
+      "5",
+      "9",
+      "10b",
+      "14",
+      "18",
+      "19"
+    ],
+    "note": "Consolidated version 02014R0609-20220503 (2016/804 and 2022/615). Collection-cost rate and VAT base cap are parameters set by the Own Resources Decision; interest communicated before 3 May 2022 is outside the model."
+  },
   "32012R0978": {
     "version": "02012R0978-20250101",
     "articles": [
