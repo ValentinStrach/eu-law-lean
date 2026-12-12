@@ -155,4 +155,77 @@ private def consultation : PortalParticipation := ⟨true, true, true, true, tru
 #guard !({ consultation with commissionTookDueAccount := false }).safeguardsMet
 #guard !({ consultation with publicInformedOfOutcome := false }).safeguardsMet
 
+-- Art. 13: the definitions guidance has its own earlier date.
+private def timelyGuidance : ImplementationGuidance := {
+  initialGeneralGuidanceDrawnUpOn := ⟨2026, 1, 1⟩
+  initialDefinitionsGuidanceDrawnUpOn := ⟨2025, 1, 1⟩
+  agencyAssisted := true
+  memberStatesConsulted := true
+  periodicallyUpdated := true
+  reportingProceduresIncludingNewRequirementsAndPFASMethods := true
+  reportableData := true
+  qualityAssuranceAndAssessment := true
+  withholdableDataAndReasons := true
+  internationallyApprovedReleaseAnalysisAndSamplingMethods := true
+  parentCompanyNames := true
+  livestockAndAquacultureCalculationMethodsIncludingEmissionFactors := true
+  practicalSiteFacilityInstallationDefinitions := true
+}
+#guard timelyGuidance.safeguardsMet
+#guard !({ timelyGuidance with initialDefinitionsGuidanceDrawnUpOn := ⟨2025, 1, 2⟩ }).safeguardsMet
+#guard !({ timelyGuidance with initialGeneralGuidanceDrawnUpOn := ⟨2026, 1, 2⟩ }).safeguardsMet
+#guard !({ timelyGuidance with memberStatesConsulted := false }).safeguardsMet
+#guard !({ timelyGuidance with periodicallyUpdated := false }).safeguardsMet
+
+-- Art. 14: both actors have promotion duties.
+#guard portalAwarenessMet true true true true
+#guard !portalAwarenessMet true true false true
+
+-- Art. 18: fines, applicable factors, notification and preventive measures.
+private def fineRegime : NationalEnforcement := {
+  rulesEstablished := true
+  necessaryImplementationMeasuresTaken := true
+  penaltiesEffective := true
+  penaltiesProportionate := true
+  penaltiesDissuasive := true
+  finesIncluded := true
+  initialRulesAndMeasuresNotifiedWithoutUndueDelay := true
+  allAmendmentsNotifiedWithoutUndueDelay := true
+  factorsGivenDueRegard := [.natureGravityExtentAndProtectionObjective, .degreeOfFault]
+  complianceMeasuresToPreventInfringements := true
+  complianceMeasuresToDetectInfringements := true
+}
+#guard fineRegime.safeguardsMet [.natureGravityExtentAndProtectionObjective, .degreeOfFault]
+#guard !fineRegime.safeguardsMet [.repetitiveOrOneOff]
+#guard !({ fineRegime with finesIncluded := false }).safeguardsMet []
+#guard !({ fineRegime with allAmendmentsNotifiedWithoutUndueDelay := false }).safeguardsMet []
+#guard !({ fineRegime with complianceMeasuresToDetectInfringements := false }).safeguardsMet []
+
+-- Art. 19: the first period runs from application, and later from the prior review.
+private def firstReview : ImplementationReview := {
+  conductedOn := ⟨2033, 1, 3⟩
+  regulationAndAnnexesReviewed := true
+  scientificAndTechnicalAlignmentAddressed := true
+  internationalInitiativesTakenIntoAccount := true
+  nationalPracticesAndProgressTakenIntoAccount := true
+  researchAndTechnologyProgressTakenIntoAccount := true
+}
+#guard implementationReviewDeadline [] none == ⟨2033, 1, 3⟩
+#guard implementationReviewDeadline [] (some ⟨2032, 6, 30⟩) == ⟨2037, 6, 30⟩
+#guard firstReview.safeguardsMet [] none
+#guard !({ firstReview with conductedOn := ⟨2033, 1, 4⟩ }).safeguardsMet [] none
+#guard !({ firstReview with legislativeProposalAppropriate := true }).safeguardsMet [] none
+#guard ({ firstReview with
+  legislativeProposalAppropriate := true
+  proposalSubmittedToParliamentAndCouncil := true }).safeguardsMet [] none
+
+-- Art. 20 and Annex III: all official rows, including those with no successor.
+#guard predecessorCorrelations.length == 60
+#guard predecessorReference "2(16)" == some (some "3(16)")
+#guard predecessorReference "5(1) (second subparagraph)" == some none
+#guard predecessorReference "5(1) (third subparagraph)" == some (some "6(4)")
+#guard predecessorReference "18a" == some (some "16")
+#guard predecessorReference "Annex II" == some (some "Annex II")
+#guard predecessorReference "99" == none
+
 end EuLaw.Environment.IndustrialEmissionsPortal
