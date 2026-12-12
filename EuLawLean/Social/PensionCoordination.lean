@@ -524,7 +524,7 @@ theorem independentCount_eq_length (bs : List SubjectBenefit)
     have hb : b.calculation = .independent := h b (by simp)
     have ht : ∀ c ∈ bs, c.calculation = .independent :=
       fun c hc => h c (List.mem_cons_of_mem _ hc)
-    rw [independentCount, if_pos hb, ih ht, List.length_cons]
+    simp only [independentCount, hb, ↓reduceIte, ih ht, List.length_cons]
     omega
 
 /-- Art. 55(1)(a): when every benefit subject to the rules is an independent benefit, the two
@@ -597,8 +597,7 @@ def supplement (residence : MemberState) (minimum : Option Nat)
 /-- Art. 58(1): with the supplement, the person receives at least the minimum benefit. -/
 theorem supplement_reaches_minimum (s : MemberState) (m : Nat) (aw : List (MemberState × Nat))
     (h : payableIn s aw = true) : m ≤ totalDue aw + supplement s (some m) aw := by
-  unfold supplement
-  rw [if_pos h]
+  simp only [supplement, h, ↓reduceIte]
   show m ≤ totalDue aw + (m - totalDue aw)
   omega
 
@@ -607,8 +606,7 @@ theorem supplement_reaches_minimum (s : MemberState) (m : Nat) (aw : List (Membe
 theorem supplement_exact (s : MemberState) (m : Nat) (aw : List (MemberState × Nat))
     (h : payableIn s aw = true) (hm : totalDue aw ≤ m) :
     totalDue aw + supplement s (some m) aw = m := by
-  unfold supplement
-  rw [if_pos h]
+  simp only [supplement, h, ↓reduceIte]
   show totalDue aw + (m - totalDue aw) = m
   omega
 
