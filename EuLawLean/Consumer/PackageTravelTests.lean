@@ -1,6 +1,4 @@
 import EuLawLean.Consumer.PackageTravel
-import EuLawLean.AirPassenger.Regime
-import EuLawLean.AirPassenger.Reg2026_2202.Care
 
 /-!
 # Package Travel Directive: tests
@@ -190,25 +188,29 @@ def tour : MinParticipants := ⟨8, 15, 336, 0, 504⟩
 #guard !AccommodationTraveller.pregnant.notifiedException none
 #guard !AccommodationTraveller.ordinary.notifiedException (some 72)
 
--- A 2026 package return flight is cancelled after an ash cloud closes the airspace.
--- Under the original Reg. 261/2004, the carrier owes care throughout the seven necessary
--- nights awaiting rerouting (McDonagh, C-12/11), even to a traveller without special needs.
-#guard EuLaw.AirPassenger.applicableRegime ⟨2026, 12, 12⟩ == .reg261
-#guard accommodationNights 7 0 false (carrierCannotInvokeCircumstances := true) == 7
-#guard accommodationNights 0 0 false (carrierCannotInvokeCircumstances := true) == 0
+-- Seven necessary nights awaiting rerouting after volcanic ash closes the airspace.
+-- Even if the airline could not have avoided the disruption, original Reg. 261/2004
+-- imposes the full duty of care (McDonagh), so the organiser owes all seven nights.
+private def ashReturn : CancelledReturnFlight := {
+  scheduledDeparture := ⟨2026, 12, 12⟩, necessaryNights := 7,
+  carrierDefence := some {
+    circumstance := ⟨.annex .naturalDisaster, true⟩,
+    directCausalLink := true, allReasonableMeasures := true } }
+#guard ashReturn.accommodationDue == 7
+#guard ({ ashReturn with necessaryNights := 0 }).accommodationDue == 0
+#guard ({ ashReturn with scheduledDeparture := ⟨2027, 10, 22⟩ }).accommodationDue == 7
 
--- From 23 October 2027 amended Art. 9(6) may limit airline care to three nights. The
--- carrier has proved an unavoidable natural disaster directly caused this cancellation.
-private def ashFlightCare : EuLaw.AirPassenger.Reg2026_2202.CareCase := {
-  trigger := .cancellation, waiting := 0, nightsNeeded := 7,
-  defence := some { circumstance := ⟨.annex .naturalDisaster, true⟩, directCausalLink := true,
-                    allReasonableMeasures := true } }
-#guard EuLaw.AirPassenger.applicableRegime ⟨2027, 10, 23⟩ == .reg2026_2202
-#guard accommodationNights ashFlightCare.nightsNeeded 0 false
-  (!EuLaw.AirPassenger.Reg2026_2202.hotelCapApplies ashFlightCare) == 3
--- The same carrier cannot use that cap against a passenger protected by amended Art. 11(10).
-#guard accommodationNights ashFlightCare.nightsNeeded 0 false
-  (!EuLaw.AirPassenger.Reg2026_2202.hotelCapApplies { ashFlightCare with specificNeeds := true }) == 7
+-- The same facts on the first day of amended Art. 9(6) permit a three-night cap.
+private def revisedReturn := { ashReturn with scheduledDeparture := ⟨2027, 10, 23⟩ }
+#guard revisedReturn.accommodationDue == 3
+#guard ({ revisedReturn with carrierDefence := none }).accommodationDue == 7
+-- Two independent protections: an infant under amended air law, and a companion of
+-- a person with reduced mobility whose particular needs were notified to the organiser.
+#guard ({ revisedReturn with specificAirPassengerNeeds := true }).accommodationDue == 7
+#guard ({ revisedReturn with
+    traveller := .companionOfPersonWithReducedMobility, noticeHoursBeforePackage := some 48 }).accommodationDue == 7
+#guard ({ revisedReturn with
+    traveller := .companionOfPersonWithReducedMobility, noticeHoursBeforePackage := some 47 }).accommodationDue == 3
 
 -- C-396/21: pool and beach closed by COVID-19 rules on Gran Canaria, services worth EUR 300.
 #guard priceReduction false 30000 == 30000
