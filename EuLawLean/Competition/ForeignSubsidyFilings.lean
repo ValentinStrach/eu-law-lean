@@ -7,6 +7,8 @@ Sources: [original act](https://eur-lex.europa.eu/eli/reg_impl/2023/1441/oj/eng)
 [CELLAR consolidation of 27 October 2023](https://eur-lex.europa.eu/eli/reg_impl/2023/1441/2023-10-27/eng)
 and [Implementing Regulation 2023/2414](https://eur-lex.europa.eu/eli/reg_impl/2023/2414/oj/eng),
 Art. 1(2), which corrected the reporting bands in Annex II, Table 1, note (***).
+See also [Regulation 2022/2560](https://eur-lex.europa.eu/eli/reg/2022/2560/2022-12-23/eng),
+Arts. 29(4) and 30(4), on incomplete procurement notifications and reopening.
 Corrigendum 32023R1441R(01) concerns the Polish text.
 
 The underlying concentration and tender thresholds, exemptions, notification obligation and
@@ -27,7 +29,7 @@ namespace EuLaw.Competition.ForeignSubsidyFilings
 open EuLaw.Time
 open EuLaw.Time.Reg1182_71 (isWorkingDay nextWorkingDay)
 open EuLaw.Competition.MergerProcedure (addWorkingDays)
-open EuLaw.Competition.ForeignSubsidies (ConcCase PPReview Submission)
+open EuLaw.Competition.ForeignSubsidies (ConcCase PPReview Submission regularisationDeadline)
 
 /-- Art. 21(1)-(2) and Art. 22: a working-day period runs from the working day following
 the triggering event. A deadline set by the Commission as a particular calendar date has
@@ -173,6 +175,26 @@ inductive Clarification where
   | rejectedForWantOfClarification
   deriving DecidableEq, Repr
 
+/-- Art. 7(1), referring to Regulation 2022/2560 Art. 29(4). The Commission declares
+the tender irregular and asks the purchaser to reject it. Neither decision follows
+automatically from a missed deadline. The state records decisions actually taken. -/
+inductive CompletionDecision where
+  | noneYet | declaredIrregular | rejectedFollowingDecision
+  deriving DecidableEq, Repr
+
+/-- Art. 7(1) and Regulation 2022/2560 Art. 29(4). A request by the Commission to
+complete the filing. This is separate from clarification requested by the purchaser. -/
+structure CompletionRequest where
+  communicated : Date
+  decision : CompletionDecision := .noneYet
+  deriving Repr
+
+/-- Art. 7(1) and Regulation 2022/2560 Art. 29(4). The Commission receives the entire
+reply at or before the end of the tenth working day following its request. -/
+def CompletionRequest.timely (q : CompletionRequest) (hol : List Date) (f : Filing) : Bool :=
+  f.completeCorrection.any fun d =>
+    decide (q.communicated.toDays ≤ d) && decide (d ≤ regularisationDeadline hol q.communicated)
+
 /-- Art. 7: one submission at the open tender, request-to-participate or final-tender stage.
 Use `Tender.submission` for the ordinary threshold route, or `.notification` for an actual
 call-in. The initial and updated multi-stage filings are separate records. -/
@@ -183,31 +205,63 @@ structure ProcurementFiling where
   Direct delivery of confidential supporting material is a separate matter. -/
   formForwardedByAuthority : Bool
   clarification : Clarification := .noRejection
+  completionRequest : Option CompletionRequest := none
   deriving Repr
 
-/-- Art. 7(1)-(3): the authority's qualifying rejection deems the filing never made or
-transferred, including a filing which the Commission already physically received. -/
-def ProcurementFiling.effectiveDate (p : ProcurementFiling) : Option Nat :=
-  match p.submission with
-  | .notification | .declaration =>
-    if p.formForwardedByAuthority && p.clarification != .rejectedForWantOfClarification
-    then p.filing.effectiveDate else none
-  | .information | .nothing => none
+/-- Art. 7(1) and Regulation 2022/2560 Art. 29(4). For an incomplete notification,
+a missed completion deadline calls for a Commission decision declaring the tender
+irregular. The duty and the decisions actually taken are separate. The model tests whether the notification remained incomplete at expiry. -/
+def ProcurementFiling.irregularityDecisionDue (p : ProcurementFiling) (hol : List Date)
+    (asOf : Nat) : Bool :=
+  p.submission == .notification && p.filing.information != .complete &&
+    p.formForwardedByAuthority && p.clarification != .rejectedForWantOfClarification &&
+    p.completionRequest.any fun q =>
+      q.decision == .noneYet && p.filing.initialReceipt.any (· ≤ q.communicated.toDays) &&
+        decide (regularisationDeadline hol q.communicated < asOf) && !q.timely hol p.filing
+
+/-- Art. 7(1)-(3). A clarification rejection deems the filing never made. Under
+Regulation 2022/2560 Art. 29(4), an outstanding completion request requires a timely
+full reply to establish an effective date. A later reply by itself establishes
+neither regularisation nor rejection. A tender already declared irregular cannot
+start a review because of a later reply. -/
+def ProcurementFiling.effectiveDate (p : ProcurementFiling) (hol : List Date) : Option Nat :=
+  let completionOk := p.completionRequest.all fun q =>
+    q.decision == .noneYet && p.filing.information != .complete &&
+      p.filing.initialReceipt.any (· ≤ q.communicated.toDays) && q.timely hol p.filing
+  if p.formForwardedByAuthority && p.clarification != .rejectedForWantOfClarification &&
+      (p.submission == .notification || p.submission == .declaration) && completionOk
+  then p.filing.effectiveDate else none
+
+/-- Art. 7(1) and Regulation 2022/2560 Art. 29(4). Even a subsequent full reply
+cannot give an effective review date to a tender already declared irregular. -/
+theorem no_revival_after_irregularity (p : ProcurementFiling) (q : CompletionRequest)
+    (hol : List Date) (decided : q.decision ≠ .noneYet) :
+    ({ p with completionRequest := some q } : ProcurementFiling).effectiveDate hol = none := by
+  simp [ProcurementFiling.effectiveDate, decided]
 
 /-- Art. 7(2): rejection for lack of the requested clarification eliminates any original
 or updated notification or declaration, whatever its prior completeness. -/
-theorem rejected_procurement_has_no_date (p : ProcurementFiling) :
-    ({ p with clarification := .rejectedForWantOfClarification } : ProcurementFiling).effectiveDate
+theorem rejected_procurement_has_no_date (p : ProcurementFiling) (hol : List Date) :
+    ({ p with clarification := .rejectedForWantOfClarification } : ProcurementFiling).effectiveDate hol
       = none := by
-  cases p with
-  | mk submission filing forwarded clarification => cases submission <;> simp [ProcurementFiling.effectiveDate]
+  simp [ProcurementFiling.effectiveDate]
 
-/-- Art. 7(1) and Art. 21(2): the single-stage notification triggers the underlying Art. 30
-procurement review clock. A declaration has its own effective date but does not start that
-notification review. Separate ex officio proceedings are outside this calculation. -/
+/-- Art. 7 and Regulation 2022/2560 Art. 30(4). A Chapter 4 reopening is a finding
+that the Commission exercised its discretion in the circumstances of Art. 30(4).
+The filing for a reopened review must be the new notification or new declaration.
+Merely receiving a declaration or suspecting an omission does not establish reopening. -/
+inductive ProcurementReviewRoute where
+  | initial | reopenedUnderArticle30_4
+  deriving BEq, Repr
+
+/-- Art. 7(1), Art. 21(2) and Regulation 2022/2560 Art. 30(2),(4). In an open
+procedure an ordinary declaration does not trigger the initial notification review.
+For a Chapter 4 reopening, calculate from the Commission's receipt of the new filing
+subject to Art. 7 effectiveness. Chapter 2 ex officio reviews are separate. -/
 def ProcurementFiling.openProcedureDeadline (p : ProcurementFiling) (hol : List Date)
-    (r : PPReview) : Option Nat :=
-  if p.submission == .notification then p.effectiveDate.map fun d => r.deadline hol (Date.ofDays d)
+    (r : PPReview) (route : ProcurementReviewRoute := .initial) : Option Nat :=
+  if p.submission == .notification || (route == .reopenedUnderArticle30_4 && p.submission == .declaration)
+  then (p.effectiveDate hol).map fun d => r.deadline hol (Date.ofDays d)
   else none
 
 /-- Art. 24: during a multi-stage preliminary review under Art. 30(6) of Regulation 2022/2560
@@ -217,7 +271,7 @@ necessary. An update filed only with the contracting authority does not end this
 The caller supplies the initial notification and the date of complete updated submission. -/
 def multiStageSuspendedOn (hol : List Date) (initial : ProcurementFiling)
     (completeUpdatedSubmission : Option Nat) (day : Nat) : Bool :=
-  match initial.submission, initial.effectiveDate with
+  match initial.submission, initial.effectiveDate hol with
   | .notification, some received =>
     let initialEnd := ({} : PPReview).deadline hol (Date.ofDays received)
     let start := nextWorkingDay hol (initialEnd + 1)
@@ -229,7 +283,7 @@ filing cannot keep the preliminary review suspended under this article. -/
 theorem suspension_ends_after_update (hol : List Date) (initial : ProcurementFiling)
     (update day : Nat) (h : nextWorkingDay hol update < day) :
     multiStageSuspendedOn hol initial (some update) day = false := by
-  cases hs : initial.submission <;> cases he : initial.effectiveDate <;>
+  cases hs : initial.submission <;> cases he : initial.effectiveDate hol <;>
     simp [multiStageSuspendedOn, hs, he, Nat.not_le_of_lt h]
 
 /-- Art. 5(1), Annex II, Table 1 note (***), as corrected by 2023/2414: the printed amount

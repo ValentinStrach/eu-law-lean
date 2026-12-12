@@ -72,22 +72,57 @@ private def newDate : LaterInformation := { financing with commissionElectsNewDa
 -- Arts. 5(3), 7: a EUR 310m rail tender. The authority forwards the form on 6 November.
 -- A transmission of the form by the bidder alone, even received, does not start review.
 private def rail : Tender := { estimatedValue := 310000000, ffcPerCountry := [5300000] }
-private def tender : ProcurementFiling := ⟨rail.submission, initial, true, .noRejection⟩
+private def tender : ProcurementFiling :=
+  { submission := rail.submission, filing := initial, formForwardedByAuthority := true }
 private def declaration : ProcurementFiling :=
   { tender with submission := { rail with ffcPerCountry := [1800000] }.submission }
 
 #guard tender.openProcedureDeadline commissionHolidays {} == some (day 12 4)
-#guard { tender with formForwardedByAuthority := false }.effectiveDate == none
-#guard { tender with clarification := .requested }.effectiveDate == some (day 11 6)
-#guard { tender with clarification := .rejectedForWantOfClarification }.effectiveDate == none
-#guard declaration.effectiveDate == some (day 11 6)
+#guard { tender with formForwardedByAuthority := false }.effectiveDate commissionHolidays == none
+#guard { tender with clarification := .requested }.effectiveDate commissionHolidays == some (day 11 6)
+#guard { tender with clarification := .rejectedForWantOfClarification }.effectiveDate commissionHolidays == none
+#guard declaration.effectiveDate commissionHolidays == some (day 11 6)
 #guard declaration.openProcedureDeadline commissionHolidays {} == none
 #guard { declaration with filing := { corrected with information := .incomplete }
-  }.effectiveDate == some (day 11 10)
-#guard { declaration with clarification := .rejectedForWantOfClarification }.effectiveDate == none
+  }.effectiveDate commissionHolidays == some (day 11 10)
+#guard { declaration with clarification := .rejectedForWantOfClarification }.effectiveDate commissionHolidays == none
 #guard { tender with filing := { corrected with laterInformation := [newDate] }
   }.openProcedureDeadline commissionHolidays {} == some (day 12 11)
-#guard { tender with submission := .information }.effectiveDate == none
+#guard { tender with submission := .information }.effectiveDate commissionHolidays == none
+
+-- Regulation 2022/2560 Art. 29(4). A request on Monday 9 November puts the end
+-- of the ten working days on Monday 23 November. A late reply cannot revive a
+-- tender the Commission has declared irregular and the purchaser has rejected.
+private def request : CompletionRequest := { communicated := ⟨2026, 11, 9⟩ }
+private def queried : ProcurementFiling :=
+  { tender with filing := accounts, completionRequest := some request }
+private def lastDayReply : ProcurementFiling :=
+  { queried with filing.completeCorrection := some (day 11 23) }
+private def lateReply : ProcurementFiling :=
+  { queried with filing.completeCorrection := some (day 11 24) }
+
+#guard !queried.irregularityDecisionDue commissionHolidays (day 11 23)
+#guard queried.irregularityDecisionDue commissionHolidays (day 11 24)
+#guard lastDayReply.effectiveDate commissionHolidays == some (day 11 23)
+#guard !lastDayReply.irregularityDecisionDue commissionHolidays (day 11 24)
+#guard lateReply.effectiveDate commissionHolidays == none
+#guard lateReply.irregularityDecisionDue commissionHolidays (day 11 24)
+#guard { lateReply with completionRequest := some { request with decision := .declaredIrregular }
+  }.openProcedureDeadline commissionHolidays {} == none
+#guard { lateReply with completionRequest := some { request with decision := .rejectedFollowingDecision }
+  }.effectiveDate commissionHolidays == none
+
+-- Regulation 2022/2560 Art. 30(4). Receipt of the fresh declaration on 13 November,
+-- after the earlier review closed, starts the reopened Chapter 4 clock.
+private def freshDeclaration : ProcurementFiling :=
+  { declaration with filing.initialReceipt := some (day 11 13) }
+#guard freshDeclaration.openProcedureDeadline commissionHolidays {} == none
+#guard freshDeclaration.openProcedureDeadline commissionHolidays {} .reopenedUnderArticle30_4 ==
+  some (day 12 11)
+#guard { freshDeclaration with formForwardedByAuthority := false }.openProcedureDeadline
+  commissionHolidays {} .reopenedUnderArticle30_4 == none
+#guard { tender with submission := .information }.openProcedureDeadline
+  commissionHolidays {} .reopenedUnderArticle30_4 == none
 
 -- Art. 24: Friday 4 December is the twentieth working day. The ensuing pause begins
 -- Monday 7 December. A complete update submitted on Sunday 13 December keeps the review
