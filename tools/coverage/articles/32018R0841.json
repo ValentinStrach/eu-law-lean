@@ -1,0 +1,54 @@
+{
+  "32018R0841": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "13b",
+      "13c",
+      "13d",
+      "14",
+      "15",
+      "16",
+      "16a",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "2",
+      "4",
+      "6",
+      "7",
+      "11",
+      "12",
+      "13",
+      "13a",
+      "13b",
+      "13c",
+      "13d",
+      "20"
+    ],
+    "note": "Annex IIa column C adds up to -42 295 kt, not the stated -42 296; seven rows have B + C = D +/- 1 kt. Annex VII figures below 1 Mt lack a minus sign in the extracted text; magnitudes used. Arts. 9 and 10 methods not modelled.",
+    "partly": [
+      "5",
+      "8",
+      "10",
+      "14",
+      "16"
+    ],
+    "version": "02018R0841-20230511"
+  }
+}

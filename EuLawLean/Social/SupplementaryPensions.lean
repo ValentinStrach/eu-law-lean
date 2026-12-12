@@ -635,4 +635,8 @@ theorem Remedies.authorities_only (r : Remedies) (h : r.judicial = false) :
     r.art9Compliant = false := by
   simp [Remedies.art9Compliant, h]
 
+/-- Art. 12: the Directive is addressed to the Member States; persons are bound only through the
+    national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Social.SupplementaryPensions

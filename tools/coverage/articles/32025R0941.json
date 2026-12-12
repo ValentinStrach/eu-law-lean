@@ -1,0 +1,36 @@
+{
+  "32025R0941": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "5",
+      "6",
+      "14",
+      "15"
+    ],
+    "note": "Ordinary Annex timetable for all topics. Selected definitions, source and quality checks, quality reports and Art. 11 request, duration and continuity limits. Effective list changes are inputs. Individual derogations are not encoded.",
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "7",
+      "11"
+    ],
+    "version": "32025R0941"
+  }
+}

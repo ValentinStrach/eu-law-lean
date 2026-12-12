@@ -27,7 +27,7 @@ directive and its implementing regulation). It contains:
 - the two import lines appended to `EuLawLean.lean`;
 - one line for the act in the `MODELLED` table of `tools/coverage/coverage.py`: its status, its
   modules and a description of what is modelled, which is what [MODULES.md](MODULES.md) shows;
-- the act's entry in `tools/coverage/articles/<batch>.json` (added, or updated when the pull
+- the act's file `tools/coverage/articles/<CELEX>.json`, one file per act (added, or updated when the pull
   request extends an act already modelled): the articles in force, and those covered or partly
   covered, following [`tools/coverage/articles/README.md`](tools/coverage/articles/README.md).
   Every covered or partly covered article must be cited ("Art. N") in the act's modules, and

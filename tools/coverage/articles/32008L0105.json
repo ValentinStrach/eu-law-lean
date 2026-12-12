@@ -1,0 +1,45 @@
+{
+  "32008L0105": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "8",
+      "8a",
+      "8b",
+      "8c",
+      "8d",
+      "9",
+      "9a",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "14"
+    ],
+    "note": "Annex I, Part A: 22 of the rows transcribed. Qualitative conditions (Arts. 4(3), 6(1), 8b) are Boolean inputs. Mercury biota EQS is 11 µg/kg and PFOS is covered by group 65 after Directive 2026/805.",
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8a",
+      "8b",
+      "8d",
+      "9a",
+      "12",
+      "13"
+    ],
+    "version": "02008L0105-20260510"
+  }
+}

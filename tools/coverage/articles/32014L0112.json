@@ -1,0 +1,22 @@
+{
+  "32014L0112": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "note": "Operative rules in the Annex (Agreement Paras. 1 to 17); Paras. 11, 13 and 14 partly as Boolean inputs, Paras. 15 and 16 not modelled. Art. 2 is modelled on an ordinal level of protection.",
+    "version": "32014L0112"
+  }
+}
