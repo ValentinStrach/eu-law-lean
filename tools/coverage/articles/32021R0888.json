@@ -1,6 +1,5 @@
 {
   "32021R0888": {
-    "version": "32021R0888",
     "articles": [
       "1",
       "2",
@@ -47,6 +46,7 @@
       "32",
       "34"
     ],
+    "note": "English original. Consolidation 02021R0888-20210608 corrects only Maltese Art. 12(3). Individual and activity conditions, selected organisational, financial and timing rules. No call-specific restrictions or monitoring framework.",
     "partly": [
       "1",
       "2",
@@ -61,6 +61,6 @@
       "30",
       "33"
     ],
-    "note": "English original. Consolidation 02021R0888-20210608 corrects only Maltese Art. 12(3). Individual and activity conditions, selected organisational, financial and timing rules. No call-specific restrictions or monitoring framework."
+    "version": "32021R0888"
   }
 }

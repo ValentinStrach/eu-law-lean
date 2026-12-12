@@ -2,18 +2,18 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 6 formalised, 15 partial (a few articles), 206 to do (formalised in Lean: 9.3 %). Articles: 197 of 872 covered (22.6 %), 182 partly, in the 21 of 21 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 7 formalised, 15 partial (a few articles), 205 to do (formalised in Lean: 9.7 %). Articles: 207 of 886 covered (23.4 %), 186 partly, in the 22 of 22 modelled acts that have an article list; 2 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
 
 ## 04.05 General, supply and research
 
-1 acts, 1 to do.
+1 acts, 0 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32008R0762](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0762) | Reg 762/2008 | EP+C | on the submission by Member States of statistics on aquaculture and repealing Council Regulation (EC) No... | 04 | 1/0 |  | to do |
+| [32008R0762](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0762) | Reg 762/2008 | EP+C | on the submission by Member States of statistics on aquaculture and repealing Council Regulation (EC) No... | 04 | 1/0 | 10/14, 4 partly | core provisions: Regulation (EC) No 762/2008 on aquaculture statistics, as amended by 1350/2013. Territorial scope, first sale, live and wet weight, wild inputs, hatchery counts and capacity (Arts. 1, 2 and 4, Annexes I to V). Separate 90% tests by weight and number, source assessment, summary below 1 000 t and per-species estimation at most 500 t and 5% (Art. 3). Annual and three-year cycles from 2008, twelve-month deadlines, quality reports, sector derogations, technical amendments, scrutiny, committee procedure, evaluation and transition (Arts. 5 to 13). Omits external definitions, full annex layouts and individual implementing acts. |
 
 ## 04.07 Statistics
 

@@ -1,6 +1,5 @@
 {
   "32007L0045": {
-    "version": "32007L0045",
     "articles": [
       "1",
       "2",
@@ -27,7 +26,8 @@
       "10",
       "11"
     ],
+    "note": "English OJ and English article cache. Checked against 02007L0045-20071011 (Italian only, corrigendum on aromatised wine). Includes the shochu derogation under Regulation 110/2008 Art. 24a and Regulation 2019/787 Art. 48. Product classifications, national practice and qualitative assessments are inputs.",
     "partly": [],
-    "note": "English OJ and English article cache. Checked against 02007L0045-20071011 (Italian only, corrigendum on aromatised wine). Includes the shochu derogation under Regulation 110/2008 Art. 24a and Regulation 2019/787 Art. 48. Product classifications, national practice and qualitative assessments are inputs."
+    "version": "32007L0045"
   }
 }

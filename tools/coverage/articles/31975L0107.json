@@ -1,6 +1,5 @@
 {
   "31975L0107": {
-    "version": "31975L0107",
     "articles": [
       "1",
       "2",
@@ -15,7 +14,8 @@
       "4",
       "5"
     ],
+    "note": "Both annexes are modelled. The two printed readings of Annex II point 3.2.3 can give different decisions.",
     "partly": [],
-    "note": "Both annexes are modelled. The two printed readings of Annex II point 3.2.3 can give different decisions."
+    "version": "31975L0107"
   }
 }

@@ -1746,13 +1746,13 @@
   }
  },
  "case_law": {
-  "distinct": 1085,
+  "distinct": 1087,
   "by_court": {
-   "Court of Justice": 1063,
+   "Court of Justice": 1065,
    "General Court": 20,
    "Civil Service Tribunal": 2
   },
-  "files": 600,
+  "files": 604,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1796,6 +1796,10 @@
    ],
    "18/84": [
     "EuLawLean/InternalMarket/MEQRTests.lean"
+   ],
+   "96/84": [
+    "EuLawLean/InternalMarket/Prepackages.lean",
+    "EuLawLean/InternalMarket/PrepackagesTests.lean"
    ],
    "103/84": [
     "EuLawLean/InternalMarket/MEQR.lean",
@@ -2010,6 +2014,9 @@
    "C-443/98": [
     "EuLawLean/InternalMarket/TechnicalRegulations.lean",
     "EuLawLean/InternalMarket/TechnicalRegulationsTests.lean"
+   ],
+   "C-3/99": [
+    "EuLawLean/InternalMarket/NominalQuantities.lean"
    ],
    "C-11/99": [
     "EuLawLean/Social/DisplayScreens.lean",
@@ -4807,7 +4814,8 @@
    ],
    "C-673/20": [
     "EuLawLean/Citizenship/EPElections.lean",
-    "EuLawLean/Citizenship/EPElectionsTests.lean"
+    "EuLawLean/Citizenship/EPElectionsTests.lean",
+    "EuLawLean/Digital/EuDomain.lean"
    ],
    "C-677/20": [
     "EuLawLean/Company/SEEmployeeInvolvement.lean",
@@ -7909,6 +7917,9 @@
    "EuLawLean/Digital/BERECTests.lean": [
     "C-632/20"
    ],
+   "EuLawLean/Digital/EuDomain.lean": [
+    "C-673/20"
+   ],
    "EuLawLean/Digital/RadioEquipment.lean": [
     "C-192/17"
    ],
@@ -8169,6 +8180,15 @@
    ],
    "EuLawLean/InternalMarket/MarketSurveillance.lean": [
     "C-717/23"
+   ],
+   "EuLawLean/InternalMarket/NominalQuantities.lean": [
+    "C-3/99"
+   ],
+   "EuLawLean/InternalMarket/Prepackages.lean": [
+    "96/84"
+   ],
+   "EuLawLean/InternalMarket/PrepackagesTests.lean": [
+    "96/84"
    ],
    "EuLawLean/InternalMarket/PressureEquipment.lean": [
     "C-653/21"
@@ -8451,6 +8471,10 @@
    "150/80": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
     "EuLawLean/CivilJustice/LisPendens.lean"
+   ],
+   "96/84": [
+    "EuLawLean/InternalMarket/Prepackages.lean",
+    "EuLawLean/InternalMarket/PrepackagesTests.lean"
    ],
    "103/84": [
     "EuLawLean/InternalMarket/MEQR.lean",
@@ -10052,7 +10076,8 @@
    ],
    "C-673/20": [
     "EuLawLean/Citizenship/EPElections.lean",
-    "EuLawLean/Citizenship/EPElectionsTests.lean"
+    "EuLawLean/Citizenship/EPElectionsTests.lean",
+    "EuLawLean/Digital/EuDomain.lean"
    ],
    "C-677/20": [
     "EuLawLean/Company/SEEmployeeInvolvement.lean",
@@ -10512,10 +10537,13 @@
     "EuLawLean/Institutions/CivilServiceTribunalTests.lean"
    ]
   },
-  "ecli_distinct": 73,
+  "ecli_distinct": 74,
   "ecli": {
    "ECLI:EU:C:1979:14": [
     "EuLawLean/Institutions/OfficialJournal.lean"
+   ],
+   "ECLI:EU:C:1985:154": [
+    "EuLawLean/InternalMarket/Prepackages.lean"
    ],
    "ECLI:EU:C:1990:1": [
     "EuLawLean/Institutions/OfficialJournal.lean"

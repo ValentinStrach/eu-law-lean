@@ -1,6 +1,5 @@
 {
   "32019R0516": {
-    "version": "32019R0516",
     "articles": [
       "1",
       "2",
@@ -27,7 +26,8 @@
       "10",
       "11"
     ],
+    "note": "Exact reconciled accounts and annual returns. Qualitative assessments are inputs. Includes the inventory timetable and verification topics, without the detailed methodologies of implementing measures.",
     "partly": [],
-    "note": "Exact reconciled accounts and annual returns. Qualitative assessments are inputs. Includes the inventory timetable and verification topics, without the detailed methodologies of implementing measures."
+    "version": "32019R0516"
   }
 }

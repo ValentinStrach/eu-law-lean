@@ -278,9 +278,9 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**1085 distinct cases** (1063 Court of Justice, 20 General Court, 2 Civil Service Tribunal) are cited in 600 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 73 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**1087 distinct cases** (1065 Court of Justice, 20 General Court, 2 Civil Service Tribunal) are cited in 604 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 74 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
-Cases cited in more than one file (502):
+Cases cited in more than one file (503):
 
 | Case | Files |
 |---|---|
@@ -288,6 +288,7 @@ Cases cited in more than one file (502):
 | 13/78 | `InternalMarket/MEQR.lean`, `InternalMarket/MEQRTests.lean` |
 | 163/78 | `InternalMarket/AerosolDispensers.lean`, `InternalMarket/AerosolDispensersTests.lean` |
 | 150/80 | `CivilJustice/Jurisdiction.lean`, `CivilJustice/LisPendens.lean` |
+| 96/84 | `InternalMarket/Prepackages.lean`, `InternalMarket/PrepackagesTests.lean` |
 | 103/84 | `InternalMarket/MEQR.lean`, `InternalMarket/MEQRTests.lean` |
 | 71/85 | `Social/EqualTreatmentSocialSecurity.lean`, `Social/EqualTreatmentSocialSecurityTests.lean` |
 | 379/87 | `Social/FreeMovementWorkers.lean`, `Social/FreeMovementWorkersTests.lean` |
@@ -674,7 +675,7 @@ Cases cited in more than one file (502):
 | C-632/20 | `Digital/BEREC.lean`, `Digital/BERECTests.lean` |
 | C-633/20 | `Finance/InsuranceDistribution.lean`, `Finance/InsuranceDistributionTests.lean` |
 | C-669/20 | `Procurement/DefenceProcurement.lean`, `Procurement/DefenceProcurementTests.lean` |
-| C-673/20 | `Citizenship/EPElections.lean`, `Citizenship/EPElectionsTests.lean` |
+| C-673/20 | `Citizenship/EPElections.lean`, `Citizenship/EPElectionsTests.lean`, `Digital/EuDomain.lean` |
 | C-677/20 | `Company/SEEmployeeInvolvement.lean`, `Company/SEEmployeeInvolvementTests.lean` |
 | C-683/20 | `Environment/Noise.lean`, `Environment/NoiseTests.lean` |
 | C-14/21 | `Transport/PortStateControl.lean`, `Transport/PortStateControlTests.lean` |
@@ -787,7 +788,7 @@ Cases cited in more than one file (502):
 | F-132/12 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 | T-502/16 | `Institutions/CivilServiceTribunal.lean`, `Institutions/CivilServiceTribunalTests.lean` |
 
-<details><summary>Cases per file (600 files)</summary>
+<details><summary>Cases per file (604 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -1216,6 +1217,7 @@ Cases cited in more than one file (502):
 | `Customs/WeaponsDutySuspension.lean` | 1 |
 | `Customs/WeaponsDutySuspensionTests.lean` | 1 |
 | `Digital/BERECTests.lean` | 1 |
+| `Digital/EuDomain.lean` | 1 |
 | `Digital/RadioEquipment.lean` | 1 |
 | `Economy/EuroCounterfeiting.lean` | 1 |
 | `Economy/EuroCounterfeitingTests.lean` | 1 |
@@ -1303,6 +1305,9 @@ Cases cited in more than one file (502):
 | `InternalMarket/Machinery.lean` | 1 |
 | `InternalMarket/MachineryDirectiveTests.lean` | 1 |
 | `InternalMarket/MarketSurveillance.lean` | 1 |
+| `InternalMarket/NominalQuantities.lean` | 1 |
+| `InternalMarket/Prepackages.lean` | 1 |
+| `InternalMarket/PrepackagesTests.lean` | 1 |
 | `InternalMarket/PressureEquipment.lean` | 1 |
 | `InternalMarket/PressureEquipmentTests.lean` | 1 |
 | `InternalMarket/ProportionalityTest.lean` | 1 |

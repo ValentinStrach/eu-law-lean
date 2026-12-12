@@ -1,6 +1,5 @@
 {
   "32008R0762": {
-    "version": "02008R0762-20140110",
     "articles": [
       "1",
       "2",
@@ -29,12 +28,13 @@
       "12",
       "13"
     ],
+    "note": "Selected definitions and annex fields. Technical safeguards, delegation periods and scrutiny, excluding full procedural effects.",
     "partly": [
       "2",
       "4",
       "9",
       "9a"
     ],
-    "note": "Selected definitions and annex fields. Technical safeguards, delegation periods and scrutiny, excluding full procedural effects."
+    "version": "02008R0762-20140110"
   }
 }
