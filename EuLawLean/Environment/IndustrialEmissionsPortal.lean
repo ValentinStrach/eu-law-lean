@@ -382,4 +382,193 @@ def PortalParticipation.safeguardsMet (record : PortalParticipation) : Bool :=
     record.allOfficialUnionLanguagesAccepted && record.commissionTookDueAccount &&
     record.publicInformedOfOutcome
 
+/-- Art. 13, second paragraph: first guidance on points (a) through (g). -/
+def generalGuidanceDeadline : Date := ⟨2026, 1, 1⟩
+
+/-- Art. 13, third paragraph: first guidance on site, facility and installation definitions. -/
+def definitionsGuidanceDeadline : Date := ⟨2025, 1, 1⟩
+
+/-- Art. 13: Commission guidance is prepared and updated with Agency assistance
+    and Member State consultation. Regularity of updates is an input because
+    the Regulation specifies no fixed update interval. -/
+structure ImplementationGuidance where
+  initialGeneralGuidanceDrawnUpOn : Date
+  initialDefinitionsGuidanceDrawnUpOn : Date
+  agencyAssisted : Bool := false
+  memberStatesConsulted : Bool := false
+  periodicallyUpdated : Bool := false
+  reportingProceduresIncludingNewRequirementsAndPFASMethods : Bool := false
+  reportableData : Bool := false
+  qualityAssuranceAndAssessment : Bool := false
+  withholdableDataAndReasons : Bool := false
+  internationallyApprovedReleaseAnalysisAndSamplingMethods : Bool := false
+  parentCompanyNames : Bool := false
+  livestockAndAquacultureCalculationMethodsIncludingEmissionFactors : Bool := false
+  practicalSiteFacilityInstallationDefinitions : Bool := false
+
+/-- Art. 13(a)-(h): check the two initial dates, the guidance topics and the
+    continuing procedural conditions. The first dates concern drawing up the
+    guidance. Qualitative coverage of each topic is supplied as a finding. -/
+def ImplementationGuidance.safeguardsMet (record : ImplementationGuidance) : Bool :=
+  decide (record.initialGeneralGuidanceDrawnUpOn.Valid ∧
+    record.initialGeneralGuidanceDrawnUpOn ≤ generalGuidanceDeadline ∧
+    record.initialDefinitionsGuidanceDrawnUpOn.Valid ∧
+    record.initialDefinitionsGuidanceDrawnUpOn ≤ definitionsGuidanceDeadline) &&
+    record.agencyAssisted && record.memberStatesConsulted && record.periodicallyUpdated &&
+    record.reportingProceduresIncludingNewRequirementsAndPFASMethods && record.reportableData &&
+    record.qualityAssuranceAndAssessment && record.withholdableDataAndReasons &&
+    record.internationallyApprovedReleaseAnalysisAndSamplingMethods && record.parentCompanyNames &&
+    record.livestockAndAquacultureCalculationMethodsIncludingEmissionFactors &&
+    record.practicalSiteFacilityInstallationDefinitions
+
+/-- Art. 14: the Commission and Member States both promote awareness and
+    public understanding and use of the data. -/
+def portalAwarenessMet (commissionPromotedAwareness commissionPromotedUnderstandingAndUse
+    memberStatePromotedAwareness memberStatePromotedUnderstandingAndUse : Bool) : Bool :=
+  commissionPromotedAwareness && commissionPromotedUnderstandingAndUse &&
+    memberStatePromotedAwareness && memberStatePromotedUnderstandingAndUse
+
+/-- Art. 18(3)(a)-(c): factors taken into account for penalties where applicable. -/
+inductive PenaltyFactor where
+  | natureGravityExtentAndProtectionObjective | degreeOfFault | repetitiveOrOneOff
+  deriving DecidableEq, Repr
+
+/-- Art. 18(1)-(4): national rules, their implementation, notification and
+    compliance assurance. The caller supplies qualitative findings, including
+    whether the initial rules and any later amendments were notified without
+    undue delay. -/
+structure NationalEnforcement where
+  rulesEstablished : Bool := false
+  necessaryImplementationMeasuresTaken : Bool := false
+  penaltiesEffective : Bool := false
+  penaltiesProportionate : Bool := false
+  penaltiesDissuasive : Bool := false
+  finesIncluded : Bool := false
+  initialRulesAndMeasuresNotifiedWithoutUndueDelay : Bool := false
+  allAmendmentsNotifiedWithoutUndueDelay : Bool := false
+  factorsGivenDueRegard : List PenaltyFactor := []
+  complianceMeasuresToPreventInfringements : Bool := false
+  complianceMeasuresToDetectInfringements : Bool := false
+
+/-- Art. 18(1)-(4): the enforcement scheme must include fines and address all
+    applicable factors. The list of applicable factors and findings on
+    proportionality and other qualitative requirements are inputs. -/
+def NationalEnforcement.safeguardsMet (record : NationalEnforcement)
+    (applicableFactors : List PenaltyFactor) : Bool :=
+  record.rulesEstablished && record.necessaryImplementationMeasuresTaken &&
+    record.penaltiesEffective && record.penaltiesProportionate && record.penaltiesDissuasive &&
+    record.finesIncluded && record.initialRulesAndMeasuresNotifiedWithoutUndueDelay &&
+    record.allAmendmentsNotifiedWithoutUndueDelay &&
+    applicableFactors.all (fun factor => record.factorsGivenDueRegard.contains factor) &&
+    record.complianceMeasuresToPreventInfringements && record.complianceMeasuresToDetectInfringements
+
+/-- Art. 18(2): a regime without fines fails regardless of the applicable factors. -/
+theorem enforcementWithoutFinesFails (record : NationalEnforcement) (factors : List PenaltyFactor)
+    (h : record.finesIncluded = false) : record.safeguardsMet factors = false := by
+  simp [NationalEnforcement.safeguardsMet, h]
+
+/-- Art. 19, first paragraph and Art. 22: the first five-year period starts
+    at application. In this model, a subsequent period runs from the preceding
+    completed review, so a gap longer than five years cannot be accepted.
+    Calendar periods use Regulation (EEC, Euratom) No 1182/71, Art. 3. -/
+def implementationReviewDeadline (holidays : List Date) (precedingReview : Option Date) : Date :=
+  Reg1182_71.periodEndDate holidays (precedingReview.getD applicationStart) (.years 5)
+
+/-- Art. 19: review of implementation of the Regulation and its Annexes,
+    including alignment with scientific and technical progress and a proposal
+    to Parliament and Council when an amendment is appropriate. -/
+structure ImplementationReview where
+  conductedOn : Date
+  regulationAndAnnexesReviewed : Bool := false
+  scientificAndTechnicalAlignmentAddressed : Bool := false
+  internationalInitiativesTakenIntoAccount : Bool := false
+  nationalPracticesAndProgressTakenIntoAccount : Bool := false
+  researchAndTechnologyProgressTakenIntoAccount : Bool := false
+  legislativeProposalAppropriate : Bool := false
+  proposalSubmittedToParliamentAndCouncil : Bool := false
+
+/-- Art. 19: check timing, scope, due consideration and any required proposal. -/
+def ImplementationReview.safeguardsMet (record : ImplementationReview) (holidays : List Date)
+    (precedingReview : Option Date) : Bool :=
+  let anchor := precedingReview.getD applicationStart
+  decide (anchor.Valid ∧ applicationStart ≤ anchor ∧ record.conductedOn.Valid ∧
+    anchor ≤ record.conductedOn ∧
+    record.conductedOn ≤ implementationReviewDeadline holidays precedingReview) &&
+    record.regulationAndAnnexesReviewed && record.scientificAndTechnicalAlignmentAddressed &&
+    record.internationalInitiativesTakenIntoAccount && record.nationalPracticesAndProgressTakenIntoAccount &&
+    record.researchAndTechnologyProgressTakenIntoAccount &&
+    (!record.legislativeProposalAppropriate || record.proposalSubmittedToParliamentAndCouncil)
+
+/-- Art. 20, second paragraph, Annex III: the express correspondences from
+    Regulation (EC) No 166/2006. Identifiers omit the Article prefix and
+    preserve points, subparagraphs and annexes. A none entry records an express
+    dash in the new column, distinct from a reference absent from the table. -/
+def predecessorCorrelations : List (String × Option String) := [
+  ("1", some "1"),
+  ("2(1)", some "3(4)"),
+  ("2(2)", some "3(13)"),
+  ("2(3)", some "3(1)"),
+  ("2(4)", some "3(2)"),
+  ("2(5)", some "3(3)"),
+  ("2(6)", some "3(8)"),
+  ("2(7)", some "3(17)"),
+  ("2(8)", some "3(7)"),
+  ("2(9)", some "3(6)"),
+  ("2(10)", some "3(5)"),
+  ("2(11)", some "3(9)"),
+  ("2(12)", some "3(12)"),
+  ("2(13)", some "3(10)"),
+  ("2(14)", some "3(14)"),
+  ("2(15)", some "3(11)"),
+  ("2(16)", some "3(16)"),
+  ("2(17)", some "3(15)"),
+  ("3(a)", some "4(1)(a)"),
+  ("3(b)", some "4(1)(b)"),
+  ("3(c)", some "4(1)(f)"),
+  ("4(1)", some "5(1)"),
+  ("4(2)", some "5(2)"),
+  ("5(1)(a)", some "6(1)(a)"),
+  ("5(1)(b)", some "6(1)(b)"),
+  ("5(1)(c)", some "6(1)(c)"),
+  ("5(1) (second subparagraph)", none),
+  ("5(1) (third subparagraph)", some "6(4)"),
+  ("5(1) (fourth subparagraph)", some "6(5)"),
+  ("5(2)", some "6(6)"),
+  ("5(3)", some "6(7)"),
+  ("5(4)", none),
+  ("5(5)", some "6(8)"),
+  ("6", some "6(1)(b)"),
+  ("7(1)", some "6(10)"),
+  ("7(2)", some "7(1)"),
+  ("7(3)", some "7(2)"),
+  ("8(1)", some "8(1)"),
+  ("8(2)", some "8(2)"),
+  ("8(3)", some "8(3)"),
+  ("9(1)", some "9(1)"),
+  ("9(2)", some "9(2)"),
+  ("9(3)", none),
+  ("9(4)", none),
+  ("10(1)", some "10(1)"),
+  ("10(2)", some "10(2)"),
+  ("11", some "11"),
+  ("12(1)", some "12(1)"),
+  ("12(2)", some "12(2)"),
+  ("12(3)", some "12(3)"),
+  ("13", none),
+  ("14", some "13"),
+  ("15", some "14"),
+  ("18", some "15"),
+  ("18a", some "16"),
+  ("19", some "17"),
+  ("20", some "18"),
+  ("21", none),
+  ("Annex I", some "Annex I"),
+  ("Annex II", some "Annex II")
+]
+
+/-- Art. 20, second paragraph, Annex III: look up the old reference. A
+    result of some none represents a listed reference with no successor. -/
+def predecessorReference (oldReference : String) : Option (Option String) :=
+  (predecessorCorrelations.find? (fun row => row.1 == oldReference)).map Prod.snd
+
 end EuLaw.Environment.IndustrialEmissionsPortal
