@@ -74,23 +74,28 @@ Annex IV), the rules in force before 21 February 2022.
 
 ## Units
 
-Dates are `EuLaw.Time.Date`; day counts use `Reg1182_71.Period.lastDay` (the day of the event
-does not count). Masses are in kilograms.
+Dates are `EuLaw.Time.Date`. Masses are in kilograms. For Art. 8 see the Commission's
+[cabotage Q&A, questions 8 to 11 and 16](https://transport.ec.europa.eu/transport-modes/road/mobility-package-i/market-rules/rules-cabotage-applicable-21-february-2022_en).
+The Q&A gives interpretive guidance.
 
 ## Assumptions
 
-1. Art. 8(2) and (2a): the periods of 7, 3 and 4 days are calendar days counted from the day
-   after the event (Reg 1182/71, Art. 3(1)), ending at the end of the last day. The extension of
-   Art. 3(4) of Reg 1182/71 to the next working day is not applied: these are limits on how long
-   an activity may last, not time limits within which an act is to be done.
+1. Art. 8(2) and (2a). The 7, 3 and 4 days start the day after the event. Apply the
+   working-day endpoint and the minimum of two working days in Regulation 1182/71,
+   Art. 3(1), (3) to (5). Under its Art. 2(1) we use the calendar of the place where
+   the action is due. For a cabotage unloading in a different State, we read this as
+   that State for both unloading limits. Q11 expressly illustrates the three-day case.
+   The retrospective evidence test in Art. 8(3) counts the four preceding calendar
+   days (Q16), without a forward rollover (Q11).
 2. Art. 8(2), second subparagraph: an operation "in any Member State" other than the host Member
    State of the incoming carriage needs an unladen entry on or after the last unloading of that
    carriage, loading on or after that entry, unloading within 3 days of the entry, and no other
    operation of the same series in that Member State.
-3. Art. 8(2a): "the end of its cabotage operation" is the last unloading of a cabotage
-   operation in that Member State in an earlier series (`PriorCabotage`). The four days are
-   the four days following that unloading; a new operation must be loaded on the fifth day or
-   later. Operations of one and the same series are governed by Art. 8(2) only.
+3. Art. 8(2a). The restriction follows the last unloading before leaving that State.
+   Supply earlier series via `PriorCabotage`. Within one series, operations are in
+   travel order and a change of State establishes a departure (Q10). A trip out and
+   back with no recorded operation abroad cannot be inferred from this data. Adjacent
+   operations in the same State are assumed to take place without an intervening exit.
 4. Arts. 3 and 8(1) speak of drivers who are "nationals of a third country"; Art. 5(1) and (2)
    issue attestations only for drivers who are neither nationals of a Member State nor long-term
    residents. A long-term resident therefore needs no attestation.
@@ -360,20 +365,26 @@ structure PriorCabotage where
   /-- Day of its last unloading. -/
   endDate : Date
 
-/-- Art. 8(2), first subparagraph: last day (day number) for the last unloading. -/
-def cabotageDeadline (lim : Limits) (e : Episode) : Nat :=
-  Period.lastDay e.incomingUnloading (.days lim.periodDays)
+/-- Art. 8(2) and (2a), Regulation 1182/71 Art. 2(1). Public holidays in each State.
+    The default empty calendar still observes Saturdays and Sundays. -/
+abbrev Holidays := MemberState → List Date
 
-/-- Art. 8(2), first subparagraph: the operation follows the delivery of the incoming carriage
-    and ends within the period. -/
-def opWithinPeriod (lim : Limits) (e : Episode) (op : CabotageOp) : Bool :=
+/-- Art. 8(2), first subparagraph. Last day for unloading in the State whose
+    holidays are supplied. The trigger remains the last incoming unloading. -/
+def cabotageDeadline (lim : Limits) (e : Episode) (hol : List Date := []) : Nat :=
+  periodEnd hol e.incomingUnloading (.days lim.periodDays)
+
+/-- Art. 8(2), first subparagraph. Check the deadline where this unloading takes place. -/
+def opWithinPeriod (lim : Limits) (e : Episode) (op : CabotageOp)
+    (holidays : Holidays := fun _ => []) : Bool :=
   decide (e.incomingUnloading.toDays ≤ op.loading.toDays) &&
     decide (op.loading.toDays ≤ op.unloading.toDays) &&
-    decide (op.unloading.toDays ≤ cabotageDeadline lim e)
+    decide (op.unloading.toDays ≤ cabotageDeadline lim e (holidays op.state))
 
-/-- Art. 8(2), second subparagraph: outside the host Member State, one operation per Member
-    State within 3 days of the unladen entry (Assumption 2). -/
-def opEntryRule (lim : Limits) (e : Episode) (op : CabotageOp) : Bool :=
+/-- Art. 8(2), second subparagraph. The period after unladen entry and the
+    overall period apply cumulatively. -/
+def opEntryRule (lim : Limits) (e : Episode) (op : CabotageOp)
+    (holidays : Holidays := fun _ => []) : Bool :=
   if op.state = e.host then true
   else
     match op.unladenEntry with
@@ -381,23 +392,46 @@ def opEntryRule (lim : Limits) (e : Episode) (op : CabotageOp) : Bool :=
     | some en =>
       decide (e.incomingUnloading.toDays ≤ en.toDays) &&
         decide (en.toDays ≤ op.loading.toDays) &&
-        decide (op.unloading.toDays ≤ Period.lastDay en (.days lim.perStateDays)) &&
+        decide (op.unloading.toDays ≤ periodEnd (holidays op.state) en (.days lim.perStateDays)) &&
         e.ops.countP (fun o => decide (o.state = op.state)) == 1
 
-/-- Art. 8(2a): last day of the cooling-off period after an earlier cabotage operation. -/
-def coolingOffLastDay (lim : Limits) (p : PriorCabotage) : Nat :=
-  Period.lastDay p.endDate (.days lim.coolingOffDays)
+/-- Art. 8(2a). Last restricted day in the State of the previous operation.
+    A national limit of zero under Art. 10(7) disables the wait in respectsCoolingOff. -/
+def coolingOffLastDay (lim : Limits) (p : PriorCabotage)
+    (holidays : Holidays := fun _ => []) : Nat :=
+  periodEnd (holidays p.state) p.endDate (.days lim.coolingOffDays)
 
-/-- Art. 8(2a): no operation in the same Member State within the cooling-off period
-    (Assumption 3). -/
-def respectsCoolingOff (lim : Limits) (prior : List PriorCabotage) (op : CabotageOp) : Bool :=
+/-- Art. 8(2a). Loading may resume after the end of the adjusted last day.
+    A national rule with zero waiting days imposes no cooling-off restriction. -/
+def respectsCoolingOff (lim : Limits) (prior : List PriorCabotage) (op : CabotageOp)
+    (holidays : Holidays := fun _ => []) : Bool :=
   prior.all fun p =>
-    decide (p.state ≠ op.state) || decide (coolingOffLastDay lim p < op.loading.toDays)
+    decide (p.state ≠ op.state) || lim.coolingOffDays == 0 ||
+      decide (coolingOffLastDay lim p holidays < op.loading.toDays)
 
-/-- Art. 8(2) and (2a): the series of cabotage operations is lawful. -/
-def lawful (lim : Limits) (prior : List PriorCabotage) (e : Episode) : Bool :=
-  decide (e.ops.length ≤ lim.maxOperations) && e.ops.all (opWithinPeriod lim e) &&
-    e.ops.all (opEntryRule lim e) && e.ops.all (respectsCoolingOff lim prior)
+/-- Art. 8(2a), Commission Q10. A change of State shows an exit even within one series.
+    Pair the last unloading before each such exit with later operations back in that State.
+    Consecutive operations without an intervening exit remain possible. -/
+def returnsAfterExit : List CabotageOp → List (PriorCabotage × CabotageOp)
+  | [] => []
+  | a :: rest =>
+    let returns := match rest with
+      | [] => []
+      | b :: later =>
+        if a.state = b.state then []
+        else (later.filter (fun op => op.state == a.state)).map
+          (fun op => (⟨a.state, a.unloading⟩, op))
+    returns ++ returnsAfterExit rest
+
+/-- Art. 8(2) and (2a). Supply operations of this vehicle in chronological order.
+    For an exit not visible as a change of State see Assumption 3. -/
+def lawful (lim : Limits) (prior : List PriorCabotage) (e : Episode)
+    (holidays : Holidays := fun _ => []) : Bool :=
+  decide (e.ops.length ≤ lim.maxOperations) &&
+    e.ops.all (fun op => opWithinPeriod lim e op holidays) &&
+    e.ops.all (fun op => opEntryRule lim e op holidays) &&
+    (e.ops.all (fun op => respectsCoolingOff lim prior op holidays) &&
+      (returnsAfterExit e.ops).all (fun r => respectsCoolingOff lim [r.1] r.2 holidays))
 
 /-- Art. 8(2a): the ends of the operations of a series, for the cooling-off check of the next
     series. -/
@@ -416,10 +450,10 @@ structure Credentials where
 
 /-- Art. 8(1), (5), (6): the cabotage operations may be carried out. -/
 def cabotagePermitted (c : Carriage) (d : Date) (cr : Credentials) (lim : Limits)
-    (prior : List PriorCabotage) (e : Episode) : Bool :=
+    (prior : List PriorCabotage) (e : Episode) (holidays : Holidays := fun _ => []) : Bool :=
   if c.purpose.unrestrictedCabotage then true
-  else if exempt c d then cr.entitledAtHome && lawful lim prior e
-  else cr.communityLicence && cr.driverAttestationIfNeeded && lawful lim prior e
+  else if exempt c d then cr.entitledAtHome && lawful lim prior e holidays
+  else cr.communityLicence && cr.driverAttestationIfNeeded && lawful lim prior e holidays
 
 /-- Art. 8(3)(a) to (g): the details of the evidence for one operation. -/
 structure Evidence where
@@ -605,26 +639,26 @@ theorem national_not_international (j : Journey) (h : j.isNational = true) :
 theorem attestation_shorter_than_licence : maxAttestationYears < maxLicenceYears := by decide
 
 /-- Art. 8(2): a lawful series has at most three cabotage operations. -/
-theorem lawful_ops_le_three {prior : List PriorCabotage} {e : Episode}
-    (h : lawful standard prior e = true) : e.ops.length ≤ 3 := by
+theorem lawful_ops_le_three {prior : List PriorCabotage} {e : Episode} {holidays : Holidays}
+    (h : lawful standard prior e holidays = true) : e.ops.length ≤ 3 := by
   simp only [lawful, Bool.and_eq_true, decide_eq_true_eq] at h
   exact h.1.1.1
 
-/-- Art. 8(2): in a lawful series, every unloading is within 7 days of the last unloading of the
-    incoming international carriage. -/
-theorem lawful_unloading_within_seven {prior : List PriorCabotage} {e : Episode}
-    (h : lawful standard prior e = true) (op : CabotageOp) (hop : op ∈ e.ops) :
-    op.unloading.toDays ≤ e.incomingUnloading.toDays + 7 := by
+/-- Art. 8(2): every unloading is within the adjusted seven-day period for
+    the State in which that operation takes place. -/
+theorem lawful_unloading_within_seven {prior : List PriorCabotage} {e : Episode} {holidays : Holidays}
+    (h : lawful standard prior e holidays = true) (op : CabotageOp) (hop : op ∈ e.ops) :
+    op.unloading.toDays ≤ periodEnd (holidays op.state) e.incomingUnloading (.days 7) := by
   simp only [lawful, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
   have := h.1.1.2 op hop
-  simp only [opWithinPeriod, cabotageDeadline, Period.lastDay, standard, Bool.and_eq_true,
+  simp only [opWithinPeriod, cabotageDeadline, standard, Bool.and_eq_true,
     decide_eq_true_eq] at this
   exact of_decide_eq_true this.2
 
 /-- Art. 8(2), second subparagraph: in a lawful series, an operation outside the host Member
     State is the only one of the series in its Member State. -/
-theorem lawful_one_per_other_state {prior : List PriorCabotage} {e : Episode}
-    (h : lawful standard prior e = true) (op : CabotageOp) (hop : op ∈ e.ops)
+theorem lawful_one_per_other_state {prior : List PriorCabotage} {e : Episode} {holidays : Holidays}
+    (h : lawful standard prior e holidays = true) (op : CabotageOp) (hop : op ∈ e.ops)
     (hs : op.state ≠ e.host) :
     e.ops.countP (fun o => decide (o.state = op.state)) = 1 := by
   simp only [lawful, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
@@ -637,71 +671,100 @@ theorem lawful_one_per_other_state {prior : List PriorCabotage} {e : Episode}
     simp only [hu, Bool.and_eq_true, beq_iff_eq] at this
     exact this.2
 
-/-- Art. 8(2a): in a lawful series, no operation is loaded in a Member State within four days
-    following the end of an earlier cabotage operation of the vehicle in that Member State. -/
-theorem lawful_coolingOff {prior : List PriorCabotage} {e : Episode}
-    (h : lawful standard prior e = true) (p : PriorCabotage) (hp : p ∈ prior)
+/-- Art. 8(2a). A new loading following an earlier series must be strictly after
+    the adjusted fourth day, even when the calendar pushes it into the next week. -/
+theorem lawful_after_adjusted_wait {prior : List PriorCabotage} {e : Episode} {holidays : Holidays}
+    (h : lawful standard prior e holidays = true) (p : PriorCabotage) (hp : p ∈ prior)
     (op : CabotageOp) (hop : op ∈ e.ops) (hs : p.state = op.state) :
-    p.endDate.toDays + 4 < op.loading.toDays := by
-  simp only [lawful, respectsCoolingOff, Bool.and_eq_true, decide_eq_true_eq,
-    List.all_eq_true] at h
-  have := h.2 op hop p hp
-  simp only [coolingOffLastDay, Period.lastDay, standard, Bool.or_eq_true,
-    decide_eq_true_eq] at this
-  rcases this with h1 | h1
-  · exact absurd hs h1
-  · exact of_decide_eq_true h1
+    periodEnd (holidays p.state) p.endDate (.days 4) < op.loading.toDays := by
+  simp only [lawful, Bool.and_eq_true, List.all_eq_true] at h
+  have wait := h.2.1 op hop
+  simp only [respectsCoolingOff, List.all_eq_true] at wait
+  simpa [coolingOffLastDay, standard, hs] using wait p hp
 
-/-- Art. 8(2): a fourth cabotage operation is unlawful, whatever the dates. -/
+/-- Art. 8(2a). A return detected in the same series obeys the same adjusted
+    waiting period as a return in a later series. -/
+theorem lawful_return_after_exit {prior : List PriorCabotage} {e : Episode}
+    {holidays : Holidays} (h : lawful standard prior e holidays = true)
+    (p : PriorCabotage) (op : CabotageOp) (pair : (p, op) ∈ returnsAfterExit e.ops)
+    (same : p.state = op.state) :
+    periodEnd (holidays p.state) p.endDate (.days 4) < op.loading.toDays := by
+  simp only [lawful, Bool.and_eq_true, List.all_eq_true] at h
+  have wait := h.2.2 (p, op) pair
+  simpa [respectsCoolingOff, coolingOffLastDay, standard, same] using wait
+
+/-- Art. 8(2a). The adjusted wait always protects at least the four calendar days. -/
+theorem lawful_coolingOff {prior : List PriorCabotage} {e : Episode} {holidays : Holidays}
+    (h : lawful standard prior e holidays = true) (p : PriorCabotage) (hp : p ∈ prior)
+    (op : CabotageOp) (hop : op ∈ e.ops) (hs : p.state = op.state) :
+    p.endDate.toDays + 4 < op.loading.toDays :=
+  Nat.lt_of_le_of_lt (lastDay_le_periodEnd (holidays p.state) p.endDate (.days 4))
+    (lawful_after_adjusted_wait h p hp op hop hs)
+
+/-- Art. 8(2). A fourth operation is unlawful, whatever the calendar. -/
 theorem four_operations_unlawful (prior : List PriorCabotage) (e : Episode)
-    (h : 4 ≤ e.ops.length) : lawful standard prior e = false := by
-  cases hl : lawful standard prior e
+    (h : 4 ≤ e.ops.length) (holidays : Holidays := fun _ => []) :
+    lawful standard prior e holidays = false := by
+  cases hl : lawful standard prior e holidays
   · rfl
   · have := lawful_ops_le_three hl
     omega
 
-/-- Art. 8(2a): the cooling-off period only concerns the same Member State: earlier operations
-    in other Member States never block an operation. -/
+/-- Art. 8(2a). Earlier operations in other Member States never block an operation. -/
 theorem coolingOff_other_states (lim : Limits) (prior : List PriorCabotage) (op : CabotageOp)
-    (h : ∀ p ∈ prior, p.state ≠ op.state) : respectsCoolingOff lim prior op = true := by
+    (h : ∀ p ∈ prior, p.state ≠ op.state) (holidays : Holidays := fun _ => []) :
+    respectsCoolingOff lim prior op holidays = true := by
   simp only [respectsCoolingOff, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq]
   intro p hp
-  exact Or.inl (h p hp)
+  exact Or.inl (Or.inl (h p hp))
 
-/-- Art. 10(7): a series lawful under Art. 8(2) and (2a) remains lawful under any valid national
-    rule for combined transport legs. -/
+/-- Art. 10(7), Regulation 1182/71 Art. 3(4)-(5). For a fixed starting event and
+    calendar, a longer period cannot end earlier, even at the two-working-day threshold. -/
+private theorem duration_mono (hol : List Date) (d : Date) {a b : Nat} (h : a ≤ b) :
+    periodEnd hol d (.days a) ≤ periodEnd hol d (.days b) := by
+  have hw := Reg1182_71.nextWorkingDay_mono hol (Nat.add_le_add_left h d.toDays)
+  simp only [periodEnd, Period.twoDaysOrMore, Period.lastDay]
+  by_cases ha : a ≥ 2 <;> by_cases hb : b ≥ 2 <;> simp [ha, hb] <;> omega
+
+/-- Art. 10(7). A shorter national waiting period preserves every permitted return. -/
+private theorem shorter_wait {l : Limits} (h : l.coolingOffDays ≤ 4) (prior : List PriorCabotage)
+    (op : CabotageOp) (holidays : Holidays)
+    (ok : respectsCoolingOff standard prior op holidays = true) :
+    respectsCoolingOff l prior op holidays = true := by
+  simp only [respectsCoolingOff, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq,
+    beq_iff_eq, coolingOffLastDay, standard] at ok ⊢
+  intro p hp
+  rcases ok p hp with ((diff | zero) | afterWait)
+  · exact Or.inl (Or.inl diff)
+  · contradiction
+  · exact Or.inr (decide_eq_true (Nat.lt_of_le_of_lt (duration_mono _ _ h) (of_decide_eq_true afterWait)))
+
+/-- Art. 10(7). Under the same calendars a lawful series remains lawful under
+    a valid national rule for combined transport legs. -/
 theorem lawful_combinedTransport {l : Limits} (hl : l.validCombinedTransport = true)
-    (prior : List PriorCabotage) (e : Episode) (h : lawful standard prior e = true) :
-    lawful l prior e = true := by
+    (prior : List PriorCabotage) (e : Episode) {holidays : Holidays}
+    (h : lawful standard prior e holidays = true) : lawful l prior e holidays = true := by
   simp only [Limits.validCombinedTransport, Bool.and_eq_true, beq_iff_eq,
     decide_eq_true_eq] at hl
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hl
-  simp only [lawful, respectsCoolingOff, Bool.and_eq_true, decide_eq_true_eq,
-    List.all_eq_true] at h ⊢
-  obtain ⟨⟨⟨hn, hp⟩, he⟩, hc⟩ := h
-  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
-  · rw [h1]; exact hn
+  simp only [lawful, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h ⊢
+  obtain ⟨⟨⟨hn, hp⟩, he⟩, hc, hr⟩ := h
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ?_⟩
+  · rw [h1]
+    exact hn
   · intro op hop
-    have := hp op hop
-    simp only [opWithinPeriod, cabotageDeadline, Period.lastDay, standard, Bool.and_eq_true,
-      decide_eq_true_eq] at this ⊢
-    refine ⟨this.1, ?_⟩
-    have h7 := of_decide_eq_true this.2
-    exact decide_eq_true (by omega)
+    have timely := hp op hop
+    simp only [opWithinPeriod, cabotageDeadline, standard, Bool.and_eq_true,
+      decide_eq_true_eq] at timely ⊢
+    exact ⟨timely.1, decide_eq_true (Nat.le_trans (of_decide_eq_true timely.2) (duration_mono _ _ h3))⟩
   · intro op hop
-    have := he op hop
-    unfold opEntryRule at this ⊢
-    simp only [standard] at this
+    have entry := he op hop
+    unfold opEntryRule at entry ⊢
+    simp only [standard] at entry
     rw [h2]
-    exact this
-  · intro op hop p hp'
-    have := hc op hop p hp'
-    simp only [coolingOffLastDay, Period.lastDay, standard, Bool.or_eq_true,
-      decide_eq_true_eq] at this ⊢
-    rcases this with h5 | h5
-    · exact Or.inl h5
-    · have h6 := of_decide_eq_true h5
-      exact Or.inr (decide_eq_true (by omega))
+    exact entry
+  · exact fun op hop => shorter_wait h4 prior op holidays (hc op hop)
+  · exact fun r hr' => shorter_wait h4 [r.1] r.2 holidays (hr r hr')
 
 /-- Art. 9(1), second subparagraph: the cabotage limit never exceeds the host limit for national
     traffic. -/
@@ -759,7 +822,7 @@ def fourOps : Episode :=
     four operations meets the time limit, yet the series is unlawful; the first three alone are
     lawful. -/
 theorem fourth_operation_counterexample :
-    fourOps.ops.all (opWithinPeriod standard fourOps) = true ∧
+    fourOps.ops.all (fun op => opWithinPeriod standard fourOps op) = true ∧
       lawful standard [] fourOps = false ∧
       lawful standard [] { fourOps with ops := fourOps.ops.take 3 } = true := by
   decide

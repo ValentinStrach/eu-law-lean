@@ -109,6 +109,28 @@ def invalidRule : Limits := ⟨5, 7, 3, 4⟩
 #guard !roadJourneyLawful bgHaulier bremenGothenburg emptyRun (some validRule) (fun _ => false)
 #guard roadJourneyLawful bgHaulier bremenGothenburg emptyRun (some invalidRule) (fun _ => false)
 
+-- Under the host State's Art. 10(7) rule applying the standard limits, the seventh day
+-- after Friday 26 September 2025 is German Unity Day (Friday 3 October). The national
+-- holiday and weekend extend the period through Monday 6 October, including that day.
+private def germanFeeder (day : Date) : RoadHaulage.Episode :=
+  ⟨.germany, ⟨2025, 9, 26⟩, [⟨.germany, day, day, none⟩]⟩
+
+private def autumnHolidays : RoadHaulage.Holidays :=
+  fun state => if state == .germany then [⟨2025, 10, 3⟩] else []
+
+#guard roadJourneyLawfulForEpisode bgHaulier bremenGothenburg emptyRun (some RoadHaulage.standard)
+  [] (germanFeeder ⟨2025, 10, 6⟩) autumnHolidays
+#guard !roadJourneyLawfulForEpisode bgHaulier bremenGothenburg emptyRun (some RoadHaulage.standard)
+  [] (germanFeeder ⟨2025, 10, 7⟩) autumnHolidays
+#guard !roadJourneyLawfulForEpisode bgHaulier bremenGothenburg emptyRun (some RoadHaulage.standard)
+  [] (germanFeeder ⟨2025, 10, 6⟩)
+-- The same calendar applies to ordinary cabotage outside the qualifying combined operation.
+#guard roadJourneyLawfulForEpisode bgHaulier bremenGothenburg .unrelated none
+  [] (germanFeeder ⟨2025, 10, 6⟩) autumnHolidays
+-- Without an Art. 10(7) rule the qualifying feeder remains covered by the Art. 4 right.
+#guard roadJourneyLawfulForEpisode bgHaulier bremenGothenburg emptyRun none
+  [] (germanFeeder ⟨2025, 10, 7⟩) autumnHolidays
+
 /-! ## Art. 2 and C-444/99 -/
 
 /-- C-444/99: general authorisations kept with a national phase-in until 1 January 2001. -/
