@@ -1296,4 +1296,19 @@ private def reactorConsent : PriorConsentRecord := {
 #guard reactorConsent.prerequisitesMet .noModelledHeading .no == .unknown
 #guard reactorConsent.prerequisitesMet .exemptUnderArt2_4 .yes == .unknown
 
+-- Arts. 2(1), 2(4) and 4(2)-(3): the choice of screening method for a
+-- known Annex II waste facility does not erase independently established effects.
+private def undeterminedWasteStoreScreening : AssessmentRoute :=
+  assessmentRoute works tenYearWasteStore.annexRoute {} {} .undetermined .pending
+
+#guard undeterminedWasteStoreScreening == .annexIIScreeningUndetermined
+#guard ({ reactorConsent with assessmentCompletedBeforeConsentAtRequiredStages := .no }
+  ).prerequisitesMet undeterminedWasteStoreScreening .yes == .no
+#guard reactorConsent.prerequisitesMet undeterminedWasteStoreScreening .unknown == .unknown
+#guard reactorConsent.prerequisitesMet
+  (assessmentRoute works .unresolved {} {} .undetermined .pending) .yes == .unknown
+#guard reactorConsent.prerequisitesMet
+  (assessmentRoute works tenYearWasteStore.annexRoute {} exceptional .undetermined .pending)
+  .yes == .unknown
+
 end EuLaw.Environment.EIA

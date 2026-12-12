@@ -458,9 +458,11 @@ inductive Determination where
   deriving DecidableEq, Repr
 
 /-- Arts. 1, 2 and 4: outcome for the amended domestic assessment route.
-    A negative screening outcome differs from the absence of a modelled heading. -/
+    A known Annex II project with an undetermined screening method differs from
+    an unresolved project or Annex classification. -/
 inductive AssessmentRoute where
-  | assessmentRequired | screeningRequired | screenedOut | exemptUnderArt2_4
+  | assessmentRequired | screeningRequired | annexIIScreeningUndetermined
+  | screenedOut | exemptUnderArt2_4
   | excludedUnderArt1_3 | notAProject | noModelledHeading | unresolved
   deriving DecidableEq, Repr
 
@@ -486,7 +488,7 @@ def assessmentRoute (project : ProjectFacts) (category : AnnexRoute)
           match screen with
           | .assessmentByCriteria => .assessmentRequired
           | .excludedByCriteria => .screenedOut
-          | .undetermined => .unresolved
+          | .undetermined => .annexIIScreeningUndetermined
           | .determination =>
             match result with
             | .assessmentRequired => .assessmentRequired
@@ -497,6 +499,11 @@ def assessmentRoute (project : ProjectFacts) (category : AnnexRoute)
         if exemption.applies && exemption.coversOrdinaryAssessment then .exemptUnderArt2_4 else ordinary
       | .screeningRequired =>
         if exemption.applies && exemption.coversScreeningDetermination then .exemptUnderArt2_4 else ordinary
+      | .annexIIScreeningUndetermined =>
+        if exemption.applies &&
+            (exemption.coversOrdinaryAssessment || exemption.coversScreeningDetermination) then
+          .exemptUnderArt2_4
+        else ordinary
       | _ => ordinary
 
 /-- Art. 4(1): no negative Annex II screening outcome can displace an Annex I duty. -/
@@ -519,7 +526,8 @@ theorem noCommissionNoticeLeavesAnnexIAssessment (p : ProjectFacts) (purpose : P
 /-- Arts. 2(1) and 4(1)-(3), C-244/12: the ordinary prior assessment duty
     for a project on the amended assessment route. An established likelihood
     of significant effects overrides a negative or pending Annex II screening
-    outcome for this duty. Missing classification is inconclusive. An Art. 2(4)
+    outcome for this duty, including when the screening method is undetermined.
+    Missing classification is inconclusive. An Art. 2(4)
     outcome requires separate analysis of the provisions actually exempted,
     since the route can also represent an exemption from screening alone. -/
 def AssessmentRoute.priorAssessmentRequired (route : AssessmentRoute)
@@ -527,7 +535,7 @@ def AssessmentRoute.priorAssessmentRequired (route : AssessmentRoute)
   match route with
   | .assessmentRequired => .yes
   | .screenedOut => likelySignificantEffects
-  | .screeningRequired =>
+  | .screeningRequired | .annexIIScreeningUndetermined =>
     if likelySignificantEffects == .yes then .yes else .unknown
   | .excludedUnderArt1_3 | .notAProject => .no
   | .exemptUnderArt2_4 | .noModelledHeading | .unresolved => .unknown
@@ -566,6 +574,17 @@ theorem mandatoryPriorAssessmentCannotFollowConsent (consentRequired : Finding) 
 theorem significantEffectsDespiteNegativeScreening (record : PriorConsentRecord) :
     record.prerequisitesMet .screenedOut .yes =
       record.prerequisitesMet .assessmentRequired .yes := rfl
+
+/-- Arts. 2(1) and 4(2)-(3): for a known Annex II project with likely significant
+    effects and no applicable exclusion or exemption, the ordinary prior
+    assessment duty remains when the screening method is undetermined. -/
+theorem significantEffectsWithUndeterminedAnnexIIScreening
+    (project : ProjectFacts) (purpose : PurposeExclusion) (exemption : ExceptionalExemption)
+    (hp : project.isProject = .yes) (hd : purpose.applies = false)
+    (he : exemption.applies = false) :
+    (assessmentRoute project .annexII purpose exemption .undetermined
+      .pending).priorAssessmentRequired .yes = .yes := by
+  simp [assessmentRoute, hp, hd, he, AssessmentRoute.priorAssessmentRequired]
 
 /-- Annex III(1)-(3): criteria relevant to both case-by-case screening and setting
     national thresholds. Location includes the full list of sensitive area types. -/
