@@ -561,6 +561,8 @@ import EuLawLean.Trade.ImportRegime
 import EuLawLean.Trade.ImportRegimeTests
 import EuLawLean.Trade.ImportRules
 import EuLawLean.Trade.ImportRulesTests
+import EuLawLean.Trade.LiechtensteinSupplement
+import EuLawLean.Trade.LiechtensteinSupplementTests
 import EuLawLean.Trade.Kimberley
 import EuLawLean.Trade.KimberleyTests
 import EuLawLean.Trade.Measures
