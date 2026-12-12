@@ -1585,3 +1585,5 @@ import EuLawLean.Statistics.AgriculturalAccounts
 import EuLawLean.Statistics.AgriculturalAccountsTests
 import EuLawLean.Agriculture.IntegratedFarmStatistics
 import EuLawLean.Agriculture.IntegratedFarmStatisticsTests
+import EuLawLean.Agriculture.AgriculturalInputOutput
+import EuLawLean.Agriculture.AgriculturalInputOutputTests
