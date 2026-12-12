@@ -111,6 +111,38 @@
       "date": "2026-12-12",
       "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/771",
       "note": "Targeted check of Arts. 4, 7 and 8; discrepancies fixed in #773."
+    },
+    {
+      "celex": "32013L0011",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/784",
+      "note": "Targeted check of Arts. 1 and 5(1) as amended by 2025/2647; discrepancies fixed in #779."
+    },
+    {
+      "celex": "32014R0655",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/785",
+      "note": "Targeted check of parallel applications and creditor fault; discrepancies fixed in #786."
+    },
+    {
+      "celex": "32021R0692",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/791",
+      "note": "Targeted check of cost eligibility before the grant application; discrepancies fixed in #794."
+    },
+    {
+      "celex": "32005L0029",
+      "level": "ai-checked",
+      "by": "@Chappuis5 (AI assistant)",
+      "date": "2026-12-12",
+      "ref": "https://github.com/ValentinStrach/eu-law-lean/issues/792",
+      "note": "Targeted check of Annex I, point 14; discrepancies fixed in #793."
     }
   ]
 }
