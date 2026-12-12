@@ -84,8 +84,8 @@ Art. 17(1)(a) of Regulation 1896/2006 (`OrderForPayment.continuation`).
 * Art. 16: the unsuccessful party bears the costs; no award of costs unnecessarily incurred or
   disproportionate to the claim.
 * Art. 18: review for a defendant who did not enter an appearance, grounds (a) and (b), unless he
-  failed to challenge the judgment when possible; 30 days from effective acquaintance, at the
-  latest from the first enforcement measure making property non-disposable; no extension;
+  failed to challenge the judgment when possible; 30 days from effective acquaintance and
+  ability to react, at the latest from the first measure making property non-disposable; no extension;
   review justified: judgment null and void, otherwise it remains in force.
 * Art. 20: recognition and enforcement in another Member State without a declaration of
   enforceability and without any possibility of opposing recognition; certificate (form D) at no
@@ -133,8 +133,9 @@ Art. 17(1)(a) of Regulation 1896/2006 (`OrderForPayment.continuation`).
   Art. 14(1) (information on consequences) is not modelled.
 * Art. 14(2) "Article 7(1)" covers the 30 days of the first sentence and the periods of points (a)
   and (c).
-* Art. 18(2): the 30 days run from the earlier of effective acquaintance with the judgment and
-  the first enforcement measure making property non-disposable.
+* Art. 18(2): ability to react is assessed on the facts. Unless a later date is supplied, the
+  defendant is assumed able to react upon learning the contents of the judgment. The first
+  enforcement measure making property non-disposable can start the period earlier.
 * Art. 5(7) is applied to the value of the counterclaim only; the subject matter of a
   counterclaim (Art. 2 mutatis mutandis) is not checked.
 * Findings of the court are Boolean inputs: clearly unfounded or inadmissible (Art. 4(4)), oral
@@ -576,21 +577,25 @@ def ReviewGrounds.justified (g : ReviewGrounds) : Bool :=
   !g.enteredAppearance && (g.notServedInTime || g.notSummonedInTime || g.forceMajeure) &&
     !g.failedToChallenge
 
-/-- Art. 18(2): the start of the review period: the day of effective acquaintance with the
-    judgment, at the latest the first enforcement measure making property non-disposable. -/
-def reviewStart (acquainted : Date) (firstMeasure : Option Date) : Date :=
+/-- Art. 18(2): both effective acquaintance with the judgment and ability to react are needed.
+    The first enforcement measure making any of the defendant's property non-disposable starts
+    the period sooner if it precedes the day both conditions hold. -/
+def reviewStart (acquainted : Date) (firstMeasure : Option Date)
+    (ableToReactOn : Date := acquainted) : Date :=
+  let ready := if ableToReactOn.toDays < acquainted.toDays then acquainted else ableToReactOn
   match firstMeasure with
-  | some m => if m.toDays < acquainted.toDays then m else acquainted
-  | none => acquainted
+  | some m => if m.toDays < ready.toDays then m else ready
+  | none => ready
 
 /-- Art. 18(2): last day to apply for a review, 30 days from the start, never extended. -/
-def reviewDeadline (hol : List Date) (acquainted : Date) (firstMeasure : Option Date) : Nat :=
-  periodEnd hol (reviewStart acquainted firstMeasure) (.days 30)
+def reviewDeadline (hol : List Date) (acquainted : Date) (firstMeasure : Option Date)
+    (ableToReactOn : Date := acquainted) : Nat :=
+  periodEnd hol (reviewStart acquainted firstMeasure ableToReactOn) (.days 30)
 
 /-- Art. 18(2): an application lodged on `applied` is in time. -/
 def reviewInTime (hol : List Date) (acquainted : Date) (firstMeasure : Option Date)
-    (applied : Date) : Bool :=
-  decide (applied.toDays ≤ reviewDeadline hol acquainted firstMeasure)
+    (applied : Date) (ableToReactOn : Date := acquainted) : Bool :=
+  decide (applied.toDays ≤ reviewDeadline hol acquainted firstMeasure ableToReactOn)
 
 /-- Art. 18(3): the effect of an application for review. -/
 inductive ReviewResult where
@@ -602,8 +607,8 @@ inductive ReviewResult where
 
 /-- Art. 18(2) and (3): outcome of a review application lodged on `applied`. -/
 def review (hol : List Date) (acquainted : Date) (firstMeasure : Option Date) (applied : Date)
-    (g : ReviewGrounds) : ReviewResult :=
-  if reviewInTime hol acquainted firstMeasure applied && g.justified then .nullAndVoid
+    (g : ReviewGrounds) (ableToReactOn : Date := acquainted) : ReviewResult :=
+  if reviewInTime hol acquainted firstMeasure applied ableToReactOn && g.justified then .nullAndVoid
   else .remainsInForce
 
 /-! ## Recognition and enforcement (Arts. 20 to 23a) -/
@@ -816,19 +821,31 @@ theorem extendable_days (t : TimeLimit) (h : t.extendable = true) :
   cases t <;> simp_all [TimeLimit.extendable, TimeLimit.days]
 
 /-- Art. 18(2): an enforcement measure can only bring the review deadline forward. -/
-theorem reviewDeadline_measure_le (hol : List Date) (a m : Date) :
-    reviewDeadline hol a (some m) ≤ reviewDeadline hol a none := by
+theorem reviewDeadline_measure_le (hol : List Date) (a m : Date) (ableToReactOn : Date := a) :
+    reviewDeadline hol a (some m) ableToReactOn ≤ reviewDeadline hol a none ableToReactOn := by
   simp only [reviewDeadline, reviewStart]
+  generalize (if ableToReactOn.toDays < a.toDays then a else ableToReactOn) = ready
   split
   · rename_i h
-    exact periodEnd_days_mono (show m ≤ a from Nat.le_of_lt h) hol 30
+    exact periodEnd_days_mono (show m ≤ ready from Nat.le_of_lt h) hol 30
   · exact Nat.le_refl _
+
+/-- Art. 18(2): without a qualifying enforcement measure the defendant has a full 30 days
+    after both effective knowledge of the judgment and the ability to react. -/
+theorem reviewDeadline_ge_both (hol : List Date) (a ableToReactOn : Date) :
+    max a.toDays ableToReactOn.toDays + 30 ≤ reviewDeadline hol a none ableToReactOn := by
+  simp only [reviewDeadline, reviewStart]
+  split
+  · have := days_le_periodEnd hol a 30
+    omega
+  · have := days_le_periodEnd hol ableToReactOn 30
+    omega
 
 /-- Art. 18(2): the defendant has at least 30 days from acquaintance, if no enforcement measure
     was taken earlier. -/
 theorem reviewDeadline_ge (hol : List Date) (a : Date) :
-    a.toDays + 30 ≤ reviewDeadline hol a none :=
-  days_le_periodEnd hol a 30
+    a.toDays + 30 ≤ reviewDeadline hol a none := by
+  simpa using reviewDeadline_ge_both hol a a
 
 /-- Art. 18(1) and (3): a defendant who entered an appearance cannot have the judgment set
     aside. -/
