@@ -34,6 +34,16 @@ The list of modelled acts, with what each module covers, is in [MODULES.md](MODU
 (generated). What is left to do, chapter by chapter and article by article, is in
 [COVERAGE.md](COVERAGE.md).
 
+## VLRS
+
+[`vlrs/`](vlrs/README.md) gives the cross-reference checker's findings as rows of
+[VLRS](https://github.com/checkablelaw/vlrs), a draft standard for dated, checkable references
+in law. Each row adds the day the citing act took effect and the day the cited act ended, read
+from Cellar. That dates 668 of the 691 rows: 576 broke after the citing act took effect, 92 before
+or on that day. The rows are checkable by schema with [Checkable CLI](https://github.com/checkablelaw/checkable-cli):
+`check law vlrs`. They claim no conformance level and can reach Level 1 only once VLRS has an
+annex for Cellar.
+
 ## Contributing
 
 Contributions are welcome: claim a chapter or an act still to do in [COVERAGE.md](COVERAGE.md),
