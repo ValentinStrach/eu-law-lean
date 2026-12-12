@@ -1918,13 +1918,13 @@
   }
  },
  "case_law": {
-  "distinct": 1104,
+  "distinct": 1105,
   "by_court": {
-   "Court of Justice": 1076,
+   "Court of Justice": 1077,
    "General Court": 26,
    "Civil Service Tribunal": 2
   },
-  "files": 617,
+  "files": 618,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -3925,6 +3925,9 @@
    "C-436/15": [
     "EuLawLean/Budget/FinancialInterests.lean",
     "EuLawLean/Budget/FinancialInterestsTests.lean"
+   ],
+   "C-447/15": [
+    "EuLawLean/Transport/DriverQualification.lean"
    ],
    "C-460/15": [
     "EuLawLean/Climate/PermanentCCU.lean"
@@ -8673,6 +8676,9 @@
    ],
    "EuLawLean/Transport/DangerousGoodsTests.lean": [
     "C-120/19"
+   ],
+   "EuLawLean/Transport/DriverQualification.lean": [
+    "C-447/15"
    ],
    "EuLawLean/Transport/ElectronicTolling.lean": [
     "C-479/23"
