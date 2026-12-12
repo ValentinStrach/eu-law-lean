@@ -1615,3 +1615,5 @@ import EuLawLean.Statistics.LabourMarket
 import EuLawLean.Statistics.LabourMarketTests
 import EuLawLean.CivilJustice.SuccessionForms
 import EuLawLean.CivilJustice.SuccessionFormsTests
+import EuLawLean.Environment.IndustrialEmissionsPortal
+import EuLawLean.Environment.IndustrialEmissionsPortalTests
