@@ -257,6 +257,26 @@ example (heading : String) : NoticeLanguage.headingMatches (.additional false he
 #guard !NoticeLanguage.headingMatches (.additional true "Verified wording") "Another heading"
 #guard NoticeLanguage.headingMatches (.additional true "Verified wording") "Verified wording"
 
+-- A walker supplied in markets that require French and English needs an available,
+-- compliant edition in both languages, regardless of how many English copies exist.
+private def walkerLanguages : List MarketLanguage := [.official .fr, .official .en]
+#guard !editionsCoverLanguages (some walkerLanguages) [walkerNotice]
+#guard !editionsCoverLanguages (some walkerLanguages) [walkerNotice, walkerNotice]
+#guard !editionsCoverLanguages (some walkerLanguages) [walkerNotice, { walkerNoticeFR with hazardDescription := "" }]
+#guard !editionsCoverLanguages (some walkerLanguages) [walkerNotice, { walkerNoticeFR with languages := false }]
+#guard editionsCoverLanguages (some walkerLanguages) [walkerNotice, walkerNoticeFR]
+#guard !editionsCoverLanguages none [walkerNotice, walkerNoticeFR]
+#guard !editionsCoverLanguages (some []) [walkerNotice, walkerNoticeFR]
+#guard !editionsCoverLanguages (some walkerLanguages) []
+-- Suppose a separate language is accepted in the market and its heading was verified.
+-- Another language with identical wording, or an edition without a language code, cannot count.
+private def extraEdition (code : String) : RecallNotice :=
+  { walkerNotice with language := .additional true "Verified wording" code, headline := "Verified wording" }
+#guard editionsCoverLanguages (some [.additional "lb"]) [extraEdition "lb"]
+#guard !editionsCoverLanguages (some [.additional "lb"]) [extraEdition "ca"]
+#guard !editionsCoverLanguages (some [.additional "lb"]) [extraEdition ""]
+#guard !editionsCoverLanguages (some [.additional ""]) [extraEdition ""]
+
 /-- A EUR 49.99 baby walker: repair or a full refund (Art. 37(2)). -/
 def walkerOffer : RemedyOffer :=
   { remedies := [.repair, .refund], refundCents := 4999, pricePaidCents := 4999 }
