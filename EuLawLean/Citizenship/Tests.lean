@@ -62,6 +62,35 @@ end Family
 #guard basis ⟨2025, 9, 1⟩ ⟨2026, 3, 1⟩
   { enrolledStudent := true, resourcesDeclaration := true } == .none
 
+-- G.M.A. (C-710/19): arrived on 1 January and registered on 1 February. In this example
+-- the host State's reasonable period runs through 1 August. Regular job applications
+-- establish a continuing search; there is not yet evidence of a genuine chance of engagement.
+private def registeredSearch : RegisteredJobSearch := {
+  registeredOn := ⟨2026, 2, 1⟩, reasonableThrough := ⟨2026, 8, 1⟩,
+  continuingSearch := true, genuineChance := false }
+private def jobseekerBasis (d : Date) (r : RegisteredJobSearch) (s : Situation := {}) :=
+  basis ⟨2026, 1, 1⟩ d s (some r)
+
+#guard !registeredSearch.protectedOn ⟨2026, 1, 31⟩
+#guard registeredSearch.protectedOn ⟨2026, 2, 1⟩
+#guard jobseekerBasis ⟨2026, 2, 1⟩ registeredSearch == .initial
+#guard jobseekerBasis ⟨2026, 2, 1⟩ registeredSearch { unreasonableBurden := true } == .jobseeker
+#guard jobseekerBasis ⟨2026, 4, 15⟩ registeredSearch == .jobseeker
+#guard jobseekerBasis ⟨2026, 7, 31⟩ registeredSearch == .jobseeker
+#guard jobseekerBasis ⟨2026, 8, 1⟩ registeredSearch == .jobseeker
+#guard jobseekerBasis ⟨2026, 8, 2⟩ registeredSearch == .none
+#guard jobseekerBasis ⟨2026, 8, 2⟩ { registeredSearch with genuineChance := true } == .jobseeker
+#guard jobseekerBasis ⟨2026, 4, 15⟩ { registeredSearch with continuingSearch := false } == .none
+#guard jobseekerBasis ⟨2026, 8, 2⟩ { registeredSearch with continuingSearch := false, genuineChance := true } == .none
+-- A longer reasonable period may apply. The model does not cut it off at six months.
+#guard jobseekerBasis ⟨2026, 8, 2⟩ { registeredSearch with reasonableThrough := ⟨2026, 9, 1⟩ } == .jobseeker
+-- Supplying dated facts preserves the priority of retained worker status and family residence.
+#guard jobseekerBasis ⟨2026, 4, 15⟩ registeredSearch { retainedStatus := true } == .economicallyActive
+#guard jobseekerBasis ⟨2026, 4, 15⟩ registeredSearch { familyOfQualifyingCitizen := true } == .familyMember
+-- Art. 24(2): the jobseeker's protection from removal does not itself require granting social assistance.
+#guard socialAssistance { arrival := ⟨2026, 1, 1⟩, basis := jobseekerBasis ⟨2026, 4, 15⟩ registeredSearch }
+  ⟨2026, 4, 15⟩ == .mayRefuse
+
 -- Tarola: two weeks of work (1 to 14 July 2025), then involuntary unemployment: status kept
 -- until 15 January 2026 (excluded).
 def tarola : Employment := { firstDay := ⟨2025, 7, 1⟩, lastDay := ⟨2025, 7, 14⟩,
