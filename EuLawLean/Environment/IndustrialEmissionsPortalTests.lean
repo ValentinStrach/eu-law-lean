@@ -286,4 +286,63 @@ private def abstainingCommittee := Institutions.ballot2026 (fun _ => .abstain)
 #guard portalExaminationOutcome .other true
   (Institutions.ballot2026 (fun _ => .inFavour)) none == .mustAdopt
 
+-- Arts. 1-2: a public database must also serve monitoring and participation.
+private def publicPortalMandate : PortalMandate := ⟨true, true, true, true, true, true⟩
+#guard publicPortalMandate.subjectMatterMet
+#guard publicPortalMandate.objectivesMet
+#guard !({ publicPortalMandate with enablesMonitoringForPreventionAndReduction := false }).objectivesMet
+
+-- Art. 3: facility identity requires both a common site and a common operator.
+#guard oneFacility [⟨1, 2⟩, ⟨1, 2⟩]
+#guard !oneFacility [⟨1, 2⟩, ⟨1, 3⟩]
+#guard !oneFacility [⟨1, 2⟩, ⟨2, 2⟩]
+#guard !oneFacility []
+#guard installationDefinitionMet true true
+#guard !associatedActivityIncluded true false true true
+#guard (PortalPublicParticipant.person .legal).qualifies
+#guard !(PortalPublicParticipant.associationOrganisationOrGroup false).qualifies
+#guard releaseDefinitionMet true true true false
+#guard !releaseDefinitionMet true true true true
+#guard pollutantDefinitionMet true true
+#guard !substanceDefinitionMet true true false false
+#guard operatorDefinitionMet false true true
+#guard !operatorDefinitionMet false true false
+#guard offSiteTransfer true .wasteRecovery
+#guard !crossesWasteReportingBoundary true false .wasteRecovery
+#guard crossesWasteReportingBoundary true true .wasteRecovery
+#guard !crossesWasteReportingBoundary true true .pollutantInWasteWaterForTreatment
+#guard WasteWaterKind.domestic.qualifies
+#guard !(WasteWaterKind.otherUsedWater false).qualifies
+#guard !diffuseSourcesDefinitionMet true true true false
+#guard competentAuthorityDefinitionMet true true
+#guard dateInReportingYear 2028 ⟨2028, 2, 29⟩
+#guard !dateInReportingYear 2027 ⟨2027, 2, 29⟩
+#guard !aquacultureDefinitionMet true true false
+#guard classifyPortalWaste {} [.hp14] == none
+
+-- Art. 4: diffuse-source data are conditional; the required links are separate.
+private def fullPortalContent : PortalContent := ⟨true, true, true, true, true, false, false, true, true⟩
+#guard fullPortalContent.safeguardsMet
+#guard !({ fullPortalContent with diffuseSourceDataAvailable := true }).safeguardsMet
+#guard !({ fullPortalContent with protocolNationalRegistersLinked := false }).safeguardsMet
+
+-- Art. 5: availability in nine years does not satisfy the ten-year window.
+private def usablePortal : PortalDesign := {
+  publiclyAccessible := true
+  standardisedFormat := true
+  aggregatedData := true
+  nonAggregatedData := true
+  searchDimensions := requiredQueryDimensions
+  extractionDimensions := requiredQueryDimensions
+  queryDownloadDimensions := requiredQueryDimensions
+  designedForEaseOfAccess := true
+  continuousReadyOnlineAccessInNormalOperation := true
+  futureExpansionConsidered := true
+}
+#guard usablePortal.safeguardsMet 2038 [2028, 2029, 2037, 2038] [2029, 2037, 2038]
+#guard !usablePortal.safeguardsMet 2038 [2028, 2029, 2037, 2038] [2037, 2038]
+#guard !({ usablePortal with queryDownloadDimensions := [.facilityWithLocationRiverBasinAndApplicableParent] }
+  ).safeguardsMet 2038 [] []
+#guard !({ usablePortal with nonAggregatedData := false }).safeguardsMet 2038 [] []
+
 end EuLaw.Environment.IndustrialEmissionsPortal

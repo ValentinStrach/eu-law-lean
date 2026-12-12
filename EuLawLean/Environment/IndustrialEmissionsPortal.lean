@@ -1,14 +1,14 @@
 import EuLawLean.Time.Reg1182_71
 import EuLawLean.Environment.EnvironmentalInformation
+import EuLawLean.Environment.Waste
 import EuLawLean.Institutions.Comitology
 
 /-!
 # Regulation (EU) 2024/1244: Industrial Emissions Portal
 
 Source: https://eur-lex.europa.eu/eli/reg/2024/1244/oj/eng (OJ L, 2 May 2024).
-This module covers the application dates, the waste-transfer threshold limb,
-below-threshold declarations, transmission to the Portal, data quality and
-public access and participation. It uses Commission Implementing Decision
+This module covers the Portal's mandate, definitions, contents, design and
+implementation, including reporting, public access and participation. It uses Commission Implementing Decision
 (EU) 2026/2267 (https://eur-lex.europa.eu/eli/dec_impl/2026/2267/oj/eng)
 for the declaration equivalence and Member State reporting format and timing.
 It takes waste classification, facility membership, transfer destinations
@@ -18,6 +18,222 @@ and the applicable reporting thresholds as facts.
 namespace EuLaw.Environment.IndustrialEmissionsPortal
 
 open EuLaw.Time
+
+/-- Arts. 1-2: the Portal's subject matter and objectives. These checks are
+    at the level of the statutory mandate and do not assess empirical results. -/
+structure PortalMandate where
+  unionOnlineDatabaseForPublicAccess : Bool := false
+  industrialEnvironmentalDataCollectedAndReported : Bool := false
+  implementsUNECEProtocol : Bool := false
+  facilitatesEnvironmentalDecisionParticipation : Bool := false
+  identifiesIndustrialPollutionSources : Bool := false
+  enablesMonitoringForPreventionAndReduction : Bool := false
+
+/-- Art. 1: the Union public database, the industrial data and the Protocol. -/
+def PortalMandate.subjectMatterMet (record : PortalMandate) : Bool :=
+  record.unionOnlineDatabaseForPublicAccess &&
+    record.industrialEnvironmentalDataCollectedAndReported && record.implementsUNECEProtocol
+
+/-- Art. 2: public access supports participation and identification of sources,
+    while monitoring contributes to prevention and reduction. -/
+def PortalMandate.objectivesMet (record : PortalMandate) : Bool :=
+  record.unionOnlineDatabaseForPublicAccess && record.facilitatesEnvironmentalDecisionParticipation &&
+    record.identifiesIndustrialPollutionSources && record.enablesMonitoringForPreventionAndReduction
+
+/-- Art. 3(1): an Annex I activity anchors the stationary technical unit.
+    Capacity thresholds for the reporting obligation are considered separately. -/
+def installationDefinitionMet (stationaryTechnicalUnit carriesAnnexIActivity : Bool) : Bool :=
+  stationaryTechnicalUnit && carriesAnnexIActivity
+
+/-- Art. 3(1): an associated activity must be directly associated, on the same
+    site, technically connected and capable of affecting emissions or pollution. -/
+def associatedActivityIncluded (directlyAssociated onSameSite technicallyConnected
+    couldAffectEmissionsOrPollution : Bool) : Bool :=
+  directlyAssociated && onSameSite && technicallyConnected && couldAffectEmissionsOrPollution
+
+/-- Art. 3(2)-(3): an installation or part, identified by geographical site
+    and the natural or legal person operating it. -/
+structure FacilityMember where
+  siteId : Nat
+  operatorId : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 3(2)-(3): one or more installations or parts form one facility only
+    when their site and operator coincide. Identifiers are supplied per register. -/
+def oneFacility : List FacilityMember → Bool
+  | [] => false
+  | first :: rest => rest.all (· == first)
+
+/-- Art. 3(4), Directive 2010/75/EU, Art. 3(16): the public includes persons
+    and, when recognised by national law or practice, their collective bodies. -/
+inductive PortalPublicParticipant where
+  | person (kind : EnvironmentalInformation.PersonKind)
+  | associationOrganisationOrGroup (recognisedByNationalLawOrPractice : Bool)
+
+/-- Art. 3(4), Directive 2010/75/EU, Art. 3(16): public status. -/
+def PortalPublicParticipant.qualifies : PortalPublicParticipant → Bool
+  | .person _ => true
+  | .associationOrganisationOrGroup recognised => recognised
+
+/-- Art. 3(5): a human introduction of a pollutant into the environment.
+    Deliberateness and routine operation are immaterial. A sewer route needs
+    a separate finding that there is no final waste water treatment. -/
+def releaseDefinitionMet (introductionOfPollutant humanActivity sewerRoute
+    finalWasteWaterTreatment : Bool) : Bool :=
+  introductionOfPollutant && humanActivity && (!sewerRoute || !finalWasteWaterTreatment)
+
+/-- Art. 3(6): potential harm due to properties and environmental introduction
+    is sufficient for a substance or group of substances to qualify. -/
+def pollutantDefinitionMet (substanceOrGroup potentiallyHarmfulOnIntroduction : Bool) : Bool :=
+  substanceOrGroup && potentiallyHarmfulOnIntroduction
+
+/-- Art. 3(7), Directive 2010/75/EU, Art. 3(1): chemical elements and
+    compounds with the three expressly excluded categories. -/
+def substanceDefinitionMet (chemicalElementOrCompound radioactiveSubstance modifiedMicroorganism
+    modifiedOrganism : Bool) : Bool :=
+  chemicalElementOrCompound && !(radioactiveSubstance || modifiedMicroorganism || modifiedOrganism)
+
+/-- Art. 3(8), Directive 2010/75/EU, Art. 3(15): for a natural or legal person,
+    actual operation or control in whole or part suffices. The alternative
+    delegation of decisive economic power depends on national law. -/
+def operatorDefinitionMet (operatesOrControlsInWholeOrPart decisiveEconomicPowerDelegated
+    delegationRecognisedByNationalLaw : Bool) : Bool :=
+  operatesOrControlsInWholeOrPart ||
+    (decisiveEconomicPowerDelegated && delegationRecognisedByNationalLaw)
+
+/-- Art. 3(9), (15) and (16): the qualifying destinations or purposes of movement.
+    Recovery and disposal here refer to Annex II and Annex I respectively of
+    Directive 2008/98/EC. The caller supplies the classification thereunder. -/
+inductive TransferPurpose where
+  | wasteRecovery | wasteDisposal | pollutantInWasteWaterForTreatment | other
+  deriving DecidableEq, Repr
+
+/-- Art. 3(9): the general definition uses the installation boundary.
+    The separate waste-reporting rule uses the facility boundary. -/
+def offSiteTransfer (crossesInstallationBoundary : Bool) : TransferPurpose → Bool
+  | .other => false
+  | _ => crossesInstallationBoundary
+
+/-- Arts. 3(9) and 6(1)(b), Implementing Decision (EU) 2026/2267, Art. 6(4):
+    reporting an off-site waste transfer requires crossing the facility boundary.
+    Land treatment and deep injection remain separate release-to-land cases. -/
+def crossesWasteReportingBoundary (crossesInstallationBoundary crossesFacilityBoundary : Bool)
+    (purpose : TransferPurpose) : Bool :=
+  crossesFacilityBoundary && offSiteTransfer crossesInstallationBoundary purpose &&
+    (purpose == .wasteRecovery || purpose == .wasteDisposal)
+
+/-- Art. 3(11): urban, domestic and industrial waste water, together with
+    other used water regulated by Union law because of its contents.
+    The named classifications are supplied under the applicable water law. -/
+inductive WasteWaterKind where
+  | urban | domestic | industrial | otherUsedWater (regulatedByUnionLawDueToContents : Bool)
+
+/-- Art. 3(11): qualification as waste water for the Portal. The predecessor
+    definitions are in Directive 91/271/EEC, Art. 2(1)-(3). References are
+    read with the repeal and correlations in Directive (EU) 2024/3019, Art. 32(8). -/
+def WasteWaterKind.qualifies : WasteWaterKind → Bool
+  | .urban | .domestic | .industrial => true
+  | .otherUsedWater regulated => regulated
+
+/-- Art. 3(12): numerous smaller or scattered sources can have a significant
+    combined impact, and individual source reports are impracticable. -/
+def diffuseSourcesDefinitionMet (numerousSmallerOrScattered canReleaseToAirWaterOrLand
+    combinedImpactPotentiallySignificant individualReportsImpracticable : Bool) : Bool :=
+  numerousSmallerOrScattered && canReleaseToAirWaterOrLand &&
+    combinedImpactPotentiallySignificant && individualReportsImpracticable
+
+/-- Art. 3(13): national authorities and other competent bodies must be
+    designated by the Member State. -/
+def competentAuthorityDefinitionMet (nationalAuthorityOrOtherCompetentBody
+    designatedByMemberState : Bool) : Bool :=
+  nationalAuthorityOrOtherCompetentBody && designatedByMemberState
+
+/-- Art. 3(17): the reporting year is the calendar year of data gathering. -/
+def dateInReportingYear (year : Nat) (date : Date) : Bool :=
+  decide (date.Valid ∧ date.year = year)
+
+/-- Art. 3(18), Regulation (EU) No 1380/2013, Art. 4(1)(25): aquaculture uses
+    production-enhancing husbandry and ownership by a natural or legal person
+    throughout rearing or culture through harvesting. -/
+def aquacultureDefinitionMet (rearsOrCultivatesAquaticOrganisms productionTechniquesBeyondNaturalCapacity
+    ownedByNaturalOrLegalPersonThroughHarvest : Bool) : Bool :=
+  rearsOrCultivatesAquaticOrganisms && productionTechniquesBeyondNaturalCapacity &&
+    ownedByNaturalOrLegalPersonThroughHarvest
+
+/-- Art. 4(1)-(2): the Portal's data and links. Source-specific findings are
+    inputs about completeness of the respective datasets and link sets. -/
+structure PortalContent where
+  pollutantReleasesIncluded : Bool := false
+  wasteAndWasteWaterTransfersIncluded : Bool := false
+  installationsReportedUnderIEDIncluded : Bool := false
+  waterEnergyAndRawMaterialUseIncluded : Bool := false
+  contextualInformationIncluded : Bool := false
+  diffuseSourceDataAvailable : Bool := false
+  availableDiffuseSourceDataIncluded : Bool := false
+  protocolNationalRegistersLinked : Bool := false
+  existingPublicUnionAndNationalResourcesLinked : Bool := false
+
+/-- Art. 4(1)-(2): both the data and the links must be present. Diffuse-source
+    data are included when available. Linked public resources cover the
+    specified Union rules on climate, air, water, land and waste. -/
+def PortalContent.safeguardsMet (record : PortalContent) : Bool :=
+  record.pollutantReleasesIncluded && record.wasteAndWasteWaterTransfersIncluded &&
+    record.installationsReportedUnderIEDIncluded && record.waterEnergyAndRawMaterialUseIncluded &&
+    record.contextualInformationIncluded &&
+    (!record.diffuseSourceDataAvailable || record.availableDiffuseSourceDataIncluded) &&
+    record.protocolNationalRegistersLinked && record.existingPublicUnionAndNationalResourcesLinked
+
+/-- Art. 5(1)(a)-(j): the minimum query dimensions, including the applicable
+    parent company and geographical and destination detail. -/
+inductive PortalQueryDimension where
+  | facilityWithLocationRiverBasinAndApplicableParent
+  | installation | activity | memberStateOrUnionLevel | pollutantWasteOrResource
+  | releaseMedium | wasteTransferAndApplicableDestination | pollutantWasteWaterTransfer
+  | diffuseSource | installationOwnerOrOperator
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1)(a)-(j): all listed dimensions. -/
+def requiredQueryDimensions : List PortalQueryDimension :=
+  [.facilityWithLocationRiverBasinAndApplicableParent, .installation, .activity,
+   .memberStateOrUnionLevel, .pollutantWasteOrResource, .releaseMedium,
+   .wasteTransferAndApplicableDestination, .pollutantWasteWaterTransfer, .diffuseSource,
+   .installationOwnerOrOperator]
+
+/-- Art. 5(2): require complete data for each year that had reported data
+    in the ten-year window ending with the last completed reporting year.
+    The caller supplies complete source and retained-year inventories. -/
+def portalHistoryMet (lastCompletedReportingYear : Nat) (reportedYears fullyRetainedYears : List Nat) :
+    Bool :=
+  reportedYears.all fun year =>
+    if year ≤ lastCompletedReportingYear ∧ lastCompletedReportingYear < year + 10 then
+      fullyRetainedYears.contains year
+    else true
+
+/-- Art. 5(1)-(2): design checks for format, access, query operations,
+    retention and possible expansion. -/
+structure PortalDesign where
+  publiclyAccessible : Bool := false
+  standardisedFormat : Bool := false
+  aggregatedData : Bool := false
+  nonAggregatedData : Bool := false
+  searchDimensions : List PortalQueryDimension := []
+  extractionDimensions : List PortalQueryDimension := []
+  queryDownloadDimensions : List PortalQueryDimension := []
+  designedForEaseOfAccess : Bool := false
+  continuousReadyOnlineAccessInNormalOperation : Bool := false
+  futureExpansionConsidered : Bool := false
+
+/-- Art. 5(1)-(2): all three operations support the listed dimensions, and
+    retention covers the required years. -/
+def PortalDesign.safeguardsMet (record : PortalDesign) (lastCompletedReportingYear : Nat)
+    (reportedYears fullyRetainedYears : List Nat) : Bool :=
+  record.publiclyAccessible && record.standardisedFormat &&
+    record.aggregatedData && record.nonAggregatedData &&
+    requiredQueryDimensions.all (fun d => record.searchDimensions.contains d &&
+      record.extractionDimensions.contains d && record.queryDownloadDimensions.contains d) &&
+    record.designedForEaseOfAccess && record.continuousReadyOnlineAccessInNormalOperation &&
+    portalHistoryMet lastCompletedReportingYear reportedYears fullyRetainedYears &&
+    record.futureExpansionConsidered
 
 /-- Art. 22: the Regulation entered into force on the twentieth day after publication. -/
 def entryIntoForce : Date := (⟨2024, 5, 2⟩ : Date).addDays 20
@@ -39,6 +255,14 @@ theorem applicationStartsOnRepeal : applicationStart = predecessorRepealDate := 
 inductive WasteClass where
   | hazardous | nonHazardous
   deriving DecidableEq, Repr
+
+/-- Art. 3(10) and (14), Directive 2008/98/EC, Art. 3(1)-(2): classify
+    an item only if it is legally waste. Hazardous classification uses the
+    established Annex III properties of that waste. -/
+def classifyPortalWaste (item : Waste.Item) (hazardProperties : List Waste.HP) : Option WasteClass :=
+  if item.isWaste then
+    some (if Waste.isHazardous hazardProperties then .hazardous else .nonHazardous)
+  else none
 
 /-- Art. 6(1)(b): land treatment and deep injection are treated separately
     as releases to land. The two other cases cover the waste-transfer check. -/
