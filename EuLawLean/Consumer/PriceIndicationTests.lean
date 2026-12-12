@@ -116,6 +116,57 @@ def jacketSale : Announcement :=
 -- Overstating the reduction (-30 %) fails.
 #guard !compliant {} {} jacket { jacketSale with percentBp := some 3000 }
 
+/-- Art. 6a(2), Commission Notice 2021/C 526/02, section 2.1: the same retailer sells the
+    same jacket for EUR 100 at its station shop and EUR 80 online before a general 25 % sale. -/
+private def outletPrices : List PointOfSalePrice :=
+  [⟨"station shop", ⟨⟨2026, 1, 1⟩, ⟨2026, 3, 1⟩, 10000⟩, true⟩,
+   ⟨"online shop", ⟨⟨2026, 1, 1⟩, ⟨2026, 3, 1⟩, 8000⟩, true⟩]
+
+private def shopSale : Announcement := { jacketSale with indicatedPrior := 10000, reducedPrice := 7500 }
+private def onlineSale : Announcement := { jacketSale with indicatedPrior := 8000, reducedPrice := 6000 }
+
+#guard compliantAt {} {} outletPrices "station shop" shopSale
+#guard compliantAt {} {} outletPrices "online shop" onlineSale
+-- A genuine birthday voucher at EUR 70 is private. A weekend code advertised to
+-- everyone at the same shop at that price belongs in the public price history.
+private def voucherWeek : PriceSpell := ⟨⟨2026, 2, 20⟩, ⟨2026, 2, 23⟩, 7000⟩
+#guard compliantAt {} {} (⟨"station shop", voucherWeek, false⟩ :: outletPrices) "station shop" shopSale
+#guard !compliantAt {} {} (⟨"station shop", voucherWeek, true⟩ :: outletPrices) "station shop" shopSale
+-- A cancelled one-day offer never took effect. An empty reference window contains no price.
+#guard !({ voucherWeek with stop := voucherWeek.start } : PriceSpell).overlaps
+  (jacketSale.day.toDays - 30) jacketSale.day.toDays
+#guard priorPriceOver jacket ⟨2026, 2, 22⟩ 0 == none
+-- Copying the station shop's label to the website overstates the reduction there.
+#guard !compliantAt {} {} outletPrices "online shop" shopSale
+-- Prices at both existing shops cannot establish a prior price for a new outlet.
+#guard !compliantAt {} {} outletPrices "new outlet" onlineSale
+
+-- Notice section 4.2: the same jacket returns after an interruption. In the 60-day
+-- window the shop offered it for 15 days at EUR 80, then for 15 other days at EUR 100.
+private def januaryOffer : PriceSpell := ⟨⟨2026, 1, 1⟩, ⟨2026, 1, 16⟩, 8000⟩
+private def februaryOffer : PriceSpell := ⟨⟨2026, 2, 1⟩, ⟨2026, 2, 16⟩, 10000⟩
+private def seasonalOffers : List PointOfSalePrice :=
+  [⟨"station shop", januaryOffer, true⟩, ⟨"station shop", februaryOffer, true⟩]
+private def returningSale : Announcement := { shopSale with indicatedPrior := 8000, reducedPrice := 6000 }
+#guard daysOffered (historyAt seasonalOffers "station shop") returningSale.day 60 == 30
+#guard compliantAt {} {} seasonalOffers "station shop" returningSale (some 60)
+#guard !compliantAt {} {} seasonalOffers "station shop" shopSale (some 60)
+#guard !compliantAt {} {} seasonalOffers "station shop" returningSale (some 30)
+-- One additional general promotion at EUR 70 inside those 30 days lowers the reference.
+private def februaryCode : PriceSpell := ⟨⟨2026, 2, 5⟩, ⟨2026, 2, 6⟩, 7000⟩
+#guard !compliantAt {} {} (⟨"station shop", februaryCode, true⟩ :: seasonalOffers)
+  "station shop" returningSale (some 60)
+#guard compliantAt {} {} (⟨"station shop", februaryCode, false⟩ :: seasonalOffers)
+  "station shop" returningSale (some 60)
+-- Losing one public day leaves just 29. A duplicate listing, another shop's sales,
+-- a private voucher or a national five-day rule for *new* goods cannot supply day 30.
+private def shortSeason : List PointOfSalePrice :=
+  [⟨"station shop", { januaryOffer with start := ⟨2026, 1, 2⟩ }, true⟩,
+   ⟨"station shop", februaryOffer, true⟩, ⟨"station shop", februaryOffer, true⟩,
+   ⟨"online shop", januaryOffer, true⟩, ⟨"station shop", januaryOffer, false⟩]
+#guard daysOffered (historyAt shortSeason "station shop") returningSale.day 60 == 29
+#guard !compliantAt { newProductPeriod := some 5 } {} shortSeason "station shop" returningSale (some 60)
+
 -- Price yo-yo: 150.00 in February, raised to 200.00 for 3 days, then "reduced" to 150.00.
 def yoyo : List PriceSpell :=
   [⟨⟨2026, 1, 1⟩, ⟨2026, 2, 26⟩, 15000⟩, ⟨⟨2026, 2, 26⟩, ⟨2026, 3, 1⟩, 20000⟩]
@@ -124,14 +175,20 @@ def yoyo : List PriceSpell :=
 -- A Member State choosing 60 days (Art. 6a(2), "not shorter than 30 days") sees the same.
 #guard priorPrice { period := 60 } {} yoyo jacketSale == some 15000
 
--- Art. 6a(4): a product launched 10 days before at 200.00, after a 7-day pre-launch at 180.00;
+-- Art. 6a(4): a product first offered 17 days before, at 180.00 and then at 200.00;
 -- a Member State using a 5-day period for new products.
 def launch : List PriceSpell :=
   [⟨⟨2026, 2, 12⟩, ⟨2026, 2, 19⟩, 18000⟩, ⟨⟨2026, 2, 19⟩, ⟨2026, 3, 1⟩, 20000⟩]
-def newProduct : Product := { daysOnMarket := 10 }
+def newProduct : Product := { daysOnMarket := 17 }
 #guard referencePeriod { newProductPeriod := some 5 } newProduct == 5
 #guard priorPrice { newProductPeriod := some 5 } newProduct launch jacketSale == some 20000
 #guard priorPrice {} newProduct launch jacketSale == some 18000
+-- A price recorded in the window need not be an eligible reference price. A 17-day-old
+-- product needs a national derogation before a reduction may be announced.
+#guard !compliant {} newProduct launch { jacketSale with indicatedPrior := 18000, percentBp := none }
+#guard compliant { newProductPeriod := some 5 } newProduct launch jacketSale
+#guard !compliant { newProductPeriod := some 5 } { daysOnMarket := 4 } jacket jacketSale
+#guard !({ newProductPeriod := some 0 } : Art6aOptions).valid
 #guard ({ newProductPeriod := some 5 } : Art6aOptions).valid
 #guard !({ period := 14 } : Art6aOptions).valid
 -- Art. 6a(3): strawberries, with a 7-day period for perishable goods.
@@ -143,6 +200,20 @@ def newProduct : Product := { daysOnMarket := 10 }
 #guard priorPrice {} {} progressiveHistory progressiveStep == some 900
 #guard compliant { progressiveRule := true } {} progressiveHistory progressiveStep
 #guard !compliant {} {} progressiveHistory progressiveStep
+
+-- A new product qualifies for the national five-day rule on 1 March (17 days on sale).
+-- Its price falls further in the same campaign on 17 March, when it has reached 33 days.
+-- The first reference, EUR 200, stays fixed. Without the new-arrival option, the initial
+-- reduction was premature and the passage of another 16 days cannot validate it.
+private def launchCampaign : List PriceSpell :=
+  ⟨⟨2026, 3, 1⟩, ⟨2026, 3, 17⟩, 15000⟩ :: launch
+private def launchStep : Announcement :=
+  { day := ⟨2026, 3, 17⟩, progressive := true, firstReductionDay := ⟨2026, 3, 1⟩,
+    indicatedPrior := 20000, reducedPrice := 12000, percentBp := some 4000 }
+#guard compliant { newProductPeriod := some 5, progressiveRule := true }
+  { daysOnMarket := 33 } launchCampaign launchStep
+#guard !compliant { progressiveRule := true } { daysOnMarket := 33 } launchCampaign launchStep
+#guard !compliant { newProductPeriod := some 5 } { daysOnMarket := 33 } launchCampaign launchStep
 
 /-! ## C-330/23 Aldi Süd: brochure of 17 to 22 October 2022 -/
 
