@@ -1721,3 +1721,5 @@ import EuLawLean.Climate.ETSVerification
 import EuLawLean.Climate.ETSVerificationTests
 import EuLawLean.Climate.ETSBenchmarks2026
 import EuLawLean.Climate.ETSBenchmarks2026Tests
+import EuLawLean.Climate.ETSBenchmarks2021
+import EuLawLean.Climate.ETSBenchmarks2021Tests

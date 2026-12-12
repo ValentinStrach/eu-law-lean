@@ -1077,6 +1077,7 @@ MODELLED = {
     "32017R0747": ("formalised", "Banking/FundSpreading, FundDeferral", "Single Resolution Fund contributions (Arts. 1 to 9 and Annex): ex ante spreading, extension and rebuilding, extraordinary payment deferral and renewal, own funds, liquidity and reporting horizons"),
     "32015R0061": ("partial", "Banking/LiquidityCoverage, LiquidityBuffer, RetailOutflows, LiquidityFlows", "Liquidity coverage ratio, reporting and stress, selected liquid assets, composition after unwind, retail deposits, selected receipts and inflow caps (Annexes I and II). Other instruments and non-retail outflows are external inputs"),
     "32019R1842": ("partial", "Climate/ActivityLevels, ActivityReports", "EU ETS activity and other parameter adjustments, expected levels, net threshold, cessation, reports, recovery and district heating. Attribution, other allocation formulas and administrative findings are inputs"),
+    "32021R0447": ("formalised", "Climate/ETSBenchmarks2021", "2021 to 2025 EU ETS free allocation benchmarks, including the 2025 soda ash amendment. Historical averages, exact benchmark components, units and entry into force"),
 }
 
 # Acts that CELLAR flags in force although most of their provisions are repealed: shown with a
