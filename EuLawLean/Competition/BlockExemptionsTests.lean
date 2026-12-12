@@ -192,8 +192,9 @@ def compLicence : Agreement :=
 #guard !{ compLicence with reciprocal := true }.exempt
 #guard !{ compLicence with restrictions := [.price .maximum] }.exempt
 #guard !{ compLicence with restrictions := [.output false] }.exempt
--- Competitors above 20 % (22 % for four years): beyond the three-year grace.
-#guard !{ compLicence with combinedShares := [[1900, 2200, 2200, 2200, 2200]] }.exempt
+-- The first above-threshold assessment is followed by three full assessment years.
+#guard !{ compLicence with combinedShares := [[1900, 2200, 2200, 2200, 2200, 2200]] }.exempt
+#guard { compLicence with combinedShares := [[1900, 2200, 2200, 2200, 2200]] }.exempt
 #guard { compLicence with combinedShares := [[1900, 2200, 2200, 2200]] }.exempt
 
 open TechTransfer in
@@ -218,8 +219,9 @@ def nonCompLicence : Agreement :=
 -- A three-party pool is outside the TTBER.
 #guard !{ nonCompLicence with parties := 3 }.exempt
 -- Art. 10: an agreement meeting only 316/2014 is covered until 30 April 2027.
-#guard { nonCompLicence with parties := 3 }.exemptOn ⟨2027, 4, 30⟩ true true
-#guard !{ nonCompLicence with parties := 3 }.exemptOn ⟨2027, 5, 1⟩ true true
+#guard { nonCompLicence with individualShares := [[3050], [1000]] }.exemptOn ⟨2027, 4, 30⟩ true true
+#guard !{ nonCompLicence with individualShares := [[3050], [1000]] }.exemptOn ⟨2027, 5, 1⟩ true true
+#guard !{ nonCompLicence with parties := 3 }.exemptOn ⟨2027, 4, 30⟩ true true
 
 /-! ## R&D BER -/
 

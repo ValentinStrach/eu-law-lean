@@ -83,8 +83,10 @@ grace applies only after the seven-year period (Art. 6(5)).
   renewable non-compete is indefinite; following the Vertical Guidelines (2022/C 248/01,
   para. 248) it counts as five years at most if the buyer can effectively renegotiate or
   terminate it at the end of each period.
-* TTBER Art. 3 is applied to the parties' current relationship; Art. 4(3) freezes only the
-  hardcore list.
+* TTBER Art. 3 uses the current relationship. Its specific history check requires at least
+  one assessment year on each relevant market. The first above-threshold assessment uses the
+  preceding year's sales, and is followed by three further calendar years (2026 Technology
+  Transfer Guidelines, paragraph 120, Example 2). Art. 4(3) freezes only the hardcore list.
 * R&D BER: between the end of the R&D and the first marketing of jointly exploited results
   the exemption is treated as continuing on the conditions met at conclusion.
 -/
@@ -606,15 +608,22 @@ inductive Restriction where
   /-- Restriction of the licensee's passive sales, into a territory reserved for the licensor
       or not (Art. 4(2)(b)(i)). -/
   | passiveSales (intoLicensorTerritory : Bool)
-  /-- Production for own use only; spare parts sales for own products allowed or not. -/
+  /-- Production for own use with incorporation; spare part sales for own products allowed or not. -/
   | ownUse (sparePartsAllowed : Bool)
+  /-- Art. 4(1)(c)(iii) and (2)(b)(ii): own use without incorporation into the licensee's
+      products. The condition about spare-part sales arises only on incorporation. -/
+  | ownUseWithoutIncorporation
+  /-- Art. 4(1)(c) and (2)(b): market or customer allocation outside the specified
+      exceptions. For non-competitors, state whether it restricts licensee passive sales. -/
+  | otherAllocation (restrictsLicenseePassiveSales : Bool)
   /-- Production for a particular customer, to create an alternative source of supply or not. -/
   | particularCustomer (alternativeSource : Bool)
   /-- Restriction of a wholesaler's sales to end users. -/
   | wholesaleToEndUsers
   /-- Restriction of sales to unauthorised distributors in a selective system territory. -/
   | unauthorisedDistributors
-  /-- Restriction of a retail member of a selective system's sales to end users. -/
+  /-- Restriction of a selective retail member's active or passive sales to end users.
+      A mere ban on operating at an unauthorised establishment is not such a restriction. -/
   | retailSelectiveEndUsers
   /-- Restriction of the licensee's ability to exploit its own technology rights. -/
   | ownTechnology
@@ -630,6 +639,8 @@ def hardcoreCompetitors (reciprocal : Bool) : Restriction → Bool
   | .activeIntoOtherLicensee wasComp => reciprocal || wasComp
   | .passiveSales intoLicensor => reciprocal || !intoLicensor
   | .ownUse spare => !spare
+  | .ownUseWithoutIncorporation => false
+  | .otherAllocation _ => true
   | .particularCustomer alt => reciprocal || !alt
   | .wholesaleToEndUsers => true
   | .unauthorisedDistributors => true
@@ -646,6 +657,8 @@ def hardcoreNonCompetitors : Restriction → Bool
   | .activeIntoOtherLicensee _ => false
   | .passiveSales intoLicensor => !intoLicensor
   | .ownUse spare => !spare
+  | .ownUseWithoutIncorporation => false
+  | .otherAllocation passive => passive
   | .particularCustomer alt => !alt
   | .wholesaleToEndUsers => false
   | .unauthorisedDistributors => false
@@ -661,12 +674,15 @@ def excludedNonCompetitors : Restriction → Bool
 
 /-- Art. 5(1) obligations. -/
 inductive Obligation where
-  /-- Exclusive grant-back or assignment of the licensee's own improvements. -/
+  /-- Exclusive grant-back or assignment (also partial) of the licensee's improvements or new
+      applications to the licensor or its designee. -/
   | exclusiveGrantBack
   /-- Non-exclusive grant-back: exempted. -/
   | nonExclusiveGrantBack
-  /-- No-challenge clause. -/
+  /-- No challenge to the validity of IP rights held in the Union by the other party. -/
   | noChallenge
+  /-- Art. 5(1)(b), Guidelines para. 167: a challenge clause solely about know-how. -/
+  | knowHowChallenge
   /-- Termination on challenge, in an exclusive licence or not. -/
   | terminationOnChallenge (exclusiveLicence : Bool)
   deriving DecidableEq, Repr
@@ -676,9 +692,24 @@ def Obligation.excluded : Obligation → Bool
   | .exclusiveGrantBack => true
   | .nonExclusiveGrantBack => false
   | .noChallenge => true
+  | .knowHowChallenge => false
   | .terminationOnChallenge excl => !excl
 
-/-- A technology transfer agreement. -/
+/-- Art. 1(1)(c). Production of contract products by the licensee or its subcontractors,
+    or assignment for such production with some exploitation risk retained by the assignor. -/
+inductive Transfer where
+  | productionLicence
+  | productionAssignment (assignorRetainsRisk : Bool)
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 1(1)(c). An outright sale transferring all exploitation risk is outside the BER. -/
+def Transfer.qualifies : Transfer → Bool
+  | .productionLicence => true
+  | .productionAssignment risk => risk
+  | .other => false
+
+/-- Art. 2. A technology transfer agreement, assessed while in force. -/
 structure Agreement where
   /-- Art. 1(1)(c): entered into between two undertakings. -/
   parties : Nat := 2
@@ -686,54 +717,87 @@ structure Agreement where
   competitorsAtConclusion : Bool
   /-- Competing now (Art. 3 is applied to the current relationship). -/
   competitorsNow : Bool
-  /-- Art. 4(3): amended in a material respect after becoming competitors. -/
+  /-- Art. 4(3): amended in a material respect after becoming competitors, including
+      a new agreement between these parties for competing technology rights. -/
   materiallyAmended : Bool := false
   reciprocal : Bool := false
   /-- Art. 2(2): licensed rights not expired, lapsed or invalid, know-how secret (or disclosed
       by the licensee). -/
   rightsSubsist : Bool := true
-  /-- Art. 9: licensing within an R&D or specialisation agreement covered by those BERs. -/
+  /-- Art. 9: licensing within R&D or specialisation agreements falling within the scope
+      of 2023/1066 or 2023/1067, irrespective of individual eligibility under those BERs. -/
   withinOtherBER : Bool := false
   /-- Per relevant market, combined share history (competitors). -/
   combinedShares : List (List Nat) := []
-  /-- Per relevant market and party, individual share history (non-competitors). -/
+  /-- One row per relevant market for non-competitors: the larger of the two parties'
+      individual shares in each assessment year. -/
   individualShares : List (List Nat) := []
   restrictions : List Restriction := []
   obligations : List Obligation := []
+  transfer : Transfer := .productionLicence
+  /-- Art. 2(2): whether this agreement is in force at assessment. -/
+  agreementInForce : Bool := true
+  /-- Art. 5, Guidelines para. 155. The default assumes the excluded obligations can
+      be severed. If any cannot be severed, the remainder cannot rely on the block exemption. -/
+  excludedClausesSeverable : Bool := true
   deriving DecidableEq, Repr
 
-/-- Art. 4(3): the hardcore list for competitors applies if the parties competed at conclusion,
-    or became competitors and then materially amended the agreement. -/
+/-- Art. 4(3): for current competitors the competitor list applies if they competed at
+    conclusion, or became competitors and then materially amended the agreement. -/
 def Agreement.competitorList (a : Agreement) : Bool :=
-  a.competitorsAtConclusion || (a.competitorsNow && a.materiallyAmended)
+  a.competitorsNow && (a.competitorsAtConclusion || a.materiallyAmended)
 
-/-- Arts. 3 and 8(e): 20 % combined for competitors, 30 % each for non-competitors, three years'
-    grace. -/
+/-- Art. 3 and Art. 8(b),(e), Guidelines paras. 107, 117 and 120, Example 2. Each
+    relevant market has its own first excess. The year of that excess and the next three
+    assessment years are protected if the threshold was initially satisfied. A positive
+    result requires every supplied row to pass; a failure only concerns the tested scope.
+    Rows start in the first year under the applicable threshold and end in the same year. -/
+def marketsWithin (threshold : Nat) (markets : List (List Nat)) : Bool :=
+  match markets with
+  | [] => false
+  | first :: rest =>
+    !first.isEmpty && rest.all (fun m => m.length == first.length) &&
+      markets.all (withinThreshold threshold (1 + 3))
+
+/-- Art. 3 and Art. 8(e). Combined shares for current competitors. Each party's share
+    separately for non-competitors. Rows must include every relevant market. -/
 def Agreement.sharesOk (a : Agreement) : Bool :=
-  if a.competitorsNow then allWithin 2000 3 a.combinedShares
-  else allWithin 3000 3 a.individualShares
+  if a.competitorsNow then marketsWithin 2000 a.combinedShares
+  else marketsWithin 3000 a.individualShares
 
 /-- Art. 4. -/
 def Agreement.hardcore (a : Agreement) : Bool :=
   a.restrictions.any (fun r =>
     if a.competitorList then hardcoreCompetitors a.reciprocal r else hardcoreNonCompetitors r)
 
-/-- Art. 2 with Arts. 3, 4, 9. -/
-def Agreement.exempt (a : Agreement) : Bool :=
-  a.parties == 2 && a.rightsSubsist && !a.withinOtherBER && a.sharesOk && !a.hardcore
-
-/-- Exempt on day `d`, including the Art. 10 transitional period (1 May 2026 to 30 April 2027)
-    for agreements in force on 30 April 2026 that met Regulation 316/2014. -/
-def Agreement.exemptOn (a : Agreement) (d : Date) (inForce30Apr2026 met316 : Bool) : Bool :=
-  (BER.ttber2026_877.inForce d && a.exempt) ||
-    (inForce30Apr2026 && met316 && decide ((⟨2026, 5, 1⟩ : Date) ≤ d) &&
-      decide (d ≤ (⟨2027, 4, 30⟩ : Date)))
-
-/-- Severed clauses: Art. 5(1) obligations, and Art. 5(2) restrictions between
-    non-competitors. -/
+/-- Art. 5(1) and (2). Number of excluded clauses, to be assessed individually if
+    severable. Paragraph 2 refers to non-competitors. The special rule in Art. 4(3)
+    expressly concerns Art. 4(1) and (2), and is not extended here to Art. 5(2). -/
 def Agreement.severedCount (a : Agreement) : Nat :=
   (a.obligations.filter Obligation.excluded).length +
-    (if a.competitorList then 0 else (a.restrictions.filter excludedNonCompetitors).length)
+    (if a.competitorsNow then 0 else (a.restrictions.filter excludedNonCompetitors).length)
+
+/-- Art. 2, Art. 4, Art. 5 and Art. 9. Conditions independent of the market shares.
+    Coverage concerns the remainder if excluded clauses can be severed (Guidelines para. 155). -/
+def Agreement.eligibleAsideFromShares (a : Agreement) : Bool :=
+  a.parties == 2 && a.transfer.qualifies && a.agreementInForce && a.rightsSubsist &&
+    !a.withinOtherBER && !a.hardcore && (a.severedCount == 0 || a.excludedClausesSeverable)
+
+/-- Art. 2 with Arts. 3, 4, 5 and 9. The agreement must also meet the share condition. -/
+def Agreement.exempt (a : Agreement) : Bool :=
+  a.eligibleAsideFromShares && a.sharesOk
+
+/-- Art. 10. Legacy eligibility is a finding about 30 April 2026. Like the current BER,
+    Art. 1(1)(c) of Regulation 316/2014 required a two-party technology transfer. -/
+def Agreement.transitional (a : Agreement) (d : Date) (inForce30Apr2026 met316 : Bool) : Bool :=
+  a.parties == 2 && a.transfer.qualifies && a.agreementInForce &&
+    inForce30Apr2026 && met316 && decide (BER.ttber2026_877.start ≤ d) &&
+    decide (d ≤ (⟨2027, 4, 30⟩ : Date))
+
+/-- Arts. 10 and 11. Ordinary exemption or the one-year transition for agreements already
+    in force and exempt under Regulation 316/2014 on 30 April 2026. -/
+def Agreement.exemptOn (a : Agreement) (d : Date) (inForce30Apr2026 met316 : Bool) : Bool :=
+  (BER.ttber2026_877.inForce d && a.exempt) || a.transitional d inForce30Apr2026 met316
 
 end TechTransfer
 
@@ -1294,13 +1358,13 @@ theorem ttber_later_competitors (a : TechTransfer.Agreement)
 
 /-- TTBER Art. 1(1)(c): agreements between more than two undertakings are outside the TTBER. -/
 theorem ttber_two_parties (a : TechTransfer.Agreement) (h : a.parties ≠ 2) : a.exempt = false := by
-  simp [TechTransfer.Agreement.exempt, h]
+  simp [TechTransfer.Agreement.exempt, TechTransfer.Agreement.eligibleAsideFromShares, h]
 
 /-- TTBER Art. 2(2): once the licensed rights have lapsed (and know-how is public), the
     exemption ends. -/
 theorem ttber_rights_lapsed (a : TechTransfer.Agreement) (h : a.rightsSubsist = false) :
     a.exempt = false := by
-  simp [TechTransfer.Agreement.exempt, h]
+  simp [TechTransfer.Agreement.exempt, TechTransfer.Agreement.eligibleAsideFromShares, h]
 
 /-- R&D BER Art. 6(2): between non-competitors, the exemption covers the whole R&D period
     whatever the market shares. -/

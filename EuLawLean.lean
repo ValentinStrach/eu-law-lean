@@ -1689,3 +1689,5 @@ import EuLawLean.Time.FixedDates
 import EuLawLean.Time.FixedDatesTests
 import EuLawLean.Competition.ForeignSubsidyFilings
 import EuLawLean.Competition.ForeignSubsidyFilingsTests
+import EuLawLean.Competition.TechnologyTransfer
+import EuLawLean.Competition.TechnologyTransferTests
