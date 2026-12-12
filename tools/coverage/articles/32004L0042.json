@@ -1,0 +1,35 @@
+{
+  "32004L0042": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "8",
+      "14",
+      "15"
+    ],
+    "note": "All 48 architectural and seven vehicle limit entries, both phase dates, ready-to-use comparison, label, versioned analytical methods and market exceptions. Annex I classification and actual licence or installation findings are inputs, with selected measured category boundaries. Free circulation is limited to the harmonised grounds. Articles 6 and 7 were deleted by Regulation 2019/1020. Administration beyond competent authority, transposition and commencement is outside scope.",
+    "partly": [
+      "1",
+      "2"
+    ],
+    "version": "02004L0042-20210716"
+  }
+}
