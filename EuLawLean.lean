@@ -268,6 +268,8 @@ import EuLawLean.InternalMarket.Lifts
 import EuLawLean.InternalMarket.LiftsTests
 import EuLawLean.InternalMarket.LowVoltage
 import EuLawLean.InternalMarket.LowVoltageTests
+import EuLawLean.InternalMarket.MEQR
+import EuLawLean.InternalMarket.MEQRTests
 import EuLawLean.InternalMarket.MachineryDirective
 import EuLawLean.InternalMarket.MachineryDirectiveTests
 import EuLawLean.InternalMarket.Machinery
