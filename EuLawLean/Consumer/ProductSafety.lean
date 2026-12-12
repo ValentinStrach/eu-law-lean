@@ -1099,13 +1099,14 @@ structure ConsumerPosition where
 
 /-- Art. 37(1): the consumer's position. -/
 def consumerPosition (o : RemedyOffer) (r : Dir2019_771.NationalRules) (c : Dir2019_771.Contract)
-    (apparentOn : Date) : ConsumerPosition :=
-  ⟨o.valid, Dir2019_771.sellerLiable r c apparentOn⟩
+    (apparentOn : Date) (defect : Dir2019_771.DefectFacts := {}) : ConsumerPosition :=
+  ⟨o.valid, Dir2019_771.sellerLiable r c apparentOn defect⟩
 
 /-- Art. 37(1) and (3): the recall remedy is without prejudice to Directive 2019/771: whatever is
     offered, the legal guarantee is unchanged. -/
 theorem guarantee_unaffected (o o' : RemedyOffer) (r : Dir2019_771.NationalRules)
-    (c : Dir2019_771.Contract) (d : Date) :
-    (consumerPosition o r c d).legalGuarantee = (consumerPosition o' r c d).legalGuarantee := rfl
+    (c : Dir2019_771.Contract) (d : Date) (defect : Dir2019_771.DefectFacts := {}) :
+    (consumerPosition o r c d defect).legalGuarantee =
+      (consumerPosition o' r c d defect).legalGuarantee := rfl
 
 end EuLaw.Consumer.ProductSafety

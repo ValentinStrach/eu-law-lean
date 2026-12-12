@@ -276,6 +276,56 @@ private def decision : ConsentGrant := {
 #guard !decisionDisclosureMet true true true true false
 #guard decisionDisclosureMet true true true true true
 
+-- Art. 1: the decision must confer the right to proceed and the public
+-- concerned includes likely affected persons and qualifying NGOs.
+#guard works.withinGeneralScope .yes == .yes
+#guard works.withinGeneralScope .unknown == .unknown
+#guard isDevelopmentConsent true true
+#guard !isDevelopmentConsent true false
+#guard !isDevelopmentConsent false true
+#guard (PublicConcernFacts.mk false true false false false).isPublicConcerned .naturalPerson
+#guard (PublicConcernFacts.mk false false true false false).isPublicConcerned .legalPerson
+#guard (PublicConcernFacts.mk false false false true true).isPublicConcerned
+  (.associationOrganisationOrGroup true)
+#guard !(PublicConcernFacts.mk false false false true false).isPublicConcerned .legalPerson
+#guard !(PublicConcernFacts.mk false false true false false).isPublicConcerned
+  (.associationOrganisationOrGroup false)
+
+private def crossBorderAssessmentProcess : AssessmentProcess := {
+  developerReportPrepared := true
+  article6ConsultationsCarriedOut := true
+  article7ConsultationsRelevant := true
+  article7ConsultationsCarriedOut := true
+  reportExaminedByAuthority := true
+  supplementaryDeveloperInformationNeeded := true
+  supplementaryDeveloperInformationExamined := true
+  relevantConsultationInformationExamined := true
+  resultsOfExaminationUsedInConclusion := true
+  ownSupplementaryExaminationAppropriate := true
+  ownSupplementaryExaminationUsedInConclusion := true
+  reasonedConclusionOnSignificantEffectsReached := true
+  reasonedConclusionIntegratedIntoArticle8aDecision := true
+}
+
+#guard crossBorderAssessmentProcess.complete
+#guard !({ crossBorderAssessmentProcess with article7ConsultationsCarriedOut := false }).complete
+#guard !({ crossBorderAssessmentProcess with
+  supplementaryDeveloperInformationExamined := false }).complete
+#guard !({ crossBorderAssessmentProcess with
+  relevantConsultationInformationExamined := false }).complete
+#guard !({ crossBorderAssessmentProcess with
+  ownSupplementaryExaminationUsedInConclusion := false }).complete
+#guard !({ crossBorderAssessmentProcess with
+  reasonedConclusionIntegratedIntoArticle8aDecision := false }).complete
+#guard ({ crossBorderAssessmentProcess with
+  article7ConsultationsRelevant := false
+  article7ConsultationsCarriedOut := false
+  supplementaryDeveloperInformationNeeded := false
+  supplementaryDeveloperInformationExamined := false
+  ownSupplementaryExaminationAppropriate := false
+  ownSupplementaryExaminationUsedInConclusion := false
+}).complete
+
 private def ngo : ReviewClaim := {
   challengeSubjectToPublicParticipationProvisions := true, qualifyingEnvironmentalNGO := true
 }
