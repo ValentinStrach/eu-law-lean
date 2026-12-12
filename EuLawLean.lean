@@ -559,6 +559,8 @@ import EuLawLean.Transport.AFIR
 import EuLawLean.Transport.AFIRTests
 import EuLawLean.Transport.AirOperations
 import EuLawLean.Transport.AirOperationsTests
+import EuLawLean.Transport.AirAccidentInvestigation
+import EuLawLean.Transport.AirAccidentInvestigationTests
 import EuLawLean.Transport.AviationHarmonisation
 import EuLawLean.Transport.AviationHarmonisationTests
 import EuLawLean.Trade.AntiSubsidy
