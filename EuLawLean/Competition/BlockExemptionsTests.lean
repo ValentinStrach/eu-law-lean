@@ -236,12 +236,13 @@ def jointRnd : Agreement :=
 
 #guard jointRnd.exemptOn ⟨2026, 12, 10⟩
 #guard jointRnd.exemptOn ⟨2034, 2, 28⟩
--- After seven years, the 25 % threshold applies with two years' grace.
-#guard !{ jointRnd with postPeriodShares := [2600] }.exemptOn ⟨2034, 3, 1⟩
-#guard { jointRnd with postPeriodShares := [2400] }.exemptOn ⟨2034, 3, 1⟩
-#guard { jointRnd with postPeriodShares := [2400, 2700, 2800] }.exemptOn ⟨2034, 3, 1⟩
+-- The working-day anniversary is protected in full; the post-period test starts on 2 March.
+#guard { jointRnd with postPeriodShares := [2600] }.exemptOn ⟨2034, 3, 1⟩
+#guard !{ jointRnd with postPeriodShares := [2600] }.exemptOn ⟨2034, 3, 2⟩
+#guard { jointRnd with postPeriodShares := [2400] }.exemptOn ⟨2034, 3, 2⟩
+#guard { jointRnd with postPeriodShares := [2400, 2700, 2800] }.exemptOn ⟨2034, 3, 2⟩
 -- A later excess cannot defeat the exemption in the first assessment year.
-#guard { jointRnd with postPeriodShares := [2400, 2700, 2800, 2800] }.exemptOn ⟨2034, 3, 1⟩
+#guard { jointRnd with postPeriodShares := [2400, 2700, 2800, 2800] }.exemptOn ⟨2034, 3, 2⟩
 -- The R&D BER itself expires on 30 June 2035.
 #guard !{ jointRnd with postPeriodShares := [2400] }.exemptOn ⟨2035, 7, 1⟩
 -- Above 25 % at conclusion.

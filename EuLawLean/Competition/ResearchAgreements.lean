@@ -14,12 +14,16 @@ the result addresses restrictions within Art. 101(1) TFEU. Absence of block prot
 does not determine an infringement or preclude an individual Art. 101(3) assessment.
 
 For Art. 6(3)-(5) assess each contract product or technology on its own market where
-separate markets have different first EU marketing dates (Guidelines, para 103). As in
-the core model, dates have day precision: first marketing starts the protected period,
-with the share test taken at its seventh anniversary. Between completion and first
+separate markets have different first EU marketing dates (Guidelines, para 103). The event-triggered seven years
+run through the last protected day computed under Regulation 1182/71 Art. 3, including
+the next working day when required. An empty holiday list counts weekends only. Between completion and first
 marketing the core treats agreed joint exploitation as continuing. Post-period observations
-are for consecutive assessment years starting at expiry (using Art. 7 data), not data
-from future years supplied in place of observations for the year under assessment.
+are for consecutive assessment years starting with the year of actual expiry (using Art. 7
+data). A 31 December expiry uses that year's share at the end of the period for Art. 6(5)
+and the next year's observation when testing 1 January. A working-day extension into January
+moves the first observation to the new year. Arts. 12 and 13 set fixed dates. For the
+calculation see <https://eur-lex.europa.eu/eli/reg/1971/1182/oj> and
+<https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62003CJ0171>, paras 30-42.
 
 Party identity, market definition, indispensability, protection/know-how and whether
 compensation impedes access are factual findings. Market data are for distinct groups
@@ -213,6 +217,9 @@ structure Contract where
   obligations : List RnD.Obligation := []
   excludedTermsSeverable : Bool := false
   meetsPreviousRegulation : Bool := false
+  /-- Art. 6(3), Regulation 1182/71 Arts. 2-3: applicable public holidays for this market's
+      first-marketing period, supplied by the assessor. -/
+  marketingPeriodHolidays : List Date := []
 
 /-- Arts. 1(1)(1) and 6(1): no initial threshold for non-competitors. For competitors
     require evidence on each relevant product and technology market and use the highest
@@ -237,7 +244,8 @@ def Contract.toAgreement (c : Contract) (initialShare : Nat) : RnD.Agreement :=
     exploitation := (c.jointExploitation.map JointTerms.mode).getD {}
     rndEnd := c.researchEnd, firstMarketing := c.firstInternalMarketing
     postPeriodShares := c.postPeriodShares, restrictions := c.restrictions, obligations := c.obligations
-    excludedTermsSeverable := c.excludedTermsSeverable, meetsPreviousRegulation := c.meetsPreviousRegulation }
+    excludedTermsSeverable := c.excludedTermsSeverable, meetsPreviousRegulation := c.meetsPreviousRegulation
+    marketingPeriodHolidays := c.marketingPeriodHolidays }
 
 /-- Arts. 1(1)(1), 2 and 12: qualification and current/old protection. Missing present-day
     market evidence cannot establish the new safe harbour; independent evidence of
