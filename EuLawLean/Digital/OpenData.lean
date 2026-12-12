@@ -65,13 +65,14 @@ CELLAR on 11 December 2026.
   public task pays the same charges as other users.
 * Art. 12(1) and (2): no exclusive rights, unless necessary for a service in the public interest;
   the reason is reviewed at least every three years; arrangements established on or after
-  16 July 2019 are published online at least two months before they take effect. Confirmed.
+  16 July 2019 are published online at least two months before they take effect, with the
+  transparent final terms also made public online.
 * Art. 12(3): digitisation of cultural resources: exclusivity in general not exceeding 10 years;
   if longer, review "during the 11th year" and, if applicable, every seven years thereafter
   (the brief said "after 11 years": the text says during the 11th year); free copy for the body,
   re-usable at the end of exclusivity.
 * Art. 12(4): arrangements restricting availability without an express exclusive right: published
-  two months before effect and reviewed every three years.
+  two months before effect, with separate publication of the final terms and three-year reviews.
 * Art. 12(5): non-qualifying exclusive arrangements existing on 17 July 2013 (public sector
   bodies) end at the end of the contract and at the latest on 18 July 2043; those existing on
   16 July 2019 (public undertakings) at the latest on 17 July 2049.
@@ -864,6 +865,10 @@ structure Arrangement where
   /-- Art. 12(3): actual dates of reviews, when known. A supplied history takes precedence
       over the aggregate finding in `digitisationReviewsHeld`. -/
   digitisationReviewDates : Option (List Date) := none
+  /-- Art. 12(3), recital 49: the circumstances justify departing from the general ten-year
+      limit. This finding concerns the length of exclusivity (for example the time needed
+      to recover the investment), independently of the dates of the reviews. -/
+  longerDigitisationPeriodJustified : Bool := false
   deriving DecidableEq, Repr
 
 /-- Art. 12(2), 12(4): published online at least two months before taking effect. -/
@@ -911,7 +916,8 @@ def arrangementLawful (a : Arrangement) (asOf : Date) : Bool :=
         decide (asOf ≤ reviewDue a)
   | .digitisation =>
       (publicBy a.publishedOnline || publicBy a.madePublicOfflineOn) && a.transparent &&
-        a.freeCopy && digitisationReviewsCurrent a asOf
+        a.freeCopy && (decide (a.durationYears ≤ 10) || a.longerDigitisationPeriodJustified) &&
+        digitisationReviewsCurrent a asOf
   | .restrictive => publishedInTime a && onlineTerms && decide (asOf ≤ reviewDue a)
 
 /-- Art. 12(4): advance online notice alone cannot meet the duty to publish the final terms. -/

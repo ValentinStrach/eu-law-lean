@@ -207,7 +207,11 @@ private def restrictiveDeal : Arrangement :=
 #guard digitisationReviewWindow ⟨2020, 1, 1⟩ 0 = (⟨2030, 1, 1⟩, ⟨2031, 1, 1⟩)
 #guard digitisationReviewWindow ⟨2020, 1, 1⟩ 1 = (⟨2037, 1, 1⟩, ⟨2038, 1, 1⟩)
 def digitisation : Arrangement :=
-  { exclusive with kind := .digitisation, durationYears := 15, digitisationReviewsHeld := false }
+  { exclusive with
+    kind := .digitisation
+    durationYears := 15
+    digitisationReviewsHeld := false
+    longerDigitisationPeriodJustified := true }
 -- An arrangement effective 1 March 2022 has until the end of February 2033 for its
 -- first review. On 1 March 2033 a review that did not take place in year 11 is overdue.
 #guard arrangementLawful digitisation ⟨2030, 1, 1⟩
@@ -222,6 +226,7 @@ private def museumDeal : Arrangement :=
     digitisationReviewDates := some [⟨2032, 3, 1⟩, ⟨2040, 2, 29⟩] }
 -- Art. 12(3) permits offline public access. The reviews fall in years 11 and 18.
 #guard arrangementLawful museumDeal ⟨2040, 3, 1⟩
+#guard !arrangementLawful { museumDeal with longerDigitisationPeriodJustified := false } ⟨2040, 3, 1⟩
 #guard !arrangementLawful { museumDeal with madePublicOfflineOn := none } ⟨2040, 3, 1⟩
 #guard !arrangementLawful { museumDeal with transparent := false } ⟨2040, 3, 1⟩
 #guard !arrangementLawful { museumDeal with digitisationReviewDates := some [⟨2032, 3, 1⟩] }
