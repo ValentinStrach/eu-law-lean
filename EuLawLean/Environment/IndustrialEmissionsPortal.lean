@@ -403,6 +403,152 @@ theorem returnToThresholdRequiresStatusReport (reportingYear firstYear : Nat)
       (some .above) = some true := by
   simp [memberStateStatusReportRequired, Nat.not_lt_of_ge h]
 
+/-- Art. 6(3)-(4): methods for obtaining operator data. -/
+inductive OperatorDataMethod where
+  | measurement | calculation | estimation
+  deriving DecidableEq, Repr
+
+/-- Art. 6(3): the findings controlling the order of methods. Keep
+    practicability distinct from measurement quality and viability. -/
+structure DataMethodFacts where
+  measurementBestAvailable : Bool := false
+  measurementPracticable : Bool := false
+  measurementTechnologicallyAndEconomicallyViable : Bool := false
+  calculationPracticable : Bool := false
+
+/-- Art. 6(3): prefer measurement where it gives the best information and
+    is practicable and viable. Otherwise use calculation if practicable.
+    Estimation is the fallback where neither measurement nor calculation
+    is practicable. The result is unresolved if neither rule selects a
+    method, including when measurement is practicable but unsuitable and
+    calculation is impracticable. -/
+def DataMethodFacts.selectedMethod (facts : DataMethodFacts) : Option OperatorDataMethod :=
+  if facts.measurementBestAvailable && facts.measurementPracticable &&
+      facts.measurementTechnologicallyAndEconomicallyViable then some .measurement
+  else if facts.calculationPracticable then some .calculation
+  else if !facts.measurementPracticable then some .estimation
+  else none
+
+/-- Art. 6(3)-(4): evidence for the data and the stated method. The method
+    detail is the analytical method for measurement or the calculation
+    method for calculation. Estimation still needs the method identified. -/
+structure OperatorDataEvidence where
+  method : OperatorDataMethod
+  bestAvailableInformationUsed : Bool := false
+  consistentWithQualityObligation : Bool := false
+  internationalMethodologyAvailable : Bool := false
+  internationalMethodologyFollowed : Bool := false
+  methodIdentifiedInReport : Bool := false
+  analyticalOrCalculationMethodIndicated : Bool := false
+
+/-- Art. 6(3)-(4) and Art. 9(1): check the selected method, the best
+    available information and the applicable reporting details. -/
+def OperatorDataEvidence.safeguardsMet (record : OperatorDataEvidence) (facts : DataMethodFacts) :
+    Option Bool :=
+  (facts.selectedMethod.map fun selected =>
+    record.method == selected && record.bestAvailableInformationUsed &&
+      record.consistentWithQualityObligation &&
+      (!record.internationalMethodologyAvailable || record.internationalMethodologyFollowed) &&
+      record.methodIdentifiedInReport &&
+      (record.method == .estimation || record.analyticalOrCalculationMethodIndicated))
+
+/-- Art. 6(3): estimation is available when neither method is practicable. -/
+theorem estimationWhenNeitherMethodPracticable (facts : DataMethodFacts)
+    (measurement : facts.measurementPracticable = false)
+    (calculation : facts.calculationPracticable = false) :
+    facts.selectedMethod = some .estimation := by
+  simp [DataMethodFacts.selectedMethod, measurement, calculation]
+
+/-- Art. 6(5)-(7): release coverage, activity totals, available accidental
+    release data and collection frequency. Adequacy of the actual
+    collection frequency is a contextual finding. -/
+structure OperatorDataCoverage where
+  includesAllAnnexISiteSourceReleases : Bool := false
+  deliberateActivitiesIncluded : Bool := false
+  accidentalActivitiesIncluded : Bool := false
+  routineActivitiesIncluded : Bool := false
+  nonRoutineActivitiesIncluded : Bool := false
+  accidentalPollutantReleaseDetailsAvailable : Bool := false
+  availableAccidentalPollutantReleaseDetailsIndicated : Bool := false
+  collectedNecessaryDataAtAppropriateFrequency : Bool := false
+
+/-- Art. 6(5)-(7): the installation-site source condition applies to
+    reported Annex II releases. Totals cover all the listed activity
+    classes, and available accident-specific data are separately indicated. -/
+def OperatorDataCoverage.safeguardsMet (record : OperatorDataCoverage)
+    (includesAnnexIIReleases : Bool) : Bool :=
+  (!includesAnnexIIReleases || record.includesAllAnnexISiteSourceReleases) &&
+    record.deliberateActivitiesIncluded && record.accidentalActivitiesIncluded &&
+    record.routineActivitiesIncluded && record.nonRoutineActivitiesIncluded &&
+    (!record.accidentalPollutantReleaseDetailsAvailable ||
+      record.availableAccidentalPollutantReleaseDetailsIndicated) &&
+    record.collectedNecessaryDataAtAppropriateFrequency
+
+/-- Art. 6(8): keep source records for five calendar years after reporting-year
+    end. This is a minimum duration of availability, including non-working days. -/
+def sourceRecordsRetainedThrough (reportingYear : Nat) : Date :=
+  ⟨reportingYear + 5, 12, 31⟩
+
+/-- Art. 6(8): records remain continuously available to the competent authority
+    through the retention date and describe the collection methodology. -/
+def sourceRecordsSafeguardsMet (reportingYear : Nat) (continuouslyAvailableThrough : Date)
+    (sourceRecordsAvailableToAuthority methodologyDescribed : Bool) : Bool :=
+  decide (0 < reportingYear ∧ continuouslyAvailableThrough.Valid ∧
+    sourceRecordsRetainedThrough reportingYear ≤ continuouslyAvailableThrough) &&
+    sourceRecordsAvailableToAuthority && methodologyDescribed
+
+/-- Art. 6(9): an affirmative Member State decision can displace the operator
+    duties in paragraphs 1 to 8, limited to deliberate releases under point
+    (a) for installations covered by rows 2 or 7 of Annex I. -/
+def nationalQuantificationDisplacesOperatorDuties (coveredByAnnexIRow2 coveredByAnnexIRow7
+    deliberatePollutantReleaseUnderPointA memberStateDecidedToQuantify : Bool) : Bool :=
+  (coveredByAnnexIRow2 || coveredByAnnexIRow7) &&
+    deliberatePollutantReleaseUnderPointA && memberStateDecidedToQuantify
+
+/-- Art. 6(10): the Member State must determine the operator submission
+    date. National calendars and any adjustments are supplied as facts. -/
+def operatorSubmissionDeadlineMet (nationalDeadline : Option Date) (submittedOn : Date) : Bool :=
+  match nationalDeadline with
+  | none => false
+  | some day => decide (day.Valid ∧ submittedOn.Valid ∧ submittedOn ≤ day)
+
+/-- Art. 6(11): evidence about the act under Art. 15(3).
+    An unknown date or status is distinct from confirmed lack of entry into force. -/
+inductive AnnexIIActCommencement where
+  | notYetInForce | entersIntoForceOn (day : Date) | unknown
+
+/-- Art. 6(1), (2) and (11): the ordinary route and the temporary
+    facility-only extension have different declaration consequences. -/
+inductive OperatorReportingRoute where
+  | ordinary | facilityExtension | outside | unresolved
+  deriving DecidableEq, Repr
+
+/-- Art. 6(11): before the Act under Art. 15(3) enters into force, being
+    part of a qualifying facility can bring an installation or part
+    into the reporting regime. On the effective date the extension ends. -/
+def operatorReportingRoute (installationQualifies facilityQualifies : Bool)
+    (act : AnnexIIActCommencement) (onDate : Date) : OperatorReportingRoute :=
+  if installationQualifies then .ordinary
+  else if !facilityQualifies then .outside
+  else if !decide onDate.Valid then .unresolved
+  else match act with
+    | .notYetInForce => .facilityExtension
+    | .unknown => .unresolved
+    | .entersIntoForceOn day =>
+      if !decide day.Valid then .unresolved
+      else if onDate < day then .facilityExtension else .outside
+
+/-- Art. 6(11): the facility-only route does not extend paragraph 2. A
+    separate check on the item's threshold status applies on the ordinary route. -/
+def OperatorReportingRoute.paragraph2Applies : OperatorReportingRoute → Option Bool
+  | .ordinary => some true
+  | .facilityExtension | .outside => some false
+  | .unresolved => none
+
+/-- Art. 6(11): paragraph 2 is excluded in a qualifying facility-only case. -/
+theorem facilityExtensionExcludesParagraph2 :
+    OperatorReportingRoute.facilityExtension.paragraph2Applies = some false := rfl
+
 /-- Art. 7(1), Implementing Decision (EU) 2026/2267, Arts. 1-2:
     administrative and thematic information have separate reporting dates. -/
 inductive MemberStateReportKind where
