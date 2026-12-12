@@ -1,0 +1,36 @@
+{
+  "32007R0715": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "2",
+      "10",
+      "12",
+      "18"
+    ],
+    "note": "Consolidated version 02007R0715-20200901 (last amendment Regulation 2018/858, which deleted Arts. 6 to 9); no later amending act on CELLAR. Repealed by Regulation 2024/1257 with effect from 1 July 2030 (OJ text read). Annex I Tables 1 to 4 transcribed; defeat devices with the CJEU case law; qualitative duties as Boolean inputs, hence partial.",
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "11",
+      "13",
+      "17"
+    ],
+    "version": "02007R0715-20200901"
+  }
+}

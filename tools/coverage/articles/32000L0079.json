@@ -1,0 +1,21 @@
+{
+  "32000L0079": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Art. 1 implements the annexed Agreement: Clauses 3, 8(2) and 9 in full, Clauses 4(1)(b), 5, 6, 7 and 8(3) as Boolean inputs, Clause 8(1) not modelled.",
+    "partly": [],
+    "version": "32000L0079"
+  }
+}

@@ -711,4 +711,33 @@ theorem compensableUses_mono (r : Rightholder) (ds : List Date) (d₁ d₂ : Dat
       · simp [ht, ht₂]
         exact ih
 
+/-! ## Arts. 7, 11 and 12 -/
+
+/-- Art. 7: the provisions to which the Directive is without prejudice. -/
+inductive Art7Unaffected where
+  | patentRights | tradeMarks | designRights | utilityModels | semiconductorTopographies
+  | typeFaces | conditionalAccess | cableAccessOfBroadcasting | nationalTreasures
+  | legalDeposit | restrictivePracticesAndUnfairCompetition | tradeSecrets | security
+  | confidentiality | dataProtectionAndPrivacy | accessToPublicDocuments | lawOfContract
+  | pressFreedomAndFreedomOfExpression
+  deriving DecidableEq, Repr
+
+/-- Art. 7: the eighteen fields listed ("in particular"; the list is not exhaustive). -/
+def art7Listed : List Art7Unaffected :=
+  [.patentRights, .tradeMarks, .designRights, .utilityModels, .semiconductorTopographies,
+   .typeFaces, .conditionalAccess, .cableAccessOfBroadcasting, .nationalTreasures,
+   .legalDeposit, .restrictivePracticesAndUnfairCompetition, .tradeSecrets, .security,
+   .confidentiality, .dataProtectionAndPrivacy, .accessToPublicDocuments, .lawOfContract,
+   .pressFreedomAndFreedomOfExpression]
+
+/-- Art. 7: eighteen fields. -/
+theorem art7_count : art7Listed.length = 18 := rfl
+
+/-- Art. 11: entry into force on the day following publication in the Official Journal. -/
+def art11EntryIntoForce (published : Date) : Date := published.addDays 1
+
+/-- Art. 12: the Directive is addressed to the Member States; persons are bound only through the
+    national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Copyright.OrphanWorks

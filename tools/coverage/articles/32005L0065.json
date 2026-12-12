@@ -1,0 +1,50 @@
+{
+  "32005L0065": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "14b",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "20",
+      "21"
+    ],
+    "note": "Scope, review chain (five years with addMonths 60), security levels, Annex III exercises, Annex IV conflict and dates modelled; Annex I and II content, monitoring and supervision are Boolean inputs. Reg 725/2004 not modelled: the approved facility plan is an input.",
+    "partly": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "14a",
+      "16",
+      "18",
+      "19"
+    ],
+    "version": "02005L0065-20190726"
+  }
+}

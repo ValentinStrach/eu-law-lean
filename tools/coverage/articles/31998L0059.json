@@ -1,0 +1,29 @@
+{
+  "31998L0059": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "8",
+      "9"
+    ],
+    "note": "Arts. 2 and 3 modelled with Boolean inputs for the qualitative duties; Art. 5 as a predicate on national thresholds and periods.",
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "version": "01998L0059-20151009"
+  }
+}

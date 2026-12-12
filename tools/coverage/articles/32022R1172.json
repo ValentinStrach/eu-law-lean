@@ -1,0 +1,28 @@
+{
+  "32022R1172": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "9",
+      "10",
+      "11"
+    ],
+    "note": "Penalty percentages only; IACS quality assessment (Arts. 2 to 5) not modelled.",
+    "partly": [],
+    "version": "02022R1172-20260101"
+  }
+}

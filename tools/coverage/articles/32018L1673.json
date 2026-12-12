@@ -1,0 +1,44 @@
+{
+  "32018L1673": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "note": "Version 02018L1673-20240519 (with Directive 2024/1226, Art. 2(1)(w)). Arts. 5, 8, 9, 10 and 11 are partly covered: qualitative duties are Boolean inputs, Art. 9 follows Confiscation.regime without reading how the reference to Directive 2014/42 is construed, and Art. 10(3) is only the list of factors.",
+    "partly": [
+      "5",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "version": "02018L1673-20240519"
+  }
+}
