@@ -126,4 +126,22 @@ private def erased : VerificationData := ⟨true, false, false, false, true, tru
 #guard existingContractDeadline [] .free ⟨2026, 4, 10⟩ (some ⟨2026, 4, 10⟩) == none
 #guard existingContractDeadline [] .free ⟨2025, 1, 15⟩ none == none
 
+/-- Art. 10: a first report reaches Parliament on 1 April and the Council on the
+    corrected deadline. A legislative proposal is not considered appropriate here. -/
+private def report : ReviewReport :=
+  { assessedApplicationInLightOfDevelopments := true, assessedResidenceVerification := true,
+    consideredSMEs := true, consideredDataProtection := true, reviewConsiderationNecessary := false,
+    consideredNeedForReview := false, proposalAppropriate := false, accompaniedByProposal := false,
+    parliament := some ⟨2021, 4, 1⟩, council := some ⟨2021, 4, 2⟩ }
+
+#guard report.firstReviewMet
+#guard !({ report with council := some ⟨2021, 4, 3⟩ }).firstReviewMet
+#guard !({ report with parliament := none }).firstReviewMet
+#guard !({ report with consideredSMEs := false }).firstReviewMet
+#guard !({ report with consideredDataProtection := false }).firstReviewMet
+#guard !({ report with assessedResidenceVerification := false }).firstReviewMet
+#guard !({ report with reviewConsiderationNecessary := true }).firstReviewMet
+#guard !({ report with proposalAppropriate := true }).firstReviewMet
+#guard ({ report with proposalAppropriate := true, accompaniedByProposal := true }).firstReviewMet
+
 end EuLaw.Consumer.OnlineContentPortability.Tests

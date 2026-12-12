@@ -1,6 +1,5 @@
 {
   "32017R1128": {
-    "version": "02017R1128-20170630",
     "articles": [
       "1",
       "2",
@@ -24,10 +23,12 @@
       "9",
       "11"
     ],
+    "note": "Art. 5 models the listed means and combinations, subscriber-caused failure, and consent from every relevant holder. Reasonableness, necessary information, effective withdrawal after reasonable notice and proof of actual residence are factual inputs. Art. 8(2),(3) are modelled; Art. 8(1) and the timing of later as-needed reviews in Art. 10 are outside scope. Dates follow corrigendum 32017R1128R(01).",
     "partly": [
       "5",
-      "8"
+      "8",
+      "10"
     ],
-    "note": "Art. 5 models the listed means and combinations, subscriber-caused failure, and consent from every relevant holder. Reasonableness, necessary information, effective withdrawal after reasonable notice and proof of actual residence are factual inputs. Art. 8(2),(3) are modelled; Art. 8(1) and the Commission review in Art. 10 are outside scope. Dates follow corrigendum 32017R1128R(01)."
+    "version": "02017R1128-20170630"
   }
 }

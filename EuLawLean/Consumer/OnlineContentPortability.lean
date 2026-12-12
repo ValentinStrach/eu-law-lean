@@ -299,4 +299,43 @@ def existingContractDeadline (holidays : List Date) (payment : Payment) (contrac
   else firstProvisionUnderArt6.bind fun first =>
     if applicationDate ≤ first ∧ contractOn < first then some (periodEndDate holidays first (.months 2)) else none
 
+/-- Art. 10, first paragraph and corrigendum 32017R1128R(01): the Commission's first
+    report has a fixed deadline. Subsequent assessments are required as needed. -/
+def firstReviewDeadline : Date := ⟨2021, 4, 2⟩
+
+/-- Art. 10: findings about a Commission assessment and the report submitted to both
+    institutions. The assessment takes account of legal, technological and economic
+    developments. The verification review covers new technology, standards and practices.
+    Dates refer to the submission of the assessed report, including any accompanying proposal. -/
+structure ReviewReport where
+  assessedApplicationInLightOfDevelopments : Bool
+  assessedResidenceVerification : Bool
+  consideredSMEs : Bool
+  consideredDataProtection : Bool
+  reviewConsiderationNecessary : Bool
+  consideredNeedForReview : Bool
+  proposalAppropriate : Bool
+  accompaniedByProposal : Bool
+  parliament : Option Date
+  council : Option Date
+  deriving Repr
+
+/-- Art. 10, second paragraph: the two conditional obligations have separate triggers. -/
+def ReviewReport.contentsMet (r : ReviewReport) : Bool :=
+  r.assessedApplicationInLightOfDevelopments && r.assessedResidenceVerification &&
+    r.consideredSMEs && r.consideredDataProtection &&
+    (!r.reviewConsiderationNecessary || r.consideredNeedForReview) &&
+    (!r.proposalAppropriate || r.accompaniedByProposal)
+
+/-- Art. 10: publishing a report or sending it to just one institution is insufficient. -/
+def ReviewReport.firstReviewMet (r : ReviewReport) : Bool :=
+  r.contentsMet && r.parliament.any (fun d => decide (d ≤ firstReviewDeadline)) &&
+    r.council.any (fun d => decide (d ≤ firstReviewDeadline))
+
+/-- Art. 10: when a proposal is appropriate, timely submission alone cannot suffice. -/
+theorem first_review_requires_proposal (r : ReviewReport) (h : r.firstReviewMet = true)
+    (appropriate : r.proposalAppropriate = true) : r.accompaniedByProposal = true := by
+  simp [ReviewReport.firstReviewMet, ReviewReport.contentsMet, appropriate] at h
+  exact h.1.1.2
+
 end EuLaw.Consumer.OnlineContentPortability
