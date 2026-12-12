@@ -765,23 +765,28 @@ def Restriction.hardcore (e : Exploitation) : Restriction → Bool
 
 /-- Art. 9 obligations. -/
 inductive Obligation where
-  /-- No-challenge after completion of the R&D or after expiry of the agreement. -/
+  /-- Art. 9(1)(a): a ban on challenges to party-held IPRs in the internal market
+      relevant to the research after completion, or protecting the results after expiry. -/
   | noChallenge
-  /-- Termination on challenge (Art. 9(2)): exempted. -/
+  /-- Termination on challenge (Art. 9(2)): not excluded under Art. 9(1)(a). -/
   | terminationOnChallenge
   /-- Not to license third parties, where the results are not exploited by a party vis-a-vis
       third parties in the internal market (`exploitedByParty = false`). -/
   | noThirdPartyLicences (exploitedByParty : Bool)
+  /-- Outside the listed Art. 9(1) obligations, without prejudice to the other BER conditions. -/
+  | other
   deriving DecidableEq, Repr
 
 /-- Art. 9(1). -/
 def Obligation.excluded : Obligation → Bool
   | .noChallenge => true
-  | .terminationOnChallenge => false
+  | .terminationOnChallenge | .other => false
   | .noThirdPartyLicences exploited => !exploited
 
 /-- Art. 3: access to the final results. -/
 structure Access where
+  /-- Access for every party to further research and exploitation, subject to the
+      permitted limits in Art. 3(5) and (6). See ResearchAgreements for the party-level test. -/
   fullAccess : Bool
   includesIPRAndKnowHow : Bool
   assoonAsAvailable : Bool
@@ -794,6 +799,10 @@ def Access.ok (x : Access) : Bool :=
 
 /-- An R&D agreement. -/
 structure Agreement where
+  /-- First day on which this agreement is in force. -/
+  effectiveFrom : Date
+  /-- Last day in force if the agreement is of limited duration. -/
+  effectiveUntil : Option Date := none
   competitors : Bool
   /-- Combined share at conclusion (for paid-for R&D: of the financing party and all parties
       it contracted with for the same products or technologies), Art. 6(1). -/
@@ -811,11 +820,19 @@ structure Agreement where
   supplyOrdersOk : Bool := true
   exploitation : Exploitation := {}
   rndEnd : Date
+  /-- First marketing in the internal market of the product/technology for this market
+      (Horizontal Guidelines 2023/C 259/01, para 103: separate clocks for separate markets). -/
   firstMarketing : Option Date := none
-  /-- Combined share history from the year in which the seven-year period ends. -/
+  /-- Combined shares in basis points for this market, indexed by assessment year starting in
+      the year in which the seven-year period ends. Each entry is computed from preceding-year
+      data under Art. 7(3). A missing observation does not establish a safe harbour. -/
   postPeriodShares : List Nat := []
   restrictions : List Restriction := []
   obligations : List Obligation := []
+  /-- Art. 9(3): the excluded terms, if any, can be severed from the remainder. -/
+  excludedTermsSeverable : Bool := false
+  /-- Art. 12: the agreement under examination meets the conditions of Regulation 1217/2010. -/
+  meetsPreviousRegulation : Bool := false
   deriving DecidableEq, Repr
 
 /-- Arts. 3 to 5. -/
@@ -827,6 +844,18 @@ def Agreement.conditionsOk (a : Agreement) : Bool :=
 /-- Art. 6(1), (2): the market share condition at conclusion. -/
 def Agreement.initialOk (a : Agreement) : Bool := !a.competitors || decide (a.shareAtConclusion ≤ 2500)
 
+/-- Art. 6(4)-(5): the current assessment year's share or the two calendar years following
+    the first excess *after* a qualifying share at expiry. The first excess year itself keeps
+    the benefit. The index is an assessment year using Art. 7(3) data, not the sales year. -/
+def postPeriodWithinThreshold (shares : List Nat) (yearIndex : Nat) : Bool :=
+  match shares[yearIndex]? with
+  | none => false
+  | some current =>
+    decide (current ≤ 2500) ||
+      (shares.head?.any (fun share => decide (share ≤ 2500)) &&
+        ((shares.take (yearIndex + 1)).findIdx? (fun share => decide (2500 < share))).any
+          (fun firstExcess => decide (yearIndex ≤ firstExcess + 2)))
+
 /-- Art. 6: the exemption covers day `d`: during the R&D on the initial condition; for jointly
     exploited results, seven years from first marketing, then while the combined share stays at
     most 25 % (two years' grace, Art. 6(5)). -/
@@ -836,20 +865,57 @@ def Agreement.periodOk (a : Agreement) (d : Date) : Bool :=
       (a.jointExploitation &&
         match a.firstMarketing with
         | none => true
-        | some f => decide (d < f.addMonths 84) || withinThreshold 2500 2 a.postPeriodShares))
+        | some f =>
+          let anniversary := f.addMonths 84
+          decide (d < anniversary) ||
+            postPeriodWithinThreshold a.postPeriodShares (d.year - anniversary.year)))
 
 /-- Art. 8: no hardcore restriction. -/
 def Agreement.noHardcore (a : Agreement) : Bool :=
-  a.restrictions.all (fun r => !r.hardcore a.exploitation)
+  let mode := if a.jointExploitation then a.exploitation else {}
+  a.restrictions.all fun r =>
+    match r with
+    | .nonCompeteDuringExploitation | .specialisationInExploitation | .activeSales true =>
+      a.jointExploitation
+    | _ => !r.hardcore mode
 
-/-- Exempt on day `d` (excluded obligations severed, Art. 9(3)); transitional period of Art. 12
-    for agreements in force on 30 June 2023 meeting 1217/2010 until 30 June 2025. -/
-def Agreement.exemptOn (a : Agreement) (d : Date) : Bool :=
-  BER.rnd2023_1066.inForce d && a.conditionsOk && a.noHardcore && a.periodOk d
-
-/-- Art. 12 transitional period. -/
+/-- Art. 12: transitional period, given the substantive conditions of Regulation 1217/2010.
+    `Agreement.protectionOn` checks the agreement was already in force on 30 June 2023. -/
 def transitional (met1217 : Bool) (d : Date) : Bool :=
   met1217 && decide ((⟨2023, 7, 1⟩ : Date) ≤ d) && decide (d ≤ (⟨2025, 6, 30⟩ : Date))
+
+/-- Art. 12: protection under the previous BER is available if needed for an agreement
+    in force on 30 June 2023 and still in force on the assessment day in the transition. -/
+def transitionalForTerm (met1217 : Bool) (start : Date) (lastDay : Option Date) (day : Date) : Bool :=
+  transitional met1217 day && decide (start ≤ (⟨2023, 6, 30⟩ : Date)) &&
+    lastDay.all (fun last => decide (day ≤ last))
+
+/-- Arts. 2, 9(3) and 12: distinguish protection of the agreement from that of its
+    severable remainder, and from the transitional non-application of Art. 101(1) TFEU. -/
+inductive Protection where
+  | wholeAgreement | severableRemainder | transition | notEstablished
+  deriving DecidableEq, Repr
+
+/-- Arts. 2, 12: whether the agreement was in force on the assessment date. -/
+def Agreement.inForceOn (a : Agreement) (d : Date) : Bool :=
+  decide (a.effectiveFrom ≤ d) && a.effectiveUntil.all (fun lastDay => decide (d ≤ lastDay))
+
+/-- Arts. 2-9, 12-13: assess the whole agreement first, including transitional protection.
+    Art. 9(3) preserves a remainder only if the excluded obligations can actually be severed.
+    Failure to establish the exemption does not decide Art. 101(1) or (3) TFEU individually. -/
+def Agreement.protectionOn (a : Agreement) (d : Date) : Protection :=
+  if !BER.rnd2023_1066.inForce d || !a.inForceOn d then .notEstablished
+  else
+    let current := a.conditionsOk && a.noHardcore && a.periodOk d
+    if current && !a.obligations.any Obligation.excluded then .wholeAgreement
+    else if transitionalForTerm a.meetsPreviousRegulation a.effectiveFrom a.effectiveUntil d then .transition
+    else if current && a.excludedTermsSeverable then .severableRemainder
+    else .notEstablished
+
+/-- Arts. 2, 9(3) and 12: any protection, including protection of the severable remainder.
+    Use `protectionOn` to distinguish its extent. -/
+def Agreement.exemptOn (a : Agreement) (d : Date) : Bool :=
+  a.protectionOn d != .notEstablished
 
 end RnD
 

@@ -227,7 +227,7 @@ open RnD in
 /-- Joint R&D between competitors (24 % at conclusion), joint exploitation with joint
     production, results first marketed on 1 March 2027. -/
 def jointRnd : Agreement :=
-  { competitors := true, shareAtConclusion := 2400,
+  { effectiveFrom := ⟨2025, 1, 1⟩, competitors := true, shareAtConclusion := 2400,
     access := ⟨true, true, true, true⟩, jointExploitation := true,
     exploitation := { jointProduction := true },
     rndEnd := ⟨2026, 12, 31⟩, firstMarketing := some ⟨2027, 3, 1⟩,
@@ -240,7 +240,8 @@ def jointRnd : Agreement :=
 #guard !{ jointRnd with postPeriodShares := [2600] }.exemptOn ⟨2034, 3, 1⟩
 #guard { jointRnd with postPeriodShares := [2400] }.exemptOn ⟨2034, 3, 1⟩
 #guard { jointRnd with postPeriodShares := [2400, 2700, 2800] }.exemptOn ⟨2034, 3, 1⟩
-#guard !{ jointRnd with postPeriodShares := [2400, 2700, 2800, 2800] }.exemptOn ⟨2034, 3, 1⟩
+-- A later excess cannot defeat the exemption in the first assessment year.
+#guard { jointRnd with postPeriodShares := [2400, 2700, 2800, 2800] }.exemptOn ⟨2034, 3, 1⟩
 -- The R&D BER itself expires on 30 June 2035.
 #guard !{ jointRnd with postPeriodShares := [2400] }.exemptOn ⟨2035, 7, 1⟩
 -- Above 25 % at conclusion.
