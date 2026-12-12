@@ -1763,3 +1763,5 @@ import EuLawLean.Social.DriverControls
 import EuLawLean.Social.DriverControlsTests
 import EuLawLean.Transport.TyreTread
 import EuLawLean.Transport.TyreTreadTests
+import EuLawLean.Transport.RoadsideInspections
+import EuLawLean.Transport.RoadsideInspectionsTests
