@@ -10957,6 +10957,40 @@
     ],
     "note": "Art. 3(4) contributions, Art. 6 merits assessments and the information duties of Arts. 14, 15(1) and 18 only as inputs."
   },
+  "32003L0033": {
+    "version": "02003L0033-20030620",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [
+      "7"
+    ],
+    "note": "Art. 7 penalties and legal action as Boolean inputs; promotional aim or effect of Art. 2(b), (c) is an input."
+  },
   "32014R1143": {
     "version": "02014R1143-20191214",
     "articles": [

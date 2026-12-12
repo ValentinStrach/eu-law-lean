@@ -622,6 +622,8 @@ import EuLawLean.Health.SPC
 import EuLawLean.Health.Tests
 import EuLawLean.Health.TissuesCells
 import EuLawLean.Health.TissuesCellsTests
+import EuLawLean.Health.TobaccoAdvertising
+import EuLawLean.Health.TobaccoAdvertisingTests
 import EuLawLean.Health.TobaccoProducts
 import EuLawLean.Health.TobaccoProductsTests
 import EuLawLean.Health.VeterinaryMedicines
