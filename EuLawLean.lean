@@ -353,6 +353,8 @@ import EuLawLean.Environment.Nitrates
 import EuLawLean.Environment.NitratesTests
 import EuLawLean.Environment.Noise
 import EuLawLean.Environment.NoiseTests
+import EuLawLean.Environment.OutdoorNoise
+import EuLawLean.Environment.OutdoorNoiseTests
 import EuLawLean.Environment.PCB
 import EuLawLean.Environment.PCBTests
 import EuLawLean.Environment.Pesticides
