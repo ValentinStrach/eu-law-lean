@@ -545,6 +545,8 @@ import EuLawLean.Social.ThirdCountryNationalsSSTests
 import EuLawLean.Social.PostingOfWorkers
 import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
+import EuLawLean.Trade.NorwayTrade
+import EuLawLean.Trade.NorwayTradeTests
 import EuLawLean.Trade.ExportRules
 import EuLawLean.Trade.ExportRulesTests
 import EuLawLean.Trade.Enforcement
