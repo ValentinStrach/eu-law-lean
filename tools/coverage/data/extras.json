@@ -9,12 +9,12 @@
   },
   "modelled_by_kind": {
    "delegated": 5,
-   "implementing": 11,
+   "implementing": 12,
    "other (mostly pre-Lisbon)": 12
   },
-  "modelled": 28,
+  "modelled": 29,
   "modelled_by_status": {
-   "formalised": 13,
+   "formalised": 14,
    "partial": 15
   },
   "chapters": [
@@ -148,7 +148,7 @@
     "chapter": "15",
     "name": "Environment, consumers and health protection",
     "total": 1746,
-    "modelled": 0,
+    "modelled": 1,
     "delegated": 43,
     "implementing": 1630,
     "other (mostly pre-Lisbon)": 73
@@ -280,6 +280,16 @@
     "status": "partial",
     "modules": "Competition/StateAidProcedure",
     "title": "Commission Regulation (EU) No 651/2014 of 17 June 2014 declaring certain categories of aid compatible with the internal market in application of Articles 107 and 108 of the Treaty  Text with EEA relevance"
+   },
+   {
+    "celex": "32014R0828",
+    "act": "Reg 828/2014",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "formalised",
+    "modules": "Food/GlutenStatements",
+    "title": "Commission Implementing Regulation (EU) No 828/2014 of 30 July 2014 on the requirements for the provision of information to consumers on the absence or reduced presence of gluten in food  Text with EEA relevance"
    },
    {
     "celex": "32014R1329",
