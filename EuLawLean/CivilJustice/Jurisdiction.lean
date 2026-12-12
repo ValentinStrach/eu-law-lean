@@ -2,7 +2,7 @@
 # Regulation (EU) No 1215/2012 (Brussels Ia): international jurisdiction
 
 Source: consolidated version 02012R1215-20150226, retrieved from CELLAR on 10 December 2026
-(<http://publications.europa.eu/resource/celex/02012R1215-20150226>), the latest consolidated
+(<https://eur-lex.europa.eu/eli/reg/2012/1215/2015-02-26/eng>), the latest consolidated
 version. The Regulation applies from 10 January 2015 (Art. 81). It has been amended only by
 Regulation (EU) No 542/2014 (Arts. 71a to 71d: the Unified Patent Court and the Benelux Court of
 Justice are "courts of a Member State") and Commission Delegated Regulation (EU) 2015/281
@@ -57,7 +57,8 @@ court ("the courts for the place"); that venue rule is not modelled.
 * Art. 17(1)(c): C-585/08 and C-144/09 Pammer and Hotel Alpenhof (list of indicia of
   "directing" activities; mere accessibility of a website is not enough); C-190/11 Muhlleitner
   (no need for a distance contract); C-218/12 Emrek (no causal link needed between the website
-  and the conclusion of the contract).
+  and the conclusion of the contract). C-297/14 Hobohm, paras. 33 to 40: a later contract may
+  qualify through a close link to a previous contract within the directed activity.
 * Art. 13(2) with Art. 11(1)(b): C-463/06 FBTO v Odenbreit (the injured party may sue the
   insurer directly at its own domicile).
 * Arts. 15, 19, 23: C-154/11 Mahamdia (an agreement cannot take away the weaker party's fora;
@@ -242,6 +243,19 @@ def Indicia.directs (i : Indicia) : Bool :=
   i.internationalNature || i.foreignDialCode || i.otherTopLevelDomain || i.itineraryFromAbroad ||
     i.internationalClientele || i.foreignLanguageOrCurrency || i.searchEngineTargeting
 
+/-- Art. 17(1)(c): the relationship of the disputed contract to the relevant activity. -/
+inductive ActivityLink where
+  | unrelated
+  | withinActivity
+  /-- C-297/14 Hobohm, paras. 33 to 40 (on the predecessor, Art. 15(1)(c) of Regulation
+      44/2001). The national court finds a close link to an earlier contract: relevant indicia
+      include the same parties in law or fact, the same specific subject and economic objective,
+      and a second contract complementing the first to achieve that objective. The targeting
+      evidence concerns the earlier activity.
+      <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0297>. -/
+  | closelyLinkedToEarlierContract
+  deriving DecidableEq, Repr
+
 /-- A contract concluded by a consumer for a purpose outside his trade or profession. -/
 structure ConsumerContract where
   /-- Art. 17(1)(a): sale of goods on instalment credit terms. -/
@@ -256,13 +270,19 @@ structure ConsumerContract where
   transport : Bool := false
   /-- Art. 17(3): for an inclusive price, a combination of travel and accommodation. -/
   packageTravel : Bool := false
+  /-- Art. 17(1)(c): no link to the activity is presumed from the trader's presence or advertising. -/
+  activityLink : ActivityLink := .unrelated
   deriving DecidableEq, Repr
 
-/-- Art. 17(1) and (3): Section 4 applies. No causal link (Emrek) and no distance contract
-    (Muhlleitner) is required. -/
+/-- Art. 17(1) and (3): Section 4 applies. The connection to the activity in point (c)
+    does not require the trader's website to have caused the sale (Emrek, C-218/12), or the
+    contract to have been concluded at a distance (Muhlleitner, C-190/11). -/
 def ConsumerContract.qualifies (k : ConsumerContract) : Bool :=
-  (!k.transport || k.packageTravel) &&
-    (k.instalmentSale || k.creditForGoods || k.pursuesInConsumerState || k.indicia.directs)
+  let withinRelevantActivity := match k.activityLink with
+    | .unrelated => false
+    | .withinActivity => k.pursuesInConsumerState || k.indicia.directs
+    | .closelyLinkedToEarlierContract => k.indicia.directs
+  (!k.transport || k.packageTravel) && (k.instalmentSale || k.creditForGoods || withinRelevantActivity)
 
 /-! ## Regimes -/
 

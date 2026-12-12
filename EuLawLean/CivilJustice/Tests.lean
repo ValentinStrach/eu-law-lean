@@ -63,14 +63,14 @@ def deliveryCH : Dispute := { carTrim with claim := .saleOfGoods CH AT }
 def rehder : Dispute :=
   { claimant := .natural AT, defendant := .legal LV LV LV,
     claim := .services [DE, LT] LV,
-    regime := .consumer true { transport := true, indicia := { otherTopLevelDomain := true } } }
+    regime := .consumer true { transport := true, activityLink := .withinActivity, indicia := { otherTopLevelDomain := true } } }
 
 #guard exactly rehder [LV, DE, LT] [AT]
 
 /- A package (flight and hotel for an inclusive price) is covered by Section 4: then the
     consumer may sue at home. -/
 def packageK : ConsumerContract :=
-  { transport := true, packageTravel := true, indicia := { otherTopLevelDomain := true } }
+  { transport := true, packageTravel := true, activityLink := .withinActivity, indicia := { otherTopLevelDomain := true } }
 
 #guard ({ rehder with regime := .consumer true packageK } : Dispute).competent AT
 
@@ -126,9 +126,40 @@ def alpenhofIndicia : Indicia :=
 def guestSues : Dispute :=
   { claimant := .natural DE, defendant := .legal AT AT AT,
     claim := .services [AT] AT,
-    regime := .consumer true { indicia := alpenhofIndicia } }
+    regime := .consumer true { activityLink := .withinActivity, indicia := alpenhofIndicia } }
 
 #guard exactly guestSues [AT, DE] [IT]
+
+/-- Art. 17(1)(c): an Austrian business offers ski instruction in Germany. The German
+    consumer separately books its unrelated equipment-repair service, performed in Austria.
+    No earlier contract connects this service to the German activity. -/
+private def unrelatedRepair : Dispute :=
+  { claimant := .natural DE, defendant := .legal AT AT AT, claim := .services [AT] AT,
+    regime := .consumer true { pursuesInConsumerState := true, activityLink := .unrelated } }
+
+#guard exactly unrelatedRepair [AT] [DE]
+#guard exactly { unrelatedRepair with regime := .consumer true {
+    activityLink := .unrelated, indicia := { searchEngineTargeting := true } } } [AT] [DE]
+
+-- Art. 17(1)(a)-(b): neither an instalment sale nor a loan financing a sale of goods needs
+-- point (c). A German consumer can sue the Austrian seller or lender in Germany.
+#guard exactly
+  { unrelatedRepair with
+    claim := .saleOfGoods AT AT
+    regime := .consumer true { instalmentSale := true } } [DE, AT] [FR]
+#guard exactly
+  { unrelatedRepair with claim := .other, regime := .consumer true { creditForGoods := true } }
+  [DE, AT] [FR]
+
+-- Art. 17(1)(c), C-297/14 Hobohm: a Spanish broker directed its property business to Germany.
+-- If the court finds the later contract to complete the same apartment is closely linked to
+-- the brokerage contract, the German consumers can also sue at home on that later contract.
+private def followUpContract (evidence : Indicia) : Dispute :=
+  { claimant := .natural DE, defendant := .legal ES ES ES, claim := .services [ES] ES,
+    regime := .consumer true { activityLink := .closelyLinkedToEarlierContract, indicia := evidence } }
+
+#guard exactly (followUpContract { searchEngineTargeting := true }) [DE, ES] [AT]
+#guard exactly (followUpContract { accessible := true }) [ES] [DE]
 
 /-- The hotel sues the guest for an unpaid bill: only Germany (Art. 18(2)), despite a pre-dispute
     clause designating the Austrian courts (Art. 19), and although Austria is the place of the
@@ -136,7 +167,7 @@ def guestSues : Dispute :=
 def hotelSues : Dispute :=
   { claimant := .legal AT AT AT, defendant := .natural DE,
     claim := .services [AT] AT,
-    regime := .consumer false { indicia := alpenhofIndicia },
+    regime := .consumer false { activityLink := .withinActivity, indicia := alpenhofIndicia },
     agreement := some { chosen := AT } }
 
 #guard exactly hotelSues [DE] [AT]
@@ -145,7 +176,7 @@ def hotelSues : Dispute :=
     apply and the hotel may sue in Austria under Art. 7(1)(b) as well; the Austrian clause is
     then valid under Art. 25 and exclusive. -/
 def hotelSuesNoDirecting : Dispute :=
-  { hotelSues with regime := .consumer false { indicia := { accessible := true } } }
+  { hotelSues with regime := .consumer false { activityLink := .withinActivity, indicia := { accessible := true } } }
 
 #guard exactly hotelSuesNoDirecting [AT] [DE]
 #guard exactly { hotelSuesNoDirecting with agreement := none } [AT, DE] [IT]
@@ -157,7 +188,7 @@ def hotelSuesNoDirecting : Dispute :=
     the German courts holds even if the consumer later moves to France. -/
 def movedConsumer : Dispute :=
   { claimant := .legal DE DE DE, defendant := .natural FR,
-    regime := .consumer false { pursuesInConsumerState := true },
+    regime := .consumer false { pursuesInConsumerState := true, activityLink := .withinActivity },
     agreement := some { chosen := DE, sameStateAtConclusion := some DE } }
 
 #guard exactly movedConsumer [DE] [FR]
@@ -167,7 +198,7 @@ def movedConsumer : Dispute :=
     18(1)); otherwise French national law applies (outcome `residual`). -/
 def usShop : Dispute :=
   { claimant := .natural FR, defendant := .legal US US US,
-    regime := .consumer true { indicia := { foreignLanguageOrCurrency := true } } }
+    regime := .consumer true { activityLink := .withinActivity, indicia := { foreignLanguageOrCurrency := true } } }
 
 #guard jurisdiction usShop == .residual [{ state := FR }]
 
@@ -328,7 +359,7 @@ def gasserCourts : List Seisure := [⟨IT, 100⟩, ⟨AT, 900⟩]
     seised first, proceeds against the trader's later action in Germany. -/
 def consumerRace : Dispute :=
   { claimant := .natural FR, defendant := .legal DE DE DE,
-    regime := .consumer true { pursuesInConsumerState := true },
+    regime := .consumer true { pursuesInConsumerState := true, activityLink := .withinActivity },
     agreement := some { chosen := DE } }
 
 #guard (consumerRace.proceeding [⟨DE, 50⟩, ⟨FR, 10⟩]).map (·.state) == some FR

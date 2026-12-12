@@ -90,6 +90,16 @@ theorem immovable_only_situs (d : Dispute) (s : Country) (hs : d.matter = .civil
   have : d.exclusiveStates = [s] := by simp [Dispute.exclusiveStates, he, Exclusive.states, hm]
   simp [jurisdiction, hs, Matter.inScope, this, Outcome.states]
 
+/-! ## Scope of the consumer section -/
+
+/-- Art. 17(1) and (3): for contracts unrelated to the relevant activity, even targeted
+    advertising or an establishment in the consumer's State cannot engage point (c).
+    Instalment sales and credit financing goods remain independent grounds. -/
+theorem unrelated_contract_qualifies_iff (k : ConsumerContract) (h : k.activityLink = .unrelated) :
+    k.qualifies = true ↔ (k.transport = false ∨ k.packageTravel = true) ∧
+      (k.instalmentSale = true ∨ k.creditForGoods = true) := by
+  simp [ConsumerContract.qualifies, h]
+
 /-! ## Consumer protection cannot be waived before the dispute -/
 
 /-- A pre-dispute agreement (not between parties of the same State designating it) is not
