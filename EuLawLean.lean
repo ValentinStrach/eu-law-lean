@@ -1717,3 +1717,5 @@ import EuLawLean.Climate.ActivityLevels
 import EuLawLean.Climate.ActivityLevelsTests
 import EuLawLean.Climate.ActivityReports
 import EuLawLean.Climate.ActivityReportsTests
+import EuLawLean.Climate.ETSVerification
+import EuLawLean.Climate.ETSVerificationTests
