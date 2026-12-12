@@ -72,6 +72,35 @@ def panelBeating : MainCode := ⟨50112111, 4⟩
 -- Two sibling groups are not comparable.
 #guard !decide (IsAncestor 3100000 3200000) && !decide (IsAncestor 3200000 3100000)
 
+/-! ## Art. 1(2), Annex I: a contracting authority checks office supplies -/
+
+-- All 401 official division 30 numbers are present in order, and none is repeated.
+#guard officeCatalogue.size == 401
+#guard strictlyIncreasing (officeCatalogue.toList.map MainCode.code)
+#guard officeCatalogue.all (fun c => division c.code == 30 && c.wellFormed)
+#guard officeCatalogue.all (fun c => c.officeStatus == .published)
+
+-- The tender calls for laser-printer toner. A wrong check digit is well formed, and an
+-- unlisted eight-digit number can share a prefix with the real code. Neither is published.
+#guard officeCodeStatus "30125110-5" == .published
+#guard (Description.wellFormed { main := ⟨30125110, 6⟩ })
+#guard officeCodeStatus "30125110-6" == .invalid
+#guard officeCodeStatus "30125111-5" == .invalid
+#guard officeCheckDigit? 30125110 == some 5
+#guard officeCheckDigit? 30125111 == none
+-- The division heading, portable computers, stationery and the last entry in the division.
+#guard officeCodeStatus "30000000-9" == .published
+#guard officeCodeStatus "30213100-6" == .published
+#guard officeCodeStatus "30192700-8" == .published
+#guard officeCodeStatus "30238000-6" == .published
+-- Office furniture and software packages belong to other divisions. A badly formatted
+-- token is rejected at parsing even when the division itself is outside this catalogue.
+#guard officeCodeStatus "39130000-2" == .outsideDivision
+#guard officeCodeStatus "48000000-8" == .outsideDivision
+#guard officeCodeStatus "39130000-X" == .invalid
+#guard officeCodeStatus "301251105" == .invalid
+#guard (MainCode.mk 30125110 15).officeStatus == .invalid
+
 /-! ## 3. Malformed codes -/
 
 -- Seven digits, a letter, or a missing hyphen are rejected.

@@ -136,11 +136,86 @@ def members : List Member := [boardMember, marketMember, outsider, notOnMarket]
 
 -- Members active on the market: 300 + 100 + 50 million.
 #guard tenPercent.associationMaximum members == 45 * million
-#guard demandLawful tenPercent .decisionBody boardMember (30 * million)
-#guard !demandLawful tenPercent .decisionBody boardMember (31 * million)
-#guard !demandLawful tenPercent .decisionBody marketMember (1 * million)
-#guard demandLawful tenPercent .market marketMember (10 * million)
-#guard !demandLawful tenPercent .market outsider 1
+#guard fifteen.associationMaximum members == 67500000
+
+/-- A trade association is insolvent. The NCA imposed EUR 40m for an Art. 101 infringement
+    with reference to members' turnover and fixed 12 June as the last day for contributions.
+    Only EUR 4m reached the association by then; all EUR 4m has been credited to the fine.
+    The NCA is considering an additional demand on 15 June. -/
+private def partialPayment : AssociationRecovery :=
+  { ground := .substantive, membersTurnoverUsed := true, insolvent := true,
+    contributionDeadline := some ⟨2026, 6, 12⟩, contributionsPaidInTime := false,
+    demandDate := ⟨2026, 6, 15⟩, fine := 40 * million, paid := 4 * million }
+
+-- Art. 14(3): the association must call even before a deadline has been set; the NCA can
+-- use the direct-payment power only for this substantive, members'-turnover-based fine.
+#guard partialPayment.mustCallForContributions
+#guard { partialPayment with contributionDeadline := none }.mustCallForContributions
+#guard !{ partialPayment with ground := .procedural .inspection }.mustCallForContributions
+#guard !{ partialPayment with membersTurnoverUsed := false }.mustCallForContributions
+#guard !{ partialPayment with insolvent := false }.mustCallForContributions
+#guard !demandLawful fifteen .decisionBody boardMember 1
+    { partialPayment with ground := .procedural .inspection }
+#guard !demandLawful fifteen .decisionBody boardMember 1 { partialPayment with insolvent := false }
+#guard !demandLawful fifteen .decisionBody boardMember 1
+    { partialPayment with membersTurnoverUsed := false }
+
+-- Art. 14(4): no deadline, its last day, and full contributions on time all block the demand.
+-- Full contributions to the association block it even if not yet passed on to the NCA.
+#guard !demandLawful tenPercent .decisionBody boardMember 1 { partialPayment with contributionDeadline := none }
+#guard !demandLawful tenPercent .decisionBody boardMember 1
+    { partialPayment with demandDate := ⟨2026, 6, 12⟩ }
+#guard !demandLawful tenPercent .decisionBody boardMember 1
+    { partialPayment with contributionsPaidInTime := true, paid := 0 }
+#guard demandLawful tenPercent .decisionBody boardMember 1
+    { partialPayment with demandDate := ⟨2026, 6, 13⟩ }
+
+-- Arts. 14(4), 15(1), (2): EUR 30m is the board member's maximum under the 10% regime.
+-- Under 15% the same demand can rise to the outstanding EUR 36m, below its EUR 45m cap.
+#guard demandLawful tenPercent .decisionBody boardMember (30 * million) partialPayment
+#guard !demandLawful tenPercent .decisionBody boardMember (30 * million + 1) partialPayment
+#guard demandLawful fifteen .decisionBody boardMember (36 * million) partialPayment
+#guard !EuLaw.Competition.Antitrust.Fines.demandLawful .decisionBody boardMember (36 * million)
+    partialPayment.toRecovery
+#guard !demandLawful fifteen .decisionBody boardMember (36 * million + 1) partialPayment
+#guard !demandLawful fifteen .decisionBody boardMember 0 partialPayment
+#guard !demandLawful fifteen .decisionBody boardMember 1 { partialPayment with paid := 40 * million }
+#guard !demandLawful tenPercent .decisionBody marketMember 1 partialPayment
+#guard demandLawful tenPercent .decisionBody notOnMarket 1 partialPayment
+
+/-- A demand was made on a represented undertaking after the deadline on 15 June. The NCA
+    considers recovery of the balance from active members necessary. -/
+private def marketRecovery : AssociationRecovery :=
+  { partialPayment with
+    priorDecisionBodyDemand := some ⟨2026, 6, 15⟩
+    necessaryForFullPayment := true }
+
+-- The first demand may have already occurred on the same day. The association's call alone,
+-- a premature or future board demand, and a lack of necessity each fail the market test.
+#guard demandLawful tenPercent .market marketMember (10 * million) marketRecovery
+#guard !demandLawful tenPercent .market marketMember 1 { marketRecovery with priorDecisionBodyDemand := none }
+#guard !demandLawful tenPercent .market marketMember 1
+    { marketRecovery with priorDecisionBodyDemand := some ⟨2026, 6, 12⟩ }
+#guard !demandLawful tenPercent .market marketMember 1
+    { marketRecovery with priorDecisionBodyDemand := some ⟨2026, 6, 16⟩ }
+#guard !demandLawful tenPercent .market marketMember 1 { marketRecovery with necessaryForFullPayment := false }
+#guard !demandLawful tenPercent .market notOnMarket 1 marketRecovery
+
+-- The same undertaking is represented and active. EUR 30m in existing liability across both
+-- stages leaves no headroom at 10%, and exactly EUR 15m at 15%, even if it has not yet paid.
+private def existingBoardLiability : AssociationRecovery :=
+  { marketRecovery with priorMemberLiability := 30 * million }
+#guard !demandLawful tenPercent .market boardMember 1 existingBoardLiability
+#guard demandLawful fifteen .market boardMember (15 * million) existingBoardLiability
+#guard !demandLawful fifteen .market boardMember (15 * million + 1) existingBoardLiability
+
+-- Non-implementation plus unawareness, or active distancing before the NCA's investigation,
+-- exempts a member. Distancing alone cannot protect a member that implemented the decision.
+#guard !demandLawful tenPercent .market outsider 1 marketRecovery
+#guard !demandLawful fifteen .decisionBody
+    { boardMember with implemented := false, distancedBeforeInvestigation := true } 1 partialPayment
+#guard demandLawful fifteen .decisionBody
+    { boardMember with distancedBeforeInvestigation := true } 1 partialPayment
 
 /-! ## Periodic penalty payments -/
 
