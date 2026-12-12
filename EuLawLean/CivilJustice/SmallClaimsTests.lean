@@ -143,6 +143,34 @@ def notServed : ReviewGrounds := { notServedInTime := true }
 #guard review frHol ⟨2026, 9, 10⟩ none ⟨2026, 10, 5⟩ { forceMajeure := true } == .nullAndVoid
 #guard review frHol ⟨2026, 9, 10⟩ none ⟨2026, 10, 5⟩ {} == .remainsInForce
 
+-- Art. 18(1)(a): the defendant received the claim form and the hearing summons on time.
+-- The summons directed her to the wrong courthouse, preventing her from defending the claim.
+-- She did not appear and sought review the day after learning of the judgment.
+private def wrongCourthouse : ReviewGrounds := { hearingSummonsPreventedDefence := true }
+#guard review frHol ⟨2026, 3, 2⟩ none ⟨2026, 3, 3⟩ wrongCourthouse == .nullAndVoid
+#guard review frHol ⟨2026, 3, 2⟩ none ⟨2026, 3, 3⟩
+    { wrongCourthouse with failedToChallenge := true } == .remainsInForce
+#guard review frHol ⟨2026, 3, 2⟩ none ⟨2026, 3, 3⟩
+    { wrongCourthouse with enteredAppearance := true } == .remainsInForce
+-- A late summons also qualifies. In written proceedings the manner of service alone can
+-- suffice: the copy of the claim form arrived on time but was illegible, preventing a defence.
+#guard review frHol ⟨2026, 3, 2⟩ none ⟨2026, 3, 3⟩ { notSummonedInTime := true } == .nullAndVoid
+#guard review frHol ⟨2026, 3, 2⟩ none ⟨2026, 3, 3⟩ { claimServicePreventedDefence := true } == .nullAndVoid
+
+-- Art. 18(2): the defendant learned of the judgment on 2 March but could first react on
+-- 16 March. A 6 April application precedes the 15 April deadline.
+private def learnedJudgment : Date := ⟨2026, 3, 2⟩
+private def firstAbleToReact : Date := ⟨2026, 3, 16⟩
+#guard Date.ofDays (reviewDeadline frHol learnedJudgment none firstAbleToReact) == ⟨2026, 4, 15⟩
+#guard review frHol learnedJudgment none ⟨2026, 4, 6⟩ notServed firstAbleToReact == .nullAndVoid
+#guard reviewInTime frHol learnedJudgment none ⟨2026, 4, 15⟩ firstAbleToReact
+#guard !reviewInTime frHol learnedJudgment none ⟨2026, 4, 16⟩ firstAbleToReact
+-- A freeze on 10 March starts the clock even though the defendant still could not react.
+#guard Date.ofDays (reviewDeadline frHol learnedJudgment (some ⟨2026, 3, 10⟩) firstAbleToReact) ==
+  ⟨2026, 4, 9⟩
+-- Being able to react before learning the judgment's contents does not start the period.
+#guard reviewStart ⟨2026, 3, 16⟩ none (ableToReactOn := ⟨2026, 3, 2⟩) == ⟨2026, 3, 16⟩
+
 -- Recognition and enforcement (Arts. 20 to 23a)
 #guard recognisedWithoutDeclaration .PL .IE
 #guard !recognisedWithoutDeclaration .PL .DK

@@ -247,4 +247,10 @@ def walkerSale : Dir2019_771.Contract := { concludedOn := ⟨2025, 3, 1⟩, deli
 #guard (consumerPosition walkerOffer Dir2019_771.directiveMinimum walkerSale ⟨2026, 1, 15⟩).legalGuarantee
 #guard (consumerPosition walkerOffer Dir2019_771.directiveMinimum walkerSale ⟨2026, 1, 15⟩).recallOfferValid
 
+-- A recalled connected appliance includes a three-year continuous monitoring service.
+-- Art. 37(1) preserves the longer Art. 10(2) guarantee for its digital component.
+#guard (consumerPosition walkerOffer Dir2019_771.directiveMinimum
+  { walkerSale with digital := .continuous 36 } ⟨2027, 7, 1⟩
+  { digitalDefect := true, existedAtDelivery := false }).legalGuarantee
+
 end EuLaw.Consumer.ProductSafetyTests
