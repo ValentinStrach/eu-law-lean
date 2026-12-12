@@ -1693,3 +1693,7 @@ import EuLawLean.Competition.TechnologyTransfer
 import EuLawLean.Competition.TechnologyTransferTests
 import EuLawLean.Environment.PackagingMinimisation
 import EuLawLean.Environment.PackagingMinimisationTests
+import EuLawLean.Banking.FundSpreading
+import EuLawLean.Banking.FundSpreadingTests
+import EuLawLean.Banking.FundDeferral
+import EuLawLean.Banking.FundDeferralTests
