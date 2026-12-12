@@ -3,6 +3,7 @@ import EuLawLean.GDPR.Breach
 /-!
 # General Food Law, Regulation (EC) No 178/2002
 
+ELI <https://eur-lex.europa.eu/eli/reg/2002/178/2026-01-01/eng>.
 Source: consolidated version 02002R0178-20260101 (1 January 2026), retrieved from CELLAR on
 10 December 2026 (<http://publications.europa.eu/resource/celex/02002R0178-20260101>). Amending
 acts listed there: 1642/2003, 575/2006, 202/2008, 596/2009, 652/2014, 2017/228, 2017/745
@@ -27,7 +28,7 @@ Modelled:
 * Art. 18: traceability, one step back (Art. 18(2)) and one step forward (Art. 18(3)), and the
   theorem that these local duties give chain-wide traceability.
 * Art. 19: withdrawal, consumer information, recall and notification duties of food business
-  operators.
+  operators, including overlapping retail duties and cooperation with the authorities.
 * Art. 50: the rapid alert system (RASFF), with the notification types and the 48 hour and
   24 hour limits of Commission Implementing Regulation (EU) 2019/1715 (IMSOC), consolidated
   02019R1715-20211201, Arts. 2 and 17 to 20.
@@ -388,10 +389,10 @@ def backOf (r : Records) (o : Operator) (l : Nat) : List Operator :=
 
 /-! ## Art. 19: withdrawal and recall -/
 
-/-- The role of the operator. -/
+/-- Under Art. 19(1) the operator imported, produced, processed, manufactured or distributed
+    this food. Art. 19(2) adds duties for a subset of operators. -/
 inductive Role where
-  /-- Art. 19(1): the operator that imported, produced, processed, manufactured or distributed
-      the food. -/
+  /-- Art. 19(1) operator outside the special Art. 19(2) category. -/
   | initial
   /-- Art. 19(2): retail or distribution not affecting packaging, labelling, safety or
       integrity of the food. -/
@@ -404,7 +405,7 @@ structure RecallFacts where
   /-- It considers or has reason to believe the food does not comply with the food safety
       requirements (Art. 14). -/
   nonCompliant : Bool
-  /-- The food has left its immediate control. -/
+  /-- The food has left this operator's immediate control, e.g. by onward distribution. -/
   leftControl : Bool
   /-- The food may have reached the consumer. -/
   mayHaveReachedConsumer : Bool
@@ -426,26 +427,43 @@ structure RecallDuties where
   informConsumers : Bool
   /-- Recall from consumers (Art. 19(1)). -/
   recallFromConsumers : Bool
-  /-- Pass on traceability information and cooperate (Art. 19(2)). -/
+  /-- Participate in withdrawal and pass on traceability information under Art. 19(2).
+      For cooperation with authorities by all operators see also Art. 19(3) and (4) below. -/
   cooperate : Bool
   deriving DecidableEq, Repr
 
-/-- Art. 19(1) to (3). -/
+/-- Art. 19(1) to (3). A retailer that sold the food unchanged is also a distributor for
+    Art. 19(1). Art. 19(2) adds withdrawal within the limits of its activities, even for
+    stock still under its control. Consumer information and recall follow the Art. 19(1)
+    trigger alone. Recall concerns products already supplied to consumers.
+    See Standing Committee guidance of 26 January 2010, sections IV.3.1(v) and IV.3.2
+    (<https://food.ec.europa.eu/document/download/4cea21a6-ec96-49a7-a3a0-e1747c2c595d_en>). -/
 def duties (f : RecallFacts) : RecallDuties :=
-  match f.role with
-  | .initial =>
-    let w := f.nonCompliant && f.leftControl
-    { withdraw := w
-      informAuthority := w || f.mayBeInjurious
-      informConsumers := w && f.mayHaveReachedConsumer
-      recallFromConsumers := w && f.mayHaveReachedConsumer && !f.otherMeasuresSufficient
-      cooperate := false }
-  | .passiveDistributor =>
-    { withdraw := f.nonCompliant
-      informAuthority := f.mayBeInjurious
-      informConsumers := false
-      recallFromConsumers := false
-      cooperate := f.nonCompliant }
+  let marketWithdrawal := f.nonCompliant && f.leftControl
+  let retailParticipation := f.role == .passiveDistributor && f.nonCompliant
+  let warn := marketWithdrawal && f.mayHaveReachedConsumer
+  { withdraw := marketWithdrawal || retailParticipation
+    informAuthority := marketWithdrawal || f.mayBeInjurious
+    informConsumers := warn
+    recallFromConsumers := warn && !f.otherMeasuresSufficient
+    cooperate := retailParticipation }
+
+/-- Art. 19(1) and (2). Once the retailer has distributed the product outside its control,
+    its special role cannot suppress recall, notice to consumers or notice to authorities. -/
+theorem retail_notices_and_recall (f : RecallFacts) :
+    let retail := duties { f with role := .passiveDistributor }
+    retail.informConsumers = (duties f).informConsumers ∧
+    retail.recallFromConsumers = (duties f).recallFromConsumers ∧
+    retail.informAuthority = (duties f).informAuthority := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- Art. 19(1) and (2). The retailer may need to remove its own stock even though it has
+    no Art. 19(1) withdrawal to report and no Art. 19(3) health concern. -/
+theorem retail_stock_only (f : RecallFacts) (hr : f.role = .passiveDistributor)
+    (hn : f.nonCompliant = true) (hc : f.leftControl = false) (hi : f.mayBeInjurious = false) :
+    (duties f).withdraw = true ∧ (duties f).cooperate = true ∧
+    (duties f).informAuthority = false ∧ (duties f).informConsumers = false := by
+  simp [duties, hr, hn, hc, hi]
 
 /-- Art. 19(1): a recall presupposes a withdrawal. -/
 theorem recall_implies_withdraw (f : RecallFacts) (h : (duties f).recallFromConsumers = true) :
@@ -467,6 +485,40 @@ theorem no_recall_if_sufficient (f : RecallFacts) (h : f.otherMeasuresSufficient
 theorem injurious_inform (f : RecallFacts) (h : f.mayBeInjurious = true) :
     (duties f).informAuthority = true := by
   cases hr : f.role <;> simp [duties, hr, h]
+
+/-- Art. 19(3) and (4) follow-up facts. These concern the same operator and food as the
+    recall assessment. The legal and factual conditions for cooperation are inputs. -/
+structure AuthorityResponse where
+  /-- Art. 19(3). The authority was informed of action taken to prevent consumer risks. -/
+  preventiveActionReported : Bool
+  /-- Art. 19(3). Cooperation in line with national law and practice could prevent, reduce
+      or eliminate a food risk. -/
+  cooperationMayAddressRisk : Bool
+  /-- Art. 19(3). The operator prevented or discouraged a person from cooperating. -/
+  obstructedCooperation : Bool
+  /-- Art. 19(4). The operator supplies or has supplied the food. -/
+  supplied : Bool
+  /-- Art. 19(4). Action is being taken to avoid or reduce risks posed by this food. -/
+  riskAction : Bool
+  /-- Art. 19(4). The operator collaborated with competent authorities on that action. -/
+  collaborated : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 19(3) and (4). Check the additional duties, separately from the initial
+    notifications in `duties`. The report on preventive action accompanies the Art. 19(3)
+    injury notification. Non-interference and collaboration have their own conditions. -/
+def authorityFollowUpCompliant (f : RecallFacts) (r : AuthorityResponse) : Bool :=
+  (!f.mayBeInjurious || r.preventiveActionReported) &&
+  !(r.cooperationMayAddressRisk && r.obstructedCooperation) &&
+  (!(r.supplied && r.riskAction) || r.collaborated)
+
+/-- Art. 19(4). Even an operator with no recall duty must collaborate on risk action for
+    food it supplied. This applies to both roles. -/
+theorem supplied_requires_collaboration (f : RecallFacts) (r : AuthorityResponse)
+    (hs : r.supplied = true) (ha : r.riskAction = true)
+    (hc : authorityFollowUpCompliant f r = true) : r.collaborated = true := by
+  simp [authorityFollowUpCompliant, hs, ha] at hc
+  exact hc.2
 
 /-! ## Art. 50 and Implementing Regulation 2019/1715: the rapid alert system -/
 
