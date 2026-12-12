@@ -227,6 +227,8 @@ import EuLawLean.Agriculture.SeedPotatoesTests
 import EuLawLean.Agriculture.CAP.DirectPayments
 import EuLawLean.Agriculture.CAP.Conditionality
 import EuLawLean.Agriculture.CAP.Tests
+import EuLawLean.Agriculture.CAPTransition
+import EuLawLean.Agriculture.CAPTransitionTests
 import EuLawLean.CrossRef.Report.Agriculture
 import EuLawLean.Consumer.Dir2019_771
 import EuLawLean.Consumer.GeoBlocking
