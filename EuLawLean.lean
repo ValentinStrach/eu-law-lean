@@ -1565,3 +1565,5 @@ import EuLawLean.Regional.ESF2014
 import EuLawLean.Regional.ESF2014Tests
 import EuLawLean.CivilJustice.ProtectionMeasures
 import EuLawLean.CivilJustice.ProtectionMeasuresTests
+import EuLawLean.Statistics.RailTransport
+import EuLawLean.Statistics.RailTransportTests
