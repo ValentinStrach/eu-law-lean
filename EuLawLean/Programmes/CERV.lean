@@ -13,9 +13,9 @@ No 1381/2013 and Council Regulation (EU) No 390/2014, OJ L 156, 5.5.2021, p. 1,
 
 * In force and applicable. CELLAR lists a single consolidated version, 02021R0692-20210505 (the
   original text): the Regulation has never been amended.
-* Its programme period is 1 January 2021 to 31 December 2027 (Art. 1, Art. 7(1)), so on
-  10 December 2026 it is in its last full year. Actions not completed by 31 December 2027 may
-  still be financed (Art. 24(3)), and the evaluation duties run until 31 December 2031 (Art. 17(3)).
+* Its programme period is 1 January 2021 to 31 December 2027 (Art. 1, Art. 7(1)), with
+  possible management assistance for actions unfinished at the end of 2027 (Art. 24(3)).
+  The evaluation duties run until 31 December 2031 (Art. 17(3)).
 * The programme-specific adjustment that Art. 7(2) refers to, Art. 5 of and Annex II to the MFF
   Regulation (EU, Euratom) 2020/2093, was amended by Council Regulation (EU, Euratom) 2024/765
   (MFF mid-term revision). In the consolidated MFF text 02020R2093-20260424, "Rights and Values"
@@ -26,10 +26,11 @@ No 1381/2013 and Council Regulation (EU) No 390/2014, OJ L 156, 5.5.2021, p. 1,
   2025/0550(COD)) for an "AgoraEU" programme 2028 to 2034, which would merge Creative Europe and
   CERV (as the "CERV+" strand) and repeal Regulations (EU) 2021/692 and 2021/818. It was still in
   Council and Parliament negotiation in 2026.
-* Financial Regulation: Regulation (EU, Euratom) 2018/1046, to which the Regulation refers, was
-  recast by Regulation (EU, Euratom) 2024/2509 (applicable from 30 September 2024); references are
-  to be read as references to the recast (its Art. 281(2)). Co-financing (Art. 190 of the recast),
-  no-profit and non-retroactivity (Art. 193 of the recast) come from there.
+* Financial Regulation: [Regulation 2018/1046](https://eur-lex.europa.eu/eli/reg/2018/1046/oj/eng)
+  was recast by [Regulation 2024/2509](https://eur-lex.europa.eu/eli/reg/2024/2509/oj/eng).
+  Under Art. 279 and Annex II, the provisions on co-financing, no-profit and non-retroactivity
+  now correspond to Arts. 193, 195 and 196 respectively. The timing rules were checked against
+  both texts and [CERV](https://eur-lex.europa.eu/eli/reg/2021/692/oj/eng) on 12 December 2026.
 
 ## Correction to the task brief
 
@@ -63,7 +64,8 @@ example.
   remembrance.
 * Art. 7(8): the Commission may not depart from the percentages of Art. 7(6) and 7(7) by more
   than ten percentage points (not those of Art. 7(5)).
-* Art. 7(10): costs eligible from 1 January 2021 even if incurred before the application.
+* Art. 7(10): limited start-up derogation for costs incurred before submission from 1 January
+  2021. The beginning of the programme alone does not establish eligibility.
 * Art. 7(11): resources transferred from shared management are used for the benefit of the
   Member State concerned.
 * Art. 8: third countries that may be associated; the four conditions of a specific agreement
@@ -367,7 +369,7 @@ theorem cso_no_tolerance :
 
 /-! ## Grants, co-financing and cumulative funding (Arts. 12, 13; Financial Regulation) -/
 
-/-- Financial Regulation (2024/2509) Art. 190 and the work programme: the Union grant for an
+/-- Financial Regulation (2024/2509) Art. 193 and the work programme: the Union grant for an
     action, as a rate in percent of the eligible costs, rounded down. The rate (typically 90 %
     in CERV calls) is fixed by the work programme, not by Regulation 2021/692. -/
 def grant (eligibleCosts rate : Nat) : Nat := eligibleCosts * rate / 100
@@ -446,19 +448,54 @@ theorem seal_requires_quality (p : Proposal) (h : p.meetsMinimumQuality = false)
     sealOfExcellence p = false := by
   simp [sealOfExcellence, h]
 
-/-- Art. 7(10) and Financial Regulation Art. 193(2): cost eligibility in time. Costs incurred
-    before the application are eligible only from 1 January 2021 (the derogation); costs incurred
-    after the application are eligible as usual. -/
-def costEligibleInTime (incurred application : Date) : Bool :=
+/-- Art. 7(10): the date comparison alone. It is also used for emergency assistance under a
+    separate instrument. It does not establish a right to use the CERV derogation. -/
+def costDateFloor (incurred application : Date) : Bool :=
   decide (application ≤ incurred) || decide (periodStart ≤ incurred)
 
-/-- Art. 7(10): no cost incurred before 1 January 2021 and before the application is eligible. -/
-theorem no_cost_before_2021 (incurred application : Date)
+/-- Art. 7(10), recital 27 and Financial Regulation Art. 196(2) to (4) (formerly Art. 193).
+    The action's status is assessed at award. For ongoing actions, the applicant must have
+    demonstrated the need to begin before signature. The limited continuity exception requires
+    a duly justified case at programme start. Its end date is not fixed by Art. 7(10). -/
+inductive GrantTiming where
+  | prospectiveAction
+  | ongoingAction (earlyStartNecessary continuityExceptionApplies : Bool)
+  | completedAction
+  | operatingGrant (financialYearStart : Date)
+  deriving Repr
+
+/-- Art. 7(10) and Financial Regulation Art. 196(2)(a), (3) and (4): timing screen for a cost
+    of an otherwise supported CERV action or operating grant. Only an ongoing action can use
+    the limited continuity exception. The separate extreme-urgency exception in Art. 196(2)(b),
+    grant signature and payment deadlines and other grant conditions are outside this test. -/
+def costEligibleInTime (incurred application : Date) (timing : GrantTiming) : Bool :=
+  match timing with
+  | .prospectiveAction => decide (application ≤ incurred)
+  | .ongoingAction necessary exception =>
+    necessary && costDateFloor incurred application && (decide (application ≤ incurred) || exception)
+  | .completedAction => false
+  | .operatingGrant start => decide (application ≤ incurred ∧ start ≤ incurred)
+
+/-- Art. 7(10), recital 27: for a cost before submission the CERV exception requires an
+    unfinished action, demonstrated need, a justified start-up case and the date floor. -/
+theorem pre_application_iff (incurred application : Date) (timing : GrantTiming)
+    (early : incurred < application) :
+    costEligibleInTime incurred application timing = true ↔
+      timing = .ongoingAction true true ∧ periodStart ≤ incurred := by
+  have h : ¬ (application ≤ incurred) := Nat.not_le.mpr early
+  cases timing with
+  | ongoingAction need limited =>
+    cases need <;> cases limited <;> simp [costEligibleInTime, costDateFloor, h]
+  | _ => simp [costEligibleInTime, h]
+
+/-- Art. 7(10): no pre-application cost may use the exception before 1 January 2021. -/
+theorem no_cost_before_2021 (incurred application : Date) (timing : GrantTiming)
     (h1 : incurred < periodStart) (h2 : incurred < application) :
-    costEligibleInTime incurred application = false := by
-  have h3 : ¬ (application ≤ incurred) := fun h => absurd h (Nat.not_le.mpr h2)
-  have h4 : ¬ (periodStart ≤ incurred) := fun h => absurd h (Nat.not_le.mpr h1)
-  simp [costEligibleInTime, h3, h4]
+    costEligibleInTime incurred application timing = false := by
+  have h : ¬ (periodStart ≤ incurred) := Nat.not_le.mpr h1
+  apply Bool.eq_false_iff.mpr
+  intro accepted
+  exact h ((pre_application_iff incurred application timing h2).mp accepted).2
 
 /-! ## Association of third countries (Art. 8) -/
 
