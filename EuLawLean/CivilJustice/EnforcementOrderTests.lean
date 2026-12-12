@@ -47,8 +47,9 @@ def procBadSummons : Proceedings := { procGood with summonses := [svcMailboxUnkn
 -- A German supplier against a French business debtor, default judgment in Germany
 def defaultDE : Case :=
   { origin := DE, matter := .civilCommercial, title := .judgment .noObjection, dated := ⟨2026, 3, 2⟩,
-    pecuniaryDue := true, enforceableInOrigin := true, conflictsProtectedJurisdiction := false,
-    consumerContract := false, debtorIsConsumer := false, debtor := .legal FR FR FR,
+    specificSum := true, fallenDue := true, enforceableInOrigin := true,
+    conflictsProtectedJurisdiction := false, consumerContract := false, debtorIsConsumer := false,
+    debtor := .legal FR FR FR,
     proceedings := procGood, byJudge := true }
 
 -- A consumer domiciled in Austria, default judgment given in Germany
@@ -89,6 +90,22 @@ def maintenanceNew : Case := { maintenanceOld with dated := ⟨2012, 5, 3⟩ }
 #guard Ground.neverObjected.minimumStandards && Ground.defaultAfterObjection.minimumStandards
 #guard !Ground.expressAgreement.minimumStandards && !Ground.authenticInstrument.minimumStandards
 
+-- Art. 4(2): before the payment date, an Italian court settlement fixing both the amount
+-- and the due date qualifies. Assume the settlement is enforceable in Italy, while collection
+-- of this payment is still unavailable there (Arts. 11, 24(1) and (3)).
+def deferredSettlement : Case :=
+  { settlementIT with fallenDue := false, dueDateInTitle := some ⟨2026, 9, 30⟩ }
+#guard deferredSettlement.certifiable
+#guard !certificateEffective deferredSettlement.certifiable false
+#guard !{ deferredSettlement with enforceableInOrigin := false }.certifiable
+-- A date appearing only in the supplier's invoice is insufficient before the claim falls due.
+#guard !{ deferredSettlement with dueDateInTitle := none }.certifiable
+-- A deadline for delivery of goods likewise gives no right to an EEO for a monetary sum.
+#guard !{ deferredSettlement with specificSum := false }.certifiable
+-- The same rule covers judgments and authentic instruments.
+#guard { defaultDE with fallenDue := false, dueDateInTitle := some ⟨2026, 9, 30⟩ }.certifiable
+#guard { notarialES with fallenDue := false, dueDateInTitle := some ⟨2026, 9, 30⟩ }.certifiable
+
 -- Service (Arts. 13 to 15)
 #guard svcPostal.withProof && svcPostal.compliant
 #guard svcRepresentative.compliant
@@ -121,7 +138,7 @@ def maintenanceNew : Case := { maintenanceOld with dated := ⟨2012, 5, 3⟩ }
 #guard !{ defaultDE with origin := DK }.certifiable
 #guard !{ defaultDE with matter := .succession }.certifiable
 #guard !{ defaultDE with title := .judgment .contested }.certifiable
-#guard !{ defaultDE with pecuniaryDue := false }.certifiable
+#guard !{ defaultDE with specificSum := false }.certifiable
 #guard !{ defaultDE with dated := ⟨2004, 12, 1⟩ }.certifiable
 #guard { defaultDE with title := .judgment (.absentAfterObjection true) }.certifiable
 #guard !{ defaultDE with title := .judgment (.absentAfterObjection false) }.certifiable

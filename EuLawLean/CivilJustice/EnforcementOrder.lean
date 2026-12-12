@@ -37,7 +37,8 @@ Ia.
 * Art. 3(1): uncontested claim (a) express agreement by admission or court settlement,
   (b) never objected, (c) absent after objecting where this amounts to a tacit admission,
   (d) express agreement in an authentic instrument.
-* Art. 4(2): claim for payment of a specific sum of money that has fallen due.
+* Art. 4(2): a specified monetary amount qualifies if it is already due or the title states
+  its due date. Enforceability in the State of origin is assessed separately.
 * Art. 5, Art. 24(2), Art. 25(2): enforcement in the other Member States without a declaration of
   enforceability.
 * Art. 6(1): enforceable in the State of origin; no conflict with Sections 3 and 6 of Chapter II
@@ -77,7 +78,7 @@ Ia.
   matters, except for EEOs on maintenance issued in a Member State not bound by the 2007 Hague
   Protocol.
 
-## Case law (operative parts read on CELLAR)
+## Case law
 
 * C-300/14 Imtech Marine Belgium (17 December 2015): Art. 19 does not oblige Member States to
   set up a review procedure; to certify a judgment in absentia, the court must satisfy itself
@@ -86,6 +87,10 @@ Ia.
   for other extraordinary circumstances; certification under Art. 6 can only be done by a judge.
 * C-511/14 Pebros Servizi (16 June 2016): whether a claim is uncontested under Art. 3(1)(b) in a
   default judgment is assessed autonomously, solely under the Regulation.
+* C-66/17 Chudaś (14 December 2017), paras. 27 and 28: in deciding the status of costs in a
+  declaratory action, the Court restates the two alternatives in Art. 4(2) and the separate
+  enforceability requirement for a judgment under Art. 6(1)(a).
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62017CJ0066>
 
 ## Assumptions
 
@@ -393,8 +398,13 @@ structure Case where
   title : Title
   /-- Art. 26: the date the title was given, approved, concluded or drawn up. -/
   dated : Date
-  /-- Art. 4(2): a claim for payment of a specific sum of money that has fallen due. -/
-  pecuniaryDue : Bool
+  /-- Art. 4(2): the relief sought is payment of a specific sum of money. -/
+  specificSum : Bool
+  /-- Art. 4(2): payment has already fallen due when certification is sought. -/
+  fallenDue : Bool
+  /-- Art. 4(2): the due date stated in the judgment, court settlement or authentic instrument
+      itself. A date found only in an underlying invoice does not satisfy this alternative. -/
+  dueDateInTitle : Option Date := none
   /-- Art. 6(1)(a), Art. 24(1), Art. 25(1): enforceable in the Member State of origin. -/
   enforceableInOrigin : Bool
   /-- Art. 6(1)(b): conflict with Sections 3 and 6 of Chapter II of Reg 44/2001 (insurance and
@@ -428,7 +438,7 @@ def Case.consumerCase (c : Case) : Bool :=
 /-- Arts. 2, 3, 4(2) and 26, Reg 4/2009 Art. 68(2): the title falls within the Regulation. -/
 def Case.inScope (c : Case) : Bool :=
   bound c.origin && matterInScope c.matter && !replacedByMaintenanceReg c.matter c.origin c.dated &&
-    inTime c.dated && c.pecuniaryDue && c.ground.isSome
+    inTime c.dated && c.specificSum && (c.fallenDue || c.dueDateInTitle.isSome) && c.ground.isSome
 
 /-- Art. 6(1)(d): judgment given in the Member State of the consumer debtor's domicile. -/
 def Case.domicileOk (c : Case) : Bool :=
@@ -577,6 +587,13 @@ def objectionMonths (extended : Bool) : Nat := if extended then 4 else 2
 /-- Art. 2(3): Denmark is never a Member State of origin. -/
 theorem not_bound_DK : bound DK = false := by decide
 
+/-- Art. 4(2): every certified title concerns a specified monetary amount. If payment has
+    not fallen due, a due date must appear in that title (C-66/17, para. 27). -/
+theorem certifiable_requires_monetary_claim (c : Case) (h : c.certifiable = true) :
+    c.specificSum = true ∧ (c.fallenDue = true ∨ c.dueDateInTitle.isSome = true) := by
+  simp only [Case.certifiable, Case.inScope, Bool.and_eq_true, Bool.or_eq_true] at h
+  exact ⟨h.1.1.1.2, h.1.1.2⟩
+
 /-- Helper for Art. 6(1)(d): domicile check holds for any certifiable judgment. -/
 theorem certifiable_domicileOk (c : Case) (h : c.certifiable = true) : c.domicileOk = true := by
   unfold Case.certifiable at h
@@ -675,7 +692,7 @@ theorem entryIntoForce_lt_application : entryIntoForce < applicationDate := by d
     given in Austria after postal service with acknowledgement of receipt and full information. -/
 def witnessConsumerDefault : Case :=
   { origin := AT, matter := .civilCommercial, title := .judgment .noObjection,
-    dated := ⟨2026, 3, 2⟩, pecuniaryDue := true, enforceableInOrigin := true,
+    dated := ⟨2026, 3, 2⟩, specificSum := true, fallenDue := true, enforceableInOrigin := true,
     conflictsProtectedJurisdiction := false, consumerContract := true, debtorIsConsumer := true,
     debtor := .natural AT,
     proceedings :=
