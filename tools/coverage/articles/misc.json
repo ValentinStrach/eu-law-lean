@@ -6843,6 +6843,34 @@
     ],
     "note": "Art. 2 only as a kind plus an IASB flag; endorsement criteria (Art. 3(2)) and committee steps are Boolean inputs; only the Art. 5a(3) path of the scrutiny procedure (three months, Decision 1999/468 read)."
   },
+  "32002R2150": {
+    "version": "02002R2150-20260101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "5"
+    ],
+    "note": "Annexes I and II replaced by Regulation 849/2010 and amended by Regulation 2025/447 (NACE Rev. 2.1 from reference year 2026); Annex III not modelled; no delegated acts (regulatory procedure with scrutiny)"
+  },
   "32015R2120": {
     "version": "02015R2120-20240515",
     "articles": [

@@ -1111,6 +1111,8 @@ import EuLawLean.Statistics.NationalAccounts
 import EuLawLean.Statistics.NationalAccountsTests
 import EuLawLean.Statistics.StatisticalUnits
 import EuLawLean.Statistics.StatisticalUnitsTests
+import EuLawLean.Statistics.WasteStatistics
+import EuLawLean.Statistics.WasteStatisticsTests
 import EuLawLean.Finance.Markets
 import EuLawLean.Finance.MarketsTests
 import EuLawLean.Economy.Euro
