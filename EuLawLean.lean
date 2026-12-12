@@ -245,6 +245,8 @@ import EuLawLean.Consumer.ProductSafety
 import EuLawLean.Consumer.ProductSafetyTests
 import EuLawLean.Consumer.RepresentativeActions
 import EuLawLean.Consumer.RepresentativeActionsTests
+import EuLawLean.Consumer.TextileLabelling
+import EuLawLean.Consumer.TextileLabellingTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Social.SupplementaryPensions
