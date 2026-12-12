@@ -9,13 +9,13 @@
   },
   "modelled_by_kind": {
    "delegated": 4,
-   "implementing": 7,
+   "implementing": 10,
    "other (mostly pre-Lisbon)": 12
   },
-  "modelled": 23,
+  "modelled": 26,
   "modelled_by_status": {
    "formalised": 7,
-   "partial": 16
+   "partial": 19
   },
   "chapters": [
    {
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 2,
+    "modelled": 3,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -184,7 +184,7 @@
     "chapter": "19",
     "name": "Area of freedom, security and justice",
     "total": 49,
-    "modelled": 1,
+    "modelled": 3,
     "delegated": 18,
     "implementing": 31,
     "other (mostly pre-Lisbon)": 0
@@ -300,6 +300,36 @@
     "status": "partial",
     "modules": "Energy/CACM",
     "title": "Commission Regulation (EU) 2015/1222 of 24 July 2015 establishing a guideline on capacity allocation and congestion management (Text with EEA relevance)"
+   },
+   {
+    "celex": "32016R1823",
+    "act": "Reg 2016/1823",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "19",
+    "status": "partial",
+    "modules": "CivilJustice/AccountPreservationForms",
+    "title": "Commission Implementing Regulation (EU) 2016/1823 of 10 October 2016 establishing the forms referred to in Regulation (EU) No 655/2014 of the European Parliament and of the Council establishing a European Account Preservation Order procedure to facilitate cross-border debt recovery in civil and commercial matters"
+   },
+   {
+    "celex": "32017R1105",
+    "act": "Reg 2017/1105",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "19",
+    "status": "partial",
+    "modules": "CivilJustice/InsolvencyForms",
+    "title": "Commission Implementing Regulation (EU) 2017/1105 of 12 June 2017 establishing the forms referred to in Regulation (EU) 2015/848 of the European Parliament and of the Council on insolvency proceedings"
+   },
+   {
+    "celex": "32018R0033",
+    "act": "Reg 2018/33",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "06",
+    "status": "partial",
+    "modules": "Finance/StatementOfFees",
+    "title": "Commission Implementing Regulation (EU) 2018/33 of 28 September 2017 laying down implementing technical standards with regard to the standardised presentation format of the statement of fees and its common symbol according to Directive 2014/92/EU of the European Parliament and of the Council (Text with EEA relevance. )"
    },
    {
     "celex": "32019R0947",
@@ -1569,13 +1599,13 @@
   }
  },
  "case_law": {
-  "distinct": 1070,
+  "distinct": 1072,
   "by_court": {
-   "Court of Justice": 1048,
+   "Court of Justice": 1050,
    "General Court": 20,
    "Civil Service Tribunal": 2
   },
-  "files": 594,
+  "files": 596,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -3029,6 +3059,10 @@
     "EuLawLean/Health/Blood.lean",
     "EuLawLean/Health/BloodTests.lean"
    ],
+   "C-515/12": [
+    "EuLawLean/Consumer/UnfairCommercialPractices.lean",
+    "EuLawLean/Consumer/UnfairCommercialPracticesTests.lean"
+   ],
    "C-521/12": [
     "EuLawLean/Environment/Natura2000.lean"
    ],
@@ -3584,6 +3618,10 @@
     "EuLawLean/Social/Carcinogens.lean",
     "EuLawLean/Social/ChemicalAgents.lean"
    ],
+   "C-667/15": [
+    "EuLawLean/Consumer/UnfairCommercialPractices.lean",
+    "EuLawLean/Consumer/UnfairCommercialPracticesTests.lean"
+   ],
    "C-668/15": [
     "EuLawLean/Social/RaceEquality.lean",
     "EuLawLean/Social/RaceEqualityTests.lean"
@@ -4105,6 +4143,8 @@
    ],
    "C-555/18": [
     "EuLawLean/CivilJustice/AccountPreservation.lean",
+    "EuLawLean/CivilJustice/AccountPreservationForms.lean",
+    "EuLawLean/CivilJustice/AccountPreservationFormsTests.lean",
     "EuLawLean/CivilJustice/AccountPreservationTests.lean"
    ],
    "C-592/18": [
@@ -6104,6 +6144,20 @@
     "C-605/21",
     "C-637/17"
    ],
+   "EuLawLean/Consumer/UnfairCommercialPractices.lean": [
+    "C-122/10",
+    "C-261/07",
+    "C-435/11",
+    "C-515/12",
+    "C-667/15"
+   ],
+   "EuLawLean/Consumer/UnfairCommercialPracticesTests.lean": [
+    "C-122/10",
+    "C-261/07",
+    "C-435/11",
+    "C-515/12",
+    "C-667/15"
+   ],
    "EuLawLean/Customs/IPEnforcement.lean": [
     "C-144/23",
     "C-146/23",
@@ -6557,16 +6611,6 @@
     "C-12/11",
     "C-396/21",
     "C-407/21"
-   ],
-   "EuLawLean/Consumer/UnfairCommercialPractices.lean": [
-    "C-122/10",
-    "C-261/07",
-    "C-435/11"
-   ],
-   "EuLawLean/Consumer/UnfairCommercialPracticesTests.lean": [
-    "C-122/10",
-    "C-261/07",
-    "C-435/11"
    ],
    "EuLawLean/Digital/ConditionalAccessTests.lean": [
     "C-403/08",
@@ -7475,6 +7519,12 @@
    ],
    "EuLawLean/Citizenship/Tests.lean": [
     "C-713/23"
+   ],
+   "EuLawLean/CivilJustice/AccountPreservationForms.lean": [
+    "C-555/18"
+   ],
+   "EuLawLean/CivilJustice/AccountPreservationFormsTests.lean": [
+    "C-555/18"
    ],
    "EuLawLean/CivilJustice/BrusselsIIb.lean": [
     "C-395/23"
@@ -8810,6 +8860,10 @@
     "EuLawLean/Health/Blood.lean",
     "EuLawLean/Health/BloodTests.lean"
    ],
+   "C-515/12": [
+    "EuLawLean/Consumer/UnfairCommercialPractices.lean",
+    "EuLawLean/Consumer/UnfairCommercialPracticesTests.lean"
+   ],
    "C-11/13": [
     "EuLawLean/IP/PlantProtectionSPC.lean",
     "EuLawLean/IP/PlantProtectionSPCTests.lean"
@@ -9116,6 +9170,10 @@
     "EuLawLean/Social/Carcinogens.lean",
     "EuLawLean/Social/ChemicalAgents.lean"
    ],
+   "C-667/15": [
+    "EuLawLean/Consumer/UnfairCommercialPractices.lean",
+    "EuLawLean/Consumer/UnfairCommercialPracticesTests.lean"
+   ],
    "C-668/15": [
     "EuLawLean/Social/RaceEquality.lean",
     "EuLawLean/Social/RaceEqualityTests.lean"
@@ -9418,6 +9476,8 @@
    ],
    "C-555/18": [
     "EuLawLean/CivilJustice/AccountPreservation.lean",
+    "EuLawLean/CivilJustice/AccountPreservationForms.lean",
+    "EuLawLean/CivilJustice/AccountPreservationFormsTests.lean",
     "EuLawLean/CivilJustice/AccountPreservationTests.lean"
    ],
    "C-648/18": [

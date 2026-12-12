@@ -66,18 +66,6 @@
       "by": "@sekolak",
       "since": "2026-12-10",
       "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/565"
-    },
-    {
-      "target": "32016R1823",
-      "by": "@Chappuis5",
-      "since": "2026-12-12",
-      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/781"
-    },
-    {
-      "target": "32021R0693",
-      "by": "@Chappuis5",
-      "since": "2026-12-12",
-      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/782"
     }
   ]
 }
