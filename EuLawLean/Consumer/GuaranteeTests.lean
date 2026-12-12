@@ -202,6 +202,16 @@ private def sharedMap : ConsumerContent := { jointlyGenerated := true, othersCan
 #guard !({ aggregation := .disproportionateEffort } : ConsumerContent).mustMakeAvailable true
 #guard ({ aggregation := .separable } : ConsumerContent).mustMakeAvailable true
 
+-- A consumer-created, non-personal level file can also be used offline. An applicable
+-- court order forbids the trader to disclose this specific file to the consumer. It
+-- remains eligible under Art. 16(4), and the duty to refrain from using it still applies.
+private def levelFile : ConsumerContent := {}
+#guard levelFile.retrievable && levelFile.traderMustRefrain
+#guard !levelFile.mustMakeAvailable true (lawAllowsWithholding := true)
+-- A mere copyright assertion without an applicable right to withhold the file leaves the
+-- duty to make it available intact (recital 71).
+#guard levelFile.mustMakeAvailable true (lawAllowsWithholding := false)
+
 -- Art. 16(4): a timely and unhindered download in a common machine-readable format.
 private def mapDownload : Retrieval := ⟨0, true, true, true, true⟩
 #guard mapDownload.complies

@@ -25,7 +25,8 @@ Modelled:
   available where the consumer pays with personal data only.
 * Art. 16(3) and (4): after termination, continued use by the trader and retrieval on request of
   non-personal content provided or created by the consumer. Art. 16(2) refers personal data to
-  the GDPR. The content rules below concern individual items after termination.
+  the GDPR. Recital 71 preserves rights of non-disclosure under applicable law; whether
+  such a right covers the requested item is an input.
 
 Correction to the brief: unlike Directive 2019/771, Art. 11(2) does not itself set a two-year
 liability period: the trader is liable for any lack of conformity existing at supply, and only a
@@ -220,7 +221,7 @@ inductive Aggregation where
   deriving DecidableEq, Repr
 
 /-- Art. 16(3) and (4): one item of non-personal content provided or created by the consumer
-    through use of the digital content or service. The contract has been terminated. -/
+    through use of the digital content or service. The termination is one to which Art. 16 applies. -/
 structure ConsumerContent where
   /-- Art. 16(3)(a): the item has no utility outside the supplied content or service. -/
   noOutsideUtility : Bool := false
@@ -234,8 +235,8 @@ structure ConsumerContent where
   othersCanStillUse : Bool := false
   deriving Repr
 
-/-- Art. 16(4), first subparagraph: only the exceptions in Art. 16(3)(a) to (c)
-    exclude the item from the consumer's retrieval right. -/
+/-- Art. 16(4), first subparagraph: an item eligible for retrieval under the Directive
+    falls outside the three exceptions in Art. 16(3)(a) to (c). -/
 def ConsumerContent.retrievable (c : ConsumerContent) : Bool :=
   !(c.noOutsideUtility || c.solelyUsageActivity ||
     c.aggregation == .disproportionateEffort || c.aggregation == .inseparable)
@@ -245,12 +246,17 @@ def ConsumerContent.traderMustRefrain (c : ConsumerContent) : Bool :=
   c.retrievable && !(c.jointlyGenerated && c.othersCanStillUse)
 
 /-- Art. 16(4), first subparagraph: the trader's duty to make the item available arises
-    on the consumer's request. -/
-def ConsumerContent.mustMakeAvailable (c : ConsumerContent) (requested : Bool) : Bool :=
-  requested && c.retrievable
+    on the consumer's request. Recital 71 preserves the trader's right under applicable law
+    to withhold specific content. Set `lawAllowsWithholding` only if applicable law actually
+    entitles or obliges this trader to withhold this item from this consumer. An unsupported
+    assertion by the trader does not establish that fact. The default assumes no such ground. -/
+def ConsumerContent.mustMakeAvailable (c : ConsumerContent) (requested : Bool)
+    (lawAllowsWithholding : Bool := false) : Bool :=
+  requested && c.retrievable && !lawAllowsWithholding
 
 /-- Art. 16(4), second subparagraph: terms on which the consumer can retrieve the item.
-    The charge is for retrieval, excluding the consumer's own connection costs (recital 71).
+    The charge is for retrieval, excluding costs of the consumer's own digital environment
+    such as network connection costs (recital 71).
     A reasonable time is assessed on the facts of the case. -/
 structure Retrieval where
   chargeCents : Nat
@@ -265,15 +271,21 @@ def Retrieval.complies (r : Retrieval) : Bool :=
   r.chargeCents == 0 && r.withoutTraderHindrance && r.withinReasonableTime &&
     r.commonlyUsedFormat && r.machineReadableFormat
 
-/-- Art. 16(3) and (4): whenever the trader must stop using an item, a consumer who requests
-    it is entitled to have it made available. -/
+/-- Art. 16(3) and (4): if the trader must stop using an item and has no separate legal
+    ground to withhold it, the requesting consumer is entitled to have it made available. -/
 theorem retrievable_on_request_of_restricted_use (c : ConsumerContent)
     (h : c.traderMustRefrain = true) : c.mustMakeAvailable true = true := by
   cases hr : c.retrievable <;> simp_all [ConsumerContent.traderMustRefrain,
     ConsumerContent.mustMakeAvailable]
 
+/-- Art. 16(4), recital 71: a legal right to withhold this particular item removes the
+    disclosure obligation even for an otherwise eligible item requested by the consumer. -/
+theorem no_disclosure_duty_when_withholding_lawful (c : ConsumerContent) :
+    c.mustMakeAvailable true true = false := by simp [ConsumerContent.mustMakeAvailable]
+
 /-- Art. 16(3)(d) and (4): a retrievable joint work still usable by others falls under the
-    continued-use exception and must still be made available to the requesting consumer. -/
+    continued-use exception. Absent a legal ground for withholding this work, the trader
+    must make it available to the requesting consumer. -/
 theorem joint_content_on_request (c : ConsumerContent) (hr : c.retrievable = true)
     (hj : c.jointlyGenerated = true) (hu : c.othersCanStillUse = true) :
     c.traderMustRefrain = false ∧ c.mustMakeAvailable true = true := by
