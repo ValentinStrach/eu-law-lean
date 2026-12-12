@@ -75,6 +75,85 @@ def supplier : Application :=
 #guard { supplier with debtorDomicile := .DK, substanceStates := substanceFromBrusselsIa danishDispute }.issuable
 #guard !{ supplier with accounts := [{ branchAT with centralBankMonetary := true }] }.issuable
 
+-- Art. 16(1): the supplier seeks a second European Order before another court for the
+-- same unpaid invoice against the same buyer. A different invoice or buyer does not bar it.
+def sameInvoice : OtherEuropeanApplication := ⟨true, true, true, true⟩
+#guard !{ supplier with otherEuropeanApplications := [sameInvoice] }.issuable
+#guard { supplier with otherEuropeanApplications := [{ sameInvoice with sameClaim := false }] }.issuable
+#guard { supplier with otherEuropeanApplications := [{ sameInvoice with sameDebtor := false }] }.issuable
+#guard { supplier with otherEuropeanApplications := [{ sameInvoice with simultaneous := false }] }.issuable
+#guard { supplier with otherEuropeanApplications := [{ sameInvoice with differentCourt := false }] }.issuable
+
+-- Arts. 16(4) and 17(4): Austria has granted a national freeze of the buyer's account.
+-- The German court must assess whether the requested EUR 10,000 is still appropriate.
+#guard !{ supplier with nationalOrderReview := .awaitingAssessment }.issuable
+#guard { supplier with nationalOrderReview := .inappropriate }.issuableAmount 1000000 1000000 == 0
+#guard { supplier with nationalOrderReview := .fullAppropriate }.issuableAmount 1000000 1200000 == 1000000
+#guard { supplier with nationalOrderReview := .appropriateUpTo 400000 }.issuableAmount 1000000 900000 == 400000
+#guard { supplier with nationalOrderReview := .appropriateUpTo 400000 }.issuableAmount 1000000 300000 == 300000
+#guard !{ supplier with nationalOrderReview := .appropriateUpTo 0 }.issuable
+-- A national request that is pending or rejected leaves no grant for Art. 16(4) to assess.
+#guard { supplier with nationalOrderReview := .noGrantReported }.issuableAmount 1000000 900000 == 900000
+
+-- Art. 13(2)(c): failing to report the national grant is found to have caused excessive
+-- issue. If full issue was still appropriate despite the omission, this presumption is absent.
+#guard (LiabilityEvent.parallelApplicationBreach true).faultPresumed
+#guard !(LiabilityEvent.parallelApplicationBreach false).faultPresumed
+
+-- Art. 16(2): expressly declaring no national application differs from leaving the form blank.
+#guard supplier.nationalReporting.declarationComplete
+def blankDeclaration : Application :=
+  { supplier with nationalReporting := { declarationMade := false } }
+#guard !blankDeclaration.nationalReporting.declarationComplete
+#guard !blankDeclaration.issuable -- the court may invite completion (Art. 17(3))
+#guard { blankDeclaration with nationalReporting := { declarationMade := true } }.issuable
+
+-- Austria granted the supplier a national freeze and a second national request was rejected.
+-- Declaring the grant requires review even though the second filing has never secured funds.
+def nationalGrant : NationalFilingEntry := ⟨some .granted, some .granted, .accurate⟩
+def refusedNational : NationalFilingEntry := ⟨some .rejectedUnfounded, some .rejectedUnfounded, .missing⟩
+def supplierWithGrant : Application :=
+  { supplier with nationalReporting := { filings := [nationalGrant, refusedNational] } }
+#guard supplierWithGrant.nationalReporting.formDeclarationComplete
+#guard !supplierWithGrant.issuable
+#guard { supplierWithGrant with nationalOrderReview := .fullAppropriate }.issuable
+#guard { supplier with nationalReporting := { filings := [refusedNational] } }.issuable
+#guard !({ filings := [{ refusedNational with declared := some .lodged }] } :
+  NationalReporting).declarationComplete
+
+-- Art. 8(2)(m) also asks how far the order has been implemented. An otherwise accurate
+-- statement of the grant, omitting only that detail, is incomplete on the application form.
+def missingExtent : NationalReporting := { filings := [{ nationalGrant with implementationStatement := .missing }] }
+#guard missingExtent.declarationComplete && !missingExtent.formDeclarationComplete
+#guard !{ supplier with nationalReporting := missingExtent, nationalOrderReview := .fullAppropriate }.issuable
+-- Incorrectly reporting zero is a factual discrepancy, unlike leaving the amount blank.
+def inaccurateExtent : NationalReporting :=
+  { filings := [{ nationalGrant with implementationStatement := .inaccurate }] }
+#guard inaccurateExtent.declarationPresentOnForm && !inaccurateExtent.formDeclarationComplete
+
+-- Art. 16(3): the national court then freezes another account while the European proceedings
+-- are in progress. Both the grant and subsequent implementation must be reported without delay.
+def lateImplementation : Application :=
+  { supplier with nationalReporting := { updates :=
+    [⟨.granted, .withoutDelay⟩, ⟨.subsequentImplementation, .later⟩] } }
+#guard !lateImplementation.issuable
+#guard { lateImplementation with nationalOrderReview := .fullAppropriate }.issuable
+#guard lateImplementation.parallelApplicationsFaultPresumed true
+#guard !lateImplementation.parallelApplicationsFaultPresumed false
+#guard !(NationalUpdate.mk .granted .later).dutyMet
+#guard (NationalUpdate.mk .subsequentImplementation .withoutDelay).dutyMet
+#guard (NationalUpdate.mk .filed .notGiven).dutyMet
+#guard !(NationalUpdate.mk .rejectedInadmissible .notGiven).dutyMet
+#guard (NationalUpdate.mk .rejectedUnfounded .later).dutyMet
+
+-- Art. 13(2)(c): an undisclosed national grant can give rise to the presumption even though
+-- no grant was known to the issuing court. A creditor who complied incurs no such presumption.
+def omittedGrant : Application :=
+  { supplier with nationalReporting := { filings := [⟨some .granted, none, .missing⟩] } }
+#guard omittedGrant.issuable && omittedGrant.parallelApplicationsFaultPresumed true
+#guard !omittedGrant.parallelApplicationsFaultPresumed false
+#guard !supplierWithGrant.parallelApplicationsFaultPresumed true
+
 -- Art. 6(2): consumer debtor domiciled in Belgium, French seller, account in France
 def seller : Application :=
   { lodged := ⟨2027, 3, 1⟩, basis := .beforeProceedings, court := .FR, creditorDomicile := .FR,
@@ -102,6 +181,8 @@ def starkinvestCase : Application :=
     debtorDomicile := .FR, substanceStates := [.FR],
     accounts := [{ iban := some .BE, bankHeadOffice := .BE, funds := 100000 }], urgentNeed := true }
 #guard !starkinvestCase.issuable
+-- Even a favourable Art. 16(4) assessment leaves the Art. 7(2) merits requirement in place.
+#guard !{ starkinvestCase with nationalOrderReview := .fullAppropriate }.issuable
 #guard { starkinvestCase with likelySuccess := true }.issuable
 
 -- C-555/18 K.H.K.: pending order-for-payment proceedings, no title, ten working days
