@@ -1253,6 +1253,8 @@ import EuLawLean.Finance.EMIR
 import EuLawLean.Finance.EMIRTests
 import EuLawLean.Finance.EMoney
 import EuLawLean.Finance.EMoneyTests
+import EuLawLean.Finance.EuSEF
+import EuLawLean.Finance.EuSEFTests
 import EuLawLean.Finance.IORP
 import EuLawLean.Finance.IORPTests
 import EuLawLean.Finance.GreenBonds
