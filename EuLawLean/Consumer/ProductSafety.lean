@@ -86,8 +86,10 @@ guarantee of `Consumer.Dir2019_771`.
   four working days.
 * Art. 35(1), (4): direct notification of identifiable consumers; other channels where not all
   can be contacted.
-* Art. 36(2): recall notice elements (a) to (f), the headline "Product safety recall", and the
-  terms that may not be used in the hazard description.
+* Art. 36(2): the prescribed headline in each of the 24 official language versions, clear
+  description of the specific hazard, and other information for affected consumers, including
+  encouragement to share the notice where appropriate. See the corrected Commission template:
+  <https://eur-lex.europa.eu/eli/reg_impl/2024/1435/corrigendum/2024-07-24/oj>.
 * Art. 37: an effective, cost-free and timely remedy, the choice between at least two of repair,
   replacement and refund (at least the price paid), one remedy only where the others are
   impossible or disproportionate, the refund always due when repair or replacement is not
@@ -126,8 +128,10 @@ guarantee of `Consumer.Dir2019_771`.
 * Arts. 19 and 22(9) list the same four items; one structure is used for both.
 * Art. 3(14) is read on the DSA facts of a marketplace plus a Boolean input for "the sale of
   products": a marketplace for services only is a DSA marketplace but not a GPSR one.
-* Art. 36(2)(c): only the five terms quoted in the text are checked, as exact strings; the
-  list is illustrative.
+* Art. 36(2): the caller transcribes the headline's words in the orthography of the cited
+  language version, independently of display typography. Market-language requirements,
+  intelligibility and whether the notice downplays the risk are case-specific findings.
+  The model checks one language version at a time. It does not evaluate the template layout.
 
 Not modelled: Arts. 14, 17, 18, 21, 23 to 25, 27 to 34, 38 to 43, 45, 46, 48 and 49 (market
 surveillance, Safety Gate Portal, Union action, Consumer Safety Network, international
@@ -977,41 +981,106 @@ inductive Channel where
 def requiredChannels (allContactable : Bool) : List Channel :=
   if allContactable then [.direct] else [.direct, .wider]
 
-/-- Art. 36(2)(a): the headline of a recall notice. -/
-def recallHeadline : String := "Product safety recall"
+/-- Art. 36(2)(a), in the 24 official versions of 02023R0988-20260529:
+    <https://eur-lex.europa.eu/eli/reg/2023/988/2026-05-29>. -/
+def recallHeadlineIn : Institutions.OfficialJournal.Language → String
+  | .bg => "Изземване във връзка с безопасността на продукт"
+  | .cs => "Stažení výrobku z oběhu z důvodu bezpečnosti"
+  | .da => "Sikkerhedsbegrundet tilbagekaldelse af produkter"
+  | .de => "Produktsicherheitsrückruf"
+  | .el => "Ανάκληση για λόγους ασφάλειας του προϊόντος"
+  | .en => "Product safety recall"
+  | .es => "Recuperación de productos por motivos de seguridad"
+  | .et => "Toote tagasinõudmine ohutuse kaalutlustel"
+  | .fi => "Tuoteturvallisuuteen liittyvä palautusmenettely/ takaisinveto"
+  | .fr => "Rappel de produit pour des raisons de sécurité"
+  | .ga => "Aisghairm táirge ar mhaithe le sábháilteacht"
+  | .hr => "Opoziv proizvoda zbog sigurnosti"
+  | .hu => "Termékvisszahívás biztonsági okokból"
+  | .it => "Richiamo per la sicurezza del prodotto"
+  | .lt => "Gaminio atšaukimas dėl saugos"
+  | .lv => "Ražojuma atsaukšana drošuma dēļ"
+  | .mt => "Sejħa lura tal-prodott għal raġunijiet ta’ sikurezza"
+  | .nl => "Terugroeping in verband met de productveiligheid"
+  | .pl => "Odzyskanie produktu ze względów bezpieczeństwa"
+  | .pt => "Recolha de produto por razões de segurança"
+  | .ro => "Rechemare din motive de siguranță a unui produs"
+  | .sk => "Spätné prevzatie výrobku z dôvodu bezpečnosti"
+  | .sl => "Odpoklic proizvoda iz varnostnih razlogov"
+  | .sv => "Produktsäkerhetsåterkallelse"
 
-/-- Art. 36(2)(c): the terms the text gives as examples of elements decreasing the perception
-    of risk ("such as"); the list is not closed, and other terms with the same effect are equally
-    excluded, which the exact string match here does not capture. -/
+/-- Art. 36(2)(a): the English headline. -/
+def recallHeadline : String := recallHeadlineIn .en
+
+/-- Art. 36(2), opening words: the language of this copy. For a language other than the
+    24 Union languages, establish that it is accepted for the market concerned and supply
+    an independently verified translation of the prescribed heading. -/
+inductive NoticeLanguage where
+  | official (language : Institutions.OfficialJournal.Language)
+  | additional (acceptedForMarket : Bool) (verifiedHeading : String)
+  deriving DecidableEq, Repr
+
+/-- Art. 36(2)(a): compare transcribed headings. The Finnish text and corrected template
+    place spaces differently around their slash. This typesetting does not change the words. -/
+def NoticeLanguage.headingMatches (language : NoticeLanguage) (heading : String) : Bool :=
+  let words := fun (s : String) => (s.replace " /" "/").replace "/ " "/"
+  match language with
+  | .official lang => words heading == words (recallHeadlineIn lang)
+  | .additional accepted verified =>
+    accepted && !verified.trimAscii.isEmpty && heading == verified
+
+/-- Art. 36(2)(c): illustrative expressions in the English version, transcribed as in the
+    statute. The contextual finding below also covers other wording and other languages. -/
 def forbiddenTerms : List String :=
   ["voluntary", "precautionary", "discretionary", "in rare situations", "in specific situations"]
 
 /-- Art. 36(2): a written recall notice. -/
 structure RecallNotice where
-  /-- Art. 36(2)(a). -/
+  /-- Art. 36(2)(a): transcribed headline of this language version. -/
   headline : String
-  /-- Art. 36(2)(b): picture, name, brand, identification numbers. -/
+  /-- Art. 36(2)(b): clear identification including picture, name, brand and identifiers,
+      the graphical indication if applicable, and sale details if available. -/
   productDescribed : Bool
   /-- Art. 36(2)(c): the qualifying terms used in the description of the hazard. -/
   hazardTerms : List String := []
   /-- Art. 36(2)(c): the notice indicates that there have been no reported accidents. -/
   noAccidentsClaim : Bool := false
-  /-- Art. 36(2)(d): instruction to stop using the product immediately. -/
+  /-- Art. 36(2)(d): clear action instructions including an immediate stop to use. -/
   stopUsing : Bool
   /-- Art. 36(2)(e): description of the remedies under Art. 37. -/
   remedies : Bool
-  /-- Art. 36(2)(f): free phone number or interactive online service. -/
+  /-- Art. 36(2)(f): free phone number or interactive online service able to provide more
+      information in the relevant official Union language(s). -/
   freeContact : Bool
   /-- Art. 36(2): in the languages of the Member States where the product was made available. -/
   languages : Bool
+  /-- Art. 36(2)(a): language of the notice under examination. -/
+  language : NoticeLanguage := .official .en
+  /-- Art. 36(2)(c): the actual description of the danger associated with this product. -/
+  hazardDescription : String := ""
+  /-- Art. 36(2): the notice is easily understood and its description of that hazard is clear
+      to the consumers who should read it. This finding requires assessment of the content. -/
+  hazardAndNoticeClear : Bool := false
+  /-- Art. 36(2)(c): some element downplays the risk in context, in any language. -/
+  riskDownplayed : Bool := false
+  /-- Art. 36(2)(g): encouraging consumers to share this notice with others is appropriate. -/
+  sharingAppropriate : Bool := false
+  /-- Art. 36(2)(g): the notice includes that encouragement. -/
+  encouragesSharing : Bool := false
   deriving DecidableEq, Repr
 
-/-- Art. 36(2)(a) to (f): the recall notice meets the requirements ((g) applies only "if
-    appropriate"). -/
+/-- Art. 36(2)(a) to (g): content and language of a written recall notice. -/
 def RecallNotice.valid (n : RecallNotice) : Bool :=
-  n.headline == recallHeadline && n.productDescribed &&
+  n.language.headingMatches n.headline && n.productDescribed &&
+    !n.hazardDescription.trimAscii.isEmpty && n.hazardAndNoticeClear && !n.riskDownplayed &&
     n.hazardTerms.all (fun t => !forbiddenTerms.contains t) && !n.noAccidentsClaim &&
-    n.stopUsing && n.remedies && n.freeContact && n.languages
+    n.stopUsing && n.remedies && n.freeContact && n.languages &&
+    (!n.sharingAppropriate || n.encouragesSharing)
+
+/-- Art. 36(2)(c): a correct heading and a completed list of remedies cannot compensate
+    for an absent hazard description, in any language. -/
+theorem missing_hazard_invalid (n : RecallNotice) (missing : n.hazardDescription.trimAscii.isEmpty) :
+    n.valid = false := by simp [RecallNotice.valid, missing]
 
 /-- Art. 37(2): the remedies. -/
 inductive Remedy where

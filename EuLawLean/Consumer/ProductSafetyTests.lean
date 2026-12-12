@@ -219,11 +219,43 @@ def microMarketplace : Digital.DSA.Service :=
 /-- Art. 36(2): a recall notice for a baby walker. -/
 def walkerNotice : RecallNotice :=
   { headline := "Product safety recall", productDescribed := true, stopUsing := true,
-    remedies := true, freeContact := true, languages := true }
+    remedies := true, freeContact := true, languages := true,
+    hazardDescription := "The seat can detach. A child in the walker can fall.",
+    hazardAndNoticeClear := true }
 #guard walkerNotice.valid
+#guard !({ walkerNotice with hazardDescription := "" } : RecallNotice).valid
+#guard !({ walkerNotice with hazardDescription := "   " } : RecallNotice).valid
+#guard !({ walkerNotice with
+  hazardDescription := "There is a product issue.",
+  hazardAndNoticeClear := false } : RecallNotice).valid
 #guard !({ walkerNotice with hazardTerms := ["precautionary"] } : RecallNotice).valid
 #guard !({ walkerNotice with noAccidentsClaim := true } : RecallNotice).valid
 #guard !({ walkerNotice with headline := "Voluntary product recall" } : RecallNotice).valid
+
+-- A notice for a walker sold in France uses the words of the French Art. 36(2)(a).
+-- Its hazard can be clearly identified even though it contains none of the English examples.
+private def walkerNoticeFR : RecallNotice :=
+  { walkerNotice with
+    language := .official .fr, headline := "Rappel de produit pour des raisons de sécurité",
+    hazardDescription := "Le siège peut se détacher. L’enfant risque de tomber." }
+#guard walkerNoticeFR.valid
+#guard !({ walkerNoticeFR with headline := recallHeadline } : RecallNotice).valid
+#guard !({ walkerNoticeFR with languages := false } : RecallNotice).valid
+-- The final sentence plays down a genuine risk, even though no listed English term occurs.
+#guard !({ walkerNoticeFR with
+  hazardDescription := "Le siège peut se détacher. L’enfant risque de tomber, mais il n’y a pas lieu de s’inquiéter.",
+  riskDownplayed := true } : RecallNotice).valid
+#guard !({ walkerNoticeFR with sharingAppropriate := true } : RecallNotice).valid
+#guard ({ walkerNoticeFR with sharingAppropriate := true, encouragesSharing := true } : RecallNotice).valid
+#guard NoticeLanguage.headingMatches (.official .de) "Produktsicherheitsrückruf"
+#guard !NoticeLanguage.headingMatches (.official .nl) "Produktsicherheitsrückruf"
+#guard NoticeLanguage.headingMatches (.official .fi) "Tuoteturvallisuuteen liittyvä palautusmenettely / takaisinveto"
+-- For an additional language, the heading must match the independently verified wording
+-- and the language must actually be accepted for the market concerned.
+example (heading : String) : NoticeLanguage.headingMatches (.additional false heading) heading = false := rfl
+#guard !NoticeLanguage.headingMatches (.additional true "") ""
+#guard !NoticeLanguage.headingMatches (.additional true "Verified wording") "Another heading"
+#guard NoticeLanguage.headingMatches (.additional true "Verified wording") "Verified wording"
 
 /-- A EUR 49.99 baby walker: repair or a full refund (Art. 37(2)). -/
 def walkerOffer : RemedyOffer :=
