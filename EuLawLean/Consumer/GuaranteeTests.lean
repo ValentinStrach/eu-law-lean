@@ -179,6 +179,41 @@ def cloud : Dir2019_770.Contract := { suppliedOn := ⟨2026, 9, 1⟩, supply := 
 #guard burdenOnTrader cloud ⟨2029, 8, 1⟩ false
 #guard updateMonths cloud == 36
 
+-- A consumer's cloud backup ran from 1 January through 31 December 2025. On opening
+-- the export on 10 January, the consumer discovers a corrupted file. The logs show the
+-- corruption occurred on 20 December. Art. 11(3) covers the defect; Art. 12(3) does
+-- not place the burden on the trader for a defect first apparent after the term.
+private def backup : Dir2019_770.Contract :=
+  { suppliedOn := ⟨2025, 1, 1⟩, supply := .continuous 12,
+    agreedContinuousTerm := some ⟨⟨2025, 1, 1⟩, ⟨2025, 12, 31⟩⟩ }
+private def discovery : Date := ⟨2026, 1, 10⟩
+#guard traderLiable {} backup discovery (some ⟨2025, 12, 20⟩)
+#guard !burdenOnTrader backup discovery false
+#guard !traderLiable {} backup discovery
+#guard !traderLiable {} backup discovery (some ⟨2026, 1, 1⟩)
+#guard !traderLiable {} backup discovery (some ⟨2024, 12, 31⟩)
+-- Manifestation is independently sufficient inside the term, including its last day.
+#guard traderLiable {} backup ⟨2025, 12, 31⟩
+#guard burdenOnTrader backup ⟨2025, 12, 31⟩ false
+#guard !traderLiable {} backup ⟨2026, 1, 1⟩
+#guard !burdenOnTrader backup ⟨2024, 12, 31⟩ false
+#guard !traderLiable {} backup ⟨2024, 12, 31⟩ (some ⟨2025, 1, 1⟩)
+-- Art. 24(2): only the continuing supply from 1 January 2022 is covered. The same
+-- date does not bring a single download already supplied in 2021 under the Directive.
+private def earlierBackup : Dir2019_770.Contract :=
+  { suppliedOn := ⟨2021, 12, 1⟩, supply := .continuous 2 }
+#guard !traderLiable {} earlierBackup ⟨2022, 2, 10⟩ (some ⟨2021, 12, 31⟩)
+#guard traderLiable {} earlierBackup ⟨2022, 2, 10⟩ (some ⟨2022, 1, 1⟩)
+#guard !burdenOnTrader earlierBackup ⟨2021, 12, 31⟩ false
+#guard burdenOnTrader earlierBackup ⟨2022, 1, 1⟩ false
+#guard !traderLiable {} { ebook with suppliedOn := ⟨2021, 12, 31⟩ } ⟨2022, 1, 1⟩
+#guard !burdenOnTrader { ebook with suppliedOn := ⟨2021, 12, 31⟩ } ⟨2022, 1, 1⟩ false
+-- No liability for manifestation before an individual supply. A known earlier occurrence
+-- cannot extend the two-year national manifestation period for a series of individual supplies.
+#guard !traderLiable {} ebook ⟨2026, 8, 31⟩
+#guard !traderLiable { liability := some 24 } { ebook with supply := .series } ⟨2028, 9, 2⟩
+  (some ebook.suppliedOn)
+
 -- Remedies: a free social network (data only) can be left even for a minor lack.
 #guard termination { cloud with pricePaid := false } { notCured := true, minor := true }
 #guard !termination cloud { notCured := true, minor := true }
