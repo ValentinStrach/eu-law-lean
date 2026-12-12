@@ -1,0 +1,32 @@
+{
+  "32003R0437": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "6",
+      "12"
+    ],
+    "note": "The airport categories, reference years and ordinary returns use Regulation 1358/2003. Art. 3 omits airport lists, individual grants and detailed codes. Art. 4 covers respondents. Art. 5 omits rulemaking. Art. 7 covers transmission duties and timing, leaving out file encoding and medium. Art. 8 covers the dissemination rule for non-confidential results.",
+    "partly": [
+      "3",
+      "4",
+      "5",
+      "7",
+      "8"
+    ],
+    "version": "02003R0437-20130701"
+  }
+}

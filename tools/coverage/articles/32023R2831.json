@@ -1,0 +1,24 @@
+{
+  "32023R2831": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "3",
+      "8"
+    ],
+    "note": "Arts. 1(1), 4, 5(2), 5(3) and 6 are modelled in Competition/AidEnabling, which is not listed as a module of this act",
+    "partly": [
+      "5",
+      "7"
+    ],
+    "version": "32023R2831"
+  }
+}

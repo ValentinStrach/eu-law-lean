@@ -1,0 +1,46 @@
+{
+  "32014L0089": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "13",
+      "14",
+      "16"
+    ],
+    "note": "Framework directive: Arts. 4 to 12 are qualitative duties modelled as Boolean inputs; dates, scope, Annex items, review and reporting periods modelled fully.",
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "15",
+      "17"
+    ],
+    "version": "32014L0089"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "32002L0032": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "11",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "5",
+      "6",
+      "15",
+      "16"
+    ],
+    "note": "Annex I modelled for eight of its substances (arsenic, cadmium, lead, mercury, aflatoxin B1, hydrocyanic acid, dioxins, dioxins and DL-PCBs); Annex II in full.",
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "10b",
+      "11",
+      "13",
+      "14"
+    ],
+    "version": "02002L0032-20191128"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "31992L0006": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8"
+    ],
+    "note": "Version 01992L0006-20021204 (Directive 2002/85 consolidated); compliance with Directives 92/24 and 88/77 and installer approval are Boolean inputs.",
+    "partly": [],
+    "version": "01992L0006-20021204"
+  }
+}

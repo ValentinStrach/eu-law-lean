@@ -1,0 +1,59 @@
+{
+  "32019R1239": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "1",
+      "7",
+      "8",
+      "24",
+      "25",
+      "26"
+    ],
+    "note": "consolidated version 02019R1239-20250815 (Annex replaced by Delegated Regulation 2023/205); qualitative duties of the window and the common services as Boolean inputs; Arts. 9, 10, 18, 20, 21 and Art. 23(3) to (5) not modelled",
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "19",
+      "22",
+      "23"
+    ],
+    "version": "02019R1239-20250815"
+  }
+}

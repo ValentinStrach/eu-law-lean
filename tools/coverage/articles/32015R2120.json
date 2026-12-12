@@ -1,0 +1,38 @@
+{
+  "32015R2120": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "6",
+      "7",
+      "6b",
+      "6c",
+      "6d",
+      "6e",
+      "6f",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5a",
+      "5b",
+      "9"
+    ],
+    "note": "Arts. 6b to 6f in the CELLAR list are Arts. 6b to 6f of Regulation 531/2012 inserted by Art. 7 (roaming, recast by Regulation 2022/612); not modelled.",
+    "partly": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "10"
+    ],
+    "version": "02015R2120-20240515"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "32002R2012": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "15"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "4a",
+      "8",
+      "10"
+    ],
+    "note": "Art. 5 only management mode, delegation agreement and retention; Arts. 1, 6, 7, 9, 11, 12, 15 not modelled",
+    "partly": [
+      "5"
+    ],
+    "version": "02002R2012-20200401"
+  }
+}

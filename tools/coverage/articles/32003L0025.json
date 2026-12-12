@@ -1,0 +1,42 @@
+{
+  "32003L0025": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "10a",
+      "12",
+      "13",
+      "13a",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "8",
+      "9",
+      "10a",
+      "13",
+      "13a",
+      "14",
+      "15"
+    ],
+    "note": "Annex I section B: operators lost in the plain text, read as additions; ln(N + 89,048) is an input. Art. 6 gap: an existing, already certified ship introduced after 5 December 2024 fits no paragraph.",
+    "partly": [
+      "5",
+      "10",
+      "12"
+    ],
+    "version": "02003L0025-20230604"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "32018R1091": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "3",
+      "6",
+      "7",
+      "10"
+    ],
+    "note": "Statistical units and national frames, core and module sampling, module schedule and exemptions, reference periods, reporting deadlines and the collection-year derogation. Annex V design and regional representativeness are inputs. Variable catalogues, delegation, transmission format and funding are outside scope.",
+    "partly": [
+      "2",
+      "5",
+      "12",
+      "19"
+    ],
+    "version": "02018R1091-20211222"
+  }
+}

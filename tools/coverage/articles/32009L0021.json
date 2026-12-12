@@ -1,0 +1,47 @@
+{
+  "32009L0021": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "4b",
+      "4c",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "9",
+      "11",
+      "12"
+    ],
+    "note": "Consolidated version 02009L0021-20250105 includes Directive 2024/3100 (in force 5 January 2025, transposition by 6 July 2027); the five-year inspection interval and the five-yearly reports are modelled with Date.addMonths, the IMO audit cycle is a parameter",
+    "partly": [
+      "4",
+      "4a",
+      "4b",
+      "4c",
+      "5",
+      "6",
+      "6a",
+      "7",
+      "8",
+      "9b"
+    ],
+    "version": "02009L0021-20250105"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "32016L1164": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "11"
+    ],
+    "note": "Scope, minimum protection, review and final provisions not modelled; Art. 2 only definitions (2), (4), (9).",
+    "partly": [
+      "2"
+    ],
+    "version": "02016L1164-20220101"
+  }
+}

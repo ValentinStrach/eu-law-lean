@@ -1,0 +1,33 @@
+{
+  "31998L0058": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "10",
+      "11"
+    ],
+    "note": "Art. 6(1) and Art. 7 deleted by Regulation 2017/625. Qualitative duties in Art. 3 and the Annex are Boolean inputs; inspection frequencies, record retention, scope and deadlines are computed.",
+    "partly": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "version": "01998L0058-20191214"
+  }
+}
