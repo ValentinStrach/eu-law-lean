@@ -1707,3 +1707,11 @@ import EuLawLean.Banking.LiquidityCoverage
 import EuLawLean.Banking.LiquidityCoverageTests
 import EuLawLean.IP.TradeMarkApplications
 import EuLawLean.IP.TradeMarkApplicationsTests
+import EuLawLean.Climate.CarbonRemovals
+import EuLawLean.Climate.CarbonRemovalsTests
+import EuLawLean.Climate.CarbonCertification
+import EuLawLean.Climate.CarbonCertificationTests
+import EuLawLean.Climate.CarbonUnits
+import EuLawLean.Climate.CarbonUnitsTests
+import EuLawLean.Climate.CarbonGovernance
+import EuLawLean.Climate.CarbonGovernanceTests
