@@ -9005,6 +9005,34 @@
     ],
     "note": "consolidated 02016L2284-20240206 including Delegated Directive 2024/299 (Annex I Table C, Annex IV Part 2); United Kingdom row transcribed but excluded from current Member States; Annex II footnote (*1) unanchored in the extracted text, modelled as an input; Art. 5 qualitative conditions as Boolean inputs"
   },
+  "32016R0369": {
+    "version": "02016R0369-20200201",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "8",
+      "9"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7"
+    ],
+    "note": "Arts. 1, 2(2), 3(3), 6 and 7(1) as Boolean inputs; the three-year refugee activation read with Reg 1182/71 Art. 3(2)(c)."
+  },
   "32014R0536": {
     "version": "02014R0536-20221205",
     "articles": [

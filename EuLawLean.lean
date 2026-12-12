@@ -725,6 +725,8 @@ import EuLawLean.Programmes.EDFFinancial
 import EuLawLean.Programmes.EDFFinancialTests
 import EuLawLean.Programmes.EU4Health
 import EuLawLean.Programmes.EU4HealthTests
+import EuLawLean.Programmes.EmergencySupport
+import EuLawLean.Programmes.EmergencySupportTests
 import EuLawLean.Programmes.EIT
 import EuLawLean.Programmes.EITTests
 import EuLawLean.Digital.PoliticalAdvertising
