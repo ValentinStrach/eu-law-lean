@@ -983,6 +983,8 @@ import EuLawLean.Economy.Misc
 import EuLawLean.Economy.MiscTests
 import EuLawLean.Economy.UkraineMFAPlus
 import EuLawLean.Economy.UkraineMFAPlusTests
+import EuLawLean.Economy.SURE
+import EuLawLean.Economy.SURETests
 import EuLawLean.Economy.VATOwnResources
 import EuLawLean.Economy.VATOwnResourcesTests
 import EuLawLean.Energy.ACER
