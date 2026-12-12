@@ -1619,6 +1619,8 @@ import EuLawLean.Transport.InlandCompetition
 import EuLawLean.Transport.InlandCompetitionTests
 import EuLawLean.Transport.HiredVehicles
 import EuLawLean.Transport.HiredVehiclesTests
+import EuLawLean.Transport.TENTPermits
+import EuLawLean.Transport.TENTPermitsTests
 import EuLawLean.Social.RailWorkingTime
 import EuLawLean.Social.RailWorkingTimeTests
 import EuLawLean.Consumer.FootwearLabelling
