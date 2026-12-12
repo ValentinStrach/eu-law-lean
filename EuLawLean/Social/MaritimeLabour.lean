@@ -64,13 +64,16 @@ structure Service where
   ordinarilyCommercial : Bool
   confinedToExcludedWaters : Bool
   kind : ShipKind
-  worksOnBoard : Bool
+  /-- Art. 1, Annex, definitions 1(c) and A2.5.2(9)(c) to (10). Assess service on
+      the ship during the engagement. A seafarer may have disembarked by the time of a
+      claim, with essential needs and costs of onward travel home still outstanding. -/
+  servedOnBoardDuringEngagement : Bool
   deriving Repr
 
 /-- Art. 1, Annex, definitions 1-5: default personal and maritime scope of these flag-State rules. -/
 def Service.covered (s : Service) : Bool :=
   s.memberStateFlag && s.ordinarilyCommercial && !s.confinedToExcludedWaters &&
-    s.kind == .ordinary && s.worksOnBoard
+    s.kind == .ordinary && s.servedOnBoardDuringEngagement
 
 /-- Art. 1, Annex, Standard A2.1(4)(g): required particulars depend on the kind of agreement.
     For a voyage, both the destination and the time until discharge after arrival are needed. -/
