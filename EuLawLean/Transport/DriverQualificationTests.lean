@@ -90,17 +90,29 @@ private def accelerated : InitialAssessment :=
 #guard !testsOnlyDurations 240 59 30 35
 #guard !testsOnlyDurations 240 90 29 60
 
--- Arts. 7-8: one external seven-hour period, or exceptionally two exclusively for
--- dangerous goods. Actual attendance and time online remain subject to the same ceilings.
+-- Arts. 7-8, Annex I section 4: 21 hours of ordinary training and one completed course
+-- under Directive 2008/68/EC. The State credits that single course with 14 hours.
 private def day (i : Nat) : TrainingPeriod :=
   { id := i, first := ⟨2026, 3, i⟩, last := ⟨2026, 3, i⟩, minutes := 420, roadSafetySubject := i == 1 }
 private def block1 := { day 1 with electronicMinutes := 420 }
 private def block2 := { day 2 with electronicMinutes := 300 }
 private def dg (i : Nat) := { day i with kind := .dangerousGoods }
-#guard periodicCourse [block1, block2, day 3, dg 4, dg 5] true true
-#guard !periodicCourse [block1, { block2 with electronicMinutes := 301 }, day 3, dg 4, dg 5] true true
-#guard !periodicCourse [block1, block2, day 3, dg 4, dg 5] true false
-#guard !periodicCourse [block1, block2, day 3, dg 4, { day 5 with kind := .otherUnion }] true true
+private def adrCourse := { dg 4 with last := ⟨2026, 3, 6⟩, minutes := 840 }
+private def credited (course : TrainingPeriod) := [block1, block2, day 3, course]
+#guard periodicCourse (credited adrCourse) true true
+#guard !periodicCourse (credited adrCourse) true false
+#guard !periodicCourse (credited { adrCourse with completed := false }) true true
+#guard !periodicCourse (credited { adrCourse with approvedDeliveryOrCredit := false }) true true
+#guard !periodicCourse (credited { adrCourse with minutes := 841 }) true true
+#guard !periodicCourse (credited { adrCourse with minutes := 420 }) true true
+#guard !periodicCourse (credited { adrCourse with kind := .otherUnion }) true true
+#guard !periodicCourse (credited { adrCourse with electronicMinutes := 1 }) true true
+#guard !periodicCourse (credited adrCourse ++ [{ day 7 with kind := .otherUnion }]) true true
+#guard !periodicCourse (credited adrCourse ++ [dg 7]) true true
+#guard !periodicCourse [block1, block2, day 3, dg 4, dg 5] true true
+#guard !periodicCourse [block1, block2, day 3, dg 4, dg 4] true true
+#guard !periodicCourse [block1, block2, day 3, { day 3 with kind := .dangerousGoods, minutes := 840 }] true true
+#guard periodicCourse [block1, block2, day 3, day 4, dg 5] true false
 #guard periodicCourse [block1, block2, day 3, day 4, { day 5 with kind := .otherUnion }] true false
 #guard !periodicCourse [day 1, day 2, day 3, day 4, day 4] true false
 #guard !periodicCourse [day 2, day 3, day 4, day 5, day 6] true false

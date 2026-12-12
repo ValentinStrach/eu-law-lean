@@ -239,14 +239,17 @@ def InitialAssessment.award (a : InitialAssessment) (stateUsesOrdinaryCourse off
         a.optionalSpecialMinutes)
     return q
 
-/-- Art. 7, Art. 8(1), Annex I section 4: a distinct attended period with credit claimed in
-    minutes. Each session ID represents an actual period (also after a change of employer).
-    Both dates are the actual training days, not the dates of administrative registration. -/
+/-- Art. 7, Art. 8(1), Annex I section 4: an ordinary CPC training period or credit for
+    specific training required under other Union legislation. The last category identifies
+    training under Directive 2008/68/EC. -/
 inductive PeriodKind where | ordinary | otherUnion | dangerousGoods deriving DecidableEq, Repr
 
-/-- Art. 7, Art. 8(1), Annex I section 4: ordinary teaching at an approved centre or
-    specifically accepted completed Union training. The e-learning, content and quality
-    findings include the applicable controls and reliable identification of trainees. -/
+/-- Art. 7, Art. 8(1), Annex I section 4: one ordinary period or one external course.
+    Use the same ID for the same training across employers and certificates. For external
+    training, first/last date the entire course, minutes is the CPC credit actually granted,
+    and electronicMinutes is its credited e-learning component. Completion, national
+    recognition and the qualifying subject are findings, not inferred from hours attended.
+    The input records attended/completed training by default. -/
 structure TrainingPeriod where
   id : Nat
   kind : PeriodKind := .ordinary
@@ -256,30 +259,47 @@ structure TrainingPeriod where
   electronicMinutes : Nat := 0
   roadSafetySubject : Bool := false
   approvedDeliveryOrCredit : Bool := true
+  completed : Bool := true
   deriving Repr
 
-/-- Art. 7 and Annex I section 4: each course period has at least seven hours; a split
-    period spans two consecutive days. Other Union training may be credited as seven-hour
-    periods, including two distinct seven-hour periods of dangerous goods training. -/
+/-- Art. 7 and Annex I section 4: an ordinary period of at least seven hours may be split
+    over two consecutive days. External recognition is assessed here in whole seven-hour
+    periods. The external course may have taken longer than two days under its own rules.
+    Only completed training under Directive 2008/68/EC can be presented for double credit;
+    national permission and the sole-external-training condition are checked by periodicCourse. -/
 def TrainingPeriod.admissible (p : TrainingPeriod) : Bool :=
-  p.approvedDeliveryOrCredit && decide (p.first.Valid ∧ p.last.Valid ∧ p.first ≤ p.last ∧ p.last ≤ p.first.addDays 1 ∧
-    420 ≤ p.minutes ∧ p.electronicMinutes ≤ p.minutes) &&
-    (p.kind == .ordinary || p.minutes == 420)
+  p.approvedDeliveryOrCredit && p.completed &&
+    decide (p.first.Valid ∧ p.last.Valid ∧ p.first ≤ p.last ∧ p.electronicMinutes ≤ p.minutes) &&
+    match p.kind with
+    | .ordinary => decide (420 ≤ p.minutes ∧ p.last ≤ p.first.addDays 1)
+    | .otherUnion => p.minutes == 420
+    | .dangerousGoods => p.minutes == 420 || p.minutes == 840
 
-/-- Art. 7 and Annex I section 4: sufficient admissible coursework, including earlier
-    employment, for one periodic CPC. Submit the periods to be counted, using distinct
-    non-overlapping attendance times. No more than 12 hours of e-learning can count. One
-    seven-hour external period may count; two are allowed only if both are dangerous-goods
-    training and the State accepts this option. Content addresses the required variety,
-    relevant changes, driver needs and the focus areas of Art. 7. -/
+/-- Art. 7, Art. 8(1), Annex I section 4, final paragraph: one completed external course can
+    count as a seven-hour period. If the Member State grants the special credit, a single
+    completed dangerous-goods course may instead count as two periods. It must be the only
+    external course taken into account. Two records cannot be used to count one course twice.
+    Ordinary periods and other completed training that is not credited do not bar this option.
+    Supply only training counted, with distinct identities and non-overlapping attendance;
+    the twelve-hour e-learning ceiling and road-safety content apply across the programme. -/
 def periodicCourse (periods : List TrainingPeriod) (courseContentMeetsArticle7
     stateAllowsDoubleDangerous : Bool) : Bool :=
   let external := periods.filter (fun p => p.kind != .ordinary)
+  let externalCreditMet := match external with
+    | [] => true
+    | [course] => course.minutes == 420 || (stateAllowsDoubleDangerous &&
+        course.kind == .dangerousGoods && course.minutes == 840)
+    | _ => false
   courseContentMeetsArticle7 && decide (periods.map (·.id)).Nodup &&
     periods.all TrainingPeriod.admissible && periods.any (·.roadSafetySubject) &&
     decide (2100 ≤ (periods.map (·.minutes)).sum ∧ (periods.map (·.electronicMinutes)).sum ≤ 720) &&
-    (decide (external.length ≤ 1) ||
-      (stateAllowsDoubleDangerous && external.all (fun p => p.kind == .dangerousGoods) && decide (external.length ≤ 2)))
+    externalCreditMet
+
+/-- Art. 7, Annex I section 4: even the exceptional double-credit decision cannot make
+    duplicate attendance or duplicate claims for one external course count twice. -/
+theorem duplicate_training_refused (periods : List TrainingPeriod) (content doubleCredit : Bool)
+    (duplicate : ¬ (periods.map (·.id)).Nodup) : periodicCourse periods content doubleCredit = false := by
+  simp [periodicCourse, duplicate]
 
 /-- Art. 8(2): first periodic training normally within five years of the initial CPC.
     A national adjustment may fix a non-integer number of years, including alignment with
