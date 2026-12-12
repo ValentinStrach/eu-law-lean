@@ -16064,6 +16064,30 @@
     ],
     "note": "repealed by Directive 2024/2881 with effect from 12 December 2026; Art. 3(3) measures and Art. 7 content are Boolean inputs"
   },
+  "32004R0065": {
+    "version": "32004R0065",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "7"
+    ],
+    "partly": [
+      "3",
+      "5",
+      "6"
+    ],
+    "note": "Arts. 3(b), 5(4), 6(3) and 6(5): 'as soon as possible' and 'immediately' are Boolean inputs. Annex points 5 and 6 are images; letters read as A to Z capitals and the slashed zero accepted as 0."
+  },
   "32014L0068": {
     "version": "02014L0068-20260530",
     "articles": [

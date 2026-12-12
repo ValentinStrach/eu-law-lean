@@ -632,6 +632,8 @@ import EuLawLean.Food.FoodSupplements
 import EuLawLean.Food.FoodSupplementsTests
 import EuLawLean.Food.GMFoodFeed
 import EuLawLean.Food.GMFoodFeedTests
+import EuLawLean.Food.GMOIdentifiers
+import EuLawLean.Food.GMOIdentifiersTests
 import EuLawLean.Food.GMOTraceability
 import EuLawLean.Food.GMOTraceabilityTests
 import EuLawLean.Food.Tests
