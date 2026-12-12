@@ -459,6 +459,40 @@
     "partly": [],
     "note": "Version 01986R4055-19901217 (with Reg 3573/90). Every transitional date is spent."
   },
+  "31991L0671": {
+    "version": "01991L0671-20140320",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "6a",
+      "6b",
+      "7",
+      "7a",
+      "7b",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6a",
+      "6b",
+      "7",
+      "8",
+      "9"
+    ],
+    "partly": [
+      "6",
+      "7a",
+      "7b"
+    ],
+    "note": "Art. 4 deleted. Art. 6 first to third indents are Boolean inputs."
+  },
   "32009R1071": {
     "version": "02009R1071-20220221",
     "articles": [
