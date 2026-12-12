@@ -147,6 +147,31 @@ def necProc : Proceedings :=
 #guard ground noAssets necProc EL == some .necessitatis
 #guard ground noAssets { necProc with thirdStateImpossible := false } EL == none
 
+-- Arts. 7 and 11: a French national living abroad chooses French law in a will. All assets
+-- are in the third State, where proceedings are impossible. The French court has a sufficient
+-- connection (a finding). A law choice alone leaves the exceptional forum available.
+private def frenchLawAbroad : Deceased :=
+  { noAssets with
+    nationalities := [FR]
+    assets := [TR]
+    choice := some { law := FR, madeOn := ⟨2020, 1, 1⟩, nationalitiesAtChoice := [FR] } }
+private def emergency : Proceedings := { necProc with sufficientConnection := [FR, EL] }
+#guard chosenMS frenchLawAbroad == some FR
+#guard ground frenchLawAbroad emergency FR == some .necessitatis
+#guard ground frenchLawAbroad { emergency with agreement := some FR, agreementForm := false }
+  FR == some .necessitatis
+#guard ground frenchLawAbroad { emergency with thirdStateImpossible := false } FR == none
+#guard ground frenchLawAbroad emergency DE == none
+
+-- Express acceptance or a valid court agreement places jurisdiction in France and excludes
+-- necessity elsewhere. An estate asset in France independently supplies an Art. 10 forum.
+#guard ground frenchLawAbroad { emergency with accepted := true } FR == some .chosenLaw
+#guard ground frenchLawAbroad { emergency with accepted := true } EL == none
+#guard ground frenchLawAbroad { emergency with agreement := some FR } FR == some .agreement
+#guard ground frenchLawAbroad { emergency with agreement := some FR } EL == none
+#guard ground { frenchLawAbroad with assets := [TR, FR] } emergency FR == some .subsidiary
+#guard ground { frenchLawAbroad with assets := [TR, FR] } emergency EL == none
+
 -- Ireland and Denmark courts never have jurisdiction under the Regulation
 #guard ground { ee with residence := IE } eeProc IE == none
 

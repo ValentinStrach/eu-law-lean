@@ -30,7 +30,8 @@ and Denmark are not bound by the Regulation (Protocols No 21 and No 22).
   Only in the absence of such a forum may a Member State with assets rely on previous habitual
   residence within five years of seisin (Art. 10(1)(b), recital 30). Art. 10(2) limits
   jurisdiction to local assets when neither ground is available in any Member State.
-* Art. 11: forum necessitatis.
+* Art. 11 and recital 31: the exceptional forum requires the absence of another jurisdictional
+  ground. A choice of applicable law does not by itself give jurisdiction under Art. 7.
 * Art. 20: universal application.
 * Art. 21: habitual residence at death, escape clause for a manifestly closer connection.
 * Art. 22: choice of the law of a nationality held at the time of the choice or at death, any
@@ -415,10 +416,22 @@ theorem nationality_precedes_previous_residence (d : Deceased) (p : Proceedings)
     exact ⟨nationalState, hn, by simp [hb, ha]⟩
   simp [art10_1, hf, h]
 
-/-- Art. 11: no court of a Member State has jurisdiction under Arts. 4, 7 or 10. Courts under
-    Art. 10 can only be in a Member State where assets are located. -/
-def noOtherForum (d : Deceased) : Bool :=
-  !bound d.residence && !(d.assets.any bound) && (chosenMS d).isNone
+/-- Art. 11 and recital 31: absence of a forum under Arts. 4, 7 or 10. A choice of law
+    gives the chosen State jurisdiction under Art. 7 only upon a declinature under Art. 6,
+    a valid Art. 5 agreement, or express acceptance by the parties before the court seised.
+    Any estate asset in a participating State supplies at least the Art. 10(2) fallback when
+    the deceased was habitually resident outside the participating States. -/
+def noOtherForum (d : Deceased) (p : Proceedings) : Bool :=
+  !bound d.residence && !(d.assets.any bound) && (validAgreement d p).isNone &&
+    !((chosenMS d).isSome && (p.declined || p.accepted))
+
+/-- Arts. 7 and 11: without any of the procedural grounds in Art. 7, a testamentary choice
+    does not itself close the exceptional forum. Residence and estate assets still matter. -/
+theorem noOtherForum_without_art7_submission (d : Deceased) (p : Proceedings)
+    (agreement : validAgreement d p = none) (declined : p.declined = false)
+    (accepted : p.accepted = false) :
+    noOtherForum d p = (!bound d.residence && !(d.assets.any bound)) := by
+  simp [noOtherForum, agreement, declined, accepted]
 
 /-- Arts. 4 to 7, 10 and 11: the ground on which the courts of `forum` have jurisdiction, if
     any. A valid choice-of-court agreement is exclusive (Arts. 5(1) and 6(b)). -/
@@ -434,7 +447,7 @@ def ground (d : Deceased) (p : Proceedings) (forum : Country) : Option Ground :=
       else if art10_1 d p forum then some .subsidiary
       else if !bound d.residence && d.assets.contains forum &&
           !(d.assets.any (art10_1 d p)) then some .assetsOnly
-      else if noOtherForum d && p.thirdStateImpossible &&
+      else if noOtherForum d p && p.thirdStateImpossible &&
           p.sufficientConnection.contains forum then some .necessitatis
       else none
 
