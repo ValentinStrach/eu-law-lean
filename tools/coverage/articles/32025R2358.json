@@ -1,0 +1,41 @@
+{
+  "32025R2358": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "7",
+      "11",
+      "18"
+    ],
+    "note": "Non-conformity sanctions, audit documents and entry into force. Partial coverage includes findings, transfer between schemes, retention, listing periods, initial admission, group eligibility and sampling, auditor appointment and prior training. Professional assessments and recognised-scheme status are inputs. Governance, Commission recognition, registry operations and methodology-specific quantification and frequency are outside scope.",
+    "partly": [
+      "2",
+      "6",
+      "8",
+      "9",
+      "10",
+      "12",
+      "13",
+      "14"
+    ],
+    "version": "32025R2358"
+  }
+}

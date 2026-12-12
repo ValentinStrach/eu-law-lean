@@ -130,8 +130,10 @@ coefficients are in tenths of a percent.
   to them are read as disjoint (departing and arriving meaning to or from a third country), and
   the total (b) as their sum plus all in-port emissions; emissions at berth (f) are part of the
   in-port emissions.
-* Annex II, Part C: all in-port emissions are counted at 100 % (the 50 % applies to voyages only)
-  and are passed to the `atBerth` field of `Compliance.Ship`.
+* Annex II, Part C, points 1.3 and 1.5: in-port emissions have a 100% geographic share.
+  For ETS surrender, related port activities receive the same outermost-voyage derogation
+  through 2030, including at the mainland endpoint. Supply each activity once within the
+  reporting year. MRV annual totals still include all in-port emissions.
 * Annex II, Part C, point 1.1, Art. 3, point (q), and Art. 10(k): the ETS amount covers only the
   ships, activities and gases within Directive 2003/87/EC. The MRV scope is wider (CH4 and N2O
   from 2024, general cargo and offshore ships of 400 to 5 000 GT, offshore ships from 2025), and
@@ -641,6 +643,36 @@ def Voyage.transportWork (v : Voyage) : Nat := v.distance * v.cargo
 
 /-! ## Annual monitoring, Art. 10 and Annex II, Part B -/
 
+/-- Art. 10(k), Annex II Part C point 1.5 and Directive 2003/87/EC Art. 12(3-b).
+    Jurisdiction and outermost-region status are assessed for actual ports of call. -/
+inductive EtsPort where
+  | member (state : MemberState) (inOutermostRegion : Bool)
+  | other
+  deriving Repr
+
+/-- Art. 12(3-b) of Directive 2003/87/EC. At least one end is in an outermost region
+    and both belong to the same Member State. Also covers voyages between two such regions. -/
+def EtsPort.outermostVoyageTo : EtsPort → EtsPort → Bool
+  | .member a outerA, .member b outerB => a == b && (outerA || outerB)
+  | _, _ => false
+
+/-- Art. 10(k), Annex II Part C point 1.5. A disjoint amount of emissions released
+    within a port of call in this reporting year. Supply the other endpoints of the
+    incoming and/or outgoing voyages to which the activity actually relates. -/
+structure PortActivity where
+  port : EtsPort
+  tonnes : Nat
+  incomingFrom : Option EtsPort := none
+  outgoingTo : Option EtsPort := none
+  deriving Repr
+
+/-- Art. 12(3-b) of Directive 2003/87/EC. Activity related to a qualifying voyage
+    at either endpoint benefits, including at the mainland port. An intermediate
+    stop related to two qualifying voyages contributes its emissions only once. -/
+def PortActivity.outermostRelatedTonnes (p : PortActivity) : Nat :=
+  if p.incomingFrom.any (·.outermostVoyageTo p.port) || p.outgoingTo.any p.port.outermostVoyageTo
+  then p.tonnes else 0
+
 /-- Art. 10: the annual data of one ship (aggregated from per-voyage data, Annex II, Part B). -/
 structure AnnualData where
   /-- Voyages of the reporting period. -/
@@ -651,6 +683,9 @@ structure AnnualData where
   atBerth : Nat := 0
   /-- Fuel consumed within ports, tonnes. -/
   inPortFuel : Nat := 0
+  /-- Annex II Part C point 1.5: port activities documented for the Art. 12(3-b)
+      exemption. They are part of `inPort`, not additional MRV emissions. -/
+  portActivities : List PortActivity := []
   deriving Repr
 
 /-- Art. 10(c), (d), (e): aggregated emissions of the voyages of kind `l`. -/
@@ -716,13 +751,15 @@ theorem intra_le_total (a : AnnualData) : a.legEmissions .intraEU ≤ a.total :=
 
 /-- Annex II, Part C, points 1.3, 1.5 and 1.6: the annual data of a ship as the input of the ETS
     computation of `EuLaw.Climate.Compliance`; `outermost` is the part of the intra-EU emissions
-    covered by Art. 12(3-b) of Directive 2003/87/EC, `ice` the Art. 12(3-e) derogation. -/
+    covered by Art. 12(3-b) of Directive 2003/87/EC. Assess port activities separately,
+    limiting the amount to actual in-port emissions. `ice` is the Art. 12(3-e) derogation. -/
 def AnnualData.toEts (a : AnnualData) (outermost : Nat) (ice : Bool) : Compliance.Ship :=
   { intraEU := a.legEmissions .intraEU - min outermost (a.legEmissions .intraEU)
     extraEU := a.legEmissions .outbound + a.legEmissions .inbound
     atBerth := a.inPort
     outermost := min outermost (a.legEmissions .intraEU)
-    iceClass := ice }
+    iceClass := ice
+    outermostRelatedInPort := min a.inPort (a.portActivities.map PortActivity.outermostRelatedTonnes).sum }
 
 /-- Art. 10(k) and Annex II, Part C, points 1.3, 1.5 (Art. 12(3-b) only), 1.6 and 1.7: total
     aggregated emissions of the ship to be reported under Directive 2003/87/EC for year `y`, in

@@ -1,0 +1,50 @@
+{
+  "32024R3012": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "5",
+      "10",
+      "15",
+      "17",
+      "19"
+    ],
+    "note": "Separate signed removal and soil balances, quality and independent verification, registry issuance, expiry, recognition, deadlines and scrutiny. The applicable methodology, measurements, professional findings, geographic boundaries and proof of continued monitoring are inputs. Detailed methodology design, registry operation, certificate contents and the full review process remain outside scope.",
+    "partly": [
+      "2",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "12",
+      "13",
+      "14",
+      "16",
+      "18"
+    ],
+    "version": "32024R3012"
+  }
+}

@@ -77,6 +77,19 @@ def fleet : List Compliance.Ship := [shipA, shipB, shipC]
 -- 2031: the ice-class and outermost-region derogations have ended.
 #guard Compliance.shippingObligation fleet 2031 == 31000
 
+-- Art. 12(3-b). Domestic outermost voyages and related port activities are exempt;
+-- unrelated in-port emissions (10 t) still receive the applicable phase-in and ice factors.
+private def outermostCall : Compliance.Ship :=
+  {outermost := 100, atBerth := 30, outermostRelatedInPort := 20}
+#guard Compliance.shippingObligation [outermostCall] 2024 == 4
+#guard Compliance.shippingObligation [outermostCall] 2025 == 7
+#guard Compliance.shippingObligation [outermostCall] 2030 == 10
+#guard Compliance.shippingObligation [outermostCall] 2031 == 130
+#guard ({outermostCall with iceClass := true}).scaled 2026 == 9500000
+-- An over-attribution of port activities must never offset ordinary voyage emissions.
+#guard Compliance.shippingObligation
+  [{outermostCall with intraEU := 11, extraEU := 8, outermostRelatedInPort := 300}] 2026 == 15
+
 /-! ## Free allocation (Art. 10a) -/
 
 -- A cement plant with a preliminary allocation of 500 000 for clinker (a CBAM good).

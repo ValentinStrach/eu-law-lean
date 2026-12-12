@@ -84,6 +84,21 @@ def usPriority : PriorityClaim := { firstFiling := ⟨2026, 1, 15⟩, documents 
 /- Documents filed more than three months after the EU filing: priority lost (Art. 41(6)). -/
 #guard !({ usPriority with documents := some ⟨2026, 11, 1⟩ } : PriorityClaim).valid [] ⟨2026, 7, 15⟩
 
+/- Art. 38(1),(3). A later exhibition cannot support an earlier EU application.
+   The six-month period is also subject to any earlier filing-priority deadline. -/
+#guard !exhibitionPriorityValid [] ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ none
+#guard exhibitionPriorityValid [] ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ none
+#guard exhibitionPriorityValid [] ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ none
+#guard !exhibitionPriorityValid [] ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ none
+#guard !exhibitionPriorityValid [] ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ (some (d 2026 9 9))
+#guard exhibitionPriorityValid [⟨2026, 9, 10⟩] ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ none
+
+/- Art. 39(2). A later claim cannot precede filing. At day precision the filing
+   day includes the possibility of a separate claim later that same day. -/
+#guard seniorityAdmissible [] true true true true ⟨2026, 3, 2⟩ .withApplication
+#guard !seniorityAdmissible [] true true true true ⟨2026, 3, 2⟩ (.afterFiling ⟨2026, 2, 27⟩)
+#guard seniorityAdmissible [] true true true true ⟨2026, 3, 2⟩ (.afterFiling ⟨2026, 3, 2⟩)
+#guard seniorityAdmissible [] true true true true ⟨2026, 3, 2⟩ (.afterFiling ⟨2026, 3, 3⟩)
 #guard seniorityAdmissible [] true true true true ⟨2026, 3, 2⟩ (.afterFiling ⟨2026, 5, 4⟩)
 #guard !seniorityAdmissible [] true true true true ⟨2026, 3, 2⟩ (.afterFiling ⟨2026, 5, 5⟩)
 #guard seniorityAdmissible [] true true true true ⟨2016, 3, 2⟩ .afterRegistration

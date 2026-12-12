@@ -38,14 +38,16 @@ Case law:
 ## Maritime transport, Arts. 3ga and 3gb, 12(3-b) and 12(3-e)
 
 * Art. 3ga(1): 50 % of emissions from voyages between a Member State port and a third-country
-  port (either direction), 100 % of intra-EU voyages and 100 % of emissions at berth in an EU
-  port.
+  port (either direction), 100 % of intra-EU voyages and 100 % of emissions within an EU port of call,
+  including emissions at berth.
 * Art. 3gb: shipping companies surrender 40 % of verified emissions reported for 2024, 70 % for
   2025, 100 % for 2026 and each year thereafter (the brief's figures are confirmed).
 * Art. 12(3-e): until 31 December 2030, 5 % fewer allowances for emissions of ice-class ships
   (IA or IA Super or equivalent).
 * Art. 12(3-b): until 31 December 2030, no surrender for voyages between a port in an outermost
-  region and a port of the same Member State.
+  region and a port of the same Member State, or for related activities in either port.
+  The Commission illustrates this for Lisbon, Funchal and Porto in
+  [Maritime guidance 1, section 2.3.3](https://climate.ec.europa.eu/document/download/31875b4f-39b9-4cde-a4e2-fbb8f65ee703_en?filename=policy_transport_shipping_gd1_maritime_en.pdf#page=20).
 * Art. 12(3-d) and (3-c) (small islands, transnational public service contracts) depend on a
   Commission implementing act on request of a Member State; not modelled.
 
@@ -129,17 +131,35 @@ structure Ship where
   intraEU : Nat := 0
   /-- Voyages between a Member State port and a third-country port, either direction. -/
   extraEU : Nat := 0
-  /-- At berth in a Member State port. -/
+  /-- All emissions within Member State ports of call, including at berth and movements
+      within port. The historical field name is retained for existing callers. -/
   atBerth : Nat := 0
   /-- Voyages between an outermost-region port and a port of the same Member State (Art. 12(3-b)). -/
   outermost : Nat := 0
   /-- Ice class IA or IA Super or equivalent (Art. 12(3-e)). -/
   iceClass : Bool := false
+  /-- Art. 12(3-b): part of the in-port total above attributable to activities related
+      to qualifying same-State outermost voyages. Each activity is counted once. -/
+  outermostRelatedInPort : Nat := 0
   deriving Repr
 
 /-- Art. 3ga(1) and 12(3-b): emissions in scope, in hundredths of a tonne. -/
 def Ship.scope (s : Ship) (y : Nat) : Nat :=
-  100 * s.intraEU + 50 * s.extraEU + 100 * s.atBerth + (if y ≤ 2030 then 0 else 100 * s.outermost)
+  let portAndOutermost := if y ≤ 2030 then s.atBerth - s.outermostRelatedInPort
+    else s.atBerth + s.outermost
+  100 * s.intraEU + 50 * s.extraEU + 100 * portAndOutermost
+
+/-- Art. 12(3-b): the in-port exemption is capped by in-port emissions. Even an
+    overstated attribution cannot reduce unrelated intra-EU or third-country voyage emissions. -/
+theorem Ship.voyage_scope_floor (s : Ship) (y : Nat) :
+    100 * s.intraEU + 50 * s.extraEU ≤ s.scope y := by
+  simp [Ship.scope]
+
+/-- Art. 12(3-b): all the in-port and associated voyage emissions enter the scope for
+    reporting years after the end of 2030, independently of their earlier eligibility. -/
+theorem Ship.scope_after_outermost_derogation (s : Ship) (y : Nat) (after : 2030 < y) :
+    s.scope y = 100 * s.intraEU + 50 * s.extraEU + 100 * (s.atBerth + s.outermost) := by
+  simp [Ship.scope, Nat.not_le_of_lt after]
 
 /-- Art. 12(3-e): ice-class factor in percent. -/
 def Ship.iceFactor (s : Ship) (y : Nat) : Nat := if s.iceClass && y ≤ 2030 then 95 else 100

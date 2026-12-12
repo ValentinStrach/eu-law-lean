@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 9,
-   "implementing": 16,
+   "delegated": 13,
+   "implementing": 23,
    "other (mostly pre-Lisbon)": 20
   },
-  "modelled": 45,
+  "modelled": 56,
   "modelled_by_status": {
-   "formalised": 24,
-   "partial": 21
+   "formalised": 28,
+   "partial": 28
   },
   "chapters": [
    {
@@ -148,7 +148,7 @@
     "chapter": "15",
     "name": "Environment, consumers and health protection",
     "total": 1746,
-    "modelled": 2,
+    "modelled": 12,
     "delegated": 43,
     "implementing": 1630,
     "other (mostly pre-Lisbon)": 73
@@ -166,7 +166,7 @@
     "chapter": "17",
     "name": "Law relating to undertakings",
     "total": 9,
-    "modelled": 2,
+    "modelled": 3,
     "delegated": 4,
     "implementing": 5,
     "other (mostly pre-Lisbon)": 0
@@ -442,6 +442,16 @@
     "title": "Commission Implementing Regulation (EU) 2018/34 of 28 September 2017 laying down implementing technical standards with regard to the standardised presentation format of the fee information document and its common symbol according to Directive 2014/92/EU of the European Parliament and of the Council (Text with EEA relevance. )"
    },
    {
+    "celex": "32018R0625",
+    "act": "Reg 2018/625",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "17",
+    "status": "partial",
+    "modules": "IP/TradeMarkOpposition",
+    "title": "Commission Delegated Regulation (EU) 2018/625 of 5 March 2018 supplementing Regulation (EU) 2017/1001 of the European Parliament and of the Council on the European Union trade mark, and repealing Delegated Regulation (EU) 2017/1430"
+   },
+   {
     "celex": "32018R0626",
     "act": "Reg 2018/626",
     "by": "COM impl",
@@ -462,6 +472,36 @@
     "title": "Commission Implementing Regulation (EU) 2018/775 of 28 May 2018 laying down rules for the application of Article 26(3) of Regulation (EU) No 1169/2011 of the European Parliament and of the Council on the provision of food information to consumers, as regards the rules for indicating the country of origin or place of provenance of the primary ingredient of a food (Text with EEA relevance. )"
    },
    {
+    "celex": "32018R2066",
+    "act": "Reg 2018/2066",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "partial",
+    "modules": "Climate/ETSMonitoring",
+    "title": "Commission Implementing Regulation (EU) 2018/2066 of 19 December 2018 on the monitoring and reporting of greenhouse gas emissions pursuant to Directive 2003/87/EC of the European Parliament and of the Council and amending Commission Regulation (EU) No 601/2012 (Text with EEA relevance.)"
+   },
+   {
+    "celex": "32018R2067",
+    "act": "Reg 2018/2067",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "partial",
+    "modules": "Climate/ETSVerification",
+    "title": "Commission Implementing Regulation (EU) 2018/2067 of 19 December 2018 on the verification of data and on the accreditation of verifiers pursuant to Directive 2003/87/EC of the European Parliament and of the Council (Text with EEA relevance.)"
+   },
+   {
+    "celex": "32019R0331",
+    "act": "Reg 2019/331",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "15",
+    "status": "partial",
+    "modules": "Climate/IncumbentAllocation",
+    "title": "Commission Delegated Regulation (EU) 2019/331 of 19 December 2018 determining transitional Union-wide rules for harmonised free allocation of emission allowances pursuant to Article 10a of Directive 2003/87/EC of the European Parliament and of the Council (Text with EEA relevance.)"
+   },
+   {
     "celex": "32019R0947",
     "act": "Reg 2019/947",
     "by": "COM impl",
@@ -480,6 +520,26 @@
     "status": "partial",
     "modules": "Food/GeneralFoodLaw",
     "title": "Commission Implementing Regulation (EU) 2019/1715 of 30 September 2019 laying down rules for the functioning of the information management system for official controls and its system components (the IMSOC Regulation) (Text with EEA relevance)"
+   },
+   {
+    "celex": "32019R1842",
+    "act": "Reg 2019/1842",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "partial",
+    "modules": "Climate/ActivityLevels, ActivityReports",
+    "title": "Commission Implementing Regulation (EU) 2019/1842 of 31 October 2019 laying down rules for the application of Directive 2003/87/EC of the European Parliament and of the Council as regards further arrangements for the adjustments to free allocation of emission allowances due to activity level changes"
+   },
+   {
+    "celex": "32021R0447",
+    "act": "Reg 2021/447",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "formalised",
+    "modules": "Climate/ETSBenchmarks2021",
+    "title": "Commission Implementing Regulation (EU) 2021/447 of 12 March 2021 determining revised benchmark values for free allocation of emission allowances for the period from 2021 to 2025 pursuant to Article 10a(2) of Directive 2003/87/EC of the European Parliament and of the Council (Text with EEA relevance)"
    },
    {
     "celex": "32022R0030",
@@ -552,6 +612,16 @@
     "title": "Commission Implementing Regulation (EU) 2023/1441 of 10 July 2023 on detailed arrangements for the conduct of proceedings by the Commission pursuant to Regulation (EU) 2022/2560 of the European Parliament and of the Council on foreign subsidies distorting the internal market"
    },
    {
+    "celex": "32023R2441",
+    "act": "Reg 2023/2441",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "formalised",
+    "modules": "Climate/NeutralityPlans",
+    "title": "Commission Implementing Regulation (EU) 2023/2441 of 31 October 2023 laying down rules for the application of Directive 2003/87/EC of the European Parliament and of the Council as regards the content and format of climate-neutrality plans needed for granting free allocation of emission allowances"
+   },
+   {
     "celex": "32023R2831",
     "act": "Reg 2023/2831",
     "by": "COM",
@@ -592,6 +662,16 @@
     "title": "Commission Delegated Regulation (EU) 2024/1772 of 13 March 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the criteria for the classification of ICT-related incidents and cyber threats, setting out materiality thresholds and specifying the details of reports of major incidents"
    },
    {
+    "celex": "32024R2620",
+    "act": "Reg 2024/2620",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "15",
+    "status": "formalised",
+    "modules": "Climate/PermanentCCU",
+    "title": "Commission Delegated Regulation (EU) 2024/2620 of 30 July 2024 supplementing Directive 2003/87/EC of the European Parliament and of the Council as regards the requirements for considering that greenhouse gases have become permanently chemically bound in a product"
+   },
+   {
     "celex": "32024R2690",
     "act": "Reg 2024/2690",
     "by": "COM impl",
@@ -612,6 +692,26 @@
     "title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the content and time limits for the initial notification of, and intermediate and final report on, major ICT-related incidents, and the content of the voluntary notification for significant cyber threats"
    },
    {
+    "celex": "32025R2358",
+    "act": "Reg 2025/2358",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "partial",
+    "modules": "Climate/CarbonCertificationAudits",
+    "title": "Commission Implementing Regulation (EU) 2025/2358 of 20 November 2025 laying down rules on certification schemes, certification bodies, and audits under Regulation (EU) 2024/3012 of the European Parliament and of the Council"
+   },
+   {
+    "celex": "32026R0285",
+    "act": "Reg 2026/285",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "15",
+    "status": "partial",
+    "modules": "Climate/PermanentRemovalMethods",
+    "title": "Commission Delegated Regulation (EU) 2026/285 of 3 February 2026 supplementing Regulation (EU) 2024/3012 of the European Parliament and of the Council by establishing the certification methodologies for permanent carbon removals activities"
+   },
+   {
     "celex": "32026R0877",
     "act": "Reg 2026/877",
     "by": "COM",
@@ -620,6 +720,16 @@
     "status": "formalised",
     "modules": "Competition/BlockExemptions, Competition/TechnologyTransfer",
     "title": "Commission Regulation (EU) 2026/877 of 16 April 2026 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to categories of technology transfer agreements"
+   },
+   {
+    "celex": "32026R1412",
+    "act": "Reg 2026/1412",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "15",
+    "status": "formalised",
+    "modules": "Climate/ETSBenchmarks2026",
+    "title": "Commission Implementing Regulation (EU) 2026/1412 of 26 June 2026 determining revised benchmark values for free allocation of emission allowances for the period from 2026 to 2030 pursuant to Article 10a(2) of Directive 2003/87/EC of the European Parliament and of the Council"
    },
    {
     "celex": "32026R2152",
@@ -1798,13 +1908,13 @@
   }
  },
  "case_law": {
-  "distinct": 1090,
+  "distinct": 1100,
   "by_court": {
-   "Court of Justice": 1067,
-   "General Court": 21,
+   "Court of Justice": 1072,
+   "General Court": 26,
    "Civil Service Tribunal": 2
   },
-  "files": 607,
+  "files": 613,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -3164,6 +3274,9 @@
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
    ],
+   "C-621/11": [
+    "EuLawLean/IP/TradeMarkOpposition.lean"
+   ],
    "C-635/11": [
     "EuLawLean/Company/SocietasEuropaea.lean"
    ],
@@ -3800,6 +3913,9 @@
     "EuLawLean/Budget/FinancialInterests.lean",
     "EuLawLean/Budget/FinancialInterestsTests.lean"
    ],
+   "C-460/15": [
+    "EuLawLean/Climate/PermanentCCU.lean"
+   ],
    "C-488/15": [
     "EuLawLean/Environment/AirQuality.lean",
     "EuLawLean/Environment/AirQualityTests.lean"
@@ -4388,6 +4504,9 @@
     "EuLawLean/CivilJustice/AccountPreservationFormsTests.lean",
     "EuLawLean/CivilJustice/AccountPreservationTests.lean"
    ],
+   "C-561/18": [
+    "EuLawLean/Climate/PermanentCCU.lean"
+   ],
    "C-592/18": [
     "EuLawLean/Chemicals/Detergents.lean"
    ],
@@ -4729,6 +4848,9 @@
    "C-267/20": [
     "EuLawLean/Competition/Damages.lean",
     "EuLawLean/Competition/DamagesTests.lean"
+   ],
+   "C-271/20": [
+    "EuLawLean/Climate/IncumbentAllocation.lean"
    ],
    "C-289/20": [
     "EuLawLean/CivilJustice/MatrimonialProperty.lean"
@@ -5114,6 +5236,10 @@
    "C-330/22": [
     "EuLawLean/Fisheries/WesternWaters.lean",
     "EuLawLean/Fisheries/WesternWatersTests.lean"
+   ],
+   "C-337/22": [
+    "EuLawLean/IP/TradeMarkOpposition.lean",
+    "EuLawLean/IP/TradeMarkOppositionTests.lean"
    ],
    "C-339/22": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
@@ -5589,6 +5715,9 @@
    "T-196/04": [
     "EuLawLean/Competition/StateAidProcedure.lean"
    ],
+   "T-92/09": [
+    "EuLawLean/IP/TradeMarkOpposition.lean"
+   ],
    "T-529/09": [
     "EuLawLean/Institutions/AccessToDocuments.lean"
    ],
@@ -5637,6 +5766,21 @@
    ],
    "T-553/23": [
     "EuLawLean/GDPR/Transfers.lean"
+   ],
+   "T-551/24": [
+    "EuLawLean/IP/TradeMarkOpposition.lean",
+    "EuLawLean/IP/TradeMarkOppositionTests.lean"
+   ],
+   "T-673/24": [
+    "EuLawLean/Climate/PermanentCCU.lean"
+   ],
+   "T-674/24": [
+    "EuLawLean/Climate/PermanentCCU.lean"
+   ],
+   "T-180/25": [
+    "EuLawLean/Climate/IncumbentAllocation.lean",
+    "EuLawLean/Climate/IncumbentAllocationTests.lean",
+    "EuLawLean/Climate/NeutralityPlans.lean"
    ],
    "T-563/25": [
     "EuLawLean/Environment/Species.lean"
@@ -6591,6 +6735,12 @@
     "C-22/02",
     "C-74/02"
    ],
+   "EuLawLean/Climate/PermanentCCU.lean": [
+    "C-460/15",
+    "C-561/18",
+    "T-673/24",
+    "T-674/24"
+   ],
    "EuLawLean/Competition/CommunicationsMarkets.lean": [
     "C-142/18",
     "C-193/18",
@@ -6704,6 +6854,12 @@
     "C-2/14",
     "C-369/13",
     "C-627/13"
+   ],
+   "EuLawLean/IP/TradeMarkOpposition.lean": [
+    "C-337/22",
+    "C-621/11",
+    "T-551/24",
+    "T-92/09"
    ],
    "EuLawLean/Institutions/OfficialJournal.lean": [
     "337/88",
@@ -7239,6 +7395,10 @@
     "C-148/14",
     "C-203/12"
    ],
+   "EuLawLean/Climate/IncumbentAllocation.lean": [
+    "C-271/20",
+    "T-180/25"
+   ],
    "EuLawLean/Company/IASRegulation.lean": [
     "C-528/12",
     "C-556/24"
@@ -7470,6 +7630,10 @@
    "EuLawLean/IP/PlantVarietyTests.lean": [
     "C-176/18",
     "C-305/00"
+   ],
+   "EuLawLean/IP/TradeMarkOppositionTests.lean": [
+    "C-337/22",
+    "T-551/24"
    ],
    "EuLawLean/Institutions/AarhusTests.lean": [
     "C-57/16",
@@ -7846,8 +8010,14 @@
    "EuLawLean/Climate/HeavyDutyCO2.lean": [
     "C-541/20"
    ],
+   "EuLawLean/Climate/IncumbentAllocationTests.lean": [
+    "T-180/25"
+   ],
    "EuLawLean/Climate/LULUCF.lean": [
     "C-565/19"
+   ],
+   "EuLawLean/Climate/NeutralityPlans.lean": [
+    "T-180/25"
    ],
    "EuLawLean/Company/CommercialAgents.lean": [
     "C-381/98"
@@ -10317,6 +10487,10 @@
     "EuLawLean/Fisheries/WesternWaters.lean",
     "EuLawLean/Fisheries/WesternWatersTests.lean"
    ],
+   "C-337/22": [
+    "EuLawLean/IP/TradeMarkOpposition.lean",
+    "EuLawLean/IP/TradeMarkOppositionTests.lean"
+   ],
    "C-339/22": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
     "EuLawLean/CivilJustice/Tests.lean"
@@ -10605,6 +10779,15 @@
    "T-502/16": [
     "EuLawLean/Institutions/CivilServiceTribunal.lean",
     "EuLawLean/Institutions/CivilServiceTribunalTests.lean"
+   ],
+   "T-551/24": [
+    "EuLawLean/IP/TradeMarkOpposition.lean",
+    "EuLawLean/IP/TradeMarkOppositionTests.lean"
+   ],
+   "T-180/25": [
+    "EuLawLean/Climate/IncumbentAllocation.lean",
+    "EuLawLean/Climate/IncumbentAllocationTests.lean",
+    "EuLawLean/Climate/NeutralityPlans.lean"
    ]
   },
   "ecli_distinct": 74,

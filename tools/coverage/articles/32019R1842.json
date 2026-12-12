@@ -1,0 +1,38 @@
+{
+  "32019R1842": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "3a",
+      "3b",
+      "3c",
+      "3d",
+      "4",
+      "5",
+      "6",
+      "6a",
+      "6b",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "3a",
+      "3c",
+      "4",
+      "6",
+      "6a",
+      "6b",
+      "7"
+    ],
+    "note": "2026 to 2030 changes in activity and other parameters with positive initial denominators, annual preliminary net threshold, cessation, energy and climate recovery, and forwarding. Partial definitions, activity and climate reports, district heating and Art. 5. Annex I quantities, attribution methodology and plan approval, external allocation corrections and detailed administrative findings are supplied. No reconstruction of superseded rules.",
+    "partly": [
+      "2",
+      "3",
+      "3b",
+      "3d",
+      "5"
+    ],
+    "version": "02019R1842-20260101"
+  }
+}
