@@ -1,0 +1,53 @@
+{
+  "32019R0517": {
+    "version": "32019R0517",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "12",
+      "16",
+      "19",
+      "20",
+      "21",
+      "22"
+    ],
+    "partly": [
+      "1",
+      "2",
+      "10",
+      "17",
+      "18"
+    ],
+    "note": "English text unchanged. Consolidation 02019R0517-20190329 is Finnish only. Scope and selected definitions, specific Registry duties, committee routes and delegation time limits. Arts. 13 to 15 omitted."
+  }
+}
