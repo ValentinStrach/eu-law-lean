@@ -53,6 +53,32 @@ def ebookSeller (previous : Nat) (opted : Bool := false) : Supplier :=
 #guard placeOfDistanceSale { establishedIn := .FR, currentYearBefore := 9500 } .FR .DE 400 = .FR
 #guard placeOfDistanceSale { establishedIn := .FR, currentYearBefore := 9500 } .FR .DE 600 = .DE
 
+-- Arts. 32, 33(a), 35, 314(a) and 319: a French dealer bought a used camera from a
+-- private owner. The dealer sends it to a German consumer for EUR 400. EUR 12 000 of
+-- qualifying ordinary sales in the preceding year already exceeded the EUR 10 000 limit.
+private def cameraDealer : Supplier := { establishedIn := .FR, previousYear := 12000 }
+#guard placeOfDistanceSale cameraDealer .FR .DE 400 .dealerMargin == .FR
+#guard placeOfDistanceSale cameraDealer .FR .DE 400 .normal == .DE
+-- The Art. 59c destination option matters to an ordinary sale below the threshold; it
+-- cannot move the same camera sale under the dealer margin scheme across the border.
+private def optingDealer : Supplier := { establishedIn := .FR, opted := true }
+#guard placeOfDistanceSale optingDealer .FR .DE 400 .normal == .DE
+#guard placeOfDistanceSale optingDealer .FR .DE 400 .dealerMargin == .FR
+-- A dispatch by the dealer from Belgian stock is taxed in Belgium under Art. 35.
+#guard placeOfDistanceSale cameraDealer .BE .DE 400 .dealerMargin == .BE
+-- The qualifying public-auction regime applies to an antique from a private principal;
+-- holding an auction by itself supplies no departure-State exception under ordinary VAT.
+#guard placeOfDistanceSale cameraDealer .FR .DE 15000 .publicAuctionMargin == .FR
+#guard placeOfDistanceSale cameraDealer .FR .DE 15000 .normal == .DE
+-- A Danish dealer actually applies the transitional arrangements to a qualifying used
+-- vehicle. The check concerns the resale's place; it does not calculate the taxable amount.
+#guard placeOfDistanceSale { establishedIn := .DK } .DK .SE 20000 .transitionalUsedTransport == .DK
+-- Exactly EUR 10 000 still qualifies under ordinary VAT; one more euro crosses the threshold.
+private def justBelow : Supplier := { establishedIn := .FR, currentYearBefore := 9600 }
+#guard placeOfDistanceSale justBelow .FR .DE 400 .normal == .FR
+#guard placeOfDistanceSale justBelow .FR .DE 401 .normal == .DE
+#guard placeOfDistanceSale justBelow .FR .DE 401 .dealerMargin == .FR
+
 /-! ## 2. B2B consulting from Spain to Italy -/
 
 /-- A Spanish consultancy (its threshold data are irrelevant for B2B services). -/

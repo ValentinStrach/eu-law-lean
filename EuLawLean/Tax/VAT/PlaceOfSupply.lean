@@ -19,7 +19,11 @@ Place of supply:
   supplier from another Member State to a non-taxable customer (or a taxable person or
   non-taxable legal person whose intra-Community acquisitions are not subject to VAT under
   Art. 3(1)), other than new means of transport and installed or assembled goods.
-* Art. 33(a): their place of supply is where the dispatch or transport ends.
+* Art. 33(a): their place of supply is generally where the dispatch or transport ends. Art. 35
+  excludes goods actually taxed under the relevant second-hand, art, collectors' items,
+  antiques or second-hand means of transport arrangements. For an intra-Community dispatch,
+  Art. 32 then places the supply where dispatch begins. See the consolidated
+  [Arts. 32 to 35](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 * Art. 59c(1): Art. 33(a) and Art. 58 do not apply where (a) the supplier is established in only
   one Member State, (b) the services go to non-taxable persons in other Member States or the
   goods are dispatched to other Member States, and (c) the total value, exclusive of VAT, of those
@@ -71,6 +75,11 @@ Assumptions:
   2020, section 2.2.2). "Does not exceed" means at most EUR 10 000.
 * The running totals of Art. 59c(1)(b) supplies (cross-border telecommunications, broadcasting and
   electronic services to consumers plus intra-Community distance sales, combined) are inputs.
+* Art. 35 is evaluated for the individual sale before the Art. 59c threshold and option.
+  The treatment is a finding about the regime actually applied, not an inference from the
+  description of the item. Eligibility, national adoption of optional schemes, the amount
+  of the dealer's margin, and an Art. 33(b) or (c) dispatch from a third country are outside
+  this intra-Community place-of-supply calculation.
 * The Art. 59c(3) option is a flag, which the caller sets for an OSS-registered supplier from
   1 January 2027.
 -/
@@ -145,12 +154,41 @@ def reverseCharge (s : Supplier) (c : Customer) : Bool :=
 
 /-! ## Intra-Community distance sales of goods -/
 
-/-- Arts. 32, 33(a) and 59c: the place of an intra-Community distance sale of goods of `amount`
-    euros dispatched from `fromMS` (assumed to be the Member State of establishment for the
-    threshold) to a non-taxable customer in `toMS`. -/
-def placeOfDistanceSale (s : Supplier) (fromMS toMS : MemberState) (amount : Nat) : MemberState :=
-  if fromMS ≠ toMS ∧ fromMS = s.establishedIn ∧ s.underThreshold amount = true then fromMS
-  else toMS
+/-- Art. 35: VAT treatment actually applied to this supply. The three special cases concern
+    the goods in Art. 311(1)(1) to (4) or the second-hand means of transport in Art. 327(3).
+    The ordinary treatment also covers eligible goods sold under normal VAT arrangements. -/
+inductive DistanceSaleTreatment where
+  /-- Arts. 33(a), 59c and 319: includes a dealer's choice of normal VAT for this sale. -/
+  | normal
+  /-- Arts. 313 to 325: the dealer applies the margin scheme to eligible goods.
+      This includes a qualifying Art. 316 option actually exercised where applicable. -/
+  | dealerMargin
+  /-- Arts. 326 to 332: the applicable transitional special tax arrangements for second-hand
+      means of transport; Art. 327(2),(3) excludes new means of transport. -/
+  | transitionalUsedTransport
+  /-- Arts. 333 and 334: the Member State applies the optional public auction arrangements
+      and the organiser makes the qualifying supply in its own name for an eligible principal. -/
+  | publicAuctionMargin
+  deriving DecidableEq, Repr
+
+/-- Arts. 32, 33(a), 35 and 59c: place of a sale dispatched from one Member State to a
+    qualifying customer in another. `amount` is the net supply value in whole euros for the
+    ordinary threshold test. Where the sale is subject to Art. 35, Art. 33 does not govern
+    it even above the threshold or after opting for destination taxation under Art. 59c(3). -/
+def placeOfDistanceSale (s : Supplier) (fromMS toMS : MemberState) (amount : Nat)
+    (treatment : DistanceSaleTreatment := .normal) : MemberState :=
+  match treatment with
+  | .normal =>
+    if fromMS ≠ toMS ∧ fromMS = s.establishedIn ∧ s.underThreshold amount = true then fromMS
+    else toMS
+  | .dealerMargin | .transitionalUsedTransport | .publicAuctionMargin => fromMS
+
+/-- Arts. 32 and 35: a supply actually taxed under an Art. 35 arrangement stays at the place
+    of dispatch for every amount, turnover history, establishment and Art. 59c option. -/
+theorem special_distance_sale_at_dispatch (s : Supplier) (fromMS toMS : MemberState) (amount : Nat)
+    (treatment : DistanceSaleTreatment) (special : treatment ≠ .normal) :
+    placeOfDistanceSale s fromMS toMS amount treatment = fromMS := by
+  cases treatment <;> simp_all [placeOfDistanceSale]
 
 /-! ## Special schemes -/
 
@@ -329,12 +367,22 @@ theorem underThreshold_antitone (s : Supplier) (a b : Nat) (h : s.underThreshold
   · exact Or.inl (Or.inr h)
   · exact Or.inr (by omega)
 
-/-- Arts. 33(a) and 59c: the same threshold governs distance sales of goods. -/
+/-- Arts. 33(a), 35 and 59c: a distance sale under normal VAT is taxed at destination once
+    this supply takes qualifying turnover over the threshold. -/
 theorem distanceSale_over_threshold (s : Supplier) (fromMS toMS : MemberState) (a : Nat)
     (h : 10000 < s.currentYearBefore + a) : placeOfDistanceSale s fromMS toMS a = toMS := by
   have hc : ¬ (s.currentYearBefore + a ≤ 10000) := by omega
   have hu : s.underThreshold a = false := by simp [Supplier.underThreshold, threshold59c, hc]
   simp [placeOfDistanceSale, hu]
+
+/-- Arts. 32, 33(a), 35 and 319: for a cross-border sale above the threshold, applying
+    normal VAT instead of the dealer margin scheme changes the taxing Member State. -/
+theorem normal_and_margin_places_differ (s : Supplier) (fromMS toMS : MemberState) (amount : Nat)
+    (crossBorder : fromMS ≠ toMS) (over : 10000 < s.currentYearBefore + amount) :
+    placeOfDistanceSale s fromMS toMS amount .normal ≠
+      placeOfDistanceSale s fromMS toMS amount .dealerMargin := by
+  rw [distanceSale_over_threshold s fromMS toMS amount over]
+  exact Ne.symm crossBorder
 
 /-- Art. 369l: a consignment above EUR 150 is outside IOSS. -/
 theorem ioss_over_150 (v : Nat) (e : Bool) (h : 15000 < v) : iossEligible v e = false := by
