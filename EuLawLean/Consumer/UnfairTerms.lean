@@ -108,6 +108,28 @@ structure Parties where
 def Parties.consumerContract (p : Parties) : Bool :=
   p.naturalPerson && p.outsideTrade && p.traderActsForTrade
 
+/-- Art. 2(b), C-570/21 YYY, paras. 44 to 58: the purpose of this person's contract.
+    For mixed use, the national court assesses whether the professional purpose predominates
+    in the contract as a whole. It weighs both the allocation of funds and qualitative facts,
+    such as why the lender required professional debt to be repaid. -/
+inductive ContractPurpose where
+  | privateUse
+  | professionalUse
+  | mixedUse (professionalPurposePredominates : Bool)
+  deriving DecidableEq, Repr
+
+/-- Art. 2(b)-(c), C-570/21 YYY: parties for the assessment of one natural person's
+    contract. A co-debtor acting privately and in a position analogous to the borrower
+    vis-à-vis the lender benefits from protection (para. 52). Assess each person's role.
+    A professional element need not be negligible under this Directive.
+    <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0570> -/
+def Parties.forNaturalPerson (purpose : ContractPurpose) (supplierActsForTrade : Bool) : Parties :=
+  let outsideTrade := match purpose with
+    | .privateUse => true
+    | .professionalUse => false
+    | .mixedUse predominant => !predominant
+  ⟨true, outsideTrade, supplierActsForTrade⟩
+
 /-- A typical consumer contract. -/
 def Parties.b2c : Parties := ⟨true, true, true⟩
 
@@ -278,6 +300,12 @@ def Term.failsGeneralTest (t : Term) : Bool := t.imbalance && !t.traderCouldExpe
 
 /-- The term matches an item of the national black list. -/
 def blackListed (n : NationalLaw) (t : Term) : Bool := t.grey.any (n.blackList.contains ·)
+
+/-- Art. 2(b), C-570/21 YYY: when the business purpose is limited and does not predominate,
+    the same terms can be assessed as in a wholly private contract with that supplier. -/
+theorem mixed_nonpredominant_assessable (n : NationalLaw) (t : Term) (supplier : Bool) :
+    assessable n (.forNaturalPerson (.mixedUse false) supplier) t =
+      assessable n (.forNaturalPerson .privateUse supplier) t := rfl
 
 /-- The term is unfair. -/
 def unfair (n : NationalLaw) (p : Parties) (t : Term) : Bool :=

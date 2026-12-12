@@ -218,6 +218,21 @@ private def agreementDate : Date := ⟨2025, 6, 12⟩
   { continuingLoan with consumerWaives := true } true
 #guard !termBindsAfterChoice connectedChoice agreementDate .b2c {} continuingLoan false
 
+-- Art. 2(b) and C-570/21 YYY: a bank lends to two people for a home renovation and
+-- to refinance one borrower's business debt. Suppose the court examines both the use
+-- of funds and the lender's condition that the debt be repaid, and finds the commercial
+-- purpose limited and nonpredominant. The second borrower acts exclusively privately.
+private def mixedBorrower := Parties.forNaturalPerson (.mixedUse false) true
+private def privateJointBorrower := Parties.forNaturalPerson .privateUse true
+#guard unfair .minimum mixedBorrower chfRepaymentOpaque
+#guard unfair .minimum privateJointBorrower chfRepaymentOpaque
+#guard !termBindsAfterChoice connectedChoice agreementDate mixedBorrower badTerm continuingLoan true
+-- A finding that business predominates changes the position of that borrower.
+#guard !unfair .minimum (.forNaturalPerson (.mixedUse true) true) chfRepaymentOpaque
+#guard !unfair .minimum (.forNaturalPerson .professionalUse true) chfRepaymentOpaque
+-- The Directive also requires a professional counterparty.
+#guard !unfair .minimum (.forNaturalPerson (.mixedUse false) false) chfRepaymentOpaque
+
 /-! ## Contra proferentem (Art. 5) -/
 
 /- An ambiguous cancellation fee in a telecom contract: "the remaining fees" can mean EUR 0 (only
