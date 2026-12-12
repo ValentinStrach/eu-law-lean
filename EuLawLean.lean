@@ -129,6 +129,8 @@ import EuLawLean.Fisheries.EFCA
 import EuLawLean.Fisheries.EFCATests
 import EuLawLean.Fisheries.ExternalFleet
 import EuLawLean.Fisheries.ExternalFleetTests
+import EuLawLean.Trade.FaroesFisheries
+import EuLawLean.Trade.FaroesFisheriesTests
 import EuLawLean.Fisheries.EMFAF
 import EuLawLean.Fisheries.EMFAFTests
 import EuLawLean.Fisheries.EMFF
