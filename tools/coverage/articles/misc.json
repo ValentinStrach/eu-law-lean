@@ -22373,6 +22373,47 @@
     ],
     "note": "Art. 2(1) toxicological unacceptability and Art. 2(2) ALARA, Art. 3 consultation and Art. 6 annual report only as inputs or constants; no maximum level modelled."
   },
+  "31994L0080": {
+    "version": "01994L0080-20130701",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "partly": [
+      "1",
+      "10",
+      "11"
+    ],
+    "note": "Annex as adapted by Decision 2012/412/EU and Directive 2013/19/EU; the United Kingdom entry is kept for reference dates before 1 February 2020"
+  },
   "32004R0851": {
     "version": "02004R0851-20221226",
     "articles": [

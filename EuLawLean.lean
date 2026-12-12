@@ -564,6 +564,8 @@ import EuLawLean.CivilJustice.OrderForPaymentTests
 import EuLawLean.CivilJustice.Theorems
 import EuLawLean.CivilJustice.Tests
 import EuLawLean.Citizenship.FamilyMembers
+import EuLawLean.Citizenship.MunicipalElections
+import EuLawLean.Citizenship.MunicipalElectionsTests
 import EuLawLean.Citizenship.Continuity
 import EuLawLean.Citizenship.Residence
 import EuLawLean.Citizenship.ResidencePermitFormat
