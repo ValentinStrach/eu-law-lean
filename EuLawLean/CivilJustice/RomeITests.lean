@@ -257,6 +257,82 @@ def driver : EmploymentFacts := { habitualWork := some LU, engagingPlace := BE }
       contractType := .employment driver } ==
   .governed { law := BE, basis := .choice, floor := some LU }
 
+/-! ## Art. 3(2): later agreement on the governing law -/
+
+-- The supplier and purchaser had made no choice when they signed in 2024. The court
+-- assesses their signed March 2026 amendment in April. Italian law originally applied
+-- objectively. English law now governs performance between them.
+private def amendment : LaterChoice := {
+  law := UK, agreedOn := some ⟨2026, 3, 10⟩, assessedOn := ⟨2026, 4, 1⟩
+  validAgreement := true, otherElements := [DE, CH]
+}
+#guard applicableLaw machinerySale (some amendment) == .governed { law := UK, basis := .choice }
+-- A unilateral offer, an ineffective consent, or an assessment before the agreement does
+-- not change the original designation. This route also rejects an agreement predating formation.
+#guard applicableLaw machinerySale (some { amendment with agreedOn := none }) == applicableLaw machinerySale
+#guard applicableLaw machinerySale (some { amendment with validAgreement := false }) == applicableLaw machinerySale
+#guard applicableLaw machinerySale (some { amendment with assessedOn := ⟨2026, 3, 9⟩ }) == applicableLaw machinerySale
+#guard applicableLaw machinerySale (some { amendment with agreedOn := some ⟨2024, 5, 9⟩ }) == applicableLaw machinerySale
+#guard applicableLaw { machinerySale with forum := DK } (some amendment) == .forumNotBound
+#guard applicableLaw teacher (some amendment) == .notInTime
+#guard lawOf (applicableLaw { machinerySale with concluded := ⟨2009, 12, 17⟩ } (some amendment)) == some UK
+
+-- The initial Swiss choice had German and Swiss connections. When the parties agree on
+-- US law, all the other elements are in France: both mandatory overlays now apply.
+private def firstChoice : Contract := { machinerySale with choice := some CH, otherElements := [DE, CH] }
+private def frenchConnections : LaterChoice := { amendment with law := US, otherElements := [FR, FR] }
+#guard applicableLaw firstChoice == .governed { law := CH, basis := .choice }
+#guard applicableLaw firstChoice (some frenchConnections) ==
+  .governed { law := US, basis := .choice, domesticMandatory := some FR, unionMandatory := true }
+-- An express choice of the same law as the initial objective designation is still a choice.
+#guard applicableLaw machinerySale (some { amendment with law := IT }) == .governed { law := IT, basis := .choice }
+-- The carrier had validly agreed on Irish law. Swiss law is not a permissible later
+-- choice for this flight. This does not revoke the existing Irish designation or its overlays.
+private def flightContract : Contract := {
+  forum := DE, concluded := ⟨2024, 1, 1⟩, choice := some IE
+  otherElements := [DE, DE], contractType := .passengerCarriage flight
+}
+#guard applicableLaw flightContract (some { amendment with law := CH }) ==
+  .governed { law := IE, basis := .choice, domesticMandatory := some DE }
+-- Even if the court finds a manifestly closer Swiss connection under Art. 5(3), Swiss law
+-- is still outside the Art. 5(2) choice list. Matching the proposed country to an objective
+-- fallback would wrongly erase the existing Irish agreement.
+#guard applicableLaw { flightContract with contractType := .passengerCarriage { flight with manifestlyCloser := some CH } }
+  (some { amendment with law := CH }) == applicableLaw flightContract
+-- The Austrian consumer's mandatory protection and the Luxembourg employee's protection
+-- are kept when a valid later agreement changes the law governing the rest of the contract.
+#guard applicableLaw webShop (some amendment) == .governed { law := UK, basis := .choice, floor := some AT }
+#guard applicableLaw
+    { forum := LU, concluded := ⟨2021, 4, 1⟩, choice := some BE,
+      contractType := .employment driver } (some amendment) == .governed { law := UK, basis := .choice, floor := some LU }
+
+-- C-279/24: the bank did not pursue or direct the relevant activity to the customer's
+-- residence when the contract was made. New connections cannot by themselves create an
+-- Art. 6 floor for that same contract. The domestic and EU overlays are assessed anew.
+#guard applicableLaw { webShop with consumer := some { consumer := AT } } (some frenchConnections) ==
+  .governed { law := US, basis := .choice, domesticMandatory := some FR, unionMandatory := true }
+
+-- The parties and their agents signed in France. Only the original Italian governing law
+-- accepted this form. The valid English choice still governs performance between them.
+#guard formallyValidAfterChoice machinerySale amendment [FR, FR] [IT, DE] (· == IT) == some true
+#guard formallyValidAfterChoice machinerySale amendment [FR, FR] [IT, DE] (· == ES) == some false
+-- If the proposed agreement itself was invalid, the proposed law supplies no alternative.
+#guard formallyValidAfterChoice machinerySale { amendment with validAgreement := false }
+  [FR, FR] [IT, DE] (· == UK) == some false
+-- For the protected consumer, neither agreement substitutes English form requirements
+-- for those of the consumer's residence under Art. 11(4).
+#guard formallyValidAfterChoice webShop amendment [FR, FR] [AT, IE] (· == UK) == some false
+#guard formallyValidAfterChoice webShop amendment [FR, FR] [AT, IE] (· == AT) == some true
+
+-- Before the amendment a third-party beneficiary had acquired a right to 100. Assume
+-- unchanged facts and the entitlement found by the court under each designation.
+private def beneficiaryAmount (later : Option Nat) (r : Result) : Option Nat :=
+  if r.law == IT then some 100 else later
+private def reduction (before after : Nat) : Bool := decide (after < before)
+#guard thirdPartyEntitlementAfterChoice machinerySale amendment (beneficiaryAmount none) reduction == some 100
+#guard thirdPartyEntitlementAfterChoice machinerySale amendment (beneficiaryAmount (some 60)) reduction == some 100
+#guard thirdPartyEntitlementAfterChoice machinerySale amendment (beneficiaryAmount (some 125)) reduction == some 125
+
 /-! ## Arts. 10, 11 and 13 -/
 
 -- Art. 10(2): silence is acceptance under the putative law but not under the residence law.
