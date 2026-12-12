@@ -148,6 +148,8 @@ import EuLawLean.Food.Additives
 import EuLawLean.Food.AdditivesTests
 import EuLawLean.Food.AnimalByProducts
 import EuLawLean.Food.AnimalByProductsTests
+import EuLawLean.Food.AromatisedWine
+import EuLawLean.Food.AromatisedWineTests
 import EuLawLean.Food.Chocolate
 import EuLawLean.Food.ChocolateTests
 import EuLawLean.Food.CommonAuthorisation
