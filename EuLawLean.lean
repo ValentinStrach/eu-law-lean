@@ -192,6 +192,8 @@ import EuLawLean.Agriculture.CerealSeed
 import EuLawLean.Agriculture.CerealSeedTests
 import EuLawLean.Agriculture.VarietiesCatalogue
 import EuLawLean.Agriculture.VarietiesCatalogueTests
+import EuLawLean.Agriculture.VegetablePropagating
+import EuLawLean.Agriculture.VegetablePropagatingTests
 import EuLawLean.Agriculture.VegetableSeed
 import EuLawLean.Agriculture.VegetableSeedTests
 import EuLawLean.Agriculture.Organic
