@@ -110,6 +110,10 @@ the three-week notice uses `Reg1182_71.periodEnd`.
   calendar months (with end-of-month clipping) must not be after the date of effect.
 * Art. 12(2) and 12(4): "reviewed every three years" means a review at the latest three calendar
   years after the grant or the previous review.
+* Art. 12: the lawfulness test assesses an arrangement in operation on the given day. It checks
+  final publication separately from notice given before the arrangement takes effect. In Art. 12(2)
+  "such arrangements" refers to those established on or after 16 July 2019. For cultural resources,
+  a review during a specified year is overdue from the anniversary ending that year.
 * Art. 14(5): the exemption runs up to and including the day two years after the day of entry into
   force of the implementing act (Reg 1182/71 Art. 3(2)(c)), without the Art. 3(4) extension.
 * Holders of the kinds broadcaster, educational establishment and research organisation are
@@ -837,7 +841,8 @@ structure Arrangement where
   kind : ArrangementKind
   /-- Art. 12(2): date established. -/
   established : Date
-  /-- Art. 12(2), 12(4): date published online, if it was. -/
+  /-- Art. 12(2), (4): public online notice before effect. For Art. 12(3), this is the
+      date the digitisation arrangement itself was made public online. -/
   publishedOnline : Option Date
   /-- Art. 12(2), 12(4): date it takes effect. -/
   takesEffect : Date
@@ -845,10 +850,20 @@ structure Arrangement where
   lastReview : Date
   /-- Art. 12(3): duration of exclusivity in years. -/
   durationYears : Nat := 0
-  /-- Art. 12(3): reviews held in each year required. -/
+  /-- Art. 12(3): finding that all reviews already due were held in time, when no dated
+      review history is supplied. -/
   digitisationReviewsHeld : Bool := true
   /-- Art. 12(3): free copy of the digitised resources for the body, re-usable at the end. -/
   freeCopy : Bool := true
+  /-- Art. 12(2), (4): when the final terms were made publicly available online. -/
+  finalTermsOnlineOn : Option Date := none
+  /-- Art. 12(3): when the cultural digitisation arrangement was made public offline. -/
+  madePublicOfflineOn : Option Date := none
+  /-- Art. 12(2) to (4): the final terms or the cultural arrangement are transparent. -/
+  transparent : Bool := true
+  /-- Art. 12(3): actual dates of reviews, when known. A supplied history takes precedence
+      over the aggregate finding in `digitisationReviewsHeld`. -/
+  digitisationReviewDates : Option (List Date) := none
   deriving DecidableEq, Repr
 
 /-- Art. 12(2), 12(4): published online at least two months before taking effect. -/
@@ -871,17 +886,39 @@ def isDigitisationReviewYear (durationYears n : Nat) : Bool :=
 def digitisationReviewWindow (start : Date) (k : Nat) : Date × Date :=
   (start.addMonths (12 * (10 + 7 * k)), start.addMonths (12 * (11 + 7 * k)))
 
-/-- Art. 12(1) to (4): the arrangement is lawful on date `asOf`. -/
+/-- Art. 12(3): a missing review is a breach once its entire review year has elapsed.
+    With a dated history, each elapsed window must contain its own review. Windows run
+    from the stated anniversary inclusive to the next anniversary exclusive. -/
+def digitisationReviewsCurrent (a : Arrangement) (asOf : Date) : Bool :=
+  if a.durationYears ≤ 10 then true
+  else
+    let reviewCount := 1 + (a.durationYears - 11) / 7
+    (List.range reviewCount).all fun k =>
+      let (startDay, endDay) := digitisationReviewWindow a.takesEffect k
+      decide (asOf < endDay) || match a.digitisationReviewDates with
+        | none => a.digitisationReviewsHeld
+        | some dates => dates.any fun d => decide (startDay ≤ d ∧ d < endDay)
+
+/-- Art. 12(1) to (4): compliance of an arrangement in operation on `asOf`. The transitional
+    end dates for otherwise non-qualifying arrangements are treated separately under Art. 12(5). -/
 def arrangementLawful (a : Arrangement) (asOf : Date) : Bool :=
+  let publicBy := fun (published : Option Date) => published.any (fun d => decide (d ≤ asOf))
+  let onlineTerms := a.transparent && publicBy a.finalTermsOnlineOn
   match a.kind with
   | .plainExclusive => false
   | .publicInterestService =>
-      (decide (a.established < entryIntoForce) || publishedInTime a) &&
+      (decide (a.established < entryIntoForce) || (publishedInTime a && onlineTerms)) &&
         decide (asOf ≤ reviewDue a)
   | .digitisation =>
-      a.publishedOnline.isSome && a.freeCopy && (decide (a.durationYears ≤ 10) ||
-        a.digitisationReviewsHeld)
-  | .restrictive => publishedInTime a && decide (asOf ≤ reviewDue a)
+      (publicBy a.publishedOnline || publicBy a.madePublicOfflineOn) && a.transparent &&
+        a.freeCopy && digitisationReviewsCurrent a asOf
+  | .restrictive => publishedInTime a && onlineTerms && decide (asOf ≤ reviewDue a)
+
+/-- Art. 12(4): advance online notice alone cannot meet the duty to publish the final terms. -/
+theorem restrictive_requires_final_publication (a : Arrangement) (asOf : Date)
+    (h : a.kind = .restrictive) (missing : a.finalTermsOnlineOn = none) :
+    arrangementLawful a asOf = false := by
+  simp [arrangementLawful, h, missing]
 
 /-- Art. 12(1): a plain exclusive right is never lawful. -/
 theorem plainExclusive_unlawful (a : Arrangement) (asOf : Date) (h : a.kind = .plainExclusive) :
