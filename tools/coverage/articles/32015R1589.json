@@ -40,13 +40,14 @@
     ],
     "covered": [
       "3",
-      "4",
       "16",
       "17"
     ],
+    "note": "Art. 4(5), (6): ordinary and revised preliminary periods, Lorenz notice and implementation. The complete-notification date is an input; completeness after unanswered correspondence and the substantive assessment and required content of the decisions in Art. 4(2) to (4) are not derived.",
     "partly": [
       "1",
       "2",
+      "4",
       "9"
     ],
     "version": "32015R1589"
