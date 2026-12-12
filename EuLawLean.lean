@@ -1649,3 +1649,5 @@ import EuLawLean.Transport.ElectronicFreightInformation
 import EuLawLean.Transport.ElectronicFreightInformationTests
 import EuLawLean.Competition.AgriculturalDeMinimis
 import EuLawLean.Competition.AgriculturalDeMinimisTests
+import EuLawLean.Competition.TerminalEquipment
+import EuLawLean.Competition.TerminalEquipmentTests
