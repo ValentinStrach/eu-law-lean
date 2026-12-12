@@ -1637,3 +1637,5 @@ import EuLawLean.Food.PrimaryIngredientOrigin
 import EuLawLean.Food.PrimaryIngredientOriginTests
 import EuLawLean.Food.LotIdentification
 import EuLawLean.Food.LotIdentificationTests
+import EuLawLean.Finance.CrowdfundingTransition
+import EuLawLean.Finance.CrowdfundingTransitionTests
