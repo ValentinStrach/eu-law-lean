@@ -108,8 +108,9 @@ BLOCK = {"p", "div", "td", "th", "tr", "br", "li", "h1", "h2", "h3", "h4", "h5",
 
 
 class Lines(html.parser.HTMLParser):
-    def __init__(self):
+    def __init__(self, mark_quotes=False):
         super().__init__(convert_charrefs=True)
+        self.mark_quotes = mark_quotes
         self.lines, self.cur, self.skip = [], [], 0
 
     def flush(self):
@@ -123,6 +124,9 @@ class Lines(html.parser.HTMLParser):
             self.skip += 1
         elif tag in BLOCK:
             self.flush()
+            if self.mark_quotes and tag == "p" and dict(attrs).get("class") == "title-article-quoted":
+                # Mark this occurrence alone. A later real heading can reuse the same number.
+                self.cur.append("‘")
 
     def handle_endtag(self, tag):
         if tag in ("script", "style", "head"):
@@ -135,8 +139,8 @@ class Lines(html.parser.HTMLParser):
             self.cur.append(d.replace("\xa0", " "))
 
 
-def text_lines(body):
-    p = Lines()
+def text_lines(body, *, mark_quotes=False):
+    p = Lines(mark_quotes)
     p.feed(body.decode("utf-8", "replace"))
     p.close()
     p.flush()
@@ -234,11 +238,39 @@ def quoted_oj_headings(article):
                 break
 
 
+def legacy_articles(body, fallback):
+    """Some older consolidations mark quoted titles but have no ELI subdivisions."""
+    if b"title-article-quoted" not in body or b"title-article-norm" not in body:
+        return fallback
+    try:
+        root = ET.fromstring(body).find(".//{*}body")
+    except (ET.ParseError, LookupError, ValueError):
+        return fallback
+    if root is None:
+        return fallback
+    # In 02018R1861-20210803 only the first of two quoted headings carries an
+    # opening quotation mark. Trust the classes only if the direct body headings
+    # independently account for the complete list produced by the second scan.
+    own = []
+    for element in root:
+        if element.get("class") == "title-article-norm":
+            match = HEAD_RE.fullmatch(clean("".join(element.itertext())))
+            if not match:
+                return fallback
+            own.append(match[1] + match[2].lower())
+    if not own or len(own) != len(set(own)):
+        return fallback
+    live, deleted = parse_articles(text_lines(body, mark_quotes=True))
+    if set(live + deleted) != set(own):
+        return fallback
+    return live, deleted
+
+
 def document_articles(body):
     """Use complete CELLAR article boundaries when they account for the line-based headings."""
     fallback = parse_articles(text_lines(body))
     if b"eli-subdivision" not in body:
-        return fallback
+        return legacy_articles(body, fallback)
     try:
         enacting = ET.fromstring(body).find(".//*[@id='enc_1']")
     except (ET.ParseError, LookupError, ValueError):

@@ -1757,5 +1757,13 @@ import EuLawLean.Transport.SeafarerTraining
 import EuLawLean.Transport.SeafarerTrainingTests
 import EuLawLean.Social.MaritimeLabour
 import EuLawLean.Social.MaritimeLabourTests
+import EuLawLean.Social.PostingDrivers
+import EuLawLean.Social.PostingDriversTests
+import EuLawLean.Social.DriverControls
+import EuLawLean.Social.DriverControlsTests
+import EuLawLean.Transport.TyreTread
+import EuLawLean.Transport.TyreTreadTests
+import EuLawLean.Transport.RoadsideInspections
+import EuLawLean.Transport.RoadsideInspectionsTests
 import EuLawLean.Transport.DriverQualification
 import EuLawLean.Transport.DriverQualificationTests

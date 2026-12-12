@@ -85,8 +85,6 @@
       "82",
       "83",
       "84",
-      "95",
-      "116a",
       "85",
       "86",
       "87",
@@ -97,13 +95,14 @@
       "92",
       "93",
       "94",
+      "95",
       "96",
       "97"
     ],
     "covered": [
       "97"
     ],
-    "note": "Qualitative conditions (link, evocation, misleading, generic status) are Boolean inputs; wine and spirit drink definitions of Regulations 1308/2013 and 2019/787 are inputs. Art. 116a in the article list is Art. 116a of Regulation 1308/2013 inserted by Art. 84 and is not claimed.",
+    "note": "Qualitative conditions (link, evocation, misleading, generic status) are Boolean inputs; wine and spirit drink definitions of Regulations 1308/2013 and 2019/787 are inputs.",
     "partly": [
       "1",
       "2",

@@ -89,7 +89,8 @@ no higher rate from 2030.
 
 Not modelled: the VECTO-based specific emissions, mission profile weights, payloads and mileages
 (Annex I points 2.1, 2.2, 2.4 to 2.6), the 2019-2024 ZLEV formula (point 2.3.1), the < 50
-vehicles rule of point 3.2.1, Annexes II to VI, Arts. 5b, 5c, 10, 12 to 14, 16 to 20.
+vehicles rule of point 3.2.1, Annexes II to VI, Arts. 10, 12 to 14, 16 to 20.
+Art. 18 inserts Arts. 5b and 5c into Regulation (EC) No 595/2009.
 -/
 
 namespace EuLaw.Climate.HeavyDutyCO2
