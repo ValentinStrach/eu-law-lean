@@ -154,6 +154,8 @@ import EuLawLean.Food.CommonAuthorisation
 import EuLawLean.Food.CommonAuthorisationTests
 import EuLawLean.Food.Contaminants
 import EuLawLean.Food.ContaminantsTests
+import EuLawLean.Food.FeedAdditivesLab
+import EuLawLean.Food.FeedAdditivesLabTests
 import EuLawLean.Food.FeedHygiene
 import EuLawLean.Food.FeedHygieneTests
 import EuLawLean.Food.FeedUndesirable
