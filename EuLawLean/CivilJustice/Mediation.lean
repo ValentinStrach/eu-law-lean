@@ -17,7 +17,10 @@ corrigendum, so the original text is the text in force.
 * Art. 1(2): cross-border disputes in civil and commercial matters, except rights and
   obligations not at the parties' disposal under the applicable law; not revenue, customs or
   administrative matters, nor State liability for acta iure imperii.
-* Art. 1(3): "Member State" excludes Denmark (recital 30); Ireland takes part (recital 29).
+* Art. 1(3): Denmark does not participate (recital 30). Ireland and the United Kingdom opted
+  in (recital 29). For the United Kingdom after the transition, see Arts. 69(1)(b), 126 and
+  127 of the Withdrawal Agreement (CELEX 02020W/TXT-20260203, checked on CELLAR):
+  <https://eur-lex.europa.eu/eli/treaty/withd_2020/sign/eng>.
 * Art. 2(1): at least one party domiciled or habitually resident in a Member State other than
   that of any other party, on the date of (a) the agreement to mediate after the dispute arose,
   (b) the court order, (c) the national obligation to mediate, or (d) for Art. 5, the
@@ -75,10 +78,15 @@ Pending proposals were not checked against their text; none is modelled.
   central administration, principal place of business), and a natural person's domicile and
   habitual residence may differ. Every such State counts.
 * Art. 2(3): domicile is taken from `BrusselsIa.Person` (Arts. 62 and 63 of Regulation
-  1215/2012), read as replacing Arts. 59 and 60 of Regulation 44/2001 (the correlation in
-  Regulation 1215/2012 was not re-read in this run).
+  1215/2012), corresponding to Arts. 59 and 60 of Regulation 44/2001 under Art. 80 and
+  Annex III of Regulation 1215/2012 (CELEX 32012R1215).
 * The relevant date of Art. 2(1) is given by one `Trigger`; where several of the events in (a)
-  to (d) occur, the caller chooses the one relevant for the provision applied.
+  to (d) occur, the caller chooses the one relevant for the provision applied. Supply any
+  separate qualifying event in the same dispute for the Withdrawal Agreement saving. Dates
+  for its cutoff are Brussels civil dates (midnight at the end of 31 December 2020, 23:00
+  in London). The default assessment concerns continuing application after the transition.
+  A historical assessment before its end can use the separate context flag. The scope test
+  does not decide the date of national transposition.
 * Art. 2(2): as in Art. 2(1), the parties must be in Member States: there must be parties, each
   domiciled or habitually resident in at least one bound Member State, and the State of the
   later proceedings must be a bound Member State in which no party
@@ -145,6 +153,11 @@ theorem not_bound_DK : bound .DK = false := rfl
 /-- Art. 14: the Directive is addressed to the (bound) Member States. -/
 def addressee (c : Country) : Bool := bound c
 
+/-- Art. 1(3), recital 29 and Withdrawal Agreement Arts. 69 and 127: the States counted
+    in the domicile and forum tests, including the UK when it participates in this case. -/
+def boundForDispute (includeUK : Bool) (c : Country) : Bool :=
+  bound c || (includeUK && c == .UK)
+
 /-! ## Material scope (Art. 1(2)) -/
 
 /-- Art. 1(2): the subject matter of the dispute. -/
@@ -193,8 +206,8 @@ structure Situation where
   habitualResidence : List Country
 
 /-- Art. 2(1): the bound Member States where the party is domiciled or habitually resident. -/
-def Situation.states (s : Situation) : List Country :=
-  (s.person.domiciles ++ s.habitualResidence).filter bound
+def Situation.states (s : Situation) (includeUK : Bool := false) : List Country :=
+  (s.person.domiciles ++ s.habitualResidence).filter (boundForDispute includeUK)
 
 /-- Art. 2(1): a party, whose domicile and habitual residence may change over time. -/
 structure Party where
@@ -209,18 +222,55 @@ inductive Trigger where
   | courtOrder (d : Date)
   /-- Art. 2(1)(c): an obligation to use mediation arises under national law. -/
   | nationalObligation (d : Date)
-  /-- Art. 2(1)(d): for the purposes of Art. 5, an invitation is made to the parties. -/
+  /-- Art. 2(1)(d) and Art. 5(1), first sentence: the court invites the parties to mediate. -/
   | invitation (d : Date)
+  /-- Art. 2(1)(d) and Art. 5(1), second sentence: the court invites the parties only to an
+      information session. -/
+  | informationSession (d : Date)
   deriving DecidableEq, Repr
 
 /-- Art. 2(1): the date on which the test is applied. -/
 def Trigger.date : Trigger → Date
-  | .agreement d | .courtOrder d | .nationalObligation d | .invitation d => d
+  | .agreement d | .courtOrder d | .nationalObligation d | .invitation d | .informationSession d => d
 
 /-- Art. 2(2): only the dates of Art. 2(1)(a), (b) and (c) count for the extension. -/
 def Trigger.extensionDate : Trigger → Bool
-  | .invitation _ => false
+  | .invitation _ | .informationSession _ => false
   | _ => true
+
+/-- Withdrawal Agreement Art. 126: the transition ended on 31 December 2020. -/
+def transitionEnd : Date := ⟨2020, 12, 31⟩
+
+/-- Withdrawal Agreement Art. 69(1)(b)(i) to (iii): the parties agreed to mediate after the
+    dispute arose, the court ordered mediation, or the court invited the parties to mediate,
+    before the end of the transition. A national obligation or information session alone
+    does not preserve the Directive. -/
+def Trigger.preservesUK : Trigger → Bool
+  | .agreement d | .courtOrder d | .invitation d => decide (d.toDays ≤ transitionEnd.toDays)
+  | .nationalObligation _ | .informationSession _ => false
+
+/-- Withdrawal Agreement Arts. 69(1)(b), 126 and 127: circumstances relevant to application
+    in the UK and in Member States in situations involving the UK. -/
+structure UKContext where
+  /-- Art. 127 and recital 29 of the Directive: historical assessment before the end of the
+      transition, while the UK was still treated as participating. -/
+  beforeEnd : Bool := false
+  /-- Art. 69(1)(b): other events in the same dispute known at the time of assessment, apart
+      from the event fixing the date of the Directive's Art. 2 domicile test. -/
+  otherEvents : List Trigger := []
+  deriving DecidableEq, Repr
+
+/-- Withdrawal Agreement Arts. 69(1)(b) and 127: before the cutoff all ordinary Art. 2
+    triggers count. After it, one of the three saving events must have occurred in time. -/
+def UKContext.includesUK (ctx : UKContext) (t : Trigger) : Bool :=
+  if ctx.beforeEnd then decide (t.date.toDays ≤ transitionEnd.toDays)
+  else t.preservesUK || ctx.otherEvents.any Trigger.preservesUK
+
+/-- Withdrawal Agreement Art. 69(1)(b): a qualifying event in the same dispute preserves
+    participation after the transition even if a different event fixes domicile. -/
+theorem other_event_preserves_UK (t e : Trigger) (events : List Trigger) (h : e ∈ events)
+    (he : e.preservesUK = true) : (UKContext.mk false events).includesUK t = true := by
+  simp [UKContext.includesUK, List.any_eq_true.mpr ⟨e, h, he⟩]
 
 /-- Art. 2(1) and (2): the provision for which the test is applied. -/
 inductive Purpose where
@@ -304,6 +354,8 @@ structure Dispute where
   /-- Art. 2(2): the State where judicial proceedings or arbitration following the mediation
       are initiated, if any. -/
   laterProceedings : Option Country := none
+  /-- Withdrawal Agreement Arts. 69(1)(b) and 127: present or historical UK participation. -/
+  ukContext : UKContext := {}
 
 /-- Art. 2(1): the parties' situations at the relevant date. -/
 def Dispute.snapshot (d : Dispute) : List Situation :=
@@ -311,7 +363,7 @@ def Dispute.snapshot (d : Dispute) : List Situation :=
 
 /-- Art. 2(1): the parties' bound States at the relevant date. -/
 def Dispute.statesAt (d : Dispute) : List (List Country) :=
-  d.snapshot.map Situation.states
+  d.snapshot.map fun s => s.states (d.ukContext.includesUK d.trigger)
 
 /-- Art. 2(2): proceedings or arbitration following mediation in a bound Member State in which
     no party was domiciled or habitually resident at the date of Art. 2(1)(a), (b) or (c); every
@@ -320,7 +372,8 @@ def Dispute.extension (d : Dispute) : Bool :=
   d.trigger.extensionDate &&
     match d.laterProceedings with
     | none => false
-    | some f => bound f && !d.statesAt.isEmpty &&
+    | some f => boundForDispute (d.ukContext.includesUK d.trigger) f &&
+        !d.statesAt.isEmpty &&
         d.statesAt.all (fun l => !l.isEmpty && decide (f ∉ l))
 
 /-- Art. 2(1) and (2): the cross-border test for the given purpose. -/
@@ -332,12 +385,12 @@ def Dispute.inScope (d : Dispute) (u : Purpose) : Bool :=
   d.claim.materialScope && d.crossBorder u
 
 /-- Art. 2(1): the test depends only on the parties' situations at the relevant date (and on
-    the trigger and later proceedings). -/
+    the trigger, later proceedings and UK participation context). -/
 theorem crossBorder_congr (d d' : Dispute) (hs : d.snapshot = d'.snapshot)
     (ht : d.trigger = d'.trigger) (hl : d.laterProceedings = d'.laterProceedings)
-    (u : Purpose) : d.crossBorder u = d'.crossBorder u := by
-  have hst : d.statesAt = d'.statesAt := by simp only [Dispute.statesAt, hs]
-  simp only [Dispute.crossBorder, Dispute.extension, hst, ht, hl]
+    (u : Purpose) (hc : d.ukContext = d'.ukContext) : d.crossBorder u = d'.crossBorder u := by
+  have hst : d.statesAt = d'.statesAt := by simp only [Dispute.statesAt, hs, hc, ht]
+  simp only [Dispute.crossBorder, Dispute.extension, hst, ht, hl, hc]
 
 /-- Art. 2(1): a change of domicile or habitual residence after the relevant date does not
     change the answer. -/
@@ -350,11 +403,12 @@ theorem crossBorder_after_move (d : Dispute) (f : Party → Party)
     exact List.map_inj_left.2 hf
   · rfl
   · rfl
+  · rfl
 
 /-- Art. 2(1): a purely domestic dispute (every party connected, at the relevant date, only
     with one and the same State) is not cross-border. -/
 theorem domestic_not_crossBorder (d : Dispute) (c : Country)
-    (h : ∀ p ∈ d.parties, ∀ s ∈ (p.situation d.trigger.date).states, s = c) :
+    (h : ∀ p ∈ d.parties, ∀ s ∈ (p.situation d.trigger.date).states (d.ukContext.includesUK d.trigger), s = c) :
     crossBorderStates d.statesAt = false := by
   apply crossBorderStates_single c
   intro a ha s hs
@@ -366,14 +420,14 @@ theorem domestic_not_crossBorder (d : Dispute) (c : Country)
 /-- Art. 1(2) and Art. 2(1) (C-75/16 Menini, paras. 31 to 34): a purely domestic dispute is
     outside the scope of the Directive, whatever the national law extending it. -/
 theorem domestic_outside_scope (d : Dispute) (c : Country)
-    (h : ∀ p ∈ d.parties, ∀ s ∈ (p.situation d.trigger.date).states, s = c) :
+    (h : ∀ p ∈ d.parties, ∀ s ∈ (p.situation d.trigger.date).states (d.ukContext.includesUK d.trigger), s = c) :
     d.inScope .general = false := by
   simp [Dispute.inScope, Dispute.crossBorder, domestic_not_crossBorder d c h, Purpose.extended]
 
 /-- Art. 2(2): for Arts. 7 and 8 a domestic dispute stays outside the scope if no proceedings
     or arbitration follow in another Member State. -/
 theorem domestic_outside_arts7and8 (d : Dispute) (c : Country)
-    (h : ∀ p ∈ d.parties, ∀ s ∈ (p.situation d.trigger.date).states, s = c)
+    (h : ∀ p ∈ d.parties, ∀ s ∈ (p.situation d.trigger.date).states (d.ukContext.includesUK d.trigger), s = c)
     (hl : d.laterProceedings = none) : d.inScope .arts7and8 = false := by
   simp [Dispute.inScope, Dispute.crossBorder, domestic_not_crossBorder d c h, Dispute.extension,
     hl]
@@ -394,6 +448,16 @@ theorem crossBorder_general_le (d : Dispute) (h : d.crossBorder .general = true)
 
 /-- Art. 2(1): a natural person domiciled and habitually resident in one State throughout. -/
 def resident (c : Country) : Party := ⟨fun _ => ⟨.natural c, [c]⟩⟩
+
+/-- Art. 2(1) and Withdrawal Agreement Arts. 69 and 127: for a disposable civil claim
+    between a French and a UK resident, general scope turns on UK participation. -/
+theorem france_UK_scope (t : Trigger) (ctx : UKContext) :
+    ({ parties := [resident .FR, resident .UK], claim := ⟨.civilCommercial, true⟩,
+       trigger := t, ukContext := ctx } : Dispute).inScope .general = ctx.includesUK t := by
+  cases h : ctx.includesUK t <;>
+    simp [Dispute.inScope, Dispute.crossBorder, Claim.materialScope, Purpose.extended,
+      Dispute.statesAt, Dispute.snapshot, Situation.states, resident, crossBorderStates,
+      offDiag, differs, Person.domiciles, boundForDispute, bound, Country.isMS, h]
 
 /-- Art. 2(2) counterexample: two parties in France agree to mediate on 2 March 2026, and
     proceedings are later brought in Germany. -/
@@ -439,9 +503,13 @@ inductive Initiation where
 
 /-- Art. 3: who assists the parties. -/
 inductive Assistant where
-  /-- Art. 3(b): any third person asked to conduct the mediation, whatever the profession or
-      appointment. -/
+  /-- Art. 3(b): a third person asked to conduct the mediation effectively, impartially and
+      competently, whatever the profession or appointment. This encodes the task entrusted to
+      the person, not a subsequent assessment of their performance. -/
   | thirdPerson
+  /-- Art. 3(a) and (b), recitals 11 and 12: a third person acting in another capacity, for
+      example an expert determining the dispute or issuing a formal recommendation. -/
+  | otherThirdPerson
   /-- Art. 3(a), second subparagraph: a judge not responsible for any judicial proceedings
       concerning the dispute. -/
   | judgeNotResponsible
@@ -471,7 +539,7 @@ structure Process where
     for the proceedings. -/
 def Assistant.qualifies : Assistant → Bool
   | .thirdPerson | .judgeNotResponsible => true
-  | .judgeSeised | .none => false
+  | .otherThirdPerson | .judgeSeised | .none => false
 
 /-- Art. 3(a): the process is a mediation. -/
 def Process.isMediation (p : Process) : Bool :=
@@ -497,7 +565,8 @@ structure Promotion where
   qualityControl : Bool
   /-- Art. 4(2): initial and further training of mediators. -/
   training : Bool
-  /-- Art. 9: public information on how to contact mediators, in particular on the Internet. -/
+  /-- Art. 9: public information on contacting mediators and mediation organisations, in
+      particular on the Internet. -/
   publicInformation : Bool
   deriving DecidableEq, Repr
 
@@ -650,8 +719,9 @@ structure EvidenceRequest where
   aboutMediation : Bool
   /-- Art. 7(1): the parties agree otherwise. -/
   partiesAgree : Bool
-  /-- Art. 7(1)(a): overriding considerations of public policy of the Member State, in
-      particular the best interests of children or physical or psychological integrity. -/
+  /-- Art. 7(1)(a): compelling this evidence is necessary for overriding public-policy
+      considerations of the Member State, in particular the best interests of children or
+      preventing harm to a person's physical or psychological integrity. -/
   publicPolicy : Bool
   /-- Art. 7(1)(b): disclosure of the content of the agreement is necessary to implement or
       enforce it. -/

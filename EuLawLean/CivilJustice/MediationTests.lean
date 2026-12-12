@@ -105,12 +105,51 @@ def frenchPair : Dispute :=
 #guard !({ frenchPair with parties := [resident .FR, resident .CH] } : Dispute).inScope .arts7and8
 #guard !({ frenchPair with parties := [] } : Dispute).inScope .arts7and8
 
+-- UK participation under recital 29 and Withdrawal Agreement Arts. 69(1)(b), 126 and 127.
+def ukSale (t : Trigger) : Dispute :=
+  { parties := [resident .FR, resident .UK], claim := contractClaim, trigger := t }
+
+-- A post-dispute agreement, court order or court invitation to mediate preserves the case.
+-- Dates below are Brussels dates, including the final day of the transition.
+#guard (ukSale (.agreement ⟨2020, 12, 15⟩)).inScope .general
+#guard (ukSale (.courtOrder ⟨2020, 12, 31⟩)).inScope .arts7and8
+#guard (ukSale (.invitation ⟨2020, 12, 31⟩)).inScope .general
+#guard !(ukSale (.agreement ⟨2021, 1, 1⟩)).inScope .general
+#guard !(ukSale (.courtOrder ⟨2021, 1, 1⟩)).inScope .general
+#guard !(ukSale (.invitation ⟨2021, 1, 1⟩)).inScope .general
+-- The national obligation alone and an invitation only to receive information do not save it.
+#guard !(ukSale (.nationalObligation ⟨2020, 12, 18⟩)).inScope .general
+#guard !(ukSale (.informationSession ⟨2020, 12, 18⟩)).inScope .general
+-- Before the transition ended the UK participated in the ordinary Directive, including
+-- when the triggering event was an obligation under national law alone.
+#guard ({ ukSale (.nationalObligation ⟨2020, 12, 18⟩) with
+    ukContext := {beforeEnd := true} } : Dispute).inScope .general
+-- Another actual event in the same dispute can save a UK case even when domicile is
+-- assessed on the date of the national obligation or of a later order.
+#guard ({ ukSale (.nationalObligation ⟨2020, 12, 18⟩) with
+    ukContext := {otherEvents := [.invitation ⟨2020, 12, 30⟩]} } : Dispute).inScope .general
+#guard ({ ukSale (.courtOrder ⟨2021, 1, 2⟩) with
+    ukContext := {otherEvents := [.agreement ⟨2020, 12, 15⟩]} } : Dispute).inScope .general
+-- Two French parties mediate in 2020, then litigate in a UK court: Articles 7 and 8 only.
+def frenchPairUKCourt : Dispute :=
+  { frenchPair with trigger := .agreement ⟨2020, 12, 31⟩, laterProceedings := some .UK }
+#guard !frenchPairUKCourt.inScope .general
+#guard frenchPairUKCourt.inScope .arts7and8
+#guard !({ frenchPairUKCourt with trigger := .agreement ⟨2021, 1, 1⟩ } : Dispute).inScope .arts7and8
+-- An invitation preserves UK participation but is not one of the dates in Article 2(2).
+#guard !({ frenchPairUKCourt with trigger := .invitation ⟨2020, 12, 31⟩ } : Dispute).inScope .arts7and8
+-- Saving UK participation does not remove Denmark's opt-out.
+#guard !({ ukSale (.agreement ⟨2020, 12, 31⟩) with
+    parties := [resident .UK, resident .DK] } : Dispute).inScope .general
+
 -- Mediation (Art. 3)
 def privateMediation : Process := ⟨true, 2, true, .thirdPerson, .parties⟩
 #guard privateMediation.isMediation
 #guard ({ privateMediation with initiation := .orderedByCourt } : Process).isMediation
 #guard ({ privateMediation with assistant := .judgeNotResponsible } : Process).isMediation
 #guard !({ privateMediation with assistant := .judgeSeised } : Process).isMediation
+-- A neutral expert asked only to issue a formal recommendation is not a mediator.
+#guard !({ privateMediation with assistant := .otherThirdPerson } : Process).isMediation
 #guard !({ privateMediation with numberOfParties := 1 } : Process).isMediation
 #guard !({ privateMediation with voluntary := false } : Process).isMediation
 
