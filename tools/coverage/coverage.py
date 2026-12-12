@@ -1011,6 +1011,7 @@ MODELLED = {
     "32023R0914": ("partial", "Competition/MergerProcedure", "time periods and working days (Arts. 7, 8, 24)"),
     "32025R0301": ("partial", "Digital/DORA", "report time limits (Art. 5)"),
     "32024R2690": ("partial", "Digital/NIS2", "significant incidents (Arts. 3 to 14)"),
+    "32024R1028": ("formalised", "Digital/ShortTermRentals", "Short-term accommodation rental data, 02024R1028-20240429 including C1. Scope, registration and immediate issue, selected verification powers, platform design and checks (Arts. 2 to 8). Per-unit reporting, the two area lists, attribution of stays, exact previous-quarter EU listing average, channels and records (Art. 9), corrected entry-point trigger, authority access, retention, onward sharing and monthly statistical returns (Arts. 10, 12 and 13), enforcement routes, gateway changes and dates (Arts. 15, 17 and 19). Enterprise class and national-law findings are inputs. Omits parts of registration and redress, technical specifications, coordination, monitoring, committee procedure and evaluation."),
     "32022R1172": ("partial", "Agriculture/CAP/Conditionality", "conditionality penalties (Arts. 9 to 11)"),
     "32019R1715": ("partial", "Food/GeneralFoodLaw", "RASFF notification types and alert time limits (Arts. 2, 17 to 20)"),
     "32026R2152": ("formalised", "Customs/LowValue", "Union handling fee of EUR 2 per item from 1 November 2026"),
