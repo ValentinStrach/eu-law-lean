@@ -1725,3 +1725,5 @@ import EuLawLean.Climate.ETSBenchmarks2021
 import EuLawLean.Climate.ETSBenchmarks2021Tests
 import EuLawLean.Climate.NeutralityPlans
 import EuLawLean.Climate.NeutralityPlansTests
+import EuLawLean.Climate.PermanentCCU
+import EuLawLean.Climate.PermanentCCUTests
