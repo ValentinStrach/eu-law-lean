@@ -1757,3 +1757,5 @@ import EuLawLean.Transport.SeafarerTraining
 import EuLawLean.Transport.SeafarerTrainingTests
 import EuLawLean.Social.MaritimeLabour
 import EuLawLean.Social.MaritimeLabourTests
+import EuLawLean.Transport.TyreTread
+import EuLawLean.Transport.TyreTreadTests
