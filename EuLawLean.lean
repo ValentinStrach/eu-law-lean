@@ -1569,3 +1569,5 @@ import EuLawLean.Statistics.RailTransport
 import EuLawLean.Statistics.RailTransportTests
 import EuLawLean.Statistics.InlandWaterways
 import EuLawLean.Statistics.InlandWaterwaysTests
+import EuLawLean.Statistics.VocationalTraining
+import EuLawLean.Statistics.VocationalTrainingTests
