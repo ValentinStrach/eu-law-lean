@@ -37,13 +37,15 @@ Ia.
 * Art. 3(1): uncontested claim (a) express agreement by admission or court settlement,
   (b) never objected, (c) absent after objecting where this amounts to a tacit admission,
   (d) express agreement in an authentic instrument.
-* Art. 4(2): claim for payment of a specific sum of money that has fallen due.
+* Art. 4(2): a specified monetary amount qualifies if it is already due or the title states
+  its due date. Enforceability in the State of origin is assessed separately.
 * Art. 5, Art. 24(2), Art. 25(2): enforcement in the other Member States without a declaration of
   enforceability.
 * Art. 6(1): enforceable in the State of origin; no conflict with Sections 3 and 6 of Chapter II
   of 44/2001; Chapter III met for (b) and (c); for (b) and (c), a consumer contract and a
   consumer debtor, judgment given in the Member State of the debtor's domicile.
-* Art. 7: costs certified unless the debtor specifically objected to bearing them.
+* Art. 7: an enforceable award of costs is certified with a qualifying judgment unless the debtor
+  specifically objected to bearing those costs in the proceedings.
 * Art. 8: partial certificate for the parts meeting the requirements.
 * Art. 10: rectification for a material error, withdrawal where clearly wrongly granted; no
   appeal against issue (Art. 10(4)).
@@ -77,7 +79,7 @@ Ia.
   matters, except for EEOs on maintenance issued in a Member State not bound by the 2007 Hague
   Protocol.
 
-## Case law (operative parts read on CELLAR)
+## Case law
 
 * C-300/14 Imtech Marine Belgium (17 December 2015): Art. 19 does not oblige Member States to
   set up a review procedure; to certify a judgment in absentia, the court must satisfy itself
@@ -86,6 +88,11 @@ Ia.
   for other extraordinary circumstances; certification under Art. 6 can only be done by a judge.
 * C-511/14 Pebros Servizi (16 June 2016): whether a claim is uncontested under Art. 3(1)(b) in a
   default judgment is assessed autonomously, solely under the Regulation.
+* C-66/17 Chudaś (14 December 2017), paras. 27 and 28: the Court restates the two alternatives
+  in Art. 4(2) and the separate enforceability requirement in Art. 6(1)(a). Under paras. 32 to
+  35 and the operative part, the enforceable costs award in a judgment declaring vehicle
+  ownership cannot be certified independently of the principal claim.
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62017CJ0066>
 
 ## Assumptions
 
@@ -410,6 +417,10 @@ structure Case where
   proceedings : Proceedings
   /-- Art. 6(1) as read in C-300/14: certification of a judgment by a judge. -/
   byJudge : Bool
+  /-- Art. 4(2): the judgment, court settlement or authentic instrument gives this date for
+      payment of a specific sum of money. Use `none` for a deadline to perform non-monetary
+      relief or for a date appearing only in an invoice. -/
+  specifiedPaymentDueOn : Option Date := none
   deriving Repr
 
 /-- Art. 3(1): the ground on which the claim is uncontested. -/
@@ -428,7 +439,7 @@ def Case.consumerCase (c : Case) : Bool :=
 /-- Arts. 2, 3, 4(2) and 26, Reg 4/2009 Art. 68(2): the title falls within the Regulation. -/
 def Case.inScope (c : Case) : Bool :=
   bound c.origin && matterInScope c.matter && !replacedByMaintenanceReg c.matter c.origin c.dated &&
-    inTime c.dated && c.pecuniaryDue && c.ground.isSome
+    inTime c.dated && (c.pecuniaryDue || c.specifiedPaymentDueOn.isSome) && c.ground.isSome
 
 /-- Art. 6(1)(d): judgment given in the Member State of the consumer debtor's domicile. -/
 def Case.domicileOk (c : Case) : Bool :=
@@ -446,10 +457,13 @@ def Case.certifiable (c : Case) : Bool :=
     | .judgment _ => c.art6
     | .courtSettlement | .authenticInstrument => c.enforceableInOrigin
 
-/-- Art. 7: costs decided in the judgment are certified too, unless the debtor specifically
-    objected to bearing them in the proceedings. -/
-def Case.costsCertified (c : Case) (costsDecided objectedToCosts : Bool) : Bool :=
-  c.certifiable && costsDecided && !objectedToCosts
+/-- Art. 7: the principal title qualifies and includes an enforceable decision fixing costs,
+    and the debtor did not specifically object to bearing them in the proceedings under the
+    law of origin (C-66/17, paras. 29 to 35). By default a decision fixing costs is taken to
+    be enforceable. -/
+def Case.costsCertified (c : Case) (costsDecided objectedToCosts : Bool)
+    (costsEnforceable : Bool := true) : Bool :=
+  c.certifiable && costsDecided && costsEnforceable && !objectedToCosts
 
 /-- Art. 8: partial certificate for the parts of the judgment that meet the requirements. -/
 def partialCertificate (parts : List Case) : List Case := parts.filter Case.certifiable
@@ -576,6 +590,21 @@ def objectionMonths (extended : Bool) : Nat := if extended then 4 else 2
 
 /-- Art. 2(3): Denmark is never a Member State of origin. -/
 theorem not_bound_DK : bound DK = false := by decide
+
+/-- Art. 4(2): every certified title concerns a specified monetary amount. If payment has
+    not fallen due, a due date must appear in that title (C-66/17, para. 27). -/
+theorem certifiable_requires_monetary_claim (c : Case) (h : c.certifiable = true) :
+    c.pecuniaryDue = true ∨ c.specifiedPaymentDueOn.isSome = true := by
+  simp only [Case.certifiable, Case.inScope, Bool.and_eq_true, Bool.or_eq_true] at h
+  exact h.1.1.2
+
+/-- Art. 7: a costs award is certified only if it is enforceable and the principal title
+    concerns a certifiable claim (C-66/17, paras. 29 to 35). -/
+theorem certified_costs_require_principal_and_enforceability (c : Case) (decided objected
+    enforceable : Bool) (h : c.costsCertified decided objected enforceable = true) :
+    c.certifiable = true ∧ enforceable = true := by
+  simp only [Case.costsCertified, Bool.and_eq_true] at h
+  exact ⟨h.1.1.1, h.1.2⟩
 
 /-- Helper for Art. 6(1)(d): domicile check holds for any certifiable judgment. -/
 theorem certifiable_domicileOk (c : Case) (h : c.certifiable = true) : c.domicileOk = true := by
