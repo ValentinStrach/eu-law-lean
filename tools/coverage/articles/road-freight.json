@@ -1,0 +1,34 @@
+{
+  "32012R0070": {
+    "version": "02012R0070-20130701",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "7",
+      "9",
+      "10",
+      "11"
+    ],
+    "partly": [
+      "3",
+      "4",
+      "8"
+    ],
+    "note": "Art. 3 covers applicable fields and selected annex rules, not every code or collection method. Art. 4 takes precision as an input. Art. 8 models term dates, renewal, revocation timing and scrutiny, assuming simultaneous notification. Technical implementing rules are outside scope."
+  }
+}
