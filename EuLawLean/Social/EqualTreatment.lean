@@ -272,7 +272,7 @@ inductive Conduct where
   /-- Art. 2(2)(b): an apparently neutral provision, criterion or practice puts persons sharing
       the ground at a particular disadvantage, or disadvantages the parent by association
       in the circumstances established in Bervidi. -/
-  | indirect (particularDisadvantage : Bool) (context : IndirectContext := .generalCriterion)
+  | indirect (particularDisadvantage : Bool)
   /-- Art. 2(3): unwanted conduct related to the ground with the purpose or effect of violating
       dignity and of creating an intimidating, hostile, degrading, humiliating or offensive
       environment. -/
@@ -310,6 +310,9 @@ structure Case where
   armedForcesExcluded : Bool := false
   conduct : Conduct
   defences : Defences := {}
+  /-- Art. 2(2)(b): the assessment of indirect discrimination in this Directive.
+      Specific disability contexts are local to the claim, not to the shared conduct type. -/
+  indirectContext : IndirectContext := .generalCriterion
   deriving Repr
 
 /-- Art. 4(2) applies: only for a difference of treatment based on religion or belief ("should
@@ -337,9 +340,9 @@ def Case.directExcused (c : Case) : Bool :=
     accommodation was provided beforehand. For a parent under Bervidi, the obligation towards
     the employee cannot itself excuse the disadvantage caused by their child's care needs. -/
 def Case.indirectExcused (c : Case) : Bool :=
-  let accommodationDefence := match c.conduct with
-    | .indirect _ .generalCriterion => c.defences.accommodationDuty
-    | .indirect _ (.disabledWorkerSelectionDismissal (.providedBeforeDismissal true)) =>
+  let accommodationDefence := match c.indirectContext with
+    | .generalCriterion => c.defences.accommodationDuty
+    | .disabledWorkerSelectionDismissal (.providedBeforeDismissal true) =>
       c.defences.accommodationDuty
     | _ => false
   c.defences.objective.holds || (c.ground == .disability && accommodationDefence) ||
@@ -350,8 +353,8 @@ def Case.discrimination (c : Case) : Bool :=
   inScope c.ground c.field c.armedForces c.armedForcesExcluded &&
     match c.conduct with
     | .direct comparable lessFavourable => comparable && lessFavourable && !c.directExcused
-    | .indirect disadvantage context =>
-      let applicable := match context with
+    | .indirect disadvantage =>
+      let applicable := match c.indirectContext with
         | .generalCriterion => true
         | .disabledWorkerSelectionDismissal _ => c.ground == .disability && c.field == .conditions
         | .parentAssistingChild care => c.ground == .disability && care.qualifies
@@ -445,8 +448,8 @@ theorem not_covered_no_discrimination (c : Case) (h : c.ground.covered = false) 
 
 /-- Art. 2(2)(b)(i): indirect discrimination is excluded when the provision, criterion or
     practice is objectively justified (legitimate aim, appropriate and necessary means). -/
-theorem indirect_excluded_of_justified (c : Case) (d : Bool) {context : IndirectContext}
-    (hc : c.conduct = .indirect d context)
+theorem indirect_excluded_of_justified (c : Case) (d : Bool)
+    (hc : c.conduct = .indirect d)
     (hj : c.defences.objective.holds = true) : c.discrimination = false := by
   simp [Case.discrimination, hc, Case.indirectExcused, hj]
 
@@ -455,13 +458,14 @@ theorem indirect_excluded_of_justified (c : Case) (d : Bool) {context : Indirect
     criterion, independently of any later individual selection dismissal. -/
 theorem indirect_disability_excluded_of_duty (c : Case) (d : Bool)
     (hc : c.conduct = .indirect d) (hg : c.ground = .disability)
-    (hd : c.defences.accommodationDuty = true) : c.discrimination = false := by
-  simp [Case.discrimination, hc, Case.indirectExcused, hg, hd]
+    (hd : c.defences.accommodationDuty = true) (general : c.indirectContext = .generalCriterion) :
+    c.discrimination = false := by
+  simp [Case.discrimination, hc, Case.indirectExcused, hg, hd, general]
 
 /-- Art. 2(2)(b)(ii), Nobel Plastiques, paras. 69 to 75: of the possible judicial findings in the
     selection dismissal, only appropriate measures provided beforehand support this defence. -/
 theorem dismissal_accommodation_defence (c : Case) (m : DismissalAccommodation)
-    (hc : c.conduct = .indirect true (.disabledWorkerSelectionDismissal m))
+    (hc : c.indirectContext = .disabledWorkerSelectionDismissal m)
     (hg : c.ground = .disability) (duty : c.defences.accommodationDuty = true)
     (noObjective : c.defences.objective.holds = false)
     (noPublicMeasure : c.defences.publicSecurityMeasure = false) :
@@ -475,13 +479,13 @@ theorem dismissal_accommodation_defence (c : Case) (m : DismissalAccommodation)
     the child's necessary primary care can establish indirect discrimination without a personal
     disability. The mere existence of an accommodation duty cannot defeat that claim. -/
 theorem indirect_parent_discrimination (c : Case) (care : ChildCare) (disadvantage : Bool)
-    (hc : c.conduct = .indirect disadvantage (.parentAssistingChild care))
+    (hc : c.conduct = .indirect disadvantage) (context : c.indirectContext = .parentAssistingChild care)
     (hg : c.ground = .disability)
     (hs : inScope .disability c.field c.armedForces c.armedForcesExcluded = true)
     (noObjective : c.defences.objective.holds = false)
     (noPublicMeasure : c.defences.publicSecurityMeasure = false) :
     c.discrimination = (disadvantage && care.qualifies) := by
-  simp [Case.discrimination, hs, hc, Case.indirectExcused, hg, noObjective, noPublicMeasure]
+  simp [Case.discrimination, hs, hc, context, Case.indirectExcused, hg, noObjective, noPublicMeasure]
 
 /-- Art. 5, Bervidi, operative point 2: where the parent's care meets the Court's conditions,
     their personal impairment finding is irrelevant to the obligation. -/

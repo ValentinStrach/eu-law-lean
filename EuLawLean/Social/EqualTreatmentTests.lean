@@ -136,7 +136,7 @@ def reducedHoursRefused : Accommodation := ⟨true, false, false, false⟩
     and national law requires them. The sufficiency of steps actually taken is contested. -/
 private def selectedForDismissal (measures : DismissalAccommodation) : Case :=
   { ground := .disability, field := .conditions,
-    conduct := .indirect true (.disabledWorkerSelectionDismissal measures),
+    conduct := .indirect true, indirectContext := .disabledWorkerSelectionDismissal measures,
     defences := { accommodationDuty := true } }
 
 #guard (selectedForDismissal .noneProvided).discrimination
@@ -175,7 +175,8 @@ private def fixedShift : Accommodation := ⟨true, false, false, false⟩
 /-- Bervidi, operative point 1: the apparently neutral rotating-shift rule particularly
     disadvantages this employee because of the assistance she gives her child. -/
 private def rotatingShifts (care : ChildCare) (disadvantagedByCare : Bool) : Case :=
-  { ground := .disability, conduct := .indirect disadvantagedByCare (.parentAssistingChild care),
+  { ground := .disability, conduct := .indirect disadvantagedByCare,
+    indirectContext := .parentAssistingChild care,
     defences := { accommodationDuty := true } }
 
 #guard (rotatingShifts afternoonCare true).discrimination
