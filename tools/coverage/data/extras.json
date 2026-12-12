@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 4,
-   "implementing": 10,
+   "delegated": 5,
+   "implementing": 11,
    "other (mostly pre-Lisbon)": 12
   },
-  "modelled": 26,
+  "modelled": 28,
   "modelled_by_status": {
-   "formalised": 7,
-   "partial": 19
+   "formalised": 8,
+   "partial": 20
   },
   "chapters": [
    {
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 3,
+    "modelled": 5,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -322,6 +322,16 @@
     "title": "Commission Implementing Regulation (EU) 2017/1105 of 12 June 2017 establishing the forms referred to in Regulation (EU) 2015/848 of the European Parliament and of the Council on insolvency proceedings"
    },
    {
+    "celex": "32018R0032",
+    "act": "Reg 2018/32",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "formalised",
+    "modules": "Finance/PaymentAccountTerms",
+    "title": "Commission Delegated Regulation (EU) 2018/32 of 28 September 2017 supplementing Directive 2014/92/EU of the European Parliament and of the Council with regard to regulatory technical standards for the Union standardised terminology for most representative services linked to a payment account (Text with EEA relevance. )"
+   },
+   {
     "celex": "32018R0033",
     "act": "Reg 2018/33",
     "by": "COM impl",
@@ -330,6 +340,16 @@
     "status": "partial",
     "modules": "Finance/StatementOfFees",
     "title": "Commission Implementing Regulation (EU) 2018/33 of 28 September 2017 laying down implementing technical standards with regard to the standardised presentation format of the statement of fees and its common symbol according to Directive 2014/92/EU of the European Parliament and of the Council (Text with EEA relevance. )"
+   },
+   {
+    "celex": "32018R0034",
+    "act": "Reg 2018/34",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "06",
+    "status": "partial",
+    "modules": "Finance/FeeInformationDocument",
+    "title": "Commission Implementing Regulation (EU) 2018/34 of 28 September 2017 laying down implementing technical standards with regard to the standardised presentation format of the fee information document and its common symbol according to Directive 2014/92/EU of the European Parliament and of the Council (Text with EEA relevance. )"
    },
    {
     "celex": "32019R0947",

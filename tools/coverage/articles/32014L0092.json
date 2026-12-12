@@ -38,13 +38,12 @@
       "10",
       "11",
       "12",
-      "19",
       "27",
       "28",
       "29",
       "30"
     ],
-    "note": "Original text, never amended. Business days are modelled as working days (Mon-Fri minus listed closing days).",
+    "note": "Original text, never amended. Business days are modelled as working days (Mon-Fri minus listed closing days). Arts. 16 and 19 cover the applicable refusal or termination grounds and decision timing. Art. 19(4) and (5) cover advance notice, grounds and justification, the disclosure exception, complaint procedures and contact advice. The Art. 19(1) framework-contract cross-reference and parts of Art. 16, including refusal notice formalities, are outside the model.",
     "partly": [
       "1",
       "2",
@@ -58,7 +57,8 @@
       "14",
       "16",
       "17",
-      "18"
+      "18",
+      "19"
     ],
     "version": "32014L0092"
   }
