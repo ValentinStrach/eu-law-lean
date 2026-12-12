@@ -35,8 +35,12 @@ private def otherwiseSolvent (e : Event) := { security e with debtorUnableToPayA
 #guard requiredGround caseFile (otherwiseSolvent { filing with orderOnDay := 3 }) .preference
 #guard requiredGround caseFile (otherwiseSolvent { opening with orderOnDay := 3 }) .preference
 #guard !requiredGround caseFile (otherwiseSolvent opening) .preference
-#guard requiredGround { caseFile with trigger := .resolutionWithoutRequest filing }
-  (otherwiseSolvent { filing with orderOnDay := 3 }) .preference
+-- Without a request, Arts. 7 and 8 refer to the date of the resolution on both sides.
+private def resolutionCase := { caseFile with trigger := .resolutionWithoutRequest filing }
+#guard !requiredGround resolutionCase (security { filing with orderOnDay := 1 }) .preference
+#guard !requiredGround resolutionCase (otherwiseSolvent { filing with orderOnDay := 3 }) .preference
+#guard requiredGround resolutionCase (security ⟨⟨2030, 5, 30⟩, 0⟩) .preference
+#guard requiredGround resolutionCase (otherwiseSolvent ⟨⟨2030, 6, 1⟩, 0⟩) .preference
 
 -- Arts. 3(3)(a) and 7(2): a due supplier debt paid as owed requires knowledge. The latest
 -- qualifying relationship date supplied here is exactly three months before perfection.
@@ -48,6 +52,16 @@ private def insiderPayment : Act := { ordinaryPayment with relatedOn := [⟨2029
 #guard !requiredGround caseFile { insiderPayment with preferencePresumptionRebutted := true } .preference
 #guard requiredGround caseFile { ordinaryPayment with creditorKnewInability := true } .preference
 #guard !requiredGround caseFile { ordinaryPayment with creditorKnewFilingOrResolution := true } .preference
+-- The operative filing on 31 May is still in the future. A separate application already
+-- pending and known to the creditor at payment on 5 May can supply actual knowledge even
+-- if later withdrawn. The same application learned of only after payment supplies none.
+private def mayPayment := { ordinaryPayment with perfection := .ordinary ⟨⟨2030, 5, 5⟩, 2⟩ }
+#guard !requiredGround caseFile mayPayment .preference
+#guard requiredGround caseFile { mayPayment with
+    otherFilingKnownAtPerfection := some (.request ⟨⟨2030, 5, 4⟩, 0⟩) } .preference
+-- A future petition cannot establish earlier knowledge, even if supplied by mistake.
+#guard !requiredGround caseFile { mayPayment with
+    otherFilingKnownAtPerfection := some (.request ⟨⟨2030, 5, 5⟩, 3⟩) } .preference
 #guard requiredGround caseFile { ordinaryPayment with
     perfection := .ordinary { filing with orderOnDay := 3 },
     debtorUnableToPayAsDue := false, creditorKnewFilingOrResolution := true } .preference
@@ -76,10 +90,28 @@ private def gift (d : Date) : Act := {
 #guard requiredGround caseFile (gift ⟨2030, 6, 1⟩) .inadequateConsideration
 #guard !requiredGround caseFile { gift ⟨2030, 5, 1⟩ with symbolicGiftOrDonation := true } .inadequateConsideration
 
+-- Art. 8 counts a gift before or after *submission* of a request on the filing day;
+-- neither time counts on the date of a resolution without a request.
+private def filingDayGift (position : Nat) : Act :=
+  { gift filing.date with perfection := .ordinary { filing with orderOnDay := position } }
+#guard requiredGround caseFile (filingDayGift 1) .inadequateConsideration
+#guard requiredGround caseFile (filingDayGift 3) .inadequateConsideration
+#guard !requiredGround resolutionCase (filingDayGift 1) .inadequateConsideration
+#guard !requiredGround resolutionCase (filingDayGift 3) .inadequateConsideration
+
 -- Art. 9: two-year boundary. The debtor's intent and the other party's knowledge must
 -- both be established. Proved knowledge survives rebuttal of the relationship presumption.
 private def intentional (d : Date) : Act := { gift d with
   debtorIntentionallyCausedDetriment := true, counterpartyKnewIntent := true }
+-- Art. 9(a) distinguishes "prior to the submission" from "after the date of submission".
+private def filingDayFraud (position : Nat) : Act :=
+  { intentional filing.date with perfection := .ordinary { filing with orderOnDay := position } }
+#guard requiredGround caseFile (filingDayFraud 1) .intentionalDetriment
+#guard !requiredGround caseFile (filingDayFraud 3) .intentionalDetriment
+#guard !requiredGround resolutionCase (filingDayFraud 1) .intentionalDetriment
+#guard !requiredGround resolutionCase (filingDayFraud 3) .intentionalDetriment
+#guard requiredGround resolutionCase (intentional ⟨2030, 6, 1⟩) .intentionalDetriment
+#guard requiredGround caseFile (intentional ⟨2030, 6, 1⟩) .intentionalDetriment
 #guard requiredGround caseFile (intentional ⟨2028, 5, 31⟩) .intentionalDetriment
 #guard !requiredGround caseFile (intentional ⟨2028, 5, 30⟩) .intentionalDetriment
 #guard !requiredGround caseFile { intentional ⟨2029, 5, 31⟩ with debtorIntentionallyCausedDetriment := false } .intentionalDetriment

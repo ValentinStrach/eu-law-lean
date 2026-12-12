@@ -12,10 +12,12 @@ A negative result leaves room for more protective national law (Art. 4, subject 
 Timing conventions: the look-back runs from the request that led to opening, or the resolution
 commencing proceedings if there is no such request. We include the corresponding calendar day
 three, twelve or twenty-four months earlier, capped at month-end and without a working-day
-extension (Regulation 1182/71, Art. 3(2)(c) and (4), backward periods). Within a date the
-caller supplies the order of events, so the strict before/after conditions are distinguishable
-when filing, perfection and opening fall on the same day. Use valid dates and truthful event
-orders. National treatment of omissions (recital 7) is a fact supplied at classification.
+extension (Regulation 1182/71, Art. 3(2)(c) and (4), backward periods). We read a reference
+to the date of an event as a calendar day. For requests, Arts. 7(1)(b) and 8(1)(b) refer to
+submission itself, whereas Art. 9(a) refers to the date of submission (German: "Tag der
+Einreichung"). All three articles refer to the date of a resolution. The caller supplies
+valid dates and the order of events on a date where the text compares instants. National
+treatment of omissions (recital 7) is a fact supplied at classification.
 
 The scope classifications, inability to pay under national law, detriment and evidence of the
 parties' knowledge or intent are findings at the relevant time. The ordinary national effect of
@@ -143,6 +145,8 @@ structure Act where
   benefit : CreditorBenefit := .none
   debtorUnableToPayAsDue : Bool := false
   creditorKnewInability : Bool := false
+  /-- Art. 7(2)(b): actual knowledge at perfection of the operative request or, in its
+      absence, the operative resolution. The event must already have occurred. -/
   creditorKnewFilingOrResolution : Bool := false
   preferencePresumptionRebutted : Bool := false
   exclusions : PreferenceExclusions := {}
@@ -151,6 +155,11 @@ structure Act where
   debtorIntentionallyCausedDetriment : Bool := false
   counterpartyKnewIntent : Bool := false
   intentPresumptionRebutted : Bool := false
+  /-- Art. 7(2)(b): another actual request, or resolution in the absence of a request, whose
+      submission or adoption the creditor knew of at perfection. Art. 7(1)(a) refers to the
+      request leading to opening; Art. 7(2)(b) refers to "a request" (French: "une demande").
+      The supplied event date is checked, and it does not anchor the look-back window. -/
+  otherFilingKnownAtPerfection : Option Trigger := none
   deriving Repr
 
 /-- Art. 3(3)(a): a relationship on the day of perfection or within the preceding three
@@ -158,21 +167,47 @@ structure Act where
 def Act.closelyRelated (a : Act) (perfected : Event) : Bool :=
   a.relatedOn.any fun d => decide (monthsBefore perfected.date 3 ≤ d ∧ d ≤ perfected.date)
 
+/-- Art. 7(2)(b): the creditor knew at perfection of inability to pay, of the operative
+    filing, or of a separate filing. A filing known to the creditor must predate perfection;
+    the mere existence of an earlier request does not establish that the creditor knew of it. -/
+def Act.hasActualPreferenceKnowledge (a : Act) (trigger perfected : Event) : Bool :=
+  a.creditorKnewInability || (trigger.before perfected && a.creditorKnewFilingOrResolution) ||
+    a.otherFilingKnownAtPerfection.any (fun filing => filing.event.before perfected)
+
 /-- Arts. 7(2) and 9(b): independent evidence of knowledge suffices even where the
     presumption from a close relationship has been rebutted. -/
 def knowledgeEstablished (actual related rebutted : Bool) : Bool := actual || (related && !rebutted)
-
-/-- Arts. 7(1), 8(1), 9(a): test the look-back window, or the interval strictly after the
-    trigger. The separate common gate requires perfection strictly before opening in both cases.
-    Only Art. 7(1)(a) requires pre-trigger inability to pay debts as they fall due. -/
-def withinWindow (trigger perfected : Event) (months : Nat) (preTriggerCondition : Bool) : Bool :=
-  (perfected.before trigger && decide (monthsBefore trigger.date months ≤ perfected.date) &&
-    preTriggerCondition) || trigger.before perfected
 
 /-- Arts. 7, 8 and 9: three independent grounds requiring a national avoidance remedy. -/
 inductive Ground where
   | preference | inadequateConsideration | intentionalDetriment
   deriving DecidableEq, Repr
+
+/-- Arts. 7(1), 8(1), 9(a): the look-back ends at submission of the operative request or
+    before the calendar date of the resolution. After a request, Arts. 7 and 8 count from
+    submission; Art. 9 counts from the next day. After a resolution all three count from the
+    next day. Art. 6 separately requires perfection before the opening in every case. -/
+def Trigger.withinWindow (t : Trigger) (perfected : Event) (g : Ground)
+    (preTriggerCondition : Bool) : Bool :=
+  let anchor := t.event
+  let months := match g with
+    | .preference => 3
+    | .inadequateConsideration => 12
+    | .intentionalDetriment => 24
+  let prior := match t with
+    | .request _ => perfected.before anchor
+    | .resolutionWithoutRequest _ => decide (perfected.date < anchor.date)
+  let after := match t, g with
+    | .request _, .preference | .request _, .inadequateConsideration => anchor.before perfected
+    | _, _ => decide (anchor.date < perfected.date)
+  (prior && decide (monthsBefore anchor.date months ≤ perfected.date) && preTriggerCondition) || after
+
+/-- Arts. 7(1), 8(1), 9(a): neither side of a window expressed by reference to the calendar
+    date of a resolution without a request includes that date itself. -/
+theorem resolution_day_outside_window (r e : Event) (h : e.date = r.date) (g : Ground)
+    (pre : Bool) : (Trigger.resolutionWithoutRequest r).withinWindow e g pre = false := by
+  have hlt : ¬r.date < r.date := Nat.lt_irrefl _
+  cases g <;> simp [Trigger.withinWindow, Trigger.event, h, hlt]
 
 /-- Arts. 1(2)-(4), 2(1)(f), 6 to 9 and 55(2): whether this ground must be available under
     the EU minimum. The remedy's legal form is left to national law. The findings for an Art. 8
@@ -186,17 +221,17 @@ def requiredGround (p : Proceeding) (a : Act) (ground : Ground) : Bool :=
   p.inScope && active && a.deliberateBehaviourWithLegalEffects && a.harmsGeneralBodyOfCreditors &&
     !p.opening.before trigger && e.before p.opening && match ground with
     | .preference =>
-      let knows := a.creditorKnewInability || (trigger.before e && a.creditorKnewFilingOrResolution)
-      withinWindow trigger e 3 a.debtorUnableToPayAsDue && !a.exclusions.applies p &&
+      let knows := a.hasActualPreferenceKnowledge trigger e
+      p.trigger.withinWindow e .preference a.debtorUnableToPayAsDue && !a.exclusions.applies p &&
         match a.benefit with
         | .none => false
         | .otherSatisfactionOrSecurity => true
         | .dueClaimAsOwed => knowledgeEstablished knows (a.closelyRelated e) a.preferencePresumptionRebutted
     | .inadequateConsideration =>
-      withinWindow trigger e 12 true && a.debtorActForNoOrManifestlyInadequateConsideration &&
+      p.trigger.withinWindow e .inadequateConsideration true && a.debtorActForNoOrManifestlyInadequateConsideration &&
         !a.symbolicGiftOrDonation
     | .intentionalDetriment =>
-      withinWindow trigger e 24 true && a.debtorIntentionallyCausedDetriment &&
+      p.trigger.withinWindow e .intentionalDetriment true && a.debtorIntentionallyCausedDetriment &&
         knowledgeEstablished a.counterpartyKnewIntent (a.closelyRelated e) a.intentPresumptionRebutted
 
 /-- Art. 6: an act that does not harm the creditors as a body cannot satisfy any EU ground. -/
@@ -219,7 +254,7 @@ theorem no_implementation_no_required_ground (p : Proceeding) (a : Act) (g : Gro
 theorem due_claim_requires_knowledge (p : Proceeding) (a : Act) (hb : a.benefit = .dueClaimAsOwed)
     (h : requiredGround p a .preference = true) :
     let e := a.perfection.event p.usesPreRegistrationPerfection
-    (a.creditorKnewInability || (p.trigger.event.before e && a.creditorKnewFilingOrResolution) ||
+    (a.hasActualPreferenceKnowledge p.trigger.event e ||
       (a.closelyRelated e && !a.preferencePresumptionRebutted)) = true := by
   simp only [requiredGround, hb, knowledgeEstablished, Bool.and_eq_true] at h
   exact h.2.2
