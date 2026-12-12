@@ -1641,3 +1641,5 @@ import EuLawLean.Finance.CrowdfundingTransition
 import EuLawLean.Finance.CrowdfundingTransitionTests
 import EuLawLean.IP.DesignPublication
 import EuLawLean.IP.DesignPublicationTests
+import EuLawLean.Consumer.OnlineContentPortability
+import EuLawLean.Consumer.OnlineContentPortabilityTests
