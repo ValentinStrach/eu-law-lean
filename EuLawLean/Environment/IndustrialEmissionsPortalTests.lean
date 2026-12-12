@@ -345,4 +345,65 @@ private def usablePortal : PortalDesign := {
   ).safeguardsMet 2038 [] []
 #guard !({ usablePortal with nonAggregatedData := false }).safeguardsMet 2038 [] []
 
+-- Art. 6(3)-(4): measurement priority, calculation and limited estimation.
+private def practicableMeasurement : DataMethodFacts := ⟨true, true, true, true⟩
+#guard practicableMeasurement.selectedMethod == some .measurement
+#guard ({ practicableMeasurement with measurementBestAvailable := false }).selectedMethod
+  == some .calculation
+#guard ({ practicableMeasurement with measurementTechnologicallyAndEconomicallyViable := false }
+  ).selectedMethod == some .calculation
+#guard ({} : DataMethodFacts).selectedMethod == some .estimation
+#guard ({ practicableMeasurement with
+  measurementBestAvailable := false
+  calculationPracticable := false }).selectedMethod == none
+
+private def measuredEvidence : OperatorDataEvidence := {
+  method := .measurement
+  bestAvailableInformationUsed := true
+  consistentWithQualityObligation := true
+  internationalMethodologyAvailable := true
+  internationalMethodologyFollowed := true
+  methodIdentifiedInReport := true
+  analyticalOrCalculationMethodIndicated := true
+}
+#guard measuredEvidence.safeguardsMet practicableMeasurement == some true
+#guard ({ measuredEvidence with analyticalOrCalculationMethodIndicated := false }).safeguardsMet
+  practicableMeasurement == some false
+#guard ({ measuredEvidence with internationalMethodologyFollowed := false }).safeguardsMet
+  practicableMeasurement == some false
+#guard ({ measuredEvidence with
+  method := .estimation
+  analyticalOrCalculationMethodIndicated := false }).safeguardsMet {} == some true
+
+-- Art. 6(5)-(8): all activity classes, separate accidental data and source records.
+private def annualCoverage : OperatorDataCoverage := ⟨true, true, true, true, true, true, true, true⟩
+#guard annualCoverage.safeguardsMet true
+#guard !({ annualCoverage with includesAllAnnexISiteSourceReleases := false }).safeguardsMet true
+#guard ({ annualCoverage with includesAllAnnexISiteSourceReleases := false }).safeguardsMet false
+#guard !({ annualCoverage with nonRoutineActivitiesIncluded := false }).safeguardsMet true
+#guard !({ annualCoverage with availableAccidentalPollutantReleaseDetailsIndicated := false }
+  ).safeguardsMet true
+#guard sourceRecordsRetainedThrough 2027 == ⟨2032, 12, 31⟩
+#guard sourceRecordsSafeguardsMet 2027 ⟨2032, 12, 31⟩ true true
+#guard !sourceRecordsSafeguardsMet 2027 ⟨2032, 12, 30⟩ true true
+#guard !sourceRecordsSafeguardsMet 2027 ⟨2032, 12, 31⟩ true false
+
+-- Art. 6(9)-(11): targeted substitution, national deadlines and the transition.
+#guard nationalQuantificationDisplacesOperatorDuties false true true true
+#guard !nationalQuantificationDisplacesOperatorDuties false true false true
+#guard !nationalQuantificationDisplacesOperatorDuties false false true true
+#guard !operatorSubmissionDeadlineMet none ⟨2028, 6, 30⟩
+#guard operatorSubmissionDeadlineMet (some ⟨2028, 6, 30⟩) ⟨2028, 6, 30⟩
+#guard !operatorSubmissionDeadlineMet (some ⟨2028, 6, 30⟩) ⟨2028, 7, 1⟩
+
+#guard operatorReportingRoute true true .unknown ⟨2028, 1, 1⟩ == .ordinary
+#guard operatorReportingRoute false true .notYetInForce ⟨2028, 1, 1⟩ == .facilityExtension
+#guard operatorReportingRoute false true (.entersIntoForceOn ⟨2028, 5, 1⟩) ⟨2028, 4, 30⟩
+  == .facilityExtension
+#guard operatorReportingRoute false true (.entersIntoForceOn ⟨2028, 5, 1⟩) ⟨2028, 5, 1⟩
+  == .outside
+#guard (operatorReportingRoute false true .unknown ⟨2028, 1, 1⟩).paragraph2Applies == none
+#guard (operatorReportingRoute false true .notYetInForce ⟨2028, 1, 1⟩).paragraph2Applies
+  == some false
+
 end EuLaw.Environment.IndustrialEmissionsPortal
