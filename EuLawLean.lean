@@ -1727,3 +1727,5 @@ import EuLawLean.Climate.NeutralityPlans
 import EuLawLean.Climate.NeutralityPlansTests
 import EuLawLean.Climate.PermanentCCU
 import EuLawLean.Climate.PermanentCCUTests
+import EuLawLean.Climate.CarbonCertificationAudits
+import EuLawLean.Climate.CarbonCertificationAuditsTests
