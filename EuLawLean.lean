@@ -555,6 +555,8 @@ import EuLawLean.Trade.GSP
 import EuLawLean.Trade.GSPTests
 import EuLawLean.Trade.ImportRegime
 import EuLawLean.Trade.ImportRegimeTests
+import EuLawLean.Trade.NorwayAccession
+import EuLawLean.Trade.NorwayAccessionTests
 import EuLawLean.Trade.ImportRules
 import EuLawLean.Trade.ImportRulesTests
 import EuLawLean.Trade.Kimberley
