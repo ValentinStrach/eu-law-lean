@@ -3,8 +3,8 @@ import EuLawLean.CivilJustice.EnforcementOrder
 /-!
 # European Enforcement Order Regulation 805/2004: tests
 
-Typical certification and enforcement situations, two of them modelled on C-300/14 Imtech Marine
-and C-511/14 Pebros Servizi (facts simplified). Parties are fictitious.
+Certification and enforcement situations, including simplified examples from C-300/14 Imtech
+Marine, C-511/14 Pebros Servizi and C-66/17 Chudaś.
 -/
 
 namespace EuLaw.CivilJustice.EnforcementOrder.Tests
@@ -47,9 +47,8 @@ def procBadSummons : Proceedings := { procGood with summonses := [svcMailboxUnkn
 -- A German supplier against a French business debtor, default judgment in Germany
 def defaultDE : Case :=
   { origin := DE, matter := .civilCommercial, title := .judgment .noObjection, dated := ⟨2026, 3, 2⟩,
-    specificSum := true, fallenDue := true, enforceableInOrigin := true,
-    conflictsProtectedJurisdiction := false, consumerContract := false, debtorIsConsumer := false,
-    debtor := .legal FR FR FR,
+    pecuniaryDue := true, enforceableInOrigin := true, conflictsProtectedJurisdiction := false,
+    consumerContract := false, debtorIsConsumer := false, debtor := .legal FR FR FR,
     proceedings := procGood, byJudge := true }
 
 -- A consumer domiciled in Austria, default judgment given in Germany
@@ -94,17 +93,15 @@ def maintenanceNew : Case := { maintenanceOld with dated := ⟨2012, 5, 3⟩ }
 -- and the due date qualifies. Assume the settlement is enforceable in Italy, while collection
 -- of this payment is still unavailable there (Arts. 11, 24(1) and (3)).
 def deferredSettlement : Case :=
-  { settlementIT with fallenDue := false, dueDateInTitle := some ⟨2026, 9, 30⟩ }
+  { settlementIT with pecuniaryDue := false, specifiedPaymentDueOn := some ⟨2026, 9, 30⟩ }
 #guard deferredSettlement.certifiable
 #guard !certificateEffective deferredSettlement.certifiable false
 #guard !{ deferredSettlement with enforceableInOrigin := false }.certifiable
 -- A date appearing only in the supplier's invoice is insufficient before the claim falls due.
-#guard !{ deferredSettlement with dueDateInTitle := none }.certifiable
--- A deadline for delivery of goods likewise gives no right to an EEO for a monetary sum.
-#guard !{ deferredSettlement with specificSum := false }.certifiable
+#guard !{ deferredSettlement with specifiedPaymentDueOn := none }.certifiable
 -- The same rule covers judgments and authentic instruments.
-#guard { defaultDE with fallenDue := false, dueDateInTitle := some ⟨2026, 9, 30⟩ }.certifiable
-#guard { notarialES with fallenDue := false, dueDateInTitle := some ⟨2026, 9, 30⟩ }.certifiable
+#guard { defaultDE with pecuniaryDue := false, specifiedPaymentDueOn := some ⟨2026, 9, 30⟩ }.certifiable
+#guard { notarialES with pecuniaryDue := false, specifiedPaymentDueOn := some ⟨2026, 9, 30⟩ }.certifiable
 
 -- Service (Arts. 13 to 15)
 #guard svcPostal.withProof && svcPostal.compliant
@@ -138,7 +135,7 @@ def deferredSettlement : Case :=
 #guard !{ defaultDE with origin := DK }.certifiable
 #guard !{ defaultDE with matter := .succession }.certifiable
 #guard !{ defaultDE with title := .judgment .contested }.certifiable
-#guard !{ defaultDE with specificSum := false }.certifiable
+#guard !{ defaultDE with pecuniaryDue := false }.certifiable
 #guard !{ defaultDE with dated := ⟨2004, 12, 1⟩ }.certifiable
 #guard { defaultDE with title := .judgment (.absentAfterObjection true) }.certifiable
 #guard !{ defaultDE with title := .judgment (.absentAfterObjection false) }.certifiable
@@ -163,6 +160,15 @@ def deferredSettlement : Case :=
 -- Costs and partial certificate (Arts. 7, 8)
 #guard defaultDE.costsCertified true false
 #guard !defaultDE.costsCertified true true
+#guard !defaultDE.costsCertified true false (costsEnforceable := false)
+-- C-66/17 Chudaś: the Polish default judgment of 18 May 2016 declared ownership of a vehicle.
+-- Its PLN 3,900 costs award was enforceable. The declaratory claim could not support a costs
+-- certificate. An otherwise equivalent judgment ordering payment of a sum already due can.
+def vehicleDeclaration : Case :=
+  { defaultDE with
+    origin := PL, dated := ⟨2016, 5, 18⟩, debtor := .legal DE DE DE, pecuniaryDue := false }
+#guard !vehicleDeclaration.costsCertified true false (costsEnforceable := true)
+#guard { vehicleDeclaration with pecuniaryDue := true }.costsCertified true false (costsEnforceable := true)
 #guard (partialCertificate [defaultDE, consumerDefaultDE, settlementIT]).length == 2
 
 -- Rectification, withdrawal, effect (Arts. 10, 11)
