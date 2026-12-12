@@ -10,9 +10,9 @@ property cdm:act_consolidated_based_on_resource_legal, with their date cdm:act_c
 (SPARQL endpoint https://publications.europa.eu/webapi/rdf/sparql). The latest version dated on
 or before today is used (later ones only anticipate future amendments). The English text is
 fetched from http://publications.europa.eu/resource/celex/<CELEX> (content negotiation, XHTML
-for recent texts, HTML for old ones). Article headings are lines of their own reading "Article N"
-(N an integer with an optional lower-case suffix); the article part ends at the first annex
-heading. An article whose body is empty, a line of underscores or "deleted" is dropped.
+for recent texts, HTML for old ones). In structured XHTML, each numbered article has its own
+subdivision in the enacting terms. Older or incompletely marked texts use the line-based
+heuristic up to the first annex. Empty articles and deletion placeholders are excluded.
 
 Each result is cached as tools/coverage/data/articles/<CELEX>.json (plain JSON, committed), so
 reruns are offline; --refresh refetches.
@@ -34,6 +34,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "data", "articles")
@@ -185,6 +186,54 @@ def parse_articles(lines):
     return arts, deleted
 
 
+def document_articles(body):
+    """Use complete CELLAR article boundaries when they account for the line-based headings."""
+    fallback = parse_articles(text_lines(body))
+    if b"eli-subdivision" not in body:
+        return fallback
+    try:
+        enacting = ET.fromstring(body).find(".//*[@id='enc_1']")
+    except (ET.ParseError, LookupError, ValueError):
+        return fallback
+    if enacting is None:
+        return fallback
+
+    def heading_id(element):
+        match = HEAD_RE.fullmatch(clean("".join(element.itertext())))
+        return match[1] + match[2].lower() if match else None
+
+    heading_classes = {"title-article-norm", "oj-ti-art"}
+    headings = {e for e in enacting.iter() if e.get("class") in heading_classes}
+    matched, quoted, own = set(), set(), {}
+    for element in enacting.iter():
+        article_id = element.get("id", "")
+        if not re.fullmatch(r"art_\d+[a-z]{0,3}", article_id):
+            continue
+        if element.get("class") != "eli-subdivision":
+            return fallback
+        aid = article_id[4:]
+        titles = [child for child in element if child in headings]
+        if len(titles) != 1 or heading_id(titles[0]) != aid or aid in own:
+            return fallback
+        title = titles[0]
+        matched.add(title)
+        if clean(element.text or "") or any(clean(child.tail or "") for child in element):
+            return fallback
+        contents = [clean("".join(child.itertext())) for child in element if child is not title]
+        if not any(contents):  # The body may have spilled outside its wrapper.
+            return fallback
+        own[aid] = all(DELETED_RE.fullmatch(line) for line in contents)
+        quoted.update(heading_id(e) for e in element.iter() if e.get("class") == "title-article-quoted")
+
+    # Every substantive heading must be matched, including in mixed older documents. A quoted
+    # number may also identify a genuine article with its own subdivision elsewhere in the act.
+    flat_ids = set(fallback[0] + fallback[1])
+    if not own or matched != headings or not (own.keys() <= flat_ids <= own.keys() | quoted):
+        return fallback
+    return ([a for a, deleted in own.items() if not deleted],
+            [a for a, deleted in own.items() if deleted])
+
+
 # ---------------------------------------------------------------- article lists (cached)
 
 def cache_path(celex):
@@ -216,7 +265,7 @@ def fetch(celexes, refresh=False, versions=None):
             except Exception as e:
                 log(f"  {c}: {v} not fetched ({e})")
                 continue
-            arts, deleted = parse_articles(text_lines(body))
+            arts, deleted = document_articles(body)
             if arts:
                 res = {"version": v, "articles": arts, "deleted": deleted}
                 break
