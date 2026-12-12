@@ -1,3 +1,4 @@
+import EuLawLean.Environment.EnvironmentalInformation
 import EuLawLean.Institutions.AccessToDocuments
 import EuLawLean.Institutions.OfficialJournal
 
@@ -33,7 +34,12 @@ override of Art. 6(1) for information on emissions.
 * Art. 6: deemed overriding public interest for emissions (Art. 6(1) first sentence, read as in
   Commission v Stichting Greenpeace Nederland, C-673/13 P), and the extra refusal ground for the
   protection of the environment (Art. 6(2)).
-* Art. 7: 15 working days to redirect or transfer a request for information not held.
+* Art. 7: prompt referral to a possible source, or transfer to a relevant body with notice
+  to the applicant, within 15 working days of receipt.
+* Art. 8: cooperation with a requesting public authority during an imminent threat; the
+  authority needs assistance with immediate warning of the potentially affected public. The
+  environmental information may be held by or for the Union bodies or the requesting authority.
+  Consolidated Arts. 7 and 8: https://eur-lex.europa.eu/eli/reg/2006/1367/2023-04-29/eng.
 * Art. 9(4): eight weeks for comments, four weeks' notice of hearings, and the exception.
 * Art. 10: request within eight weeks, written reply within 16 weeks, at most 22 weeks.
 * Art. 11: NGO criteria (Art. 11(1)) and other members of the public (Art. 11(1a)).
@@ -86,7 +92,7 @@ override of Art. 6(1) for information on emissions.
   no minimum then applies.
 
 Not modelled: Art. 1 (objective), Art. 4(1) to (3) and Art. 5 (dissemination and quality of
-information), Art. 8 (cooperation in imminent threats), Art. 9(1) to (3) and (5) (qualitative
+information), Art. 9(1) to (3) and (5) (qualitative
 participation duties), Art. 11(2) (Commission provisions), Art. 11a (publication and online
 systems), the combination of multiple requests (Art. 10(2) second sentence).
 -/
@@ -94,7 +100,7 @@ systems), the combination of multiple requests (Art. 10(2) second sentence).
 namespace EuLaw.Institutions.Aarhus
 
 open EuLaw.Time EuLaw.Time.Reg1182_71 EuLaw.Institutions.AccessToDocuments
-open EuLaw.Institutions.OfficialJournal
+open EuLaw.Institutions.OfficialJournal EuLaw.Environment
 
 /-! ## Art. 2: definitions -/
 
@@ -345,6 +351,153 @@ def notHeldDeadline (hol : List Date) (received : Date) : Nat :=
 theorem notHeldDeadline_ge (hol : List Date) (received : Date) :
     received.toDays + 15 ≤ notHeldDeadline hol received :=
   le_addWorkingDays hol _ 15
+
+/-- Art. 2(1)(d), Arts. 7 and 8: the information's material form and its subject matter. -/
+structure InformationRecord where
+  materialForm : Bool
+  categories : List InfoCategory
+  deriving Repr
+
+/-- Art. 2(1)(d): a material record with at least one qualifying environmental category. -/
+def InformationRecord.environmental (i : InformationRecord) : Bool :=
+  i.materialForm && isEnvironmentalInformation i.categories
+
+/-- Art. 7: a possible recipient of a referral or transfer. For a Union body the capacity
+    is that in which it acts; for a national body use Directive 2003/4/EC, Art. 2(2). -/
+inductive ReferralTarget where
+  | unionBody (capacity : Capacity)
+  | nationalBody (body : EnvironmentalInformation.Body)
+  deriving Repr
+
+/-- Art. 7 and Art. 2(1)(c): either kind of institution must meet its applicable definition. -/
+def ReferralTarget.qualifies (nationalLaw : EnvironmentalInformation.Transposition) :
+    ReferralTarget → Bool
+  | .unionBody capacity => capacity.covers .accessToInformation
+  | .nationalBody body => EnvironmentalInformation.isPublicAuthority nationalLaw body
+
+/-- Art. 7: either tell the applicant where the addressee believes they can apply, or
+    transfer the request to a relevant body and notify the applicant of the transfer.
+    `none` on the second route means that the applicant received no transfer notice. -/
+inductive NotHeldAction where
+  | noAction
+  | inform (target : ReferralTarget) (believedPossibleSource : Bool) (informedOn : Date)
+  | transfer (target : ReferralTarget) (relevant : Bool) (transferredOn : Date) (noticeOn : Option Date)
+  deriving Repr
+
+/-- Art. 7: for an access request received by the Union addressee, check its response only
+    where the information is environmental and not held by that addressee. Both routes are
+    subject to promptness on the facts and the fifteen-working-day outer limit. The dates
+    supplied are those of actual actions, and a transfer notice refers to the actual transfer. -/
+def notHeldResponse (nationalLaw : EnvironmentalInformation.Transposition)
+    (capacity : Capacity) (information : InformationRecord) (heldByAddressee : Bool)
+    (hol : List Date) (received : Date) (asPromptlyAsPossible : Bool) (action : NotHeldAction) :
+    Option Bool :=
+  if !capacity.covers .accessToInformation || !information.environmental || heldByAddressee then none
+  else
+    let inTime := fun (d : Date) => decide (received.toDays ≤ d.toDays ∧ d.toDays ≤ notHeldDeadline hol received)
+    some (asPromptlyAsPossible && match action with
+      | .noAction => false
+      | .inform target believed day => target.qualifies nationalLaw && believed && inTime day
+      | .transfer target relevant day notice =>
+        target.qualifies nationalLaw && relevant && inTime day &&
+          notice.any (fun n => decide (day.toDays ≤ n.toDays) && inTime n))
+
+/-- Art. 7: transferring a request without informing the applicant never satisfies the
+    response duty, even if the transfer was immediate and reached the right body. -/
+theorem transfer_without_notice_not_sufficient (law : EnvironmentalInformation.Transposition)
+    (c : Capacity) (i : InformationRecord) (held : Bool) (hol : List Date) (received : Date)
+    (prompt : Bool) (toBody : ReferralTarget) (relevant : Bool) (day : Date) :
+    notHeldResponse law c i held hol received prompt (.transfer toBody relevant day none) ≠ some true := by
+  simp [notHeldResponse]
+
+/-! ## Art. 8: cooperation during an imminent threat -/
+
+/-- Art. 8, first subparagraph: interests protected against an imminent threat. An event
+    can threaten more than one. The cause (natural or human) does not change the duty. -/
+inductive ThreatenedInterest where
+  | humanHealth | life | environment
+  deriving DecidableEq, Repr
+
+/-- Art. 8, first subparagraph: the addressed Union body and, when there is a request,
+    the requesting body assessed under Directive 2003/4/EC. The list records only threats
+    that are imminent; an empty list includes a purely prospective or unrelated threat. -/
+structure CooperationRequest where
+  unionCapacity : Capacity
+  requester : Option EnvironmentalInformation.Body
+  imminentThreats : List ThreatenedInterest
+  deriving Repr
+
+/-- Art. 8 read with Art. 2(1)(c) and Directive 2003/4/EC Art. 2(2): cooperation is
+    triggered by a request from a public authority and a qualifying imminent threat. -/
+def CooperationRequest.triggered (law : EnvironmentalInformation.Transposition)
+    (r : CooperationRequest) : Bool :=
+  r.unionCapacity.covers .accessToInformation && !r.imminentThreats.isEmpty &&
+    r.requester.any (EnvironmentalInformation.isPublicAuthority law)
+
+/-- Art. 8, first subparagraph: one record assessed in relation to this threat and the
+    potentially affected public. Holdings include documents held for either side by others.
+    `authorityHolding` concerns the requesting public authority, not an unrelated third party. -/
+structure WarningRecord where
+  id : String
+  information : InformationRecord
+  couldEnablePreventionOrMitigation : Bool
+  heldByUnion : Bool := false
+  heldForUnion : Bool := false
+  authorityHolding : EnvironmentalInformation.HoldingFacts := {}
+  deriving Repr
+
+/-- Art. 8: include all useful environmental information held by or on behalf of the
+    Union institutions or bodies, the requesting authority, or both. Either side suffices. -/
+def WarningRecord.forAffectedPublic (r : WarningRecord) : Bool :=
+  r.information.environmental && r.couldEnablePreventionOrMitigation &&
+    (r.heldByUnion || r.heldForUnion || r.authorityHolding.heldByOrFor)
+
+/-- Art. 8, first subparagraph: on a qualifying request, the Union body collaborates with
+    and assists the authority to enable immediate dissemination by that authority to the
+    potentially affected public. The result identifies all records within the duty's scope.
+    `some []` means no supplied record qualifies. `none` means the request did not trigger
+    this duty. The second subparagraph preserves specific obligations under other Union laws;
+    their operation and actual delivery of warnings are outside this decision. -/
+def cooperationForImmediateWarning (law : EnvironmentalInformation.Transposition)
+    (request : CooperationRequest) (records : List WarningRecord) : Option (List WarningRecord) :=
+  if request.triggered law then some (records.filter WarningRecord.forAffectedPublic) else none
+
+/-- Art. 8, first subparagraph: how the Union body worked with the requesting authority
+    regarding a record. The findings concern what the assistance enabled the authority
+    to do, independently of when the authority actually issued a warning. -/
+structure WarningAssistance where
+  collaboratedWithAndAssistedAuthority : Bool
+  enabledImmediateDissemination : Bool
+  enabledWarningOfPotentiallyAffectedPublic : Bool
+  deriving Repr
+
+/-- Art. 8: for each qualifying record, check whether the Union body's cooperation enabled
+    the public authority to warn the potentially affected public without delay. Record IDs
+    distinguish the items in the supplied inventory. With no qualifying item this check
+    finds no missing item-specific assistance. -/
+def cooperationResponse (law : EnvironmentalInformation.Transposition) (q : CooperationRequest)
+    (rs : List WarningRecord) (assistance : String → WarningAssistance) : Option Bool :=
+  (cooperationForImmediateWarning law q rs).map fun required => required.all fun r =>
+    let a := assistance r.id
+    a.collaboratedWithAndAssistedAuthority && a.enabledImmediateDissemination &&
+      a.enabledWarningOfPotentiallyAffectedPublic
+
+/-- Art. 8, first subparagraph: an eligible record held only by a contractor on the
+    Union's behalf still belongs in the assistance with immediate warning. -/
+theorem held_for_union_record_included (law : EnvironmentalInformation.Transposition)
+    (q : CooperationRequest) (trigger : q.triggered law = true) (rs : List WarningRecord)
+    (r : WarningRecord) (member : r ∈ rs) (env : r.information.environmental = true)
+    (useful : r.couldEnablePreventionOrMitigation = true) (holding : r.heldForUnion = true) :
+    ∃ selected, cooperationForImmediateWarning law q rs = some selected ∧ r ∈ selected := by
+  exact ⟨rs.filter WarningRecord.forAffectedPublic, by simp [cooperationForImmediateWarning, trigger],
+    List.mem_filter.mpr ⟨member, by simp [WarningRecord.forAffectedPublic, env, useful, holding]⟩⟩
+
+/-- Art. 8: an imminent threat alone cannot trigger the Union cooperation duty in the
+    absence of a request from a public authority. Other emergency duties are unaffected. -/
+theorem no_request_no_cooperation (law : EnvironmentalInformation.Transposition)
+    (c : Capacity) (threats : List ThreatenedInterest) (rs : List WarningRecord) :
+    cooperationForImmediateWarning law ⟨c, none, threats⟩ rs = none := by
+  simp [cooperationForImmediateWarning, CooperationRequest.triggered]
 
 /-! ## Art. 9(4): public participation -/
 
