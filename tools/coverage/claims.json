@@ -24,6 +24,72 @@
       "by": "@Chappuis5",
       "since": "2026-12-12",
       "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/778"
+    },
+    {
+      "target": "32004L0082",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/545"
+    },
+    {
+      "target": "32003L0110",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/546"
+    },
+    {
+      "target": "32003R0693",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/554"
+    },
+    {
+      "target": "32002R0333",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/555"
+    },
+    {
+      "target": "32009R0662",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/560"
+    },
+    {
+      "target": "32009R0664",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/562"
+    },
+    {
+      "target": "32020R0493",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/563"
+    },
+    {
+      "target": "32014L0062",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/564"
+    },
+    {
+      "target": "32025R1208",
+      "by": "@sekolak",
+      "since": "2026-12-10",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/565"
+    },
+    {
+      "target": "32016R1823",
+      "by": "@Chappuis5",
+      "since": "2026-12-12",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/781"
+    },
+    {
+      "target": "32021R0693",
+      "by": "@Chappuis5",
+      "since": "2026-12-12",
+      "issue": "https://github.com/ValentinStrach/eu-law-lean/issues/782"
     }
   ]
 }
