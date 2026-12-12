@@ -1579,3 +1579,5 @@ import EuLawLean.CivilJustice.RegisteredPartnerships
 import EuLawLean.CivilJustice.RegisteredPartnershipsTests
 import EuLawLean.Consumer.RightToRepair
 import EuLawLean.Consumer.RightToRepairTests
+import EuLawLean.Statistics.RoadFreight
+import EuLawLean.Statistics.RoadFreightTests
