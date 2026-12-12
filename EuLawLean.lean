@@ -1633,3 +1633,5 @@ import EuLawLean.Finance.FeeInformationDocument
 import EuLawLean.Finance.FeeInformationDocumentTests
 import EuLawLean.Food.GlutenStatements
 import EuLawLean.Food.GlutenStatementsTests
+import EuLawLean.Food.PrimaryIngredientOrigin
+import EuLawLean.Food.PrimaryIngredientOriginTests
