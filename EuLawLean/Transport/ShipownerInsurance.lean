@@ -16,7 +16,7 @@ No subsequent amendment or pending proposal to amend this act was identified.
 
 ## Scope and readings
 
-* Art. 1 and Art. 11 provide context. The model evaluates the requirements addressed to
+* Art. 1 (subject matter) and Art. 11 (addressees) are modelled as enumerations. The model evaluates the requirements addressed to
   Member States under Arts. 2 to 10. It does not decide questions of direct effect.
 * Art. 2(2) attaches the service qualification to the residual State-ship category.
   The Annex regimes remain separate. Their content and treaty participation are external.
@@ -417,5 +417,37 @@ def Transposition.compliant (t : Transposition) : Bool :=
   decide (t.effectiveOn < (⟨2012, 1, 1⟩ : Date)) &&
   t.commissionInformedForthwith && (t.referenceInMeasures || t.referenceAtPublication) &&
   t.referenceMethodLaidDown && t.mainProvisionsCommunicated
+
+/-! ## Arts. 1 and 11: subject matter and addressees -/
+
+/-- Art. 1: the aspects of shipowners' obligations the Directive lays down rules on. It governs
+    only their insurance for maritime claims, not liability itself. -/
+inductive SubjectMatter where
+  | insuranceForMaritimeClaims
+  | liabilityForMaritimeClaims
+  | otherShipownerObligations
+  deriving DecidableEq, Repr
+
+/-- Art. 1: only the insurance of shipowners for maritime claims is within the subject matter. -/
+def SubjectMatter.covered : SubjectMatter → Bool
+  | .insuranceForMaritimeClaims => true
+  | _ => false
+
+/-- Art. 11: the persons to whom the Directive is addressed. -/
+inductive Addressee where
+  | memberState
+  | shipowner
+  | insurer
+  deriving DecidableEq, Repr
+
+/-- Art. 11: the Directive is addressed to the Member States; shipowners are bound only through
+    the national measures, including the insurance duty of Art. 4. -/
+def Addressee.bound : Addressee → Bool
+  | .memberState => true
+  | _ => false
+
+/-- Art. 11: the Member States, and only they, are addressees. -/
+theorem addressee_bound_iff (a : Addressee) : a.bound = true ↔ a = .memberState := by
+  cases a <;> simp [Addressee.bound]
 
 end EuLaw.Transport.ShipownerInsurance
