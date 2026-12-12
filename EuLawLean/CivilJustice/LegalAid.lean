@@ -12,7 +12,16 @@ disputes by establishing minimum common rules relating to legal aid for such dis
 ELI: <http://data.europa.eu/eli/dir/2003/8/oj>. Version used: 02003L0008-20030131 (CELEX
 32003L0008), retrieved from CELLAR on 11 December 2026. CELLAR records no amending act, so the
 original text is the text in force. Recitals 33 and 34 were read: Ireland and the United
-Kingdom took part (the United Kingdom has since left the Union); Denmark is not bound.
+Kingdom took part; Denmark is not bound. For applications involving the United Kingdom,
+Art. 69(1)(a) of the [Withdrawal Agreement, consolidated 3 February 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02020W%2FTXT-20260203)
+preserves applications received by the receiving authority before the end of the transition.
+For historical applications Art. 2(3) uses membership at submission, including the
+[2004, 2007 and 2013 accessions](https://european-union.europa.eu/principles-countries-history/eu-enlargement_en).
+Dates used for that cutoff are Brussels dates (31 December 2020 ends at 23:00 UK time).
+A request for an acknowledgement within seven days under Art. 69(1)(a) can establish timely
+receipt; it does not extend the receipt deadline. Domestic assistance may go further (Art. 19),
+including under [SI 2019/505, regs. 8 and 9](https://www.legislation.gov.uk/uksi/2019/505/regulation/8)
+and [SSI 2020/441, reg. 13](https://www.legislation.gov.uk/ssi/2020/441/regulation/13/made).
 
 ## Checked figures and rules
 
@@ -185,20 +194,39 @@ def Venue.state : Venue → Country
   | .court s => s
   | .enforcement s => s
 
-/-- Art. 2(1): the dispute is cross-border for the venue State `s`. -/
-def crossBorder (k : Connections) (s : Country) : Bool :=
-  bound s && k.states.any (fun c => bound c && c != s)
+/-- Arts. 2 and 13(1) and Withdrawal Agreement Arts. 69(1)(a) and 126: UK participation uses the Brussels date
+    the competent receiving authority received the legal aid application. A receipt by the
+    transmitting authority is insufficient. None means receipt has not been established. -/
+def boundForReceipt (receipt : Option Date) (s : Country) : Bool :=
+  if s == .UK then receipt.any (fun d => decide (entryIntoForce ≤ d ∧ d < ⟨2021, 1, 1⟩))
+  else bound s
+
+/-- Art. 2(1), (3): the earliest date the State can participate while the Directive is in
+    force. For States joining after publication, this is their accession date. Denmark and
+    third States remain excluded separately by `boundForReceipt`. -/
+private def earliestParticipation : Country → Date
+  | .CY | .CZ | .EE | .HU | .LV | .LT | .MT | .PL | .SK | .SI => ⟨2004, 5, 1⟩
+  | .BG | .RO => ⟨2007, 1, 1⟩
+  | .HR => ⟨2013, 7, 1⟩
+  | _ => entryIntoForce
+
+/-- Art. 2(1): domicile or habitual residence in a participating State other than the venue. -/
+private def crossBorderAmong (participates : Country → Bool) (k : Connections) (s : Country) : Bool :=
+  participates s && k.states.any (fun c => participates c && c != s)
+
+/-- Art. 2(1): the ordinary cross-border test for the venue State `s` under current membership. -/
+def crossBorder (k : Connections) (s : Country) : Bool := crossBorderAmong bound k s
 
 /-- Art. 2(1): characterisation of a cross-border dispute. -/
 theorem crossBorder_iff (k : Connections) (s : Country) :
     crossBorder k s = true ↔ bound s = true ∧ ∃ c ∈ k.states, bound c = true ∧ c ≠ s := by
-  simp [crossBorder, List.any_eq_true]
+  simp [crossBorder, crossBorderAmong, List.any_eq_true]
 
 /-- Art. 2(1): an applicant whose only connections are with the venue State is not in a
     cross-border dispute. -/
 theorem crossBorder_local (k : Connections) (s : Country) (h : ∀ c ∈ k.states, c = s) :
     crossBorder k s = false := by
-  unfold crossBorder
+  unfold crossBorder crossBorderAmong
   have : k.states.any (fun c => bound c && c != s) = false := by
     rw [List.any_eq_false]
     intro c hc
@@ -207,12 +235,12 @@ theorem crossBorder_local (k : Connections) (s : Country) (h : ∀ c ∈ k.state
 
 /-- Art. 1(3) and Art. 2(1): no dispute before Danish courts is covered. -/
 theorem crossBorder_DK (k : Connections) : crossBorder k .DK = false := by
-  simp [crossBorder, bound_DK]
+  simp [crossBorder, crossBorderAmong, bound_DK]
 
 /-- Art. 2(1): connections with third States or Denmark alone never make a dispute cross-border. -/
 theorem crossBorder_needs_bound (k : Connections) (s : Country)
     (h : ∀ c ∈ k.states, bound c = false) : crossBorder k s = false := by
-  unfold crossBorder
+  unfold crossBorder crossBorderAmong
   have : k.states.any (fun c => bound c && c != s) = false := by
     rw [List.any_eq_false]
     intro c hc
@@ -227,11 +255,14 @@ abbrev History := List (Date × Connections)
 def History.asOf (h : History) (d : Date) : Option Connections :=
   ((h.filter (fun e => decide (e.1 ≤ d))).getLast?).map (·.2)
 
-/-- Art. 2(3): the dispute is cross-border at the time the application is submitted. -/
-def crossBorderAt (h : History) (submitted : Date) (v : Venue) : Bool :=
-  match h.asOf submitted with
-  | some k => crossBorder k v.state
-  | none => false
+/-- Art. 2(3) fixes the applicant's connections at submission. For a UK connection,
+    Withdrawal Agreement Art. 69(1)(a) separately requires receipt by the receiving
+    authority before the cutoff. A receipt cannot precede submission. -/
+def crossBorderAt (h : History) (submitted : Date) (v : Venue)
+    (received : Option Date := none) : Bool :=
+  let receipt := received.filter (fun d => decide (submitted ≤ d))
+  let participates := fun s => boundForReceipt receipt s && decide (earliestParticipation s ≤ submitted)
+  (h.asOf submitted).any (fun k => crossBorderAmong participates k v.state)
 
 /-- Helper for Art. 2(3): a later entry does not change the connections at an earlier date. -/
 theorem asOf_append_later (h : History) {d d' : Date} (k : Connections) (hlt : d < d') :
@@ -246,8 +277,8 @@ theorem asOf_append_later (h : History) {d d' : Date} (k : Connections) (hlt : d
 /-- Art. 2(3): a move after the submission of the application does not change whether the
     dispute is cross-border. -/
 theorem crossBorderAt_move_after (h : History) {submitted moved : Date} (k : Connections)
-    (v : Venue) (hlt : submitted < moved) :
-    crossBorderAt (h ++ [(moved, k)]) submitted v = crossBorderAt h submitted v := by
+    (v : Venue) (hlt : submitted < moved) (received : Option Date := none) :
+    crossBorderAt (h ++ [(moved, k)]) submitted v received = crossBorderAt h submitted v received := by
   simp only [crossBorderAt, asOf_append_later h k hlt]
 
 /-- Arts. 3(1) and 4: the applicant's status. -/
@@ -551,10 +582,13 @@ structure Application where
   means : Means
   /-- Art. 6. -/
   merits : MeritsCase
+  /-- Art. 13(1)(b), Withdrawal Agreement Art. 69(1)(a): receipt by the authority of the
+      forum or enforcement State, including applications forwarded under Art. 13(4). -/
+  receivingAuthorityReceipt : Option Date := none
 
 /-- Arts. 1 to 4: the application falls within the Directive. -/
 def Application.withinDirective (a : Application) : Bool :=
-  a.matter.inScope && a.applicant.entitled && crossBorderAt a.history a.submitted a.venue
+  a.matter.inScope && a.applicant.entitled && crossBorderAt a.history a.submitted a.venue a.receivingAuthorityReceipt
 
 /-- Art. 12: the State whose competent authority grants or refuses aid (without prejudice to
     Art. 8). -/
@@ -566,9 +600,15 @@ def Application.mustGrant (o : NationalOptions) (a : Application) : Bool :=
 
 /-- Arts. 2 and 3: legal aid is only due in a cross-border dispute. -/
 theorem mustGrant_crossBorder (o : NationalOptions) (a : Application)
-    (h : a.mustGrant o = true) : crossBorderAt a.history a.submitted a.venue = true := by
+    (h : a.mustGrant o = true) : crossBorderAt a.history a.submitted a.venue a.receivingAuthorityReceipt = true := by
   simp only [Application.mustGrant, Application.withinDirective, Bool.and_eq_true] at h
   exact h.1.1.2
+
+/-- Art. 2(1) and Withdrawal Agreement Art. 69(1)(a): recording no receipt cannot
+    establish the cross-border condition for a UK venue, whatever the applicant's moves. -/
+theorem uk_venue_needs_receipt (h : History) (d : Date) (v : Venue) (hv : v.state = .UK) :
+    crossBorderAt h d v none = false := by
+  cases hx : h.asOf d <;> simp [crossBorderAt, hx, crossBorderAmong, boundForReceipt, hv]
 
 /-- Art. 5(4): within the Directive and on the merits, the cost-of-living proof secures aid
     whatever the threshold. -/
@@ -591,10 +631,14 @@ inductive Stage where
   deriving DecidableEq, Repr
 
 /-- Art. 9(1) to (4): legal aid continues (`stillMet`: the conditions of Arts. 3(3), 3(5), 5 and
-    6 are still met on re-examination). -/
-def continues (o : NationalOptions) (stillMet : Bool) : Stage → Bool
+    6 are still met on re-examination). For recognition elsewhere, the receipt is that of the
+    receiving authority for the relevant legal aid application (Withdrawal Agreement Art. 69(1)(a)). -/
+def continues (o : NationalOptions) (stillMet : Bool) (stage : Stage)
+    (receivingAuthorityReceipt : Option Date := none) : Bool :=
+  match stage with
   | .appeal => stillMet
-  | .recognitionElsewhere s => bound s && (!o.reexamination || stillMet)
+  | .recognitionElsewhere s =>
+      boundForReceipt receivingAuthorityReceipt s && (!o.reexamination || stillMet)
   | .enforcementInForum => !o.reexamination || stillMet
 
 /-- Art. 9(2): the law governing the aid at each stage. -/
@@ -817,14 +861,17 @@ inductive Instrument where
   deriving DecidableEq, Repr
 
 /-- Art. 20: between Member States and within its scope the Directive takes precedence;
-    otherwise the agreement applies (recital 32). -/
-def applicable (origin forum : Country) (inScope : Bool) (agreement : Instrument) : Instrument :=
-  if bound origin && bound forum && inScope then .directive else agreement
+    otherwise the agreement applies (recital 32). For a UK case the receipt is that of the
+    receiving authority (Withdrawal Agreement Art. 69(1)(a)). -/
+def applicable (origin forum : Country) (inScope : Bool) (agreement : Instrument)
+    (receivingAuthorityReceipt : Option Date := none) : Instrument :=
+  if boundForReceipt receivingAuthorityReceipt origin &&
+      boundForReceipt receivingAuthorityReceipt forum && inScope then .directive else agreement
 
 /-- Art. 20 and recital 32: relations with Denmark stay under the agreement. -/
 theorem denmark_agreement (f : Country) (s : Bool) (i : Instrument) :
     applicable .DK f s i = i := by
-  simp [applicable, bound_DK]
+  simp [applicable, boundForReceipt, bound_DK]
 
 /-! ## Non-vacuity -/
 

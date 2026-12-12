@@ -117,6 +117,59 @@ def salplachta : Application where
 #guard salplachta.grantingState == DE
 #guard payer (.applicationTranslation .receiving) == .forumState
 
+-- Art. 2(3), Art. 13(1), Withdrawal Agreement Art. 69(1)(a): a Polish applicant files
+-- with the Polish transmitting authority on 30 December, then moves to London. The UK
+-- receiving authority gets the application on 31 December (Brussels date).
+private def londonClaim : Application :=
+  { salplachta with
+    history := [(⟨2020, 9, 1⟩, polishResident), (⟨2020, 12, 31⟩, ⟨[UK], some UK⟩)]
+    submitted := ⟨2020, 12, 30⟩
+    venue := .court UK
+    receivingAuthorityReceipt := some ⟨2020, 12, 31⟩ }
+#guard londonClaim.mustGrant noOptions
+#guard !Application.mustGrant noOptions { londonClaim with receivingAuthorityReceipt := none }
+-- 23:30 on 31 December in London is already 1 January in Brussels.
+#guard !Application.mustGrant noOptions
+  { londonClaim with receivingAuthorityReceipt := some ⟨2021, 1, 1⟩ }
+#guard !Application.mustGrant noOptions
+  { londonClaim with receivingAuthorityReceipt := some ⟨2020, 12, 29⟩ }
+-- Direct filing with the French receiving authority by a UK resident, same-day receipt.
+private def frenchClaim : Application :=
+  { londonClaim with
+    history := [(⟨2019, 4, 1⟩, ⟨[UK], some UK⟩)]
+    submitted := ⟨2020, 12, 31⟩
+    venue := .enforcement FR }
+#guard frenchClaim.mustGrant noOptions
+#guard !Application.mustGrant noOptions { frenchClaim with receivingAuthorityReceipt := none }
+#guard !Application.mustGrant noOptions { frenchClaim with venue := .court DK }
+-- The applicant's UK domicile does not displace an independent Belgian residence.
+#guard Application.mustGrant noOptions
+  { frenchClaim with
+    applicant := ⟨true, .lawfulResidentTCN⟩
+    history := [(⟨2023, 5, 1⟩, ⟨[UK], some BE⟩)]
+    submitted := ⟨2026, 8, 24⟩
+    receivingAuthorityReceipt := none }
+-- Arts. 9 and 20: a relevant application received in time can involve a UK enforcement
+-- authority; a later UK application has to stand on its own.
+#guard continues noOptions true (.recognitionElsewhere UK) (some ⟨2020, 12, 31⟩)
+#guard !continues noOptions true (.recognitionElsewhere UK) (some ⟨2021, 1, 1⟩)
+#guard applicable FR UK true .hague1980 (some ⟨2020, 12, 31⟩) == .directive
+#guard applicable FR UK true .hague1980 (some ⟨2021, 1, 1⟩) == .hague1980
+
+-- Art. 2(3): the applicant must have a qualifying connection on filing. Croatia's
+-- accession between filing and UK receipt cannot retrospectively make the claim cross-border.
+private def croatianClaim : Application :=
+  { londonClaim with
+    history := [(⟨2012, 1, 1⟩, ⟨[HR], some HR⟩)]
+    submitted := ⟨2013, 6, 30⟩
+    receivingAuthorityReceipt := some ⟨2013, 7, 2⟩ }
+#guard !croatianClaim.withinDirective
+#guard Application.withinDirective { croatianClaim with submitted := ⟨2013, 7, 1⟩ }
+#guard !crossBorderAt [(⟨2006, 1, 1⟩, ⟨[RO], none⟩)] ⟨2006, 12, 31⟩ (.court FR)
+#guard crossBorderAt [(⟨2006, 1, 1⟩, ⟨[RO], none⟩)] ⟨2007, 1, 1⟩ (.court FR)
+#guard !crossBorderAt [(⟨2003, 2, 1⟩, polishResident)] ⟨2004, 4, 30⟩ (.court DE)
+#guard crossBorderAt [(⟨2003, 2, 1⟩, polishResident)] ⟨2004, 5, 1⟩ (.court DE)
+
 -- The same applicant in Danish courts: outside the Directive
 #guard !Application.mustGrant noOptions { salplachta with venue := .court DK }
 -- A legal person: outside the Directive (C-279/09: Art. 47 of the Charter instead)
