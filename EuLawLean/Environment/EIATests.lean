@@ -1269,4 +1269,31 @@ private def amendedNeighbourRecord : AmendedTransboundaryConsultation := {
 #guard !amendedExceptionalRouteSafeguardsMet .exemptUnderArt2_4
   [{ amendedNeighbourRecord with arrangementsAndPeriodsBasedOnArticle6_5To7 := false }]
 
+-- Arts. 2(1) and 4: a reactor's mandatory assessment must precede the grant.
+private def reactorConsent : PriorConsentRecord := {
+  developmentConsentRequiredUnderApplicableRules := .yes
+  assessmentCompletedBeforeConsentAtRequiredStages := .yes
+}
+
+#guard reactorConsent.prerequisitesMet
+  (assessmentRoute works .annexI {} {} .undetermined .pending) .unknown == .yes
+#guard ({ reactorConsent with assessmentCompletedBeforeConsentAtRequiredStages := .no }).prerequisitesMet
+    .assessmentRequired .yes == .no
+#guard ({ reactorConsent with developmentConsentRequiredUnderApplicableRules := .no }).prerequisitesMet
+    .assessmentRequired .yes == .no
+#guard ({ reactorConsent with assessmentCompletedBeforeConsentAtRequiredStages := .unknown }).prerequisitesMet
+    .assessmentRequired .yes == .unknown
+
+-- Arts. 2(1), 2(4) and 4: a negative determination is not conclusive where
+-- likely significant effects are established for an Annex II waste facility.
+#guard ({} : PriorConsentRecord).prerequisitesMet .screenedOut .no == .yes
+#guard ({} : PriorConsentRecord).prerequisitesMet .screenedOut .unknown == .unknown
+#guard ({ reactorConsent with assessmentCompletedBeforeConsentAtRequiredStages := .no }).prerequisitesMet
+    (assessmentRoute works tenYearWasteStore.annexRoute {} {} .determination
+      .assessmentNotRequired) .yes == .no
+#guard AssessmentRoute.screeningRequired.priorAssessmentRequired .yes == .yes
+#guard AssessmentRoute.screeningRequired.priorAssessmentRequired .no == .unknown
+#guard reactorConsent.prerequisitesMet .noModelledHeading .no == .unknown
+#guard reactorConsent.prerequisitesMet .exemptUnderArt2_4 .yes == .unknown
+
 end EuLaw.Environment.EIA
