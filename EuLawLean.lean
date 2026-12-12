@@ -1711,3 +1711,5 @@ import EuLawLean.IP.TradeMarkOpposition
 import EuLawLean.IP.TradeMarkOppositionTests
 import EuLawLean.Climate.ETSMonitoring
 import EuLawLean.Climate.ETSMonitoringTests
+import EuLawLean.Climate.IncumbentAllocation
+import EuLawLean.Climate.IncumbentAllocationTests
