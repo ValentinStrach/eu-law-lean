@@ -4063,7 +4063,6 @@
     "covered": [
       "1",
       "2",
-      "3",
       "4",
       "5",
       "6",
@@ -4083,8 +4082,9 @@
       "28",
       "29"
     ],
-    "note": "Art. 3(2) and partial choice, Art. 7(3) second subparagraph, 7(4) and 7(5), Art. 18, Art. 22 and Arts. 23 to 27 not modelled",
+    "note": "Art. 3 covers a subsequent whole-contract choice and its safeguards. Partial choice, Art. 7(3) second subparagraph, 7(4) and 7(5), Art. 18, Art. 22 and Arts. 23 to 27 not modelled",
     "partly": [
+      "3",
       "7"
     ],
     "version": "02008R0593-20080724"

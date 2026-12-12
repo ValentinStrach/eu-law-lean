@@ -66,9 +66,18 @@ time and entry into force (Arts. 28 and 29).
 
 ## Assumptions
 
-* One law governs the whole contract: partial choice and severance (Art. 3(1), last sentence)
-  and a later change of the chosen law (Art. 3(2)) are not modelled; `choice` is the choice in
-  force, and its existence and validity (Art. 3(5)) are inputs.
+* Art. 3(1)-(5): one law governs the whole contract. `choice` and `otherElements` describe the
+  original position. An optional later agreement can select a law even if the original law was
+  determined objectively. Its existence and validity under Arts. 10, 11 and 13 are factual
+  inputs distinct from the original contract's formal validity. The new choice is tested with
+  the relevant elements at its own date. An unsuccessful attempt to choose a different law is
+  assumed to leave any earlier agreement in place, absent a separate revocation.
+  [Rome I, Art. 3](https://eur-lex.europa.eu/eli/reg/2008/593/2008-07-24/eng#art_3).
+* The assessment date tests whether the parties have already agreed the change. It is not the
+  date on which a claim accrued. The intended temporal reach of the agreement between the
+  parties and the treatment of partial choices are outside the model. The same contract retains
+  its date of conclusion and original Art. 6 facts.
+  [AY v Liechtensteinische Landesbank, C-279/24, paras. 32 to 39](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024CJ0279).
 * Habitual residences (Art. 19), the places of Art. 5, the location of the risk (Art. 7(6)), the
   habitual workplace (Art. 8(2)) and the connections of the escape clauses are inputs, taken at
   the time of conclusion of the contract (Art. 19(3)).
@@ -93,7 +102,7 @@ time and entry into force (Arts. 28 and 29).
 * Art. 17: `setOffLaw` takes the law agreed by the parties for set-off, if any (the Article
   applies only where the right to set-off is not agreed).
 
-Not modelled: Art. 3(2), Art. 7(3) second subparagraph, Art. 7(4) and (5) (compulsory
+Not modelled: partial choice under Art. 3(1), Art. 7(3) second subparagraph, Art. 7(4) and (5) (compulsory
 insurance, risks in several Member States), Art. 18 (burden of proof), Art. 22 (States with
 several legal systems), Arts. 23, 25 and 26 (other Union law, existing conventions), Art. 27
 (review). No proposal to amend the Regulation is modelled.
@@ -608,6 +617,38 @@ def chapterII (c : Contract) : Result :=
     | .employment e => employmentRule c.choice e
   overlay c.otherElements r
 
+/-- Art. 3(1)-(5): assessment of a later whole-contract choice. `agreedOn` is the date of
+    actual express or clearly demonstrated agreement by both parties, or `none` for a mere
+    proposal. `validAgreement` is the finding on that agreement under Arts. 10, 11 and 13.
+    `otherElements` are the connections at the time of this choice. -/
+structure LaterChoice where
+  law : Country
+  agreedOn : Option Date
+  assessedOn : Date
+  validAgreement : Bool
+  otherElements : List Country
+  deriving DecidableEq, Repr
+
+/-- Art. 3(2),(5): the later agreement concerns this already concluded contract and exists
+    at the time of assessment. For events on the same calendar day, a supplied agreement
+    date presupposes the agreement followed formation and has occurred by assessment. -/
+def LaterChoice.inEffect (change : LaterChoice) (concluded : Date) : Bool :=
+  change.validAgreement && change.agreedOn.any (fun d => decide (concluded ≤ d ∧ d ≤ change.assessedOn))
+
+/-- Art. 3(2)-(5), Arts. 5 to 8 and 19(3): apply the change through the same classification
+    and choice restrictions as the original designation. Only the choice and its Art. 3(3)-(4)
+    connections change. A prohibited choice cannot displace an earlier effective choice. -/
+def chapterIIAfterChoice (c : Contract) (change : LaterChoice) : Result :=
+  if change.inEffect c.concluded then
+    let candidate := chapterII { c with choice := some change.law, otherElements := change.otherElements }
+    if candidate.basis == .choice then candidate else chapterII c
+  else chapterII c
+
+/-- Art. 3(2),(5): an ineffective later agreement leaves the entire original result in place. -/
+theorem ineffective_change_preserves_designation (c : Contract) (change : LaterChoice)
+    (h : change.inEffect c.concluded = false) : chapterIIAfterChoice c change = chapterII c := by
+  simp [chapterIIAfterChoice, h]
+
 /-- The outcome of the Regulation for a contract before a forum. -/
 inductive Outcome where
   /-- Art. 1(4), recital 46: the forum is not bound (Denmark, which keeps the Rome Convention,
@@ -621,12 +662,15 @@ inductive Outcome where
   | governed (r : Result)
   deriving DecidableEq, Repr
 
-/-- The Regulation as a whole: Art. 1(4) forum, Art. 1 scope, Art. 28 time, then Chapter II. -/
-def applicableLaw (c : Contract) : Outcome :=
+/-- Art. 1(4), Art. 1 and Art. 28 gate the original contract. The optional Art. 3(2)
+    agreement determines the applicable law between the parties at assessment. -/
+def applicableLaw (c : Contract) (change : Option LaterChoice := none) : Outcome :=
   if !bound c.forum then .forumNotBound
   else if !inScope c.matter c.conflictOfLaws then .outsideScope
   else if !inTime c.concluded then .notInTime
-  else .governed (chapterII c)
+  else .governed (match change with
+    | none => chapterII c
+    | some later => chapterIIAfterChoice c later)
 
 /-- Arts. 6(2) and 8(1): the protection the weaker party enjoys, given an abstract level of
     protection of the mandatory rules of each law: the better of the governing law and the
@@ -694,6 +738,57 @@ def formallyValid (ff : FormFacts) (satisfies : Country → Bool) : Bool :=
   match ff.situsMandatoryForm with
   | some s => base && satisfies s
   | none => base
+
+/-- Art. 11(1),(2),(4),(5): test the original form under one substantive designation. The
+    unchanged classification at formation determines whether Art. 6(1) supplies the exclusive
+    consumer form law. The other locations are likewise facts at formation. -/
+def Contract.formallyValidUnder (c : Contract) (law : Country) (presentIn residences : List Country)
+    (satisfies : Country → Bool) (situsMandatoryForm : Option Country := none) : Bool :=
+  let objective := chapterII { c with choice := none }
+  let consumerResidence := if objective.basis == .art6_1 then some objective.law else none
+  formallyValid { lexCausae := law, presentIn, residences, consumerResidence, situsMandatoryForm } satisfies
+
+/-- Art. 3(2) and Art. 11: a valid original form is preserved. The form may also satisfy
+    Art. 11 under the effective new governing law. `none` means Rome I does not govern. -/
+def formallyValidAfterChoice (c : Contract) (change : LaterChoice) (presentIn residences : List Country)
+    (satisfies : Country → Bool) (situsMandatoryForm : Option Country := none) : Option Bool :=
+  match applicableLaw c, applicableLaw c (some change) with
+  | .governed prior, .governed current =>
+    let validUnder := fun law => c.formallyValidUnder law presentIn residences satisfies situsMandatoryForm
+    some (validUnder prior.law || validUnder current.law)
+  | _, _ => none
+
+/-- Art. 3(2): a change of governing law cannot invalidate an originally valid form. -/
+theorem prior_form_preserved (c : Contract) (change : LaterChoice) (prior current : Result)
+    (presentIn residences : List Country) (satisfies : Country → Bool) (situs : Option Country)
+    (before : applicableLaw c = .governed prior) (after : applicableLaw c (some change) = .governed current)
+    (valid : c.formallyValidUnder prior.law presentIn residences satisfies situs = true) :
+    formallyValidAfterChoice c change presentIn residences satisfies situs = some true := by
+  simp [formallyValidAfterChoice, before, after, valid]
+
+/-- Art. 3(2): effect of a later choice on one third-party entitlement. `entitlement` evaluates
+    the same facts under the two designations, including any independently applicable law.
+    `impaired` is the legal comparison for this particular right. An existing right cannot be
+    removed or reduced by the choice. Other rights and the law between the parties are assessed
+    separately. `none` denotes no entitlement established under this mechanism. -/
+def thirdPartyEntitlementAfterChoice {α : Type} (c : Contract) (change : LaterChoice)
+    (entitlement : Result → Option α) (impaired : α → α → Bool) : Option α :=
+  match applicableLaw c, applicableLaw c (some change) with
+  | .governed prior, .governed current =>
+    match entitlement prior, entitlement current with
+    | some old, none => some old
+    | some old, some new => some (if impaired old new then old else new)
+    | none, new => new
+  | _, _ => none
+
+/-- Art. 3(2): a change between the contracting parties cannot extinguish a third-party right
+    solely because the newly designated law would give the third party no entitlement. -/
+theorem third_party_entitlement_preserved {α : Type} (c : Contract) (change : LaterChoice)
+    (entitlement : Result → Option α) (impaired : α → α → Bool) (prior current : Result) (right : α)
+    (before : applicableLaw c = .governed prior) (after : applicableLaw c (some change) = .governed current)
+    (existsBefore : entitlement prior = some right) (lost : entitlement current = none) :
+    thirdPartyEntitlementAfterChoice c change entitlement impaired = some right := by
+  simp [thirdPartyEntitlementAfterChoice, before, after, existsBefore, lost]
 
 /-- Art. 11(3): a unilateral act relating to a contract is formally valid under the law that
     governs (or would govern) the contract, the law of the place where it was done, or the law of
@@ -915,22 +1010,33 @@ theorem consumer_unprotected_no_floor (k : ConsumerFacts) (f : Art4Facts) (ch : 
   simp only [consumerRule, hk]
   cases ch <;> rfl
 
-/-- Art. 6(2) through the whole procedure: a protected consumer's general contract before a
-    bound court, in scope and in time, is governed by a law whose protection is at least that of
-    the consumer's habitual residence, whatever law was chosen. -/
+private theorem chapterII_consumer_floor (c : Contract) (f : Art4Facts) (k : ConsumerFacts)
+    (hkind : c.contractType = .general f) (hc : c.consumer = some k)
+    (hk : k.isProtected = true) (level : Country → Nat) :
+    level k.consumer ≤ (chapterII c).protection level := by
+  cases hch : c.choice <;>
+    simp [chapterII, hkind, hc, consumerRule, hk, hch, overlay, Result.protection, Nat.le_max_right]
+
+/-- Art. 6(2) through the whole procedure: a protected consumer keeps the mandatory floor
+    of the habitual residence, even when the parties exercise the later choice of Art. 3(2). -/
 theorem applicableLaw_consumer_floor (c : Contract) (f : Art4Facts) (k : ConsumerFacts)
     (hb : bound c.forum = true) (hs : inScope c.matter c.conflictOfLaws = true)
     (ht : inTime c.concluded = true) (hkind : c.contractType = .general f)
-    (hc : c.consumer = some k)
-    (hk : k.isProtected = true) (level : Country → Nat) :
-    ∃ r, applicableLaw c = .governed r ∧ level k.consumer ≤ r.protection level := by
-  refine ⟨chapterII c, by simp [applicableLaw, hb, hs, ht], ?_⟩
-  cases hch : c.choice with
-  | none =>
-    simp [chapterII, hkind, hc, consumerRule, hk, hch, overlay, Result.protection]
-  | some x =>
-    simp [chapterII, hkind, hc, consumerRule, hk, hch, overlay, Result.protection,
-      Nat.le_max_right]
+    (hc : c.consumer = some k) (hk : k.isProtected = true) (level : Country → Nat)
+    (change : Option LaterChoice := none) :
+    ∃ r, applicableLaw c change = .governed r ∧ level k.consumer ≤ r.protection level := by
+  have prior := chapterII_consumer_floor c f k hkind hc hk level
+  cases change with
+  | none => exact ⟨chapterII c, by simp [applicableLaw, hb, hs, ht], prior⟩
+  | some later =>
+    refine ⟨chapterIIAfterChoice c later, by simp [applicableLaw, hb, hs, ht], ?_⟩
+    have proposed := chapterII_consumer_floor
+      { c with choice := some later.law, otherElements := later.otherElements } f k hkind hc hk level
+    unfold chapterIIAfterChoice
+    split
+    · dsimp only
+      split <;> assumption
+    · exact prior
 
 /-- Art. 6(1)(b) and (2), non-vacuity witness for `applicableLaw_consumer_floor`: a German
     consumer buying from an online shop that directs activities to Germany, under a chosen Irish
