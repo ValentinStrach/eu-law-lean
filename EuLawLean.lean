@@ -1685,3 +1685,11 @@ import EuLawLean.Competition.FisheryDeMinimis
 import EuLawLean.Competition.FisheryDeMinimisTests
 import EuLawLean.Programmes.ExpenditureChecks
 import EuLawLean.Programmes.ExpenditureChecksTests
+import EuLawLean.Banking.LiquidityBuffer
+import EuLawLean.Banking.LiquidityBufferTests
+import EuLawLean.Banking.RetailOutflows
+import EuLawLean.Banking.RetailOutflowsTests
+import EuLawLean.Banking.LiquidityFlows
+import EuLawLean.Banking.LiquidityFlowsTests
+import EuLawLean.Banking.LiquidityCoverage
+import EuLawLean.Banking.LiquidityCoverageTests
