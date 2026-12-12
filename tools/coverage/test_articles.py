@@ -37,6 +37,38 @@ class ArticleExtractionTests(unittest.TestCase):
                         article("520", quoted) + article("520aa", "<p>Final rule.</p>"))
         self.assertEqual(articles.document_articles(text), (["50a", "520", "520aa"], []))
 
+    def test_original_oj_amendment_with_quoted_article_blocks(self):
+        # 32020L1057 Art. 2(11). The final quote can follow a footnote, outside the last div.
+        block = ('<table><tr><td><p>Articles 12 to 15 are replaced by the following:</p>'
+                 '<div id="012"><p class="oj-ti-art">‘Article 12</p><p>First.</p></div>'
+                 '<div id="013"><p class="oj-ti-art">Article 13</p><p>Second.</p></div>'
+                 '<div id="014"><p class="oj-ti-art">Article 14</p><p>Third.</p></div>'
+                 '<div id="015"><p class="oj-ti-art">Article 15</p><p>Fourth.</p></div>'
+                 '<p class="oj-note">(*6) Source.’;"</p></td></tr></table>')
+        text = document(article("2", block, "oj-ti-art") + article("3", "<p>Other.</p>"))
+        self.assertEqual(articles.parse_articles(articles.text_lines(text))[0],
+                         ["2", "13", "14", "15", "3"])
+        self.assertEqual(articles.document_articles(text), (["2", "3"], []))
+
+    def test_numeric_oj_quote_does_not_hide_own_article(self):
+        quote = ('<table><tr><td><div id="002"><p class="oj-ti-art">‘Article 2</p><p>A.</p></div>'
+                 '<div id="003A"><p class="oj-ti-art">Article 3a</p><p>B.’;</p></div></td></tr></table>')
+        text = document(article("1", quote) + article("2", "<p>Own provision.</p>") +
+                        article("3a", "<p>(deleted)</p>"))
+        self.assertEqual(articles.document_articles(text), (["1", "2"], ["3a"]))
+
+    def test_unverified_oj_blocks_preserve_flat_headings(self):
+        quote = ('<table><tr><td><div id="012"><p class="oj-ti-art">‘Article 12</p><p>A.</p></div>'
+                 '<div id="013"><p class="oj-ti-art">Article 13</p><p>B.’;</p></div></td></tr></table>')
+        for broken in (quote.replace("‘", ""), quote.replace("’", ""),
+                       quote.replace('id="013"', 'id="014"'),
+                       quote.replace("td>", "section>"),
+                       quote.replace("A.</p>", "A.’;</p>")):
+            with self.subTest(broken=broken):
+                text = document(article("2", broken) + article("3", "<p>Final.</p>"))
+                self.assertEqual(articles.document_articles(text),
+                                 articles.parse_articles(articles.text_lines(text)))
+
     def test_one_deleted_paragraph_does_not_remove_the_article(self):
         text = document(article("3", "<p>▼M1</p><p>————</p><p>1a. A rule still applies.</p>"))
         self.assertEqual(articles.document_articles(text), (["3"], []))
