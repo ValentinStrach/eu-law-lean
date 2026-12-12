@@ -193,6 +193,47 @@ def parse_articles(lines):
     return arts, deleted
 
 
+def quoted_oj_headings(article):
+    """Recognise a quoted replacement spanning numbered divs in one OJ amendment cell.
+
+    In 32020L1057 Art. 2(11) only the first heading opens the quotation. Later
+    headings look like real articles, and the closing quote follows a footnote.
+    Require matching numeric wrappers, both quotation boundaries and one cell.
+    Leave any ambiguous heading unmatched so document_articles falls back.
+    """
+    def closed(block):
+        return re.search(r'’[;.]?"?$', clean("".join(block.itertext())))
+
+    for cell in article.iter():
+        if cell.tag.split("}")[-1] != "td":
+            continue
+        titles = []
+        for block in cell:
+            if titles and block.get("class") == "oj-note":
+                if closed(block):
+                    yield from titles
+                    break
+                continue
+            if (block.tag.split("}")[-1] != "div" or not len(block)
+                    or block[0].get("class") != "oj-ti-art"):
+                if titles:
+                    break
+                continue
+            title = block[0]
+            text = clean("".join(title.itertext()))
+            if text.startswith("‘") != (not titles):
+                break
+            match = HEAD_RE.fullmatch(text.removeprefix("‘"))
+            wrapper = re.fullmatch(r"0*(\d+)([a-z]{0,3})", block.get("id", ""), re.I)
+            if (not match or not wrapper or match[1] != wrapper[1]
+                    or match[2].lower() != wrapper[2].lower()):
+                break
+            titles.append((title, match[1] + match[2].lower()))
+            if closed(block):
+                yield from titles
+                break
+
+
 def document_articles(body):
     """Use complete CELLAR article boundaries when they account for the line-based headings."""
     fallback = parse_articles(text_lines(body))
@@ -231,6 +272,9 @@ def document_articles(body):
             return fallback
         own[aid] = all(DELETED_RE.fullmatch(line) for line in contents)
         quoted.update(heading_id(e) for e in element.iter() if e.get("class") == "title-article-quoted")
+        for nested_title, nested_id in quoted_oj_headings(element):
+            matched.add(nested_title)
+            quoted.add(nested_id)
 
     # Every substantive heading must be matched, including in mixed older documents. A quoted
     # number may also identify a genuine article with its own subdivision elsewhere in the act.
