@@ -547,6 +547,8 @@ import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
 import EuLawLean.Trade.ExportRules
 import EuLawLean.Trade.ExportRulesTests
+import EuLawLean.Trade.SwissSupplement
+import EuLawLean.Trade.SwissSupplementTests
 import EuLawLean.Trade.Enforcement
 import EuLawLean.Trade.EnforcementTests
 import EuLawLean.Trade.FDIScreening
