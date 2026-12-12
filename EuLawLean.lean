@@ -1581,3 +1581,5 @@ import EuLawLean.Consumer.RightToRepair
 import EuLawLean.Consumer.RightToRepairTests
 import EuLawLean.Statistics.RoadFreight
 import EuLawLean.Statistics.RoadFreightTests
+import EuLawLean.Statistics.AgriculturalAccounts
+import EuLawLean.Statistics.AgriculturalAccountsTests
