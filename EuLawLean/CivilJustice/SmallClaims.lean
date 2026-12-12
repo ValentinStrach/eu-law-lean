@@ -83,10 +83,12 @@ Art. 17(1)(a) of Regulation 1896/2006 (`OrderForPayment.continuation`).
   procedures.
 * Art. 16: the unsuccessful party bears the costs; no award of costs unnecessarily incurred or
   disproportionate to the claim.
-* Art. 18: review for a defendant who did not enter an appearance, grounds (a) and (b), unless he
-  failed to challenge the judgment when possible; 30 days from effective acquaintance and
-  ability to react, at the latest from the first measure making property non-disposable; no extension;
-  review justified: judgment null and void, otherwise it remains in force.
+* Art. 18: a defendant who did not appear can seek review if the timing or manner of service of
+  the claim form or summons to an oral hearing prevented the defence, or on ground (b), unless
+  the defendant failed to challenge the judgment when possible. The 30 days run from effective
+  acquaintance and ability to react, at the latest from the first measure making property
+  non-disposable. The court cannot extend that period. A justified and timely review makes the
+  judgment null and void.
 * Art. 20: recognition and enforcement in another Member State without a declaration of
   enforceability and without any possibility of opposing recognition; certificate (form D) at no
   extra cost.
@@ -561,21 +563,28 @@ def Costs.award (c : Costs) : Nat := c.incurred - c.excluded
 structure ReviewGrounds where
   /-- Art. 18(1): the defendant entered an appearance (then no review). -/
   enteredAppearance : Bool := false
-  /-- Art. 18(1)(a): claim form not served in sufficient time and in such a way as to enable him
-      to arrange his defence. -/
+  /-- Art. 18(1)(a): the claim form was not served in sufficient time to arrange a defence. -/
   notServedInTime : Bool := false
-  /-- Art. 18(1)(a): not summoned to an oral hearing in sufficient time. -/
+  /-- Art. 18(1)(a): an oral hearing took place and the defendant was not summoned in
+      sufficient time to arrange a defence. -/
   notSummonedInTime : Bool := false
   /-- Art. 18(1)(b): prevented by force majeure or extraordinary circumstances, without fault. -/
   forceMajeure : Bool := false
   /-- Art. 18(1), last part: he failed to challenge the judgment when it was possible. -/
   failedToChallenge : Bool := false
+  /-- Art. 18(1)(a): the manner of serving the claim form prevented the defendant from
+      arranging a defence, even if it arrived on time. -/
+  claimServicePreventedDefence : Bool := false
+  /-- Art. 18(1)(a): an oral hearing took place and the manner of summoning the defendant
+      prevented the defendant from arranging a defence, even if the summons arrived on time. -/
+  hearingSummonsPreventedDefence : Bool := false
   deriving DecidableEq, Repr
 
 /-- Art. 18(1): a review is justified. -/
 def ReviewGrounds.justified (g : ReviewGrounds) : Bool :=
-  !g.enteredAppearance && (g.notServedInTime || g.notSummonedInTime || g.forceMajeure) &&
-    !g.failedToChallenge
+  let claimDefect := g.notServedInTime || g.claimServicePreventedDefence
+  let hearingDefect := g.notSummonedInTime || g.hearingSummonsPreventedDefence
+  !g.enteredAppearance && (claimDefect || hearingDefect || g.forceMajeure) && !g.failedToChallenge
 
 /-- Art. 18(2): both effective acquaintance with the judgment and ability to react are needed.
     The first enforcement measure making any of the defendant's property non-disposable starts
@@ -850,8 +859,15 @@ theorem reviewDeadline_ge (hol : List Date) (a : Date) :
 /-- Art. 18(1) and (3): a defendant who entered an appearance cannot have the judgment set
     aside. -/
 theorem appearance_bars_review (hol : List Date) (a : Date) (m : Option Date) (d : Date)
-    (g : ReviewGrounds) (h : g.enteredAppearance = true) :
-    review hol a m d g = .remainsInForce := by
+    (g : ReviewGrounds) (h : g.enteredAppearance = true) (ableToReactOn : Date := a) :
+    review hol a m d g ableToReactOn = .remainsInForce := by
+  simp [review, ReviewGrounds.justified, h]
+
+/-- Art. 18(1), last clause, and Art. 18(3): a defendant who failed to challenge the judgment
+    when that was possible cannot have it set aside under any of the review grounds. -/
+theorem failure_to_challenge_bars_review (hol : List Date) (a : Date) (m : Option Date) (d : Date)
+    (g : ReviewGrounds) (h : g.failedToChallenge = true) (ableToReactOn : Date := a) :
+    review hol a m d g ableToReactOn = .remainsInForce := by
   simp [review, ReviewGrounds.justified, h]
 
 /-- Art. 18(3): a late application leaves the judgment in force whatever the grounds. -/
