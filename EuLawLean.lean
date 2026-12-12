@@ -270,6 +270,8 @@ import EuLawLean.InternalMarket.NetZeroIndustry
 import EuLawLean.InternalMarket.NetZeroIndustryTests
 import EuLawLean.InternalMarket.MarketSurveillance
 import EuLawLean.InternalMarket.MarketSurveillanceTests
+import EuLawLean.InternalMarket.MeasuringInstruments
+import EuLawLean.InternalMarket.MeasuringInstrumentsTests
 import EuLawLean.InternalMarket.PressureEquipment
 import EuLawLean.InternalMarket.PressureEquipmentTests
 import EuLawLean.InternalMarket.Pyrotechnics
