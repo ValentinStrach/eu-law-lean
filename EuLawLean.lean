@@ -1643,3 +1643,5 @@ import EuLawLean.IP.DesignPublication
 import EuLawLean.IP.DesignPublicationTests
 import EuLawLean.Consumer.OnlineContentPortability
 import EuLawLean.Consumer.OnlineContentPortabilityTests
+import EuLawLean.Competition.MotorVehicleAgreements
+import EuLawLean.Competition.MotorVehicleAgreementsTests
