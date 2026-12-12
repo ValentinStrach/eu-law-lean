@@ -1573,3 +1573,5 @@ import EuLawLean.Statistics.VocationalTraining
 import EuLawLean.Statistics.VocationalTrainingTests
 import EuLawLean.Transport.AirStatistics
 import EuLawLean.Transport.AirStatisticsTests
+import EuLawLean.Statistics.MaritimeTransport
+import EuLawLean.Statistics.MaritimeTransportTests
