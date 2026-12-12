@@ -51,6 +51,9 @@ recorded. Pending proposals were not checked against their text; none is modelle
   C-330/23 Aldi Süd (26 September 2024), operative part: a reduction announced as a percentage or
   by a promotional statement must be determined on the basis of the prior price; para. 27: the
   reduced price cannot be equal to or higher than the prior price.
+  For a general announcement covering shops with different prices, the Commission applies this
+  rule to each shop's own price history (Notice 2021/C 526/02, section 2.1, OJ C 526, p. 135,
+  <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021XC1229(06)>).
 * Art. 7: measures to inform the persons concerned of the national law.
 * Art. 8 (as replaced by Directive 2019/2161): effective, proportionate and dissuasive penalties;
   the indicative criteria (a) to (f); notification of the rules by 28 November 2021.
@@ -499,7 +502,8 @@ structure Announcement where
 def referenceDay (o : Art6aOptions) (a : Announcement) : Date :=
   if o.progressiveRule && a.progressive then a.firstReductionDay else a.day
 
-/-- Art. 6a(2) to (5): the prior price for the announcement. -/
+/-- Art. 6a(2) to (5): the prior price for the announcement, given the history of the same
+    trader's product at the point of sale concerned. -/
 def priorPrice (o : Art6aOptions) (p : Product) (h : List PriceSpell) (a : Announcement) :
     Option Nat :=
   priorPriceOver h (referenceDay o a) (referencePeriod o p)
@@ -520,6 +524,33 @@ def compliant (o : Art6aOptions) (p : Product) (h : List PriceSpell) (a : Announ
   match priorPrice o p h a with
   | none => false
   | some pp => (a.indicatedPrior == pp) && decide (a.reducedPrice < pp) && percentOk pp a
+
+/-- Art. 6a(1) and (2), Commission Notice 2021/C 526/02, section 2.1: a price for the same
+    trader and product, at the physical or online shop identified by `pointOfSale`. -/
+structure PointOfSalePrice where
+  pointOfSale : String
+  spell : PriceSpell
+  deriving DecidableEq, Repr
+
+/-- Art. 6a(2), Commission Notice 2021/C 526/02, section 2.1: the price history for the shop
+    in which the consumer sees the reduction. -/
+def historyAt (h : List PointOfSalePrice) (pointOfSale : String) : List PriceSpell :=
+  h.filterMap fun row => if row.pointOfSale = pointOfSale then some row.spell else none
+
+/-- Art. 6a(1) and (2), Commission Notice 2021/C 526/02, sections 2.1 and 2.2: check the
+    prices shown for one product at one point of sale covered by a general promotion. -/
+def compliantAt (o : Art6aOptions) (p : Product) (h : List PointOfSalePrice) (pointOfSale : String)
+    (a : Announcement) : Bool :=
+  compliant o p (historyAt h pointOfSale) a
+
+/-- Art. 6a(2), Commission Notice 2021/C 526/02, section 2.1: a price applied at another
+    shop anywhere in the trader's history cannot affect this shop's price reduction. -/
+theorem other_shop_preserves_compliance (o : Art6aOptions) (p : Product)
+    (before after : List PointOfSalePrice) (row : PointOfSalePrice) (pointOfSale : String)
+    (other : row.pointOfSale ≠ pointOfSale) (a : Announcement) :
+    compliantAt o p (before ++ row :: after) pointOfSale a =
+      compliantAt o p (before ++ after) pointOfSale a := by
+  simp [compliantAt, historyAt, other]
 
 /-- Helper for Art. 6a(2): an empty list has no lowest price, and only it. -/
 theorem lowest_eq_none {l : List Nat} (h : lowest l = none) : l = [] := by

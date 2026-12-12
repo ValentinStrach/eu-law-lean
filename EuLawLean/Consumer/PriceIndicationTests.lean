@@ -116,6 +116,22 @@ def jacketSale : Announcement :=
 -- Overstating the reduction (-30 %) fails.
 #guard !compliant {} {} jacket { jacketSale with percentBp := some 3000 }
 
+/-- Art. 6a(2), Commission Notice 2021/C 526/02, section 2.1: the same retailer sells the
+    same jacket for EUR 100 at its station shop and EUR 80 online before a general 25 % sale. -/
+private def outletPrices : List PointOfSalePrice :=
+  [⟨"station shop", ⟨⟨2026, 1, 1⟩, ⟨2026, 3, 1⟩, 10000⟩⟩,
+   ⟨"online shop", ⟨⟨2026, 1, 1⟩, ⟨2026, 3, 1⟩, 8000⟩⟩]
+
+private def shopSale : Announcement := { jacketSale with indicatedPrior := 10000, reducedPrice := 7500 }
+private def onlineSale : Announcement := { jacketSale with indicatedPrior := 8000, reducedPrice := 6000 }
+
+#guard compliantAt {} {} outletPrices "station shop" shopSale
+#guard compliantAt {} {} outletPrices "online shop" onlineSale
+-- Copying the station shop's label to the website overstates the reduction there.
+#guard !compliantAt {} {} outletPrices "online shop" shopSale
+-- Prices at both existing shops cannot establish a prior price for a new outlet.
+#guard !compliantAt {} {} outletPrices "new outlet" onlineSale
+
 -- Price yo-yo: 150.00 in February, raised to 200.00 for 3 days, then "reduced" to 150.00.
 def yoyo : List PriceSpell :=
   [⟨⟨2026, 1, 1⟩, ⟨2026, 2, 26⟩, 15000⟩, ⟨⟨2026, 2, 26⟩, ⟨2026, 3, 1⟩, 20000⟩]
