@@ -1609,3 +1609,5 @@ import EuLawLean.Consumer.FootwearLabelling
 import EuLawLean.Consumer.FootwearLabellingTests
 import EuLawLean.CivilJustice.TakingOfEvidence2001
 import EuLawLean.CivilJustice.TakingOfEvidence2001Tests
+import EuLawLean.Statistics.HouseholdStatistics
+import EuLawLean.Statistics.HouseholdStatisticsTests
