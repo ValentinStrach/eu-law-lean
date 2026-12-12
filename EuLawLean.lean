@@ -1635,3 +1635,5 @@ import EuLawLean.Food.GlutenStatements
 import EuLawLean.Food.GlutenStatementsTests
 import EuLawLean.Food.PrimaryIngredientOrigin
 import EuLawLean.Food.PrimaryIngredientOriginTests
+import EuLawLean.Food.LotIdentification
+import EuLawLean.Food.LotIdentificationTests
