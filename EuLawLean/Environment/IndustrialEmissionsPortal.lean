@@ -1,5 +1,6 @@
 import EuLawLean.Time.Reg1182_71
 import EuLawLean.Environment.EnvironmentalInformation
+import EuLawLean.Institutions.Comitology
 
 /-!
 # Regulation (EU) 2024/1244: Industrial Emissions Portal
@@ -570,5 +571,164 @@ def predecessorCorrelations : List (String × Option String) := [
     result of some none represents a listed reference with no successor. -/
 def predecessorReference (oldReference : String) : Option (Option String) :=
   (predecessorCorrelations.find? (fun row => row.1 == oldReference)).map Prod.snd
+
+/-- Art. 15(1): an Annex I amendment under this power aligns the Annex with
+    a change already adopted to the Protocol's annexes. -/
+def annexIAlignmentWithinScope (protocolAnnexAmendmentAdopted alignsWithAmendedProtocol : Bool) :
+    Bool :=
+  protocolAnnexAmendmentAdopted && alignsWithAmendedProtocol
+
+/-- Art. 15(2)(a)(i)-(iv): the listed categories of pollutants released from
+    an Annex I activity. These are inclusive examples under the adverse-impact
+    test. A qualifying adverse impact may arise in air, water or land. -/
+structure ListedPollutantBasis where
+  releasedFromAnnexIActivity : Bool := false
+  reachAuthorisationOrRestriction : Bool := false
+  designatedWaterPrioritySubstance : Bool := false
+  includedInSpecifiedWaterWatchList : Bool := false
+  subjectToSpecifiedLimitOrRestriction : Bool := false
+
+/-- Art. 15(2)(a)(i)-(iv): identify a pollutant within an expressly listed case. -/
+def ListedPollutantBasis.matchesListedCase (facts : ListedPollutantBasis)
+    (actualOrPotentialAdverseImpact : Bool) : Bool :=
+  actualOrPotentialAdverseImpact && facts.releasedFromAnnexIActivity &&
+    (facts.reachAuthorisationOrRestriction || facts.designatedWaterPrioritySubstance ||
+      facts.includedInSpecifiedWaterWatchList || facts.subjectToSpecifiedLimitOrRestriction)
+
+/-- Art. 15(2)(b): the 90 percent target is tested for each pollutant and
+    medium, with exact comparable release quantities. -/
+def thresholdCaptureGoalMet (totalRelease capturedRelease : Rat) : Bool :=
+  decide (0 ≤ capturedRelease ∧ capturedRelease ≤ totalRelease ∧
+    9 * totalRelease ≤ 10 * capturedRelease)
+
+/-- Art. 15(2)(b): the specified high-hazard case uses a zero threshold. -/
+def isHighHazardZeroThreshold (particularlyHighHazard : Bool) (threshold : Rat) : Bool :=
+  particularlyHighHazard && decide (threshold = 0)
+
+/-- Art. 15(2)(a)-(d): the Annex II changes authorised by this paragraph.
+    Use separate changes for each pollutant and medium, with the factual
+    grounds and coverage projections established independently. -/
+inductive AnnexIIChange where
+  | addPollutant (actualOrPotentialAdverseImpact : Bool)
+  | setOrUpdateThreshold (totalRelease capturedRelease : Rat)
+  | protocolAlignment (alignsWithProtocol thresholdChanged thresholdChangeNecessary : Bool)
+  | removePollutant (noLongerSpecifiedPrioritySubstance removedFromSpecifiedWatchList : Bool)
+
+/-- Art. 15(2): check the substantive basis of a proposed change. Article 16
+    governs validity of the exercise of delegated power separately. -/
+def AnnexIIChange.withinScope : AnnexIIChange → Bool
+  | .addPollutant adverse => adverse
+  | .setOrUpdateThreshold total captured => thresholdCaptureGoalMet total captured
+  | .protocolAlignment aligns changed necessary => aligns && (!changed || necessary)
+  | .removePollutant priorityEnded watchListRemoval => priorityEnded || watchListRemoval
+
+/-- Art. 15(3): the first act under paragraph 2 was to be adopted by
+    31 December 2025. The deadline does not end the power to adopt later acts. -/
+def firstAnnexIIActTimely (adoptedOn : Date) : Bool :=
+  decide (adoptedOn.Valid ∧ entryIntoForce ≤ adoptedOn ∧ adoptedOn ≤ (⟨2025, 12, 31⟩ : Date))
+
+/-- Art. 16(2): five-year terms from 22 May 2024. The next anniversary is
+    the boundary separating two consecutive terms. -/
+def delegationTermStart (term : Nat) : Date :=
+  entryIntoForce.addMonths (60 * term)
+
+/-- Art. 16(2): the report for the initial term is due nine months before
+    its end boundary. -/
+def delegationReportDeadline : Date := entryIntoForce.addMonths 51
+
+/-- Art. 16(2): opposition to extension for each term is due three months
+    before its end boundary. -/
+def delegationRenewalOppositionDeadline (term : Nat) : Date :=
+  (delegationTermStart term).addMonths 57
+
+/-- Art. 16(2) and (3): the institutions that may oppose renewal or revoke. -/
+inductive DelegationScrutinyInstitution where
+  | parliament | council
+  deriving DecidableEq, Repr
+
+/-- Art. 16(2): dated parliamentary or Council opposition for one term. -/
+structure RenewalOpposition where
+  institution : DelegationScrutinyInstitution
+  term : Nat
+  madeOn : Date
+
+/-- Art. 16(2): a timely opposition prevents extension into the next term.
+    The same notice cannot renew or reactivate any subsequent term. -/
+def RenewalOpposition.preventsTerm (notice : RenewalOpposition) (term : Nat) : Bool :=
+  decide (notice.term < term ∧ notice.madeOn.Valid ∧
+    delegationTermStart notice.term ≤ notice.madeOn ∧
+    notice.madeOn ≤ delegationRenewalOppositionDeadline notice.term)
+
+/-- Art. 16(3): the effective day of revocation of the particular power.
+    A specified later date cannot make revocation effective earlier. -/
+def delegationRevocationEffectiveOn (publishedOn : Date) (specifiedLaterDate : Option Date) :
+    Date :=
+  let followingDay := publishedOn.addDays 1
+  match specifiedLaterDate with
+  | none => followingDay
+  | some day => if followingDay ≤ day then day else followingDay
+
+/-- Art. 16(1)-(3): the power may be exercised within an unblocked term
+    and before effective revocation of that power. A revocation does not
+    invalidate delegated acts already in force. -/
+def delegationActiveOn (term : Nat) (oppositions : List RenewalOpposition)
+    (effectiveRevocation : Option Date) (onDate : Date) : Bool :=
+  decide (onDate.Valid ∧ delegationTermStart term ≤ onDate ∧
+    onDate < delegationTermStart (term + 1)) &&
+    !(oppositions.any fun notice => notice.preventsTerm term) &&
+    (match effectiveRevocation with
+     | none => true
+     | some day => decide (onDate < day))
+
+/-- Art. 16(6), Regulation (EEC, Euratom) No 1182/71, Art. 3: either
+    institution can initiate a two-month extension of the two-month period. -/
+def delegatedActObjectionDeadline (holidays : List Date) (notifiedOn : Date)
+    (extendedByParliamentOrCouncil : Bool) : Date :=
+  Reg1182_71.periodEndDate holidays notifiedOn (.months (if extendedByParliamentOrCouncil then 4 else 2))
+
+/-- Art. 16(4)-(6): adoption and scrutiny evidence. The notice date is the
+    simultaneous notice to both institutions. The extension and statements
+    are supplied as effective procedural events. -/
+structure DelegatedActScrutiny where
+  adoptedOn : Date
+  notifiedOn : Date
+  allMemberStatesDesignatedExpertsConsultedBeforeAdoption : Bool := false
+  immediateSimultaneousNotification : Bool := false
+  extendedByParliamentOrCouncil : Bool := false
+  parliamentObjectedOn : Option Date := none
+  councilObjectedOn : Option Date := none
+  parliamentClearanceOn : Option Date := none
+  councilClearanceOn : Option Date := none
+
+/-- Art. 16(4)-(6): confirm adoption safeguards and the earliest day satisfying
+    this scrutiny condition. Any timely objection bars entry. Two timely
+    clearances can satisfy scrutiny before expiration, with same-day events
+    evaluated in order. Other requirements for entry into force are separate. -/
+def DelegatedActScrutiny.earliestScrutinyClearance (record : DelegatedActScrutiny)
+    (holidays : List Date) : Option Date :=
+  let lastDay := delegatedActObjectionDeadline holidays record.notifiedOn record.extendedByParliamentOrCouncil
+  let withinWindow := fun d : Date =>
+    decide (d.Valid ∧ record.notifiedOn ≤ d ∧ d ≤ lastDay)
+  if !(decide (record.adoptedOn.Valid ∧ record.notifiedOn.Valid ∧ record.adoptedOn ≤ record.notifiedOn) &&
+      record.allMemberStatesDesignatedExpertsConsultedBeforeAdoption &&
+      record.immediateSimultaneousNotification) then none
+  else if record.parliamentObjectedOn.any withinWindow || record.councilObjectedOn.any withinWindow then
+    none
+  else
+    match record.parliamentClearanceOn, record.councilClearanceOn with
+    | some parliament, some council =>
+      if withinWindow parliament && withinWindow council then
+        some (if parliament ≤ council then council else parliament)
+      else some (lastDay.addDays 1)
+    | _, _ => some (lastDay.addDays 1)
+
+/-- Art. 17(1)-(2): a committee under Regulation (EU) No 182/2011 assists
+    the Commission. References to Art. 17(2) select the Art. 5 examination
+    procedure, including its referral route. Subject and participation facts
+    are supplied for the particular draft. -/
+def portalExaminationOutcome (subject : Institutions.Comitology.Subject) (allParticipate : Bool)
+    (committee : Institutions.Ballot) (appeal : Option Institutions.Ballot) :
+    Institutions.Comitology.Outcome :=
+  Institutions.Comitology.finalOutcome { subject, allParticipate } committee appeal
 
 end EuLaw.Environment.IndustrialEmissionsPortal
