@@ -178,13 +178,26 @@ def costs : Costs := ⟨50000, 400000, 200000, 100000, 100000, 150000, 30000, 20
 -- A public-interest exclusive right published two months before effect.
 def exclusive : Arrangement :=
   { kind := .publicInterestService, established := ⟨2022, 3, 1⟩, publishedOnline := some ⟨2022, 1, 1⟩,
-    takesEffect := ⟨2022, 3, 1⟩, lastReview := ⟨2022, 3, 1⟩ }
+    takesEffect := ⟨2022, 3, 1⟩, lastReview := ⟨2022, 3, 1⟩,
+    finalTermsOnlineOn := some ⟨2022, 3, 1⟩ }
 #guard publishedInTime exclusive
 #guard reviewDue exclusive = ⟨2025, 3, 1⟩
 #guard arrangementLawful exclusive ⟨2025, 3, 1⟩
 #guard !arrangementLawful exclusive ⟨2025, 3, 2⟩
 #guard !publishedInTime { exclusive with publishedOnline := some ⟨2022, 1, 2⟩ }
 #guard !arrangementLawful { exclusive with publishedOnline := none } ⟨2023, 1, 1⟩
+-- Art. 12(2), (4): the draft is online in time, but the terms ultimately signed are
+-- missing, still unpublished on the assessment day, or not transparent.
+#guard !arrangementLawful { exclusive with finalTermsOnlineOn := none } ⟨2023, 1, 1⟩
+private def restrictiveDeal : Arrangement :=
+  { exclusive with
+    kind := .restrictive
+    finalTermsOnlineOn := some ⟨2023, 1, 2⟩ }
+#guard !arrangementLawful restrictiveDeal ⟨2023, 1, 1⟩
+#guard arrangementLawful restrictiveDeal ⟨2023, 1, 2⟩
+-- Art. 12(4), recital 50: later online availability does not cure an undue delay.
+#guard !arrangementLawful { restrictiveDeal with finalPublicationUndulyDelayed := true } ⟨2023, 1, 2⟩
+#guard !arrangementLawful { exclusive with kind := .restrictive, transparent := false } ⟨2023, 1, 2⟩
 -- An arrangement established before 16 July 2019 need not have been pre-published.
 #guard arrangementLawful { exclusive with established := ⟨2018, 1, 1⟩, publishedOnline := none } ⟨2023, 1, 1⟩
 #guard !arrangementLawful { exclusive with kind := .plainExclusive } ⟨2023, 1, 1⟩
@@ -196,10 +209,55 @@ def exclusive : Arrangement :=
 #guard digitisationReviewWindow ⟨2020, 1, 1⟩ 0 = (⟨2030, 1, 1⟩, ⟨2031, 1, 1⟩)
 #guard digitisationReviewWindow ⟨2020, 1, 1⟩ 1 = (⟨2037, 1, 1⟩, ⟨2038, 1, 1⟩)
 def digitisation : Arrangement :=
-  { exclusive with kind := .digitisation, durationYears := 15, digitisationReviewsHeld := false }
-#guard !arrangementLawful digitisation ⟨2030, 1, 1⟩
+  { exclusive with
+    kind := .digitisation
+    durationYears := 15
+    digitisationReviewsHeld := false
+    longerDigitisationPeriodJustified := true }
+-- An arrangement effective 1 March 2022 has until the end of February 2033 for its
+-- first review. On 1 March 2033 a review that did not take place in year 11 is overdue.
+#guard arrangementLawful digitisation ⟨2030, 1, 1⟩
+#guard arrangementLawful digitisation ⟨2033, 2, 28⟩
+#guard !arrangementLawful digitisation ⟨2033, 3, 1⟩
+private def museumDeal : Arrangement :=
+  { digitisation with
+    durationYears := 25
+    publishedOnline := none
+    finalTermsOnlineOn := none
+    madePublicOfflineOn := some ⟨2022, 3, 1⟩
+    digitisationReviewDates := some [⟨2032, 3, 1⟩, ⟨2040, 2, 29⟩] }
+-- Art. 12(3) permits offline public access. The reviews fall in years 11 and 18.
+#guard arrangementLawful museumDeal ⟨2040, 3, 1⟩
+#guard !arrangementLawful { museumDeal with longerDigitisationPeriodJustified := false } ⟨2040, 3, 1⟩
+#guard !arrangementLawful { museumDeal with madePublicOfflineOn := none } ⟨2040, 3, 1⟩
+#guard !arrangementLawful { museumDeal with transparent := false } ⟨2040, 3, 1⟩
+#guard !arrangementLawful { museumDeal with digitisationReviewDates := some [⟨2032, 3, 1⟩] }
+  ⟨2040, 3, 1⟩
+-- Review on the first day of year 12 cannot be counted as the year-11 review.
+#guard !arrangementLawful { museumDeal with digitisationReviewDates := some [⟨2033, 3, 1⟩] }
+  ⟨2033, 3, 1⟩
 #guard arrangementLawful { digitisation with durationYears := 10 } ⟨2030, 1, 1⟩
 #guard !arrangementLawful { digitisation with durationYears := 10, freeCopy := false } ⟨2030, 1, 1⟩
+-- Art. 12(3): even one extra day beyond ten years requires a justified longer term.
+-- Its one-day year-11 review window is 1 March 2032 (first day outside exclusivity is 2 March).
+private def extraDay : Arrangement :=
+  { museumDeal with
+    digitisationEndExclusive := some ⟨2032, 3, 2⟩
+    digitisationReviewDates := some [] }
+#guard !arrangementLawful { extraDay with longerDigitisationPeriodJustified := false } ⟨2032, 3, 1⟩
+#guard digitisationReviewsCurrent extraDay ⟨2032, 3, 1⟩
+#guard !digitisationReviewsCurrent extraDay ⟨2032, 3, 2⟩
+#guard digitisationReviewsCurrent { extraDay with digitisationReviewDates := some [⟨2032, 3, 1⟩] }
+  ⟨2032, 3, 2⟩
+-- A seventeen-year term plus one day reaches the second review window.
+private def briefSecondWindow : Arrangement :=
+  { museumDeal with
+    digitisationEndExclusive := some ⟨2039, 3, 2⟩
+    digitisationReviewDates := some [⟨2032, 3, 1⟩] }
+#guard !digitisationReviewsCurrent briefSecondWindow ⟨2039, 3, 2⟩
+#guard digitisationReviewsCurrent
+  { briefSecondWindow with digitisationReviewDates := some [⟨2032, 3, 1⟩, ⟨2039, 3, 1⟩] }
+  ⟨2039, 3, 2⟩
 -- Art. 12(5): legacy arrangements.
 #guard legacyExistedOn .publicSectorBody = ⟨2013, 7, 17⟩
 #guard legacyTermination .publicSectorBody ⟨2050, 1, 1⟩ = ⟨2043, 7, 18⟩
