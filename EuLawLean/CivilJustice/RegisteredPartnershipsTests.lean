@@ -60,6 +60,23 @@ private def earlier : Partnership := { partners with registered := ⟨2018, 7, 3
 #guard applicableLawAt FR earlier (some { choice with attachesPropertyConsequences := false })
   none settlement false == none
 
+-- Arts. 24 and 69(3): the first partner lived in Germany at designation and in Italy when
+-- the court was seised. Assume German law treats the conduct as consent but Italian law does
+-- not, and the court finds assessment under German law unreasonable in these circumstances.
+private def italianPlea : NonConsentPlea := {
+  residenceAtSeisin := IT, unreasonableToAssessUnderPutativeLaw := true,
+  establishesNoConsentUnder := fun law => law == IT }
+private def challengedChoice (plea : NonConsentPlea) : Choice := { choice with nonConsentPleas := [plea] }
+#guard choice.terms.materiallyValid && !(challengedChoice italianPlea).valid partners
+#guard applicableLawAt FR partners (some (challengedChoice italianPlea)) none settlement false == some NL
+#guard applicableLawAt FR earlier (some (challengedChoice italianPlea)) none settlement false == none
+-- Keeping German habitual residence until seisin, or failing the unreasonableness test,
+-- defeats this plea. The later designation then brings the earlier partnership into Chapter III.
+#guard (challengedChoice { italianPlea with residenceAtSeisin := DE }).valid partners
+#guard applicableLawAt FR earlier
+  (some (challengedChoice { italianPlea with unreasonableToAssessUnderPutativeLaw := false }))
+  none settlement false == some DE
+
 private def application : Application := {
   lastResidence := BE, established := moved, attachesPropertyConsequences := true,
   significantlyLong := true, bothRelied := true, onePartnerDisagreesWithRetroactivity := false,

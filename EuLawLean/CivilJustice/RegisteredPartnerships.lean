@@ -22,7 +22,8 @@ law for the assets wherever located. The court's findings on consent, national l
 length of residence and prejudice to a third party's rights are inputs. The date queried is
 the date of the property issue, evaluated in light of choices and judicial decisions already
 made. Only one designation or change of law is evaluated at a time. If an attempted change
-is void and a prior designation survives, supply that surviving designation.
+is void and a prior designation survives, supply that surviving designation. Art. 24 is
+evaluated for the designation as a whole; the validity of individual terms is outside the model.
 -/
 
 namespace EuLaw.CivilJustice.RegisteredPartnerships
@@ -61,30 +62,55 @@ structure Partnership where
   earliestPropertyAgreement : Option Date := none
   deriving Repr
 
+/-- Art. 24(2): a partner invokes the law of habitual residence at the time the court is
+    seised to establish lack of consent to the designation. The circumstances and the effect
+    of the partner's conduct under a given law are findings of the court. -/
+structure NonConsentPlea where
+  residenceAtSeisin : Country
+  unreasonableToAssessUnderPutativeLaw : Bool
+  establishesNoConsentUnder : Country → Bool
+
+/-- Art. 24(2): the residence-law plea succeeds only if using the putative law to assess
+    the partner's conduct would be unreasonable and the residence law establishes no consent. -/
+def NonConsentPlea.succeeds (plea : NonConsentPlea) : Bool :=
+  plea.unreasonableToAssessUnderPutativeLaw && plea.establishesNoConsentUnder plea.residenceAtSeisin
+
 /-- Art. 22(1)-(3): the partners' choice and the facts relevant to its effect in time.
     The terms hold residence and nationality at conclusion, the form under Art. 23 and
-    the finding on consent under Art. 24. For a change during the partnership, `previousLaw`
-    is the law actually governing before the change, including under earlier national rules. -/
+    the finding on existence and validity under the putative law (Art. 24(1)). For a change
+    during the partnership, `previousLaw` is the law actually governing before the change,
+    including under earlier national rules. -/
 structure Choice where
   terms : MatrimonialProperty.ChoiceOfLaw
   attachesPropertyConsequences : Bool
   previousLaw : Country
   agreedRetroactivity : Bool := false
+  /-- Art. 24(2): pleas actually raised by either partner. -/
+  nonConsentPleas : List NonConsentPlea := []
 
 /-- Art. 22(1)(a)-(c), Arts. 23 and 24: the chosen law must attach property consequences
     to registered partnerships. Even without residence or nationality it can be the creation
     law. Both partners' signatures and the applicable additional formalities are required. -/
 def Choice.valid (c : Choice) (p : Partnership) : Bool :=
   c.attachesPropertyConsequences && (c.terms.eligible || c.terms.law == p.creationLaw) &&
-    c.terms.formallyValid && c.terms.materiallyValid
+    c.terms.formallyValid && c.terms.materiallyValid && !c.nonConsentPleas.any NonConsentPlea.succeeds
 
 /-- Art. 22(1): a residence or nationality link alone cannot validate a law which attaches
     no property consequences to a registered partnership. -/
 theorem choice_requires_property_consequences (c : Choice) (p : Partnership)
     (h : c.valid p = true) : c.attachesPropertyConsequences = true := by
   simp only [Choice.valid, Bool.and_eq_true] at h
-  obtain ⟨⟨⟨hasEffects, _⟩, _⟩, _⟩ := h
+  obtain ⟨⟨⟨⟨hasEffects, _⟩, _⟩, _⟩, _⟩ := h
   exact hasEffects
+
+/-- Art. 24(2): proof of non-consent by either partner defeats the designation, even if the
+    court would otherwise uphold it under the putative law. -/
+theorem successful_nonconsent_plea_invalidates_choice (c : Choice) (p : Partnership)
+    (plea : NonConsentPlea) (raised : plea ∈ c.nonConsentPleas) (proved : plea.succeeds = true) :
+    c.valid p = false := by
+  have : c.nonConsentPleas.any NonConsentPlea.succeeds = true :=
+    List.any_eq_true.mpr ⟨plea, raised, proved⟩
+  simp [Choice.valid, this]
 
 /-- Art. 22(2)-(3): for a valid choice, prospective effect is the default. Even an agreed
     retroactive change preserves the third-party right at issue if it would otherwise be
