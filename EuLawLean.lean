@@ -1075,6 +1075,8 @@ import EuLawLean.Finance.Markets
 import EuLawLean.Finance.MarketsTests
 import EuLawLean.Economy.Euro
 import EuLawLean.Economy.EuroTests
+import EuLawLean.Economy.EuroCoinAuthentication
+import EuLawLean.Economy.EuroCoinAuthenticationTests
 import EuLawLean.Economy.EuroCounterfeiting
 import EuLawLean.Economy.EuroCounterfeitingTests
 import EuLawLean.Sanctions.Terrorism
