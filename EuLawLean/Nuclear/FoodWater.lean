@@ -405,6 +405,29 @@ theorem transit_no_export_defence (r : ImplReg) (p : Product) (s : Sample) (d : 
     exportBanned (some r) p s d = true ∧ prohibited (some r) p s .transit d = false := by
   simp [exportBanned, prohibited, placedOnMarket, h, hc]
 
+/-- Arts. 3 to 5 of Regulation 2219/89: the implementation duties. -/
+structure Implementation where
+  /-- Art. 3: the Member States carry out checks that the maximum permitted levels of Art. 2
+      are observed. -/
+  checksCarriedOut : Bool
+  /-- Art. 4: each Member State communicates to the Commission the fullest information on the
+      application, in particular on cases where the levels were exceeded. -/
+  informationCommunicated : Bool
+  /-- Art. 4: the Commission forwards that information to the other Member States. -/
+  forwardedByCommission : Bool
+  /-- Art. 5: rules of application laid down by the Commission under the procedure of Art. 7 of
+      Regulation (Euratom) No 3954/87, with an ad hoc Committee. -/
+  rulesUnderArt7Procedure : Bool
+  deriving Repr
+
+/-- Arts. 3 to 5 of Regulation 2219/89: all implementation duties met. -/
+def Implementation.ok (i : Implementation) : Bool :=
+  i.checksCarriedOut && i.informationCommunicated && i.forwardedByCommission &&
+    i.rulesUnderArt7Procedure
+
+/-- Art. 4 of Regulation 2219/89: the Commission's duty to forward follows the communication. -/
+def mustForward (i : Implementation) : Bool := i.informationCommunicated
+
 end Exports
 
 /-! ## Directive 2013/51/Euratom: radioactive substances in drinking water -/

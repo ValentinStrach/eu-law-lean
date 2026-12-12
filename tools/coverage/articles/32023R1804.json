@@ -1,0 +1,60 @@
+{
+  "32023R1804": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "9",
+      "10",
+      "12",
+      "26"
+    ],
+    "note": "Targets of Arts. 3, 4, 6, 9, 10 and 12 modelled with their figures and derogations; payment and price rules of Arts. 5 and 7; deadlines of Arts. 14 to 24. Annexes and Art. 21 technical specifications not modelled.",
+    "partly": [
+      "2",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "22",
+      "24",
+      "25"
+    ],
+    "version": "02023R1804-20260108"
+  }
+}

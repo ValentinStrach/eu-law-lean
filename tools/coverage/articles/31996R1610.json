@@ -1,0 +1,55 @@
+{
+  "31996R1610": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "19a",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "3",
+      "7",
+      "13",
+      "14",
+      "19",
+      "21"
+    ],
+    "note": "Qualitative findings (patent in force, scope of the claims, first authorisation, completeness, surrender, withdrawal) are inputs; Art. 19a only points (f), (k), (m); Art. 11 not modelled.",
+    "partly": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "12",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19a",
+      "20"
+    ],
+    "version": "01996R1610-20130701"
+  }
+}

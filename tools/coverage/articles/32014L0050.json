@@ -1,0 +1,33 @@
+{
+  "32014L0050": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "note": "Art. 7(2) non-regression modelled with scores; Art. 6(5) and Art. 8(2) not modelled; Arts. 1 and 11 modelled",
+    "partly": [],
+    "version": "32014L0050"
+  }
+}
