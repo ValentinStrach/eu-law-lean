@@ -1611,3 +1611,5 @@ import EuLawLean.CivilJustice.TakingOfEvidence2001
 import EuLawLean.CivilJustice.TakingOfEvidence2001Tests
 import EuLawLean.Statistics.HouseholdStatistics
 import EuLawLean.Statistics.HouseholdStatisticsTests
+import EuLawLean.Statistics.LabourMarket
+import EuLawLean.Statistics.LabourMarketTests
