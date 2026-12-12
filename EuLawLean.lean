@@ -126,6 +126,8 @@ import EuLawLean.Fisheries.TACManagement
 import EuLawLean.Fisheries.TACManagementTests
 import EuLawLean.Fisheries.TechnicalMeasures
 import EuLawLean.Fisheries.TechnicalMeasuresTests
+import EuLawLean.Trade.FaroesSalmon
+import EuLawLean.Trade.FaroesSalmonTests
 import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.DeepSea
 import EuLawLean.Fisheries.DeepSeaTests
