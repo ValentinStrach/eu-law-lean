@@ -1697,3 +1697,11 @@ import EuLawLean.Banking.FundSpreading
 import EuLawLean.Banking.FundSpreadingTests
 import EuLawLean.Banking.FundDeferral
 import EuLawLean.Banking.FundDeferralTests
+import EuLawLean.Banking.LiquidityBuffer
+import EuLawLean.Banking.LiquidityBufferTests
+import EuLawLean.Banking.RetailOutflows
+import EuLawLean.Banking.RetailOutflowsTests
+import EuLawLean.Banking.LiquidityFlows
+import EuLawLean.Banking.LiquidityFlowsTests
+import EuLawLean.Banking.LiquidityCoverage
+import EuLawLean.Banking.LiquidityCoverageTests
