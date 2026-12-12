@@ -90,4 +90,69 @@ private def septemberSubmission : MemberStateSubmission := {
 #guard !portalIncorporationMet [] ⟨2028, 11, 30⟩ ⟨2028, 12, 4⟩ false true
 #guard !portalIncorporationMet [] ⟨2028, 11, 30⟩ ⟨2028, 12, 4⟩ true false
 
+-- Art. 8: the existing reported data go into the Portal, and the absence
+-- of reported data alone cannot establish that no diffuse-source data exist.
+private def diffusePublication : DiffuseDataPublication := ⟨true, true, true, true⟩
+#guard diffusePublication.safeguardsMet .availableAndReported == some true
+#guard ({ diffusePublication with methodologyTypeAvailable := false }).safeguardsMet
+  .availableAndReported == some false
+#guard diffusePublication.safeguardsMet .unknown == none
+#guard !diffuseReportingDelegationPermitted .availableButNotReported true false false
+#guard diffuseReportingDelegationPermitted .noDataAfterCommissionDetermination true true true
+#guard !diffuseReportingDelegationPermitted .noDataAfterCommissionDetermination true true false
+
+-- Art. 9: detecting a deficiency does not prove that it was corrected promptly.
+private def qualityReview : ReportingQuality := {
+  operatorEnsuredHighQuality := true
+  accuracyAssessed := true
+  completenessAssessed := true
+  consistencyAssessed := true
+  credibilityAssessed := true
+}
+#guard qualityReview.safeguardsMet
+#guard !({ qualityReview with credibilityAssessed := false }).safeguardsMet
+#guard ({ qualityReview with qualitativeDeficiencyFound := true }).correctionDutyMet
+#guard !({ qualityReview with
+  qualitativeDeficiencyFound := true
+  authorityRequestedCorrection := true }).correctionDutyMet
+#guard ({ qualityReview with
+  qualitativeDeficiencyFound := true
+  authorityRequestedCorrection := true
+  correctedDataProvidedWithoutDelay := true }).correctionDutyMet
+
+-- Art. 10: the period runs from submission. Both actors must facilitate access.
+#guard portalPublicAccessMet [] ⟨2028, 11, 15⟩ ⟨2028, 12, 15⟩ true true true
+#guard !portalPublicAccessMet [] ⟨2028, 11, 15⟩ ⟨2028, 12, 16⟩ true true true
+#guard !portalPublicAccessMet [] ⟨2028, 11, 15⟩ ⟨2028, 12, 15⟩ true false true
+#guard !publicLocationAccessMet false true false
+#guard publicLocationAccessMet false true true
+#guard publicLocationAccessMet true false false
+#guard memberStatePublicAccessMet true true true true false
+#guard !memberStatePublicAccessMet true true true true true
+#guard !memberStatePublicAccessMet true false true true false
+
+-- Art. 11: a lawful commercial ground for non-emissions information still
+-- requires the installation-specific entry and reasons. Emissions override it.
+private def confidentialityTransposition : EnvironmentalInformation.Transposition := {
+  grounds := [.g2d_commercial, .g1e_internalCommunications]
+}
+private def commercialDatum : WithheldPortalDatum :=
+  ⟨51, 2, false, ⟨.g2d_commercial, true, 2, 1⟩⟩
+#guard portalConfidentialityMet confidentialityTransposition [commercialDatum] [⟨51, 2, true⟩]
+#guard !portalConfidentialityMet confidentialityTransposition [commercialDatum] [⟨52, 2, true⟩]
+#guard !portalConfidentialityMet confidentialityTransposition [commercialDatum] [⟨51, 3, true⟩]
+#guard !portalConfidentialityMet confidentialityTransposition [commercialDatum] [⟨51, 2, false⟩]
+#guard !portalConfidentialityMet confidentialityTransposition
+  [{ commercialDatum with onEmissions := true }] [⟨51, 2, true⟩]
+#guard !portalConfidentialityMet confidentialityTransposition
+  [{ commercialDatum with claim := ⟨.g1e_internalCommunications, true, 2, 1⟩ }] [⟨51, 2, true⟩]
+
+-- Art. 12: accepting submissions is only one part of participation.
+private def consultation : PortalParticipation := ⟨true, true, true, true, true, true, true⟩
+#guard consultation.safeguardsMet
+#guard !({ consultation with earlyAndEffectiveOpportunities := false }).safeguardsMet
+#guard !({ consultation with allOfficialUnionLanguagesAccepted := false }).safeguardsMet
+#guard !({ consultation with commissionTookDueAccount := false }).safeguardsMet
+#guard !({ consultation with publicInformedOfOutcome := false }).safeguardsMet
+
 end EuLaw.Environment.IndustrialEmissionsPortal

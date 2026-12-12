@@ -1,11 +1,13 @@
 import EuLawLean.Time.Reg1182_71
+import EuLawLean.Environment.EnvironmentalInformation
 
 /-!
 # Regulation (EU) 2024/1244: Industrial Emissions Portal
 
 Source: https://eur-lex.europa.eu/eli/reg/2024/1244/oj/eng (OJ L, 2 May 2024).
 This module covers the application dates, the waste-transfer threshold limb,
-below-threshold declarations and transmission to the Portal. It uses Commission Implementing Decision
+below-threshold declarations, transmission to the Portal, data quality and
+public access and participation. It uses Commission Implementing Decision
 (EU) 2026/2267 (https://eur-lex.europa.eu/eli/dec_impl/2026/2267/oj/eng)
 for the declaration equivalence and Member State reporting format and timing.
 It takes waste classification, facility membership, transfer destinations
@@ -234,5 +236,150 @@ theorem portalIncorporationNeedsAgencyAssistance (holidays : List Date)
     portalIncorporationMet holidays reportingCompletedOn incorporatedOn
       allReportedDataIncorporated false = false := by
   simp [portalIncorporationMet]
+
+/-- Art. 8(1) and (3): the findings that determine publication and whether a
+    delegated act may initiate new diffuse-source reporting. -/
+inductive DiffuseDataStatus where
+  | availableAndReported | availableButNotReported | noDataAfterCommissionDetermination | unknown
+  deriving DecidableEq, Repr
+
+/-- Art. 8(1)-(2): the Commission includes existing reported data with the
+    Agency's assistance. The public can search and identify releases at an
+    adequate geographical resolution, with information about the method used. -/
+structure DiffuseDataPublication where
+  includedInPortal : Bool := false
+  agencyAssisted : Bool := false
+  geographicallyDisaggregatedSearchAndIdentification : Bool := false
+  methodologyTypeAvailable : Bool := false
+
+/-- Art. 8(1)-(2): an unknown data status leaves the publication duty unresolved. -/
+def DiffuseDataPublication.safeguardsMet (record : DiffuseDataPublication)
+    (status : DiffuseDataStatus) : Option Bool :=
+  match status with
+  | .unknown => none
+  | .availableButNotReported | .noDataAfterCommissionDetermination => some true
+  | .availableAndReported =>
+    some (record.includedInPortal && record.agencyAssisted &&
+      record.geographicallyDisaggregatedSearchAndIdentification && record.methodologyTypeAvailable)
+
+/-- Art. 8(3): the delegated reporting route requires a Commission finding of
+    no data, the Art. 16 procedure and internationally approved methods where
+    appropriate. The power is discretionary and does not create a reporting
+    duty by itself. -/
+def diffuseReportingDelegationPermitted (status : DiffuseDataStatus)
+    (article16ProcedureFollowed internationalMethodAppropriate internationalMethodUsed : Bool) :
+    Bool :=
+  status == .noDataAfterCommissionDetermination && article16ProcedureFollowed &&
+    (!internationalMethodAppropriate || internationalMethodUsed)
+
+/-- Art. 9(1)-(2): operator assurance and the authority's quality assessment
+    are distinct. These facts concern an installation reporting under Art. 6. -/
+structure ReportingQuality where
+  operatorEnsuredHighQuality : Bool := false
+  accuracyAssessed : Bool := false
+  completenessAssessed : Bool := false
+  consistencyAssessed : Bool := false
+  credibilityAssessed : Bool := false
+  qualitativeDeficiencyFound : Bool := false
+  authorityRequestedCorrection : Bool := false
+  correctedDataProvidedWithoutDelay : Bool := false
+
+/-- Art. 9(2): a request following a deficiency requires correction without delay.
+    The contextual finding of delay is supplied as an input. -/
+def ReportingQuality.correctionDutyMet (record : ReportingQuality) : Bool :=
+  !(record.qualitativeDeficiencyFound && record.authorityRequestedCorrection) ||
+    record.correctedDataProvidedWithoutDelay
+
+/-- Art. 9(1)-(2): check the operator's and authority's respective quality duties. -/
+def ReportingQuality.safeguardsMet (record : ReportingQuality) : Bool :=
+  record.operatorEnsuredHighQuality && record.accuracyAssessed &&
+    record.completenessAssessed && record.consistencyAssessed &&
+    record.credibilityAssessed && record.correctionDutyMet
+
+/-- Art. 10(1), Regulation (EEC, Euratom) No 1182/71, Art. 3: check timely,
+    free online access to the data included in the Portal. The clock starts
+    at submission of the relevant Member State reporting, independently of
+    the later incorporation check in Art. 7(2). -/
+def portalPublicAccessMet (holidays : List Date) (submittedOn publishedOn : Date)
+    (portalDataPublicOnline freeOfCharge agencyAssisted : Bool) : Bool :=
+  decide (submittedOn.Valid ∧ publishedOn.Valid ∧ submittedOn ≤ publishedOn ∧
+    publishedOn ≤ Reg1182_71.periodEndDate holidays submittedOn (.months 1)) &&
+    portalDataPublicOnline && freeOfCharge && agencyAssisted
+
+/-- Art. 10(2): where access is difficult, both the Commission and the
+    Member State must facilitate electronic access in public locations. -/
+def publicLocationAccessMet (portalEasilyAccessible commissionFacilitated memberStateFacilitated :
+    Bool) : Bool :=
+  portalEasilyAccessible || (commissionFacilitated && memberStateFacilitated)
+
+/-- Art. 10(3): national access covers reported Art. 6 data and any available
+    Art. 8(1) data, subject to lawful confidentiality. It is continuous, free
+    of charge and does not require registration. -/
+def memberStatePublicAccessMet (article6DataAvailable diffuseDataAvailableWhenRequired
+    continuous freeOfCharge registrationRequired : Bool) : Bool :=
+  article6DataAvailable && diffuseDataAvailableWhenRequired && continuous &&
+    freeOfCharge && !registrationRequired
+
+/-- Art. 10(3): compulsory registration is incompatible with public access. -/
+theorem mandatoryRegistrationPrecludesMemberStatePublicAccess
+    (article6DataAvailable diffuseDataAvailableWhenRequired continuous freeOfCharge : Bool) :
+    memberStatePublicAccessMet article6DataAvailable diffuseDataAvailableWhenRequired
+      continuous freeOfCharge true = false := by
+  simp [memberStatePublicAccessMet]
+
+/-- Art. 11 and Directive 2003/4/EC, Art. 4(2): one withheld data item and
+    its confidentiality evidence. Installation and item identifiers are
+    local to one Member State's report for the reporting year. -/
+structure WithheldPortalDatum where
+  installationId : Nat
+  datumId : Nat
+  onEmissions : Bool
+  claim : EnvironmentalInformation.Claim
+
+/-- Art. 11: the report identifies the withheld datum and provides reasons
+    separately for the installation concerned. -/
+structure PortalWithholdingNotice where
+  installationId : Nat
+  datumId : Nat
+  reasonsProvided : Bool
+
+/-- Art. 11 refers to Art. 4(2) of Directive 2003/4/EC. Grounds for refusal
+    under Art. 4(1) are outside that cross-reference. -/
+private def isArticle4_2Ground : EnvironmentalInformation.Ground → Bool
+  | .g1a_notHeld | .g1b_manifestlyUnreasonable | .g1c_tooGeneral
+  | .g1d_unfinished | .g1e_internalCommunications => false
+  | _ => true
+
+/-- Art. 11: check each withheld datum for a lawful confidentiality basis and
+    a matching, reasoned notice in the Member State's Art. 7(1) report.
+    The environmental information model supplies the emissions safeguard
+    and public-interest weighing under Directive 2003/4/EC, Art. 4(2). -/
+def portalConfidentialityMet (ms : EnvironmentalInformation.Transposition)
+    (withheld : List WithheldPortalDatum) (notices : List PortalWithholdingNotice) : Bool :=
+  withheld.all fun item =>
+    isArticle4_2Ground item.claim.ground &&
+    EnvironmentalInformation.claimSucceeds ms item.onEmissions item.claim &&
+    notices.any fun notice => notice.installationId == item.installationId &&
+      notice.datumId == item.datumId && notice.reasonsProvided
+
+/-- Art. 12(1)-(3): participation in further development of the Portal,
+    including in capacity-building and amendments. Reasonableness of the
+    time allowed and due regard to submissions are contextual inputs. -/
+structure PortalParticipation where
+  earlyAndEffectiveOpportunities : Bool := false
+  capacityBuildingAndAmendmentsCovered : Bool := false
+  commentsInformationAnalysesAndOpinionsAccepted : Bool := false
+  reasonableTimeAllowed : Bool := false
+  allOfficialUnionLanguagesAccepted : Bool := false
+  commissionTookDueAccount : Bool := false
+  publicInformedOfOutcome : Bool := false
+
+/-- Art. 12(1)-(3): participation requires the opportunity to contribute,
+    due consideration and public information about the outcome. -/
+def PortalParticipation.safeguardsMet (record : PortalParticipation) : Bool :=
+  record.earlyAndEffectiveOpportunities && record.capacityBuildingAndAmendmentsCovered &&
+    record.commentsInformationAnalysesAndOpinionsAccepted && record.reasonableTimeAllowed &&
+    record.allOfficialUnionLanguagesAccepted && record.commissionTookDueAccount &&
+    record.publicInformedOfOutcome
 
 end EuLaw.Environment.IndustrialEmissionsPortal
