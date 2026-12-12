@@ -111,6 +111,62 @@ def airportFile (decisions : List (Nat × Decision)) (notice : Option Nat) : Not
 #guard mayImplement commissionHolidays .notifiable
   (airportFile [(day 2026 6 1, .openFormal), (day 2026 12 15, .conditional)] none)
   (day 2026 12 15)
+
+-- Art. 4(5), (6): the notifying State and the Commission agree on 20 April (in response
+-- to a timely, reasoned written request) to extend this file through 30 June. The 11 May
+-- notice in the ordinary file above now leaves the standstill in force on 5 June.
+private def extension : PreliminaryChange :=
+  ⟨day 2026 4 20, day 2026 6 30, .extension true true⟩
+private def mayNotice := airportFile [] (some (day 2026 5 11))
+
+#guard mayNotice.preliminaryEnd commissionHolidays [extension] == day 2026 6 30
+#guard unlawful commissionHolidays .notifiable mayNotice (day 2026 6 5) [extension]
+#guard !mayImplement commissionHolidays .notifiable mayNotice (day 2026 7 31) [extension]
+#guard mayImplement commissionHolidays .notifiable mayNotice (day 2026 6 5)
+    [{ extension with basis := .extension true false }]
+#guard mayImplement commissionHolidays .notifiable mayNotice (day 2026 6 5)
+    [{ extension with basis := .extension false true }]
+-- While the period is running the Commission may still expressly approve the aid.
+#guard mayImplement commissionHolidays .notifiable
+    (airportFile [(day 2026 5 28, .compatible)] none) (day 2026 5 28) [extension]
+-- Both parties may agree on the last day; the day after expiry is too late.
+#guard mayNotice.preliminaryEnd commissionHolidays [{ extension with onDay := day 2026 5 4 }]
+    == day 2026 6 30
+#guard mayNotice.preliminaryEnd commissionHolidays [{ extension with onDay := day 2026 5 5 }]
+    == day 2026 5 4
+-- Notice on the final day is still premature. A fresh notice received 1 July releases
+-- the standstill on 24 July: 21 July is a Commission holiday.
+#guard (airportFile [] (some (day 2026 6 30))).lorenzStart commissionHolidays [extension] == none
+private def julyNotice := airportFile [] (some (day 2026 7 1))
+#guard !mayImplement commissionHolidays .notifiable julyNotice (day 2026 7 23) [extension]
+#guard mayImplement commissionHolidays .notifiable julyNotice (day 2026 7 24) [extension]
+#guard !mayImplement commissionHolidays .notifiable
+    (airportFile [(day 2026 7 23, .openFormal)] (some (day 2026 7 1))) (day 2026 7 24) [extension]
+
+-- Art. 4(5), last sentence: the Commission sets a shorter period ending 30 March.
+-- A 31 March notice starts a valid 15-working-day window even before the ordinary 4 May end.
+private def shortened : PreliminaryChange :=
+  ⟨day 2026 3 12, day 2026 3 30, .shorterLimitFixedByCommission⟩
+private def marchNotice := airportFile [] (some (day 2026 3 31))
+#guard !mayImplement commissionHolidays .notifiable marchNotice (day 2026 4 25)
+#guard !mayImplement commissionHolidays .notifiable marchNotice (day 2026 4 24) [shortened]
+#guard mayImplement commissionHolidays .notifiable marchNotice (day 2026 4 25) [shortened]
+-- A purported shortening cannot lengthen the period, terminate it before notification,
+-- or backdate expiry to a day before the Commission fixed it.
+#guard marchNotice.preliminaryEnd commissionHolidays [{ shortened with newLastDay := day 2026 6 1 }]
+    == day 2026 5 4
+#guard marchNotice.preliminaryEnd commissionHolidays
+    [⟨day 2026 2 20, day 2026 3 2, .shorterLimitFixedByCommission⟩] == day 2026 5 4
+#guard marchNotice.preliminaryEnd commissionHolidays [{ shortened with onDay := day 2026 3 31 }]
+    == day 2026 5 4
+-- A one-month period from 2 March ends on 7 April after the Commission's Easter holidays.
+#guard marchNotice.preliminaryEnd commissionHolidays [{ shortened with newLastDay := day 2026 4 2 }]
+    == day 2026 4 7
+-- A second agreed extension after the ordinary deadline but before the extended deadline
+-- remains effective, even if the two agreements are not listed in chronological order.
+#guard mayNotice.preliminaryEnd commissionHolidays
+    [⟨day 2026 6 12, day 2026 7 31, .extension true true⟩, extension] == day 2026 7 31
+
 -- Art. 9(6): formal investigation opened on 16 June 2025, 18-month target 16 December 2026.
 #guard Date.ofDays (formalTarget commissionHolidays ⟨2025, 6, 16⟩) == ⟨2026, 12, 16⟩
 -- An Art. 9(7) request on 10 December 2026 is premature; one on 4 January 2027 is not.

@@ -7,7 +7,8 @@ Sources, retrieved from CELLAR on 10 December 2026:
 * Council Regulation (EU) 2015/1589 of 13 July 2015 laying down detailed rules for the
   application of Article 108 TFEU (codification), OJ L 248, 24.9.2015, p. 9,
   <http://publications.europa.eu/resource/celex/32015R1589>. Unamended: the only consolidated
-  version is 02015R1589-20150924.
+  version is 02015R1589-20150924. Art. 4(5) and (6) checked against that consolidation
+  in French and the English OJ text: <https://eur-lex.europa.eu/eli/reg/2015/1589/oj/eng>.
 * Commission Regulation (EC) No 794/2004 implementing it, consolidated version
   02004R0794-20250813, last amended by Commission Implementing Regulation (EU) 2025/905 of
   12 May 2025 (OJ L, 13.6.2025; corrigendum OJ L, 17.7.2026): Art. 4 (simplified notification),
@@ -60,11 +61,15 @@ exceed its incremental costs over its duration (T-196/04 Ryanair v Commission (C
 
 ## Arts. 2 to 4, 9: notified aid
 
+The Art. 4(5) time limit concerns duly notified aid. In cases of possible unlawful aid,
+Art. 15(2) expressly releases the Commission from that time limit.
+
 * Art. 2: new aid is notified in sufficient time; Art. 3 (standstill, Art. 108(3) last
   sentence TFEU): it shall not be put into effect before the Commission has taken, or is deemed
   to have taken, a decision authorising it.
 * Art. 4(5): the preliminary examination decision (no aid, no objections, or opening) is taken
-  within 2 months, beginning on the day following receipt of a complete notification.
+  within 2 months, beginning on the day following receipt of a complete notification, subject
+  to an extension agreed by both parties or a shorter time limit fixed by the Commission.
 * Art. 4(6) (Case 120/73 Lorenz): if no decision is taken within that period, the aid is deemed
   authorised; the Member State may implement it after giving prior notice, unless the
   Commission takes a decision within 15 working days following receipt of the notice. Deemed
@@ -363,10 +368,63 @@ structure Notified where
   /-- Day the Commission received the Member State's Art. 4(6) prior notice, if any. -/
   lorenzNotice : Option Nat
 
-/-- Art. 4(5) and 794/2004 Art. 8: last day of the preliminary examination (2 months from the
+/-- Art. 4(5) and 794/2004 Art. 8: ordinary last day of the preliminary examination (2 months from the
     day following receipt of the complete notification, computed under Regulation 1182/71). -/
 def prelimEnd (hol : List Date) (complete : Date) : Nat :=
   Reg1182_71.periodEnd hol complete (.months 2)
+
+/-- Art. 4(5), fourth and fifth sentences: extension needs both consents; where appropriate
+    the Commission can set a shorter time limit on its own. -/
+inductive PreliminaryChangeBasis where
+  | extension (commissionConsented memberStateConsented : Bool)
+  | shorterLimitFixedByCommission
+  deriving Repr
+
+/-- Art. 4(5): day on which the agreement was reached or the shorter limit fixed, and the
+    last day specified by the revised period, in day numbers. The duration in months or
+    working days and compliance of any request with Regulation 794/2004 Art. 8(2), (6)
+    (substantiation, written submission at least two working days before expiry) are
+    upstream facts. An extension request alone does not establish both consents. -/
+structure PreliminaryChange where
+  onDay : Nat
+  newLastDay : Nat
+  basis : PreliminaryChangeBasis
+  deriving Repr
+
+/-- Art. 4(5), (6): update a still-running period. Day-level assumption: agreement or fixing
+    on the last day is timely; an expired period cannot be reopened and shortening cannot
+    backdate expiry. Successive changes are compared with the then-applicable end. An effective
+    end must follow the complete notification. Regulation 1182/71 Art. 3(4) moves a non-working
+    last day to the following working day. -/
+def PreliminaryChange.apply (hol : List Date) (complete currentEnd : Nat)
+    (change : PreliminaryChange) : Nat :=
+  let newEnd := nextWorkingDay hol change.newLastDay
+  let authorised := match change.basis with
+    | .extension commission state => commission && state && decide (currentEnd < newEnd)
+    | .shorterLimitFixedByCommission => decide (newEnd < currentEnd)
+  if authorised && decide (change.onDay ≤ currentEnd ∧ complete < newEnd ∧ change.onDay ≤ newEnd)
+  then newEnd else currentEnd
+
+/-- Art. 4(5): take successive changes in date order, preserving input order within a day.
+    With no changes this is the ordinary two-month limit. -/
+def Notified.preliminaryEnd (hol : List Date) (n : Notified)
+    (changes : List PreliminaryChange := []) : Nat :=
+  let ordered := changes.mergeSort (fun a b => a.onDay ≤ b.onDay)
+  ordered.foldl (fun lastDay change => change.apply hol n.complete.toDays lastDay)
+    (prelimEnd hol n.complete)
+
+/-- Art. 4(5): one party's consent alone cannot extend the preliminary examination. -/
+theorem unilateral_extension_ineffective (hol : List Date) (complete current onDay newLastDay : Nat)
+    (commission state : Bool) (missing : (commission && state) = false) :
+    (PreliminaryChange.mk onDay newLastDay (.extension commission state)).apply hol complete current =
+      current := by
+  simp [PreliminaryChange.apply, missing]
+
+/-- Art. 4(5), (6): a change made after expiry, of either kind, cannot undo the expiry. -/
+theorem amendment_after_expiry_ineffective (hol : List Date) (complete current : Nat)
+    (change : PreliminaryChange) (late : current < change.onDay) :
+    change.apply hol complete current = current := by
+  simp [PreliminaryChange.apply, Nat.not_le.mpr late]
 
 /-- Art. 4(6): last day of the Commission's 15 working days after receipt of the notice. -/
 def lorenzWindowEnd (hol : List Date) (notice : Nat) : Nat := addWorkingDays hol notice 15
@@ -375,63 +433,69 @@ def lorenzWindowEnd (hol : List Date) (notice : Nat) : Nat := addWorkingDays hol
 def Notified.decidedBy (n : Notified) (d : Nat) : Bool := n.decisions.any (fun p => decide (p.1 ≤ d))
 
 /-- Art. 4(6): first day on which the Member State may implement deemed-authorised aid. The
-    notice counts only once the 2-month period has expired without decision; implementation is
-    blocked if the Commission decides before the end of the 15 working days. -/
-def Notified.lorenzStart (hol : List Date) (n : Notified) : Option Nat :=
+    notice counts only after the applicable Art. 4(5) period has expired without a decision;
+    a decision through the last of the 15 working days blocks the Lorenz route. -/
+def Notified.lorenzStart (hol : List Date) (n : Notified)
+    (changes : List PreliminaryChange := []) : Option Nat :=
   match n.lorenzNotice with
   | none => none
   | some k =>
-    if prelimEnd hol n.complete < k && !n.decidedBy (lorenzWindowEnd hol k) then
+    if n.preliminaryEnd hol changes < k && !n.decidedBy (lorenzWindowEnd hol k) then
       some (lorenzWindowEnd hol k + 1)
     else none
 
 /-- Art. 3: the notified aid may be put into effect on day `t`: after an authorising decision,
     or under Art. 4(6). -/
-def Notified.mayImplement (hol : List Date) (n : Notified) (t : Nat) : Bool :=
+def Notified.mayImplement (hol : List Date) (n : Notified) (t : Nat)
+    (changes : List PreliminaryChange := []) : Bool :=
   n.decisions.any (fun p => decide (p.1 ≤ t) && p.2.authorises) ||
-    match n.lorenzStart hol with
+    match n.lorenzStart hol changes with
     | some s => decide (s ≤ t)
     | none => false
 
 /-- Whether a measure with the given status may be implemented on day `t`. -/
-def mayImplement (hol : List Date) (s : Status) (n : Notified) (t : Nat) : Bool :=
+def mayImplement (hol : List Date) (s : Status) (n : Notified) (t : Nat)
+    (changes : List PreliminaryChange := []) : Bool :=
   match s with
-  | .notifiable => n.mayImplement hol t
+  | .notifiable => n.mayImplement hol t changes
   | _ => true
 
 /-- Art. 1(f): unlawful aid: new aid put into effect in breach of Art. 108(3). -/
-def unlawful (hol : List Date) (s : Status) (n : Notified) (implemented : Nat) : Bool :=
-  !mayImplement hol s n implemented
+def unlawful (hol : List Date) (s : Status) (n : Notified) (implemented : Nat)
+    (changes : List PreliminaryChange := []) : Bool :=
+  !mayImplement hol s n implemented changes
 
 /-- Standstill (Art. 3): notifiable aid may be implemented only after an authorising decision or
     the Lorenz procedure. -/
-theorem standstill (hol : List Date) (n : Notified) (t : Nat)
-    (h : mayImplement hol .notifiable n t = true) :
+theorem standstill (hol : List Date) (n : Notified) (t : Nat) {changes : List PreliminaryChange}
+    (h : mayImplement hol .notifiable n t changes = true) :
     (∃ p ∈ n.decisions, p.1 ≤ t ∧ p.2.authorises = true) ∨
-      ∃ s, n.lorenzStart hol = some s ∧ s ≤ t := by
+      ∃ s, n.lorenzStart hol changes = some s ∧ s ≤ t := by
   simp only [mayImplement, Notified.mayImplement, Bool.or_eq_true, List.any_eq_true,
     Bool.and_eq_true, decide_eq_true_eq] at h
   rcases h with ⟨p, hp, h1, h2⟩ | h
   · exact Or.inl ⟨p, hp, h1, h2⟩
   · right
-    revert h; cases n.lorenzStart hol with
+    revert h; cases n.lorenzStart hol changes with
     | none => simp
     | some s => intro h; exact ⟨s, rfl, by simpa using h⟩
 
 /-- Without any decision or Lorenz notice, notifiable aid can never be implemented. -/
-theorem no_decision_no_implementation (hol : List Date) (c : Date) (t : Nat) :
-    mayImplement hol .notifiable ⟨c, [], none⟩ t = false := by
+theorem no_decision_no_implementation (hol : List Date) (c : Date) (t : Nat)
+    (changes : List PreliminaryChange := []) :
+    mayImplement hol .notifiable ⟨c, [], none⟩ t changes = false := by
   simp [mayImplement, Notified.mayImplement, Notified.lorenzStart]
 
 /-- Non-notifiable measures (no aid, existing aid, exempted aid) are never unlawful. -/
 theorem not_unlawful_unless_notifiable (hol : List Date) (s : Status) (n : Notified) (t : Nat)
-    (h : s ≠ .notifiable) : unlawful hol s n t = false := by
+    (h : s ≠ .notifiable) (changes : List PreliminaryChange := []) :
+    unlawful hol s n t changes = false := by
   cases s <;> simp_all [unlawful, mayImplement]
 
 /-- Lorenz: implementation is possible only after the 15 working days following the notice, so
     at least 16 calendar days after it. -/
 theorem lorenz_after_window (hol : List Date) (n : Notified) (s : Nat)
-    (h : n.lorenzStart hol = some s) :
+    {changes : List PreliminaryChange} (h : n.lorenzStart hol changes = some s) :
     ∃ k, n.lorenzNotice = some k ∧ lorenzWindowEnd hol k < s ∧ k + 15 < s := by
   unfold Notified.lorenzStart at h
   cases hk : n.lorenzNotice with
@@ -445,17 +509,24 @@ theorem lorenz_after_window (hol : List Date) (n : Notified) (s : Nat)
       exact ⟨k, rfl, Nat.lt_succ_self _, by unfold lorenzWindowEnd; omega⟩
     · cases h
 
-/-- Lorenz: a notice given before the 2-month period has expired is of no effect. -/
+/-- Art. 4(6): notice on or before the last day of the applicable period is ineffective. -/
+theorem lorenz_premature_for_period (hol : List Date) (n : Notified) (k : Nat)
+    (changes : List PreliminaryChange) (hk : n.lorenzNotice = some k)
+    (h : k ≤ n.preliminaryEnd hol changes) : n.lorenzStart hol changes = none := by
+  simp [Notified.lorenzStart, hk, Nat.not_lt_of_ge h]
+
+/-- Art. 4(6): in a file without a changed period the ordinary two-month limit governs. -/
 theorem lorenz_premature (hol : List Date) (n : Notified) (k : Nat)
     (hk : n.lorenzNotice = some k) (h : k ≤ prelimEnd hol n.complete) :
     n.lorenzStart hol = none := by
-  simp [Notified.lorenzStart, hk]; intro h'; omega
+  exact lorenz_premature_for_period hol n k [] hk (by simpa [Notified.preliminaryEnd] using h)
 
 /-- Lorenz: a decision taken within the 15 working days after the notice blocks implementation
     under Art. 4(6). -/
 theorem lorenz_blocked (hol : List Date) (n : Notified) (k d : Nat) (dec : Decision)
     (hk : n.lorenzNotice = some k) (hd : (d, dec) ∈ n.decisions)
-    (h : d ≤ lorenzWindowEnd hol k) : n.lorenzStart hol = none := by
+    (h : d ≤ lorenzWindowEnd hol k) (changes : List PreliminaryChange := []) :
+    n.lorenzStart hol changes = none := by
   have : n.decidedBy (lorenzWindowEnd hol k) = true := by
     simp only [Notified.decidedBy, List.any_eq_true, decide_eq_true_eq]
     exact ⟨(d, dec), hd, h⟩
