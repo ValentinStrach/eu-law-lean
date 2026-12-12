@@ -164,6 +164,41 @@ private def scratchedPanel : ObjectiveDeviation := ⟨"scratched front panel", t
 #guard !({ contractFeatures := false, deviations := [scratchedPanel] } : ConformityFacts).conforms
 #guard !({ incorrectInstallation := true } : ConformityFacts).conforms
 
+-- Art. 7(1)(d),(2): a laptop lasts the normal ten hours. Its producer advertised
+-- fifteen hours in the relevant use conditions, a performance the buyer could reasonably
+-- expect on those facts. The seller made no separate contractual promise.
+private def batteryLife : ObjectiveDeviation := ⟨"ten hours instead of the advertised fifteen", false, false⟩
+private def producerAd : PublicStatement := {}
+private def laptopWith (statements : List PublicStatement) : ConformityFacts :=
+  { statementShortfalls := [⟨batteryLife, statements⟩] }
+
+#guard !(laptopWith [producerAd]).conforms
+#guard (laptopWith []).conforms
+-- An unrelated reviewer's own estimate creates no seller obligation through Art. 7(1)(d).
+#guard (laptopWith [{ fromSellerOrEarlierLinkOrOnTheirBehalf := false }]).conforms
+-- Art. 7(2)(a): the seller proves both actual and reasonable ignorance of the producer's ad.
+#guard (laptopWith [{ sellerShowsUnaware := true, sellerShowsCouldNotReasonablyKnow := true }]).conforms
+#guard !(laptopWith [{ sellerShowsUnaware := true }]).conforms
+-- Art. 7(2)(b): the campaign was corrected comparably before the sale. A correction made
+-- only after the sale, or in a non-comparable way, does not discharge the seller.
+private def correctedAd : PublicStatement :=
+  { sellerShowsCorrectionByConclusion := true, sellerShowsSameOrComparableManner := true }
+#guard (laptopWith [correctedAd]).conforms
+#guard !(laptopWith [{ correctedAd with sellerShowsCorrectionByConclusion := false }]).conforms
+#guard !(laptopWith [{ correctedAd with sellerShowsSameOrComparableManner := false }]).conforms
+-- A still-current, independent fifteen-hour advertisement continues to support the expectation.
+#guard !(laptopWith [correctedAd, producerAd]).conforms
+-- Art. 7(2)(c): the seller establishes the purchase decision could not have been influenced.
+#guard (laptopWith [{ sellerShowsPurchaseCouldNotBeInfluenced := true }]).conforms
+-- Art. 7(5): specific acceptance of the battery shortfall can excuse it. Accepting a
+-- scratch does not excuse the battery, and a corrected ad cannot cure a separate update defect.
+private def acceptedBatteryLife : ObjectiveDeviation :=
+  { batteryLife with specificallyInformed := true, expresslyAndSeparatelyAccepted := true }
+#guard ({ statementShortfalls := [⟨acceptedBatteryLife, [producerAd]⟩] } : ConformityFacts).conforms
+#guard !{ (laptopWith [producerAd]) with deviations := [scratchedPanel] }.conforms
+#guard !{ (laptopWith [correctedAd]) with necessaryUpdates := false }.conforms
+#guard !{ (laptopWith [correctedAd]) with normalQualities := false }.conforms
+
 /-! ## Digital Content Directive (EU) 2019/770 -/
 
 namespace DCD

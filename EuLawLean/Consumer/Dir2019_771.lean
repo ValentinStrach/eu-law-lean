@@ -37,7 +37,9 @@ Art. 25 review of Directive 2019/771 (Art. 19(5) of Directive 2024/1799).
 
 Modelled:
 * Arts. 5 to 8: conformity requirements (subjective, objective, updates, installation), with
-  Art. 7(4) (updates not installed) and Art. 7(5) (accepted deviation).
+  public statements and the three seller defences under Art. 7(1)(d) and (2),
+  Art. 7(4) (updates not installed) and Art. 7(5) (accepted deviation). Compliance with
+  the applicable duration of the update duty in Art. 7(3) is a finding supplied by the caller.
 * Art. 10(1), (2), (2a), (3), (5a), (6): the liability period and the Member State options.
 * Art. 11: reversal of the burden of proof, one year or two years.
 * Art. 12: optional notification duty, at least two months.
@@ -79,10 +81,59 @@ structure ObjectiveDeviation where
 def ObjectiveDeviation.accepted (d : ObjectiveDeviation) : Bool :=
   d.specificallyInformed && d.expresslyAndSeparatelyAccepted
 
+/-- Art. 7(1)(d),(2): one public statement about the goods, including advertising and
+    labelling. The source must be the seller or an earlier link in the chain, including the
+    producer, or someone speaking on their behalf. The exception findings are facts the
+    seller has proved. An ordinary failure to notice a statement does not suffice. -/
+structure PublicStatement where
+  fromSellerOrEarlierLinkOrOnTheirBehalf : Bool := true
+  sellerShowsUnaware : Bool := false
+  sellerShowsCouldNotReasonablyKnow : Bool := false
+  sellerShowsCorrectionByConclusion : Bool := false
+  sellerShowsSameOrComparableManner : Bool := false
+  sellerShowsPurchaseCouldNotBeInfluenced : Bool := false
+  deriving Repr, DecidableEq
+
+/-- Art. 7(1)(d),(2)(a)-(c): whether this statement must be taken into account when
+    assessing the characteristics a consumer may reasonably expect, given the nature of the
+    goods. Each of the three defences is sufficient independently. -/
+def PublicStatement.bindsSeller (s : PublicStatement) : Bool :=
+  s.fromSellerOrEarlierLinkOrOnTheirBehalf &&
+    !((s.sellerShowsUnaware && s.sellerShowsCouldNotReasonablyKnow) ||
+      (s.sellerShowsCorrectionByConclusion && s.sellerShowsSameOrComparableManner) ||
+      s.sellerShowsPurchaseCouldNotBeInfluenced)
+
+/-- Art. 7(1)(d),(2),(5): an observed shortfall from one characteristic that would be
+    reasonably expected in light of the nature of the goods and the listed statements.
+    Each listed statement supports this finding on the facts if binding. A statement that
+    creates no such reasonable expectation supplies no basis for a shortfall.
+    Record the specific acceptance here if the seller invokes Art. 7(5) for this same
+    characteristic. -/
+structure PublicStatementShortfall where
+  departure : ObjectiveDeviation
+  supportingStatements : List PublicStatement
+  deriving Repr, DecidableEq
+
+/-- Art. 7(1)(d),(2),(5): a shortfall on the basis of public statements defeats objective
+    conformity when a supporting statement binds and the consumer did not validly accept
+    the departure. Another, ordinary basis for expecting the same quality remains separate. -/
+def PublicStatementShortfall.defeatsConformity (s : PublicStatementShortfall) : Bool :=
+  s.supportingStatements.any PublicStatement.bindsSeller && !s.departure.accepted
+
+/-- Art. 7(2): excusing a statement does not release the seller from a separate statement
+    supporting the same unaccepted shortfall. -/
+theorem binding_statement_still_counts (d : ObjectiveDeviation) (s : PublicStatement)
+    (others : List PublicStatement) (binding : s.bindsSeller = true) (unaccepted : d.accepted = false) :
+    (PublicStatementShortfall.mk d (s :: others)).defeatsConformity = true := by
+  simp [PublicStatementShortfall.defeatsConformity, binding, unaccepted]
+
 /-- Facts on the goods relevant to conformity. Record each particular deviation to be assessed
     under Art. 7(5) in `deviations`. The objective requirement flags describe the remaining
     characteristics. For example, an agreed scratch goes in the list and missing instructions
-    can be recorded by setting `expectedAccessories` to false. -/
+    can be recorded by setting `expectedAccessories` to false. Use `statementShortfalls`
+    for particular departures assessed on the basis of a public statement, recording their
+    acceptance there once. Both lists describe observed departures other than issues
+    caused solely by qualifying non-installation of an update under Art. 7(4). -/
 structure ConformityFacts where
   /-- Art. 6(a): description, type, quantity, quality, functionality, compatibility,
       interoperability and other features required by the contract. -/
@@ -101,10 +152,11 @@ structure ConformityFacts where
   expectedAccessories : Bool := true
   /-- Art. 7(1)(d) as amended by Directive 2024/1799: quantity, qualities and features,
       including durability, repairability, functionality, compatibility and security, normal
-      for goods of the same type. -/
+      for goods of the same type and reasonably expected given their nature, independently
+      of any shortfalls recorded in the lists. -/
   normalQualities : Bool := true
-  /-- Art. 7(3): goods with digital elements receive the updates needed to stay in
-      conformity. -/
+  /-- Art. 7(3): the consumer is informed of and supplied with necessary updates (including
+      security updates) throughout the applicable period. Its duration is a case input. -/
   necessaryUpdates : Bool := true
   /-- Art. 7(5): a separate record for each particular deviation, including deviations
       within the same objective requirement. -/
@@ -116,17 +168,20 @@ structure ConformityFacts where
   /-- Art. 8: incorrect installation by the seller, or by the consumer because of shortcomings
       in the instructions. -/
   incorrectInstallation : Bool := false
+  /-- Art. 7(1)(d),(2),(5): actual shortfalls potentially supported by public statements. -/
+  statementShortfalls : List PublicStatementShortfall := []
   deriving Repr, DecidableEq
 
 /-- Art. 6: subjective requirements met. -/
 def ConformityFacts.subjective (f : ConformityFacts) : Bool :=
   f.contractFeatures && f.particularPurpose && f.contractAccessories && f.contractUpdates
 
-/-- Art. 7(1), (3) to (5): each listed deviation needs its own acceptance. The remaining
+/-- Art. 7(1)-(5): check ordinary deviations and statement-based shortfalls separately. The remaining
     characteristics must meet the objective requirements, subject to the exclusion for a
     defect caused solely by the failure to install an update under Art. 7(4). -/
 def ConformityFacts.objective (f : ConformityFacts) : Bool :=
   f.deviations.all ObjectiveDeviation.accepted &&
+    !f.statementShortfalls.any PublicStatementShortfall.defeatsConformity &&
     (f.onlyUninstalledUpdate ||
       (f.normalPurpose && f.sample && f.expectedAccessories && f.normalQualities &&
         f.necessaryUpdates))
