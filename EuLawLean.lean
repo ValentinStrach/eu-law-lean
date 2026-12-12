@@ -456,6 +456,8 @@ import EuLawLean.Budget.EPPOTests
 import EuLawLean.Banking.Resolution
 import EuLawLean.Banking.SSM
 import EuLawLean.Banking.SSMTests
+import EuLawLean.Banking.SSMFramework
+import EuLawLean.Banking.SSMFrameworkTests
 import EuLawLean.Banking.Funding
 import EuLawLean.Banking.InvestmentFirms
 import EuLawLean.Banking.InvestmentFirmsTests
