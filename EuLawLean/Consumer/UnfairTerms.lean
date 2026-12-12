@@ -402,7 +402,10 @@ theorem no_severance_altering_substance (n : NationalLaw) (p : Parties) (element
 
 /-- Art. 6(2): the choice and the court's finding about the contract's territorial links.
     Under C-70/03, paras. 32 and 33, the finding can take account of different ties.
-    Residence and place of conclusion are not cumulative prerequisites. -/
+    Residence and place of conclusion are not cumulative prerequisites. Supply facts for
+    the contract at conclusion. A later EU accession alone does not bring a pre-accession
+    domestic contract under the Directive (Tudoran, C-92/14, paras. 25 to 29). The calling
+    assessment must establish the Directive's temporal application in the forum. -/
 structure LawChoice where
   nonMemberLawChosen : Bool
   closeConnectionToMemberStates : Bool

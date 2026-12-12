@@ -209,6 +209,9 @@ private def agreementDate : Date := ⟨2025, 6, 12⟩
   agreementDate .b2c
 #guard !LawChoice.triggersSafeguard { connectedChoice with nonMemberLawChosen := false }
   agreementDate .b2c
+-- A contract concluded in Romania in October 2006 whose territorial connections were
+-- exclusively Romanian then. Later accession does not supply an EU connection at conclusion.
+#guard !LawChoice.triggersSafeguard ⟨true, false⟩ ⟨2006, 10, 5⟩ .b2c
 #guard !connectedChoice.triggersSafeguard agreementDate soleTrader
 #guard !connectedChoice.triggersSafeguard ⟨1994, 12, 31⟩ .b2c
 #guard termBindsAfterChoice connectedChoice agreementDate .b2c badTerm
