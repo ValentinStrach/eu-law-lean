@@ -82,6 +82,23 @@ def msLetter (objection : List Ground) : Document :=
 #guard decision { msLetter [.commercialInterests] with
                   parts := [{ overridingPublicInterest := true }] } == .fullAccess
 
+-- A Member State report contains a public summary and a confidential supplier price.
+-- The State substantiates commercial harm only for the annex. The summary is released.
+def priceAnnex : Part := { memberStateGrounds := [.commercialInterests] }
+def stateReport : Document := {
+  parts := [{}, priceAnnex], ageYears := 1, origin := .memberStateArt45ByPart [] }
+#guard stateReport.origin.consultationRequired
+#guard decision stateReport == .partialAccess
+#guard (releasedParts stateReport).map Part.memberStateGrounds == [[]]
+-- The annex is also released if the interest in disclosure overrides the commercial harm.
+#guard decision { stateReport with parts := [{}, { priceAnnex with overridingPublicInterest := true }] }
+  == .fullAccess
+-- A separate ground justified for the whole report continues to protect both parts.
+#guard decision { stateReport with origin := .memberStateArt45ByPart [.internationalRelations] }
+  == .refusal
+-- The institution can protect a passage independently of the State's objection.
+#guard decision { stateReport with parts := [{ harms := [.privacy] }, priceAnnex] } == .refusal
+
 -- Art. 4(7): a 1990 defence document requested in 2026 (36 years old): released.
 #guard decision { parts := [{ harms := [.defence] }], ageYears := 36 } == .fullAccess
 -- A 36-year-old document covered by commercial interests: the exception may continue.

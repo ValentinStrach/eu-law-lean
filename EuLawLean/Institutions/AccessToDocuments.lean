@@ -77,9 +77,10 @@ Art. 6(2) (an extra exception for the protection of the environment itself) is n
 * Art. 4(5) (IFAW, C-64/05 P, 18 December 2007, paras. 58-59 and 76): a Member State's objection
   is no veto; it binds the institution only if reasoned by reference to the exceptions of
   Art. 4(1) to (3), which the institution checks prima facie. The grounds the Member State
-  validly invokes are an input and are applied to every part of the document, through the same
-  test as the institution's own grounds (so a relative ground still yields to an overriding
-  public interest). An objection without valid reasons is the empty list.
+  validly invokes are inputs. A ground justified for the entire document applies to every part.
+  Under Art. 4(6), grounds justified only for particular passages are attached to those parts.
+  Both go through the same tests as the institution's grounds (in 't Veld v Council,
+  T-529/09, paras. 105-106, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62009TJ0529>).
 * Bavarian Lager (C-28/08 P, 29 June 2010): where the request concerns personal data, the privacy
   exception of Art. 4(1)(b) applies in full the data protection rules, now Regulation (EU)
   2018/1725, Art. 9(1)(b): transmission only if the applicant establishes that it is necessary
@@ -261,6 +262,9 @@ structure Part where
   legislativeLegalAdvice : Bool := false
   /-- Particularly sensitive advice, or of a wide scope beyond the legislative process. -/
   particularlySensitiveAdvice : Bool := false
+  /-- Art. 4(5)-(6): grounds a Member State validly invokes for this particular passage.
+      Used for an objection assessed by part (`Origin.memberStateArt45ByPart`). -/
+  memberStateGrounds : List Ground := []
   deriving Repr
 
 /-- Art. 9(1): classification of a sensitive document. -/
@@ -275,21 +279,26 @@ inductive Origin where
   /-- Art. 4(4): third party (Art. 3(b)), including a Member State that made no Art. 4(5)
       request; `clear`: it is clear whether the document shall or shall not be disclosed. -/
   | thirdParty (clear : Bool)
-  /-- Art. 4(5): a Member State that asked for prior agreement; the grounds of Art. 4(1) to (3)
-      it validly invokes in its objection (empty: it agrees, or gives no valid reasons). -/
+  /-- Art. 4(5): a Member State asked for prior agreement. The listed grounds apply to the
+      entire document (empty if the State agrees or gives no valid reasons). -/
   | memberStateArt45 (objection : List Ground)
+  /-- Art. 4(5)-(6): a Member State asked for prior agreement. Each passage carries the
+      grounds justified for it. Any grounds justified for every part can be supplied once. -/
+  | memberStateArt45ByPart (wholeDocument : List Ground := [])
   deriving Repr
 
-/-- The grounds a Member State objection adds (IFAW). -/
-def Origin.objectionGrounds : Origin → List Ground
+/-- The grounds a Member State objection adds for this passage (Art. 4(5)-(6), IFAW). -/
+def Origin.objectionGrounds (origin : Origin) (forPart : List Ground := []) : List Ground :=
+  match origin with
   | .memberStateArt45 gs => gs
+  | .memberStateArt45ByPart gs => gs ++ forPart
   | _ => []
 
 /-- Art. 4(4) and 4(5): the institution must consult the originator. -/
 def Origin.consultationRequired : Origin → Bool
   | .institution => false
   | .thirdParty clear => !clear
-  | .memberStateArt45 _ => true
+  | .memberStateArt45 _ | .memberStateArt45ByPart _ => true
 
 /-- A requested document. -/
 structure Document where
@@ -306,7 +315,7 @@ structure Document where
 /-- All the grounds to be tested for a part: its own, the Member State's (Art. 4(5)) and privacy
     where personal data cannot lawfully be transmitted (Art. 4(1)(b)). -/
 def effectiveGrounds (d : Document) (p : Part) : List Ground :=
-  p.harms ++ d.origin.objectionGrounds ++
+  p.harms ++ d.origin.objectionGrounds p.memberStateGrounds ++
     (match p.personalData with
      | some pd => if pd.privacyApplies then [.privacy] else []
      | none => [])
@@ -418,6 +427,15 @@ theorem ifaw_unreasoned_objection (d : Document) (p : Part) (h : d.origin = .mem
     partWithheld d p = partWithheld { d with origin := .institution } p := by
   have hb : bars { d with origin := .institution } p = bars d p := rfl
   simp only [partWithheld, effectiveGrounds, hb, h, Origin.objectionGrounds, List.append_nil]
+
+/-- Art. 4(5)-(6): if the State establishes no ground for this passage, its objections to
+    other passages cannot affect the decision on this one. The institution's own grounds
+    and the sensitive-document rule still apply. -/
+theorem ifaw_unopposed_part (d : Document) (p : Part)
+    (h : d.origin = .memberStateArt45ByPart []) (hp : p.memberStateGrounds = []) :
+    partWithheld d p = partWithheld { d with origin := .institution } p := by
+  have hb : bars { d with origin := .institution } p = bars d p := rfl
+  simp only [partWithheld, effectiveGrounds, hb, h, hp, Origin.objectionGrounds, List.append_nil]
 
 /-- IFAW: a Member State objection validly based on an Art. 4(1) exception binds the institution
     (for a document under 30 years old). -/
