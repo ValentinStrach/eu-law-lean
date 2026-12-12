@@ -360,6 +360,8 @@ import EuLawLean.Environment.SingleUsePlasticsTests
 import EuLawLean.Environment.Species
 import EuLawLean.Environment.StrategicAssessment
 import EuLawLean.Environment.StrategicAssessmentTests
+import EuLawLean.Environment.SulphurFuels
+import EuLawLean.Environment.SulphurFuelsTests
 import EuLawLean.Environment.Birds
 import EuLawLean.Environment.Deforestation
 import EuLawLean.Environment.DeforestationTests
