@@ -15,8 +15,8 @@ Sections I to IV). No later amending act is recorded.
 
 Repeal: Directive (EU) 2024/2881 of 23 October 2024 on ambient air quality and cleaner air for
 Europe (recast), OJ L, 2024/2881, 20.11.2024, ELI <http://data.europa.eu/eli/dir/2024/2881/oj>,
-read on CELLAR in this run in its original text (later amendments or corrigenda of it were not
-checked). Its Art. 31(1) repeals Directives 2004/107/EC and 2008/50/EC "with effect from
+checked against the English and French texts on 12 December 2026; its corrigendum of
+22 October 2025 concerns the Spanish title. Its Art. 31(1) repeals Directives 2004/107/EC and 2008/50/EC "with effect from
 12 December 2026", without prejudice to the transposition time limits of Annex XI Part B
 (15 February 2007 for 2004/107/EC); Art. 31(2) reads references to the repealed Directives as
 references to the recast, by the correlation table of Annex XII. The recast enters into force on
@@ -60,7 +60,8 @@ Checked figures and rules:
   uncertainty at most 100 %.
 * Art. 5(1): report of exceedances (points (a) to (e)) for each calendar year by 30 September of
   the following year.
-* Art. 7: public information content.
+* Art. 7(1)-(2): routine public information including assessment against the target and health
+  and environmental effects; causes and spatial extent are specific to actual exceedances.
 * Art. 8(1): Commission report by 31 December 2010.
 * Art. 10(1): transposition by 15 February 2007.
 * Art. 11: entry into force on the twentieth day following publication (26 January 2005), so on
@@ -71,7 +72,9 @@ arrangements of Art. 5(4), the committee (Art. 6), the content of the Commission
 and (3)), penalties (Art. 9), Art. 12, Annex III Sections I to III and IV(b) (siting) and Annex V
 (reference methods).
 
-Pending proposals were not checked against their text; none is modelled.
+For reporting, the Commission's draft implementing decision D119448/01 of November 2026
+under recast Art. 23(5) is not applied as law here.
+<https://ec.europa.eu/transparency/comitology-register/screen/documents/119448/1/consult>.
 
 Assumptions:
 * Concentrations are natural numbers in pg/m3 (1 ng/m3 = 1000 pg/m3), so that every figure of
@@ -93,8 +96,9 @@ Assumptions:
 * Art. 3(1): a calendar year is assessed on its last day, so 2012 is the first year compared with
   the target values, and 2025 the last whose year ends while the Directive applies.
 * Art. 5(1): "the calendar year following 15 February 2007" is read as 2008. The report for 2026,
-  due on 30 September 2027, falls after the repeal; whether it is still owed under this Directive
-  is left open.
+  falls due after the repeal if independently owed under this Directive. That legacy basis for
+  the split year is left open. For years wholly after repeal, the applicable reporting regime
+  is Art. 23 of the recast; see also its Art. 31(2) and Annex XII.
 * Art. 5(1) and Art. 8(1) fixed calendar dates are not moved by Regulation 1182/71 (they are not
   periods).
 -/
@@ -702,8 +706,45 @@ def firstReportedYear : Nat := 2008
 /-- Art. 5(1): the report for a calendar year is due by 30 September of the following year. -/
 def reportDeadline (year : Nat) : Date := ⟨year + 1, 9, 30⟩
 
-/-- Art. 5(1): the report for a calendar year is owed only from the first reported year. -/
-def reportOwed (year : Nat) : Bool := decide (firstReportedYear ≤ year)
+/-- Art. 5(1) and Directive 2024/2881 Arts. 23, 30 and 31. The reporting year determines the
+legal basis. For 2026, the collection year straddles the repeal while the following September
+deadline falls under the recast. The transitional result leaves open only whether a separate
+legacy return for that year is owed. It does not imply a gap in reporting. -/
+inductive ReportBasis where
+  | beforeFirstYear | article5 | transitionYear | recastArticle23
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1) and recast Art. 31(1)-(2), Annex XII. References to old Art. 5(1) and (4)
+correspond to Art. 23 of the recast. The latter requires annual compliance information within
+nine months after year-end (Art. 23(2)); it also provides for other transmissions under
+Art. 23(1),(3)-(5). Its data content and implementing procedures are outside this module.
+Implementing Decision 2011/850/EU, Art. 12(1)-(2), already provided for full-year attainment
+reporting. Its nine-month timetable does not settle whether a separate Art. 5 return survives
+for the split year. <https://eur-lex.europa.eu/eli/dec_impl/2011/850/oj/eng>. -/
+def reportBasis (year : Nat) : ReportBasis :=
+  if year < firstReportedYear then .beforeFirstYear
+  else if year < repealDate.year then .article5
+  else if year = repealDate.year then .transitionYear
+  else .recastArticle23
+
+/-- Art. 5(1): is the annual return owed under the old Directive? An indeterminate legacy
+obligation in 2026 is distinct from a definite negative for a wholly post-repeal year.
+Use `reportBasis` for the successor regime. -/
+def reportOwed (year : Nat) : Option Bool :=
+  match reportBasis year with
+  | .article5 => some true
+  | .transitionYear => none
+  | .beforeFirstYear | .recastArticle23 => some false
+
+/-- Art. 5(1) and recast Art. 31(1): every year wholly following the repeal belongs to the
+successor regime and carries no independent reporting duty under Art. 5. -/
+theorem no_legacy_report_after_repeal (year : Nat) (after : repealDate.year < year) :
+    reportBasis year = .recastArticle23 ∧ reportOwed year = some false := by
+  have start : firstReportedYear < repealDate.year := by decide
+  have h₁ : ¬year < firstReportedYear := by omega
+  have h₂ : ¬year < repealDate.year := by omega
+  have h₃ : year ≠ repealDate.year := by omega
+  simp [reportOwed, reportBasis, h₁, h₂, h₃]
 
 /-- Art. 5(1): the deadline falls after the end of the reported year. -/
 theorem reportDeadline_after_year (y : Nat) :
@@ -717,21 +758,46 @@ theorem last_report_before_repeal :
 
 /-- Art. 7(1) and (2): content of the information made available to the public. -/
 structure PublicInfo where
+  mkDetails ::
   /-- Art. 7(1): concentrations of the substances, the other PAHs of Art. 4(8) included. -/
   concentrations : Bool
   /-- Art. 7(1): deposition rates. -/
   depositionRates : Bool
-  /-- Art. 7(2): any annual exceedance, its reasons and area, a short assessment and health and
-  environment information. -/
+  /-- Art. 7(2), first two sentences: any annual exceedance, its reasons and the affected area. -/
   exceedanceDetails : Bool
-  /-- Art. 7(2) second subparagraph: measures under Art. 3, to the organisations of Art. 7(1). -/
+  /-- Art. 7(2), second subparagraph: any measures actually taken under Art. 3 are communicated
+  to the organisations of Art. 7(1). This finding is satisfied if there were no such measures. -/
   measuresToOrganisations : Bool
+  /-- Art. 7(2), third sentence: a short assessment of the levels in relation to the target. -/
+  assessmentAgainstTarget : Bool
+  /-- Art. 7(2), third sentence: appropriate information on health effects and environmental
+  impact, whether or not a target was exceeded. -/
+  healthAndEnvironmentEffects : Bool
   deriving DecidableEq, Repr
 
-/-- Art. 7(1) and (2): the information meets the Directive; exceedance details are needed only in
-a year with an exceedance. -/
+/-- Art. 7(2). Read an older four-field record whose third field affirmed the whole bundle
+of exceedance particulars, target-value assessment and effects information. A negative bundle
+alone does not demonstrate that the general information was supplied. New observations can
+state the six findings separately using a record literal or `mkDetails`. -/
+def PublicInfo.mk (concentrations depositionRates combinedDetails measuresToOrganisations : Bool) : PublicInfo :=
+  ⟨concentrations, depositionRates, combinedDetails, measuresToOrganisations, combinedDetails, combinedDetails⟩
+
+/-- Art. 7(1)-(2), content of the communication. The English third sentence of Art. 7(2)
+and the French `Elles fournissent également` refer back to the information given to the public.
+We require the short assessment and effects information independently of exceedance. The
+first two sentences require particulars of an actual exceedance only when one occurred.
+Accessibility and dissemination channels in Art. 7(1),(3) are outside this content check.
+<https://eur-lex.europa.eu/eli/dir/2004/107/2015-09-18/fra>. -/
 def PublicInfo.compliant (i : PublicInfo) (anyExceedance : Bool) : Bool :=
   i.concentrations && i.depositionRates && i.measuresToOrganisations &&
-    (!anyExceedance || i.exceedanceDetails)
+    i.assessmentAgainstTarget && i.healthAndEnvironmentEffects && (!anyExceedance || i.exceedanceDetails)
+
+/-- Art. 7(2): even a compliant bulletin reporting no exceedance contains both the assessment
+against the target and information on effects. -/
+theorem PublicInfo.compliant_includes_assessment_and_effects (i : PublicInfo) (exceeded : Bool)
+    (h : i.compliant exceeded = true) :
+    i.assessmentAgainstTarget = true ∧ i.healthAndEnvironmentEffects = true := by
+  simp only [PublicInfo.compliant, Bool.and_eq_true] at h
+  exact ⟨h.1.1.2, h.1.2⟩
 
 end EuLaw.Environment.AirPollutants
