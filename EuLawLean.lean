@@ -559,6 +559,8 @@ import EuLawLean.Trade.SwissSupplement
 import EuLawLean.Trade.SwissSupplementTests
 import EuLawLean.Trade.Enforcement
 import EuLawLean.Trade.EnforcementTests
+import EuLawLean.Trade.SwissAccession
+import EuLawLean.Trade.SwissAccessionTests
 import EuLawLean.Trade.FDIScreening
 import EuLawLean.Trade.FDIScreeningTests
 import EuLawLean.Trade.IcelandAccession
