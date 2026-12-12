@@ -600,6 +600,8 @@ import EuLawLean.Transport.AviationHarmonisationTests
 import EuLawLean.Trade.AntiSubsidy
 import EuLawLean.Trade.DualUse
 import EuLawLean.Trade.DualUseTests
+import EuLawLean.Trade.SwissOrigin
+import EuLawLean.Trade.SwissOriginTests
 import EuLawLean.Trade.ConflictMinerals
 import EuLawLean.Trade.ConflictMineralsTests
 import EuLawLean.Trade.AntiTorture
