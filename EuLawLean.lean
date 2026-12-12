@@ -549,6 +549,8 @@ import EuLawLean.Trade.NorwayTrade
 import EuLawLean.Trade.NorwayTradeTests
 import EuLawLean.Trade.ExportRules
 import EuLawLean.Trade.ExportRulesTests
+import EuLawLean.Trade.SwissSupplement
+import EuLawLean.Trade.SwissSupplementTests
 import EuLawLean.Trade.Enforcement
 import EuLawLean.Trade.EnforcementTests
 import EuLawLean.Trade.FDIScreening
