@@ -1031,6 +1031,8 @@ import EuLawLean.Programmes.UkraineFacility
 import EuLawLean.Programmes.UkraineFacilityTests
 import EuLawLean.Statistics.NationalAccounts
 import EuLawLean.Statistics.NationalAccountsTests
+import EuLawLean.Statistics.StatisticalUnits
+import EuLawLean.Statistics.StatisticalUnitsTests
 import EuLawLean.Finance.Markets
 import EuLawLean.Finance.MarketsTests
 import EuLawLean.Economy.Euro
