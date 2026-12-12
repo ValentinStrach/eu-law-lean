@@ -1,0 +1,34 @@
+{
+  "32020L1057": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "note": "The 11 enacting articles exclude the replacement headings quoted by Art. 2(11). Host-specific transport operations, additional-activity limits, the duration rule, document controls, IMI, selected amendments to Directive 2006/22/EC, examination procedure, sanctions, strategy, evaluations and dates. Employment facts, route and competence findings are inputs. Empty journeys, broader cooperation, remaining amendments and committee composition are outside scope.",
+    "partly": [
+      "1",
+      "2",
+      "4"
+    ],
+    "version": "32020L1057"
+  }
+}

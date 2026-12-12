@@ -61,15 +61,30 @@ def divestiture : Art7 :=
 def divestitureOk : Art7 := { divestiture with behaviouralMoreBurdensome := true }
 def pastOnly : Art7 := { infringementFound := true, past := true }
 def interim : Art8 := { urgency := true, primaFacieInfringement := true, periodDays := 180 }
-def commitmentsWithFine : Art9 :=
-  { intendsArt7 := true, preliminaryAssessment := true, meetConcerns := true, fineIntended := true }
+/-- An undertaking offers commitments addressing the preliminary concerns, and the Commission
+    considers the interests of affected third parties. -/
+def commitments : Art9 :=
+  { intendsArt7 := true, preliminaryAssessment := true, meetConcerns := true,
+    lessOnerousAdequateOffer := false, thirdPartyInterestsConsidered := true }
 
 #guard !divestiture.lawful
 #guard divestitureOk.lawful
 #guard !pastOnly.lawful
 #guard interim.lawful
-#guard !commitmentsWithFine.lawful
-#guard ({ commitmentsWithFine with fineIntended := false } : Art9).lawful
+#guard commitments.lawful
+#guard !({ commitments with fineIntended := true } : Art9).lawful
+-- Art. 9(1): an adequate and less onerous alternative was actually offered.
+#guard !({ commitments with lessOnerousAdequateOffer := true } : Art9).lawful
+#guard !({ commitments with thirdPartyInterestsConsidered := false } : Art9).lawful
+-- Art. 9(2)(c): an otherwise accurate submission omitted a fact material to the decision.
+#guard mayReopen [.incompleteInformation true true]
+#guard mayReopen [.incorrectInformation true true]
+#guard mayReopen [.misleadingInformation true true]
+#guard !mayReopen [.incompleteInformation false true]
+#guard !mayReopen [.incompleteInformation true false]
+#guard mayReopen [.incompleteInformation true false, .breachOfCommitments]
+#guard mayReopen [.materialChange]
+#guard !mayReopen []
 -- Art. 11(4): decision adopted on 30 June 2026; informing on 31 May 2026 is in time, on
 -- 1 June 2026 too late.
 #guard informedInTime ⟨2026, 5, 31⟩ ⟨2026, 6, 30⟩
