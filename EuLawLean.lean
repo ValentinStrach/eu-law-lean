@@ -192,6 +192,8 @@ import EuLawLean.Agriculture.OilFibreSeed
 import EuLawLean.Agriculture.OilFibreSeedTests
 import EuLawLean.Agriculture.CerealSeed
 import EuLawLean.Agriculture.CerealSeedTests
+import EuLawLean.Agriculture.FarmAnimals
+import EuLawLean.Agriculture.FarmAnimalsTests
 import EuLawLean.Agriculture.VarietiesCatalogue
 import EuLawLean.Agriculture.VarietiesCatalogueTests
 import EuLawLean.Agriculture.VegetablePropagating
