@@ -111,12 +111,42 @@ private def followOn : Contract :=
 #guard followOn.protectionOn ⟨2030, 12, 31⟩ == .wholeAgreement
 #guard followOn.protectionOn ⟨2031, 1, 1⟩ == .notEstablished
 #guard followOn.protectionOn ⟨2032, 1, 1⟩ == .wholeAgreement
-#guard { followOn with postPeriodShares := [2501, 2501] }.protectionOn ⟨2027, 3, 1⟩ == .notEstablished
-#guard { followOn with postPeriodShares := [] }.protectionOn ⟨2027, 3, 1⟩ == .notEstablished
+#guard { followOn with postPeriodShares := [2501, 2501] }.protectionOn ⟨2027, 3, 1⟩ == .wholeAgreement
+#guard { followOn with postPeriodShares := [2501, 2501] }.protectionOn ⟨2027, 3, 2⟩ == .notEstablished
+#guard { followOn with postPeriodShares := [] }.protectionOn ⟨2027, 3, 1⟩ == .wholeAgreement
+#guard { followOn with postPeriodShares := [] }.protectionOn ⟨2027, 3, 2⟩ == .notEstablished
 #guard { followOn with postPeriodShares := [2400] }.protectionOn ⟨2028, 1, 1⟩ == .notEstablished
 #guard { followOn with priorAgreementSameParties := some false }.protectionOn review == .notEstablished
 #guard { followOn with jointExploitation := none }.protectionOn review == .notEstablished
 #guard followOn.protectionOn ⟨2035, 7, 1⟩ == .notEstablished
+
+-- A leap-day launch reaches the end of February 2027. Sunday 28 February rolls to
+-- Monday 1 March, protected through its last hour.
+private def leapLaunch := { followOn with firstInternalMarketing := some ⟨2020, 2, 29⟩, postPeriodShares := [] }
+#guard RnD.jointExploitationLastDay ⟨2020, 2, 29⟩ [] == ⟨2027, 3, 1⟩
+#guard leapLaunch.protectionOn ⟨2027, 3, 1⟩ == .wholeAgreement
+#guard leapLaunch.protectionOn ⟨2027, 3, 2⟩ == .notEstablished
+
+-- Friday 31 December 2027 is the actual last day. The 24% share at expiry enables
+-- grace for the 27% observation in 2028. A 26% share at expiry does not.
+private def yearEndLaunch :=
+  { followOn with firstInternalMarketing := some ⟨2020, 12, 31⟩, postPeriodShares := [2400, 2700] }
+#guard { yearEndLaunch with postPeriodShares := [2600, 2700] }.protectionOn ⟨2027, 12, 31⟩ == .wholeAgreement
+#guard { yearEndLaunch with postPeriodShares := [2600, 2700] }.protectionOn ⟨2028, 1, 1⟩ == .notEstablished
+#guard yearEndLaunch.protectionOn ⟨2028, 1, 1⟩ == .wholeAgreement
+
+-- Sunday 31 December 2028, followed by a public holiday on Monday 1 January.
+-- The first share observation belongs to 2029, the year of the actual last day.
+private def rolledLaunch :=
+  { followOn with
+    firstInternalMarketing := some ⟨2021, 12, 31⟩
+    marketingPeriodHolidays := [⟨2029, 1, 1⟩]
+    postPeriodShares := [2400] }
+#guard RnD.jointExploitationLastDay ⟨2021, 12, 31⟩ [⟨2029, 1, 1⟩] == ⟨2029, 1, 2⟩
+#guard { rolledLaunch with postPeriodShares := [] }.protectionOn ⟨2029, 1, 2⟩ == .wholeAgreement
+#guard { rolledLaunch with postPeriodShares := [] }.protectionOn ⟨2029, 1, 3⟩ == .notEstablished
+#guard rolledLaunch.protectionOn ⟨2029, 1, 3⟩ == .wholeAgreement
+#guard rolledLaunch.protectionOn ⟨2030, 1, 1⟩ == .notEstablished
 
 -- Art. 9(3): the agreement containing an inseparable excluded obligation cannot claim
 -- the BER. With severability only the remainder qualifies. A hardcore restriction defeats both.

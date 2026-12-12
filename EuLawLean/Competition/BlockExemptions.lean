@@ -1,4 +1,4 @@
-import EuLawLean.Time.Calendar
+import EuLawLean.Time.Reg1182_71
 import EuLawLean.Competition.Antitrust
 
 /-!
@@ -852,7 +852,7 @@ structure Agreement where
       (Horizontal Guidelines 2023/C 259/01, para 103: separate clocks for separate markets). -/
   firstMarketing : Option Date := none
   /-- Combined shares in basis points for this market, indexed by assessment year starting in
-      the year in which the seven-year period ends. Each entry is computed from preceding-year
+      the year in which the seven-year period actually ends, including any working-day extension. Each entry is computed from preceding-year
       data under Art. 7(3). A missing observation does not establish a safe harbour. -/
   postPeriodShares : List Nat := []
   restrictions : List Restriction := []
@@ -861,6 +861,9 @@ structure Agreement where
   excludedTermsSeverable : Bool := false
   /-- Art. 12: the agreement under examination meets the conditions of Regulation 1217/2010. -/
   meetsPreviousRegulation : Bool := false
+  /-- Art. 6(3) and Regulation 1182/71 Arts. 2-3: public holidays applicable to the
+      marketing period. An empty list accounts for weekends only. -/
+  marketingPeriodHolidays : List Date := []
   deriving DecidableEq, Repr
 
 /-- Arts. 3 to 5. -/
@@ -884,6 +887,22 @@ def postPeriodWithinThreshold (shares : List Nat) (yearIndex : Nat) : Bool :=
         ((shares.take (yearIndex + 1)).findIdx? (fun share => decide (2500 < share))).any
           (fun firstExcess => decide (yearIndex ≤ firstExcess + 2)))
 
+/-- Art. 6(3) and Regulation 1182/71 Art. 3(1)-(5): the seven years triggered by first
+    marketing run through the last hour of the corresponding day, clamped to the last day
+    of February if necessary, with the working-day rule. Regulatory entry/expiry dates and
+    actions prescribed for a specified date are governed separately by Arts. 4-5 of 1182/71.
+    See C-171/03, Toeters, paras 30-42, for the corresponding-day rule. -/
+def jointExploitationLastDay (firstMarketing : Date) (holidays : List Date) : Date :=
+  Reg1182_71.periodEndDate holidays firstMarketing (.years 7)
+
+/-- Art. 6(3): the seven-year anniversary, clamped to month end if necessary, cannot
+    already be after the last protected day. -/
+theorem anniversary_le_jointExploitationLastDay (firstMarketing : Date) (holidays : List Date) :
+    firstMarketing.addMonths 84 ≤ jointExploitationLastDay firstMarketing holidays := by
+  change (firstMarketing.addMonths 84).toDays ≤ (Date.ofDays _).toDays
+  rw [Date.toDays_ofDays]
+  exact Reg1182_71.lastDay_le_periodEnd holidays firstMarketing (.years 7)
+
 /-- Art. 6: the exemption covers day `d`: during the R&D on the initial condition; for jointly
     exploited results, seven years from first marketing, then while the combined share stays at
     most 25 % (two years' grace, Art. 6(5)). -/
@@ -894,9 +913,18 @@ def Agreement.periodOk (a : Agreement) (d : Date) : Bool :=
         match a.firstMarketing with
         | none => true
         | some f =>
-          let anniversary := f.addMonths 84
-          decide (d < anniversary) ||
-            postPeriodWithinThreshold a.postPeriodShares (d.year - anniversary.year)))
+          let lastDay := jointExploitationLastDay f a.marketingPeriodHolidays
+          decide (d ≤ lastDay) ||
+            postPeriodWithinThreshold a.postPeriodShares (d.year - lastDay.year)))
+
+/-- Art. 6(3): on the last day of the initial joint-exploitation period, missing or excessive
+    post-period shares cannot defeat the duration test. The other BER conditions are separate. -/
+theorem Agreement.periodOk_on_jointExploitationLastDay (a : Agreement) (f : Date)
+    (hi : a.initialOk = true) (hj : a.jointExploitation = true) (hf : a.firstMarketing = some f) :
+    a.periodOk (jointExploitationLastDay f a.marketingPeriodHolidays) = true := by
+  have hd : jointExploitationLastDay f a.marketingPeriodHolidays ≤
+      jointExploitationLastDay f a.marketingPeriodHolidays := Nat.le_refl _
+  simp [Agreement.periodOk, hi, hj, hf, hd]
 
 /-- Art. 8: no hardcore restriction. -/
 def Agreement.noHardcore (a : Agreement) : Bool :=
