@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 7,
-   "implementing": 14,
-   "other (mostly pre-Lisbon)": 19
+   "delegated": 9,
+   "implementing": 16,
+   "other (mostly pre-Lisbon)": 20
   },
-  "modelled": 40,
+  "modelled": 45,
   "modelled_by_status": {
-   "formalised": 22,
-   "partial": 18
+   "formalised": 24,
+   "partial": 21
   },
   "chapters": [
    {
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 6,
+    "modelled": 8,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -85,7 +85,7 @@
     "chapter": "08",
     "name": "Competition policy",
     "total": 17,
-    "modelled": 15,
+    "modelled": 17,
     "delegated": 0,
     "implementing": 3,
     "other (mostly pre-Lisbon)": 14
@@ -166,7 +166,7 @@
     "chapter": "17",
     "name": "Law relating to undertakings",
     "total": 9,
-    "modelled": 1,
+    "modelled": 2,
     "delegated": 4,
     "implementing": 5,
     "other (mostly pre-Lisbon)": 0
@@ -352,6 +352,16 @@
     "title": "Commission Implementing Regulation (EU) No 1329/2014 of 9 December 2014 establishing the Forms referred to in Regulation (EU) No 650/2012 of the European Parliament and of the Council on jurisdiction, applicable law, recognition and enforcement of decisions and acceptance and enforcement of authentic instruments in matters of succession and on the creation of a European Certificate of Succession"
    },
    {
+    "celex": "32015R0061",
+    "act": "Reg 2015/61",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "partial",
+    "modules": "Banking/LiquidityCoverage, LiquidityBuffer, RetailOutflows, LiquidityFlows",
+    "title": "Commission Delegated Regulation (EU) 2015/61 of 10 October 2014 to supplement Regulation (EU) No 575/2013 of the European Parliament and the Council with regard to liquidity coverage requirement for Credit Institutions  Text with EEA relevance"
+   },
+   {
     "celex": "32015R0840",
     "act": "Reg 2015/840",
     "by": "COM impl",
@@ -380,6 +390,16 @@
     "status": "formalised",
     "modules": "CivilJustice/AccountPreservationForms",
     "title": "Commission Implementing Regulation (EU) 2016/1823 of 10 October 2016 establishing the forms referred to in Regulation (EU) No 655/2014 of the European Parliament and of the Council establishing a European Account Preservation Order procedure to facilitate cross-border debt recovery in civil and commercial matters"
+   },
+   {
+    "celex": "32017R0747",
+    "act": "Reg 2017/747",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "formalised",
+    "modules": "Banking/FundSpreading, FundDeferral",
+    "title": "Commission Delegated Regulation (EU) 2017/747 of 17 December 2015 supplementing Regulation (EU) No 806/2014 of the European Parliament and the Council with regard to the criteria relating to the calculation of ex ante contributions, and on the circumstances and conditions under which the payment of extraordinary ex post contributions may be partially or entirely deferred (Text with EEA relevance. )"
    },
    {
     "celex": "32017R1105",
@@ -420,6 +440,16 @@
     "status": "partial",
     "modules": "Finance/FeeInformationDocument",
     "title": "Commission Implementing Regulation (EU) 2018/34 of 28 September 2017 laying down implementing technical standards with regard to the standardised presentation format of the fee information document and its common symbol according to Directive 2014/92/EU of the European Parliament and of the Council (Text with EEA relevance. )"
+   },
+   {
+    "celex": "32018R0626",
+    "act": "Reg 2018/626",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "17",
+    "status": "partial",
+    "modules": "IP/TradeMarkApplications",
+    "title": "Commission Implementing Regulation (EU) 2018/626 of 5 March 2018 laying down detailed rules for implementing certain provisions of Regulation (EU) 2017/1001 of the European Parliament and of the Council on the European Union trade mark, and repealing Implementing Regulation (EU) 2017/1431"
    },
    {
     "celex": "32018R0775",
@@ -512,6 +542,16 @@
     "title": "Commission Regulation (EU) 2023/1066 of 1 June 2023 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to certain categories of research and development agreements (Text with EEA relevance)"
    },
    {
+    "celex": "32023R1441",
+    "act": "Reg 2023/1441",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "08",
+    "status": "partial",
+    "modules": "Competition/ForeignSubsidyFilings",
+    "title": "Commission Implementing Regulation (EU) 2023/1441 of 10 July 2023 on detailed arrangements for the conduct of proceedings by the Commission pursuant to Regulation (EU) 2022/2560 of the European Parliament and of the Council on foreign subsidies distorting the internal market"
+   },
+   {
     "celex": "32023R2831",
     "act": "Reg 2023/2831",
     "by": "COM",
@@ -570,6 +610,16 @@
     "status": "partial",
     "modules": "Digital/DORA",
     "title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the content and time limits for the initial notification of, and intermediate and final report on, major ICT-related incidents, and the content of the voluntary notification for significant cyber threats"
+   },
+   {
+    "celex": "32026R0877",
+    "act": "Reg 2026/877",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "08",
+    "status": "formalised",
+    "modules": "Competition/BlockExemptions, Competition/TechnologyTransfer",
+    "title": "Commission Regulation (EU) 2026/877 of 16 April 2026 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to categories of technology transfer agreements"
    },
    {
     "celex": "32026R2152",
@@ -967,6 +1017,7 @@
      "EuLawLean/Competition/Fines.lean",
      "EuLawLean/Competition/Reg2988_74.lean",
      "EuLawLean/Competition/ResearchAgreements.lean",
+     "EuLawLean/Competition/TechnologyTransfer.lean",
      "EuLawLean/Competition/VerticalAgreements.lean",
      "EuLawLean/Consumer/GeoBlocking.lean",
      "EuLawLean/Consumer/GeoBlockingTests.lean",
@@ -1299,6 +1350,7 @@
     "EuLawLean/Competition/ResearchAgreements.lean",
     "EuLawLean/Competition/StateAidDeMinimis.lean",
     "EuLawLean/Competition/StateAidProcedure.lean",
+    "EuLawLean/Competition/TechnologyTransfer.lean",
     "EuLawLean/Competition/TransparencyDirective.lean",
     "EuLawLean/Competition/VerticalAgreements.lean",
     "EuLawLean/Consumer/GeoBlocking.lean",
@@ -1746,13 +1798,13 @@
   }
  },
  "case_law": {
-  "distinct": 1087,
+  "distinct": 1090,
   "by_court": {
-   "Court of Justice": 1065,
-   "General Court": 20,
+   "Court of Justice": 1067,
+   "General Court": 21,
    "Civil Service Tribunal": 2
   },
-  "files": 604,
+  "files": 607,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -2167,6 +2219,9 @@
    "C-22/02": [
     "EuLawLean/Climate/CarLabelling.lean"
    ],
+   "C-49/02": [
+    "EuLawLean/IP/TradeMarkApplications.lean"
+   ],
    "C-58/02": [
     "EuLawLean/Digital/ConditionalAccess.lean",
     "EuLawLean/Digital/ConditionalAccessTests.lean"
@@ -2216,6 +2271,9 @@
    ],
    "C-117/03": [
     "EuLawLean/Environment/Natura2000.lean"
+   ],
+   "C-171/03": [
+    "EuLawLean/Competition/BlockExemptions.lean"
    ],
    "C-188/03": [
     "EuLawLean/Social/CollectiveRedundancies.lean",
@@ -5568,6 +5626,9 @@
    "T-136/22": [
     "EuLawLean/Migration/Frontex.lean"
    ],
+   "T-395/22": [
+    "EuLawLean/Banking/FundSpreading.lean"
+   ],
    "T-36/23": [
     "EuLawLean/Institutions/AccessToDocuments.lean"
    ],
@@ -7710,6 +7771,9 @@
    "EuLawLean/Banking/ESMA.lean": [
     "C-270/12"
    ],
+   "EuLawLean/Banking/FundSpreading.lean": [
+    "T-395/22"
+   ],
    "EuLawLean/Banking/SSM.lean": [
     "C-450/17"
    ],
@@ -7814,6 +7878,9 @@
    ],
    "EuLawLean/Competition/Antitrust.lean": [
     "C-209/10"
+   ],
+   "EuLawLean/Competition/BlockExemptions.lean": [
+    "C-171/03"
    ],
    "EuLawLean/Competition/ForeignSubsidies.lean": [
     "T-335/26"
@@ -8147,6 +8214,9 @@
    ],
    "EuLawLean/IP/DesignsTests.lean": [
     "C-683/17"
+   ],
+   "EuLawLean/IP/TradeMarkApplications.lean": [
+    "C-49/02"
    ],
    "EuLawLean/Institutions/FundamentalRightsAgency.lean": [
     "C-601/19"
