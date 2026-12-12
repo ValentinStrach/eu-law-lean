@@ -163,7 +163,44 @@ def association : Addressee := .association (5 * million) true [m1, m2, m3, m4]
 #guard directPaymentAvailable true true false
 #guard mayBeRequired .decisionBody m1 && !mayBeRequired .decisionBody m2
 #guard mayBeRequired .market m2 && !mayBeRequired .market m3 && !mayBeRequired .market m4
-#guard demandLawful .market m2 (30 * million) && !demandLawful .market m2 (31 * million)
+/-- Art. 23(4): EUR 60m fine. Despite a call for contributions, the insolvent association
+    has not received the required funds by the Commission's deadline. -/
+def firstRecovery : Recovery :=
+  { membersTurnoverUsed := true, insolvent := true, contributionDeadline := some ⟨2026, 3, 10⟩,
+    contributionsPaidInTime := false, demandDate := ⟨2026, 3, 11⟩, fine := 60 * million }
+
+#guard mustCallForContributions true true
+#guard !mustCallForContributions false true
+#guard demandLawful .decisionBody m1 (25 * million) firstRecovery
+#guard !demandLawful .decisionBody m1 1 { firstRecovery with contributionDeadline := none }
+#guard !demandLawful .decisionBody m1 1 { firstRecovery with demandDate := ⟨2026, 3, 10⟩ }
+#guard !demandLawful .decisionBody m1 1 { firstRecovery with contributionsPaidInTime := true }
+#guard !demandLawful .decisionBody m1 1 { firstRecovery with insolvent := false }
+#guard !demandLawful .decisionBody m2 1 firstRecovery
+-- An active member cannot be pursued on the market limb first.
+#guard !demandLawful .market m2 1 { firstRecovery with necessaryForFullPayment := true }
+
+/-- Art. 23(4), third subparagraph: m1 has paid EUR 25m. EUR 35m remains unpaid. -/
+def marketRecovery : Recovery :=
+  { firstRecovery with
+    demandDate := ⟨2026, 4, 10⟩, priorDecisionBodyDemand := some ⟨2026, 3, 11⟩,
+    necessaryForFullPayment := true, paid := 25 * million }
+
+#guard !demandLawful .market m2 1 { marketRecovery with necessaryForFullPayment := false }
+#guard !demandLawful .market m2 1 { marketRecovery with priorDecisionBodyDemand := some ⟨2026, 3, 10⟩ }
+#guard !demandLawful .market m2 1 { marketRecovery with priorDecisionBodyDemand := some ⟨2026, 4, 11⟩ }
+#guard !demandLawful .market m3 1 marketRecovery
+#guard !demandLawful .market m4 1 marketRecovery
+#guard demandLawful .market m2 (30 * million) marketRecovery
+#guard !demandLawful .market m2 (30 * million + 1) marketRecovery
+-- If m1 is pursued again on the market limb, only EUR 15m of its cap remains.
+#guard demandLawful .market m1 (15 * million) { marketRecovery with priorMemberLiability := 25 * million }
+#guard !demandLawful .market m1 (15 * million + 1)
+  { marketRecovery with priorMemberLiability := 25 * million }
+-- With EUR 55m already recovered from other sources, only EUR 5m can be demanded of m2.
+#guard demandLawful .market m2 (5 * million) { marketRecovery with paid := 55 * million }
+#guard !demandLawful .market m2 (5 * million + 1) { marketRecovery with paid := 55 * million }
+#guard !demandLawful .market m2 1 { marketRecovery with paid := marketRecovery.fine }
 
 /-! ## Art. 24 -/
 

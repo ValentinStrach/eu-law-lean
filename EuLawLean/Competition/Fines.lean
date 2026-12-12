@@ -5,7 +5,7 @@ import EuLawLean.Time.Reg1182_71
 
 Sources, retrieved from CELLAR on 10 December 2026:
 * Council Regulation (EC) No 1/2003, OJ L 1, 4.1.2003, p. 1, latest consolidated version
-  02003R0001-20090701, <http://publications.europa.eu/resource/celex/02003R0001-20090701>.
+  02003R0001-20090701, <https://eur-lex.europa.eu/eli/reg/2003/1/2009-07-01/eng>.
   Amended by Regulations 411/2004, 1419/2006, 169/2009, 246/2009 and 487/2009 (transport scope
   and repeal provisions only); Arts. 23 to 26 are unamended. No amendment was adopted in 2024 to
   2026; on the pending revision, see `EuLaw.Competition.Antitrust`.
@@ -187,11 +187,15 @@ inductive Stage where
   | market
   deriving DecidableEq, Repr
 
-/-- Art. 23(4) first and second subparagraphs: direct payment by members may be required only
-    for a fine fixed by reference to members' turnover, if the association is insolvent and the
-    contributions were not made within the time-limit. -/
-def directPaymentAvailable (relatesToMembers insolvent contributionsPaid : Bool) : Bool :=
-  relatesToMembers && insolvent && !contributionsPaid
+/-- Art. 23(4), first subparagraph: an insolvent association must call for contributions
+    if its fine was fixed by reference to members' turnover. -/
+def mustCallForContributions (membersTurnoverUsed insolvent : Bool) : Bool :=
+  membersTurnoverUsed && insolvent
+
+/-- Art. 23(4), first and second subparagraphs: basic conditions for direct payment,
+    assuming the Commission's time limit has elapsed. -/
+def directPaymentAvailable (membersTurnoverUsed insolvent contributionsPaid : Bool) : Bool :=
+  mustCallForContributions membersTurnoverUsed insolvent && !contributionsPaid
 
 /-- Art. 23(4): whether payment may be required from a member at a given stage. -/
 def mayBeRequired (s : Stage) (m : Member) : Bool :=
@@ -202,9 +206,43 @@ def mayBeRequired (s : Stage) (m : Member) : Bool :=
 /-- Art. 23(4) last subparagraph: a member's liability cap. -/
 def memberLiabilityCap (m : Member) : Nat := m.turnover * 10 / 100
 
-/-- Art. 23(4): a demand for `amount` addressed to member `m` at stage `s` is lawful. -/
-def demandLawful (s : Stage) (m : Member) (amount : Nat) : Bool :=
-  mayBeRequired s m && decide (amount ≤ memberLiabilityCap m)
+/-- Art. 23(4): facts immediately before a proposed additional demand on one member
+    for one association fine. All sums are in euros. The prior demand is an established
+    demand under the second subparagraph, not merely a call for contributions by the
+    association. On the same day the input records only steps already taken. -/
+structure Recovery where
+  membersTurnoverUsed : Bool
+  insolvent : Bool
+  contributionDeadline : Option Date
+  contributionsPaidInTime : Bool
+  demandDate : Date
+  priorDecisionBodyDemand : Option Date := none
+  necessaryForFullPayment : Bool := false
+  fine : Nat
+  /-- Amount already recovered on this fine from all sources. -/
+  paid : Nat := 0
+  /-- This member's existing liability on this fine, including amounts already paid.
+      A repeated request for the same debt is not an additional demand. -/
+  priorMemberLiability : Nat := 0
+  deriving Repr
+
+/-- Art. 23(4), second and third subparagraphs: the Commission's contribution deadline
+    must have expired. For recovery on the market limb a demand on the first limb must
+    already have been made, and recovery of the balance must be necessary. -/
+def Recovery.stageAvailable (r : Recovery) (s : Stage) : Bool :=
+  directPaymentAvailable r.membersTurnoverUsed r.insolvent r.contributionsPaidInTime &&
+    r.contributionDeadline.any fun limit =>
+      decide (limit < r.demandDate) && match s with
+      | .decisionBody => true
+      | .market => r.necessaryForFullPayment &&
+          r.priorDecisionBodyDemand.any (fun d => decide (limit < d ∧ d ≤ r.demandDate))
+
+/-- Art. 23(4): a new payment demand must respect both the outstanding balance and the
+    member's remaining share of the 10% limit across both stages. -/
+def demandLawful (s : Stage) (m : Member) (amount : Nat) (r : Recovery) : Bool :=
+  r.stageAvailable s && mayBeRequired s m && decide (0 < amount) &&
+    decide (r.paid + amount ≤ r.fine) &&
+    decide (r.priorMemberLiability + amount ≤ memberLiabilityCap m)
 
 /-! ## Art. 24: periodic penalty payments -/
 
@@ -490,11 +528,30 @@ theorem exempt_not_required (s : Stage) (m : Member) (h : m.exempt = true) :
     mayBeRequired s m = false := by
   simp [mayBeRequired, h]
 
-/-- Art. 23(4): a lawful demand never exceeds 10 % of the member's turnover. -/
-theorem demand_le_ten_percent (s : Stage) (m : Member) (a : Nat)
-    (h : demandLawful s m a = true) : a ≤ m.turnover * 10 / 100 := by
+/-- Art. 23(4), third subparagraph: the market stage cannot replace the first demand. -/
+theorem market_requires_prior_demand (m : Member) (a : Nat) (r : Recovery)
+    (h : demandLawful .market m a r = true) :
+    r.necessaryForFullPayment = true ∧ r.priorDecisionBodyDemand ≠ none := by
+  cases hd : r.contributionDeadline <;> cases hp : r.priorDecisionBodyDemand <;>
+    simp [demandLawful, Recovery.stageAvailable, hd, hp] at h ⊢
+  grind
+
+/-- Art. 23(4): no additional demand may exceed the balance of the fine. -/
+theorem demand_within_balance (s : Stage) (m : Member) (a : Nat) (r : Recovery)
+    (h : demandLawful s m a r = true) : r.paid + a ≤ r.fine := by
+  simp only [demandLawful, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h.1.2
+
+/-- Art. 23(4), final subparagraph: a second demand cannot reset the individual cap. -/
+theorem cumulative_liability_le_ten_percent (s : Stage) (m : Member) (a : Nat) (r : Recovery)
+    (h : demandLawful s m a r = true) : r.priorMemberLiability + a ≤ memberLiabilityCap m := by
   simp only [demandLawful, Bool.and_eq_true, decide_eq_true_eq] at h
   exact h.2
+
+/-- Art. 23(4): a lawful demand never exceeds 10 % of the member's turnover. -/
+theorem demand_le_ten_percent (s : Stage) (m : Member) (a : Nat) (r : Recovery)
+    (h : demandLawful s m a r = true) : a ≤ m.turnover * 10 / 100 := by
+  exact Nat.le_trans (Nat.le_add_left _ _) (cumulative_liability_le_ten_percent s m a r h)
 
 /-- Art. 24(2): fixing the definitive amount at the original amount is always lawful. -/
 theorem definitive_original (x : Nat) : definitiveLawful x x = true := by
