@@ -97,6 +97,84 @@ example : envPartWithheld dossier residueStudy = false :=
 -- Received on Thursday 7 May 2026; Ascension (14 May) and the day after are holidays.
 #guard Date.ofDays (notHeldDeadline hol26 ⟨2026, 5, 7⟩) == ⟨2026, 6, 2⟩
 
+open EuLaw.Environment
+
+private def waterLevel : InformationRecord := ⟨true, [.stateOfElements]⟩
+private def municipality : EnvironmentalInformation.Body := ⟨.a_publicAdministration, false⟩
+private def riverAuthority : ReferralTarget := .nationalBody municipality
+private def riverReferral := notHeldResponse {} .administrative waterLevel false hol26 ⟨2026, 5, 7⟩
+
+-- Art. 7: the Union agency does not have the requested river levels. Either it tells the
+-- applicant where it believes they can apply, or it transfers to a relevant body and notifies.
+-- June 2 is the outer limit with these holidays. Speed on the facts is an independent duty.
+#guard riverReferral true (.inform riverAuthority true ⟨2026, 6, 2⟩) == some true
+#guard riverReferral false (.inform riverAuthority true ⟨2026, 6, 2⟩) == some false
+#guard riverReferral true (.inform riverAuthority false ⟨2026, 5, 7⟩) == some false
+#guard riverReferral true (.inform riverAuthority true ⟨2026, 6, 3⟩) == some false
+#guard riverReferral true (.inform riverAuthority true ⟨2026, 5, 6⟩) == some false
+#guard riverReferral true (.transfer (.unionBody .legislative) true ⟨2026, 5, 8⟩ (some ⟨2026, 5, 8⟩)) == some true
+#guard riverReferral true (.transfer (.unionBody .judicial) true ⟨2026, 5, 8⟩ (some ⟨2026, 5, 8⟩)) == some false
+#guard riverReferral true (.transfer riverAuthority true ⟨2026, 5, 8⟩ (some ⟨2026, 5, 8⟩)) == some true
+#guard riverReferral true (.inform (.nationalBody ⟨.other, false⟩) true ⟨2026, 5, 7⟩) == some false
+#guard riverReferral true (.transfer riverAuthority true ⟨2026, 5, 8⟩ none) == some false
+#guard riverReferral true (.transfer riverAuthority false ⟨2026, 5, 8⟩ (some ⟨2026, 5, 8⟩)) == some false
+#guard riverReferral true (.transfer riverAuthority true ⟨2026, 6, 2⟩ (some ⟨2026, 6, 3⟩)) == some false
+-- An earlier promise to transfer is not notice that the transfer has taken place.
+#guard riverReferral true (.transfer riverAuthority true ⟨2026, 5, 11⟩ (some ⟨2026, 5, 8⟩)) == some false
+#guard riverReferral true .noAction == some false
+#guard notHeldResponse {} .administrative waterLevel true hol26 ⟨2026, 5, 7⟩ true .noAction == none
+#guard notHeldResponse {} .judicial waterLevel false hol26 ⟨2026, 5, 7⟩ true .noAction == none
+
+/-! ## Art. 8: cooperation to enable immediate warnings -/
+
+-- A municipality asks a Union agency for help with a flash flood. The agency's contractor
+-- holds the river-level map. The municipality's contractor holds the neighbourhood flood model.
+private def flood : CooperationRequest := ⟨.administrative, some municipality, [.life, .environment]⟩
+private def map : WarningRecord := {
+  id := "river levels", information := waterLevel, couldEnablePreventionOrMitigation := true,
+  heldForUnion := true }
+private def neighbourhood : WarningRecord := {
+  map with id := "neighbourhood forecast", heldForUnion := false,
+           authorityHolding := { heldOnBehalf := true } }
+private def warningIDs (law : EnvironmentalInformation.Transposition) (q : CooperationRequest)
+    (rs : List WarningRecord) : Option (List String) :=
+  (cooperationForImmediateWarning law q rs).map (List.map WarningRecord.id)
+
+#guard warningIDs {} flood [map, neighbourhood] == some ["river levels", "neighbourhood forecast"]
+-- Records actually held on either side also count. No public-side holding excludes an item,
+-- as do an unrelated health record and environmental information of no use against this threat.
+#guard warningIDs {} flood [{ map with heldForUnion := false, heldByUnion := true }] == some ["river levels"]
+#guard warningIDs {} flood [{ neighbourhood with authorityHolding := { inPossession := true, producedOrReceived := true } }] ==
+  some ["neighbourhood forecast"]
+#guard warningIDs {} flood [{ map with heldForUnion := false },
+  { map with information := ⟨true, [.humanHealth false]⟩ },
+  { map with information := ⟨false, [.stateOfElements]⟩ },
+  { map with couldEnablePreventionOrMitigation := false }] == some []
+-- Human-caused river pollution presents an imminent health threat. In Title II a Union body
+-- is covered in its legislative capacity. Judicial capacity, an ordinary resident's request,
+-- and a long-range flood projection without an imminent threat do not trigger this provision.
+#guard warningIDs {} { flood with imminentThreats := [.humanHealth], unionCapacity := .legislative } [map] ==
+  some ["river levels"]
+#guard warningIDs {} { flood with unionCapacity := .judicial } [map] == none
+#guard warningIDs {} { flood with requester := some ⟨.other, false⟩ } [map] == none
+#guard warningIDs {} { flood with requester := none } [map] == none
+#guard warningIDs {} { flood with imminentThreats := [] } [map] == none
+private def legislativeRequester : CooperationRequest :=
+  { flood with requester := some ⟨.a_publicAdministration, true⟩ }
+#guard warningIDs { excludeJudicialLegislative := true } legislativeRequester [map] == none
+#guard warningIDs {} legislativeRequester [map] == some ["river levels"]
+
+-- A promptly usable warning for one map cannot compensate for missing, delayed or
+-- misdirected assistance on the other. The agency's duty concerns what its collaboration
+-- enables the municipality to do; it is not assessed by the time the municipality publishes.
+private def ready : WarningAssistance := ⟨true, true, true⟩
+#guard cooperationResponse {} flood [map, neighbourhood] (fun _ => ready) == some true
+#guard cooperationResponse {} flood [map, neighbourhood] (fun id =>
+  { ready with enabledImmediateDissemination := id == "river levels" }) == some false
+#guard cooperationResponse {} flood [map] (fun _ => { ready with collaboratedWithAndAssistedAuthority := false }) == some false
+#guard cooperationResponse {} flood [map] (fun _ => { ready with enabledWarningOfPotentiallyAffectedPublic := false }) == some false
+#guard cooperationResponse {} { flood with requester := none } [map] (fun _ => ready) == none
+
 /-! ## Art. 4(4): state of the environment reports -/
 
 #guard reportsRegular [⟨2015, 3, 3⟩, ⟨2019, 3, 3⟩, ⟨2023, 2, 1⟩]
