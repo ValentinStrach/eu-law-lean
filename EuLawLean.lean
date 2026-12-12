@@ -1771,3 +1771,5 @@ import EuLawLean.Transport.DriverQualification
 import EuLawLean.Transport.DriverQualificationTests
 import EuLawLean.Transport.InlandCabotage
 import EuLawLean.Transport.InlandCabotageTests
+import EuLawLean.Transport.WaterwayChartering
+import EuLawLean.Transport.WaterwayCharteringTests
