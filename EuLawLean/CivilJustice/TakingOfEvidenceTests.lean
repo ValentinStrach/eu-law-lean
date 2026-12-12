@@ -5,8 +5,7 @@ import EuLawLean.CivilJustice.TakingOfEvidence
 
 Requests between German and French courts, modelled on typical situations; persons are
 fictitious. Periods use French public holidays of 2026 (Easter Monday, 1 May, 8 May, Ascension,
-Whit Monday). The entry into force of the Art. 25 implementing acts is a hypothetical date
-(14 April 2022), not read in the text.
+Whit Monday). The transmission tests use the published Art. 25 implementing act, 2022/422.
 -/
 
 namespace EuLaw.CivilJustice.TakingOfEvidence.Tests
@@ -17,8 +16,9 @@ open EuLaw.Time
 -- French public holidays used for the periods
 def frHol : List Date := [⟨2026, 4, 6⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 8⟩, ⟨2026, 5, 14⟩, ⟨2026, 5, 25⟩]
 
--- Hypothetical entry into force of the implementing acts (Art. 35(3))
-def impl : Date := ⟨2022, 4, 14⟩
+-- Entry into force of Regulation 2022/422 (Art. 2), used by recast Art. 35(3).
+def impl : Date := implementingActInForce
+#guard impl == ⟨2022, 4, 4⟩
 
 -- Application in time (Arts. 34 and 35)
 #guard entryIntoForce == ⟨2020, 12, 22⟩

@@ -88,9 +88,9 @@ branch and is not reused.
 
 * Denmark is not bound (Protocol No 22) and Ireland is bound. The recitals were not read in this
   run; the exclusion reuses `OrderForPayment.bound` and is an assumption.
-* The entry into force of the Art. 25 implementing acts is not in the text read, so `art7Date`
-  takes it as a parameter. The period of 3 years ends on the same day 3 years later (Reg 1182/71,
-  Art. 3(2)(c)), so Art. 7 applies from the first day of the month following that day.
+* The Art. 25 implementing act, Regulation 2022/422 (OJ L 87, 15.3.2022, p. 5),
+  entered into force on 4 April 2022. Under Art. 35(3), the first day of the month following
+  the three-year period is 1 May 2025. See <https://eur-lex.europa.eu/eli/reg_impl/2022/422/oj>.
 * Every period runs under Regulation 1182/71, with the public holidays of the requested Member
   State, including the periods of Art. 16(2)(c) and (d), which run against the requesting court
   but are applied by the requested court. Dates are the dates of receipt by the addressee.
@@ -151,6 +151,11 @@ def implementingActsBy : Date := ⟨2022, 3, 23⟩
 def art7Date (implInForce : Date) : Date :=
   EuLaw.Institutions.OfficialJournal.firstDayOfNthMonthFollowing (implInForce.addMonths 36) 1
 
+/-- Art. 2 of Implementing Regulation 2022/422: the twentieth day after its publication
+    in OJ L 87 of 15 March 2022. This supplies the Art. 35(3) date parameter. -/
+def implementingActInForce : Date :=
+  EuLaw.Institutions.OfficialJournal.entryIntoForce ⟨2022, 3, 15⟩ (some .twentiethDay)
+
 /-- Art. 35: the provisions with their own date of application. -/
 inductive Provision where
   /-- Art. 35(3): Art. 7. -/
@@ -168,19 +173,30 @@ def provisionApplies (implInForce : Date) (p : Provision) (d : Date) : Bool :=
   | .art31_3 => decide (art31_3Date ≤ d)
   | .other => decide (applicationDate ≤ d)
 
-/-- Art. 34(1): the provisions of the repealed Regulation 1206/2001. -/
+/-- Art. 24(1) and (2) of Regulation 1206/2001: entry into force and application of
+    Arts. 19, 21 and 22. -/
+def reg1206EntryIntoForce : Date := ⟨2001, 7, 1⟩
+
+/-- Art. 24(2) of Regulation 1206/2001: general application. -/
+def reg1206Application : Date := ⟨2004, 1, 1⟩
+
+/-- Art. 34(1) of the recast and Art. 24(2) of Regulation 1206/2001 distinguish these groups. -/
 inductive Reg1206Provision where
-  /-- Art. 6 of Regulation 1206/2001 (transmission), repealed from the date of Art. 7. -/
+  /-- Art. 6 of Regulation 1206/2001 (transmission), repealed when recast Art. 7 applies. -/
   | art6
-  /-- Every other provision, repealed from the date of application. -/
+  /-- Arts. 19, 21 and 22 of Regulation 1206/2001 applied from its entry into force. -/
+  | arts19_21_22
+  /-- All other articles of Regulation 1206/2001. -/
   | other
   deriving DecidableEq, Repr
 
-/-- Art. 34(1): whether a provision of Regulation 1206/2001 still applies on `d`. -/
+/-- Art. 24(2) of Regulation 1206/2001 and Art. 34(1) of the recast: the general EU timeline.
+    The separate Withdrawal Agreement saving for UK cases is in `TakingOfEvidence2001`. -/
 def reg1206Applies (implInForce : Date) (p : Reg1206Provision) (d : Date) : Bool :=
   match p with
-  | .art6 => decide (d < art7Date implInForce)
-  | .other => decide (d < applicationDate)
+  | .art6 => decide (reg1206Application ≤ d) && decide (d < art7Date implInForce)
+  | .arts19_21_22 => decide (reg1206EntryIntoForce ≤ d) && decide (d < applicationDate)
+  | .other => decide (reg1206Application ≤ d) && decide (d < applicationDate)
 
 /-! ## Scope (Arts. 1 and 2) -/
 
@@ -311,8 +327,10 @@ inductive Channel where
   | decentralisedIT
   /-- Art. 7(4): the swiftest, most appropriate alternative means. -/
   | alternativeMeans
-  /-- Art. 34(1): Art. 6 of Regulation 1206/2001, until Art. 7 applies (not modelled). -/
+  /-- Art. 34(1): Art. 6 of Regulation 1206/2001, modelled in `TakingOfEvidence2001`. -/
   | reg1206Art6
+  /-- Art. 24(2) of Regulation 1206/2001: neither transmission rule yet applies. -/
+  | beforeApplication
   deriving DecidableEq, Repr
 
 /-- Arts. 7(1), 7(4), 34(1) and 35(3): the channel for a request sent on `sent`. -/
@@ -321,7 +339,7 @@ def channel (implInForce sent : Date) (o : Obstacle) : Channel :=
     match o with
     | .none => .decentralisedIT
     | _ => .alternativeMeans
-  else .reg1206Art6
+  else if reg1206Application ≤ sent then .reg1206Art6 else .beforeApplication
 
 /-! ## Receipt (Arts. 9 to 11) -/
 
@@ -756,11 +774,11 @@ theorem art7Date_after_application :
     art7Date implementingActsBy = ⟨2025, 4, 1⟩ ∧ applicationDate < art7Date implementingActsBy := by
   decide
 
-/-- Art. 34(1) and Art. 35(3): on any day exactly one of Art. 6 of Regulation 1206/2001 and
-    Art. 7 applies. -/
-theorem transmission_regime_exclusive (implInForce d : Date) :
+/-- Art. 34(1) and Art. 35(3): from the application of Art. 6 of Regulation 1206/2001,
+    exactly one of the old and new transmission rules applies on the general EU timeline. -/
+theorem transmission_regime_exclusive (implInForce d : Date) (hstart : reg1206Application ≤ d) :
     reg1206Applies implInForce .art6 d = !provisionApplies implInForce .art7 d := by
-  unfold reg1206Applies provisionApplies
+  simp only [reg1206Applies, provisionApplies, hstart, decide_true, Bool.true_and]
   show decide (d.toDays < (art7Date implInForce).toDays) =
     !decide ((art7Date implInForce).toDays ≤ d.toDays)
   by_cases h : (art7Date implInForce).toDays ≤ d.toDays
@@ -780,8 +798,10 @@ theorem alternative_needs_obstacle (implInForce sent : Date) (o : Obstacle)
     (h : channel implInForce sent o = .alternativeMeans) : o ≠ .none := by
   intro ho
   subst ho
-  unfold channel at h
-  split at h <;> simp_all
+  simp only [channel] at h
+  split at h
+  · contradiction
+  · split at h <;> contradiction
 
 /-- Art. 1(2): evidence not intended for judicial proceedings is outside the scope. -/
 theorem notJudicial_out (r : Request) (h : r.use = .notForJudicialProceedings) :
