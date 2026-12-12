@@ -92,8 +92,10 @@ def landGroups : List GroupArea := [⟨1000, 350⟩, ⟨2000, 500⟩, ⟨3000, 9
 #guard !art5_1Met .y2040 [⟨1000, 600⟩] 6000 ⟨1000, 0⟩
 
 -- Arts. 4(14) to (16), 6 and 7: non-deterioration.
-def wadden : Natura2000.Site := ⟨"Wadden Sea SAC", .sac, false⟩
-def proposedSite : Natura2000.Site := ⟨"Proposed SCI", .proposedSCI, false⟩
+def wadden : Natura2000.Site :=
+  { name := "Wadden Sea SAC", status := .sac, hostsPriority := false, objectivesAdopted := true }
+def proposedSite : Natura2000.Site :=
+  { name := "Proposed SCI", status := .proposedSCI, hostsPriority := false, objectivesAdopted := false }
 def noOptions : NationalOptions := ⟨false, false, false⟩
 def allOptions : NationalOptions := ⟨true, true, true⟩
 def windFarm : Plan := ⟨.renewable, false, false, false, true, false⟩
@@ -101,7 +103,9 @@ def restrictedWind : Plan := ⟨.renewable, false, false, false, true, true⟩
 def depot : Plan := ⟨.defence, false, false, false, false, false⟩
 def bypass : Plan := ⟨.other, true, true, false, false, false⟩
 def bypassWithAlternative : Plan := ⟨.other, true, false, false, false, false⟩
-def okDerogation : Natura2000.Derogation := ⟨true, [.otherIROPI], false, true⟩
+def okDerogation : Natura2000.Derogation :=
+  { noAlternative := true, reasons := [.otherIROPI], commissionOpinion := false,
+    compensatoryMeasures := true, damageIdentifiedByAssessment := true }
 def det (g : Ground) (p : Plan) : Deterioration := ⟨g, p, okDerogation⟩
 
 -- Force majeure and climate transformation excuse everywhere.
@@ -126,6 +130,7 @@ def det (g : Ground) (p : Plan) : Deterioration := ⟨g, p, okDerogation⟩
 #guard excused noOptions (some proposedSite) (det .thirdCountry bypass)
 -- Art. 4(16)(c): an Art. 6(4) authorisation inside a site.
 #guard excused noOptions (some wadden) (det .habitatsArt6_4 bypass)
+#guard !excused noOptions (some { wadden with objectivesAdopted := false }) (det .habitatsArt6_4 bypass)
 #guard !excused noOptions none (det .habitatsArt6_4 bypass)
 
 -- Art. 4(13): notification by 19 February 2025.

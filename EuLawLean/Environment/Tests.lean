@@ -40,7 +40,7 @@ def windFarmScreenedWithMitigation : Project :=
     public safety, compensation (new nesting habitat elsewhere). -/
 def windDerogation : Derogation :=
   { noAlternative := true, reasons := Reason.ofRenewablePresumption, commissionOpinion := false,
-    compensatoryMeasures := true }
+    compensatoryMeasures := true, damageIdentifiedByAssessment := true }
 
 #guard assessmentRequired eagleSPA windFarm
 #guard !art6_3Permits eagleSPA windFarm
@@ -54,6 +54,43 @@ def windDerogation : Derogation :=
 #guard route eagleSPA windFarm { windDerogation with compensatoryMeasures := false } == .refused
 -- Non-priority site: economic IROPI alone suffices.
 #guard route eagleSPA windFarm { windDerogation with reasons := [.otherIROPI] } == .derogation
+
+/-- Knocknamona, Joined Cases C-27/25 and C-356/25, paras 72-75, 80-84: a classified
+    SPA has generic national targets only at the date of the decision on taller turbines. -/
+def spaWithoutObjectives : Site := { eagleSPA with objectivesAdopted := false }
+def tallerTurbines : Project := { windFarmMitigated with name := "Increase turbine height" }
+
+-- The report finds no residual adverse effect. The lack of prior site objectives still
+-- prevents consent, also when the developer offers overriding reasons and compensation.
+#guard route spaWithoutObjectives tallerTurbines windDerogation == .awaitingSiteObjectives
+#guard !authorised spaWithoutObjectives tallerTurbines windDerogation
+#guard !art6_4Permits spaWithoutObjectives windDerogation
+#guard !informCommission spaWithoutObjectives tallerTurbines windDerogation
+-- New assessment after objectives have been adopted; the same favourable finding can count.
+#guard route eagleSPA tallerTurbines windDerogation == .integrityAscertained
+
+-- Within the wind farm's area of influence, low risk based on generic targets cannot
+-- screen the SPA out. A reliable geographical exclusion can remove a different SPA.
+def lowCollisionRisk : Project := { tallerTurbines with significantEffectExcluded := true }
+#guard route spaWithoutObjectives lowCollisionRisk windDerogation == .awaitingSiteObjectives
+#guard route eagleSPA lowCollisionRisk windDerogation == .screenedOut
+def distantSPA : Site := { spaWithoutObjectives with name := "Distant SPA in separate catchment" }
+def noImpactPathway : Project := { lowCollisionRisk with exclusionIsGeographical := true }
+#guard route distantSPA noImpactPathway windDerogation == .screenedOut
+#guard !assessmentRequired distantSPA noImpactPathway
+-- Reliance on an avoidance measure defeats the proposed geographical exclusion.
+#guard route distantSPA { noImpactPathway with exclusionReliesOnMitigation := true }
+  windDerogation == .awaitingSiteObjectives
+-- Site-management works can be recognised independently of site objectives (para 80).
+#guard route spaWithoutObjectives { tallerTurbines with managementOfSite := true }
+  windDerogation == .management
+
+-- Commission v Italy, C-304/05, paras 83-84: an inconclusive bird survey does not support
+-- a derogation. The earlier windFarm test assumes the assessment identified the damage.
+def incompleteBirdSurvey : Derogation := { windDerogation with damageIdentifiedByAssessment := false }
+#guard route eagleSPA windFarm incompleteBirdSurvey == .refused
+#guard !authorised eagleSPA windFarm incompleteBirdSurvey
+#guard !informCommission eagleSPA windFarm incompleteBirdSurvey
 
 /-- Collision deaths of eagles under Birds Art. 9(1)(a) with the RED III presumption of public
     health and safety. -/
@@ -77,7 +114,7 @@ def bypass : Project :=
 /-- The road justified by regional economic development only. -/
 def economicReasons : Derogation :=
   { noAlternative := true, reasons := [.otherIROPI], commissionOpinion := false,
-    compensatoryMeasures := true }
+    compensatoryMeasures := true, damageIdentifiedByAssessment := true }
 
 #guard route alluvialSAC bypass economicReasons == .refused
 -- After a Commission opinion, other IROPI may be raised.
