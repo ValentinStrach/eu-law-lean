@@ -15,11 +15,11 @@ They come from a recheck run of these lists at `1a04dd4`, published at [checkabl
 
 ## What the rows rest on
 
-- Dates come from Cellar's metadata: entry into force, end of validity, in-force flag and the acts that repealed the target, read on 11 December 2026. No text was read to date a row, so no row names a rendition or its sha256, and every row carries the caveat `windows_as_stated_now`.
+- Dates come from Cellar's metadata: entry into force, end of validity, in-force flag and the acts that repealed the target, read on 11 December 2026. No row names a rendition or its sha256, and every row carries the caveat `windows_as_stated_now`.
 - The level is the act, not the unit: S and the end are the acts' own dates.
 - S is the earliest day Cellar lists as entry into force of the source act on or after the act's own date: its document date and the date its title prints. Cellar lists application dates and placeholders such as 1002-02-02 under the same property, and these can fall before the act itself.
-- Where Cellar states more than one end for the target act, the row takes none of them unless a person read the repealing article.
-- Every result is mechanical, except 17 rows where a person read the repealing article (`basis` `reading`). The class A rows have `asserted` `reader`, because the report states them in prose.
+- Where Cellar states more than one end for the target act, the row takes none of them unless the repealing article settles which holds.
+- Every result is mechanical, except 17 rows where the end comes from the repealing article, quoted in the row (`basis` `reading`). An AI model read those articles, and the clauses behind `carried_over_basis` `reading`; no person read or checked them. The class A rows have `asserted` `reader`, because the report states them in prose.
 - The 44 undetermined rows have no `resolution`. `eu_undetermined` says why: Cellar states several ends that give different cases (33), S is unknown (9: the act as adopted doesn't name the target in 7, and Cellar lists no entry into force on or after the act's own date in 2), or Cellar flags the target not in force with no end (2). VLRS has no reason code for these yet.
 - `carried_over` says whether a clause on the repeal chain carries the reference to an act in force (`yes`, `no` or `unread`), with the clause's act and article where one was found.
 - `controls/seeded.jsonl` and `results/references.jsonl` are empty: `check law` reads both and fails when one is missing, and this run has no seeded controls.
