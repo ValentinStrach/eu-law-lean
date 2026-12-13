@@ -356,6 +356,8 @@ import EuLawLean.InternalMarket.MeasuringContainerBottles
 import EuLawLean.InternalMarket.MeasuringContainerBottlesTests
 import EuLawLean.CriminalProcedure.Eurojust
 import EuLawLean.CriminalProcedure.EurojustTests
+import EuLawLean.CriminalProcedure.TransferOfProceedings
+import EuLawLean.CriminalProcedure.TransferOfProceedingsTests
 import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
 import EuLawLean.Institutions.TranslationCentre
