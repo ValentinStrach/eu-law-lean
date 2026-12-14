@@ -433,6 +433,8 @@ import EuLawLean.Social.Tachographs
 import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
 import EuLawLean.InternalMarket.ATEX
+import EuLawLean.InternalMarket.DefencePermits
+import EuLawLean.InternalMarket.DefencePermitsTests
 import EuLawLean.InternalMarket.ObstacleMechanism
 import EuLawLean.InternalMarket.ObstacleMechanismTests
 import EuLawLean.InternalMarket.ATEXTests
