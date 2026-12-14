@@ -1,0 +1,46 @@
+{
+  "32026R1030": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10",
+      "11",
+      "12",
+      "15",
+      "16",
+      "18",
+      "19",
+      "20"
+    ],
+    "note": "Partial: 15 of 20 covered; the technical content of the default values and formulas is left out, Arts. 2, 9, 13, 14 and 17 described only",
+    "partly": [],
+    "version": "32026R1030"
+  }
+}
