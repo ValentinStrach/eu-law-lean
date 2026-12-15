@@ -269,6 +269,8 @@ import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.BalticMonitoring
 import EuLawLean.Fisheries.BalticMonitoringTests
+import EuLawLean.Fisheries.PreservedTunaStandards
+import EuLawLean.Fisheries.PreservedTunaStandardsTests
 import EuLawLean.Fisheries.MarketOrganisation
 import EuLawLean.Fisheries.MarketOrganisationTests
 import EuLawLean.Trade.IcelandFisheries
