@@ -743,6 +743,8 @@ import EuLawLean.Environment.WildlifeTradeTests
 import EuLawLean.Finance.AIFMD
 import EuLawLean.Finance.TaxonomyDisclosures
 import EuLawLean.Finance.TaxonomyDisclosuresTests
+import EuLawLean.Finance.ShortSellingRules
+import EuLawLean.Finance.ShortSellingRulesTests
 import EuLawLean.Finance.AIFMDTests
 import EuLawLean.Finance.FundMarketing
 import EuLawLean.Finance.FundMarketingTests
