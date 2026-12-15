@@ -478,6 +478,8 @@ import EuLawLean.Institutions.InstitutionalTransition1967
 import EuLawLean.Institutions.InstitutionalTransition1967Tests
 import EuLawLean.Institutions.EuropeanAgencyForCooperation
 import EuLawLean.Institutions.EuropeanAgencyForCooperationTests
+import EuLawLean.Institutions.MalteseLanguageDerogation
+import EuLawLean.Institutions.MalteseLanguageDerogationTests
 import EuLawLean.Institutions.GenderEqualityInstitute
 import EuLawLean.Institutions.GenderEqualityInstituteTests
 import EuLawLean.InternalMarket.ATEX
