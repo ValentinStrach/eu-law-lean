@@ -1178,6 +1178,8 @@ import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
 import EuLawLean.Statistics.NACERev1
 import EuLawLean.Statistics.NACERev1Tests
+import EuLawLean.Statistics.ICTUsageVariables
+import EuLawLean.Statistics.ICTUsageVariablesTests
 import EuLawLean.Statistics.BalanceOfPayments
 import EuLawLean.Statistics.BalanceOfPaymentsTests
 import EuLawLean.Statistics.DemographicDataDelivery
