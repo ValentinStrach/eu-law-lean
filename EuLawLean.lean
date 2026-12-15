@@ -860,6 +860,8 @@ import EuLawLean.Consumer.UnfairTermsTests
 import EuLawLean.Competition.StateAidProcedure
 import EuLawLean.Competition.StateAidProcedureTests
 import EuLawLean.Sanctions.Ownership
+import EuLawLean.Sanctions.BlockingStatuteCriteria
+import EuLawLean.Sanctions.BlockingStatuteCriteriaTests
 import EuLawLean.Sanctions.LibyaBlocking
 import EuLawLean.Sanctions.LibyaBlockingTests
 import EuLawLean.Sanctions.IranRestrictiveMeasures
