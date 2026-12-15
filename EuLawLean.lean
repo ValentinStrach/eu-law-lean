@@ -777,6 +777,8 @@ import EuLawLean.Finance.TaxonomyDisclosures
 import EuLawLean.Finance.TaxonomyDisclosuresTests
 import EuLawLean.Finance.ShortSellingRules
 import EuLawLean.Finance.ShortSellingRulesTests
+import EuLawLean.Finance.ShortSellingDisclosure
+import EuLawLean.Finance.ShortSellingDisclosureTests
 import EuLawLean.Finance.AIFMDTests
 import EuLawLean.Finance.FundMarketing
 import EuLawLean.Finance.FundMarketingTests
