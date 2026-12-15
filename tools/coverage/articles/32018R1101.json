@@ -1,0 +1,25 @@
+{
+  "32018R1101": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "note": "The lists of legislation are data; the criteria are modelled by their non-cumulative logic",
+    "partly": [],
+    "version": "32018R1101"
+  }
+}
