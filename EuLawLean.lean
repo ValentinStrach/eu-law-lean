@@ -1429,6 +1429,8 @@ import EuLawLean.IP.TradeMark
 import EuLawLean.IP.TradeMarkTests
 import EuLawLean.Tax.ExciseCooperation
 import EuLawLean.Tax.ExciseCooperationTests
+import EuLawLean.Tax.ExciseCoopMessages
+import EuLawLean.Tax.ExciseCoopMessagesTests
 import EuLawLean.Tax.Faster
 import EuLawLean.Tax.FasterTests
 import EuLawLean.Tax.Exemptions
