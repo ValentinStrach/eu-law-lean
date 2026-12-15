@@ -942,6 +942,8 @@ import EuLawLean.Trade.Tests
 import EuLawLean.Procurement.Thresholds
 import EuLawLean.Procurement.Value
 import EuLawLean.Programmes.AntiFraud
+import EuLawLean.Programmes.ErasmusIndicators
+import EuLawLean.Programmes.ErasmusIndicatorsTests
 import EuLawLean.Programmes.AntiFraudTests
 import EuLawLean.Programmes.BMVI
 import EuLawLean.Programmes.BMVITests
