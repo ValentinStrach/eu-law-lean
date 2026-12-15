@@ -869,6 +869,8 @@ import EuLawLean.Customs.TrqApportionment
 import EuLawLean.Customs.TrqApportionmentTests
 import EuLawLean.Customs.CctSuspension
 import EuLawLean.Customs.CctSuspensionTests
+import EuLawLean.Customs.CanaryTrq
+import EuLawLean.Customs.CanaryTrqTests
 import EuLawLean.Customs.ImportQuotas
 import EuLawLean.Customs.ImportQuotasTests
 import EuLawLean.Customs.FisheryTrq
