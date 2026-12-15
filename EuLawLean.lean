@@ -981,6 +981,8 @@ import EuLawLean.Social.ItalianReimbursementsTests
 import EuLawLean.Trade.Dumping
 import EuLawLean.Trade.GeorgiaCircumvention
 import EuLawLean.Trade.GeorgiaCircumventionTests
+import EuLawLean.Trade.MoldovaSafeguard
+import EuLawLean.Trade.MoldovaSafeguardTests
 import EuLawLean.Trade.NorwayTrade
 import EuLawLean.Trade.NorwayTradeTests
 import EuLawLean.Trade.ExportRules
