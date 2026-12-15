@@ -779,6 +779,8 @@ import EuLawLean.Customs.CustomsProgramme
 import EuLawLean.Customs.CustomsProgrammeTests
 import EuLawLean.Customs.GreenLine
 import EuLawLean.Customs.GreenLineTests
+import EuLawLean.Customs.GreenLineGoods
+import EuLawLean.Customs.GreenLineGoodsTests
 import EuLawLean.Customs.NeumCorridorWaiver
 import EuLawLean.Customs.NeumCorridorWaiverTests
 import EuLawLean.Customs.ClassificationVehicles
