@@ -1,0 +1,38 @@
+{
+  "32012R0079": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "5c",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "note": "Partial: the technical structures of the electronic exchanges are left out, with Arts. 5, 5a to 5c and 9 to 13",
+    "partly": [],
+    "version": "02012R0079-20261026"
+  }
+}

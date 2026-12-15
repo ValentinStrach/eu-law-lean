@@ -334,6 +334,8 @@ import EuLawLean.Tax.Pillar2.TopUpTax
 import EuLawLean.Tax.RecoveryAssistance
 import EuLawLean.Tax.ExciseDocumentMessages
 import EuLawLean.Tax.ExciseDocumentMessagesTests
+import EuLawLean.Tax.VATInfoExchange
+import EuLawLean.Tax.VATInfoExchangeTests
 import EuLawLean.Tax.AlcoholDenaturing
 import EuLawLean.Tax.AlcoholDenaturingTests
 import EuLawLean.Tax.ExciseCertificates
