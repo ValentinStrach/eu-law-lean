@@ -167,6 +167,51 @@ theorem transitional_spent_after_2001 (p : Provision) (h : p.lastDay ≠ none) :
 /-- Art. 9 was complied with: Poseican took effect before the deadline. -/
 theorem poseican_in_time : poseicanDate ≤ programmeDeadline := by decide
 
+/-! ## Content of the permanent provisions (Arts. 1, 2, 3, 7, 8) -/
+
+/-- Art. 1: the provisions for which the Act of Accession provided derogations apply to the
+    Canary Islands on the terms of this Regulation; Arts. 2(1), 3 and 7: the common
+    agricultural, fisheries and commercial policies apply on the terms laid down for (mainland)
+    Spain. -/
+inductive Policy where
+  | agricultural | fisheries | commercial
+  deriving DecidableEq, Repr
+
+/-- Arts. 2(1), 3 and 7: the reference terms of each policy. -/
+def Policy.terms : Policy → String
+  | .agricultural | .fisheries => "terms laid down for mainland Spain"
+  | .commercial => "terms laid down for Spain in the Act of Accession"
+
+/-- Art. 2(1): the CAP applies from the entry into force of the specific supply arrangements of
+    Art. 2(2) (Poseican); Art. 3: the CFP from the entry into force of this Regulation. -/
+def Policy.appliesFrom : Policy → Date
+  | .agricultural => poseicanDate
+  | .fisheries | .commercial => entryIntoForce
+
+/-- Art. 2(1), first indent: the supplementary trade mechanism of the Act of Accession does not
+    apply to products entering the Canary Islands; second indent: Canary products sent to the
+    rest of the Community follow the rules for mainland Spain. -/
+def supplementaryTradeMechanismOnEntry : Bool := false
+
+/-- Art. 2(2) and (3), Art. 3, second sentence: the CAP is accompanied by specific supply
+    arrangements, and both CAP and CFP take account of the special features of Canary
+    production. Art. 7: the commercial policy is without prejudice to the specific measures of
+    Arts. 2(2), 6(3) and 10(3). -/
+def specificMeasures : Policy → List String
+  | .agricultural => ["specific supply arrangements (Art. 2(2))",
+      "special features of production (Art. 2(3))"]
+  | .fisheries => ["special features of production (Art. 3)"]
+  | .commercial => ["Art. 2(2)", "Art. 6(3)", "Art. 10(3)"]
+
+/-- Art. 8: the Commission takes measures against speculative movements or trade deflection
+    caused by the change of trade arrangements (operative during the transitional period). -/
+def antiDeflectionMeasure (speculativeOrDeflection : Bool) (d : Date) : Bool :=
+  speculativeOrDeflection && Provision.art8.operativeOn d
+
+/-- Art. 2(1): the CAP applied once the supply arrangements took effect, after the Regulation
+    entered into force. -/
+theorem cap_after_entry : entryIntoForce ≤ Policy.agricultural.appliesFrom := by decide
+
 /-! ## Territorial status today (Art. 4, Art. 355(1) TFEU, VAT and excise Directives) -/
 
 /-- Places relevant for moving goods. -/

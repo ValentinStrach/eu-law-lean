@@ -578,6 +578,27 @@ def modeAllowed (f : PublicationFacts) : PublicationMode → Bool
 def retentionLawful (published removed : Date) : Bool :=
   decide ((Period.years 5).lastDay published ≤ removed.toDays)
 
+/-! ## Arts. 5 and 6: judicial review and relation to other acts -/
+
+/-- Art. 5: the Court of Justice has unlimited jurisdiction (now Art. 261 TFEU) over final
+    sanction decisions: it may cancel, reduce or increase the sanction. -/
+inductive CourtOutcome where
+  | upheld | cancelled | reduced | increased
+  deriving DecidableEq, Repr
+
+/-- Art. 5: unlimited jurisdiction allows every outcome, an increase included. -/
+def courtMay : CourtOutcome → Bool := fun _ => true
+
+/-- Art. 6(1): where another Council Regulation enabling the ECB to impose sanctions conflicts
+    with this one, the other Regulation prevails. -/
+def governingRule (conflictWithOtherCouncilRegulation : Bool) : String :=
+  if conflictWithOtherCouncilRegulation then "other Council Regulation" else "Regulation 2532/98"
+
+/-- Art. 6(2): within its limits the ECB may adopt regulations specifying the arrangements and
+    guidelines harmonising the infringement procedure (applicable from entry into force, Art.
+    7). -/
+def ecbImplementingInstruments : List String := ["ECB regulations", "ECB guidelines"]
+
 /-! ## Art. 7: dates -/
 
 /-- Art. 7: publication in the Official Journal, 27 November 1998 (OJ L 318). -/

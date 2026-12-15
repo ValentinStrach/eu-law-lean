@@ -384,6 +384,39 @@ theorem total_le_count_mul_highest (ds : List Delivery) (c n : Nat) :
 /-- Art. 8 set a date before the Regulation even entered into force (Art. 11(1)). -/
 theorem authoritiesDeadline_before_entry : authoritiesDeadline < entryIntoForce := by decide
 
+/-! ### Arts. 2, 3, 7, 9 and 10: definitions, controls, cooperation, savings clauses -/
+
+/-- Art. 2: the actors of a shipment, the holder (legally responsible under national law
+    before the shipment, intending to ship to a consignee) and the consignee. -/
+structure Parties where
+  holderLegallyResponsible : Bool
+  holderIntendsToShip : Bool
+  consigneeNamed : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 2: a person is the holder when legally responsible and intending to ship to a
+    consignee. -/
+def Parties.holderQualifies (p : Parties) : Bool :=
+  p.holderLegallyResponsible && p.holderIntendsToShip && p.consigneeNamed
+
+/-- Art. 2: a shipment covers transport from origin to destination, loading and unloading
+    included. -/
+def shipmentStages : List String := ["loading", "transport", "unloading"]
+
+/-- Art. 3: controls on intra-Union shipments of sources and waste for radiation protection are
+    part of control procedures applied without discrimination throughout the Member State's
+    territory: a control is lawful only if it also applies to domestic movements. -/
+def controlOk (appliesToDomesticMovements : Bool) : Bool := appliesToDomesticMovements
+
+/-- Art. 7: the competent authorities cooperate in applying and enforcing the Regulation. -/
+def cooperationRequired : Bool := true
+
+/-- Art. 9: national rules and international agreements on the transport and transit of
+    radioactive material are unaffected; Art. 10: so are the rights and obligations under
+    Directive 92/3/Euratom. -/
+def unaffected : List String :=
+  ["national transport provisions", "international transport agreements", "Directive 92/3/Euratom"]
+
 end Shipments
 
 /-! ## Regulation (Euratom) 2021/100: Kozloduy, Bohunice and JRC decommissioning -/

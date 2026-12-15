@@ -11,18 +11,17 @@
       "6"
     ],
     "covered": [
-      "4",
-      "5a",
-      "6"
-    ],
-    "note": "Art. 1a safeguards, Art. 2 specifications and Art. 5 committee only as inputs or a period; Art. 3(2) notification duties not modelled; Annex minimum security standards one input except the C-101/13 name fields.",
-    "partly": [
       "1",
       "1a",
       "2",
       "3",
-      "5"
+      "4",
+      "5",
+      "5a",
+      "6"
     ],
+    "note": "Annex minimum security standards one input except the C-101/13 name fields; Art. 1a safeguards and Art. 2 specification areas as inputs; Art. 3(2) designation and change with notification; Art. 5 committee and two-month period.",
+    "partly": [],
     "version": "02004R2252-20090626"
   }
 }

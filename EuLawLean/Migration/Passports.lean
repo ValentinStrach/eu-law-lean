@@ -662,6 +662,31 @@ theorem shared_body_ok :
     from `start` (day number of the last day). -/
 def councilPeriodLastDay (start : Date) : Nat := Period.lastDay start (.months 2)
 
+/-- Art. 3(2): who is told of a designation or of a change of designated printing body: the
+    Commission and the other Member States. -/
+def designationRecipients : List String := ["Commission", "other Member States"]
+
+/-- Art. 3(2): a Member State may change its designated body at any time, provided it
+    informs the Commission and the other Member States. -/
+def changeOk (informedCommission informedOthers : Bool) : Bool :=
+  informedCommission && informedOthers
+
+/-- Art. 5(1): the committee assisting the Commission is the one set up by Art. 6(2) of
+    Regulation 1683/95 (uniform format for visas). -/
+def committee : String := "Committee of Article 6(2) of Regulation (EC) No 1683/95"
+
+/-- Art. 5(2): the procedure is that of Arts. 5 and 7 of Decision 1999/468 (regulatory
+    procedure), with a two-month Council period. -/
+def councilPeriodMonths : Nat := 2
+
+/-- Art. 5(2): the two-month period ends no earlier than its start. -/
+theorem councilPeriod_after (start : Date) (h : start.Valid) :
+    start.toDays ≤ councilPeriodLastDay start :=
+  Date.toDays_le_addMonths h 2
+
+/-- Art. 5(3): the committee adopts its own rules of procedure. -/
+def rulesOfProcedureBy : String := "the Committee"
+
 /-! ## Art. 6: application dates -/
 
 /-- Art. 6, second paragraph: adoption dates of the Art. 2 specifications (parameters). -/

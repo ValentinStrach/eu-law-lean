@@ -783,6 +783,68 @@ theorem collector_face_differs (d : Denomination) (a b c x y z : Bool) :
     collectorCoinOk (face d) a b c x y z = false := by
   cases d <;> simp [collectorCoinOk, Denomination.all, face]
 
+/-- Art. 1 of 651/2012: circulation coins (denominations and specifications of Regulation
+    975/98), commemorative coins (circulation coins commemorating a subject, Art. 1h of
+    975/98) and collector coins (for collection, not issued to enter circulation). -/
+inductive CoinType where
+  | circulation | commemorative | collector
+  deriving DecidableEq, Repr
+
+/-- Art. 1(2) of 651/2012: a commemorative coin is a circulation coin. -/
+def CoinType.isCirculation : CoinType → Bool
+  | .circulation | .commemorative => true
+  | .collector => false
+
+/-- Art. 2(1) of 651/2012: Member States may issue two types of euro coin, circulation coins
+    (commemorative coins included) and collector coins: every coin type is one of the two. -/
+theorem two_types (t : CoinType) : t.isCirculation = true ∨ t = .collector := by
+  cases t <;> simp [CoinType.isCirculation]
+
+/-- Art. 2(2) of 651/2012: the Commission's impact assessment on the continued issuance of 1-
+    and 2-cent coins includes a cost-benefit analysis weighing real production costs against
+    value and benefits. -/
+def smallCoinsAssessmentCovers : List String :=
+  ["1-cent coins", "2-cent coins", "real production costs", "value and benefits"]
+
+/-- Art. 3(1) and (2) of 651/2012: a circulation coin is issued at face value, or above it only
+    within the 5 % allowance of `aboveFaceOk` and with a justification (special quality,
+    packaging or additional services). -/
+def circulationPriceOk (priceCent faceCent : Nat) (withinAllowance justified : Bool) : Bool :=
+  priceCent == faceCent || (decide (faceCent < priceCent) && withinAllowance && justified)
+
+/-- Art. 3(1) of 651/2012: issuance at face value is always lawful. -/
+theorem at_face_ok (f : Nat) (a j : Bool) : circulationPriceOk f f a j = true := by
+  simp [circulationPriceOk]
+
+/-- Art. 3(1) of 651/2012: a circulation coin is never issued below face value. -/
+theorem below_face_not_ok (p f : Nat) (a j : Bool) (h : p < f) :
+    circulationPriceOk p f a j = false := by
+  simp [circulationPriceOk]; omega
+
+/-- Art. 5(1) of 651/2012: collector coins are legal tender only in the issuing Member State,
+    whose identity must be clearly and easily recognisable on the coin. -/
+def collectorLegalTender (issuer here : Country) : Bool := issuer == here
+
+/-- Art. 5(3) of 651/2012: collector coins may be put on the market at or above face value. -/
+def collectorPriceOk (priceCent faceCent : Nat) : Bool := decide (faceCent ≤ priceCent)
+
+/-- Art. 5(4) of 651/2012: collector coin issuances count, aggregated, in the volume of coin
+    issuance approved by the European Central Bank. -/
+def approvedVolumeUsed (circulationValue collectorValue : Nat) : Nat :=
+  circulationValue + collectorValue
+
+/-- Art. 5(5) of 651/2012: Member States take all appropriate measures to discourage the use
+    of collector coins as a means of payment. -/
+def collectorPaymentDiscouraged : Bool := true
+
+/-- Art. 6 of 651/2012: before destroying circulation coins that are not unfit coins under
+    Art. 2(b) of Regulation 1210/2010, a Member State consults the others via the subcommittee
+    of the Economic and Financial Committee and informs the euro area mint directors. -/
+def destructionNeedsConsultation (unfitUnder1210 : Bool) : Bool := !unfitUnder1210
+
+/-- Art. 6 of 651/2012: unfit coins are destroyed without that consultation. -/
+theorem unfit_no_consultation : destructionNeedsConsultation true = false := rfl
+
 /-! ## Regulation 1214/2011: cross-border transport of euro cash by road -/
 
 /-- Art. 1(b): the Regulation covers a CIT vehicle's day when at most 20 % of the value carried

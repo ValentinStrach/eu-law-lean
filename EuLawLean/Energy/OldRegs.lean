@@ -471,6 +471,37 @@ theorem forwardDeadline_working (hol : List Date) (y m : Nat) :
   unfold forwardDeadline periodEndDate
   rw [Date.toDays_ofDays]; exact periodEnd_isWorking _ _ _
 
+/-- Art. 2: Member States forward to the Commission, at regular intervals, information giving
+    a true picture of the conditions of imports and deliveries; it is circulated to the Member
+    States. -/
+def art2Recipients : List String := ["Commission", "Member States (circulated)"]
+
+/-- Arts. 3 and 9(1): the information is confidential; general or summary information without
+    details of individual undertakings may be published. -/
+def mayPublish (individualDetails : Bool) : Bool := !individualDetails
+
+/-- Art. 8(1): the Commission analyses the Art. 7 data and communicates it each month; Art.
+    8(2): consultations at the request of a Member State or on the Commission's initiative,
+    possibly with international organisations and third countries with similar systems. -/
+def consultationTriggered (memberStateRequest commissionInitiative : Bool) : Bool :=
+  memberStateRequest || commissionInitiative
+
+/-- Art. 9(2): the Art. 7 information and the Art. 8(1) communications may be used only for the
+    consultations of Art. 8(2). -/
+def useAllowed (forArt8Consultation : Bool) : Bool := forArt8Consultation
+
+/-- Art. 9(3): on anomalies or inconsistencies, the Commission may ask for access to the
+    unaggregated undertaking data and the calculation procedures. -/
+def mayRequestUnaggregated (anomaly : Bool) : Bool := anomaly
+
+/-- Art. 9(1): an aggregate of two companies cannot be distributed. -/
+theorem two_companies_confidential (a : Aggregate) (h : a.companies = 2) :
+    publishable a = false := by simp [publishable, h]
+
+/-- Art. 10: the Commission adopts detailed implementing rules after consulting the Member
+    States. -/
+def implementingRulesBy : String := "Commission, after consulting the Member States"
+
 end CrudeOil
 
 /-! ## Regulation (Euratom) No 2587/1999: investment projects under Art. 41 Euratom -/
