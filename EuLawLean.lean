@@ -792,6 +792,8 @@ import EuLawLean.Consumer.UnfairTermsTests
 import EuLawLean.Competition.StateAidProcedure
 import EuLawLean.Competition.StateAidProcedureTests
 import EuLawLean.Sanctions.Ownership
+import EuLawLean.Sanctions.IranRestrictiveMeasures
+import EuLawLean.Sanctions.IranRestrictiveMeasuresTests
 import EuLawLean.Sanctions.AssetFreeze
 import EuLawLean.Sanctions.Tests
 import EuLawLean.Social.EqualTreatment
