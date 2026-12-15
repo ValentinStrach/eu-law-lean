@@ -2,19 +2,19 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 27 formalised, 10 partial (a few articles), 92 to do (formalised in Lean: 28.7 %). Articles: 218 of 1,176 covered (18.5 %), 140 partly, in the 37 of 37 modelled acts that have an article list; 24 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
+129 basic acts of the Parliament and Council or of the Council: 27 formalised, 12 partial (a few articles), 90 to do (formalised in Lean: 30.2 %). Articles: 251 of 1,215 covered (20.7 %), 140 partly, in the 39 of 39 modelled acts that have an article list; 24 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
 
 ## 02.05 General
 
-2 acts, 2 to do.
+2 acts, 0 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32021R0444](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0444) | Reg 2021/444 | EP+C | establishing the Customs programme for cooperation in the field of customs and repealing Regulation (EU)... | 02 | 5/0 |  | to do |
-| [32021R1077](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1077) | Reg 2021/1077 | EP+C | establishing, as part of the Integrated Border Management Fund, the instrument for financial support for... | 02 | 3/0 |  | to do |
+| [32021R0444](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0444) | Reg 2021/444 | EP+C | establishing the Customs programme for cooperation in the field of customs and repealing Regulation (EU)... | 02 | 5/0 | 18/21 | partial: The Customs programme, Regulation 2021/444: the 2021-2027 duration proved ordered and seven years long, the EUR 950 000 000 envelope proved positive and below the equipment instrument's (Art. 1, 4); direct management and objective-implementing actions (Arts. 3, 6, 7); grants without call for proposals needing customs authorities and the conditions, both proved, and the two principles proved needed (Art. 9); 100 % financing proved to accept any share up to the cost and to refuse one above (Art. 10); joint responsibility, work programmes, monitoring, interim evaluation and third-country protection (Arts. 11 to 15); delegation, examination procedure with the chairman not voting (Arts. 16, 17); publicity (Art. 18); repeal, transitional continuation and application proved to coincide with each other and with the Programme start (Arts. 19 to 21). |
+| [32021R1077](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1077) | Reg 2021/1077 | EP+C | establishing, as part of the Integrated Border Management Fund, the instrument for financial support for... | 02 | 3/0 | 15/18 | partial: The customs control equipment instrument, Regulation 2021/1077: two instruments of the Fund (Art. 1), the Union Customs Code reference (Art. 2), the objective (Art. 3), the EUR 1 006 407 000 envelope proved positive over a proved seven-year period (Art. 4); actions eligible only when implementing the objectives and supporting the equipment (Art. 6); the customs authorities proved the only eligible entity (Art. 7); exact comparison of the 80 % co-financing ceiling, proved on both sides, with funding above it only in exceptional circumstances, both cases proved (Art. 8); eligible costs (Art. 9); award without call for proposals where Art. 195 applies, and the three grant principles proved all needed (Art. 10); work programmes, indicators, interim evaluation (Arts. 11 to 13); examination procedure with the chairman not voting (Art. 15); publicity (Art. 16); application from 1 January 2021 proved to precede the 2 July 2021 publication, hence retroactive (Art. 18). |
 
 ## 02.07 Statistics
 

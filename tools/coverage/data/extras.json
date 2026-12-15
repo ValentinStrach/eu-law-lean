@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 24,
-   "implementing": 46,
-   "other (mostly pre-Lisbon)": 46
+   "delegated": 29,
+   "implementing": 51,
+   "other (mostly pre-Lisbon)": 47
   },
-  "modelled": 116,
+  "modelled": 127,
   "modelled_by_status": {
-   "formalised": 76,
-   "partial": 40
+   "formalised": 84,
+   "partial": 43
   },
   "chapters": [
    {
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 8,
+    "modelled": 9,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -94,7 +94,7 @@
     "chapter": "09",
     "name": "Taxation",
     "total": 21,
-    "modelled": 5,
+    "modelled": 7,
     "delegated": 5,
     "implementing": 15,
     "other (mostly pre-Lisbon)": 1
@@ -103,7 +103,7 @@
     "chapter": "10",
     "name": "Economic and monetary policy and free movement of capital",
     "total": 107,
-    "modelled": 0,
+    "modelled": 1,
     "delegated": 66,
     "implementing": 29,
     "other (mostly pre-Lisbon)": 12
@@ -139,7 +139,7 @@
     "chapter": "14",
     "name": "Regional policy and coordination of structural instruments",
     "total": 27,
-    "modelled": 6,
+    "modelled": 11,
     "delegated": 9,
     "implementing": 11,
     "other (mostly pre-Lisbon)": 7
@@ -157,7 +157,7 @@
     "chapter": "16",
     "name": "Science, information, education and culture",
     "total": 13,
-    "modelled": 7,
+    "modelled": 9,
     "delegated": 4,
     "implementing": 4,
     "other (mostly pre-Lisbon)": 5
@@ -522,6 +522,16 @@
     "title": "Commission Regulation (EU) No 537/2011 of 1 June 2011 on the mechanism for the allocation of quantities of controlled substances allowed for laboratory and analytical uses in the Union under Regulation (EC) No 1005/2009 of the European Parliament and of the Council on substances that deplete the ozone layer"
    },
    {
+    "celex": "32012R0079",
+    "act": "Reg 79/2012",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "09",
+    "status": "partial",
+    "modules": "Tax/VATInfoExchange",
+    "title": "Commission Implementing Regulation (EU) No 79/2012 of 31 January 2012 laying down detailed rules for implementing certain provisions of Council Regulation (EU) No 904/2010 concerning administrative cooperation and combating fraud in the field of value added tax (recast)"
+   },
+   {
     "celex": "32012R0965",
     "act": "Reg 965/2012",
     "by": "COM",
@@ -530,6 +540,16 @@
     "status": "partial",
     "modules": "Transport/AirOperations",
     "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Council"
+   },
+   {
+    "celex": "32012R1046",
+    "act": "Reg 1046/2012",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "14",
+    "status": "formalised",
+    "modules": "Regional/NUTSTimeSeries",
+    "title": "Commission Regulation (EU) No 1046/2012 of 8 November 2012 implementing Regulation (EC) No 1059/2003 of the European Parliament and of the Council on the establishment of a common classification of territorial units for statistics (NUTS), as regards the transmission of the time series for the new regional breakdown"
    },
    {
     "celex": "32013R0543",
@@ -622,6 +642,26 @@
     "title": "Commission Implementing Regulation (EU) No 215/2014 of 7 March 2014 laying down rules for implementing Regulation (EU) No 1303/2013 of the European Parliament and of the Council laying down common provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund, the European Agricultural Fund for Rural Development and the European Maritime and Fisheries Fund and laying down general provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund and the European Maritime and Fisheries Fund with regard to methodologies for climate change support, the determination of milestones and targets in the performance framework and the nomenclature of categories of intervention for the European Structural and Investment Funds"
    },
    {
+    "celex": "32014R0240",
+    "act": "Reg 240/2014",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "14",
+    "status": "partial",
+    "modules": "Regional/PartnershipCodeOfConduct",
+    "title": "Commission Delegated Regulation (EU) No 240/2014 of 7 January 2014 on the European code of conduct on partnership in the framework of the European Structural and Investment Funds"
+   },
+   {
+    "celex": "32014R0288",
+    "act": "Reg 288/2014",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "14",
+    "status": "formalised",
+    "modules": "Regional/ProgrammeModels",
+    "title": "Commission Implementing Regulation (EU) No 288/2014 of 25 February 2014 laying down rules pursuant to Regulation (EU) No 1303/2013 of the European Parliament and of the Council laying down common provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund, the European Agricultural Fund for Rural Development and the European Maritime and Fisheries Fund and laying down general provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund and the European Maritime and Fisheries Fund with regard to the model for operational programmes under the Investment for growth and jobs goal and pursuant to Regulation (EU) No 1299/2013 of the European Parliament and of the Council on specific provisions for the support from the European Regional Development Fund to the European territorial cooperation goal with regard to the model for cooperation programmes under the European territorial cooperation goal"
+   },
+   {
     "celex": "32014R0480",
     "act": "Reg 480/2014",
     "by": "COM del",
@@ -630,6 +670,16 @@
     "status": "partial",
     "modules": "Regional/CPRDelegatedRules",
     "title": "Commission Delegated Regulation (EU) No 480/2014 of 3 March 2014 supplementing Regulation (EU) No 1303/2013 of the European Parliament and of the Council laying down common provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund, the European Agricultural Fund for Rural Development and the European Maritime and Fisheries Fund and laying down general provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund and the European Maritime and Fisheries Fund"
+   },
+   {
+    "celex": "32014R0481",
+    "act": "Reg 481/2014",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "14",
+    "status": "formalised",
+    "modules": "Regional/CooperationEligibleExpenditure",
+    "title": "Commission Delegated Regulation (EU) No 481/2014 of 4 March 2014 supplementing Regulation (EU) No 1299/2013 of the European Parliament and of the Council with regard to specific rules on eligibility of expenditure for cooperation programmes"
    },
    {
     "celex": "32014R0643",
@@ -680,6 +730,16 @@
     "status": "partial",
     "modules": "Migration/ElectronicDataExchange",
     "title": "Commission Implementing Regulation (EU) No 802/2014 of 24 July 2014 establishing models for national programmes and establishing the terms and conditions of the electronic data exchange system between the Commission and Member States pursuant to Regulation (EU) No 514/2014 of the European Parliament and of the Council laying down general provisions on the Asylum, Migration and Integration Fund and on the instrument for financial support for police cooperation, prevention and combating crime and crisis management"
+   },
+   {
+    "celex": "32014R0821",
+    "act": "Reg 821/2014",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "14",
+    "status": "formalised",
+    "modules": "Regional/ProgrammeDataSystem",
+    "title": "Commission Implementing Regulation (EU) No 821/2014 of 28 July 2014 laying down rules for the application of Regulation (EU) No 1303/2013 of the European Parliament and of the Council as regards detailed arrangements for the transfer and management of programme contributions, the reporting on financial instruments, technical characteristics of information and communication measures for operations and the system to record and store data"
    },
    {
     "celex": "32014R0828",
@@ -1002,6 +1062,26 @@
     "title": "Commission Implementing Regulation (EU) 2019/1842 of 31 October 2019 laying down rules for the application of Directive 2003/87/EC of the European Parliament and of the Council as regards further arrangements for the adjustments to free allocation of emission allowances due to activity level changes"
    },
    {
+    "celex": "32019R1974",
+    "act": "Reg 2019/1974",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "16",
+    "status": "formalised",
+    "modules": "Culture/CreativeEuropeIndicators",
+    "title": "Commission Delegated Regulation (EU) 2019/1974 of 17 May 2019 supplementing Regulation (EU) No 1295/2013 of the European Parliament and of the Council by establishing additional qualitative and quantitative performance indicators"
+   },
+   {
+    "celex": "32020R1432",
+    "act": "Reg 2020/1432",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "16",
+    "status": "formalised",
+    "modules": "Statistics/ICTUsageVariables",
+    "title": "Commission Delegated Regulation (EU) 2020/1432 of 14 July 2020 supplementing Regulation (EU) 2019/1700 of the European Parliament and of the Council by specifying the number and titles of the variables for the use of information and communication technologies statistics domain for reference year 2021 (Text with EEA relevance)"
+   },
+   {
     "celex": "32020R1668",
     "act": "Reg 2020/1668",
     "by": "COM impl",
@@ -1022,6 +1102,16 @@
     "title": "Commission Implementing Regulation (EU) 2021/447 of 12 March 2021 determining revised benchmark values for free allocation of emission allowances for the period from 2021 to 2025 pursuant to Article 10a(2) of Directive 2003/87/EC of the European Parliament and of the Council (Text with EEA relevance)"
    },
    {
+    "celex": "32021R0451",
+    "act": "Reg 2021/451",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "06",
+    "status": "partial",
+    "modules": "Banking/FinancialReporting",
+    "title": "Commission Implementing Regulation (EU) 2021/451 of 17 December 2020 laying down implementing technical standards for the application of Regulation (EU) No 575/2013 of the European Parliament and of the Council with regard to supervisory reporting of institutions and repealing Implementing Regulation (EU) No 680/2014 (Text with EEA relevance)"
+   },
+   {
     "celex": "32021R1698",
     "act": "Reg 2021/1698",
     "by": "COM del",
@@ -1030,6 +1120,16 @@
     "status": "formalised",
     "modules": "Agriculture/OrganicThirdCountryControl",
     "title": "Commission Delegated Regulation (EU) 2021/1698 of 13 July 2021 supplementing Regulation (EU) 2018/848 of the European Parliament and of the Council with procedural requirements for the recognition of control authorities and control bodies that are competent to carry out controls on operators and groups of operators certified organic and on organic products in third countries and with rules on their supervision and the controls and other actions to be performed by those control authorities and control bodies (Text with EEA relevance)"
+   },
+   {
+    "celex": "32021R2139",
+    "act": "Reg 2021/2139",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "10",
+    "status": "formalised",
+    "modules": "Climate/TaxonomyScreeningCriteria",
+    "title": "Commission Delegated Regulation (EU) 2021/2139 of 4 June 2021 supplementing Regulation (EU) 2020/852 of the European Parliament and of the Council by establishing the technical screening criteria for determining the conditions under which an economic activity qualifies as contributing substantially to climate change mitigation or climate change adaptation and for determining whether that economic activity causes no significant harm to any of the other environmental objectives (Text with EEA relevance)"
    },
    {
     "celex": "32021R2179",
@@ -1130,6 +1230,16 @@
     "status": "formalised",
     "modules": "Tax/ExciseMovementDocuments",
     "title": "Commission Delegated Regulation (EU) 2022/1636 of 5 July 2022 supplementing Council Directive (EU) 2020/262 by establishing the structure and content of the documents exchanged in the context of movement of excise goods, and establishing a threshold for the losses due to the nature of the goods"
+   },
+   {
+    "celex": "32022R1637",
+    "act": "Reg 2022/1637",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "09",
+    "status": "formalised",
+    "modules": "Tax/ExciseDocumentMessages",
+    "title": "Commission Implementing Regulation (EU) 2022/1637 of 5 July 2022 laying down the rules for the application of Council Directive (EU) 2020/262 as regards the use of documents in the context of movement of excise goods under a duty suspension arrangement and of movement of excise goods after release for consumption, and establishing the form to be used for the exemption certificate"
    },
    {
     "celex": "32022R1988",
