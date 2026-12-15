@@ -13,16 +13,19 @@
       "10"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
+      "4",
+      "5",
       "6",
+      "7",
+      "8",
       "9",
       "10"
     ],
-    "note": "Only consolidation 01988L0361-19880707 is empty on CELLAR; original text used. Art. 4 is modelled through its Treaty successor Art. 65(1)(b) TFEU.",
-    "partly": [
-      "1",
-      "4"
-    ],
+    "note": "Only consolidation 01988L0361-19880707 is empty on CELLAR; original text used. Art. 4 is also read through its Treaty successor Art. 65(1)(b) TFEU; Annexes not modelled.",
+    "partly": [],
     "version": "31988L0361"
   }
 }

@@ -860,6 +860,36 @@ def contactLanguagesOk (contact hostOfficial : List Institutions.OfficialJournal
     Bool :=
   contact.any hostOfficial.contains
 
+/-- Art. 15(1): a contact point for electronic receipt and expeditious processing of removal
+    orders, with its details made public. -/
+def contactPointOk (designated electronicReceipt publiclyAvailable : Bool) : Bool :=
+  designated && electronicReceipt && publiclyAvailable
+
+/-! ## Competent authorities and cooperation (Arts. 13, 14), delegated acts (Art. 19) -/
+
+/-- Art. 13(1): necessary powers and sufficient resources; Art. 13(2): objective,
+    non-discriminatory, respecting fundamental rights, and no instructions from any other body
+    for the Art. 12(1) tasks (national constitutional supervision is not excluded). -/
+def authorityIndependent (powers resources objective seeksInstructions : Bool) : Bool :=
+  powers && resources && objective && !seeksInstructions
+
+/-- Art. 14(1) to (4): the cooperation channels: authorities among themselves and with Europol
+    on removal orders (14(1)); with the Art. 12(1)(c) and (d) authorities on specific measures
+    and penalties (14(2)); secure channels (14(3)); dedicated tools for removal-order feedback
+    and specific measures (14(4)). -/
+inductive CooperationTopic where
+  | removalOrders | specificMeasuresAndPenalties | secureChannels | dedicatedTools
+  deriving DecidableEq, Repr
+
+/-- Art. 14(6): copies of removal orders to Europol are encouraged, not required. -/
+def copyToEuropolRequired : Bool := false
+
+/-- Art. 19(1): delegated acts on technical requirements for electronic transmission of removal
+    orders; Art. 19(2): delegated acts amending the annexes (templates). -/
+inductive DelegatedPurpose where
+  | electronicTransmission | annexTemplates
+  deriving DecidableEq, Repr
+
 /-! ## Jurisdiction and legal representative (Arts. 16, 17) -/
 
 /-- Art. 16: the Member State or States with jurisdiction for Arts. 5, 18 and 21. -/

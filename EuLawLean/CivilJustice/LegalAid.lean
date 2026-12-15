@@ -891,4 +891,12 @@ def noOptions : NationalOptions := ⟨false, false, false, false, false⟩
 /-- Non-vacuity for Arts. 3, 5 and 6: the example must be granted. -/
 theorem exampleApplication_granted : exampleApplication.mustGrant noOptions = true := by decide
 
+/-- Art. 14(1): each Member State designates transmitting and receiving authorities. -/
+inductive AuthorityRole where
+  | transmitting | receiving
+  deriving DecidableEq, Repr
+
+/-- Art. 15(1): the applicant is kept fully informed of the processing of the application. -/
+def processingInformed (fullyInformed : Bool) : Bool := fullyInformed
+
 end EuLaw.CivilJustice.LegalAid

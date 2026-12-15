@@ -802,4 +802,63 @@ theorem entryIntoForce_eq : entryIntoForceDate = ⟨2006, 9, 28⟩ := by decide
 /-- Regulation 2021/1767 Art. 2: in force on 28 October 2021. -/
 theorem amendmentEntryIntoForce_eq : amendmentEntryIntoForce = ⟨2021, 10, 28⟩ := by decide
 
+/-! ## Objective, dissemination, quality, participation, publication (Arts. 1, 4, 5, 9, 11a) -/
+
+/-- Art. 1(1)(a) to (d): the four means by which the Regulation applies the Aarhus Convention to
+    Union institutions and bodies. -/
+inductive Objective where
+  | accessToInformation | activeDissemination | participationInPlans | accessToJustice
+  deriving DecidableEq, Repr
+
+/-- Art. 4(1): information collected before entry into force need not be put online unless
+    already electronic; its location is indicated as far as possible. -/
+def mustBeOnline (collectedBeforeEntry alreadyElectronic : Bool) : Bool :=
+  !collectedBeforeEntry || alreadyElectronic
+
+/-- Art. 4(2)(a) to (g): the categories the databases or registers include, besides the
+    documents of Arts. 12(2), (3) and 13 of Regulation 1049/2001. -/
+inductive DisseminatedItem where
+  | treatiesAndLegislation | progressReports | infringementSteps | stateOfEnvironment
+  | monitoringData | authorisationsAndAgreements | impactStudiesAndRiskAssessments
+  deriving DecidableEq, Repr
+
+/-- Art. 4(2)(c): infringement proceedings are disseminated from the reasoned opinion stage
+    (Art. 258 TFEU). -/
+def infringementFromStage : String := "reasoned opinion"
+
+/-- Art. 4(3): dissemination may be by links to internet sites. -/
+def linksSuffice : Bool := true
+
+/-- Art. 5(1): information compiled is, insofar as possible, up-to-date, accurate and comparable;
+    Art. 5(2): on request, the applicant is told where the measurement procedures are found. -/
+def qualityOk (upToDate accurate comparable : Bool) : Bool := upToDate && accurate && comparable
+
+/-- Art. 9(1) to (3): early and effective participation when all options are open, the affected
+    public identified and informed of the draft, the relevant environmental information and the
+    practical arrangements (where to obtain information, where to comment, time-frames). -/
+structure ParticipationNotice where
+  draftProposal : Bool
+  environmentalInformation : Bool
+  informationEntity : Bool
+  commentsEntity : Bool
+  timeFrames : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 9(3): the notice is complete (points (a) and (b) only "where available"). -/
+def ParticipationNotice.complete (n : ParticipationNotice) (draftAvailable infoAvailable : Bool) :
+    Bool :=
+  (!draftAvailable || n.draftProposal) && (!infoAvailable || n.environmentalInformation) &&
+    n.informationEntity && n.commentsEntity && n.timeFrames
+
+/-- Art. 9(5): the decision takes due account of the participation, and the public is told of
+    the text, the reasons and the participation. -/
+def decisionInformed (dueAccount textPublished reasonsGiven : Bool) : Bool :=
+  dueAccount && textPublished && reasonsGiven
+
+/-- Art. 11a(1): requests for internal review are published as soon as possible after receipt,
+    final decisions as soon as possible after adoption; Art. 11a(2): an institution may require
+    requests to be filed through its online system. -/
+def requestFormatOk (onlineRequired viaOnlineSystem : Bool) : Bool :=
+  !onlineRequired || viaOnlineSystem
+
 end EuLaw.Institutions.Aarhus

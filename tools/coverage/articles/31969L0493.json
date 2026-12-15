@@ -13,6 +13,7 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
       "4",
       "5",
@@ -21,10 +22,8 @@
       "8",
       "9"
     ],
-    "note": "Article 2 covers composition evidence, product labels, and commercial names and inscriptions in publicity. Symbols are checked on the actual product; separate depictions of symbols in advertising are outside scope. Article 6 takes results of prescribed laboratory procedures as inputs. A lexical finding supplies Annex I terms beyond the English, French, German and Dutch lookup.",
-    "partly": [
-      "2"
-    ],
+    "note": "Article 2 covers composition evidence, product labels, and commercial names and inscriptions in publicity, checked against the definitions and Annexes. Symbols are checked on the actual product. Article 6 takes results of prescribed laboratory procedures as inputs. A lexical finding supplies Annex I terms beyond the English, French, German and Dutch lookup.",
+    "partly": [],
     "version": "01969L0493-20070101"
   }
 }

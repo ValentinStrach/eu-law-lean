@@ -298,6 +298,48 @@ theorem sanz_de_lera (r : Restriction) (h : r.priorAuthorisationInsteadOfDeclara
     r.compatible = false := by
   simp [Restriction.compatible, h]
 
+/-! ### Arts. 1, 2, 4, 5, 7 and 8 of the Directive (original text) -/
+
+/-- Art. 1(1): restrictions on capital movements between residents of Member States are
+    abolished, classified by the Nomenclature of Annex I; Art. 1(2): transfers are made on the
+    same exchange rate conditions as payments for current transactions. -/
+def art1Compliant (restrictionBetweenResidents sameExchangeRateAsCurrent : Bool) : Bool :=
+  !restrictionBetweenResidents && sameExchangeRateAsCurrent
+
+/-- Art. 2: bank liquidity measures with a specific impact on credit institutions' capital
+    transactions with non-residents are notified to the Committee of Governors, the Monetary
+    Committee and the Commission by their entry into force, and confined to what domestic
+    monetary regulation needs. -/
+def liquidityMeasureOk (notifiedByEntryIntoForce confinedToNecessary : Bool) : Bool :=
+  notifiedByEntryIntoForce && confinedToNecessary
+
+/-- Art. 2: the bodies notified. -/
+def liquidityNotified : List String :=
+  ["Committee of Governors of the Central Banks", "Monetary Committee", "Commission"]
+
+/-- Art. 4: measures against infringements (taxation, prudential supervision) and declaration
+    procedures for administrative or statistical purposes are allowed, provided they do not
+    impede capital movements made in accordance with Community law (now Art. 65(1)(b) TFEU). -/
+def art4MeasureOk (preventsInfringementOrDeclaration impedesLawfulMovement : Bool) : Bool :=
+  preventsInfringementOrDeclaration && !impedesLawfulMovement
+
+/-- Art. 5: for Spain and Portugal, the scope of the 1985 Act of Accession on capital movements
+    follows Annex III. -/
+def art5States : List String := ["Spain", "Portugal"]
+
+/-- Art. 7(1): towards third countries, Member States endeavour to reach the same degree of
+    liberalisation (best efforts, not an obligation of result); Art. 7(2): consultation in the
+    Committee of Governors and the Monetary Committee on large-scale short-term disturbing
+    movements, on the initiative of the Commission or any Member State. -/
+def thirdCountryLiberalisationMandatory : Bool := false
+
+def consultationTriggered (largeScaleShortTerm seriousDisturbance : Bool) : Bool :=
+  largeScaleShortTerm && seriousDisturbance
+
+/-- Art. 8: the Monetary Committee examines free movement of capital at least once a year and
+    reports to the Commission. -/
+def examinationsPerYearMin : Nat := 1
+
 end Dir88_361
 
 /-! ## Regulation (EC) No 2271/96: the blocking statute -/
@@ -524,6 +566,47 @@ theorem delegation_opposition_2028 : oppositionDeadline 2 = ⟨2028, 11, 20⟩ :
 
 /-- Art. 11a(5): objection period two months, extendable by four months. -/
 def objectionMonths (extended : Bool) : Nat := if extended then 6 else 2
+
+/-! ### Arts. 1, 3, 7 to 10 -/
+
+/-- Art. 1, first paragraph: the Regulation protects against and counteracts the effects of the
+    extra-territorial application of the Annex laws, and of actions based on them, where this
+    affects the interests of Art. 11 persons in trade or capital movements with third countries;
+    second paragraph: delegated acts (Art. 11a) add or delete Annex laws. -/
+def protectionApplies (annexLaw affectsArt11Person : Bool) : Bool := annexLaw && affectsArt11Person
+
+inductive AnnexChange where
+  | addExtraterritorialLaw | deleteLawNoLongerHavingEffects
+  deriving DecidableEq, Repr
+
+/-- Art. 3: information supplied under Art. 2 is used only for its purpose; confidential
+    information is disclosed only with the provider's express permission, unless the Commission
+    is obliged or authorised (legal proceedings), with regard for business secrets; general
+    information may be disclosed if compatible with the original purpose. -/
+def disclosureAllowed (confidential expressPermission obligedOrAuthorised : Bool) : Bool :=
+  !confidential || expressPermission || obligedOrAuthorised
+
+/-- Art. 3, last paragraph: on a breach of confidentiality the originator may obtain deletion,
+    disregard or rectification. -/
+inductive ConfidentialityRemedy where
+  | deletion | disregard | rectification
+  deriving DecidableEq, Repr
+
+/-- Art. 7(a), (b), (d), (e) (point (c) deleted): the Commission informs Parliament and Council
+    and reports publicly, grants Art. 5 authorisations, publishes notices on judgments under
+    Arts. 4 and 6, and publishes the competent authorities of Art. 2. -/
+inductive CommissionTask where
+  | informAndReport | grantAuthorisation | publishJudgmentNotices | publishAuthorities
+  deriving DecidableEq, Repr
+
+/-- Art. 8: Art. 7(b) implementing acts by the examination procedure (Art. 5 of Regulation
+    182/2011), with the Committee on Extra-territorial Legislation. -/
+def committee : String := "Committee on Extra-territorial Legislation"
+
+/-- Art. 9: Member States set effective, proportional and dissuasive sanctions; Art. 10: the
+    Commission and the Member States inform each other of measures and relevant information. -/
+def sanctionsOk (effective proportional dissuasive : Bool) : Bool :=
+  effective && proportional && dissuasive
 
 end Reg2271_96
 
@@ -802,6 +885,43 @@ theorem prima_ignores_issuer (acc i1 i2 t : String) :
 
 /-- Art. 11: transposition deadline. -/
 def transpositionDeadline : Date := ⟨2003, 12, 27⟩
+
+/-- Art. 3(1): no formal act may be required for the creation, validity, perfection,
+    enforceability or evidence of a collateral arrangement; for credit claims, Member States
+    may require a formal act such as registration or notification for perfection, priority,
+    enforceability or evidence against the debtor or third parties (second subparagraph); Art. 3(2): the provision
+    of collateral must be capable of being evidenced in writing. -/
+inductive FormalPurpose where
+  | creation | validity | perfection | priority | enforceability | evidence
+  | thirdPartyEffects
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1): whether national law may require a formal act for a given purpose. -/
+def formalActAllowed (creditClaim : Bool) : FormalPurpose → Bool
+  | .thirdPartyEffects => creditClaim
+  | _ => false
+
+/-- Art. 3(1): for other collateral, no formal act may ever be required. -/
+theorem no_formal_act (p : FormalPurpose) : formalActAllowed false p = false := by
+  cases p <;> rfl
+
+/-- Art. 6(1): a title transfer arrangement takes effect in accordance with its terms; Art.
+    6(2): on an enforcement event, the taker's outstanding obligation to transfer equivalent
+    collateral may be subject to close-out netting. -/
+def titleTransferEffective : Bool := true
+
+/-- Art. 6(2): netting of the equivalent collateral obligation after an enforcement event. -/
+def nettableAfterEnforcement (enforcementEvent obligationOutstanding : Bool) : Bool :=
+  enforcementEvent && obligationOutstanding
+
+/-- Art. 9a: the Directive is without prejudice to Directive 2008/48, Directive 2014/59 (BRRD)
+    and Regulation 2021/23 (CCP recovery and resolution). -/
+def withoutPrejudiceTo : List String :=
+  ["Directive 2008/48/EC", "Directive 2014/59/EU", "Regulation (EU) 2021/23"]
+
+/-- Art. 10: Commission report on the application of the Directive, in particular Arts. 1(3),
+    4(3) and 5, not later than 27 December 2006. -/
+def reportDeadline : Date := ⟨2006, 12, 27⟩
 
 end Dir2002_47
 

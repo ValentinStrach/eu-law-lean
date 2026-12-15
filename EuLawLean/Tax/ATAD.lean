@@ -752,6 +752,51 @@ theorem all_apply_2026 (p : Provision) (b : Bool) : applies p ⟨2026, 12, 10⟩
 def grandfathered (concluded : Date) (modified : Bool) : Bool :=
   decide (concluded < grandfatherCutoff) && !modified
 
+/-! ## Scope, definitions, minimum protection, review, addressees (Arts. 1 to 3, 10, 13) -/
+
+/-- Art. 1(1): the Directive applies to every taxpayer subject to corporate tax in one or more
+    Member States, permanent establishments of third-country residents included; Art. 1(2):
+    Art. 9a also applies to entities treated as transparent by a Member State. -/
+structure Person where
+  subjectToCorporateTaxInMS : Bool
+  transparentForTax : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 1(1) and (2): whether a provision applies to the person (`art9a` for Art. 9a). -/
+def personInScope (t : Person) (art9a : Bool) : Bool :=
+  t.subjectToCorporateTaxInMS || (art9a && t.transparentForTax)
+
+/-- Art. 1(2): a transparent entity is outside the Directive except for Art. 9a. -/
+theorem transparent_only_9a (t : Person) (h1 : t.subjectToCorporateTaxInMS = false)
+    (h2 : t.transparentForTax = true) : personInScope t false = false ∧ personInScope t true = true := by
+  simp [personInScope, h1, h2]
+
+/-- Art. 2(1): borrowing costs include interest on all debt, economically equivalent costs and
+    finance-raising expenses (profit participating loans, imputed interest, Islamic finance,
+    finance lease cost element, capitalised interest, guarantee fees, among others). -/
+def borrowingCostItems : List String :=
+  ["interest on all forms of debt", "costs economically equivalent to interest",
+    "expenses incurred in raising finance"]
+
+/-- Art. 2(3) to (8) and (10) to (12): the other defined terms. -/
+def otherDefinitions : List String :=
+  ["tax period", "associated enterprise", "financial undertaking", "transfer of assets",
+    "transfer of tax residence", "transfer of a business carried on by a permanent establishment",
+    "mismatch outcome", "double deduction", "deduction without inclusion"]
+
+/-- Art. 3: the Directive is a floor: domestic or treaty rules giving higher protection of
+    domestic corporate tax bases remain allowed. -/
+def higherProtectionAllowed : Bool := true
+
+/-- Art. 10(1): Commission evaluation, in particular of Art. 4, by 9 August 2020; of Arts. 9 and
+    9b and the exemption of Art. 9(4)(b) by 1 January 2022; Art. 10(2): Member States provide
+    the information needed. -/
+def reviewDeadline (hybrids : Bool) : Date :=
+  if hybrids then ⟨2022, 1, 1⟩ else ⟨2020, 8, 9⟩
+
+/-- Art. 13: the Directive is addressed to the Member States. -/
+def addressees : String := "Member States"
+
 end EuLaw.Tax.ATAD
 
 /-! # Directive (EU) 2017/1852: tax dispute resolution mechanisms -/

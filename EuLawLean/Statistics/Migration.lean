@@ -49,8 +49,8 @@ are unchanged.
 * The deletion of Art. 3 from 1 January 2028 and its hand-over to Regulation 2025/2458, with the
   two possible readings for reference year 2027 (no saving clause covers Art. 3).
 
-Not modelled: data sources and quality reports (Art. 9(1) to (4)), the content of pilot studies
-(Art. 9a(3)), financing amounts (Art. 9b, no figure in the act), the implementing regulations
+Data sources, quality reports, pilot topics and financing (Arts. 9, 9a(3), 9b) are modelled as
+lists only. Not modelled: the implementing regulations
 specifying cross-classifications (Art. 10), committee procedure (Art. 11).
 
 Months are represented by a month index `y * 12 + (m - 1)`, so that deadline arithmetic is
@@ -809,5 +809,76 @@ def art14Publication : EuLaw.Time.Date := ⟨2007, 7, 31⟩
 
 /-- Art. 14 of 32007R0862: entry into force on the twentieth day following its publication, that is 20 August 2007. -/
 def art14EntryIntoForce : EuLaw.Time.Date := ⟨2007, 8, 20⟩
+
+
+/-! ## Art. 1 subject matter, Art. 2 definitions, Art. 9 sources and quality, Arts. 9a-9b -/
+
+/-- Art. 1(a) to (c): the three fields of the common rules. -/
+inductive Field where
+  /-- Art. 1(a): immigration and emigration flows, intra-EU and with third countries. -/
+  | migrationFlows
+  /-- Art. 1(b): citizenship and country of birth of the usually resident population. -/
+  | residentPopulation
+  /-- Art. 1(c): procedures on immigration, residence, citizenship, asylum and other
+      international protection, illegal entry and stay, and returns. -/
+  | procedures
+  deriving DecidableEq, Repr
+
+/-- Art. 2(1)(a) to (s): the nineteen defined terms (points (h), (j) to (p) by reference to
+    Directives 2003/109, 2011/95, 2001/55 and Regulations 604/2013 and 2016/399). -/
+def definedTerms : List String :=
+  ["usual residence", "immigration", "emigration", "citizenship", "country of birth",
+   "immigrant", "emigrant", "long-term resident", "third-country national",
+   "application for international protection", "refugee status",
+   "subsidiary protection status", "family members", "temporary protection",
+   "unaccompanied minor", "external borders", "third-country nationals refused entry",
+   "third-country nationals found to be illegally present", "resettlement"]
+
+theorem nineteen_terms : definedTerms.length = 19 := rfl
+
+/-- Art. 2(1)(a): usual residence disregards temporary absences; in default, legal or
+    registered residence. -/
+def usualResidence (dailyRestPlace : Option String) (registered : String) : String :=
+  dailyRestPlace.getD registered
+
+/-- Art. 2(2): Member States report on estimations adapting national definitions;
+    Art. 2(4): a Member State not bound by a referenced act provides comparable statistics
+    where existing procedures allow. -/
+def comparableStatisticsExpected (boundByAct existingProceduresAllow : Bool) : Bool :=
+  !boundByAct && existingProceduresAllow
+
+/-- Art. 9(1)(a) to (f): data sources, according to availability and national practice;
+    scientifically based estimation methods may also be used. -/
+inductive Source where
+  | judicialAdministrativeRecords | administrativeRegisters | populationRegisters
+  | censuses | sampleSurveys | otherAppropriate
+  deriving DecidableEq, Repr
+
+/-- Art. 9(1a), (1b): quality criteria of Art. 12(1) of Regulation 223/2009; Art. 9(2): the
+    quality report covers sources, reasons for choice, effects on quality, personal data
+    protection and estimation methods. -/
+def qualityReportContents : List String :=
+  ["data sources", "reasons for selection", "effects on quality",
+   "personal data protection measures", "estimation methods"]
+
+/-- Art. 9(3): clarification on request; Art. 9(4): revisions, method changes and other
+    relevant changes are reported without delay; Art. 9(5): implementing acts on quality
+    reports and transmission formats (examination procedure, Art. 11(2)). -/
+def mustInformWithoutDelay (revision methodChange : Bool) : Bool := revision || methodChange
+
+/-- Art. 9a(1): pilot studies are voluntary for Member States; Art. 9a(3)(a) to (g): the
+    provisions whose statistics they concern; Art. 9a(5): implementing acts only after a
+    positive evaluation (Art. 9a(4)). -/
+def pilotTopics : List String :=
+  ["Art. 4 by month of application", "Art. 4(1)", "Art. 4(2) and (3)",
+   "Art. 4(3) duration of appeals", "Art. 4(4) by age and citizenship", "Art. 6", "Art. 7"]
+
+theorem seven_pilot_topics : pilotTopics.length = 7 := rfl
+
+def pilotImplementingActAllowed (positiveEvaluation : Bool) : Bool := positiveEvaluation
+
+/-- Art. 9b(1)(b): financing of new data collections for a period of up to five years;
+    Art. 9b(2): under Financial Regulation 2018/1046. -/
+def financingYearsOk (years : Nat) : Bool := years ≤ 5
 
 end EuLaw.Statistics.Migration

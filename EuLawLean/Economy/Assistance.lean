@@ -361,6 +361,36 @@ def transferDay (hol : List Date) (due : Date) : Date :=
 /-- Art. 10: the Council reviews the facility every three years. -/
 def reviewIntervalYears : Nat := 3
 
+/-- Art. 3(2)(a) to (c): what the Council decides, as a rule at the same meeting: the loan or
+    facility with amount and average duration, the economic policy conditions, and the
+    disbursement techniques (successive instalments subject to verification of results). -/
+inductive DecisionElement where
+  | loanAmountDuration | policyConditions | disbursementTechniques
+  deriving DecidableEq, Repr
+
+/-- Art. 4: if capital movement restrictions are introduced under Art. 120 of the Treaty (now
+    Art. 144 TFEU) during the assistance, its conditions are re-examined. -/
+def reexamineConditions (restrictionsIntroduced : Bool) : Bool := restrictionsIntroduced
+
+/-- Art. 6: loans may consolidate ECB support under the very short-term financing facility. -/
+def mayConsolidateVSTF : Bool := true
+
+/-- Art. 7(1): operations in euro, same value date, no maturity transformation, interest rate or
+    commercial risk for the Union; the Commission may withhold agreement on instalment
+    characteristics that run against market constraints or harm its reputation as a borrower;
+    Art. 7(3): costs borne by the beneficiary; Art. 7(4): the EFC is kept informed. -/
+def operationOk (inEuro sameValueDate unionBearsRisk : Bool) : Bool :=
+  inEuro && sameValueDate && !unionBearsRisk
+
+/-- Art. 9: the ECB administers the loans; funds are paid only for the Art. 1 purposes. -/
+def fundsUseOk (forArt1Purpose : Bool) : Bool := forArt1Purpose
+
+/-- Art. 9a: the Court of Auditors, and the Commission including OLAF, may carry out the
+    controls and audits they consider necessary in the beneficiary Member States. -/
+inductive Auditor where
+  | courtOfAuditors | commission | olaf
+  deriving DecidableEq, Repr
+
 end BoP
 
 /-! ## Regulation (EU) No 407/2010: European financial stabilisation mechanism -/

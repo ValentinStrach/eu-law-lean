@@ -916,6 +916,24 @@ theorem contract_writing_needed (currentNormal : Bool) :
     soleMemberContractFormOk false false currentNormal = false := by
   cases currentNormal <;> rfl
 
+/-- Art. 2(2) of 32009L0102: pending coordination of group law, Member States may lay down
+    special provisions or penalties where a natural person is sole member of several companies,
+    or where a single-member company or other legal person is the sole member. -/
+def soleMemberSpecialRulesAllowed (naturalPersonSeveral legalPersonSoleMember : Bool) : Bool :=
+  naturalPersonSeveral || legalPersonSoleMember
+
+/-- Art. 6 of 32009L0102: where a Member State also allows single-member public limited
+    companies, the Directive applies to them. -/
+def appliesToPublicCompany (msAllowsSingleMemberPlc : Bool) : Bool := msAllowsSingleMemberPlc
+
+/-- Art. 8 of 32009L0102: communication of national texts; Art. 9: Directive 89/667/EEC
+    repealed, references read through Annex III; Art. 10: entry into force on the 20th day
+    after publication (OJ L 258, 1.10.2009), 21 October 2009; Art. 11: addressed to the Member
+    States. -/
+def dir2009_102EntryIntoForce : Date := ⟨2009, 10, 21⟩
+
+def dir2009_102Repeals : String := "Directive 89/667/EEC"
+
 /-! ### Art. 164 of 32017L1132: committee procedure -/
 
 /-- Art. 164(1) of 32017L1132: the Commission is assisted by a committee, a committee within the

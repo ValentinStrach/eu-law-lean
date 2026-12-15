@@ -50,7 +50,7 @@ down, in favour of the person submitting the coins.
   Art. 6(4): all machines when there are not enough; Art. 6(5): 10 % until 31 December 2014
   after notifying the Commission; Art. 6(6): five capacity criteria (a) to (e); Art. 6(7):
   prompt rectification.
-* Art. 7: ETSC technical provisions (not modelled beyond the citation).
+* Art. 7: ETSC technical provisions, as a list of the matters the ETSC defines.
 * Art. 8(1): withdrawal; Art. 8(2): reimbursement or replacement of coins unfit through long
   circulation, accident or rejection for any other reason; refusal possible for coins altered
   deliberately or by a process reasonably expected to alter them, except charitable collections
@@ -665,5 +665,31 @@ inductive InstitutionInfo where
 /-- Art. 13: national penalties must be effective, proportionate and dissuasive. -/
 def penaltiesOk (effective proportionate dissuasive : Bool) : Bool :=
   effective && proportionate && dissuasive
+
+/-! ## Machine testing, technical provisions, information -/
+
+/-- Art. 5(1): where a coin-processing machine may be tested for adjustment: at the designated
+    national authority, at the ETSC or, by bilateral agreement, on the manufacturer's premises;
+    a detection test report summary then goes to the manufacturer, copied to the ETSC. -/
+inductive TestSite where
+  | nationalAuthority | etsc | manufacturerByAgreement
+  deriving DecidableEq, Repr
+
+/-- Art. 5(2): the Commission lists machines with a positive and valid detection test report
+    summary. -/
+def listed (positive valid : Bool) : Bool := positive && valid
+
+/-- Art. 7: the matters the ETSC defines after consulting the CCEG. -/
+def etscProvisions : List String :=
+  ["technical specifications for the detection test", "training practices",
+   "validity period of the detection test report summary", "content of the Art. 5(2) list",
+   "guidelines on Member State controls, checks and auditing",
+   "rules for rectification of non-compliance", "thresholds for accepting genuine coins"]
+
+/-- Art. 12(3): information on reimbursement authorities and modalities (packaging, fees) is
+    published; Art. 12(4): the Commission reports annually to the Economic and Financial
+    Committee. -/
+def reimbursementInfoPublished (authorities packaging fees : Bool) : Bool :=
+  authorities && packaging && fees
 
 end EuLaw.Economy.EuroCoinAuthentication

@@ -18,6 +18,9 @@
       "13"
     ],
     "covered": [
+      "1",
+      "2",
+      "3",
       "4",
       "5",
       "6",
@@ -26,13 +29,13 @@
       "9",
       "9a",
       "9b",
+      "10",
       "11",
-      "12"
+      "12",
+      "13"
     ],
-    "note": "Scope, minimum protection, review and final provisions not modelled; Art. 2 only definitions (2), (4), (9).",
-    "partly": [
-      "2"
-    ],
+    "note": "Interest limitation, exit taxation, GAAR, CFC and hybrid mismatches; Art. 1 scope with the transparent-entity extension of Art. 9a, Art. 2 definitions, Art. 3 minimum protection, Art. 10 review dates, Art. 13 addressees.",
+    "partly": [],
     "version": "02016L1164-20220101"
   }
 }

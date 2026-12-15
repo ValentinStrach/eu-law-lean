@@ -35,8 +35,8 @@ Pending proposals were not checked against their text; none is modelled.
   bursting and final tests (points 6.1.1 to 6.1.4.3) and the Member State sampling test on
   unfilled containers (point 6.2.1).
 
-Not modelled: the Commission's adaptation powers and the committee (Arts. 5 to 7, 10(3)),
-communication of national law (Art. 11(2)), the hazard analysis duty of Annex point 2 (beyond a
+The Commission's adaptation powers and the committee (Arts. 5 to 7, 10(3)) and communication of
+national law (Art. 11(2)) are data or Boolean inputs. Not modelled: the hazard analysis duty of Annex point 2 (beyond a
 Boolean), the construction requirements of point 2.1, the calculation of the chemical heat of
 combustion (point 1.10, taken as an input) and the step-by-step test protocols of point 6.3 (only
 their results are inputs).
@@ -850,6 +850,28 @@ def transpositionDeadline (notified : Date) : Date := notified.addMonths 18
     (grounds, para. 2) is what Art. 11(1) gives for a notification on 21 May 1975; the
     notification date itself is not stated in the texts read. -/
 theorem transposition_1976 : transpositionDeadline ⟨1975, 5, 21⟩ = ⟨1976, 11, 21⟩ := by decide
+
+/-- Art. 10(3): technical adaptations by the Commission (regulatory procedure with scrutiny,
+    Art. 7(2)); the Member State may keep its safeguard measure until they enter into force. -/
+def safeguardMayBeMaintained (adaptationInForce : Bool) : Bool := !adaptationInForce
+
+/-- Art. 11(2): communication of the national texts adopted in the field. -/
+def nationalTextsCommunicated (adopted communicated : Bool) : Bool := !adopted || communicated
+
+/-- Art. 5: Annex adaptations to technical progress, by the regulatory procedure with scrutiny of
+    Art. 7(2); Art. 6(1): the committee on adaptation to technical progress, Member State
+    representatives chaired by the Commission; Art. 7(1), (2): the Commission is assisted by it,
+    with Art. 5a(1) to (4) and Art. 7 of Decision 1999/468/EC. -/
+structure Committee where
+  chair : String := "Commission representative"
+  members : String := "representatives of the Member States"
+  procedure : String := "regulatory procedure with scrutiny (Decision 1999/468/EC, Art. 5a(1) to (4))"
+  deriving Repr
+
+/-- Art. 5 and Art. 10(3): what the Commission may adapt by that procedure. -/
+inductive AdaptationObject where
+  | annexToTechnicalProgress | technicalAdaptationsAfterSafeguard
+  deriving DecidableEq, Repr
 
 /-- Art. 12 of 31975L0324: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/

@@ -661,4 +661,9 @@ theorem second_body_needs_coordination :
     individuals are reached through the national measures. -/
 def art11Addressees : List String := ["Member States"]
 
+/-- Art. 3(4): Art. 3(2) leaves the national rules of procedure on representation and defence in
+    court untouched: whether an association may plead depends on those rules. -/
+def associationMayPlead (art3_2Standing nationalRepresentationRulesAllow : Bool) : Bool :=
+  art3_2Standing && nationalRepresentationRulesAllow
+
 end EuLaw.Social.WorkersFreeMovement

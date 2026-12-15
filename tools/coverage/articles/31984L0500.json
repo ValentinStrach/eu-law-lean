@@ -11,16 +11,15 @@
     ],
     "covered": [
       "1",
+      "2",
       "2a",
       "3",
       "4",
       "5",
       "6"
     ],
-    "note": "Article 2 covers classification and limits, exact lid normalization and multi-specimen retesting for both metals. The non-fillable cookware overlap remains unresolved and qualitative Annex I/II conditions are laboratory findings. Article 2a distinguishes supply-chain declarations from authority dossiers.",
-    "partly": [
-      "2"
-    ],
+    "note": "Article 2 covers classification and limits, exact lid normalization and multi-specimen retesting for both metals; non-fillable cooking ware is read as Category 1 (surface limit), the Category 3 limit being per litre. Qualitative Annex I/II conditions are laboratory findings. Article 2a distinguishes supply-chain declarations from authority dossiers.",
+    "partly": [],
     "version": "01984L0500-20050520"
   }
 }

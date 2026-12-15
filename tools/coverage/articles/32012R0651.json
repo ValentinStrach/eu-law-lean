@@ -10,14 +10,16 @@
       "7"
     ],
     "covered": [
+      "1",
+      "2",
+      "3",
       "4",
+      "5",
+      "6",
       "7"
     ],
     "note": "Consolidation 02012R0651-20120727 has no content; original text used.",
-    "partly": [
-      "3",
-      "5"
-    ],
+    "partly": [],
     "version": "32012R0651"
   }
 }

@@ -535,6 +535,49 @@ theorem mayKeep_fiveEuro (c v f : Nat) (hv : c < v) (h : f ≤ v - c) :
   have h2 : ¬ v - c < f := by omega
   simp [h1, h2]
 
+/-! ### Directive 92/84: application, scope, review and transposition (Arts. 1, 2, 8 to 10) -/
+
+/-- 92/84 Art. 1: the minimum rates apply from 1 January 1993 at the latest. -/
+def minRatesApplyFrom : Date := ⟨1993, 1, 1⟩
+
+/-- 92/84 Art. 2: the four product groups, as defined in Directive 92/83. -/
+inductive Group9284 where
+  | alcohol | intermediate | wine | beer
+  deriving DecidableEq, Repr
+
+/-- 92/84 Arts. 3 to 6: the minimum rate of each group (the per-alcohol beer rate for beer). -/
+def Group9284.minimum : Group9284 → Nat
+  | .alcohol => minSpiritsPerHlPA
+  | .intermediate => minIntermediatePerHl
+  | .wine => minWinePerHl
+  | .beer => minBeerPerHlAbv
+
+/-- 92/84 Art. 8: the Council examines the rates every two years, first by 31 December 1994:
+    the n-th review deadline (n = 0 for the first). -/
+def review9284Due (n : Nat) : Date := ⟨1994 + 2 * n, 12, 31⟩
+
+/-- 92/84 Art. 8: the Council acts unanimously after consulting Parliament, taking into
+    account the internal market, competition between drinks, the real value of the rates and
+    the wider objectives of the Treaty. -/
+def review9284Criteria : List String :=
+  ["internal market", "competition between categories of drinks", "real value of the rates",
+    "wider objectives of the Treaty"]
+
+/-- 92/84 Art. 9(1): the ecu (now euro) value in national currency is fixed once a year at the
+    rate of the first working day of October, effective from 1 January of the next year. -/
+def conversionEffective (octoberYear : Nat) : Date := ⟨octoberYear + 1, 1, 1⟩
+
+/-- 92/84 Art. 9(1): the conversion fixed in October 2026 applies from 1 January 2027. -/
+theorem conversion_2026 : conversionEffective 2026 = ⟨2027, 1, 1⟩ := rfl
+
+/-- 92/84 Art. 10(1): transposition by 31 December 1992, with a reference to the Directive;
+    Art. 10(2): main provisions communicated to the Commission. -/
+def transposition9284Deadline : Date := ⟨1992, 12, 31⟩
+
+/-- 92/84 Arts. 1 and 10: transposition was due the day before the minimum rates applied. -/
+theorem transposition_day_before :
+    transposition9284Deadline.toDays + 1 = minRatesApplyFrom.toDays := by decide
+
 /-! ## Part 3: Directive 2003/96/EC, energy taxation (euro cents per unit) -/
 
 /-- The energy products with minimum levels in Annex I. -/

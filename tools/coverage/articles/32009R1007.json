@@ -15,16 +15,17 @@
     "covered": [
       "1",
       "2",
+      "3",
       "4",
+      "4a",
+      "5",
+      "5a",
+      "6",
       "7",
       "8"
     ],
-    "note": "Art. 3(1) conditions are qualitative Boolean inputs; implementing regulation under Art. 3(4) not read",
-    "partly": [
-      "3",
-      "4a",
-      "6"
-    ],
+    "note": "Art. 3(1) conditions as qualitative inputs checked in order, attesting documents and recognised bodies (Art. 3(1a)), traveller imports, delegated measures; Art. 4a delegation periods and objections; Art. 5 committee (no opinion, no act); Art. 5a information; Art. 6 penalties with the 20 August 2010 notification. The implementing regulation under Art. 3(4) is not modelled.",
+    "partly": [],
     "version": "02009R1007-20151018"
   }
 }

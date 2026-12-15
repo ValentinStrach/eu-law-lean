@@ -369,6 +369,32 @@ theorem credit_le_full (o : Options) (d : Distribution) (rate : Nat) :
       have h2 := Nat.min_le_right d.deductibleBySub d.amount
       omega
 
+/-- Art. 2(b): a permanent establishment is a fixed place of business in a Member State through
+    which a company of another Member State carries on business, in so far as its profits are
+    taxable there under the bilateral treaty or, failing one, national law. -/
+def isPermanentEstablishment (fixedPlace otherStateCompany profitsTaxableThere : Bool) : Bool :=
+  fixedPlace && otherStateCompany && profitsTaxableThere
+
+/-- Art. 7(1): an advance payment or prepayment (précompte) of corporation tax to the
+    subsidiary's State on a distribution is not a withholding tax. -/
+def isWithholdingTax (precompteOfCorporationTax : Bool) : Bool := !precompteOfCorporationTax
+
+/-- Art. 7(2): domestic or treaty relief from economic double taxation of dividends (tax
+    credits to recipients) is unaffected. -/
+def economicDoubleTaxReliefUnaffected : Bool := true
+
+/-- Art. 8(1): national measures apply as from 18 January 2012. -/
+def complianceFrom : Date := ⟨2012, 1, 18⟩
+
+/-- Art. 9: Directive 90/435/EEC is repealed; references are read through Annex III. -/
+def repealedDirective : String := "Directive 90/435/EEC"
+
+/-- Art. 10: entry into force on the 20th day following publication (OJ L 345, 29.12.2011),
+    that is 18 January 2012. Art. 11: addressed to the Member States. -/
+def entryIntoForce : Date := ⟨2012, 1, 18⟩
+
+theorem compliance_on_entry : complianceFrom = entryIntoForce := rfl
+
 end PSD
 
 /-! ## Interest and Royalties Directive 2003/49/EC -/

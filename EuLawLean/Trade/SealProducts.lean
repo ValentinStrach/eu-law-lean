@@ -648,4 +648,75 @@ theorem commissionReport_twelve_months (k : Nat) :
   simp only [h1, h2, daysInMonth]
   simp
 
+/-! ## Recognised bodies, delegation, committee, information and penalties (Arts. 3, 4a to 6) -/
+
+/-- Art. 3(1), second subparagraph: for imported seal products the conditions of Art. 3(1)
+    apply at the time or point of import. -/
+def conditionsAssessedAt (imported : Bool) : String :=
+  if imported then "time or point of import" else "placing on the market"
+
+/-- Art. 3(1a): an attesting document is issued, on request, by a body recognised by the
+    Commission, which is independent, competent and subject to an external audit. -/
+structure RecognisedBody where
+  recognisedByCommission : Bool
+  independent : Bool
+  competent : Bool
+  externallyAudited : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1a): the body may issue attesting documents. -/
+def RecognisedBody.mayIssue (b : RecognisedBody) : Bool :=
+  b.recognisedByCommission && b.independent && b.competent && b.externallyAudited
+
+/-- Art. 3(1a): an unaudited body never issues a valid attesting document. -/
+theorem unaudited_cannot_issue (b : RecognisedBody) (h : b.externallyAudited = false) :
+    b.mayIssue = false := by simp [RecognisedBody.mayIssue, h]
+
+/-- Art. 3(4): the implementing measures adopted by the Commission (attesting documents,
+    recognised bodies) follow the examination procedure of Art. 5(2). -/
+def implementingProcedure : String := "examination procedure, Art. 5(2)"
+
+/-- Art. 4a(2): the delegation is tacitly extended by five-year periods unless Parliament or
+    the Council opposes no later than three months before the end of the period; the
+    Commission reports at least nine months before that end. -/
+def delegationExtended (opposedMonthsBeforeEnd : Option Nat) : Bool :=
+  match opposedMonthsBeforeEnd with
+  | none => true
+  | some m => decide (m < 3)
+
+/-- Art. 4a(2): an opposition three months before the end stops the extension. -/
+theorem opposition_in_time_stops : delegationExtended (some 3) = false := rfl
+
+/-- Art. 4a(3): a revocation takes effect the day after publication or at a later date
+    stated in it, and does not affect delegated acts already in force. -/
+def revocationEffective (published : Date) (stated : Option Date) : Date :=
+  match stated with
+  | some d => if published < d then d else Date.ofDays (published.toDays + 1)
+  | none => Date.ofDays (published.toDays + 1)
+
+/-- Art. 4a(4) and (5): a delegated act enters into force if neither Parliament nor the
+    Council objects within two months of notification, extendable by two months at their
+    initiative, or earlier if both say they will not object. -/
+def objectionMonths (extended : Bool) : Nat := if extended then 4 else 2
+
+/-- Art. 5(1): the committee is that of Art. 18(1) of Regulation 338/97 (trade in wild
+    fauna and flora), a committee within the meaning of Regulation 182/2011. -/
+def committee : String := "Committee of Article 18(1) of Regulation (EC) No 338/97"
+
+/-- Art. 5(2) and (3): the examination procedure of Art. 5 of Regulation 182/2011; for the
+    Art. 3(4) acts, no opinion means no adoption. -/
+def mayAdoptWithoutOpinion : Bool := false
+
+/-- Art. 5a: the Commission informs the public and the competent authorities, customs
+    included, of the rules on indigenous seal products. -/
+def informed : List String := ["public", "competent authorities", "customs authorities"]
+
+/-- Art. 6: national penalties, effective, proportionate and dissuasive, notified to the
+    Commission by 20 August 2010, amendments without delay. -/
+def penaltiesNotificationDeadline : Date := ⟨2010, 8, 20⟩
+
+/-- Art. 6: penalty rules meet the Regulation. -/
+def penaltiesOk (effective proportionate dissuasive : Bool) (notified : Date) : Bool :=
+  effective && proportionate && dissuasive && decide (notified ≤ penaltiesNotificationDeadline)
+
 end EuLaw.Trade.SealProducts

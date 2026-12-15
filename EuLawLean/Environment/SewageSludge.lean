@@ -70,7 +70,8 @@ covers the harvest itself; Art. 8 is not a prohibition on soil below pH 6 but a 
 mobility of metals into account and reduce the limits if necessary; chromium has no limit value
 in any Annex.
 
-Not modelled: the purpose (Art. 1), the duty in the second limb of Art. 5(1) to ensure that
+Covered as data or Boolean inputs at the end of the file: Art. 1, Art. 2(e), (f), Art. 6(b), the
+first indent of Art. 8, Art. 12 second paragraph and Art. 17. Not modelled: the duty in the second limb of Art. 5(1) to ensure that
 the limits are not exceeded as a result of the use, Art. 10(3), Art. 2(e) and (f) (spatial data), the qualitative first
 indent of Art. 8 (a Boolean input), the committee (Art. 15), the implementing format and the
 Union-wide overview (Art. 17), the addressees (Art. 18).
@@ -852,5 +853,31 @@ def art15ExaminationProcedure : Bool := true
 
 /-- Art. 15(2) of 31986L0278: no provision that a missing opinion bars adoption. -/
 def art15NoOpinionBars : Bool := false
+
+/-! ## Purpose, spatial data, information, more stringent measures, implementing format -/
+
+/-- Art. 1: purpose: regulate agricultural use of sewage sludge to prevent harmful effects on
+    soil, vegetation, animals and man, encouraging its correct use. -/
+def protectedTargets : List String := ["soil", "vegetation", "animals", "man"]
+
+/-- Art. 2(e), (f): spatial data services and spatial data sets as defined in points 4 and 3 of
+    Art. 3 of Directive 2007/2/EC (INSPIRE). -/
+def spatialDefinitionsSource : String := "Directive 2007/2/EC, Art. 3(3) and (4)"
+
+/-- Art. 6(b): producers regularly give users all the Annex II A information. -/
+def producerInformationOk (regular allAnnexIIA : Bool) : Bool := regular && allAnnexIIA
+
+/-- Art. 8, first indent: use takes account of plant nutrient needs and does not impair soil,
+    surface water or groundwater quality. -/
+def useRespectsNeeds (nutrientNeedsConsidered waterAndSoilUnimpaired : Bool) : Bool :=
+  nutrientNeedsConsidered && waterAndSoilUnimpaired
+
+/-- Art. 12, second paragraph: a more stringent national measure is communicated to the
+    Commission. -/
+def stringentMeasureOk (communicated : Bool) : Bool := communicated
+
+/-- Art. 17: the Commission sets the Art. 10 reporting format by implementing acts (examination
+    procedure, Art. 15(2)) and publishes a Union-wide overview with maps. -/
+def art17Procedure : String := "examination procedure (Regulation 182/2011, Art. 5)"
 
 end EuLaw.Environment.SewageSludge

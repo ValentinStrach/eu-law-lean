@@ -59,12 +59,14 @@ inductive Category where
   deriving DecidableEq, Repr
 
 /-- Art. 2(4). The specific cooking or large-storage entry takes precedence over the residual
-fillable entry. Non-fillable cooking ware is left unresolved because the table assigns it
-both a surface description and a cooking use with a volume limit. A claimed fillable
-article with zero capacity also has no classification. -/
+fillable entry. Reading for non-fillable cooking ware: Category 1 names "articles which
+cannot be filled" without restriction, and the Category 3 limit is a concentration in mg/l,
+which presupposes a test volume the article cannot hold (Annex I point 4 measures Category 1
+articles by surface area), so non-fillable cooking ware falls in Category 1. A claimed
+fillable article with zero capacity has no classification. -/
 def category (geometry : Geometry) (use : Use) : Option Category :=
   match geometry with
-  | .nonfillable => if use == .cookware then none else some .flat
+  | .nonfillable => some .flat
   | .fillable _ 0 => none
   | .fillable depth capacity =>
     if use == .cookware || (use == .packagingOrStorage && capacity > 3000000) then

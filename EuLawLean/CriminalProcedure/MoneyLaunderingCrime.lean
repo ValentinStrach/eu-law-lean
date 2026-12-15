@@ -126,10 +126,10 @@ EU law to criminalise self-laundering (`euSelfLaunderingObligation`).
   how it reads after the repeal of that Directive on 10 July 2027 is not modelled.
 * Art. 9: the confiscation instrument of a Member State bound by this Directive follows
   `Confiscation.regime` (Directive 2014/42/EU until 22 November 2026, Directive 2024/1260
-  afterwards). How the reference to Directive 2014/42/EU is construed after its replacement was
-  not read; Art. 9 is only partly modelled.
+  afterwards). Art. 36(2) of Directive 2024/1260 (read on CELLAR): for the Member States bound,
+  references to Directive 2014/42/EU are construed as references to Directive 2024/1260.
 * Arts. 5(1), 5(3), 8 (effective, proportionate, dissuasive), 10(3) and 11 are qualitative and
-  are Boolean inputs.
+  are Boolean inputs; this is their full content.
 * Art. 3(5): recital 11 supports leaving point (c) (mere possession or use) out of the required
   self-laundering offence.
 * Art. 6(1): recital 15 adds that Member States need not provide the mandatory circumstances where
@@ -863,6 +863,11 @@ theorem no_fine_not_compliant (b : Bool) :
     Directive on a date (assumption on the replacement of Directive 2014/42/EU). -/
 def confiscationRegime (d : Date) : EuLaw.CriminalProcedure.Confiscation.Regime :=
   EuLaw.CriminalProcedure.Confiscation.regime .otherMemberState d
+
+/-- Art. 9 with Art. 36(2) of Directive 2024/1260: for a Member State bound by that Directive,
+    the reference to Directive 2014/42/EU is read as a reference to Directive 2024/1260. -/
+def art9Reference (boundBy2024_1260 : Bool) : String :=
+  if boundBy2024_1260 then "Directive (EU) 2024/1260" else "Directive 2014/42/EU"
 
 /-- Art. 9: proceeds and instrumentalities (used or intended to be used) are targeted. -/
 def art9Targets (isProceeds isInstrumentality : Bool) : Bool := isProceeds || isInstrumentality

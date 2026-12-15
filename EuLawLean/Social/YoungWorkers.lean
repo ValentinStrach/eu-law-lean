@@ -117,9 +117,9 @@ statuses reduce to comparisons of requirements (`check_mono`).
   ends on 26 July 2024, the report is due on 26 October 2023 and the opposition deadline is
   26 April 2024; the United Kingdom period ended on 22 June 2000.
 
-Not modelled: Art. 9(3) health assessment before night work, Art. 14 (penalties), Art. 15
-(scope of the delegated power), Art. 16 (non-reduction), Art. 17(2), (3) and Art. 17a
-(references and reports), Art. 18 (addressees), and the national content of the derogations.
+Arts. 14, 15, 15a(3) to (5), 16, 17(2), (3) and 17a are covered as data and Boolean inputs near
+the end of the file. Not modelled: Art. 9(3) health assessment before night work and the
+national content of the derogations.
 -/
 
 namespace EuLaw.Social.YoungWorkers
@@ -992,6 +992,32 @@ def fiveHours : Schedule := [WorkingTime.work 300, WorkingTime.rest 1140]
 theorem cumulation_matters :
     hoursDailyOk (reqs {} 16 .adolescent) [fiveHours] 1 = true ∧
     hoursDailyOk (reqs {} 16 .adolescent) [fiveHours, fiveHours] 1 = false := by decide
+
+/-- Art. 14: effective and proportionate measures for non-compliance. -/
+def measuresOk (effective proportionate : Bool) : Bool := effective && proportionate
+
+/-- Art. 15: delegated acts may make only strictly technical amendments to the Annex, in the
+    light of technical progress, international rules or knowledge on protecting young people. -/
+def annexAmendmentAllowed (strictlyTechnical : Bool) : Bool := strictlyTechnical
+
+/-- Art. 15a(3): revocation by Parliament or Council takes effect the day after publication or
+    later; Art. 15a(4): Member State experts are consulted; Art. 15a(5): simultaneous
+    notification to Parliament and Council. -/
+def delegatedActProcedureOk (expertsConsulted notifiedToBoth : Bool) : Bool :=
+  expertsConsulted && notifiedToBoth
+
+/-- Art. 16: implementation is no ground for reducing the general level of protection of young
+    people; different provisions remain possible if the minimum requirements are met. -/
+def nationalChangeOk (meetsMinimum reductionJustifiedByDirective : Bool) : Bool :=
+  meetsMinimum && !reductionJustifiedByDirective
+
+/-- Art. 17(2): national measures refer to the Directive; Art. 17(3): main national texts are
+    communicated to the Commission. -/
+def transpositionFormOk (referenceMade communicated : Bool) : Bool := referenceMade && communicated
+
+/-- Art. 17a: a national implementation report every five years, as a chapter of the single
+    report of Art. 17a of Directive 89/391/EEC. -/
+def implementationReportYears : Nat := 5
 
 /-- Art. 18 of 31994L0033: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/

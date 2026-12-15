@@ -380,4 +380,48 @@ def draftNoticeDutyMet (onDate : Date) (draftInField informedInTime : Bool) : Bo
 /-- Art. 8. Addressees of the Directive are the Member States. -/
 def addressees : String := "Member States"
 
+/-! ## Historical Chapters III and IV (Art. 1(c), (d)) and implementation (Art. 6a) -/
+
+/-- Art. 1(c), (d). The two transitional chapters of the Annex. -/
+inductive TransitionalChapter where
+  | chapterIII | chapterIV
+  deriving DecidableEq, Repr
+
+/-- Art. 1(c), (d). The latest end date a Member State could fix: 31 December 1994 for
+    Chapter III and 31 December 1999 for Chapter IV. -/
+def TransitionalChapter.latestEnd : TransitionalChapter → Date
+  | .chapterIII => ⟨1994, 12, 31⟩
+  | .chapterIV => ⟨1999, 12, 31⟩
+
+/-- Art. 1(c), (d). A Chapter III or IV unit was legal on a day in a Member State where it
+    was authorised on 21 April 1973, up to the date fixed by that State, which could not be
+    later than the chapter's latest end date. -/
+def transitionalLegal (ch : TransitionalChapter) (authorised21April1973 : Bool)
+    (nationalEnd day : Date) : Bool :=
+  authorised21April1973 && decide (day ≤ nationalEnd) && decide (day ≤ ch.latestEnd)
+
+/-- Art. 1(c), (d). After 31 December 1999 no Chapter III or IV unit is legal anywhere,
+    whatever end date a State fixed. -/
+theorem transitional_expired (ch : TransitionalChapter) (a : Bool) (e d : Date)
+    (h : (⟨1999, 12, 31⟩ : Date) < d) : transitionalLegal ch a e d = false := by
+  have h3 : (⟨1994, 12, 31⟩ : Date).toDays < (⟨1999, 12, 31⟩ : Date).toDays := by decide
+  have hn : ¬ d ≤ ch.latestEnd := by
+    show ¬ d.toDays ≤ ch.latestEnd.toDays
+    have hd : (⟨1999, 12, 31⟩ : Date).toDays < d.toDays := h
+    cases ch <;> simp only [TransitionalChapter.latestEnd] <;> omega
+  simp [transitionalLegal, hn]
+
+/-- Art. 1(c). A Chapter III unit was still legal on 31 December 1994 in a State that had
+    authorised it and fixed that day. -/
+theorem chapterIII_last_day :
+    transitionalLegal .chapterIII true ⟨1994, 12, 31⟩ ⟨1994, 12, 31⟩ = true := by decide
+
+/-- Art. 1(c). A State could not extend a Chapter III unit into 1995. -/
+theorem chapterIII_not_1995 :
+    transitionalLegal .chapterIII true ⟨1999, 12, 31⟩ ⟨1995, 1, 1⟩ = false := by decide
+
+/-- Art. 6a. Implementation issues, in particular supplementary indications, are examined and
+    measures adopted under the procedure of Art. 18 of Directive 71/316/EEC. -/
+def implementationProcedure : String := "Article 18 of Directive 71/316/EEC"
+
 end EuLaw.InternalMarket.MeasurementUnits

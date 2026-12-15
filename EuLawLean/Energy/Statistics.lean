@@ -130,6 +130,42 @@ inductive DataSource where
   | estimationOrAdministrative
   deriving DecidableEq, Repr
 
+/-- Art. 1 of 1099/2008: a common framework for producing, transmitting, evaluating and
+    disseminating comparable energy statistics, applying to data on energy products and their
+    aggregates. Art. 2(d): energy products are combustible fuels, heat, renewable energy,
+    electricity and any other form of energy. -/
+inductive EnergyProduct where
+  | combustibleFuel | heat | renewable | electricity | other
+  deriving DecidableEq, Repr
+
+/-- Art. 2(e) of 1099/2008: national aggregates on the treatment or use of energy products. -/
+def aggregateKinds : List String :=
+  ["production", "trade", "stocks", "transformation", "consumption", "structural characteristics"]
+
+/-- Art. 3(1) and (2) of 1099/2008: sources are chosen with a reduced burden on respondents and
+    administrative simplification, and Member States lay down the detailed reporting rules for
+    undertakings; Art. 3(3): the list of sources may be modified by the regulatory procedure
+    with scrutiny (Art. 10(1)(a)). -/
+def allSources : List DataSource := [.supplySideSurvey, .finalUserSurvey, .estimationOrAdministrative]
+
+/-- Art. 10(1) of 1099/2008: the measures adopted by the regulatory procedure with scrutiny of
+    Art. 11(2); Art. 10(2): exemptions and derogations of Art. 5(4) by the regulatory procedure
+    of Art. 11(3). -/
+inductive Measure1099 where
+  | dataSources | nationalStatistics | transmission | nuclear | renewables | finalConsumption
+  | exemption
+  deriving DecidableEq, Repr
+
+/-- Arts. 10 and 11 of 1099/2008: the comitology procedure of each measure. -/
+def Measure1099.procedure : Measure1099 → String
+  | .exemption => "regulatory procedure, Art. 11(3)"
+  | _ => "regulatory procedure with scrutiny, Art. 11(2)"
+
+/-- Art. 11(1) of 1099/2008: the Statistical Programme Committee (now the ESS Committee) assists
+    the Commission; Art. 11(3): the Council period of Art. 5(6) of Decision 1999/468 is three
+    months. -/
+def councilPeriodMonths1099 : Nat := 3
+
 /-! ## Article 4: frequencies and Annexes -/
 
 /-- Art. 4(1): the three transmission frequencies, each with its Annex. -/
@@ -508,6 +544,33 @@ def derogationRequestDeadline : Date := ⟨2017, 8, 8⟩
 
 /-- Art. 9(3): a derogation lasts at most three years. -/
 def maxDerogationYears : Nat := 3
+
+/-- Art. 1 of 2016/1952: a common framework for comparable statistics on natural gas and
+    electricity prices for household and final non-household customers. Art. 2: terms taken
+    from Annex A of 1099/2008 and Art. 2 of Directives 2009/72 (electricity) and 2009/73 (gas). -/
+inductive Customer1952 where
+  | household | nonHousehold
+  deriving DecidableEq, Repr
+
+/-- Art. 2(4) to (6) of 2016/1952: the price components, network, energy and supply, and
+    taxes, fees, levies and charges. -/
+inductive Component1952 where
+  | network | energyAndSupply | taxesFeesLevies
+  deriving DecidableEq, Repr
+
+/-- Art. 3 of 2016/1952: one or more of statistical surveys, administrative sources and
+    statistical estimation, chosen with a reduced burden on respondents. -/
+def sources1952 : List String :=
+  ["statistical surveys", "administrative sources", "statistical estimation methods"]
+
+/-- Art. 5(1) of 2016/1952: the data of Annexes I and II go to Eurostat; Art. 5(2): format by
+    implementing act under the examination procedure of Art. 10(2); Art. 5(3): within three
+    months of the end of the reference period (`transmissionMonths`). -/
+def transmissionMonths : Nat := 3
+
+/-- Art. 10 of 2016/1952: the European Statistical System Committee of Regulation 223/2009,
+    with the examination procedure of Art. 5 of Regulation 182/2011. -/
+def committee1952 : String := "European Statistical System Committee"
 
 /-! ## Article 4(2): coverage of household gas -/
 

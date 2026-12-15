@@ -14,17 +14,20 @@
       "11"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
       "4",
       "5",
       "6",
       "7",
+      "8",
+      "9",
+      "10",
       "11"
     ],
-    "note": "Art. 9: only the 5 % / EUR 5 rule of para. 2; Arts. 1 and 10 spent dates, Art. 8 review not modelled.",
-    "partly": [
-      "9"
-    ],
+    "note": "Minimum rates, standstill and derogations; Art. 1 application date, Art. 2 product groups, Art. 8 biennial review, Art. 9 annual conversion and the 5 %/EUR 5 rule, Art. 10 transposition.",
+    "partly": [],
     "version": "31992L0084"
   }
 }

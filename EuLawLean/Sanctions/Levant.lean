@@ -1015,6 +1015,91 @@ theorem unifil_no_notification (hol : List Date) (c : ArmsCase) (hr : c.recipien
     (hf : c.forUnifil = true) (hb : c.authorisedBefore = true) : armsLawful hol c = true := by
   simp [armsLawful, hr, hf, hb]
 
+/-! ## Definitions and administrative provisions of 1412/2006 and 305/2006 -/
+
+/-- Art. 1(1) of 1412/2006: technical assistance is any technical support (repairs,
+    development, manufacture, assembly, testing, maintenance, other technical services), in
+    any form, verbal forms included. -/
+def isTechnicalAssistance (technicalSupport : Bool) (_verbal : Bool) : Bool := technicalSupport
+
+/-- Art. 1(1) of 1412/2006: verbal assistance is technical assistance. -/
+theorem verbal_is_assistance : isTechnicalAssistance true true = true := rfl
+
+/-- Art. 1(2) of 1412/2006: the territory of the Community is that of the Member States to
+    which the Treaty applies, under its conditions. -/
+def inUnionTerritory (memberStateTreatyApplies : Bool) : Bool := memberStateTreatyApplies
+
+/-- Art. 4 of 1412/2006 and Art. 7 of 305/2006: the Commission and the Member States inform
+    each other immediately of the measures taken and of other relevant information, in
+    particular violations, enforcement problems and national judgments. -/
+def mutualInformation : List String :=
+  ["measures taken", "violation and enforcement problems", "judgments of national courts"]
+
+/-- Art. 5 of 1412/2006 and Art. 8(1)(b) of 305/2006: the Commission amends the annex of
+    competent authorities on the basis of information supplied by Member States. Art. 8(1)(a)
+    of 305/2006: it amends the list of Annex I on the basis of Sanctions Committee
+    determinations. -/
+inductive AnnexBasis where
+  | memberStateInformation | sanctionsCommitteeDetermination
+  deriving DecidableEq, Repr
+
+/-- Arts. 5 of 1412/2006 and 8(1) of 305/2006: the lawful basis of an annex amendment. -/
+def annexAmendmentOk (listOfPersons : Bool) : AnnexBasis → Bool
+  | .sanctionsCommitteeDetermination => listOfPersons
+  | .memberStateInformation => !listOfPersons
+
+/-- Art. 8(1)(a) of 305/2006: the Commission cannot list a person on Member State information
+    alone. -/
+theorem no_listing_on_national_information :
+    annexAmendmentOk true .memberStateInformation = false := rfl
+
+/-- Art. 8(2) of 305/2006: the Commission keeps all necessary contacts with the Sanctions
+    Committee (UNSCR 1636 (2005), Art. 1(1)). -/
+def sanctionsCommittee : String := "Committee established by paragraph 3(b) of UNSCR 1636 (2005)"
+
+/-- Art. 6 of 1412/2006 and Art. 9 of 305/2006: national penalties, effective, proportionate
+    and dissuasive, notified to the Commission without delay after entry into force, as are
+    later amendments. -/
+structure PenaltyRules where
+  effective : Bool
+  proportionate : Bool
+  dissuasive : Bool
+  notified : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 6 of 1412/2006 and Art. 9 of 305/2006. -/
+def PenaltyRules.ok (p : PenaltyRules) : Bool :=
+  p.effective && p.proportionate && p.dissuasive && p.notified
+
+/-- Art. 6a(1) of 1412/2006: competent authorities designated and identified on the websites
+    of the Annex; website changes notified before they take effect. -/
+def websiteChangeOk (notifiedOn effectiveOn : Date) : Bool := decide (notifiedOn < effectiveOn)
+
+/-- Art. 6a(2) of 1412/2006: competent authorities and their contact details notified to the
+    Commission by 15 July 2010, amendments without delay. -/
+def authoritiesDeadline : Date := ⟨2010, 7, 15⟩
+
+/-- Art. 1 of 305/2006: the definitions of funds, freezing of funds, economic resources and
+    freezing of economic resources, as in the shared skeleton above (`Regime`), with the
+    Sanctions Committee of UNSCR 1636 (2005). -/
+def haririDefinitions : List String :=
+  ["Sanctions Committee", "funds", "freezing of funds", "economic resources",
+    "freezing of economic resources"]
+
+/-- Art. 2(1) to (3) of 305/2006: freeze of funds of the Annex I persons, ban on making funds
+    available, and ban on knowing and intentional circumvention (`circumvents`); Art. 2(4):
+    humanitarian carve-out for the actors of `haririActor`. With Annex I empty, nothing is
+    frozen today. -/
+def haririFrozen (listedInAnnexI : Bool) : Bool := listedInAnnexI
+
+/-- Art. 5(1) of 305/2006: persons supply immediately information facilitating compliance
+    (accounts and amounts frozen) to the competent authority of their residence or location
+    (Annex II), transmitted to the Commission, and cooperate in its verification; Art. 5(2):
+    information received directly by the Commission goes to the Member State concerned;
+    Art. 5(3): use only for the purposes provided, international investigations included. -/
+def haririInformationUseOk (purposeProvided internationalInvestigation : Bool) : Bool :=
+  purposeProvided || internationalInvestigation
+
 /-! ## Common provisions -/
 
 /-- Scope: Art. 35 of 36/2012, Art. 7 of 1412/2006, Art. 18 of 2021/1275 and Art. 10 of

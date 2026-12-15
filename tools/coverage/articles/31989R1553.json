@@ -17,22 +17,21 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
       "4",
+      "7",
       "8",
       "9",
       "10",
-      "13",
-      "14"
-    ],
-    "note": "Consolidated version 01989R1553-20210101 already includes Regulation 2021/769 (M3), which deleted Arts. 5 and 6. Arts. 7(2), (3) and 11 modelled as Boolean inputs or by reference to Art. 9; Art. 12(1), (2) not modelled.",
-    "partly": [
-      "2",
-      "7",
       "11",
       "12",
-      "13a"
+      "13",
+      "13a",
+      "14"
     ],
+    "note": "Consolidated version 01989R1553-20210101 already includes Regulation 2021/769 (M3), which deleted Arts. 5 and 6. Arts. 7(2), (3) and 11 by reference to Art. 9; Art. 12 yearly collection updates and five-yearly reports; Art. 13a functioning report.",
+    "partly": [],
     "version": "01989R1553-20210101"
   }
 }
