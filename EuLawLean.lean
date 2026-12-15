@@ -2121,6 +2121,8 @@ import EuLawLean.Digital.GigabitInfrastructure
 import EuLawLean.Digital.GigabitInfrastructureTests
 import EuLawLean.Digital.ShortTermRentals
 import EuLawLean.Digital.ShortTermRentalsTests
+import EuLawLean.Digital.OnlineCsaDerogation
+import EuLawLean.Digital.OnlineCsaDerogationTests
 import EuLawLean.Consumer.UnfairCommercialPractices
 import EuLawLean.Consumer.UnfairCommercialPracticesTests
 import EuLawLean.Transport.PublicServiceContracts
