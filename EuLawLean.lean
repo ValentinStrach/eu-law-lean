@@ -598,6 +598,8 @@ import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
 import EuLawLean.Institutions.TranslationCentre
 import EuLawLean.Institutions.TranslationCentreTests
+import EuLawLean.Institutions.IrishDerogation
+import EuLawLean.Institutions.IrishDerogationTests
 import EuLawLean.Institutions.PowerIndices
 import EuLawLean.Institutions.StaffSocialSecurity
 import EuLawLean.Institutions.StaffSocialSecurityTests
