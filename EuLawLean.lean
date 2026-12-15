@@ -48,6 +48,8 @@ import EuLawLean.Trade.ExportRulesOverseasDepartments
 import EuLawLean.Trade.ExportRulesOverseasDepartmentsTests
 import EuLawLean.Trade.LebanonOriginDecision
 import EuLawLean.Trade.LebanonOriginDecisionTests
+import EuLawLean.Trade.IcelandOriginDecision
+import EuLawLean.Trade.IcelandOriginDecisionTests
 import EuLawLean.Trade.TunisiaOriginDecision
 import EuLawLean.Trade.TunisiaOriginDecisionTests
 import EuLawLean.Trade.AntiCoercionTests
