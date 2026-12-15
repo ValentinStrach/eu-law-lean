@@ -1195,6 +1195,8 @@ import EuLawLean.Health.BloodTests
 import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
 import EuLawLean.Health.SPC
+import EuLawLean.Health.EmaFees
+import EuLawLean.Health.EmaFeesTests
 import EuLawLean.Health.Tests
 import EuLawLean.Health.TissuesCells
 import EuLawLean.Health.TissuesCellsTests
