@@ -867,6 +867,8 @@ import EuLawLean.Customs.NeumCorridorWaiver
 import EuLawLean.Customs.NeumCorridorWaiverTests
 import EuLawLean.Customs.TrqApportionment
 import EuLawLean.Customs.TrqApportionmentTests
+import EuLawLean.Customs.ImportQuotas
+import EuLawLean.Customs.ImportQuotasTests
 import EuLawLean.Customs.ClassificationVehicles
 import EuLawLean.Customs.ClassificationVehiclesTests
 import EuLawLean.Customs.SingleWindow
