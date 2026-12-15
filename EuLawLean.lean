@@ -1242,6 +1242,8 @@ import EuLawLean.Regional.NUTSTimeSeries
 import EuLawLean.Regional.NUTSTimeSeriesTests
 import EuLawLean.Regional.CooperationEligibleExpenditure
 import EuLawLean.Regional.CooperationEligibleExpenditureTests
+import EuLawLean.Regional.PartnershipCodeOfConduct
+import EuLawLean.Regional.PartnershipCodeOfConductTests
 import EuLawLean.Regional.StructuralFundsImplementation2007
 import EuLawLean.Regional.StructuralFundsImplementation2007Tests
 import EuLawLean.Regional.BridgeForEUTests
