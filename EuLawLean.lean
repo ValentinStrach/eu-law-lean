@@ -1154,6 +1154,8 @@ import EuLawLean.Citizenship.ConsularProtectionTests
 import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
+import EuLawLean.Statistics.AdultEducationSurvey
+import EuLawLean.Statistics.AdultEducationSurveyTests
 import EuLawLean.Statistics.BalanceOfPayments
 import EuLawLean.Statistics.BalanceOfPaymentsTests
 import EuLawLean.Statistics.DemographicDataDelivery
