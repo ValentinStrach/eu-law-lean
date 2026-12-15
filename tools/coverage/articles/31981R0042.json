@@ -1,0 +1,15 @@
+{
+  "31981R0042": {
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "note": "The product lists are data; the conditions are modelled as Boolean requirements",
+    "partly": [],
+    "version": "31981R0042"
+  }
+}
