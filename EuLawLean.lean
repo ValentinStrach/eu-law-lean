@@ -601,6 +601,8 @@ import EuLawLean.Institutions.TranslationCentreTests
 import EuLawLean.Institutions.IrishDerogation
 import EuLawLean.Institutions.IrishDerogationTests
 import EuLawLean.Institutions.PowerIndices
+import EuLawLean.Institutions.PensionRate2009
+import EuLawLean.Institutions.PensionRate2009Tests
 import EuLawLean.Institutions.StaffSocialSecurity
 import EuLawLean.Institutions.StaffSocialSecurityTests
 import EuLawLean.Institutions.StaffRegulations
