@@ -1270,6 +1270,8 @@ import EuLawLean.Citizenship.EPElectionsTests
 import EuLawLean.Citizenship.PublicDocuments
 import EuLawLean.Citizenship.PublicDocumentsTests
 import EuLawLean.Regional.BridgeForEU
+import EuLawLean.Regional.PeaceProgrammesContinuation
+import EuLawLean.Regional.PeaceProgrammesContinuationTests
 import EuLawLean.Regional.ProgrammeModels
 import EuLawLean.Regional.ProgrammeModelsTests
 import EuLawLean.Regional.NUTSTimeSeries
