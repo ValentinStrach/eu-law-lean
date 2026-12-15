@@ -567,6 +567,47 @@ theorem delegation_opposition_2028 : oppositionDeadline 2 = ⟨2028, 11, 20⟩ :
 /-- Art. 11a(5): objection period two months, extendable by four months. -/
 def objectionMonths (extended : Bool) : Nat := if extended then 6 else 2
 
+/-! ### Arts. 1, 3, 7 to 10 -/
+
+/-- Art. 1, first paragraph: the Regulation protects against and counteracts the effects of the
+    extra-territorial application of the Annex laws, and of actions based on them, where this
+    affects the interests of Art. 11 persons in trade or capital movements with third countries;
+    second paragraph: delegated acts (Art. 11a) add or delete Annex laws. -/
+def protectionApplies (annexLaw affectsArt11Person : Bool) : Bool := annexLaw && affectsArt11Person
+
+inductive AnnexChange where
+  | addExtraterritorialLaw | deleteLawNoLongerHavingEffects
+  deriving DecidableEq, Repr
+
+/-- Art. 3: information supplied under Art. 2 is used only for its purpose; confidential
+    information is disclosed only with the provider's express permission, unless the Commission
+    is obliged or authorised (legal proceedings), with regard for business secrets; general
+    information may be disclosed if compatible with the original purpose. -/
+def disclosureAllowed (confidential expressPermission obligedOrAuthorised : Bool) : Bool :=
+  !confidential || expressPermission || obligedOrAuthorised
+
+/-- Art. 3, last paragraph: on a breach of confidentiality the originator may obtain deletion,
+    disregard or rectification. -/
+inductive ConfidentialityRemedy where
+  | deletion | disregard | rectification
+  deriving DecidableEq, Repr
+
+/-- Art. 7(a), (b), (d), (e) (point (c) deleted): the Commission informs Parliament and Council
+    and reports publicly, grants Art. 5 authorisations, publishes notices on judgments under
+    Arts. 4 and 6, and publishes the competent authorities of Art. 2. -/
+inductive CommissionTask where
+  | informAndReport | grantAuthorisation | publishJudgmentNotices | publishAuthorities
+  deriving DecidableEq, Repr
+
+/-- Art. 8: Art. 7(b) implementing acts by the examination procedure (Art. 5 of Regulation
+    182/2011), with the Committee on Extra-territorial Legislation. -/
+def committee : String := "Committee on Extra-territorial Legislation"
+
+/-- Art. 9: Member States set effective, proportional and dissuasive sanctions; Art. 10: the
+    Commission and the Member States inform each other of measures and relevant information. -/
+def sanctionsOk (effective proportional dissuasive : Bool) : Bool :=
+  effective && proportional && dissuasive
+
 end Reg2271_96
 
 /-! ## Directive 2002/47/EC: financial collateral arrangements -/

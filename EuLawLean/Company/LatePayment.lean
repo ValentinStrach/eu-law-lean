@@ -555,4 +555,34 @@ theorem statutoryClaim_ge_40 (s : Schedule) (m : Bp) (b : Nat) (a : Cents) (due 
   have h2 : (4000 : Nat) ≤ fixedSum * 1 := Nat.le_refl _
   exact Nat.le_trans (Nat.le_trans h2 this) (Nat.le_add_left _ _)
 
+/-! ## Aim, transparency, retention of title, report and final provisions -/
+
+/-- Art. 1(1): aim: combat late payment in commercial transactions for the proper functioning
+    of the internal market and the competitiveness of undertakings, in particular SMEs;
+    Art. 1(2): it applies to all payments made as remuneration for commercial transactions. -/
+def appliesToPayment (remunerationForCommercialTransaction : Bool) : Bool :=
+  remunerationForCommercialTransaction
+
+/-- Art. 8(1): Member States publish the applicable statutory rate; Art. 8(2): the Commission
+    publishes the current statutory rates of all Member States on the Internet; Art. 8(3):
+    awareness measures where appropriate; Art. 8(4): prompt payment codes may be encouraged. -/
+def transparencyOk (statutoryRatePublic : Bool) : Bool := statutoryRatePublic
+
+/-- Art. 9(1): the seller retains title until full payment if a retention of title clause was
+    expressly agreed before delivery (under the law designated by private international law);
+    Art. 9(2): national rules on down payments may be kept. -/
+def titleRetained (clauseExpresslyAgreed agreedBeforeDelivery fullyPaid : Bool) : Bool :=
+  clauseExpresslyAgreed && agreedBeforeDelivery && !fullyPaid
+
+/-- Art. 9(1): a clause agreed only after delivery does not retain title. -/
+theorem no_retention_after_delivery (paid : Bool) : titleRetained true false paid = false := by
+  simp [titleRetained]
+
+/-- Art. 11: Commission report on implementation by 16 March 2016. -/
+def reportDeadline : Date := ⟨2016, 3, 16⟩
+
+/-- Art. 14: entry into force on the 20th day following publication (OJ L 48, 23.2.2011), that
+    is 15 March 2011. Art. 15: addressed to the Member States. -/
+def entryIntoForce : Date := ⟨2011, 3, 15⟩
+
 end EuLaw.Company.LatePayment
