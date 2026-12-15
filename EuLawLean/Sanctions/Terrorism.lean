@@ -1059,4 +1059,45 @@ def art19EntryIntoForce : EuLaw.Time.Date := ⟨2016, 9, 22⟩
 /-- Art. 12 of 32002R0881: Regulation (EC) No 467/2001 is repealed. -/
 def art12Repealed : String := "Regulation (EC) No 467/2001"
 
+/-! ## Regulation 753/2011: definitions and final provisions (Arts. 1, 8 to 10, 12, 13) -/
+
+namespace Reg753
+
+/-- 753/2011 Art. 1(a) to (i): the defined terms. -/
+def definedTerms : List String :=
+  ["funds", "freezing of funds", "economic resources", "freezing of economic resources",
+   "technical assistance", "Sanctions Committee", "1267 Committee", "grounds for listing",
+   "territory of the Union"]
+
+theorem nine_terms : definedTerms.length = 9 := rfl
+
+/-- 753/2011 Art. 1(f): the Sanctions Committee is the UNSC committee set up by paragraph 30 of
+    Resolution 1988 (2011); Art. 1(g): the 1267 Committee, Resolutions 1267 (1999) and 1333
+    (2000). -/
+def sanctionsCommitteeResolution : Nat := 1988
+
+/-- 753/2011 Art. 1(h): grounds for listing come from the Sanctions Committee, or from the 1267
+    Committee for a person previously listed in Annex I to Regulation 881/2002. -/
+def groundsSource (previouslyIn881 : Bool) : String :=
+  if previouslyIn881 then "1267 Committee" else "Sanctions Committee"
+
+/-- 753/2011 Art. 8(1): supply information immediately to the competent authority where resident
+    or located (Annex II), transmitted to the Commission, and cooperate in its verification;
+    Art. 8(2): information is used only for the purpose provided. -/
+def informationDutyMet (suppliedImmediately cooperates usedForPurposeOnly : Bool) : Bool :=
+  suppliedImmediately && cooperates && usedForPurposeOnly
+
+/-- 753/2011 Art. 9: Member States and Commission inform each other immediately of measures,
+    violations, enforcement problems and national judgments; Art. 10: the Commission may amend
+    Annex II on information from Member States; Art. 13: communications to the Commission use
+    the Annex II contact details. -/
+def annexIIAmendedBy : String := "Commission"
+
+/-- 753/2011 Art. 12(1): effective, proportionate and dissuasive penalties; Art. 12(2):
+    notified without delay after entry into force, with later amendments. -/
+def penaltiesOk (effective proportionate dissuasive notified : Bool) : Bool :=
+  effective && proportionate && dissuasive && notified
+
+end Reg753
+
 end EuLaw.Sanctions.Terrorism

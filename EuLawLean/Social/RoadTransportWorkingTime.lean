@@ -107,12 +107,11 @@ of Arts. 4, 5, 7 and 9; Art. 6 (rest periods) is checked by the rest rules of Re
 * Art. 9(b): records may be destroyed only after two years from the last day of the period
   covered (`Date.addMonths 24`, with end-of-month clamping).
 
-Not modelled: Art. 1 (purpose), Art. 2(1) third subparagraph (Commission report and proposal on
+Arts. 1, 10 to 13 and 14(2) are covered as data and Boolean inputs (end of file). Not modelled:
+Art. 2(1) third subparagraph (Commission report and proposal on
 self-employed drivers, whose outcome is not modelled: the second subparagraph is applied as it
 stands), Art. 4(a) third sentence (precedence of the fourth and fifth subparagraphs of
-Art. 6(1) of Regulation 3820/85 and of the AETR Agreement, which were not read), the
-non-regression clause of Art. 10, Arts. 11 to 13 and 16, the reference requirement of Art. 14(1) second
-subparagraph and Art. 14(2).
+Art. 6(1) of Regulation 3820/85 and of the AETR Agreement, which were not read), and Art. 16.
 -/
 
 namespace EuLaw.Social.RoadTransportWorkingTime
@@ -964,5 +963,41 @@ theorem weekDriving_le_working (se : Bool) (log : Log) (w : Nat) :
 /-- Art. 16 of 32002L0015: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art16Addressees : List String := ["Member States"]
+
+/-! ## Purpose, more favourable rules, penalties, third countries, reports -/
+
+/-- Art. 1: minimum requirements on working time organisation, for the health and safety of
+    mobile road transport workers, road safety and aligned conditions of competition. -/
+def purposes : List String := ["health and safety of mobile workers", "road safety",
+  "alignment of conditions of competition"]
+
+/-- Art. 10: more favourable laws or collective agreements are allowed; implementation is no
+    ground for reducing the general level of protection of Art. 2(1) workers. -/
+def nationalChangeOk (moreFavourable reducesGeneralProtectionCitingDirective : Bool) : Bool :=
+  moreFavourable || !reducesGeneralProtectionCitingDirective
+
+/-- Art. 11: effective, proportional and dissuasive penalties. -/
+def penaltiesOk (effective proportional dissuasive : Bool) : Bool :=
+  effective && proportional && dissuasive
+
+/-- Art. 12: negotiations with third countries on equivalent rules for mobile workers of
+    undertakings established there. -/
+def thirdCountryNegotiations : Bool := true
+
+/-- Art. 13(1): biennial national report, received by 30 September following the end of the
+    two-year period (period as in Art. 16(2) of Regulation 3820/85, taken as an input). -/
+def reportDeadline (periodEnd : Date) : Date :=
+  if periodEnd < ⟨periodEnd.year, 9, 30⟩ then ⟨periodEnd.year, 9, 30⟩
+  else ⟨periodEnd.year + 1, 9, 30⟩
+
+theorem reportDeadline_dec : reportDeadline ⟨2004, 12, 31⟩ = ⟨2005, 9, 30⟩ := by decide
+
+/-- Art. 13(2): the Commission's biennial report goes to these institutions. -/
+def commissionReportRecipients : List String :=
+  ["European Parliament", "Council", "Economic and Social Committee", "Committee of the Regions"]
+
+/-- Art. 14(1), second subparagraph: national measures refer to the Directive; Art. 14(2):
+    national provisions in the field are communicated to the Commission. -/
+def transpositionFormOk (referenceMade communicated : Bool) : Bool := referenceMade && communicated
 
 end EuLaw.Social.RoadTransportWorkingTime
