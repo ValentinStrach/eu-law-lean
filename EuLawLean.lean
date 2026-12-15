@@ -1083,6 +1083,8 @@ import EuLawLean.IP.CraftGITests
 import EuLawLean.IP.Designs
 import EuLawLean.IP.DesignsTests
 import EuLawLean.Climate.Cap
+import EuLawLean.Climate.TaxonomyScreeningCriteria
+import EuLawLean.Climate.TaxonomyScreeningCriteriaTests
 import EuLawLean.Climate.CarCO2
 import EuLawLean.Climate.CarCO2Tests
 import EuLawLean.Climate.CarLabelling
