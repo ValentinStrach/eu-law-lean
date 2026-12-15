@@ -1,0 +1,50 @@
+{
+  "32009R1296": {
+    "version": "32009R1296",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "partly": [
+      "3"
+    ],
+    "note": "18 of 19 articles fully covered (never consolidated, plain CELEX version). Art. 3 is partly covered: its three effect dates are modelled, the correction coefficient table is not (several cells empty by construction)."
+  }
+}
