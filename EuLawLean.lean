@@ -31,6 +31,8 @@ import EuLawLean.Aviation.SlotsTests
 import EuLawLean.Banking.BankAccounts
 import EuLawLean.Banking.DifferenceInTreatment
 import EuLawLean.Banking.DifferenceInTreatmentTests
+import EuLawLean.Banking.ResolutionValuation
+import EuLawLean.Banking.ResolutionValuationTests
 import EuLawLean.Banking.FinancialReporting
 import EuLawLean.Banking.FinancialReportingTests
 import EuLawLean.Banking.ExAnteContributions
