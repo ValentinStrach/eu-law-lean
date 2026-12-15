@@ -803,6 +803,43 @@ theorem prima_ignores_issuer (acc i1 i2 t : String) :
 /-- Art. 11: transposition deadline. -/
 def transpositionDeadline : Date := ⟨2003, 12, 27⟩
 
+/-- Art. 3(1): no formal act may be required for the creation, validity, perfection,
+    enforceability or evidence of a collateral arrangement; for credit claims, Member States
+    may require a formal act such as registration or notification for perfection, priority,
+    enforceability or evidence against the debtor or third parties (second subparagraph); Art. 3(2): the provision
+    of collateral must be capable of being evidenced in writing. -/
+inductive FormalPurpose where
+  | creation | validity | perfection | priority | enforceability | evidence
+  | thirdPartyEffects
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1): whether national law may require a formal act for a given purpose. -/
+def formalActAllowed (creditClaim : Bool) : FormalPurpose → Bool
+  | .thirdPartyEffects => creditClaim
+  | _ => false
+
+/-- Art. 3(1): for other collateral, no formal act may ever be required. -/
+theorem no_formal_act (p : FormalPurpose) : formalActAllowed false p = false := by
+  cases p <;> rfl
+
+/-- Art. 6(1): a title transfer arrangement takes effect in accordance with its terms; Art.
+    6(2): on an enforcement event, the taker's outstanding obligation to transfer equivalent
+    collateral may be subject to close-out netting. -/
+def titleTransferEffective : Bool := true
+
+/-- Art. 6(2): netting of the equivalent collateral obligation after an enforcement event. -/
+def nettableAfterEnforcement (enforcementEvent obligationOutstanding : Bool) : Bool :=
+  enforcementEvent && obligationOutstanding
+
+/-- Art. 9a: the Directive is without prejudice to Directive 2008/48, Directive 2014/59 (BRRD)
+    and Regulation 2021/23 (CCP recovery and resolution). -/
+def withoutPrejudiceTo : List String :=
+  ["Directive 2008/48/EC", "Directive 2014/59/EU", "Regulation (EU) 2021/23"]
+
+/-- Art. 10: Commission report on the application of the Directive, in particular Arts. 1(3),
+    4(3) and 5, not later than 27 December 2006. -/
+def reportDeadline : Date := ⟨2006, 12, 27⟩
+
 end Dir2002_47
 
 /-! ## Regulation (EU) 2018/1672: cash controls -/

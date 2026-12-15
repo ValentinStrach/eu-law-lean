@@ -522,6 +522,39 @@ def procedureFor : Power → Procedure
   | .reviewProcedure => .examination
   | .solutions => .advisory
 
+/-- Art. 12(1): each year each Member State informs the Commission of all relevant changes to
+    its administrative processes and procedures for collecting VAT, compared with what it last
+    submitted; Art. 12(2): the Commission considers with it whether they can be improved. -/
+structure CollectionUpdate where
+  year : Nat
+  changesReported : Bool
+  improvementDiscussed : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 12(1) and (2): the yearly update is complete. -/
+def CollectionUpdate.ok (u : CollectionUpdate) : Bool := u.changesReported && u.improvementDiscussed
+
+/-- Art. 12(3): the reports go to Parliament and the Council. -/
+def collectionReportAddressees : List String := ["European Parliament", "Council"]
+
+/-- Art. 13a(1)(a), (b) and (2): the functioning report states the number of Member States still
+    with notified outstanding points on the weighted average rate and changes to national VAT
+    rates, and assesses whether the system is effective and adequate, with a proposal where
+    appropriate. -/
+structure FunctioningReport where
+  statesWithOutstandingPoints : Nat
+  rateChangesListed : Bool
+  effectivenessAssessed : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 13a: the report contains the required elements. -/
+def FunctioningReport.complete (r : FunctioningReport) : Bool :=
+  r.rateChangesListed && r.effectivenessAssessed
+
+/-- Art. 7(1), (4), (5) and Art. 11(1): the statement for year `y` is due by 31 July of `y + 1`
+    and is corrected after inspection under Art. 9. -/
+def statementDue (y : Nat) : Date := ⟨y + 1, 7, 31⟩
+
 /-- Art. 12(3): the `k`-th five-yearly report on VAT collection (`k = 0` is the first). -/
 def collectionReportDeadline (k : Nat) : Date := ⟨2025 + 5 * k, 12, 31⟩
 

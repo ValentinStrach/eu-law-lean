@@ -1072,4 +1072,33 @@ theorem legacy_boundary :
 /-- Art. 10(1): Regulation 1191/69 applied to freight until 3 December 2012. -/
 theorem freight1191End_eq : freight1191End = ⟨2012, 12, 3⟩ := by decide
 
+/-! ## Rolling-stock measures (Art. 5a(2), (3)) and other transport aid (Art. 9(2)) -/
+
+/-- Art. 5a(2)(a) to (d): the measures a competent authority may take, under national law and
+    State aid rules, to ensure access to suitable rolling stock. -/
+inductive RollingStockMeasure where
+  | acquisition | financingGuarantee | takeOverCommitment | pooling
+  deriving DecidableEq, Repr
+
+/-- Art. 5a(2)(a) to (c): acquisition, guarantee and take-over are at market price or part of
+    the contract under Arts. 4(1)(b) and 6; pooling (d) is cooperation between authorities. -/
+def RollingStockMeasure.atMarketPriceOrInContract : RollingStockMeasure → Bool
+  | .pooling => false
+  | _ => true
+
+/-- Art. 5a(3): rolling stock made available to a new operator: the tender documents include
+    the available information on maintenance costs and physical condition. -/
+def tenderDocumentsOk (newOperator maintenanceCostInfo conditionInfo : Bool) : Bool :=
+  !newOperator || (maintenanceCostInfo && conditionInfo)
+
+/-- Art. 9(2): without prejudice to Arts. 93, 106, 107 and 108 TFEU, Member States may continue
+    to grant aid under Art. 93 TFEU meeting transport coordination needs or reimbursing public
+    service obligations, outside this Regulation, notably for freight. -/
+inductive OtherAidGround where
+  | coordinationNeeds | publicServiceReimbursement
+  deriving DecidableEq, Repr
+
+/-- Art. 9(2): such aid is assessed under the Treaty, not exempted by Art. 9(1). -/
+def otherAidExemptFromNotification (_ : OtherAidGround) : Bool := false
+
 end EuLaw.Transport.PublicServiceContracts

@@ -15,20 +15,19 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
       "4",
       "5",
       "6",
-      "11"
-    ],
-    "note": "Original text, never amended; reuses ServicesDirective and OfficialJournal. Art. 5(3) treats a national monetary limit as a ceiling for the transaction; other national restrictions beyond ceilings and bans are outside the model.",
-    "partly": [
-      "2",
       "7",
       "8",
       "9",
-      "10"
+      "10",
+      "11"
     ],
+    "note": "Original text, never amended; reuses ServicesDirective and OfficialJournal. Art. 2 definitions used by the model (consumer, customer, trader, online interface); Arts. 7, 8 and 10 enforcement, assistance and the CPC and injunction listings; Art. 9 review dates. Art. 5(3) treats a national monetary limit as a ceiling for the transaction.",
+    "partly": [],
     "version": "32018R0302"
   }
 }
