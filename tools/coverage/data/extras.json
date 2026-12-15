@@ -1699,8 +1699,8 @@
    "source": "Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55",
    "cited": 15,
    "share": "27.3 %",
-   "modelled": 11,
-   "modelled_share": "20.0 %",
+   "modelled": 12,
+   "modelled_share": "21.8 %",
    "out_of_range": [],
    "articles": {
     "2": [
@@ -1711,7 +1711,8 @@
      "EuLawLean/CriminalProcedure/PNR.lean"
     ],
     "4": [
-     "EuLawLean/GDPR/LawEnforcement.lean"
+     "EuLawLean/GDPR/LawEnforcement.lean",
+     "EuLawLean/Trade/FDIScreening2026.lean"
     ],
     "6": [
      "EuLawLean/CriminalProcedure/EEvidence.lean",
@@ -1811,6 +1812,7 @@
     "EuLawLean/Social/AdministrativeCommissionTests.lean",
     "EuLawLean/Social/BrexitContingency.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
+    "EuLawLean/Trade/FDIScreening2026.lean",
     "EuLawLean/Transport/CrossBorderTrafficOffences.lean"
    ]
   },
@@ -1860,6 +1862,7 @@
      "EuLawLean/Citizenship/FamilyMembers.lean",
      "EuLawLean/CriminalProcedure/ECRISTCN.lean",
      "EuLawLean/Migration/Return.lean",
+     "EuLawLean/Migration/TalentPool.lean",
      "EuLawLean/Social/PostingEnforcement.lean"
     ],
     "21": [
@@ -2374,7 +2377,8 @@
      "EuLawLean/InternalMarket/MEQRTests.lean",
      "EuLawLean/InternalMarket/PressureEquipment.lean",
      "EuLawLean/Procurement/DefenceProcurement.lean",
-     "EuLawLean/Procurement/DefenceProcurementTests.lean"
+     "EuLawLean/Procurement/DefenceProcurementTests.lean",
+     "EuLawLean/Trade/FDIScreening2026.lean"
     ],
     "349": [
      "EuLawLean/Agriculture/LayingHens.lean",
@@ -2530,6 +2534,7 @@
     "EuLawLean/Migration/IntraCorporateTransfer.lean",
     "EuLawLean/Migration/Return.lean",
     "EuLawLean/Migration/StudentsResearchers.lean",
+    "EuLawLean/Migration/TalentPool.lean",
     "EuLawLean/Nuclear/FoodWater.lean",
     "EuLawLean/Nuclear/Safety.lean",
     "EuLawLean/Procurement/Award.lean",
@@ -2583,6 +2588,7 @@
     "EuLawLean/Tax/DirectTax.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Trade/Enforcement.lean",
+    "EuLawLean/Trade/FDIScreening2026.lean",
     "EuLawLean/Trade/ImportRules.lean",
     "EuLawLean/Trade/IsraelAgreement.lean",
     "EuLawLean/Trade/PakistanCooperationAgreement.lean",
