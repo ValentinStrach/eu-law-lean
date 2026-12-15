@@ -373,6 +373,8 @@ import EuLawLean.Tax.DAC.DAC7Equivalence
 import EuLawLean.Tax.DAC.DAC7EquivalenceTests
 import EuLawLean.Tax.DAC.DAC7
 import EuLawLean.Tax.DAC.DAC8
+import EuLawLean.Tax.DAC.Forms
+import EuLawLean.Tax.DAC.FormsTests
 import EuLawLean.Tax.VAT.Basic
 import EuLawLean.Tax.VAT.Rates
 import EuLawLean.Tax.VAT.PlaceOfSupply

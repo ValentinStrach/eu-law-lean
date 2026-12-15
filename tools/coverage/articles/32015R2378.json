@@ -1,0 +1,35 @@
+{
+  "32015R2378": {
+    "version": "02015R2378-20260101",
+    "articles": [
+      "1",
+      "2",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "2e",
+      "2f",
+      "2g",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "2e",
+      "2f",
+      "2g",
+      "3",
+      "4",
+      "5"
+    ],
+    "partly": [],
+    "note": "All 12 articles modelled as the mapping from each exchange kind to its Annex; the content of the Annexes (forms, notification data, formats) is not modelled."
+  }
+}
