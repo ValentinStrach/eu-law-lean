@@ -2451,3 +2451,5 @@ import EuLawLean.Programmes.UkraineLoanMechanism
 import EuLawLean.Programmes.UkraineLoanMechanismTests
 import EuLawLean.Trade.ForcedLabour
 import EuLawLean.Trade.ForcedLabourTests
+import EuLawLean.Trade.FDIScreening2026
+import EuLawLean.Trade.FDIScreening2026Tests
