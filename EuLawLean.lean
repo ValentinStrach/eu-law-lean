@@ -29,6 +29,8 @@ import EuLawLean.Aviation.ReFuelEUTests
 import EuLawLean.Aviation.Slots
 import EuLawLean.Aviation.SlotsTests
 import EuLawLean.Banking.BankAccounts
+import EuLawLean.Banking.FinancialReporting
+import EuLawLean.Banking.FinancialReportingTests
 import EuLawLean.Banking.BankAccountsTests
 import EuLawLean.Banking.BranchAccounts
 import EuLawLean.Banking.BranchAccountsTests
@@ -100,6 +102,8 @@ import EuLawLean.Trade.RomaniaAgreement1980Tests
 import EuLawLean.Trade.SwissAgreement1972
 import EuLawLean.Trade.SwissAgreement1972Tests
 import EuLawLean.Transport.InfrastructureSupport
+import EuLawLean.Transport.TransportEmissionsAccounting
+import EuLawLean.Transport.TransportEmissionsAccountingTests
 import EuLawLean.Transport.RailMarketCOVID
 import EuLawLean.Transport.RailMarketCOVIDTests
 import EuLawLean.Transport.RailFreightCorridors
@@ -153,6 +157,8 @@ import EuLawLean.CrossRef.Report.Digital
 import EuLawLean.CrossRef.Report.Consumer
 import EuLawLean.CrossRef.Report.Transport
 import EuLawLean.Culture.CulturalGoodsImport
+import EuLawLean.Culture.CreativeEuropeIndicators
+import EuLawLean.Culture.CreativeEuropeIndicatorsTests
 import EuLawLean.Culture.CulturalGoodsImportTests
 import EuLawLean.MDR.Classification
 import EuLawLean.MDR.Conformity
@@ -332,6 +338,10 @@ import EuLawLean.Tax.VAT.SME
 import EuLawLean.Tax.VAT.Tests
 import EuLawLean.Tax.Pillar2.TopUpTax
 import EuLawLean.Tax.RecoveryAssistance
+import EuLawLean.Tax.ExciseDocumentMessages
+import EuLawLean.Tax.ExciseDocumentMessagesTests
+import EuLawLean.Tax.VATInfoExchange
+import EuLawLean.Tax.VATInfoExchangeTests
 import EuLawLean.Tax.AlcoholDenaturing
 import EuLawLean.Tax.AlcoholDenaturingTests
 import EuLawLean.Tax.ExciseCertificates
@@ -432,7 +442,11 @@ import EuLawLean.Social.SupplementaryPensionsTests
 import EuLawLean.Social.Tachographs
 import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
+import EuLawLean.Institutions.GenderEqualityInstitute
+import EuLawLean.Institutions.GenderEqualityInstituteTests
 import EuLawLean.InternalMarket.ATEX
+import EuLawLean.InternalMarket.DefencePermits
+import EuLawLean.InternalMarket.DefencePermitsTests
 import EuLawLean.InternalMarket.ObstacleMechanism
 import EuLawLean.InternalMarket.ObstacleMechanismTests
 import EuLawLean.InternalMarket.ATEXTests
@@ -759,6 +773,10 @@ import EuLawLean.Banking.InvestmentFirmsDirective
 import EuLawLean.Banking.InvestmentFirmsDirectiveTests
 import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
+import EuLawLean.Customs.CustomsEquipmentInstrument
+import EuLawLean.Customs.CustomsEquipmentInstrumentTests
+import EuLawLean.Customs.CustomsProgramme
+import EuLawLean.Customs.CustomsProgrammeTests
 import EuLawLean.Customs.GreenLine
 import EuLawLean.Customs.GreenLineTests
 import EuLawLean.Customs.NeumCorridorWaiver
@@ -792,6 +810,10 @@ import EuLawLean.Consumer.UnfairTermsTests
 import EuLawLean.Competition.StateAidProcedure
 import EuLawLean.Competition.StateAidProcedureTests
 import EuLawLean.Sanctions.Ownership
+import EuLawLean.Sanctions.LibyaBlocking
+import EuLawLean.Sanctions.LibyaBlockingTests
+import EuLawLean.Sanctions.IranRestrictiveMeasures
+import EuLawLean.Sanctions.IranRestrictiveMeasuresTests
 import EuLawLean.Sanctions.AssetFreeze
 import EuLawLean.Sanctions.Tests
 import EuLawLean.Social.EqualTreatment
@@ -1067,6 +1089,8 @@ import EuLawLean.IP.CraftGITests
 import EuLawLean.IP.Designs
 import EuLawLean.IP.DesignsTests
 import EuLawLean.Climate.Cap
+import EuLawLean.Climate.TaxonomyScreeningCriteria
+import EuLawLean.Climate.TaxonomyScreeningCriteriaTests
 import EuLawLean.Climate.CarCO2
 import EuLawLean.Climate.CarCO2Tests
 import EuLawLean.Climate.CarLabelling
@@ -1154,6 +1178,10 @@ import EuLawLean.Citizenship.ConsularProtectionTests
 import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
+import EuLawLean.Statistics.NACERev1
+import EuLawLean.Statistics.NACERev1Tests
+import EuLawLean.Statistics.ICTUsageVariables
+import EuLawLean.Statistics.ICTUsageVariablesTests
 import EuLawLean.Statistics.BalanceOfPayments
 import EuLawLean.Statistics.BalanceOfPaymentsTests
 import EuLawLean.Statistics.DemographicDataDelivery
@@ -1230,6 +1258,16 @@ import EuLawLean.Citizenship.EPElectionsTests
 import EuLawLean.Citizenship.PublicDocuments
 import EuLawLean.Citizenship.PublicDocumentsTests
 import EuLawLean.Regional.BridgeForEU
+import EuLawLean.Regional.ProgrammeModels
+import EuLawLean.Regional.ProgrammeModelsTests
+import EuLawLean.Regional.NUTSTimeSeries
+import EuLawLean.Regional.NUTSTimeSeriesTests
+import EuLawLean.Regional.CooperationEligibleExpenditure
+import EuLawLean.Regional.CooperationEligibleExpenditureTests
+import EuLawLean.Regional.PartnershipCodeOfConduct
+import EuLawLean.Regional.PartnershipCodeOfConductTests
+import EuLawLean.Regional.ProgrammeDataSystem
+import EuLawLean.Regional.ProgrammeDataSystemTests
 import EuLawLean.Regional.StructuralFundsImplementation2007
 import EuLawLean.Regional.StructuralFundsImplementation2007Tests
 import EuLawLean.Regional.BridgeForEUTests
@@ -1643,6 +1681,8 @@ import EuLawLean.Postal.PostalServices
 import EuLawLean.Postal.PostalServicesTests
 import EuLawLean.Nuclear.BSS
 import EuLawLean.Nuclear.BSSTests
+import EuLawLean.Nuclear.BSSSources
+import EuLawLean.Nuclear.BSSSourcesTests
 import EuLawLean.Environment.EIA
 import EuLawLean.Environment.EIATests
 import EuLawLean.Environment.EMAS

@@ -2,26 +2,26 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-292 basic acts of the Parliament and Council or of the Council: 37 formalised, 18 partial (a few articles), 237 to do (formalised in Lean: 18.8 %). Articles: 307 of 851 covered (36.1 %), 260 partly, in the 55 of 55 modelled acts that have an article list; 32 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
+292 basic acts of the Parliament and Council or of the Council: 38 formalised, 19 partial (a few articles), 235 to do (formalised in Lean: 19.5 %). Articles: 328 of 877 covered (37.4 %), 260 partly, in the 57 of 57 modelled acts that have an article list; 33 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 661.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
 
 ## (no subchapter)
 
-1 acts, 1 to do.
+1 acts, 0 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32011R0359](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0359) | Reg 359/2011 | C | concerning restrictive measures directed against certain persons, entities and bodies in view of the... | 11 | 3/7 |  | to do |
+| [32011R0359](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0359) | Reg 359/2011 | C | concerning restrictive measures directed against certain persons, entities and bodies in view of the... | 11 | 3/7 | 15/20 | partial: Iran restrictive measures, Regulation 359/2011 consolidated 2026: listed persons proved frozen and unlisted not, funds available to a listed person only with authorisation, with all three cases proved (Art. 2); derogations needing a competent authority and grounds, both proved (Art. 4); exceptions for interest and pillar-assessed organisations (Arts. 6, 7a); good-faith freezing proved to exclude liability and its absence to leave it possible (Art. 8); information duties and mutual information of Member States and Commission (Arts. 9, 10); Council amendments proved to concern Annex I and Commission ones Annex II, with the reasons, comment and review steps (Arts. 11, 12); penalties, contact details and five territorial grounds (Arts. 13 to 15); entry into force on publication (Art. 16). Partial: the derogation details and the Annex lists left to their headings. |
 
 ## 11.20 European political cooperation
 
-3 acts, 3 to do.
+3 acts, 2 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [31993R3275](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R3275) | Reg 3275/93 | C | prohibiting the satisfying of claims with regard to contracts and transactions the performance of which... | 11 | 1/0 |  | to do |
+| [31993R3275](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R3275) | Reg 3275/93 | C | prohibiting the satisfying of claims with regard to contracts and transactions the performance of which... | 11 | 1/0 | 6/6 | complete: The Libya blocking statute, Regulation 3275/93: five claim forms and five Libya person categories as data (Art. 1); satisfying a claim proved prohibited without an exception, with the prohibition proved to reach Member State bodies and not third-country ones (Art. 2); six exceptions as data, each proved excepted (Art. 3); the burden of proof proved to lie on the claimant (Art. 4); sanctions left to Member States (Art. 5); publication of 30 November 1993 proved before the 1 December 1993 application, with the 00.01 application time recorded (Art. 6). |
 | [31994R1264](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R1264) | Reg 1264/94 | C | prohibiting the satisfying of claims by the Haitian authorities with regard to contracts and transactions... | 11 | 0/0 |  | to do |
 | [31994R1733](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31994R1733) | Reg 1733/94 | C | prohibiting the satisfying of claims with regard to contracts and transactions the performance of which... | 11, 18 | 2/0 |  | to do |
 

@@ -1,0 +1,33 @@
+{
+  "32022R1637": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "8",
+      "9"
+    ],
+    "note": "The data fields of the messages are the Annex data of Delegated Regulation 2022/1636, not repeated",
+    "partly": [],
+    "version": "02022R1637-20240213"
+  }
+}

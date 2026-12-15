@@ -1,0 +1,45 @@
+{
+  "32006R1922": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "covered": [
+      "6",
+      "7",
+      "9",
+      "10",
+      "11",
+      "14",
+      "15",
+      "20",
+      "23",
+      "24"
+    ],
+    "note": "Partial: the bodies and their composition, independence, documents, budget dates and the evaluation, operational and entry-into-force dates are modelled; the tasks and activity areas are only described",
+    "partly": [],
+    "version": "02006R1922-20070119"
+  }
+}
