@@ -1,0 +1,33 @@
+{
+  "31990R3037": {
+    "articles": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "13",
+      "14"
+    ],
+    "note": "The NACE content is Annex data, not modelled; the levels and code shapes are",
+    "partly": [],
+    "version": "01990R3037-20080101"
+  }
+}
