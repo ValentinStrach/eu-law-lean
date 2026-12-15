@@ -1543,6 +1543,8 @@ import EuLawLean.Finance.Benchmarks
 import EuLawLean.Finance.BenchmarksTests
 import EuLawLean.Finance.Conglomerates
 import EuLawLean.Finance.ConglomeratesTests
+import EuLawLean.Finance.CentralContactPoints
+import EuLawLean.Finance.CentralContactPointsTests
 import EuLawLean.Finance.CreditRatingAgencies
 import EuLawLean.Finance.CreditRatingAgenciesTests
 import EuLawLean.Tax.OldIndirect
