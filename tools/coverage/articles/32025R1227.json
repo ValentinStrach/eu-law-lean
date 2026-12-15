@@ -1,0 +1,19 @@
+{
+  "32025R1227": {
+    "version": "32025R1227",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "All four articles modelled; no consolidated version, the plain CELEX is the version field. The goods lists of the Annexes are not modelled beyond the CN 3102 and six CN 3105 codes of Art. 1(2)."
+  }
+}
