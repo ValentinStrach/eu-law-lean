@@ -1,0 +1,19 @@
+{
+  "31975R2364": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "note": "The national reference rates are inputs; the aid element is modelled as the interest differential in basis points",
+    "partly": [],
+    "version": "01975R2364-19860101"
+  }
+}
