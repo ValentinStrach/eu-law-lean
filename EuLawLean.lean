@@ -831,6 +831,8 @@ import EuLawLean.Customs.GreekTariffSubdivisions
 import EuLawLean.Customs.GreekTariffSubdivisionsTests
 import EuLawLean.Customs.DutyFreeFuelTanks
 import EuLawLean.Customs.DutyFreeFuelTanksTests
+import EuLawLean.Customs.CoffeeOriginCertificates
+import EuLawLean.Customs.CoffeeOriginCertificatesTests
 import EuLawLean.Customs.CustomsEquipmentInstrument
 import EuLawLean.Customs.CustomsEquipmentInstrumentTests
 import EuLawLean.Customs.CustomsProgramme
