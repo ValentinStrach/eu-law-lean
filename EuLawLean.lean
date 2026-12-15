@@ -439,6 +439,8 @@ import EuLawLean.Institutions.Voting
 import EuLawLean.Institutions.GenderEqualityInstitute
 import EuLawLean.Institutions.GenderEqualityInstituteTests
 import EuLawLean.InternalMarket.ATEX
+import EuLawLean.InternalMarket.DefencePermits
+import EuLawLean.InternalMarket.DefencePermitsTests
 import EuLawLean.InternalMarket.ObstacleMechanism
 import EuLawLean.InternalMarket.ObstacleMechanismTests
 import EuLawLean.InternalMarket.ATEXTests
