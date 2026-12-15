@@ -761,6 +761,8 @@ import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
 import EuLawLean.Customs.CustomsEquipmentInstrument
 import EuLawLean.Customs.CustomsEquipmentInstrumentTests
+import EuLawLean.Customs.CustomsProgramme
+import EuLawLean.Customs.CustomsProgrammeTests
 import EuLawLean.Customs.GreenLine
 import EuLawLean.Customs.GreenLineTests
 import EuLawLean.Customs.NeumCorridorWaiver
