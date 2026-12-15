@@ -50,6 +50,8 @@ import EuLawLean.Trade.LebanonOriginDecision
 import EuLawLean.Trade.LebanonOriginDecisionTests
 import EuLawLean.Trade.IcelandOriginDecision
 import EuLawLean.Trade.IcelandOriginDecisionTests
+import EuLawLean.Trade.NorwayOriginDecision
+import EuLawLean.Trade.NorwayOriginDecisionTests
 import EuLawLean.Trade.TunisiaOriginDecision
 import EuLawLean.Trade.TunisiaOriginDecisionTests
 import EuLawLean.Trade.AntiCoercionTests
