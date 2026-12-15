@@ -1510,6 +1510,8 @@ import EuLawLean.Tax.ExciseTests
 import EuLawLean.Energy.Nuclear
 import EuLawLean.Energy.EcodesignRefrigeration
 import EuLawLean.Energy.EcodesignRefrigerationTests
+import EuLawLean.Energy.EcodesignDisplays
+import EuLawLean.Energy.EcodesignDisplaysTests
 import EuLawLean.Energy.BiofuelILUC
 import EuLawLean.Energy.BiofuelILUCTests
 import EuLawLean.Energy.ElectricityTransparency
