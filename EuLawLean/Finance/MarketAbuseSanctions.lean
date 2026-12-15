@@ -922,4 +922,30 @@ theorem nonvacuous :
   ⟨⟨⟨.memberOfBodies, true, true⟩, ⟨.general, true, true, false, false, true, true, false, false⟩,
     some .acquireDispose, [], false⟩, by decide, rfl⟩
 
+/-! ## Definitions (Art. 2) -/
+
+/-- Art. 2(1) to (14): every definition is taken by reference to another act: the source act
+    and the provision it points to. -/
+def definitionSource : List (String × String × String) :=
+  [("financial instrument", "Directive 2014/65/EU", "Art. 4(1)(15)"),
+   ("spot commodity contract", "Regulation (EU) No 596/2014", "Art. 3(1)(15)"),
+   ("buy-back programme", "Directive 2012/30/EU", "Arts. 21 to 27"),
+   ("inside information", "Regulation (EU) No 596/2014", "Art. 7(1) to (4)"),
+   ("emission allowance", "Directive 2014/65/EU", "Annex I, Section C, point (11)"),
+   ("benchmark", "Regulation (EU) No 596/2014", "Art. 3(1)(29)"),
+   ("accepted market practice", "Regulation (EU) No 596/2014", "Art. 13"),
+   ("stabilisation", "Regulation (EU) No 596/2014", "Art. 3(2)(d)"),
+   ("regulated market", "Directive 2014/65/EU", "Art. 4(1)(21)"),
+   ("multilateral trading facility", "Directive 2014/65/EU", "Art. 4(1)(22)"),
+   ("organised trading facility", "Directive 2014/65/EU", "Art. 4(1)(23)"),
+   ("trading venue", "Directive 2014/65/EU", "Art. 4(1)(24)"),
+   ("wholesale energy product", "Regulation (EU) No 1227/2011", "Art. 2(4)"),
+   ("issuer", "Regulation (EU) No 596/2014", "Art. 3(1)(21)")]
+
+/-- Art. 2: fourteen definitions. -/
+theorem fourteen_definitions : definitionSource.length = 14 := rfl
+
+/-- Art. 11: a request to trainers, not an obligation imposed on them. -/
+def trainingIsRequest : Bool := true
+
 end EuLaw.Finance.MarketAbuseSanctions
