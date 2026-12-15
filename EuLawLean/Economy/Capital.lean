@@ -298,6 +298,48 @@ theorem sanz_de_lera (r : Restriction) (h : r.priorAuthorisationInsteadOfDeclara
     r.compatible = false := by
   simp [Restriction.compatible, h]
 
+/-! ### Arts. 1, 2, 4, 5, 7 and 8 of the Directive (original text) -/
+
+/-- Art. 1(1): restrictions on capital movements between residents of Member States are
+    abolished, classified by the Nomenclature of Annex I; Art. 1(2): transfers are made on the
+    same exchange rate conditions as payments for current transactions. -/
+def art1Compliant (restrictionBetweenResidents sameExchangeRateAsCurrent : Bool) : Bool :=
+  !restrictionBetweenResidents && sameExchangeRateAsCurrent
+
+/-- Art. 2: bank liquidity measures with a specific impact on credit institutions' capital
+    transactions with non-residents are notified to the Committee of Governors, the Monetary
+    Committee and the Commission by their entry into force, and confined to what domestic
+    monetary regulation needs. -/
+def liquidityMeasureOk (notifiedByEntryIntoForce confinedToNecessary : Bool) : Bool :=
+  notifiedByEntryIntoForce && confinedToNecessary
+
+/-- Art. 2: the bodies notified. -/
+def liquidityNotified : List String :=
+  ["Committee of Governors of the Central Banks", "Monetary Committee", "Commission"]
+
+/-- Art. 4: measures against infringements (taxation, prudential supervision) and declaration
+    procedures for administrative or statistical purposes are allowed, provided they do not
+    impede capital movements made in accordance with Community law (now Art. 65(1)(b) TFEU). -/
+def art4MeasureOk (preventsInfringementOrDeclaration impedesLawfulMovement : Bool) : Bool :=
+  preventsInfringementOrDeclaration && !impedesLawfulMovement
+
+/-- Art. 5: for Spain and Portugal, the scope of the 1985 Act of Accession on capital movements
+    follows Annex III. -/
+def art5States : List String := ["Spain", "Portugal"]
+
+/-- Art. 7(1): towards third countries, Member States endeavour to reach the same degree of
+    liberalisation (best efforts, not an obligation of result); Art. 7(2): consultation in the
+    Committee of Governors and the Monetary Committee on large-scale short-term disturbing
+    movements, on the initiative of the Commission or any Member State. -/
+def thirdCountryLiberalisationMandatory : Bool := false
+
+def consultationTriggered (largeScaleShortTerm seriousDisturbance : Bool) : Bool :=
+  largeScaleShortTerm && seriousDisturbance
+
+/-- Art. 8: the Monetary Committee examines free movement of capital at least once a year and
+    reports to the Commission. -/
+def examinationsPerYearMin : Nat := 1
+
 end Dir88_361
 
 /-! ## Regulation (EC) No 2271/96: the blocking statute -/

@@ -76,16 +76,16 @@ the IFRS treatment applicable under this Regulation). Nothing is modelled from t
   governed by the law of a Member State is a public-interest entity within Art. 2(1)(a) of
   Directive 2013/34/EU; this is what links this Regulation to the consolidation exemptions of
   `Accounting`.
-* Art. 6: only the Art. 5a(3) path of the regulatory procedure with scrutiny is modelled
+* Art. 6: the Art. 5a(3) path of the regulatory procedure with scrutiny is `Scrutiny`
   (opinion in favour, no opposition by the European Parliament or the Council within three
   months from the date of referral, Art. 5a(3)(c) and (d) of Decision 1999/468/EC as amended
   by Decision 2006/512/EC, consolidated version 01999D0468-20060723 read on CELLAR on
   11 December 2026). The end of the period is computed with `Date.addMonths`, without the
   Reg 1182/71 roll-over to a working day; an opposition on that day counts as within the
-  period. The Art. 5a(4) path (no or a negative opinion, two and four months) is not modelled;
+  period. The Art. 5a(4) path (no or a negative opinion, two and four months) is `CouncilPath`;
   the Art. 5a(5) extension or curtailment and the Art. 5a(6) urgency procedure are not
   referred to by Art. 6(2), which applies only Art. 5a(1) to (4).
-  Committee rules, the Art. 7(1) liaison duty and the Art. 10 report content are not modelled.
+  Committee rules and the Art. 10 report content are not modelled.
 -/
 
 namespace EuLaw.Company.IASRegulation
@@ -191,6 +191,46 @@ def Scrutiny.cleared (r : Scrutiny) : Bool :=
     match r.opposition with
     | some d => decide (r.deadline < d)
     | none => true
+
+/-- Art. 6(2) with Art. 5a(4) of Decision 1999/468/EC (read on CELLAR, as amended by Decision
+2006/512/EC): where the committee is not in favour or gives no opinion, the proposal goes to the
+Council, which acts within two months of referral (5a(4)(b)); a Council opposition by qualified
+majority blocks it (5a(4)(c)); otherwise the European Parliament may oppose within four months
+of the forwarding of the proposal (5a(4)(e), (f)); if not, the measure is adopted (5a(4)(g)). -/
+structure CouncilPath where
+  /-- Art. 5a(4)(a): date of referral to the Council and forwarding to the Parliament. -/
+  referral : Date
+  /-- Art. 5a(4)(c): date of a Council opposition, if any. -/
+  councilOpposition : Option Date
+  /-- Art. 5a(4)(e): date of a Parliament opposition, if any. -/
+  parliamentOpposition : Option Date
+  deriving DecidableEq, Repr
+
+def CouncilPath.councilDeadline (r : CouncilPath) : Date := r.referral.addMonths 2
+def CouncilPath.parliamentDeadline (r : CouncilPath) : Date := r.referral.addMonths 4
+
+/-- Art. 5a(4)(c), (f), (g): adopted unless a timely Council or Parliament opposition. -/
+def CouncilPath.adopted (r : CouncilPath) : Bool :=
+  (match r.councilOpposition with
+    | some d => decide (r.councilDeadline < d)
+    | none => true) &&
+  (match r.parliamentOpposition with
+    | some d => decide (r.parliamentDeadline < d)
+    | none => true)
+
+/-- Art. 5a(4)(g): without any opposition the measure is adopted. -/
+theorem councilPath_unopposed (d : Date) : (CouncilPath.mk d none none).adopted = true := rfl
+
+/-- Art. 1: aim of the Regulation: adoption and use of international accounting standards to
+harmonise the financial information of the Art. 4 companies, for transparency, comparability
+and an efficient capital market and Internal Market. -/
+def aims : List String :=
+  ["transparency", "comparability of financial statements", "efficient capital market",
+   "functioning of the Internal Market"]
+
+/-- Art. 7(1): the Commission liaises regularly with the committee on active IASB projects and
+related documents, to coordinate positions on standards that might result. -/
+def liaisonRegular : Bool := true
 
 /-- Art. 3: the adoption of a standard by the Commission. -/
 structure Endorsement where
