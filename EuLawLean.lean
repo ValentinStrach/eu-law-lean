@@ -139,6 +139,8 @@ import EuLawLean.AIAct.Timeline
 import EuLawLean.Agriculture.AegeanIslands
 import EuLawLean.Agriculture.AidLoanCalculation
 import EuLawLean.Agriculture.AidLoanCalculationTests
+import EuLawLean.Agriculture.CommonMarketOrganisationDOM
+import EuLawLean.Agriculture.CommonMarketOrganisationDOMTests
 import EuLawLean.Agriculture.AccessionStocksAid
 import EuLawLean.Agriculture.AccessionStocksAidTests
 import EuLawLean.Agriculture.DroughtAidPortugal
