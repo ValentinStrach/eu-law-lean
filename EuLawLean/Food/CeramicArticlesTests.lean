@@ -25,7 +25,7 @@ private def standard : Conditions := ⟨22000, 1440, instrument, true⟩
 #guard category (.fillable 25001 3000001) .packagingOrStorage == some .cookingOrLargeStorage
 #guard category (.fillable 25001 3500000) .tableware == some .otherFillable
 #guard category (.fillable 25001 100000) .cookware == some .cookingOrLargeStorage
-#guard category .nonfillable .cookware == none
+#guard category .nonfillable .cookware == some .flat
 #guard category (.fillable 30000 0) .tableware == none
 
 private def design : Design := ⟨"round", "B-250", "blue", "glaze 6"⟩
