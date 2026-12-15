@@ -273,6 +273,8 @@ import EuLawLean.Fisheries.PreservedTunaStandards
 import EuLawLean.Fisheries.PreservedTunaStandardsTests
 import EuLawLean.Fisheries.ExportRefunds
 import EuLawLean.Fisheries.ExportRefundsTests
+import EuLawLean.Fisheries.LandingsStatistics
+import EuLawLean.Fisheries.LandingsStatisticsTests
 import EuLawLean.Fisheries.MarketOrganisation
 import EuLawLean.Fisheries.MarketOrganisationTests
 import EuLawLean.Trade.IcelandFisheries
