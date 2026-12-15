@@ -1,0 +1,25 @@
+{
+  "32018R0344": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "note": "The valuations are modelled by their arithmetic, not by the market data",
+    "partly": [],
+    "version": "32018R0344"
+  }
+}
