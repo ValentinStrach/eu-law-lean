@@ -804,6 +804,8 @@ import EuLawLean.Digital.BERECTests
 import EuLawLean.Customs.LowValue
 import EuLawLean.Customs.MutualAssistance
 import EuLawLean.Customs.MutualAssistanceTests
+import EuLawLean.Customs.CdsoaDuties
+import EuLawLean.Customs.CdsoaDutiesTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
