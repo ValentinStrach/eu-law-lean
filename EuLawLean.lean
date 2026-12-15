@@ -598,6 +598,8 @@ import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Theorems
 import EuLawLean.Institutions.TranslationCentre
 import EuLawLean.Institutions.TranslationCentreTests
+import EuLawLean.Institutions.IrishDerogation
+import EuLawLean.Institutions.IrishDerogationTests
 import EuLawLean.Institutions.PowerIndices
 import EuLawLean.Institutions.StaffSocialSecurity
 import EuLawLean.Institutions.StaffSocialSecurityTests
@@ -863,6 +865,8 @@ import EuLawLean.Customs.GreenLineGoods
 import EuLawLean.Customs.GreenLineGoodsTests
 import EuLawLean.Customs.NeumCorridorWaiver
 import EuLawLean.Customs.NeumCorridorWaiverTests
+import EuLawLean.Customs.TrqApportionment
+import EuLawLean.Customs.TrqApportionmentTests
 import EuLawLean.Customs.ClassificationVehicles
 import EuLawLean.Customs.ClassificationVehiclesTests
 import EuLawLean.Customs.SingleWindow
@@ -879,6 +883,8 @@ import EuLawLean.Customs.CN2027
 import EuLawLean.Customs.UCC
 import EuLawLean.Customs.WeaponsDutySuspension
 import EuLawLean.Customs.WeaponsDutySuspensionTests
+import EuLawLean.Customs.AircraftDutySuspension
+import EuLawLean.Customs.AircraftDutySuspensionTests
 import EuLawLean.Digital.AudiovisualMedia
 import EuLawLean.Digital.AudiovisualMediaTests
 import EuLawLean.Digital.BEREC
@@ -886,6 +892,8 @@ import EuLawLean.Digital.BERECTests
 import EuLawLean.Customs.LowValue
 import EuLawLean.Customs.MutualAssistance
 import EuLawLean.Customs.MutualAssistanceTests
+import EuLawLean.Customs.CdsoaDuties
+import EuLawLean.Customs.CdsoaDutiesTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
@@ -2227,6 +2235,8 @@ import EuLawLean.CivilJustice.AccountPreservationForms
 import EuLawLean.CivilJustice.AccountPreservationFormsTests
 import EuLawLean.Programmes.Justice
 import EuLawLean.Programmes.JusticeTests
+import EuLawLean.Programmes.BrexitAdjustmentReserve
+import EuLawLean.Programmes.BrexitAdjustmentReserveTests
 import EuLawLean.Programmes.SolidarityCorps
 import EuLawLean.Programmes.SolidarityCorpsTests
 import EuLawLean.Finance.StatementOfFees
