@@ -25,8 +25,17 @@ open EuLaw.Time
 #guard smallInstitution 1000000000 == false
 #guard lumpSum 500000000 10000000 == 1000
 #guard lumpSum 500000000 80000000 == 2000
+#guard lumpSum 500000000 100000000 == 2000
+#guard lumpSum 500000000 100000001 == 7000
+#guard lumpSum 500000000 120000000 == 7000
+#guard lumpSum 500000000 170000000 == 15000
+#guard lumpSum 500000000 220000000 == 26000
+#guard lumpSum 500000000 300000000 == 50000
+#guard lumpSum 500000000 300000001 == 0
 #guard lumpSum 2000000000 10000000 == 0
 #guard secondBandLumpSum == 2 * firstBandLumpSum
+#guard contributionWithEvidence 50000 30000 == 30000
+#guard contributionWithEvidence 1000 2000 == 1000
 
 -- Arts. 16 and 21.
 #guard reportLimit 2026 == ⟨2026, 1, 31⟩

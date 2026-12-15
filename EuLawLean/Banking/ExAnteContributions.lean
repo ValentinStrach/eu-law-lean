@@ -25,14 +25,16 @@ Checked figures and rules:
 * Art. 7(1): weights of 50 %, 20 %, 10 % and 20 %.
 * Art. 7(4): weights of 45 %, 45 % and 10 % for the additional risk indicators.
 * Art. 9(3): the risk multiplier ranges between 0,8 and 1,5.
-* Art. 10: lump sums of EUR 1 000 and EUR 2 000 for the smallest institutions, with total assets
-  below EUR 1 000 000 000.
+* Art. 10(1) to (6): six lump-sum bands of EUR 1 000, 2 000, 7 000, 15 000, 26 000 and
+  50 000 for institutions with total assets below EUR 1 000 000 000 and net liabilities up to
+  EUR 300 000 000. Art. 10(7): on sufficient evidence, the resolution authority applies the
+  lower of the lump sum and the contribution calculated in accordance with Art. 5.
 * Art. 16: the deposit guarantee schemes report by 31 January each year.
 * Art. 21: entry into force on the twentieth day following publication.
 
 Assumed figures: the weights and percentages are in basis points, the multiplier in tenths.
 
-Not covered: Arts. 5 to 5e, 8, 11 to 20.
+Not covered: Arts. 5 to 5e, 8, 10(8) to (10), 11 to 20.
 -/
 
 namespace EuLaw.Banking.ExAnteContributions
@@ -169,23 +171,100 @@ def firstBandLumpSum : Nat := 1000
 /-- Art. 10(2): the lump sum of the second band, EUR 2 000. -/
 def secondBandLumpSum : Nat := 2000
 
+/-- Art. 10(3): the lump sum of the third band, EUR 7 000. -/
+def thirdBandLumpSum : Nat := 7000
+
+/-- Art. 10(4): the lump sum of the fourth band, EUR 15 000. -/
+def fourthBandLumpSum : Nat := 15000
+
+/-- Art. 10(5): the lump sum of the fifth band, EUR 26 000. -/
+def fifthBandLumpSum : Nat := 26000
+
+/-- Art. 10(6): the lump sum of the sixth and last band, EUR 50 000. -/
+def sixthBandLumpSum : Nat := 50000
+
 /-- Art. 10: the second lump sum is twice the first. -/
 theorem second_double : secondBandLumpSum = 2 * firstBandLumpSum := rfl
 
-/-- Art. 10: the lump sum of an institution, by band and small size, 0 where none applies. -/
-def lumpSum (assets net : Nat) : Nat :=
-  if smallInstitution assets then
-    (if firstBand net then 1000 else (if net ≤ 100000000 then 2000 else 0))
+/-- Art. 10(1) to (6): the lump sums strictly increase with the band. -/
+theorem lump_sums_increase :
+    firstBandLumpSum < secondBandLumpSum ∧ secondBandLumpSum < thirdBandLumpSum ∧
+      thirdBandLumpSum < fourthBandLumpSum ∧ fourthBandLumpSum < fifthBandLumpSum ∧
+        fifthBandLumpSum < sixthBandLumpSum := by
+  decide
+
+/-- Art. 10(1) to (6): the band of an institution by its net liabilities, six bands up to
+    EUR 300 000 000, and 0 above. Each band starts just above the upper limit of the
+    previous one, as the text reads "above EUR ... but equal to or less than EUR ...". -/
+def band (net : Nat) : Nat :=
+  if net ≤ 50000000 then 1
+  else if net ≤ 100000000 then 2
+  else if net ≤ 150000000 then 3
+  else if net ≤ 200000000 then 4
+  else if net ≤ 250000000 then 5
+  else if net ≤ 300000000 then 6
   else 0
 
-/-- Art. 10: a tiny institution pays EUR 1 000. -/
+/-- Art. 10(1) to (6): the lump sum of an institution, by band and small size, 0 where none
+    applies: above the sixth band, or with total assets of EUR 1 000 000 000 or more. -/
+def lumpSum (assets net : Nat) : Nat :=
+  if smallInstitution assets then
+    match band net with
+    | 1 => firstBandLumpSum
+    | 2 => secondBandLumpSum
+    | 3 => thirdBandLumpSum
+    | 4 => fourthBandLumpSum
+    | 5 => fifthBandLumpSum
+    | 6 => sixthBandLumpSum
+    | _ => 0
+  else 0
+
+/-- Art. 10(1): a tiny institution pays EUR 1 000. -/
 theorem tiny_pays_1000 : lumpSum 500000000 10000000 = 1000 := by decide
 
-/-- Art. 10: a small institution of the second band pays EUR 2 000. -/
+/-- Art. 10(2): a small institution of the second band pays EUR 2 000. -/
 theorem second_pays_2000 : lumpSum 500000000 80000000 = 2000 := by decide
+
+/-- Art. 10(3): above EUR 100 000 000 up to EUR 150 000 000 the lump sum is EUR 7 000. -/
+theorem third_pays_7000 : lumpSum 500000000 120000000 = 7000 := by decide
+
+/-- Art. 10(3): just above EUR 100 000 000 the third band already applies. -/
+theorem just_above_100m : lumpSum 500000000 100000001 = 7000 := by decide
+
+/-- Art. 10(2): exactly EUR 100 000 000 still pays EUR 2 000, the text saying "equal to or less
+    than". -/
+theorem at_100m_second : lumpSum 500000000 100000000 = 2000 := by decide
+
+/-- Art. 10(4): above EUR 150 000 000 up to EUR 200 000 000 the lump sum is EUR 15 000. -/
+theorem fourth_pays_15000 : lumpSum 500000000 170000000 = 15000 := by decide
+
+/-- Art. 10(5): above EUR 200 000 000 up to EUR 250 000 000 the lump sum is EUR 26 000. -/
+theorem fifth_pays_26000 : lumpSum 500000000 220000000 = 26000 := by decide
+
+/-- Art. 10(6): above EUR 250 000 000 up to EUR 300 000 000 the lump sum is EUR 50 000. -/
+theorem sixth_pays_50000 : lumpSum 500000000 300000000 = 50000 := by decide
+
+/-- Art. 10(6): above EUR 300 000 000 no lump sum applies, the institution pays a risk-adjusted
+    contribution under Arts. 5 to 9. -/
+theorem above_sixth_no_lump : lumpSum 500000000 300000001 = 0 := by decide
 
 /-- Art. 10: a large institution pays no lump sum. -/
 theorem large_no_lump : lumpSum 2000000000 10000000 = 0 := by decide
+
+/-- Art. 10(7): with sufficient evidence that the lump sum is higher than the contribution
+    calculated in accordance with Art. 5, the resolution authority applies the lower. The Art. 5
+    contribution is an input, as Art. 5 is not modelled in this module. -/
+def contributionWithEvidence (lump art5 : Nat) : Nat := min lump art5
+
+/-- Art. 10(7): the applied contribution never exceeds the lump sum. -/
+theorem evidence_le_lump (lump art5 : Nat) :
+    contributionWithEvidence lump art5 ≤ lump :=
+  Nat.min_le_left lump art5
+
+/-- Art. 10(7): the applied contribution never exceeds the Art. 5 contribution. -/
+theorem evidence_le_art5 (lump art5 : Nat) :
+    contributionWithEvidence lump art5 ≤ art5 :=
+  Nat.min_le_right lump art5
 
 /-! ## Reporting and entry into force (Arts. 16 and 21) -/
 
