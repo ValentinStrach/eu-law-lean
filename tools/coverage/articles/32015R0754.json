@@ -1,0 +1,35 @@
+{
+  "32015R0754": {
+    "version": "32015R0754",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [],
+    "note": "All 12 articles (never consolidated, plain CELEX version). Annexes I and II (repeal list and correlation table of the codification) are not modelled."
+  }
+}
