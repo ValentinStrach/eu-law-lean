@@ -124,6 +124,8 @@ import EuLawLean.Transport.AviationSafetyContinuation
 import EuLawLean.Transport.AviationSafetyContinuationTests
 import EuLawLean.Transport.VehicleTypeApprovalBrexit
 import EuLawLean.Transport.VehicleTypeApprovalBrexitTests
+import EuLawLean.Transport.TransportDiscrimination1960
+import EuLawLean.Transport.TransportDiscrimination1960Tests
 import EuLawLean.Transport.TransportEmissionsAccounting
 import EuLawLean.Transport.TransportEmissionsAccountingTests
 import EuLawLean.Transport.RailMarketCOVID
