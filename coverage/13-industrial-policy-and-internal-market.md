@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-184 basic acts of the Parliament and Council or of the Council: 33 formalised, 92 partial (a few articles), 59 to do (formalised in Lean: 67.9 %). Articles: 1,131 of 4,625 covered (24.5 %), 1,214 partly, in the 125 of 125 modelled acts that have an article list; 14 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
+184 basic acts of the Parliament and Council or of the Council: 34 formalised, 92 partial (a few articles), 58 to do (formalised in Lean: 68.5 %). Articles: 1,142 of 4,636 covered (24.6 %), 1,214 partly, in the 126 of 126 modelled acts that have an article list; 15 complete. Cross-references checked, not counted as coverage: 12. Commission acts in this chapter: 722.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -37,7 +37,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 13.20 Industrial policy: sectoral operations
 
-37 acts, 9 to do.
+37 acts, 8 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -76,7 +76,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32025R0038](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0038) | Reg 2025/38 | EP+C | Cyber Solidarity Act | 13 | 3/0 |  | to do |
 | [32025R0327](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0327) | Reg 2025/327 | EP+C | on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847 | 13, 15 | 3/0 |  | to do |
 | [32025R2643](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2643) | Reg 2025/2643 | EP+C | ‘EDIP Regulation’ | 13, 18, 19 | 7/0 |  | to do |
-| [32026R1881](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1881) | Reg 2026/1881 | EP+C | on a temporary derogation from certain provisions of Directive 2002/58/EC as regards the use of... | 13, 19 | 0/0 |  | to do |
+| [32026R1881](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1881) | Reg 2026/1881 | EP+C | on a temporary derogation from certain provisions of Directive 2002/58/EC as regards the use of... | 13, 19 | 0/0 | 11/11 | complete: Regulation (EU) 2026/1881, the temporary CSA derogation from Directive 2002/58 for NICS providers: the three sole purposes and the scope of online child sexual abuse (Arts. 1, 2); the seven conditions of Art. 3(1) with the pattern-only scanner bar, the human-confirmation gate for unreported material, and the new-technology cutoff of 31 July 2026 proved equal to the entry into force day, at the boundary; the seven provider duties and seven conditions as data (Arts. 3, 3(1)(g)); EDPB guidelines and the providers' list sharing 1 September 2026, the public list by 1 October (Arts. 4, 7); judicial remedy and supervision (Arts. 5, 6); statistics by 1 August 2027, provider reports from 1 February 2027 recurring at 31 January, the Commission report by 1 February 2028, ordered (Arts. 3(1)(g)(vii), 8, 9); entry into force on 31 July 2026 and application until 3 April 2028 with both boundary sides (Art. 11). |
 | [32026R2387](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2387) | Reg 2026/2387 | EP+C | on establishing the Programme for agile and rapid defence innovation (AGILE) and amending Regulations (EU)... | 13, 18 | 0/0 |  | to do |
 
 ## 13.30 Internal market: approximation of laws
