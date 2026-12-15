@@ -721,6 +721,8 @@ import EuLawLean.Environment.WaterQualityStandardsTests
 import EuLawLean.Environment.WildlifeTrade
 import EuLawLean.Environment.WildlifeTradeTests
 import EuLawLean.Finance.AIFMD
+import EuLawLean.Finance.ShortSellingRules
+import EuLawLean.Finance.ShortSellingRulesTests
 import EuLawLean.Finance.AIFMDTests
 import EuLawLean.Finance.FundMarketing
 import EuLawLean.Finance.FundMarketingTests
