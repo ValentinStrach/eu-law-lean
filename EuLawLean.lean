@@ -603,6 +603,8 @@ import EuLawLean.Institutions.IrishDerogationTests
 import EuLawLean.Institutions.PowerIndices
 import EuLawLean.Institutions.Remuneration2009
 import EuLawLean.Institutions.Remuneration2009Tests
+import EuLawLean.Institutions.PensionRate2009
+import EuLawLean.Institutions.PensionRate2009Tests
 import EuLawLean.Institutions.StaffSocialSecurity
 import EuLawLean.Institutions.StaffSocialSecurityTests
 import EuLawLean.Institutions.StaffRegulations
@@ -1753,6 +1755,8 @@ import EuLawLean.Statistics.WasteStatistics
 import EuLawLean.Statistics.WasteStatisticsTests
 import EuLawLean.Finance.Markets
 import EuLawLean.Finance.MarketsTests
+import EuLawLean.Finance.EcbEsrbTasks
+import EuLawLean.Finance.EcbEsrbTasksTests
 import EuLawLean.Economy.Euro
 import EuLawLean.Economy.EuroTests
 import EuLawLean.Economy.EuroCoinAuthentication
