@@ -480,6 +480,8 @@ import EuLawLean.Institutions.EuropeanAgencyForCooperation
 import EuLawLean.Institutions.EuropeanAgencyForCooperationTests
 import EuLawLean.Institutions.MalteseLanguageDerogation
 import EuLawLean.Institutions.MalteseLanguageDerogationTests
+import EuLawLean.Institutions.ComitologyAlignment2003
+import EuLawLean.Institutions.ComitologyAlignment2003Tests
 import EuLawLean.Institutions.GenderEqualityInstitute
 import EuLawLean.Institutions.GenderEqualityInstituteTests
 import EuLawLean.InternalMarket.ATEX
