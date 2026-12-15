@@ -1819,8 +1819,8 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 129,
-   "share": "36.0 %",
+   "cited": 130,
+   "share": "36.3 %",
    "modelled": 106,
    "modelled_share": "29.6 %",
    "out_of_range": [],
@@ -2286,6 +2286,9 @@
     "230": [
      "EuLawLean/Health/ECDC.lean"
     ],
+    "232": [
+     "EuLawLean/Institutions/OmbudsmanReg.lean"
+    ],
     "238": [
      "EuLawLean/Digital/BEREC.lean",
      "EuLawLean/Economy/Enforcement.lean",
@@ -2528,6 +2531,7 @@
     "EuLawLean/Institutions/ComitologyTests.lean",
     "EuLawLean/Institutions/FundamentalRightsAgency.lean",
     "EuLawLean/Institutions/OfficialJournal.lean",
+    "EuLawLean/Institutions/OmbudsmanReg.lean",
     "EuLawLean/Institutions/Tests.lean",
     "EuLawLean/Institutions/Theorems.lean",
     "EuLawLean/Institutions/TranslationCentre.lean",
@@ -2807,10 +2811,10 @@
   "Protocols": {
    "total": 37,
    "source": "Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol",
-   "cited": 7,
-   "share": "18.9 %",
-   "modelled": 4,
-   "modelled_share": "10.8 %",
+   "cited": 8,
+   "share": "21.6 %",
+   "modelled": 5,
+   "modelled_share": "13.5 %",
    "out_of_range": [],
    "articles": {
     "No 3": [
@@ -2818,6 +2822,9 @@
     ],
     "No 4": [
      "EuLawLean/Economy/MinimumReserves.lean"
+    ],
+    "No 7": [
+     "EuLawLean/Institutions/OmbudsmanReg.lean"
     ],
     "No 9": [
      "EuLawLean/Institutions/Voting.lean"
@@ -2946,6 +2953,7 @@
     "EuLawLean/Finance/MarketAbuseSanctions.lean",
     "EuLawLean/Institutions/CivilServiceTribunal.lean",
     "EuLawLean/Institutions/Comitology.lean",
+    "EuLawLean/Institutions/OmbudsmanReg.lean",
     "EuLawLean/Institutions/Voting.lean",
     "EuLawLean/Migration/AsylumProcedureDirective2005.lean",
     "EuLawLean/Migration/EuLISA.lean",
