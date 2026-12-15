@@ -492,6 +492,8 @@ import EuLawLean.Institutions.ComitologyAlignment2003
 import EuLawLean.Institutions.ComitologyAlignment2003Tests
 import EuLawLean.Institutions.ComitologyAlignmentCouncil2003
 import EuLawLean.Institutions.ComitologyAlignmentCouncil2003Tests
+import EuLawLean.Institutions.ComitologyAlignment2008
+import EuLawLean.Institutions.ComitologyAlignment2008Tests
 import EuLawLean.Institutions.GenderEqualityInstitute
 import EuLawLean.Institutions.GenderEqualityInstituteTests
 import EuLawLean.InternalMarket.ATEX
