@@ -307,6 +307,8 @@ import EuLawLean.Fisheries.Mediterranean
 import EuLawLean.Fisheries.MediterraneanTests
 import EuLawLean.Fisheries.NorthSea
 import EuLawLean.Fisheries.NorthSeaTests
+import EuLawLean.Fisheries.PreservedSardines
+import EuLawLean.Fisheries.PreservedSardinesTests
 import EuLawLean.Trade.NorwayFisheries
 import EuLawLean.Trade.NorwayFisheriesTests
 import EuLawLean.Fisheries.Quotas
