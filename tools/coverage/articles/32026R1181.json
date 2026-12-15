@@ -1,0 +1,19 @@
+{
+  "32026R1181": {
+    "version": "32026R1181",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "All 4 articles (no consolidation yet, plain CELEX version); the Annex quotas (8 Order numbers, 2 743 000 tonnes in total) are modelled as data."
+  }
+}
