@@ -1,0 +1,15 @@
+{
+  "32014R0288": {
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "note": "The hundreds of fields of the models are XML template data, not modelled; only field characteristics are",
+    "partly": [],
+    "version": "02014R0288-20240425"
+  }
+}
