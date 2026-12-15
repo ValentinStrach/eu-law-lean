@@ -547,6 +547,8 @@ import EuLawLean.Institutions.StaffInvaliditySurvivors
 import EuLawLean.Institutions.StaffInvaliditySurvivorsTests
 import EuLawLean.Institutions.Tests
 import EuLawLean.Digital.NIS2
+import EuLawLean.Digital.EuropeanRepositoryAdvertisements
+import EuLawLean.Digital.EuropeanRepositoryAdvertisementsTests
 import EuLawLean.Digital.DORA
 import EuLawLean.Digital.NIS2DORATests
 import EuLawLean.Digital.NonPersonalData
