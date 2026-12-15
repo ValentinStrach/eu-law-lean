@@ -1,0 +1,25 @@
+{
+  "31968L0297": {
+    "articles": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "note": "The fuel quantities are modelled in litres",
+    "partly": [],
+    "version": "01968L0297-19850712"
+  }
+}
