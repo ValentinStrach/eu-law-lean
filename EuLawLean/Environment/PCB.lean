@@ -668,4 +668,33 @@ def OldReference.construedAs : OldReference → String
     individuals are reached through the national measures. -/
 def art14Addressees : List String := ["Member States"]
 
+/-! ## Purpose, Commission measures and committee (Arts. 1, 10, 10a) -/
+
+/-- Art. 1: the purpose is the approximation of laws on the controlled disposal of PCBs, the
+    decontamination or disposal of PCB equipment and the disposal of used PCBs, to eliminate them
+    completely. -/
+def purposes : List String :=
+  ["controlled disposal of PCBs", "decontamination or disposal of equipment",
+    "disposal of used PCBs", "complete elimination"]
+
+/-- Art. 10(1) and (2): the Commission measures and their procedure: the list of production
+    names (regulatory procedure, Art. 10a(2)), reference methods of measurement and less
+    hazardous substitutes, and technical standards (regulatory procedure with scrutiny, Art.
+    10a(3)). -/
+inductive CommissionMeasure where
+  | productionNames | referenceMethods | substitutes | technicalStandards
+  deriving DecidableEq, Repr
+
+/-- Arts. 10 and 10a: the comitology procedure of each measure. -/
+def CommissionMeasure.procedure : CommissionMeasure → String
+  | .productionNames => "regulatory procedure, Art. 10a(2)"
+  | _ => "regulatory procedure with scrutiny, Art. 10a(3)"
+
+/-- Art. 10(2)(a): measurements made before the reference methods are fixed remain valid. -/
+def earlierMeasurementValid : Bool := true
+
+/-- Art. 10a(1): the committee of Art. 18 of Directive 2006/12/EC (waste) assists the
+    Commission. -/
+def committee : String := "Committee of Article 18 of Directive 2006/12/EC"
+
 end EuLaw.Environment.PCB

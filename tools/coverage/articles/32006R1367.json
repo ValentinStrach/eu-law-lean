@@ -18,22 +18,24 @@
       "14"
     ],
     "covered": [
+      "1",
       "2",
       "3",
+      "4",
+      "5",
       "6",
       "7",
       "8",
+      "9",
       "10",
       "11",
+      "11a",
       "12",
       "13",
       "14"
     ],
-    "note": "Art. 4 only para. 4; Art. 9 only the time limits of para. 4. Arts. 7 and 8 include referral or transfer with notice, and cooperation with a requesting public authority to enable immediate warnings; separate sector-specific duties under Art. 8 remain intact.",
-    "partly": [
-      "4",
-      "9"
-    ],
+    "note": "Arts. 7 and 8 include referral or transfer with notice, and cooperation with a requesting public authority to enable immediate warnings. Art. 4 dissemination categories and state of environment reports; Art. 5 quality; Art. 9 participation notice, time limits and decision; Art. 11a publication and online requests.",
+    "partly": [],
     "version": "02006R1367-20230429"
   }
 }
