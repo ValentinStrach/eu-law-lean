@@ -153,6 +153,8 @@ import EuLawLean.CrossRef.Report.Digital
 import EuLawLean.CrossRef.Report.Consumer
 import EuLawLean.CrossRef.Report.Transport
 import EuLawLean.Culture.CulturalGoodsImport
+import EuLawLean.Culture.CreativeEuropeIndicators
+import EuLawLean.Culture.CreativeEuropeIndicatorsTests
 import EuLawLean.Culture.CulturalGoodsImportTests
 import EuLawLean.MDR.Classification
 import EuLawLean.MDR.Conformity

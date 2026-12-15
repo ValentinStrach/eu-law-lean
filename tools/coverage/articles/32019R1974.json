@@ -1,0 +1,15 @@
+{
+  "32019R1974": {
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "note": "The indicator definitions are data; the ones read from the text are represented without asserting the lists to be complete",
+    "partly": [],
+    "version": "32019R1974"
+  }
+}
