@@ -58,6 +58,8 @@ import EuLawLean.Trade.SwitzerlandOriginDecision
 import EuLawLean.Trade.SwitzerlandOriginDecisionTests
 import EuLawLean.Trade.IsraelOriginDecision
 import EuLawLean.Trade.IsraelOriginDecisionTests
+import EuLawLean.Trade.NorwaySecondOriginDecision
+import EuLawLean.Trade.NorwaySecondOriginDecisionTests
 import EuLawLean.Trade.TunisiaOriginDecision
 import EuLawLean.Trade.TunisiaOriginDecisionTests
 import EuLawLean.Trade.AntiCoercionTests
