@@ -869,6 +869,8 @@ import EuLawLean.Customs.TrqApportionment
 import EuLawLean.Customs.TrqApportionmentTests
 import EuLawLean.Customs.ImportQuotas
 import EuLawLean.Customs.ImportQuotasTests
+import EuLawLean.Customs.FisheryTrq
+import EuLawLean.Customs.FisheryTrqTests
 import EuLawLean.Customs.ClassificationVehicles
 import EuLawLean.Customs.ClassificationVehiclesTests
 import EuLawLean.Customs.SingleWindow
