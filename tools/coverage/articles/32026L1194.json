@@ -1,0 +1,43 @@
+{
+  "32026L1194": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "13",
+      "14",
+      "15",
+      "18",
+      "19"
+    ],
+    "note": "Partial: the procedural articles are modelled at their structural level only; the local government units of Annex I are data",
+    "partly": [],
+    "version": "32026L1194"
+  }
+}

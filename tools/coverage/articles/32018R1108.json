@@ -1,0 +1,9 @@
+{
+  "32018R1108": {
+    "version": "32018R1108",
+    "articles": ["1", "2", "3", "4", "5", "6", "7"],
+    "covered": ["1", "2", "3", "4", "5", "6", "7"],
+    "partly": [],
+    "note": "No consolidated version (unamended); the plain CELEX is the version field. Art. 1 and Art. 2 (scope and definitions) are cited in the module docstring and modelled by inScope; Art. 3(3) bullet criteria are modelled as a list of risk factors."
+  }
+}
