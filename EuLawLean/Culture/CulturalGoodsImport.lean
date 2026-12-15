@@ -79,10 +79,8 @@ headings of the Annex are read with `Customs/Nomenclature.lean`.
 
 Art. 1(1) (purpose), Art. 2(4) and (5) (holder of the goods, competent authorities), Art. 3(3)
 (presentation under Art. 163 UCC and in free zones), Art. 3(7) (without prejudice to Art. 215
-TFEU measures), Art. 8(1) second subparagraph (fallback means), Art. 11 first paragraph (content
-of penalties), Arts. 3(6), 4(11), 4(12), 5(3), 8(2)(a) and (b) (implementing acts and publication
-of authorities), Art. 7 (administrative cooperation), Art. 10(1) to (3) (controllers, purpose limitation, access),
-Art. 12 (training for third countries), Art. 13 (committee procedure). The content of the
+TFEU measures), Arts. 3(6), 4(11), 4(12), 5(3) (implementing acts and publication of authorities), Art. 13
+(committee procedure). Arts. 6 to 8, 10, 11 and 12 are data and Boolean inputs (end of file). The content of the
 implementing acts (Implementing Regulation adopted under Art. 8(2)) was not read; the date on
 which the system became operational, published in the C series under Art. 16(2)(b), was not read
 either and is a parameter.
@@ -851,5 +849,41 @@ def art13ExaminationProcedure : Bool := true
 
 /-- Art. 13(2) of 32019R0880: no provision that a missing opinion bars adoption. -/
 def art13NoOpinionBars : Bool := false
+
+/-! ## Cooperation, electronic system, data protection, penalties, third countries -/
+
+/-- Art. 6, second paragraph: the Commission publishes the competent customs offices in the
+    C series of the Official Journal. -/
+def officesPublishedIn : String := "Official Journal, C series"
+
+/-- Art. 7: cooperation between customs authorities, and with the Art. 4 competent
+    authorities. -/
+def cooperationOk (betweenCustoms withCompetentAuthorities : Bool) : Bool :=
+  betweenCustoms && withCompetentAuthorities
+
+/-- Art. 8(1): storage and exchange through the centralised electronic system; other means only
+    temporarily, on a temporary failure of the system. -/
+def otherMeansAllowed (temporaryFailure : Bool) : Bool := temporaryFailure
+
+/-- Art. 8(2)(a), (b): the implementing acts cover deployment, operation and maintenance, and the
+    rules for submission, processing, storage and exchange of information. -/
+inductive ImplementingTopic where
+  | deploymentOperationMaintenance | informationRules
+  deriving DecidableEq, Repr
+
+/-- Art. 10(1): customs and competent authorities are controllers; Art. 10(2): processing only for
+    the Art. 1(1) purpose; Art. 10(3): access by authorised staff, disclosure only with the
+    originating authority's express written authorisation unless national law requires it. -/
+def disclosureAllowed (writtenAuthorisation requiredByLaw : Bool) : Bool :=
+  writtenAuthorisation || requiredByLaw
+
+/-- Art. 11, first paragraph: effective, proportionate and dissuasive penalties; fourth
+    paragraph: amendments notified without delay. -/
+def penaltiesOk (effective proportionate dissuasive : Bool) : Bool :=
+  effective && proportionate && dissuasive
+
+/-- Art. 12: the Commission may organise training and capacity building for third countries, in
+    cooperation with Member States. -/
+def thirdCountryTrainingOptional : Bool := true
 
 end EuLaw.Culture.CulturalGoodsImport

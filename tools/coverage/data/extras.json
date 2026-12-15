@@ -14,8 +14,8 @@
   },
   "modelled": 150,
   "modelled_by_status": {
-   "formalised": 99,
-   "partial": 51
+   "formalised": 100,
+   "partial": 50
   },
   "chapters": [
    {
@@ -727,7 +727,7 @@
     "by": "COM del",
     "kind": "delegated",
     "chapter": "14",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Regional/CPRDelegatedRules",
     "title": "Commission Delegated Regulation (EU) No 480/2014 of 3 March 2014 supplementing Regulation (EU) No 1303/2013 of the European Parliament and of the Council laying down common provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund, the European Agricultural Fund for Rural Development and the European Maritime and Fisheries Fund and laying down general provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund and the European Maritime and Fisheries Fund"
    },
@@ -1819,10 +1819,10 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 127,
-   "share": "35.5 %",
-   "modelled": 104,
-   "modelled_share": "29.1 %",
+   "cited": 129,
+   "share": "36.0 %",
+   "modelled": 106,
+   "modelled_share": "29.6 %",
    "out_of_range": [],
    "articles": {
     "1": [
@@ -2131,7 +2131,8 @@
      "EuLawLean/GDPR/Fines.lean"
     ],
     "106": [
-     "EuLawLean/Competition/TransparencyDirective.lean"
+     "EuLawLean/Competition/TransparencyDirective.lean",
+     "EuLawLean/Transport/PublicServiceContracts.lean"
     ],
     "107": [
      "EuLawLean/Agriculture/AegeanIslands.lean",
@@ -2144,7 +2145,8 @@
      "EuLawLean/Competition/TransparencyDirective.lean",
      "EuLawLean/Fisheries/EMFAF.lean",
      "EuLawLean/InternalMarket/MEQR.lean",
-     "EuLawLean/Procurement/Award.lean"
+     "EuLawLean/Procurement/Award.lean",
+     "EuLawLean/Transport/PublicServiceContracts.lean"
     ],
     "108": [
      "EuLawLean/Agriculture/AegeanIslands.lean",
@@ -2218,6 +2220,9 @@
     ],
     "143": [
      "EuLawLean/Agriculture/Promotion.lean"
+    ],
+    "144": [
+     "EuLawLean/Economy/Assistance.lean"
     ],
     "157": [
      "EuLawLean/Social/EqualTreatment.lean",
@@ -2304,11 +2309,15 @@
      "EuLawLean/Institutions/CivilServiceTribunal.lean"
     ],
     "258": [
+     "EuLawLean/Institutions/Aarhus.lean",
      "EuLawLean/Institutions/FundamentalRightsAgency.lean",
      "EuLawLean/Migration/AMIF.lean",
      "EuLawLean/Procurement/Concessions.lean",
      "EuLawLean/Programmes/BMVI.lean",
      "EuLawLean/Programmes/ISF.lean"
+    ],
+    "261": [
+     "EuLawLean/Economy/ECBSanctions.lean"
     ],
     "263": [
      "EuLawLean/Banking/EBA.lean",
@@ -2479,6 +2488,7 @@
     "EuLawLean/Economy/Assistance.lean",
     "EuLawLean/Economy/Capital.lean",
     "EuLawLean/Economy/CapitalTests.lean",
+    "EuLawLean/Economy/ECBSanctions.lean",
     "EuLawLean/Economy/ECBStatistics.lean",
     "EuLawLean/Economy/EURI.lean",
     "EuLawLean/Economy/Enforcement.lean",
@@ -2754,10 +2764,10 @@
   "Euratom": {
    "total": 136,
    "source": "Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136",
-   "cited": 7,
-   "share": "5.1 %",
-   "modelled": 4,
-   "modelled_share": "2.9 %",
+   "cited": 8,
+   "share": "5.9 %",
+   "modelled": 5,
+   "modelled_share": "3.7 %",
    "out_of_range": [],
    "articles": {
     "7": [
@@ -2765,6 +2775,9 @@
     ],
     "18": [
      "EuLawLean/Energy/OldRegs.lean"
+    ],
+    "30": [
+     "EuLawLean/Nuclear/Waste.lean"
     ],
     "41": [
      "EuLawLean/Energy/OldRegs.lean"
@@ -2787,7 +2800,8 @@
     "EuLawLean/Energy/Nuclear.lean",
     "EuLawLean/Energy/OldRegs.lean",
     "EuLawLean/Energy/OldRegsTests.lean",
-    "EuLawLean/Nuclear/Safety.lean"
+    "EuLawLean/Nuclear/Safety.lean",
+    "EuLawLean/Nuclear/Waste.lean"
    ]
   },
   "Protocols": {

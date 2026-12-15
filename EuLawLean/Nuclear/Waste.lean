@@ -406,6 +406,55 @@ theorem dates_in_order :
     entryIntoForce < transpositionLastDay ∧ transpositionLastDay < firstProgrammeDeadline ∧
     firstProgrammeDeadline = reportDue 0 := by decide
 
+/-! ### Arts. 1, 3, 7(2) to (5), 8, 10(2), 11 -/
+
+/-- Art. 1(1) to (4): the four aims: a framework for responsible and safe management avoiding
+    undue burdens on future generations; national arrangements for a high level of safety
+    protecting workers and the public; public information and participation; supplementing the
+    Euratom basic standards (Art. 30 Euratom), without prejudice to Directive 96/29. -/
+inductive Aim where
+  | framework | highSafety | informationAndParticipation | supplementsBasicStandards
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1) to (14): the defined terms. -/
+def definedTerms : List String :=
+  ["closure", "competent regulatory authority", "disposal", "disposal facility", "licence",
+   "licence holder", "radioactive waste", "radioactive waste management",
+   "radioactive waste management facility", "reprocessing", "spent fuel",
+   "spent fuel management", "spent fuel management facility", "storage"]
+
+theorem fourteen_terms : definedTerms.length = 14 := rfl
+
+/-- Art. 7(2): licence holders regularly assess, verify and improve safety systematically;
+    Art. 7(3): the safety demonstration covers development, operation, decommissioning or
+    closure and post-closure, commensurate with hazards; Art. 7(4): integrated management
+    systems with quality assurance; Art. 7(5): adequate financial and human resources. -/
+structure LicenceHolderDuties where
+  regularSafetyAssessment : Bool
+  safetyDemonstrationCoversLifecycle : Bool
+  integratedManagementSystem : Bool
+  adequateResources : Bool
+  deriving DecidableEq, Repr
+
+def LicenceHolderDuties.met (d : LicenceHolderDuties) : Bool :=
+  d.regularSafetyAssessment && d.safetyDemonstrationCoversLifecycle &&
+    d.integratedManagementSystem && d.adequateResources
+
+/-- Art. 8: the framework requires all parties to arrange education, training and research and
+    development to cover the needs of the national programme. -/
+def expertiseOk (educationAndTraining researchAndDevelopment : Bool) : Bool :=
+  educationAndTraining && researchAndDevelopment
+
+/-- Art. 10(2): effective public participation in decision-making, under national law and
+    international obligations. -/
+def participationOk (effectiveOpportunity : Bool) : Bool := effectiveOpportunity
+
+/-- Art. 11(1): the national programme covers all types of spent fuel and radioactive waste under
+    the State's jurisdiction and all stages from generation to disposal; Art. 11(2): it is
+    regularly reviewed and updated (progress, peer-review lessons). -/
+def programmeScopeOk (allTypes allStages regularlyUpdated : Bool) : Bool :=
+  allTypes && allStages && regularlyUpdated
+
 end Framework
 
 /-! ## Directive 2006/117/Euratom: shipments of radioactive waste and spent fuel -/

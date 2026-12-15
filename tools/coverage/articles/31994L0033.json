@@ -36,13 +36,16 @@
       "11",
       "12",
       "13",
+      "14",
+      "15",
+      "15a",
+      "16",
+      "17",
+      "17a",
       "18"
     ],
-    "note": "Art. 9(3) (health assessment before night work), Arts. 14, 15, 16, 17a, 18 not modelled; Art. 15a: delegation and objection dates only; Art. 17: transposition and United Kingdom dates only",
-    "partly": [
-      "15a",
-      "17"
-    ],
+    "note": "Art. 9(3) (health assessment before night work) not modelled; Arts. 14 to 17a as dates, data and Boolean inputs.",
+    "partly": [],
     "version": "01994L0033-20190726"
   }
 }

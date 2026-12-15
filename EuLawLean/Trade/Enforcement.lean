@@ -815,6 +815,11 @@ form. -/
 def mayDisregard (requestJustified willingToDisclose : Bool) : Bool :=
   !requestJustified && !willingToDisclose
 
+/-- Art. 9(6): Art. 9(2) to (5) do not preclude disclosure of general information, which must
+respect the parties' legitimate interest in their business secrets. -/
+def generalDisclosureOk (general revealsBusinessSecrets : Bool) : Bool :=
+  general && !revealsBusinessSecrets
+
 /-- Arts. 4(1), 9: C-811/23 P, paragraphs 73 and 100: an implementing act adopted under
 Art. 4(1) that defines the products concerned in a general and abstract manner is an act of
 general application; the Regulation confers no right to be heard, so undertakings have none,
