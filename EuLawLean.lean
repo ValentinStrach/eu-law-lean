@@ -867,6 +867,12 @@ import EuLawLean.Customs.NeumCorridorWaiver
 import EuLawLean.Customs.NeumCorridorWaiverTests
 import EuLawLean.Customs.TrqApportionment
 import EuLawLean.Customs.TrqApportionmentTests
+import EuLawLean.Customs.ImportQuotas
+import EuLawLean.Customs.ImportQuotasTests
+import EuLawLean.Customs.FisheryTrq
+import EuLawLean.Customs.FisheryTrqTests
+import EuLawLean.Customs.AgriTrq
+import EuLawLean.Customs.AgriTrqTests
 import EuLawLean.Customs.ClassificationVehicles
 import EuLawLean.Customs.ClassificationVehiclesTests
 import EuLawLean.Customs.SingleWindow
@@ -2121,6 +2127,8 @@ import EuLawLean.Digital.GigabitInfrastructure
 import EuLawLean.Digital.GigabitInfrastructureTests
 import EuLawLean.Digital.ShortTermRentals
 import EuLawLean.Digital.ShortTermRentalsTests
+import EuLawLean.Digital.OnlineCsaDerogation
+import EuLawLean.Digital.OnlineCsaDerogationTests
 import EuLawLean.Consumer.UnfairCommercialPractices
 import EuLawLean.Consumer.UnfairCommercialPracticesTests
 import EuLawLean.Transport.PublicServiceContracts
@@ -2451,3 +2459,7 @@ import EuLawLean.Programmes.UkraineLoanMechanism
 import EuLawLean.Programmes.UkraineLoanMechanismTests
 import EuLawLean.Trade.ForcedLabour
 import EuLawLean.Trade.ForcedLabourTests
+import EuLawLean.Migration.TalentPool
+import EuLawLean.Migration.TalentPoolTests
+import EuLawLean.Trade.FDIScreening2026
+import EuLawLean.Trade.FDIScreening2026Tests
