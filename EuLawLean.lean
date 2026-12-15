@@ -773,6 +773,8 @@ import EuLawLean.Banking.InvestmentFirmsDirective
 import EuLawLean.Banking.InvestmentFirmsDirectiveTests
 import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
+import EuLawLean.Customs.CoffeeOriginCertificates
+import EuLawLean.Customs.CoffeeOriginCertificatesTests
 import EuLawLean.Customs.CustomsEquipmentInstrument
 import EuLawLean.Customs.CustomsEquipmentInstrumentTests
 import EuLawLean.Customs.CustomsProgramme
