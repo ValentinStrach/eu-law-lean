@@ -1258,6 +1258,8 @@ import EuLawLean.Citizenship.EPElectionsTests
 import EuLawLean.Citizenship.PublicDocuments
 import EuLawLean.Citizenship.PublicDocumentsTests
 import EuLawLean.Regional.BridgeForEU
+import EuLawLean.Regional.NUTSTimeSeries2008
+import EuLawLean.Regional.NUTSTimeSeries2008Tests
 import EuLawLean.Regional.ProgrammeModels
 import EuLawLean.Regional.ProgrammeModelsTests
 import EuLawLean.Regional.NUTSTimeSeries
