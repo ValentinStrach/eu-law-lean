@@ -498,6 +498,8 @@ import EuLawLean.Institutions.ComitologyAlignment2009
 import EuLawLean.Institutions.ComitologyAlignment2009Tests
 import EuLawLean.Institutions.DenmarkOptOutAlignment
 import EuLawLean.Institutions.DenmarkOptOutAlignmentTests
+import EuLawLean.Institutions.EuropeanTrainingFoundation
+import EuLawLean.Institutions.EuropeanTrainingFoundationTests
 import EuLawLean.Institutions.GenderEqualityInstitute
 import EuLawLean.Institutions.GenderEqualityInstituteTests
 import EuLawLean.InternalMarket.ATEX
