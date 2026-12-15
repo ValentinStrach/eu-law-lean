@@ -2453,3 +2453,5 @@ import EuLawLean.Programmes.UkraineLoanMechanism
 import EuLawLean.Programmes.UkraineLoanMechanismTests
 import EuLawLean.Trade.ForcedLabour
 import EuLawLean.Trade.ForcedLabourTests
+import EuLawLean.Migration.TalentPool
+import EuLawLean.Migration.TalentPoolTests
