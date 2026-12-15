@@ -1568,6 +1568,8 @@ import EuLawLean.Energy.OilAndMethaneTests
 import EuLawLean.Economy.Misc
 import EuLawLean.Economy.ECBCapitalIncrease
 import EuLawLean.Economy.ECBCapitalIncreaseTests
+import EuLawLean.Economy.ECBForeignReserveCall
+import EuLawLean.Economy.ECBForeignReserveCallTests
 import EuLawLean.Economy.MiscTests
 import EuLawLean.Economy.UkraineMFAPlus
 import EuLawLean.Economy.UkraineMFAPlusTests
