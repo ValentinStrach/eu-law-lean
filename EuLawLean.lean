@@ -468,6 +468,8 @@ import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
 import EuLawLean.Institutions.InstitutionalTransition1967
 import EuLawLean.Institutions.InstitutionalTransition1967Tests
+import EuLawLean.Institutions.EuropeanAgencyForCooperation
+import EuLawLean.Institutions.EuropeanAgencyForCooperationTests
 import EuLawLean.Institutions.GenderEqualityInstitute
 import EuLawLean.Institutions.GenderEqualityInstituteTests
 import EuLawLean.InternalMarket.ATEX
