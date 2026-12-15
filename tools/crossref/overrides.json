@@ -276,6 +276,13 @@
       "effective": "2021-09-09",
       "reason": "repealed by Art. 31 of Regulation (EU) 2021/821, in force since 9 September 2021 (Art. 32: ninetieth day after publication in OJ L 206, 11.6.2021); its provisions continue to apply only to authorisation applications made before that day (Art. 31, second paragraph), and references to it are read as references to Regulation 2021/821 under the correlation table in Annex VI (Art. 31, third paragraph); EUR-Lex records the repeal as partial and CELLAR keeps an open end of validity beside 8 September 2021, so it still counts as in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0821"
+    },
+    {
+      "celex": "32015R0802",
+      "inForce": false,
+      "effective": "2014-06-30",
+      "reason": "spent: the autonomous CCT duties on CN code 2707 99 99 heavy oils are suspended only from 4 April 2013 to 30 June 2014 (Art. 1), a retroactive window closed a year before publication; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0802"
     }
   ]
 }
