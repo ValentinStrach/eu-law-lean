@@ -1,0 +1,21 @@
+{
+  "32021R2278": {
+    "version": "02021R2278-20260701",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "partly": [],
+    "note": "All 5 articles; the Annex (2125 serial numbers with rate and mandatory-review date) is modelled as data, the CN and TARIC codes, descriptions and supplementary units of the rows are not. Regulation 2025/1303 (Russia/Belarus exclusions, TARIC code 8401 30 00 20 exception) is modelled."
+  }
+}
