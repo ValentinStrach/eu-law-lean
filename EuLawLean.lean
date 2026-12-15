@@ -29,6 +29,8 @@ import EuLawLean.Aviation.ReFuelEUTests
 import EuLawLean.Aviation.Slots
 import EuLawLean.Aviation.SlotsTests
 import EuLawLean.Banking.BankAccounts
+import EuLawLean.Banking.ExAnteContributions
+import EuLawLean.Banking.ExAnteContributionsTests
 import EuLawLean.Banking.BankAccountsTests
 import EuLawLean.Banking.BranchAccounts
 import EuLawLean.Banking.BranchAccountsTests
