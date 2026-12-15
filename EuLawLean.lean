@@ -992,6 +992,8 @@ import EuLawLean.CivilJustice.OrderForPaymentTests
 import EuLawLean.CivilJustice.Theorems
 import EuLawLean.CivilJustice.Tests
 import EuLawLean.Citizenship.FamilyMembers
+import EuLawLean.Citizenship.MunicipalElectionsDirective
+import EuLawLean.Citizenship.MunicipalElectionsDirectiveTests
 import EuLawLean.Citizenship.MunicipalElections
 import EuLawLean.Citizenship.MunicipalElectionsTests
 import EuLawLean.Citizenship.Continuity
