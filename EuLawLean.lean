@@ -2243,6 +2243,8 @@ import EuLawLean.Migration.FamilyReunification
 import EuLawLean.Migration.FamilyReunificationTests
 import EuLawLean.Migration.Frontex
 import EuLawLean.Migration.FrontexTests
+import EuLawLean.Migration.FADO
+import EuLawLean.Migration.FADOTests
 import EuLawLean.Migration.VictimPermit
 import EuLawLean.Migration.VictimPermitTests
 import EuLawLean.Migration.Interoperability
