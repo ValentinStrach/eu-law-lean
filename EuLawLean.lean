@@ -175,6 +175,8 @@ import EuLawLean.Agriculture.EaggfOperators
 import EuLawLean.Agriculture.EaggfOperatorsTests
 import EuLawLean.Agriculture.VoluntaryModulation
 import EuLawLean.Agriculture.VoluntaryModulationTests
+import EuLawLean.Agriculture.TunisiaOliveOil
+import EuLawLean.Agriculture.TunisiaOliveOilTests
 import EuLawLean.Agriculture.AidLoanCalculation
 import EuLawLean.Agriculture.AidLoanCalculationTests
 import EuLawLean.Agriculture.CommonMarketOrganisationDOM
