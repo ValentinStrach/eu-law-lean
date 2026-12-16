@@ -1,0 +1,27 @@
+{
+  "32001R1936": {
+    "version": "02001R1936-20231017",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "partly": [],
+    "note": "All 8 listed article ids (consolidated 17.10.2023; the middle articles no longer exist). The two remaining zones with the gap proved, the six definitions, the five implemented provisions, the committee period, the two repeals and the entry rule are modelled; the Annexes' lists in full are not."
+  }
+}
