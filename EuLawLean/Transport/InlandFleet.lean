@@ -26,6 +26,9 @@ Checked figures and rules:
   than 29 April 2003 and then becomes a standby mechanism, reactivated only on serious
   market disturbance (Art. 6).
 * Art. 4(4): for pusher craft, motive power replaces tonnage.
+* Art. 5: the Fund receiving the special contribution: the Fund of the State of
+  registration, or of establishment for non-registered vessels, and otherwise one of the
+  Funds at the owner's choice.
 * Art. 6: the scrapping premium conditions: active-fleet vessels (good order,
   certificates, at least ten voyages in the 24 months), a voyage being a commercial
   operation over more than 50 km carrying at least 70 % of the vessel's capacity.
@@ -151,6 +154,25 @@ theorem pusher_unit : capacityUnit true = "motive power" := rfl
 
 /-- Art. 4(4): a cargo vessel by tonnage. -/
 theorem cargo_unit : capacityUnit false = "tonnage" := rfl
+
+/-! ## Payment of the contribution (Art. 5) -/
+
+/-- Art. 5: the Fund receiving the special contribution. -/
+def payeeFund (registered establishedInConcernedState : Bool) : String :=
+  if registered then "Fund of the Member State of registration"
+  else if establishedInConcernedState then "Fund of the Member State of establishment"
+  else "any Fund, at the owner's choice"
+
+/-- Art. 5(1): a registered vessel pays into its State's Fund. -/
+theorem registered_pays : payeeFund true false = "Fund of the Member State of registration" :=
+  rfl
+
+/-- Art. 5(1): a non-registered operator in a concerned State pays there. -/
+theorem established_pays :
+    payeeFund false true = "Fund of the Member State of establishment" := rfl
+
+/-- Art. 5(2): otherwise the owner chooses. -/
+theorem otherwise_choice : payeeFund false false = "any Fund, at the owner's choice" := rfl
 
 /-! ## The scrapping premium (Art. 6) -/
 
