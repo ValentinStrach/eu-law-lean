@@ -426,6 +426,8 @@ import EuLawLean.Food.JamsAndMarmalades
 import EuLawLean.Food.JamsAndMarmaladesTests
 import EuLawLean.Food.Sugars
 import EuLawLean.Food.SugarsTests
+import EuLawLean.Food.CoffeeExtracts
+import EuLawLean.Food.CoffeeExtractsTests
 import EuLawLean.Food.FlavouringSubstances
 import EuLawLean.Food.FlavouringSubstancesTests
 import EuLawLean.Food.MigrationSimulants
