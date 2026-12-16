@@ -282,6 +282,8 @@ import EuLawLean.GDPR.OneStopShop
 import EuLawLean.GDPR.TransfersTests
 import EuLawLean.Health.AdvancedTherapies
 import EuLawLean.Health.AdvancedTherapiesTests
+import EuLawLean.Health.NIMedicines
+import EuLawLean.Health.NIMedicinesTests
 import EuLawLean.Health.VetPackaging
 import EuLawLean.Health.VetPackagingTests
 import EuLawLean.Health.CrisisCountermeasures
