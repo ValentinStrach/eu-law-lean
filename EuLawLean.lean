@@ -923,6 +923,8 @@ import EuLawLean.Chemicals.Biocides
 import EuLawLean.Chemicals.BiocidesTests
 import EuLawLean.Chemicals.AsbestosPollution
 import EuLawLean.Chemicals.AsbestosPollutionTests
+import EuLawLean.Chemicals.BiocideChanges
+import EuLawLean.Chemicals.BiocideChangesTests
 import EuLawLean.Chemicals.Restrictions
 import EuLawLean.Chemicals.Tests
 import EuLawLean.Competition.Antitrust
