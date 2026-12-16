@@ -605,6 +605,8 @@ import EuLawLean.Institutions.PublicOfficeholders
 import EuLawLean.Institutions.PublicOfficeholdersTests
 import EuLawLean.Institutions.Eurofound
 import EuLawLean.Institutions.EurofoundTests
+import EuLawLean.Institutions.Cedefop
+import EuLawLean.Institutions.CedefopTests
 import EuLawLean.Institutions.Remuneration2009
 import EuLawLean.Institutions.Remuneration2009Tests
 import EuLawLean.Institutions.OmbudsmanReg
