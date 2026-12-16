@@ -351,6 +351,8 @@ import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.Mediterranean2026
 import EuLawLean.Fisheries.Mediterranean2026Tests
+import EuLawLean.Fisheries.Baltic2026
+import EuLawLean.Fisheries.Baltic2026Tests
 import EuLawLean.Fisheries.SeychellesAllocation
 import EuLawLean.Fisheries.SeychellesAllocationTests
 import EuLawLean.Fisheries.BalticMonitoring
