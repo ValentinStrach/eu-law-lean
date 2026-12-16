@@ -410,6 +410,8 @@ import EuLawLean.Food.FlavouringSubstances
 import EuLawLean.Food.FlavouringSubstancesTests
 import EuLawLean.Food.MigrationSimulants
 import EuLawLean.Food.MigrationSimulantsTests
+import EuLawLean.Food.ExtractionSolvents
+import EuLawLean.Food.ExtractionSolventsTests
 import EuLawLean.Food.AnimalByProducts
 import EuLawLean.Food.AnimalByProductsTests
 import EuLawLean.Food.AromatisedWine
