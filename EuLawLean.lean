@@ -369,6 +369,8 @@ import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation
 import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
+import EuLawLean.Fisheries.IattcMeasures
+import EuLawLean.Fisheries.IattcMeasuresTests
 import EuLawLean.Fisheries.MadagascarAllocation
 import EuLawLean.Fisheries.MadagascarAllocationTests
 import EuLawLean.Fisheries.SouthernBluefinTuna
