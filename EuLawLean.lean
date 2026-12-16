@@ -1020,6 +1020,8 @@ import EuLawLean.Digital.AudiovisualMediaTests
 import EuLawLean.Digital.BEREC
 import EuLawLean.Digital.BERECTests
 import EuLawLean.Customs.LowValue
+import EuLawLean.Customs.SmallConsignments
+import EuLawLean.Customs.SmallConsignmentsTests
 import EuLawLean.Customs.MutualAssistance
 import EuLawLean.Customs.MutualAssistanceTests
 import EuLawLean.Customs.CdsoaDuties
