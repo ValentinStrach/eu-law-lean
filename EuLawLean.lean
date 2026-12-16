@@ -345,6 +345,8 @@ import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation
 import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
+import EuLawLean.Fisheries.KiribatiAllocation
+import EuLawLean.Fisheries.KiribatiAllocationTests
 import EuLawLean.Fisheries.SeychellesAllocation
 import EuLawLean.Fisheries.SeychellesAllocationTests
 import EuLawLean.Fisheries.BalticMonitoring
