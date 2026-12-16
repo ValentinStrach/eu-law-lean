@@ -50,6 +50,8 @@ import EuLawLean.Time.Reg1182_71
 import EuLawLean.Trade.AntiCoercion
 import EuLawLean.Trade.UkrainianImports
 import EuLawLean.Trade.UkrainianImportsTests
+import EuLawLean.Trade.WesternBalkans
+import EuLawLean.Trade.WesternBalkansTests
 import EuLawLean.Trade.ArmeniaTradeMeasures
 import EuLawLean.Trade.ArmeniaTradeMeasuresTests
 import EuLawLean.Trade.USDutyAdjustment
