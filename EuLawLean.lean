@@ -1595,6 +1595,8 @@ import EuLawLean.Tax.OldIndirect
 import EuLawLean.Tax.OldIndirectTests
 import EuLawLean.Tax.VATAdmin
 import EuLawLean.Tax.VATAdminTests
+import EuLawLean.Tax.VatSpecialSchemes
+import EuLawLean.Tax.VatSpecialSchemesTests
 import EuLawLean.Tax.Excise
 import EuLawLean.Tax.ExciseTests
 import EuLawLean.Energy.Nuclear
