@@ -730,6 +730,8 @@ import EuLawLean.Competition.Tests
 import EuLawLean.Competition.TransparencyDirective
 import EuLawLean.Competition.TransparencyDirectiveTests
 import EuLawLean.Social.DrivingTime
+import EuLawLean.Social.GreenlandSocialSecurity
+import EuLawLean.Social.GreenlandSocialSecurityTests
 import EuLawLean.Social.ManualHandling
 import EuLawLean.Social.ManualHandlingTests
 import EuLawLean.Social.SafetySigns
