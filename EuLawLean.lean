@@ -48,6 +48,8 @@ import EuLawLean.CrossRef.Report
 import EuLawLean.Time.Calendar
 import EuLawLean.Time.Reg1182_71
 import EuLawLean.Trade.AntiCoercion
+import EuLawLean.Trade.MercosurSafeguards
+import EuLawLean.Trade.MercosurSafeguardsTests
 import EuLawLean.Trade.ExportRulesOverseasDepartments
 import EuLawLean.Trade.ExportRulesOverseasDepartmentsTests
 import EuLawLean.Trade.LebanonOriginDecision
