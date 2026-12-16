@@ -1832,6 +1832,8 @@ import EuLawLean.Programmes.UkraineFacilityTests
 import EuLawLean.Programmes.ERIC
 import EuLawLean.Programmes.ERICTests
 import EuLawLean.Statistics.NationalAccounts
+import EuLawLean.Statistics.GermanyStatistics
+import EuLawLean.Statistics.GermanyStatisticsTests
 import EuLawLean.Statistics.NationalAccountsTests
 import EuLawLean.Statistics.StatisticalUnits
 import EuLawLean.Statistics.StatisticalUnitsTests
