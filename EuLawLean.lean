@@ -161,6 +161,8 @@ import EuLawLean.Agriculture.FoodAidFinancing
 import EuLawLean.Agriculture.FoodAidFinancingTests
 import EuLawLean.Agriculture.EaggfOperators
 import EuLawLean.Agriculture.EaggfOperatorsTests
+import EuLawLean.Agriculture.VoluntaryModulation
+import EuLawLean.Agriculture.VoluntaryModulationTests
 import EuLawLean.Agriculture.AidLoanCalculation
 import EuLawLean.Agriculture.AidLoanCalculationTests
 import EuLawLean.Agriculture.CommonMarketOrganisationDOM
