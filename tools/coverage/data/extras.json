@@ -9,12 +9,12 @@
   },
   "modelled_by_kind": {
    "delegated": 48,
-   "implementing": 73,
+   "implementing": 74,
    "other (mostly pre-Lisbon)": 62
   },
-  "modelled": 183,
+  "modelled": 184,
   "modelled_by_status": {
-   "formalised": 133,
+   "formalised": 134,
    "partial": 50
   },
   "chapters": [
@@ -112,7 +112,7 @@
     "chapter": "11",
     "name": "External relations",
     "total": 661,
-    "modelled": 4,
+    "modelled": 5,
     "delegated": 10,
     "implementing": 474,
     "other (mostly pre-Lisbon)": 177
@@ -1420,6 +1420,16 @@
     "status": "formalised",
     "modules": "Tax/VatSpecialSchemes",
     "title": "Commission Implementing Regulation (EU) 2020/194 of 12 February 2020 laying down detailed rules for the application of Council Regulation (EU) No 904/2010 as regards the special schemes for taxable persons supplying services to non-taxable persons, making distance sales of goods and certain domestic supplies of goods"
+   },
+   {
+    "celex": "32020R0508",
+    "act": "Reg 2020/508",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "11",
+    "status": "formalised",
+    "modules": "Trade/StainlessSteelProvisional",
+    "title": "Commission Implementing Regulation (EU) 2020/508 of 7 April 2020 imposing a provisional anti-dumping duty on imports of certain hot rolled stainless steel sheets and coils originating in Indonesia, the People’s Republic of China and Taiwan"
    },
    {
     "celex": "32020R1336",
