@@ -406,6 +406,8 @@ import EuLawLean.Food.AddedNutrients
 import EuLawLean.Food.AddedNutrientsTests
 import EuLawLean.Food.Additives
 import EuLawLean.Food.AdditivesTests
+import EuLawLean.Food.MigrationTesting
+import EuLawLean.Food.MigrationTestingTests
 import EuLawLean.Food.FlavouringSubstances
 import EuLawLean.Food.FlavouringSubstancesTests
 import EuLawLean.Food.MigrationSimulants
