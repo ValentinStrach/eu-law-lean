@@ -1577,6 +1577,8 @@ import EuLawLean.Tax.ATAD
 import EuLawLean.Tax.ATADTests
 import EuLawLean.Finance.AMLD
 import EuLawLean.Finance.AMLDTests
+import EuLawLean.Finance.AmlThirdCountries
+import EuLawLean.Finance.AmlThirdCountriesTests
 import EuLawLean.Finance.HighRiskThirdCountries
 import EuLawLean.Finance.HighRiskThirdCountriesTests
 import EuLawLean.Finance.AMLR
