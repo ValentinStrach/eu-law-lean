@@ -1,6 +1,6 @@
 {
   "31975L0271": {
-    "version": "01975L0271-19980414",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -11,7 +11,8 @@
       "2",
       "3"
     ],
+    "note": "All 3 articles (consolidated 14.04.1998). The single hill-area category, the listed membership, the 1975 communication deadline and the single addressee are modelled; the immense Annex is not.",
     "partly": [],
-    "note": "All 3 articles (consolidated 14.04.1998). The single hill-area category, the listed membership, the 1975 communication deadline and the single addressee are modelled; the immense Annex is not."
+    "version": "01975L0271-19980414"
   }
 }

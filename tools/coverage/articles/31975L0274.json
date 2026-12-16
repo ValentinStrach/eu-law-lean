@@ -1,6 +1,6 @@
 {
   "31975L0274": {
-    "version": "31975L0274",
+    "annexes": "partial",
     "articles": [
       "1",
       "2"
@@ -9,7 +9,8 @@
       "1",
       "2"
     ],
+    "note": "Both articles (original text). The two categories (Art. 3(4) and (5), no hill areas proved absent), the listed membership and the single addressee are modelled; the Annex is not. The Directive has no communication article, unlike its 1975 siblings.",
     "partly": [],
-    "note": "Both articles (original text). The two categories (Art. 3(4) and (5), no hill areas proved absent), the listed membership and the single addressee are modelled; the Annex is not. The Directive has no communication article, unlike its 1975 siblings."
+    "version": "31975L0274"
   }
 }
