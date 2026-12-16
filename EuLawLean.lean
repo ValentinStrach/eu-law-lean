@@ -171,6 +171,8 @@ import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
 import EuLawLean.Agriculture.OverseasDepartmentsLfa
 import EuLawLean.Agriculture.OverseasDepartmentsLfaTests
+import EuLawLean.Agriculture.RegionalDifferentiation
+import EuLawLean.Agriculture.RegionalDifferentiationTests
 import EuLawLean.Agriculture.EaggfPortugal
 import EuLawLean.Agriculture.EaggfPortugalTests
 import EuLawLean.Agriculture.FoodAidFinancing
