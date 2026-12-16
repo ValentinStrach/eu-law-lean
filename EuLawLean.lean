@@ -375,6 +375,8 @@ import EuLawLean.Fisheries.MigratoryStocks
 import EuLawLean.Fisheries.MigratoryStocksTests
 import EuLawLean.Fisheries.SharkFins
 import EuLawLean.Fisheries.SharkFinsTests
+import EuLawLean.Fisheries.FishingEffort
+import EuLawLean.Fisheries.FishingEffortTests
 import EuLawLean.Fisheries.DeepSea
 import EuLawLean.Fisheries.DeepSeaTests
 import EuLawLean.Fisheries.EFCA
