@@ -359,6 +359,8 @@ import EuLawLean.Trade.FaroesSalmonTests
 import EuLawLean.Fisheries.Control
 import EuLawLean.Fisheries.ToothfishCds
 import EuLawLean.Fisheries.ToothfishCdsTests
+import EuLawLean.Fisheries.EffortAreas2003
+import EuLawLean.Fisheries.EffortAreas2003Tests
 import EuLawLean.Fisheries.DeepSea
 import EuLawLean.Fisheries.DeepSeaTests
 import EuLawLean.Fisheries.EFCA
