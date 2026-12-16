@@ -706,6 +706,8 @@ import EuLawLean.Social.SeafarersHours
 import EuLawLean.Social.SeafarersHoursTests
 import EuLawLean.Transport.InlandFleet
 import EuLawLean.Transport.InlandFleetTests
+import EuLawLean.Transport.UkRailSafety
+import EuLawLean.Transport.UkRailSafetyTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
