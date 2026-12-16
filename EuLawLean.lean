@@ -1640,6 +1640,8 @@ import EuLawLean.Energy.OldRegsTests
 import EuLawLean.Energy.Gas
 import EuLawLean.Energy.GasTests
 import EuLawLean.Energy.Products
+import EuLawLean.Energy.WashingMachineLabel
+import EuLawLean.Energy.WashingMachineLabelTests
 import EuLawLean.Energy.ProductsTests
 import EuLawLean.Energy.OilAndMethane
 import EuLawLean.Energy.OilAndMethaneTests
