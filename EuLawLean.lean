@@ -2231,6 +2231,8 @@ import EuLawLean.Migration.Frontex
 import EuLawLean.Migration.FrontexTests
 import EuLawLean.Migration.VictimPermit
 import EuLawLean.Migration.VictimPermitTests
+import EuLawLean.Migration.PassengerData
+import EuLawLean.Migration.PassengerDataTests
 import EuLawLean.Migration.Interoperability
 import EuLawLean.Migration.InteroperabilityTests
 import EuLawLean.Migration.InteroperabilityPolice
