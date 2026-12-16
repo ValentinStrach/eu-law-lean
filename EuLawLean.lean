@@ -1743,6 +1743,8 @@ import EuLawLean.Economy.Assistance
 import EuLawLean.Economy.AssistanceTests
 import EuLawLean.Finance.MiCA
 import EuLawLean.Finance.MiCATests
+import EuLawLean.Finance.WhitePaperFormats
+import EuLawLean.Finance.WhitePaperFormatsTests
 import EuLawLean.Finance.MiFID
 import EuLawLean.Finance.MiFIDTests
 import EuLawLean.Finance.MiFIR
