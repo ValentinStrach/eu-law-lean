@@ -1,0 +1,21 @@
+{
+  "32003R1185": {
+    "version": "02003R1185-20130706",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7"
+    ],
+    "partly": [],
+    "note": "All 5 listed article ids (consolidated 06.07.2013; Articles 4 and 5 no longer exist, repealed by Regulation 605/2013). The four prohibited actions, the trading rule, the slicing rule, the two vessel situations and the report and entry dates are modelled."
+  }
+}
