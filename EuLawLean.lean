@@ -422,6 +422,8 @@ import EuLawLean.Food.SmokeFlavourings
 import EuLawLean.Food.SmokeFlavouringsTests
 import EuLawLean.Food.MicrobiologicalCriteria
 import EuLawLean.Food.MicrobiologicalCriteriaTests
+import EuLawLean.Food.JamsAndMarmalades
+import EuLawLean.Food.JamsAndMarmaladesTests
 import EuLawLean.Food.FlavouringSubstances
 import EuLawLean.Food.FlavouringSubstancesTests
 import EuLawLean.Food.MigrationSimulants
