@@ -1641,6 +1641,8 @@ import EuLawLean.Citizenship.PublicDocuments
 import EuLawLean.Citizenship.PublicDocumentsTests
 import EuLawLean.Regional.BridgeForEU
 import EuLawLean.Regional.PeaceProgrammesContinuation
+import EuLawLean.Regional.ENIProgrammes
+import EuLawLean.Regional.ENIProgrammesTests
 import EuLawLean.Regional.PeaceProgrammesContinuationTests
 import EuLawLean.Regional.NUTSTimeSeries2008
 import EuLawLean.Regional.NUTSTimeSeries2008Tests
