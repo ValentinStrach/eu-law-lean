@@ -25,9 +25,6 @@
       "21"
     ],
     "covered": [
-      "1",
-      "2",
-      "3",
       "4",
       "5",
       "6",
@@ -42,6 +39,6 @@
     ],
     "partly": [],
     "annexes": "partial",
-    "note": "Partial: Arts. 9 to 12, 15, 16 and 20 are not modelled (data transmission with Annex codes and the Black Sea and Adriatic quota limits set by the Annexes). The modelled articles are at the level of their main rule; Annexes I to VII are not modelled."
+    "note": "Partial: only the articles with a rule modelled in Lean are covered. The others are not modelled (definitions, data transmission with Annex codes, the small pelagics, Adriatic and Black Sea quota limits set by the Annexes). Annexes I to VII are not modelled."
   }
 }
