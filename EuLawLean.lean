@@ -2650,3 +2650,5 @@ import EuLawLean.Digital.CyberSolidarityTests
 import EuLawLean.Agriculture.DogsAndCatsWelfare
 import EuLawLean.Agriculture.DogsAndCatsWelfareTests
 import EuLawLean.Institutions.DelegationClause
+import EuLawLean.Chemicals.ChemicalsDataPlatform
+import EuLawLean.Chemicals.ChemicalsDataPlatformTests
