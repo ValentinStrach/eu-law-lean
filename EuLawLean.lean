@@ -692,6 +692,8 @@ import EuLawLean.Social.ShipMedical
 import EuLawLean.Social.ShipMedicalTests
 import EuLawLean.Social.Drilling
 import EuLawLean.Social.DrillingTests
+import EuLawLean.Social.Mining
+import EuLawLean.Social.MiningTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
