@@ -1,6 +1,6 @@
 {
   "32023R1182": {
-    "version": "32023R1182",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -33,7 +33,8 @@
       "13",
       "14"
     ],
+    "note": "All 14 articles. The Annex and the details of Regulation (EU) 2016/161 on safety features are not modelled.",
     "partly": [],
-    "note": "All 14 articles. The Annex and the details of Regulation (EU) 2016/161 on safety features are not modelled."
+    "version": "32023R1182"
   }
 }

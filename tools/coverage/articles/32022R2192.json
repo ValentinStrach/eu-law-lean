@@ -1,6 +1,6 @@
 {
   "32022R2192": {
-    "version": "32022R2192",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -37,7 +37,8 @@
       "15",
       "16"
     ],
+    "note": "All 16 articles. The Annex programme lists and the detailed rules of the amended Regulations are not modelled.",
     "partly": [],
-    "note": "All 16 articles. The Annex programme lists and the detailed rules of the amended Regulations are not modelled."
+    "version": "32022R2192"
   }
 }

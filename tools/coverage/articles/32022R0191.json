@@ -1,6 +1,6 @@
 {
   "32022R0191": {
-    "version": "02022R0191-20260922",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -13,7 +13,8 @@
       "3",
       "4"
     ],
+    "note": "All 4 articles of the consolidated text 02022R0191-20260922. The recitals and the Annex company table are not modelled.",
     "partly": [],
-    "note": "All 4 articles of the consolidated text 02022R0191-20260922. The recitals and the Annex company table are not modelled."
+    "version": "02022R0191-20260922"
   }
 }
