@@ -173,6 +173,8 @@ import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
 import EuLawLean.Agriculture.DutchLessFavouredAreasTests
+import EuLawLean.Agriculture.BelgianLessFavouredArea
+import EuLawLean.Agriculture.BelgianLessFavouredAreaTests
 import EuLawLean.Agriculture.OverseasDepartmentsLfa
 import EuLawLean.Agriculture.OverseasDepartmentsLfaTests
 import EuLawLean.Agriculture.RegionalDifferentiation
