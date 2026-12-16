@@ -2629,3 +2629,5 @@ import EuLawLean.Trade.FDIScreening2026
 import EuLawLean.Trade.FDIScreening2026Tests
 import EuLawLean.IP.CompulsoryLicensing
 import EuLawLean.IP.CompulsoryLicensingTests
+import EuLawLean.Digital.CyberSolidarity
+import EuLawLean.Digital.CyberSolidarityTests
