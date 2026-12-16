@@ -50,6 +50,8 @@ import EuLawLean.Time.Reg1182_71
 import EuLawLean.Trade.AntiCoercion
 import EuLawLean.Trade.PvaAntiDumping
 import EuLawLean.Trade.PvaAntiDumpingTests
+import EuLawLean.Trade.WeldedPipesAntiDumping
+import EuLawLean.Trade.WeldedPipesAntiDumpingTests
 import EuLawLean.Trade.FastenerAntiDumping
 import EuLawLean.Trade.FastenerAntiDumpingTests
 import EuLawLean.ExternalRelations.IPA3
