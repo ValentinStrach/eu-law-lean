@@ -949,6 +949,8 @@ import EuLawLean.Chemicals.Articles
 import EuLawLean.Chemicals.Authorisation
 import EuLawLean.Chemicals.Biocides
 import EuLawLean.Chemicals.BiocidesTests
+import EuLawLean.Chemicals.PlasticPellets
+import EuLawLean.Chemicals.PlasticPelletsTests
 import EuLawLean.Chemicals.BoardProcedure
 import EuLawLean.Chemicals.BoardProcedureTests
 import EuLawLean.Chemicals.AsbestosPollution
