@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 62 formalised, 16 partial (a few articles), 149 to do (formalised in Lean: 34.4 %). Articles: 572 of 1,311 covered (43.6 %), 162 partly, in the 78 of 78 modelled acts that have an article list; 54 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 63 formalised, 16 partial (a few articles), 148 to do (formalised in Lean: 34.8 %). Articles: 574 of 1,313 covered (43.7 %), 162 partly, in the 79 of 79 modelled acts that have an article list; 55 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -143,7 +143,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.20 External relations
 
-114 acts, 78 to do.
+114 acts, 77 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -248,7 +248,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32019R2219](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R2219) | Reg 2019/2219 | C | on the allocation of fishing opportunities under the Protocol on the implementation of the Fisheries... | 04, 11 | 0/0 |  | to do |
 | [32020R0271](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020R0271) | Reg 2020/271 | C | on the allocation of the fishing opportunities under the Protocol on the implementation of the Sustainable... | 04, 11 | 0/0 |  | to do |
 | [32021R0056](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0056) | Reg 2021/56 | EP+C | laying down management, conservation and control measures applicable in the Inter-American Tropical Tuna... | 04, 11 | 3/0 |  | to do |
-| [32021R1116](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1116) | Reg 2021/1116 | C | on the allocation of fishing opportunities under the Implementing Protocol to the Fisheries Partnership... | 04, 11 | 0/0 |  | to do |
+| [32021R1116](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1116) | Reg 2021/1116 | C | on the allocation of fishing opportunities under the Implementing Protocol to the Fisheries Partnership... | 04, 11 | 0/0 | 2/2 | complete: Fishing opportunities under the Gabon Protocol, Regulation (EU) 2021/1116 (original text): five allocation lines as data, the 27 tuna seiners proved 15 + 12, the 6 pole-and-line vessels proved 5 + 1, the 4 trawlers, and the grand total proved 37; Spain proved allocated in all three categories, France in two and not among the trawlers, which are Spanish only (Art. 1); entry into force proved as 9 July 2021 (day after publication), and the application from the Protocol's signature (a parameter, as the Regulation does not state the date) proved retroactive when the signature precedes publication (Art. 2). |
 | [32021R2061](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2061) | Reg 2021/2061 | C | on the allocation of fishing opportunities under the Protocol on the implementation of the Sustainable... | 04 | 0/0 | 2/2 | complete: Fishing opportunities under the Mauritania Protocol, Regulation (EU) 2021/2061 consolidated 2023: the eight categories counted; the crustacean tonnages proved to total exactly 5 000 tonnes, the freezer-trawler ones 5 550 tonnes, the pelagic freezer ones exactly 232 500 tonnes over seven Member States (the Netherlands largest), their 74 quarterly licences matching the seven States, the vessel caps proved positive; the non-freezer share proved below the whole of category 6; the tuna seiner reference proved twice the longliner one, with 29 and 15 licences proved (Art. 1); entry into force proved as 27 November 2021 with application from 15 November 2021 proved retroactive (Art. 2). |
 | [32021R2317](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2317) | Reg 2021/2317 | C | on the allocation of fishing opportunities under the Protocol on the implementation of the Sustainable... | 04 | 0/0 | 2/2 | complete: Fishing opportunities under the Cook Islands Protocol, Regulation (EU) 2021/2317 (original text): two allocation lines (Spain 3, France 1) as data, the total proved 4, Spain's three proved the first line and every allocation proved positive (Art. 1); entry into force one day after publication, proved as 29 December 2021, with application from 17 December 2021 (the Protocol's signature) proved retroactive and before publication, and proved after the expiry of the previous Protocol on 13 November 2021 (Art. 2). |
 | [32022R2056](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2056) | Reg 2022/2056 | EP+C | laying down conservation and management measures applicable in the Western and Central Pacific Fisheries... | 04 | 2/0 |  | to do |

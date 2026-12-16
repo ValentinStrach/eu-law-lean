@@ -1,6 +1,6 @@
 {
   "32020R1336": {
-    "version": "32020R1336",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -11,7 +11,8 @@
       "2",
       "3"
     ],
+    "note": "All 3 articles: the product ranges, the rates, the invoice condition and the end-use exemption (Art. 1), the new exporting producer (Art. 2), entry into force (Art. 3). The recitals and Annex I are not modelled.",
     "partly": [],
-    "note": "All 3 articles: the product ranges, the rates, the invoice condition and the end-use exemption (Art. 1), the new exporting producer (Art. 2), entry into force (Art. 3). The recitals and Annex I are not modelled."
+    "version": "32020R1336"
   }
 }
