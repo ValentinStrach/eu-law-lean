@@ -1961,6 +1961,8 @@ import EuLawLean.Social.BiologicalAgents
 import EuLawLean.Social.BiologicalAgentsTests
 import EuLawLean.Social.ChemicalAgents
 import EuLawLean.Social.ChemicalAgentsTests
+import EuLawLean.Social.AsbestosWorkers
+import EuLawLean.Social.AsbestosWorkersTests
 import EuLawLean.Social.CollectiveRedundancies
 import EuLawLean.Social.CollectiveRedundanciesTests
 import EuLawLean.Social.Reimbursements
