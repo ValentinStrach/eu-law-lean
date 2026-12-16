@@ -8,13 +8,13 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 44,
+   "delegated": 45,
    "implementing": 67,
-   "other (mostly pre-Lisbon)": 58
+   "other (mostly pre-Lisbon)": 59
   },
-  "modelled": 169,
+  "modelled": 171,
   "modelled_by_status": {
-   "formalised": 120,
+   "formalised": 122,
    "partial": 49
   },
   "chapters": [
@@ -40,7 +40,7 @@
     "chapter": "03",
     "name": "Agriculture",
     "total": 2199,
-    "modelled": 4,
+    "modelled": 5,
     "delegated": 112,
     "implementing": 1453,
     "other (mostly pre-Lisbon)": 634
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 9,
+    "modelled": 10,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -460,6 +460,16 @@
     "status": "formalised",
     "modules": "Regional/NUTSTimeSeries2008",
     "title": "Commission Regulation (EC) No 11/2008 of 8 January 2008 implementing Regulation (EC) No 1059/2003 of the European Parliament and of the Council on the establishment of a common classification of territorial units for statistics (NUTS) on the transmission of the time series for the new regional breakdown"
+   },
+   {
+    "celex": "32008R0340",
+    "act": "Reg 340/2008",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Chemicals/AgencyFees",
+    "title": "Commission Regulation (EC) No 340/2008 of 16 April 2008 on the fees and charges payable to the European Chemicals Agency pursuant to Regulation (EC) No 1907/2006 of the European Parliament and of the Council on the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH) (Text with EEA relevance)"
    },
    {
     "celex": "32008R1235",
@@ -890,6 +900,16 @@
     "status": "formalised",
     "modules": "Migration/InformationPublicity",
     "title": "Commission Implementing Regulation (EU) No 1049/2014 of 30 July 2014 on technical characteristics of information and publicity measures pursuant to Regulation (EU) No 514/2014 of the European Parliament and of the Council laying down general provisions on the Asylum, Migration and Integration Fund and on the instrument for financial support for police cooperation, prevention and combating crime and crisis management"
+   },
+   {
+    "celex": "32014R1062",
+    "act": "Reg 1062/2014",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "03",
+    "status": "formalised",
+    "modules": "Chemicals/ReviewProgramme",
+    "title": "Commission Delegated Regulation (EU) No 1062/2014 of 4 August 2014 on the work programme for the systematic examination of all existing active substances contained in biocidal products referred to in Regulation (EU) No 528/2012 of the European Parliament and of the Council  Text with EEA relevance"
    },
    {
     "celex": "32014R1175",
