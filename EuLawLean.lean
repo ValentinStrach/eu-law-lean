@@ -132,6 +132,8 @@ import EuLawLean.Transport.RoadSafetyManagement
 import EuLawLean.Transport.RoadSafetyManagementTests
 import EuLawLean.Transport.Cableway
 import EuLawLean.Transport.CablewayTests
+import EuLawLean.Transport.Tped
+import EuLawLean.Transport.TpedTests
 import EuLawLean.Transport.AviationSafetyContinuation
 import EuLawLean.Transport.AviationSafetyContinuationTests
 import EuLawLean.Transport.CovidCertificates
