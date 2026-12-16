@@ -1733,6 +1733,8 @@ import EuLawLean.Economy.EuroSurveillance
 import EuLawLean.Economy.EuroSurveillanceTests
 import EuLawLean.Economy.Capital
 import EuLawLean.Economy.CapitalTests
+import EuLawLean.Economy.ClaimsBlocking94
+import EuLawLean.Economy.ClaimsBlocking94Tests
 import EuLawLean.Economy.EuroProtectionExtension
 import EuLawLean.Economy.EuroProtectionExtensionTests
 import EuLawLean.Economy.ExclusionDatabase
