@@ -1,6 +1,6 @@
 {
   "32020R0521": {
-    "version": "32020R0521",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -15,7 +15,8 @@
       "4",
       "5"
     ],
+    "note": "All 5 articles. The detailed amendments of Regulation 2016/369 in the Annex are not modelled.",
     "partly": [],
-    "note": "All 5 articles. The detailed amendments of Regulation 2016/369 in the Annex are not modelled."
+    "version": "32020R0521"
   }
 }
