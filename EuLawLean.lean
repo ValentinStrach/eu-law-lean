@@ -2485,3 +2485,5 @@ import EuLawLean.Migration.TalentPool
 import EuLawLean.Migration.TalentPoolTests
 import EuLawLean.Trade.FDIScreening2026
 import EuLawLean.Trade.FDIScreening2026Tests
+import EuLawLean.IP.CompulsoryLicensing
+import EuLawLean.IP.CompulsoryLicensingTests
