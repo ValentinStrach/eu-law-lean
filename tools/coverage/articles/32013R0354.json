@@ -1,0 +1,50 @@
+{
+  "32013R0354": {
+    "version": "32013R0354",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9a",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "18"
+    ],
+    "partly": [
+      "9",
+      "10",
+      "17"
+    ],
+    "note": "Partial: Art. 9(1) Member State notification modelled, the language duty of Art. 9(2) only as a Boolean; Art. 10 referral to the coordination group modelled, the arbitration details not; Art. 17 as a Boolean information duty. Not modelled: the Annex change tables and criteria, the form content, fees, appeals, and the mutual recognition details of Arts. 35 and 36 of Regulation 528/2012."
+  }
+}
