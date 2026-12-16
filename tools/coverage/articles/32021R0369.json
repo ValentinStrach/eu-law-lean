@@ -1,0 +1,15 @@
+{
+  "32021R0369": {
+    "version": "32021R0369",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "Both articles (original text). The Annex is modelled for its section architecture (14 sections), its five defined terms and the shared-information rule; the message formats and data elements are not modelled."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "31969R0549": {
+    "version": "01969R0549-20100101",
+    "articles": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "4",
+      "4b",
+      "4c",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "1a",
+      "2",
+      "3",
+      "4",
+      "4b",
+      "4c",
+      "5"
+    ],
+    "partly": [],
+    "note": "All 8 article ids (consolidated 01.01.2010). The reduced Art. 12 scopes, the Europol exception, the local staff exclusions and the three satellite institutions are modelled; the Art. 2 beneficiary list is modelled by its bounds, not item by item."
+  }
+}

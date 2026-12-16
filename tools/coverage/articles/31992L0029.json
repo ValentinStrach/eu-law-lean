@@ -1,0 +1,37 @@
+{
+  "31992L0029": {
+    "version": "01992L0029-20191120",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "8b",
+      "9",
+      "9a",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "8b",
+      "9",
+      "9a",
+      "10"
+    ],
+    "partly": [],
+    "note": "All 13 article ids (8a and 8b inserted by Directive (EU) 2019/1243). The medical-supplies matrix of Annex II is represented by the vessel categories and the physician/sick-bay thresholds; the detailed medicine lists are not modelled."
+  }
+}

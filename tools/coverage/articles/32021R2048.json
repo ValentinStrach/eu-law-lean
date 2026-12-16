@@ -1,0 +1,23 @@
+{
+  "32021R2048": {
+    "version": "32021R2048",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [],
+    "note": "All 6 articles (never consolidated, plain CELEX version). The Annexes I and II CN codes are modelled as one combined list of 58 codes (the annex distinction is not carried by the cells); the product descriptions are not modelled."
+  }
+}
