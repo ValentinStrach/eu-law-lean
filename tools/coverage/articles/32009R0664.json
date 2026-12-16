@@ -1,0 +1,42 @@
+{
+  "32009R0664": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "12",
+      "14",
+      "15"
+    ],
+    "note": "only consolidated text, the original with Corrigendum OJ L 241, 17.9.2011, p. 35 (Art. 12(2)); time limits in days under Regulation 1182/71 without suspension for Art. 4(3) requests; a Community mandate within 24 months bars authorisation; the expiry depends on the report dates, which are inputs",
+    "partly": [
+      "1",
+      "2",
+      "10",
+      "13"
+    ],
+    "version": "02009R0664-20090820"
+  }
+}
