@@ -169,6 +169,8 @@ import EuLawLean.AIAct.Timeline
 import EuLawLean.Agriculture.AegeanIslands
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
+import EuLawLean.Agriculture.BelgianLessFavouredArea
+import EuLawLean.Agriculture.BelgianLessFavouredAreaTests
 import EuLawLean.Agriculture.OverseasDepartmentsLfa
 import EuLawLean.Agriculture.OverseasDepartmentsLfaTests
 import EuLawLean.Agriculture.RegionalDifferentiation
