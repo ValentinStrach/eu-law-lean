@@ -1561,6 +1561,8 @@ import EuLawLean.Company.DueDiligence
 import EuLawLean.Company.DueDiligenceTests
 import EuLawLean.Company.Accounting
 import EuLawLean.Company.AccountingTests
+import EuLawLean.Company.TaxReportingFormats
+import EuLawLean.Company.TaxReportingFormatsTests
 import EuLawLean.IP.TradeMark
 import EuLawLean.IP.TradeMarkTests
 import EuLawLean.Tax.ExciseCooperation
