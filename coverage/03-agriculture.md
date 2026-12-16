@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 25 formalised, 51 partial (a few articles), 84 to do (formalised in Lean: 47.5 %). Articles: 596 of 2,776 covered (21.5 %), 638 partly, in the 75 of 76 modelled acts that have an article list; 23 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 26 formalised, 51 partial (a few articles), 83 to do (formalised in Lean: 48.1 %). Articles: 629 of 2,809 covered (22.4 %), 638 partly, in the 76 of 77 modelled acts that have an article list; 24 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -107,7 +107,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.50 Approximation of laws and health measures
 
-55 acts, 17 to do.
+55 acts, 16 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -165,7 +165,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32022R0839](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0839) | Reg 2022/839 | EP+C | laying down transitional rules for the packaging and labelling of veterinary medicinal products authorised... | 03, 13 | 0/0 |  | to do |
 | [32023R2419](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2419) | Reg 2023/2419 | EP+C | on the labelling of organic pet food | 03 | 2/0 |  | to do |
 | [32026R1388](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1388) | Reg 2026/1388 | EP+C | on plants obtained by certain new genomic techniques and their products, and amending Regulation (EU) 2017/625 | 03, 15 | 1/0 |  | to do |
-| [32026R1818](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1818) | Reg 2026/1818 | EP+C | on the welfare of dogs and cats and their traceability | 03, 15 | 0/0 |  | to do |
+| [32026R1818](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1818) | Reg 2026/1818 | EP+C | on the welfare of dogs and cats and their traceability | 03, 15 | 0/0 | 33/33 | complete: Welfare of dogs and cats and their traceability Regulation (EU) 2026/1818: scope and exclusions (Arts. 1 to 4), reduced obligations (Art. 5), welfare principles and operator duties with foster home limits (Arts. 6, 7), breeding strategy and close-relative and hybrid prohibitions (Art. 8), notification and approval thresholds (Arts. 9, 10), acquirer information and carer training (Arts. 11, 12), advisory visits and retention (Art. 13), feeding, watering and weaning (Art. 14, Annex I point 1), housing, container rules, outdoor access, light and dimensions (Art. 15, Annex I point 2), health, euthanasia, breeding ages, litter frequency and recuperation (Art. 16, Annex I point 3), tethering, socialisation and enrichments (Art. 17, Annex I point 4), mutilations, neutering and banned handling practices (Art. 18), aesthetic shows (Art. 19), identification and registration deadlines (Art. 20, Annex II), online advertising and verification (Art. 21), training, databases, reporting and data retention (Arts. 22 to 25), entry into the Union and pre-notification (Art. 26), Annex amendments, delegation and committee procedure (Arts. 27 to 29), stricter national rules, evaluation and penalties (Arts. 30 to 32), entry into force and staged application (Art. 33); qualitative welfare assessments are Boolean inputs. |
 
 ## 03.60 Products subject to market organisation
 
