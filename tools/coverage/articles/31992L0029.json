@@ -1,6 +1,6 @@
 {
   "31992L0029": {
-    "version": "01992L0029-20191120",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -31,7 +31,8 @@
       "9a",
       "10"
     ],
+    "note": "All 13 article ids (8a and 8b inserted by Directive (EU) 2019/1243). The medical-supplies matrix of Annex II is represented by the vessel categories and the physician/sick-bay thresholds; the detailed medicine lists are not modelled.",
     "partly": [],
-    "note": "All 13 article ids (8a and 8b inserted by Directive (EU) 2019/1243). The medical-supplies matrix of Annex II is represented by the vessel categories and the physician/sick-bay thresholds; the detailed medicine lists are not modelled."
+    "version": "01992L0029-20191120"
   }
 }

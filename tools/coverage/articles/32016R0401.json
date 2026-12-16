@@ -1,6 +1,6 @@
 {
   "32016R0401": {
-    "version": "32016R0401",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -15,7 +15,8 @@
       "4",
       "5"
     ],
+    "note": "All 5 articles (never consolidated, so the version is the plain CELEX). The Annex II-C volumes are set in the Agreement, not in this Regulation, and are not modelled.",
     "partly": [],
-    "note": "All 5 articles (never consolidated, so the version is the plain CELEX). The Annex II-C volumes are set in the Agreement, not in this Regulation, and are not modelled."
+    "version": "32016R0401"
   }
 }

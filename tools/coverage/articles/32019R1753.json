@@ -1,6 +1,6 @@
 {
   "32019R1753": {
-    "version": "02019R1753-20251201",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -39,7 +39,8 @@
       "16",
       "17"
     ],
+    "note": "All 17 articles (consolidated 01.12.2025). The four-month time limits (Arts. 5 and 6), the admissibility, the actors, the fees and the dates (Arts. 16 and 17) are proved; the Annex content is not modelled.",
     "partly": [],
-    "note": "All 17 articles (consolidated 01.12.2025). The four-month time limits (Arts. 5 and 6), the admissibility, the actors, the fees and the dates (Arts. 16 and 17) are proved; the Annex content is not modelled."
+    "version": "02019R1753-20251201"
   }
 }

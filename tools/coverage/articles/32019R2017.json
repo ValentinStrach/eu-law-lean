@@ -1,6 +1,6 @@
 {
   "32019R2017": {
-    "version": "02019R2017-20210501",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -27,7 +27,8 @@
       "10",
       "11"
     ],
+    "note": "All 11 articles (consolidated 01.05.2021). The scope exclusions, class scale, actor duties and dates are proved; the Annex thresholds are not modelled.",
     "partly": [],
-    "note": "All 11 articles (consolidated 01.05.2021). The scope exclusions, class scale, actor duties and dates are proved; the Annex thresholds are not modelled."
+    "version": "02019R2017-20210501"
   }
 }

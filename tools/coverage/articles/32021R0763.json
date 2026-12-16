@@ -1,6 +1,6 @@
 {
   "32021R0763": {
-    "version": "02021R0763-20241227",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -39,7 +39,8 @@
       "16",
       "17"
     ],
+    "note": "All 17 articles (consolidated 27.12.2024). The Annex templates are represented by the reference and remittance dates, not modelled line by line.",
     "partly": [],
-    "note": "All 17 articles (consolidated 27.12.2024). The Annex templates are represented by the reference and remittance dates, not modelled line by line."
+    "version": "02021R0763-20241227"
   }
 }

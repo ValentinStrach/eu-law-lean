@@ -277,6 +277,11 @@ MODELLED = {
         "31991R3579": ("formalised", "Trade/JordanOriginRules", "Council Regulation (EEC) No 3579/91 applying the EEC-Jordan Decision No 3/91 on the HS origin rules (original text): the 1977 Agreement preceding the 1992 application proved; the Decision applying in the Community with its text attached (Art. 1); the application from 1 January 1992 with both boundaries proved, and the entry rule proved one day after publication for any date (Art. 2). The attached Decision is absent from the CELEX text and is not modelled."),
         "31991R3580": ("formalised", "Trade/JordanSpainOriginRules", "Council Regulation (EEC) No 3580/91 applying the EEC-Jordan Decision No 4/91 after the Spain and Portugal accession (original text): the Decision applying in the Community with its text attached (Art. 1); the application from 1 January 1992 with both boundaries proved, and the entry on the publication day itself, proved for any date and contrasted in the docstring with the sibling Regulation 3579/91's day-following rule (Art. 2). The attached Decision is absent from the CELEX text and is not modelled."),
         "32016R1076": ("formalised", "Trade/AcpArrangements", "Regulation (EU) 2016/1076 on the ACP arrangements (consolidated 20.08.2020): the 96 eligible Chapters of 1 to 97 with Chapter 93 excluded, all four boundaries proved (Art. 4); the two zero-duty headings, rice and sugar, proved in the list (Arts. 7 and 8); the safeguard durations where the outermost regions get exactly double, the extension exactly doubling the initial period and the provisional measure included within it, all proved (Art. 17); the scope of Annex I with the Commission's amendment power (Arts. 2 and 3); the origin and cooperation provisions (Arts. 5 and 6); the safeguard procedure including the critical-circumstances provisional measures (Arts. 9 to 18); the committee procedure and the exceptional territorial measures (Arts. 19 and 20); the adaptation power and the delegation dates (Arts. 21 and 22); the annual report and the repeal of Regulation 1528/2007 (Arts. 23 and 24); entry on the twentieth day following publication, proved for any date (Art. 25). Not modelled: the Annexes' lists."),
+    "31975L0273": ("formalised", "Agriculture/LessFavouredAreas", "Council Directive 75/273/EEC on the Italian less-favoured farming areas (consolidated 20.11.1992): the three categories of Art. 3(3), (4) and (5) of Directive 75/268, with an area kind for each proved to map into them, and the listed-or-not membership (Art. 1); the communication to the Commission by the end of 1975, both boundary dates proved, over 240 days after the adoption (Art. 2); the single addressee, the Italian Republic, proved to be one against the 27 Member States (Art. 3). Not modelled: the Annex listing the areas."),
+    "31976L0631": ("formalised", "Agriculture/OverseasDepartmentsLfa", "Council Directive 76/631/EEC on the less-favoured areas of the French overseas departments (original text): the four departments, proved distinct with membership tests, and the three categories of Directive 75/268 with the listed-or-not membership (Art. 1); the communication by the end of 1976, both boundary dates proved and over 160 days after the 20 July 1976 adoption (Art. 2); the single addressee, the French Republic, proved against the 27 Member States (Art. 3). Not modelled: the Annex tables."),
+    "31973L0440": ("formalised", "Agriculture/RegionalDifferentiation", "Council Directive 73/440/EEC on the regional differentiation of the agricultural measures (original text): the 75 % main-occupation threshold with both boundaries and the full area proved (Art. 1(1)); the 70 % released-land threshold with both boundaries, the two thresholds ordered and a share between them proved to qualify only for the second (Art. 1(2)(b)); the one-year reference period boundary (Art. 1(2)(b)); the three age groups of farmers and the two-or-three group combinations, one and four refused (Art. 3(2)); the guidance measures applying only where neither of the other two Directives applies (Art. 1(4)); the region definer proved not the Commission (Art. 5); addressees all the Member States (Art. 6)."),
+    "31979R0270": ("formalised", "Agriculture/AdvisoryServices", "Council Regulation (EEC) No 270/79 on the Italian agricultural advisory services (consolidated 01.01.1995): the two reimbursement rates, 50 % in the Mezzogiorno and 40 % elsewhere, with the per-adviser aid computed at 6 250 and 5 000 ECU of the 12 500 standard amount, the Mezzogiorno aid proved a quarter higher (Art. 11); the six-year maximum aid boundary (Art. 11); the 60 % Mezzogiorno share boundary, both sides (Art. 11); the outline plan reviewed at least every four years, both sides (Art. 2); the three adviser kinds proved distinct (Art. 3); the reimbursement deadline of 1 July of the following year and the annual report one month later, both computed, and entry into force on 17 February 1979, eight days after the publication (Arts. 12, 13 and 15). The Annex is not modelled."),
+    "31974R1728": ("formalised", "Agriculture/AgriculturalResearchCoordination", "Council Regulation (EEC) No 1728/74 on the coordination of agricultural research (consolidated 05.06.2003): the four exchange forms, proved distinct (Art. 4); the two Council measures, the coordination and the joint projects, with the Art. 43 procedure proved distinct from the Art. 8 committee for the measures themselves (Art. 5); the committee of Member State representatives chaired by the Commission, two components, and the one-month committee period with a computed deadline (Arts. 7 and 8); the financial contribution decided by the Council, proved not the Commission (Art. 10); the periodic report with its four contents and two addressees (Art. 11). The research topics are not modelled."),
     "32015R0754": ("formalised", "Customs/CodifiedTrq", "Regulation (EU) 2015/754 on the tariff quotas for high-quality beef, pigmeat, poultrymeat, wheat and brans (codification of Regulation 774/94, original text): the six quotas with their volumes, duties and CN codes as data (20 000 t of beef at 20 %, the rest duty-free but the brans at EUR 30,60 or 62,25 per tonne per code band, 820 000 t and 19 codes in total) (Arts. 1 to 6); the inherited delegation from 9 April 2014 with its five-year period, report, opposition, revocation and 2+2-month objection figures, proved to predate the codification itself (Arts. 7 and 9); the three kinds of administration provisions (Art. 8); the CMO Committee, the examination procedure and the quarter-of-members termination of the written procedure with its two-sided boundary (Art. 10); the repeal of Regulation 774/94 (Art. 11); entry into force on 8 June 2015, the twentieth day after publication (Art. 12). Not modelled: the Annexes I and II of the codification."),
     "32016R0300": ("formalised", "Institutions/PublicOfficeholders", "Council Regulation (EU) 2016/300 on the emoluments of EU high-level public office holders (original text): the five covered institutions and the after-4-March-2016 scope (Art. 1); the 19 salary percentages of the table with the 138 % maximum and 90 % minimum (Art. 2); the residence allowance of 15 % proved monotone (Art. 5); the 50 % removal-ceiling excess by exact cross-multiplication with both boundaries (Art. 4); the 16 entertainment rows and the 3 special duty amounts (Arts. 7 and 8); the transitional allowance duration clamped to 6-24 months with its bounds, and the six service bands (40 to 65 %) checked at each boundary (Art. 10); the five early-drawdown coefficients (Art. 11); the pension doubling of the Staff Regulations rate and the twelfth-per-month share (Art. 12); disablement rates 30/60 %, the 7-year replacement, death-in-service continuation (Arts. 14 and 16); survivor rates 60/10/20 %, 36 % and the 12 % floor (Art. 18); sole-benefit non-accumulation, the opt-in deadline of 4 September 2016 with both boundaries, and five repealed acts (Arts. 21, 24 and 25); entry into force on 4 March 2016, the publication day itself (Art. 26). Not modelled: the Staff Regulations provisions referred to mutatis mutandis."),
     "32009R0617": ("formalised", "Customs/HiltonBeef", "Regulation (EC) No 617/2009 opening the autonomous tariff quota for high-quality beef (consolidated 01.07.2012): the 21 500 tonnes of Order 09.4449 over four CN codes at 0 %, increased to 48 200 tonnes from 1 August 2012 (26 700 more), the July-to-June quota year with its start-year function proved on both sides of July, and the within-quota boundary at the exact volume (Art. 1); the implementing-act management and the suspension if the United States or Canada miss their Memorandum steps with both MoUs named (Art. 2); the CMO Management Committee and the Art. 5 examination procedure (Art. 2a); entry into force on 18 July 2009, the third day after publication, with application from 1 August 2009 (Art. 3). Not modelled: the licence administration."),
@@ -1549,7 +1554,8 @@ def art_cell(a):
     s = a.get("art")
     if not s:
         return ""
-    return f"{s['covered']}/{s['total']}" + (f", {s['partly']} partly" if s["partly"] else "")
+    return (f"{s['covered']}/{s['total']}" + (f", {s['partly']} partly" if s["partly"] else "")
+            + ("; annexes partial" if s.get("annexes_partial") else ""))
 
 
 def art_stats(xs):
@@ -1558,6 +1564,8 @@ def art_stats(xs):
     lst = [a for a in mod if a.get("art")]
     return {"modelled": len(mod), "listed": len(lst),
             "complete": sum(1 for a in lst if a["art"]["complete"]),
+            "complete_annexes_partial": sum(1 for a in lst if a["art"]["complete"]
+                                            and a["art"].get("annexes_partial")),
             "covered": sum(a["art"]["covered"] for a in lst),
             "partly": sum(a["art"]["partly"] for a in lst),
             "total": sum(a["art"]["total"] for a in lst)}
@@ -1967,6 +1975,8 @@ def write(acts, labels, repertoire, excluded, warnings):
         if s == "formalised":
             nf = sum(1 for a in main if shown_status(a) == "core provisions")
             w(f"| of which complete (every article covered) | {c[s] - nf} | {pct(c[s] - nf, n)} |")
+            w(f"| of which complete, annexes partly modelled | {st['complete_annexes_partial']} | "
+              f"{pct(st['complete_annexes_partial'], n)} |")
             w(f"| of which core provisions | {nf} | {pct(nf, n)} |")
     w(f"| **total** | **{n}** | 100 % |")
     w("")
@@ -2151,7 +2161,9 @@ def write(acts, labels, repertoire, excluded, warnings):
       "article in force is covered (see Articles below), otherwise *core provisions* for a "
       "formalised act and *partial* for a partial one (and *to do* for the rest). The counts of "
       "formalised and partial acts do not depend on the article lists; complete acts are counted "
-      "among the formalised ones. Acts that are source acts of a domain in `tools/crossref/fetch.py` "
+      "among the formalised ones. Annexes are not articles: a complete act whose annexes, or an "
+      "outside text its articles rely on, are only partly modelled is flagged *annexes partial* "
+      "(key `\"annexes\": \"partial\"` in its article file) and counted on a separate line. Acts that are source acts of a domain in `tools/crossref/fetch.py` "
       "(parsed, read-only) are flagged \"cross-references checked\" but this is not coverage: "
       "they count as to do unless modelled. The script also scans "
       "the headings of module docstrings and warns about acts named there but missing from "
@@ -2374,7 +2386,8 @@ def progress_svg(main, dark=False):
 def alt_articles(main):
     st = art_stats(main)
     return (f"articles: {st['covered']} of {st['total']} in modelled acts covered "
-            f"({pct(st['covered'], st['total'])}), {st['complete']} acts complete")
+            f"({pct(st['covered'], st['total'])}), {st['complete']} acts complete "
+            f"({st['complete_annexes_partial']} with annexes partly modelled)")
 
 
 def write_readme_progress(main):

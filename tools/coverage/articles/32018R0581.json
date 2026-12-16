@@ -1,6 +1,6 @@
 {
   "32018R0581": {
-    "version": "32018R0581",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -17,7 +17,8 @@
       "5",
       "6"
     ],
+    "note": "All 6 articles modelled; the implementing lists of eligible CN headings and equivalent certificates are not modelled as data. No consolidated version; the plain CELEX is the version field.",
     "partly": [],
-    "note": "All 6 articles modelled; the implementing lists of eligible CN headings and equivalent certificates are not modelled as data. No consolidated version; the plain CELEX is the version field."
+    "version": "32018R0581"
   }
 }

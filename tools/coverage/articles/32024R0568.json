@@ -1,6 +1,6 @@
 {
   "32024R0568": {
-    "version": "02024R0568-20240214",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -41,7 +41,8 @@
       "17",
       "18"
     ],
+    "note": "All 18 articles. The annexes are modelled only in part as data: the annual fees of Annex III and the reduction rates of Annex V; the fee tables of Annexes I, II and IV, the performance information of Annex VI and the correlation table of Annex VII are not modelled.",
     "partly": [],
-    "note": "All 18 articles. The annexes are modelled only in part as data: the annual fees of Annex III and the reduction rates of Annex V; the fee tables of Annexes I, II and IV, the performance information of Annex VI and the correlation table of Annex VII are not modelled."
+    "version": "02024R0568-20240214"
   }
 }

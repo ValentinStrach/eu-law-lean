@@ -1,6 +1,6 @@
 {
   "32021R1042": {
-    "version": "32021R1042",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -11,7 +11,8 @@
       "2",
       "3"
     ],
+    "note": "All 3 articles (original text). The Annex is modelled for its Sections 1 to 4 (communication, protocols, the five security measures, exchange methods); the rest of the Annex is technical message-format data not modelled.",
     "partly": [],
-    "note": "All 3 articles (original text). The Annex is modelled for its Sections 1 to 4 (communication, protocols, the five security measures, exchange methods); the rest of the Annex is technical message-format data not modelled."
+    "version": "32021R1042"
   }
 }

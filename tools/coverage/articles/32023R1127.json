@@ -1,6 +1,6 @@
 {
   "32023R1127": {
-    "version": "32023R1127",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -25,7 +25,8 @@
       "9",
       "10"
     ],
+    "note": "All 10 articles (original text). The Annex I cost items and Annex II coefficients are represented by the modelled rounding and designation coefficients, not copied.",
     "partly": [],
-    "note": "All 10 articles (original text). The Annex I cost items and Annex II coefficients are represented by the modelled rounding and designation coefficients, not copied."
+    "version": "32023R1127"
   }
 }

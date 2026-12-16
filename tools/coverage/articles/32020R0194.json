@@ -1,6 +1,6 @@
 {
   "32020R0194": {
-    "version": "02020R0194-20210701",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -27,7 +27,8 @@
       "7",
       "8"
     ],
+    "note": "All 11 article ids of the consolidated text (6a to 6c inserted by Regulation 2021/965). The XML message structures of the Annexes are not modelled.",
     "partly": [],
-    "note": "All 11 article ids of the consolidated text (6a to 6c inserted by Regulation 2021/965). The XML message structures of the Annexes are not modelled."
+    "version": "02020R0194-20210701"
   }
 }

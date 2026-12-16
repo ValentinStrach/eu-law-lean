@@ -1,6 +1,6 @@
 {
   "31998R1766": {
-    "version": "31998R1766",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -15,7 +15,8 @@
       "4",
       "5"
     ],
+    "note": "All 5 articles (never consolidated, plain CELEX version). The attached Agreement and Protocol texts are not modelled.",
     "partly": [],
-    "note": "All 5 articles (never consolidated, plain CELEX version). The attached Agreement and Protocol texts are not modelled."
+    "version": "31998R1766"
   }
 }

@@ -1,6 +1,6 @@
 {
   "32004R1480": {
-    "version": "02004R1480-20230306",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -23,7 +23,8 @@
       "8",
       "9"
     ],
+    "note": "All 9 articles modelled; the annex specimens and the list of Commission Decisions are not modelled as data.",
     "partly": [],
-    "note": "All 9 articles modelled; the annex specimens and the list of Commission Decisions are not modelled as data."
+    "version": "02004R1480-20230306"
   }
 }

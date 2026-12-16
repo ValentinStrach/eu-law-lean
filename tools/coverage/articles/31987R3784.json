@@ -1,6 +1,6 @@
 {
   "31987R3784": {
-    "version": "31987R3784",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -39,7 +39,8 @@
       "16",
       "17"
     ],
+    "note": "All 17 listed articles (never consolidated, plain CELEX version). The entry-into-force article, numbered 18 in the text, is modelled but absent from the CELLAR list. The salary tables, printed as images in the OJ, are not modelled.",
     "partly": [],
-    "note": "All 17 listed articles (never consolidated, plain CELEX version). The entry-into-force article, numbered 18 in the text, is modelled but absent from the CELLAR list. The salary tables, printed as images in the OJ, are not modelled."
+    "version": "31987R3784"
   }
 }

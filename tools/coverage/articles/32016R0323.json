@@ -1,6 +1,6 @@
 {
   "32016R0323": {
-    "version": "02016R0323-20260212",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -43,7 +43,8 @@
       "16",
       "17"
     ],
+    "note": "All 19 articles modelled; the data structures of the Annex I tables and the codes of Annex II are not modelled.",
     "partly": [],
-    "note": "All 19 articles modelled; the data structures of the Annex I tables and the codes of Annex II are not modelled."
+    "version": "02016R0323-20260212"
   }
 }

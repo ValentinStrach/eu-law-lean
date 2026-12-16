@@ -1,6 +1,6 @@
 {
   "32018R0196": {
-    "version": "02018R0196-20250423",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -23,7 +23,8 @@
       "8",
       "9"
     ],
+    "note": "All 9 articles modelled; the product lists of Annexes I and II and the correlation table of Annex IV are not modelled as data (they change with every delegated act under Art. 3). In the consolidated version the additional duty of Art. 2 is 0 % and the Art. 3(4) suspension stands.",
     "partly": [],
-    "note": "All 9 articles modelled; the product lists of Annexes I and II and the correlation table of Annex IV are not modelled as data (they change with every delegated act under Art. 3). In the consolidated version the additional duty of Art. 2 is 0 % and the Art. 3(4) suspension stands."
+    "version": "02018R0196-20250423"
   }
 }

@@ -1,6 +1,6 @@
 {
   "31977R0495": {
-    "version": "01977R0495-20061223",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -15,7 +15,8 @@
       "4",
       "5"
     ],
+    "note": "All 5 articles (consolidated 23.12.2006). The points per hour, the 14-hour threshold, the one-month retention and the 42 absence points are proved; the salary tables are not modelled.",
     "partly": [],
-    "note": "All 5 articles (consolidated 23.12.2006). The points per hour, the 14-hour threshold, the one-month retention and the 42 absence points are proved; the salary tables are not modelled."
+    "version": "01977R0495-20061223"
   }
 }

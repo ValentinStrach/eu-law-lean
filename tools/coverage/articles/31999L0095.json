@@ -1,6 +1,6 @@
 {
   "31999L0095": {
-    "version": "31999L0095",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -31,7 +31,8 @@
       "12",
       "13"
     ],
+    "note": "All 13 articles (never consolidated, plain CELEX version). The ILO 180 hours-and-rest figures are in the Agreement annexed to Directive 1999/63/EC, not in this act, and are not modelled here.",
     "partly": [],
-    "note": "All 13 articles (never consolidated, plain CELEX version). The ILO 180 hours-and-rest figures are in the Agreement annexed to Directive 1999/63/EC, not in this act, and are not modelled here."
+    "version": "31999L0095"
   }
 }

@@ -1,6 +1,6 @@
 {
   "31993L0103": {
-    "version": "01993L0103-20070627",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -33,7 +33,8 @@
       "13",
       "14"
     ],
+    "note": "All 14 articles (consolidated 27.06.2007). The length thresholds and the muster-list triggers are proved; the detailed Annex requirements are represented by their structure.",
     "partly": [],
-    "note": "All 14 articles (consolidated 27.06.2007). The length thresholds and the muster-list triggers are proved; the detailed Annex requirements are represented by their structure."
+    "version": "01993L0103-20070627"
   }
 }

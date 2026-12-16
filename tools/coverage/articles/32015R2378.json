@@ -1,6 +1,6 @@
 {
   "32015R2378": {
-    "version": "02015R2378-20260101",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -29,7 +29,8 @@
       "4",
       "5"
     ],
+    "note": "All 12 articles modelled as the mapping from each exchange kind to its Annex; the content of the Annexes (forms, notification data, formats) is not modelled.",
     "partly": [],
-    "note": "All 12 articles modelled as the mapping from each exchange kind to its Annex; the content of the Annexes (forms, notification data, formats) is not modelled."
+    "version": "02015R2378-20260101"
   }
 }

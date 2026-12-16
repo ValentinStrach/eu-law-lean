@@ -1,5 +1,6 @@
 {
   "32001R1338": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -30,6 +31,7 @@
       "12",
       "13"
     ],
+    "note": "The content of Decision ECB/2010/14, Regulation 1210/2010, national criminal law and the early warning system are not modelled.",
     "version": "02001R1338-20090123"
   }
 }

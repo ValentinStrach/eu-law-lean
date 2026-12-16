@@ -1,6 +1,6 @@
 {
   "32021R1755": {
-    "version": "02021R1755-20260212",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -43,7 +43,8 @@
       "17",
       "18"
     ],
+    "note": "All 19 articles modelled; the Annex I allocation steps and the Annexes II and III templates are not modelled. Asticle 4(2) amount proved against the Annex I factor sum.",
     "partly": [],
-    "note": "All 19 articles modelled; the Annex I allocation steps and the Annexes II and III templates are not modelled. Asticle 4(2) amount proved against the Annex I factor sum."
+    "version": "02021R1755-20260212"
   }
 }

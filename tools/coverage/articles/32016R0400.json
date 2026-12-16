@@ -1,6 +1,6 @@
 {
   "32016R0400": {
-    "version": "32016R0400",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -35,7 +35,8 @@
       "14",
       "15"
     ],
+    "note": "All 15 articles (never consolidated, plain CELEX version). The Annex XV-C volumes sit in the Agreement, not in this Regulation; the prima facie factors of Art. 5(5) are not enumerated.",
     "partly": [],
-    "note": "All 15 articles (never consolidated, plain CELEX version). The Annex XV-C volumes sit in the Agreement, not in this Regulation; the prima facie factors of Art. 5(5) are not enumerated."
+    "version": "32016R0400"
   }
 }

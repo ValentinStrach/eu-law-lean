@@ -1,6 +1,6 @@
 {
   "31992R3955": {
-    "version": "31992R3955",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -15,7 +15,8 @@
       "4",
       "5"
     ],
+    "note": "All 5 articles (never consolidated, plain CELEX version). The attached Agreement and Declaration texts are not modelled.",
     "partly": [],
-    "note": "All 5 articles (never consolidated, plain CELEX version). The attached Agreement and Declaration texts are not modelled."
+    "version": "31992R3955"
   }
 }

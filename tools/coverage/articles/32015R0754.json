@@ -1,6 +1,6 @@
 {
   "32015R0754": {
-    "version": "32015R0754",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -29,7 +29,8 @@
       "11",
       "12"
     ],
+    "note": "All 12 articles (never consolidated, plain CELEX version). Annexes I and II (repeal list and correlation table of the codification) are not modelled.",
     "partly": [],
-    "note": "All 12 articles (never consolidated, plain CELEX version). Annexes I and II (repeal list and correlation table of the codification) are not modelled."
+    "version": "32015R0754"
   }
 }

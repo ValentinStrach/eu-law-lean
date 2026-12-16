@@ -1,6 +1,6 @@
 {
   "32023R2720": {
-    "version": "02023R2720-20261117",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -17,7 +17,8 @@
       "5",
       "6"
     ],
+    "note": "All 6 articles; the CN/TARIC codes and product descriptions of the Annex are not modelled, the quota volumes and duties of all 31 rows are. Regulation 2026/2446 extended application and the quota period to 31 December 2027.",
     "partly": [],
-    "note": "All 6 articles; the CN/TARIC codes and product descriptions of the Annex are not modelled, the quota volumes and duties of all 31 rows are. Regulation 2026/2446 extended application and the quota period to 31 December 2027."
+    "version": "02023R2720-20261117"
   }
 }

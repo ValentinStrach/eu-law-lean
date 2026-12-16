@@ -1,6 +1,6 @@
 {
   "31992L0057": {
-    "version": "01992L0057-20190726",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -39,7 +39,8 @@
       "14",
       "15"
     ],
+    "note": "All 16 article ids (13a and 13b inserted by Directive (EU) 2019/1243). The prior-notice thresholds and coordinator threshold are proved; the content of Annexes I, II and IV is not modelled.",
     "partly": [],
-    "note": "All 16 article ids (13a and 13b inserted by Directive (EU) 2019/1243). The prior-notice thresholds and coordinator threshold are proved; the content of Annexes I, II and IV is not modelled."
+    "version": "01992L0057-20190726"
   }
 }

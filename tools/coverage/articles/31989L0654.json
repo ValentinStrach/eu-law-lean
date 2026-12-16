@@ -1,6 +1,6 @@
 {
   "31989L0654": {
-    "version": "01989L0654-20190726",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -31,7 +31,8 @@
       "10",
       "11"
     ],
+    "note": "All 13 article ids (9a and 9b inserted by Directive (EU) 2019/1243). The detailed requirements of Annexes I and II are represented by their structure.",
     "partly": [],
-    "note": "All 13 article ids (9a and 9b inserted by Directive (EU) 2019/1243). The detailed requirements of Annexes I and II are represented by their structure."
+    "version": "01989L0654-20190726"
   }
 }

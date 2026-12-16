@@ -1,6 +1,6 @@
 {
   "32016R1076": {
-    "version": "02016R1076-20200820",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -55,7 +55,8 @@
       "24",
       "25"
     ],
+    "note": "All 25 articles (consolidated 20.08.2020). The Chapter eligibility of Art. 4, the zero-duty headings, the doubled safeguard durations of Art. 17 and the delegation dates are proved; the Annexes' lists and the detailed origin rules are not modelled.",
     "partly": [],
-    "note": "All 25 articles (consolidated 20.08.2020). The Chapter eligibility of Art. 4, the zero-duty headings, the doubled safeguard durations of Art. 17 and the delegation dates are proved; the Annexes' lists and the detailed origin rules are not modelled."
+    "version": "02016R1076-20200820"
   }
 }
