@@ -1,0 +1,17 @@
+{
+  "32021R1042": {
+    "version": "32021R1042",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All 3 articles (original text). The Annex is modelled for its Sections 1 to 4 (communication, protocols, the five security measures, exchange methods); the rest of the Annex is technical message-format data not modelled."
+  }
+}

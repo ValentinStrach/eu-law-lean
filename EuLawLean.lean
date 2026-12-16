@@ -1587,6 +1587,8 @@ import EuLawLean.Company.TaxReportingFormats
 import EuLawLean.Company.TaxReportingFormatsTests
 import EuLawLean.Company.Esrs
 import EuLawLean.Company.EsrsTests
+import EuLawLean.Company.BrisSpecs
+import EuLawLean.Company.BrisSpecsTests
 import EuLawLean.IP.TradeMark
 import EuLawLean.IP.TradeMarkTests
 import EuLawLean.Tax.ExciseCooperation
