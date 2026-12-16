@@ -1,0 +1,42 @@
+{
+  "31987L0217": {
+    "version": "01987L0217-20180704",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "partly": [
+      "1"
+    ],
+    "note": "Partial: Art. 1 modelled for its objective only, the without-prejudice clause to Directive 83/477/EEC is stated but not modelled. The Annex's sampling and analysis methods are not modelled beyond the equivalence rule of Art. 6(2)."
+  }
+}
