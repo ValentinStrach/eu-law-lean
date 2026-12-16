@@ -1059,6 +1059,8 @@ import EuLawLean.Trade.IsraelOriginRules
 import EuLawLean.Trade.IsraelOriginRulesTests
 import EuLawLean.Trade.CyprusOriginRules
 import EuLawLean.Trade.CyprusOriginRulesTests
+import EuLawLean.Trade.IsraelSpainOriginRules
+import EuLawLean.Trade.IsraelSpainOriginRulesTests
 import EuLawLean.Trade.GeorgiaCircumvention
 import EuLawLean.Trade.GeorgiaCircumventionTests
 import EuLawLean.Trade.MoldovaSafeguard
