@@ -168,6 +168,20 @@ def vmsProvided (requested : Bool) : Bool := requested
 /-- Without request, nothing is due. -/
 theorem no_request_no_vms : vmsProvided false = false := rfl
 
+/-! ## Arts. 21 and 24: contacts, inspections and data protection -/
+
+/-- Art. 21(1): a point of contact receives the port inspection reports. -/
+def contactDesignated (isContact : Bool) : Bool := isContact
+
+/-- Art. 21(1): without a contact, the reports cannot be received. -/
+theorem contact_required : contactDesignated false = false := rfl
+
+/-- Art. 24(1): confidentiality and personal data protection are ensured. -/
+def dataProtected (protected : Bool) : Bool := protected
+
+/-- Art. 24(1): unprotected data fail the obligation. -/
+theorem data_must_be_protected : dataProtected false = false := rfl
+
 /-! ## Arts. 22, 23, 25 to 27: reporting, delegation, entry into force -/
 
 /-- Art. 22: the monthly by-catch report on the 15th day. -/
