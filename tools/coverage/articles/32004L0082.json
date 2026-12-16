@@ -1,0 +1,28 @@
+{
+  "32004L0082": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "8"
+    ],
+    "note": "original text, never amended; repealed by Regulation (EU) 2025/12 from two years after the router starts operations, a date that is an input; amounts are whole euros and retention periods whole hours; fault, dissuasiveness and later needs are Boolean inputs",
+    "partly": [
+      "2",
+      "6",
+      "7"
+    ],
+    "version": "32004L0082"
+  }
+}
