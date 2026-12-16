@@ -1960,6 +1960,8 @@ import EuLawLean.Energy.OilAndMethaneTests
 import EuLawLean.Economy.Misc
 import EuLawLean.Economy.OwnResourcesMeasures
 import EuLawLean.Economy.OwnResourcesMeasuresTests
+import EuLawLean.Economy.PlasticOwnResource
+import EuLawLean.Economy.PlasticOwnResourceTests
 import EuLawLean.Economy.ECBCapitalIncrease
 import EuLawLean.Economy.ECBCapitalIncreaseTests
 import EuLawLean.Economy.ECBForeignReserveCall
