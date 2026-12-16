@@ -1,5 +1,6 @@
 {
   "32014R0513": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -36,6 +37,7 @@
       "15",
       "16"
     ],
+    "note": "The Annex III national amounts are not modelled; the Art. 6 allocation key is computed from inputs.",
     "version": "32014R0513"
   }
 }

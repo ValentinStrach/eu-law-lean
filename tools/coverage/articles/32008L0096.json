@@ -1,6 +1,6 @@
 {
   "32008L0096": {
-    "version": "02008L0096-20191216",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -51,7 +51,8 @@
       "15",
       "16"
     ],
+    "note": "All 23 article ids (consolidated 16.12.2019, Directive 2019/1936). The deadlines, the tunnel cycle, the three-year operation rule and the expert-team rule are proved; the Annexes' content is not modelled.",
     "partly": [],
-    "note": "All 23 article ids (consolidated 16.12.2019, Directive 2019/1936). The deadlines, the tunnel cycle, the three-year operation rule and the expert-team rule are proved; the Annexes' content is not modelled."
+    "version": "02008L0096-20191216"
   }
 }

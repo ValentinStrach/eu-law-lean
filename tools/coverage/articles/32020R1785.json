@@ -1,6 +1,6 @@
 {
   "32020R1785": {
-    "version": "32020R1785",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -19,7 +19,8 @@
       "6",
       "7"
     ],
+    "note": "All 7 articles (never consolidated, so the version is the plain CELEX); the Annex (two Orders, CN headings and 15 000 tonnes each) is modelled as data, the product descriptions are not.",
     "partly": [],
-    "note": "All 7 articles (never consolidated, so the version is the plain CELEX); the Annex (two Orders, CN headings and 15 000 tonnes each) is modelled as data, the product descriptions are not."
+    "version": "32020R1785"
   }
 }

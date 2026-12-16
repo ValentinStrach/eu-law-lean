@@ -1,6 +1,6 @@
 {
   "32024R2984": {
-    "version": "32024R2984",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -13,7 +13,8 @@
       "3",
       "4"
     ],
+    "note": "All 4 articles (original text). The Annex templates are represented by the three kinds and their tables, not modelled field by field.",
     "partly": [],
-    "note": "All 4 articles (original text). The Annex templates are represented by the three kinds and their tables, not modelled field by field."
+    "version": "32024R2984"
   }
 }

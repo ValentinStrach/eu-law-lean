@@ -1,6 +1,6 @@
 {
   "31989R2840": {
-    "version": "31989R2840",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -11,7 +11,8 @@
       "2",
       "3"
     ],
+    "note": "All 3 articles (never consolidated, plain CELEX version). The text of the attached Decision is not reproduced in the retrieved CELEX text and is not modelled.",
     "partly": [],
-    "note": "All 3 articles (never consolidated, plain CELEX version). The text of the attached Decision is not reproduced in the retrieved CELEX text and is not modelled."
+    "version": "31989R2840"
   }
 }

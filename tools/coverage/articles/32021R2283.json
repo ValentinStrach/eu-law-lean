@@ -1,6 +1,6 @@
 {
   "32021R2283": {
-    "version": "02021R2283-20260701",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -15,7 +15,8 @@
       "4",
       "5"
     ],
+    "note": "All 5 articles; the Annex quota rows (126 Order numbers with volumes, units, duties and periods) are modelled as data, the CN and TARIC codes and descriptions are not. Regulation 2025/1292 (Russia/Belarus exclusion from 1 July 2025) is modelled.",
     "partly": [],
-    "note": "All 5 articles; the Annex quota rows (126 Order numbers with volumes, units, duties and periods) are modelled as data, the CN and TARIC codes and descriptions are not. Regulation 2025/1292 (Russia/Belarus exclusion from 1 July 2025) is modelled."
+    "version": "02021R2283-20260701"
   }
 }

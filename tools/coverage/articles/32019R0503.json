@@ -1,6 +1,6 @@
 {
   "32019R0503": {
-    "version": "32019R0503",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -21,7 +21,8 @@
       "7",
       "8"
     ],
+    "note": "All 8 articles (original text). The Annex of border-crossing stations and terminals is not modelled; the nine-month validity and sunset are.",
     "partly": [],
-    "note": "All 8 articles (original text). The Annex of border-crossing stations and terminals is not modelled; the nine-month validity and sunset are."
+    "version": "32019R0503"
   }
 }

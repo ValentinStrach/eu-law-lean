@@ -1,5 +1,6 @@
 {
   "32002L0049": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -38,7 +39,7 @@
       "15",
       "16"
     ],
-    "version": "02002L0049-20210729",
-    "note": "The Lden formula of Annex I(1) is an image in the CELLAR text: the evening and night penalties were not read and remain parameters (LdenWeights). Every article is modelled; that annex formula is not."
+    "note": "The Lden formula of Annex I(1) is an image in the CELLAR text: the evening and night penalties were not read and remain parameters (LdenWeights). Every article is modelled; that annex formula is not.",
+    "version": "02002L0049-20210729"
   }
 }

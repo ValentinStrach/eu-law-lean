@@ -1,6 +1,6 @@
 {
   "31992L0104": {
-    "version": "01992L0104-20070627",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -33,7 +33,8 @@
       "13",
       "14"
     ],
+    "note": "All 14 articles (consolidated 27.06.2007, amendment 2007/30). The Annex requirements are represented by their structure.",
     "partly": [],
-    "note": "All 14 articles (consolidated 27.06.2007, amendment 2007/30). The Annex requirements are represented by their structure."
+    "version": "01992L0104-20070627"
   }
 }

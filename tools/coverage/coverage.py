@@ -1549,7 +1549,8 @@ def art_cell(a):
     s = a.get("art")
     if not s:
         return ""
-    return f"{s['covered']}/{s['total']}" + (f", {s['partly']} partly" if s["partly"] else "")
+    return (f"{s['covered']}/{s['total']}" + (f", {s['partly']} partly" if s["partly"] else "")
+            + ("; annexes partial" if s.get("annexes_partial") else ""))
 
 
 def art_stats(xs):
@@ -1558,6 +1559,8 @@ def art_stats(xs):
     lst = [a for a in mod if a.get("art")]
     return {"modelled": len(mod), "listed": len(lst),
             "complete": sum(1 for a in lst if a["art"]["complete"]),
+            "complete_annexes_partial": sum(1 for a in lst if a["art"]["complete"]
+                                            and a["art"].get("annexes_partial")),
             "covered": sum(a["art"]["covered"] for a in lst),
             "partly": sum(a["art"]["partly"] for a in lst),
             "total": sum(a["art"]["total"] for a in lst)}
@@ -1967,6 +1970,8 @@ def write(acts, labels, repertoire, excluded, warnings):
         if s == "formalised":
             nf = sum(1 for a in main if shown_status(a) == "core provisions")
             w(f"| of which complete (every article covered) | {c[s] - nf} | {pct(c[s] - nf, n)} |")
+            w(f"| of which complete, annexes partly modelled | {st['complete_annexes_partial']} | "
+              f"{pct(st['complete_annexes_partial'], n)} |")
             w(f"| of which core provisions | {nf} | {pct(nf, n)} |")
     w(f"| **total** | **{n}** | 100 % |")
     w("")
@@ -2151,7 +2156,9 @@ def write(acts, labels, repertoire, excluded, warnings):
       "article in force is covered (see Articles below), otherwise *core provisions* for a "
       "formalised act and *partial* for a partial one (and *to do* for the rest). The counts of "
       "formalised and partial acts do not depend on the article lists; complete acts are counted "
-      "among the formalised ones. Acts that are source acts of a domain in `tools/crossref/fetch.py` "
+      "among the formalised ones. Annexes are not articles: a complete act whose annexes, or an "
+      "outside text its articles rely on, are only partly modelled is flagged *annexes partial* "
+      "(key `\"annexes\": \"partial\"` in its article file) and counted on a separate line. Acts that are source acts of a domain in `tools/crossref/fetch.py` "
       "(parsed, read-only) are flagged \"cross-references checked\" but this is not coverage: "
       "they count as to do unless modelled. The script also scans "
       "the headings of module docstrings and warns about acts named there but missing from "
@@ -2374,7 +2381,8 @@ def progress_svg(main, dark=False):
 def alt_articles(main):
     st = art_stats(main)
     return (f"articles: {st['covered']} of {st['total']} in modelled acts covered "
-            f"({pct(st['covered'], st['total'])}), {st['complete']} acts complete")
+            f"({pct(st['covered'], st['total'])}), {st['complete']} acts complete "
+            f"({st['complete_annexes_partial']} with annexes partly modelled)")
 
 
 def write_readme_progress(main):

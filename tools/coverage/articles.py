@@ -491,7 +491,7 @@ _covered = None
 
 
 def summary(celex):
-    """{"total", "covered", "partly", "complete", "version"} for an act with a covered list, or
+    """{"total", "covered", "partly", "complete", "version", "annexes_partial"} for an act with a covered list, or
     None. The cached article list is the denominator (offline: None if it is not cached)."""
     global _covered
     if _covered is None:
@@ -510,7 +510,8 @@ def summary(celex):
     covered = [a for a in entry.get("covered", []) if a in arts]
     partly = [a for a in entry.get("partly", []) if a in arts and a not in covered]
     return {"total": len(arts), "covered": len(covered), "partly": len(partly),
-            "complete": len(covered) == len(arts), "version": ref["version"]}
+            "complete": len(covered) == len(arts), "version": ref["version"],
+            "annexes_partial": entry.get("annexes") == "partial"}
 
 
 # ---------------------------------------------------------------- MODELLED keys (no import)

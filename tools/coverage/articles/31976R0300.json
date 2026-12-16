@@ -1,6 +1,6 @@
 {
   "31976R0300": {
-    "version": "01976R0300-20190101",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -15,7 +15,8 @@
       "4",
       "5"
     ],
+    "note": "All 5 articles (consolidated 01.01.2019). The four rates, the weighting, the proration, the retention and the cap are proved; the weighting table itself is not modelled.",
     "partly": [],
-    "note": "All 5 articles (consolidated 01.01.2019). The four rates, the weighting, the proration, the retention and the cap are proved; the weighting table itself is not modelled."
+    "version": "01976R0300-20190101"
   }
 }

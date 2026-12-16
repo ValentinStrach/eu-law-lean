@@ -15,6 +15,7 @@ Repo: /Users/valentin/Documents/Code/eu-law-lean. Goal: monitor, for every model
 ## Data files
 - tools/coverage/articles/<CELEX>.json, one file per act, so that pull requests on different acts never touch the same file (the tooling merges them):
   {"<CELEX>": {"version": "<CELEX of the text used>", "articles": [all article ids in force], "covered": [...], "partly": [...], "note": "optional, short"}}
+- Optional `"annexes": "partial"`: the annexes of the act, or an outside text its articles rely on (a table published as an image, a referenced standard), are only partly modelled. The act can still be complete (annexes are not articles); COVERAGE.md flags it and counts it on a separate line. Say what is missing in the note.
 - Keys sorted, lists in text order, JSON with indent 2, UTF-8, final newline.
 
 ## Tools

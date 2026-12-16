@@ -1,5 +1,6 @@
 {
   "32008L0072": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -58,7 +59,7 @@
       "26",
       "27"
     ],
-    "version": "02008L0072-20220816",
-    "note": "Every article is modelled; the Annex I schedules themselves (crop conditions per genus) are not."
+    "note": "Every article is modelled; the Annex I schedules themselves (crop conditions per genus) are not.",
+    "version": "02008L0072-20220816"
   }
 }
