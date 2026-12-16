@@ -947,6 +947,8 @@ import EuLawLean.Banking.InvestmentFirmsDirective
 import EuLawLean.Banking.InvestmentFirmsDirectiveTests
 import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
+import EuLawLean.Customs.FisheryDutySuspension
+import EuLawLean.Customs.FisheryDutySuspensionTests
 import EuLawLean.Customs.PharmaceuticalInns
 import EuLawLean.Customs.PharmaceuticalInnsTests
 import EuLawLean.Customs.NewsprintDuties
