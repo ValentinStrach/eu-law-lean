@@ -24,10 +24,15 @@
     ],
     "covered": [
       "1",
+      "1a",
+      "1b",
+      "1c",
       "2",
       "3",
       "4",
+      "5",
       "6",
+      "7",
       "7a",
       "8",
       "9",
@@ -39,8 +44,6 @@
       "15",
       "16"
     ],
-    "note": "Partial: Arts. 1a to 1c, 5 and 7 and the Annex lists are left to their headings; the listed persons are data",
-    "partly": [],
     "version": "02011R0359-20260724"
   }
 }

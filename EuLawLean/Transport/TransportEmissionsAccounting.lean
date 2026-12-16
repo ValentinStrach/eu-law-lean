@@ -1,5 +1,6 @@
 import EuLawLean.Time.Calendar
 import EuLawLean.Institutions.OfficialJournal
+import EuLawLean.Institutions.DelegationClause
 
 /-!
 # Greenhouse gas emissions accounting of transport services: Regulation (EU) 2026/1030
@@ -164,5 +165,94 @@ theorem entryDate_offset (d : Date) : (entryDate d).toDays = d.toDays + 20 :=
 /-- Art. 20: entry into force precedes the general application date. -/
 theorem entry_before_application : (entryDate publication).toDays < applicationDate.toDays := by
   decide
+
+/-! ## Definitions, output data, verification, conformity assessment bodies and the delegation
+(Arts. 2, 9, 13, 14 and 17) -/
+
+/-- Art. 2(9), (10), (17) and (19): primary data come from direct measurement; secondary data
+    are modelled data or default values, the latter used only where primary or modelled data are
+    lacking. -/
+inductive DataKind where
+  | primary | modelled | defaultValue
+  deriving DecidableEq, Repr
+
+/-- Art. 2(10): modelled data and default values are secondary data. -/
+def DataKind.isSecondary : DataKind → Bool
+  | .primary => false
+  | _ => true
+
+/-- Art. 2(17): a default value is used only for lack of primary or modelled data. -/
+def defaultAllowed (primaryAvailable modelledAvailable : Bool) : Bool :=
+  !primaryAvailable && !modelledAvailable
+
+/-- Art. 2(17): with modelled data available a default value is not taken. -/
+theorem modelled_excludes_default : defaultAllowed false true = false := rfl
+
+/-- Art. 2(14) and (15): transport and hub entities provide or organise services; a data
+    intermediary provides emissions information for services starting or ending in the Union
+    without providing or organising them. -/
+def isDataIntermediary (providesInfo providesOrOrganises unionLink : Bool) : Bool :=
+  providesInfo && !providesOrOrganises && unionLink
+
+/-- Art. 9(3)(a) to (d): the four common metrics by type of service. -/
+inductive Metric where
+  | perTonneKm | perTonneHub | perPassengerKm | perPassengerHub
+  deriving DecidableEq, Repr
+
+/-- Art. 9(3): output data contain at least the total CO2e and one common metric. -/
+def outputDataMinimum (totalCO2e : Bool) (metrics : List Metric) : Bool :=
+  totalCO2e && !metrics.isEmpty
+
+/-- Art. 9(3): a total without any metric is not enough. -/
+theorem metric_required : outputDataMinimum true [] = false := rfl
+
+/-- Art. 9(2): external calculation tools must comply with Art. 11 (certified). -/
+def toolUsable (external certified : Bool) : Bool := !external || certified
+
+/-- Art. 13(2)(a) to (d): the four verification points. -/
+def verificationPoints : List String :=
+  ["calculation methodology", "input data sources", "correctness of the calculation",
+    "common metrics"]
+
+/-- Art. 13(6) and (8): proof of compliance is drawn up when the output data comply; data
+    already verified under another Union act ensuring compliance are deemed verified. -/
+def outputVerified (compliant verifiedElsewhere : Bool) : Bool := compliant || verifiedElsewhere
+
+/-- Art. 13(4): incorrect calculations must be corrected before verification completes. -/
+def verificationComplete (incorrect corrected : Bool) : Bool := !incorrect || corrected
+
+/-- Art. 13(7): the list of verified entities is notified to the Commission by 31 March each
+    year. -/
+def listDue (year : Nat) : Date := ⟨year, 3, 31⟩
+
+/-- Art. 13(7): notified on 31 March is in time, on 1 April late. -/
+theorem list_boundary :
+    decide (⟨2027, 3, 31⟩ ≤ listDue 2027) = true ∧ decide ((⟨2027, 4, 1⟩ : Date) ≤ listDue 2027) = false := by
+  decide
+
+/-- Art. 14(1) to (5): a conformity assessment body must be accredited, independent of the
+    entities it assesses, free of conflicting activities and pressures, and equipped. -/
+def bodyQualified (accredited independent noConflict equipped : Bool) : Bool :=
+  accredited && independent && noConflict && equipped
+
+/-- Art. 14(2): a body dependent on the assessed entity is not qualified. -/
+theorem dependence_disqualifies : bodyQualified true false true true = false := rfl
+
+/-- Art. 14(7): the body keeps full responsibility for subcontractors and subsidiaries. -/
+def responsibleForSubcontractor (_subcontracted : Bool) : Bool := true
+
+/-- Art. 17(2): the delegation of Arts. 3(4), 9(4) and 15(5) is for an indeterminate period from
+    1 June 2026; objection period two months extendable by two (Art. 17(6)). -/
+def delegation : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := ⟨2026, 6, 1⟩, periodYears := none, reportMonthsBefore := 0,
+    oppositionMonthsBefore := 0, objectionMonths := 2, extensionMonths := 2 }
+
+/-- Art. 17(2): an indeterminate delegation has no end date and no report date. -/
+theorem indeterminate : delegation.firstEnd = none ∧ delegation.reportBy = none := ⟨rfl, rfl⟩
+
+/-- Art. 17(6): an objection blocks the delegated act. -/
+theorem objection_blocks (n d : Date) (e p c : Bool) :
+    EuLaw.Institutions.DelegationClause.entersIntoForce delegation n d e true p c = false :=
+  EuLaw.Institutions.DelegationClause.objection_blocks _ _ _ _ _ _
 
 end EuLaw.Transport.TransportEmissionsAccounting

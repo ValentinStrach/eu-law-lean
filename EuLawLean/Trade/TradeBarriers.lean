@@ -895,4 +895,69 @@ def inForce : Date := EuLaw.Institutions.OfficialJournal.entryIntoForce publishe
 /-- Art. 18: the Regulation entered into force on 5 November 2015. -/
 theorem inForce_eq : inForce = ⟨2015, 11, 5⟩ := by decide
 
+/-! ## Wave completion: Arts. 1, 2, 8 to 11, 15 and 16 -/
+
+/-- Art. 1, second paragraph: the procedures apply in particular to initiating, conducting and
+    terminating international dispute settlement. -/
+inductive DisputeStage where
+  | initiation | conduct | termination
+  deriving DecidableEq, Repr
+
+/-- Art. 2(1)(e), last indent: related producers may be left out of the Union industry. -/
+def mayExcludeRelated (relatedToExportersOrImporters : Bool) : Bool := relatedToExportersOrImporters
+
+/-- Art. 2(1)(g): services are those for which the Union can conclude agreements under
+    Art. 207 TFEU. -/
+def servicesBasis : String := "Article 207 TFEU"
+
+/-- Art. 2(2): the non-commercial nature of a service under national law is unaffected. -/
+def nonCommercialNatureUnaffected : Bool := true
+
+/-- Art. 8: information goes to the Parliament and the Council for wider implications. -/
+def art8Recipients : List String := ["European Parliament", "Council"]
+
+/-- Art. 9(2)(a): checks with undertakings need their consent. -/
+def checkWithUndertaking (consent : Bool) : Bool := consent
+
+/-- Art. 9(2)(b): investigations in a third country need official notification and no objection
+    within a reasonable time; officials of the Member State assist if it so requests. -/
+def thirdCountryInvestigation (notified objected : Bool) : Bool := notified && !objected
+
+/-- Art. 9(3): Member States supply information on request. -/
+def memberStateMustSupply (requested : Bool) : Bool := requested
+
+/-- Art. 9(4)(a): inspection requests are reasoned and in writing. -/
+def inspectionRequestForm (reasoned inWriting : Bool) : Bool := reasoned && inWriting
+
+/-- Art. 10(1): information is used only for the purpose for which it was requested. -/
+def useAllowed (samePurpose : Bool) : Bool := samePurpose
+
+/-- Art. 10(5): general information, notably reasons for decisions, may be disclosed, with regard
+    to business secrets. -/
+def generalDisclosureAllowed (businessSecretsProtected : Bool) : Bool := businessSecretsProtected
+
+/-- Art. 11(3): injury from other factors is not attributed to the practice (amounts in any
+    common unit). -/
+def attributableInjury (totalInjury otherFactors : Nat) : Nat := totalInjury - otherFactors
+
+theorem other_factors_removed : attributableInjury 100 30 = 70 := rfl
+
+/-- Art. 11(4): adverse trade effects are assessed for the Union economy, a region or a sector. -/
+inductive ImpactLevel where
+  | unionEconomy | region | sector
+  deriving DecidableEq, Repr
+
+/-- Art. 11(6): the factor lists are not exhaustive and no factor is necessarily decisive. -/
+def factorsExhaustive : Bool := false
+
+/-- Art. 15: information in the annual trade defence report under Art. 22a of 1225/2009. -/
+def art15Report : String := "annual report under Regulation (EC) No 1225/2009, Art. 22a"
+
+/-- Art. 16: the Regulation does not apply where other commercial policy rules cover the case,
+    and complements the CMO and Art. 352 rules. -/
+def regulationApplies (coveredByOtherRules : Bool) : Bool := !coveredByOtherRules
+
+def complementsRules : List String :=
+  ["common organisation of agricultural markets", "Article 352 rules for processed agricultural goods"]
+
 end EuLaw.Trade.TradeBarriers

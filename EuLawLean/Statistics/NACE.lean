@@ -1429,4 +1429,53 @@ def lciBackDataSections : List Section2 := Section2.range .B .N
 def lciCovers (s : Section2) (oToSIncluded : Bool) : Bool :=
   (Section2.range .B .N).contains s || ((Section2.range .O .S).contains s && oToSIncluded)
 
+/-! ## Wave completion: Arts. 3 to 7, 12 and 15 -/
+
+/-- Art. 3: the Commission uses NACE Rev. 2 for all statistics by economic activity. -/
+def commissionUsesRev2 (byEconomicActivity : Bool) : Bool := byEconomicActivity
+
+/-- Art. 4(3): an approved national classification is sent to the other Member States and
+    includes a correspondence table with NACE Rev. 2. -/
+def nationalClassificationComplete (approved correspondenceTable : Bool) : Bool :=
+  approved && correspondenceTable
+
+/-- Art. 4(4): an aggregation request is considered only with all necessary information. -/
+def aggregationRequestAdmissible (allInformation incompatibility : Bool) : Bool :=
+  allInformation && incompatibility
+
+/-- Art. 4(5): authorisations are periodically reviewed by the Commission with the State. -/
+def aggregationReviewParties : List String := ["Commission", "Member State concerned"]
+
+/-- Art. 5(d): consistency with other social and economic classifications. -/
+def art5Consistency : String := "other social and economic classifications"
+
+/-- Art. 6(1): the two kinds of regulatory-procedure measures. -/
+inductive Art6Measure where
+  | implementationProblems | transitionRev11ToRev2
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1)(b): transition issues include breaks in series, double reporting and back-casting. -/
+def transitionIssues : List String := ["breaks in time series", "double reporting", "back-casting"]
+
+/-- Art. 6(3): benefits must outweigh costs and additional burdens stay reasonable. -/
+def art6_3Ok (benefits costs : Nat) (burdenReasonable : Bool) : Bool :=
+  decide (costs < benefits) && burdenReasonable
+
+/-- Art. 6a(4)-(5): experts consulted, simultaneous notification; Art. 6a(6) three plus three
+    months of objection. -/
+def art6aProcedure (experts simultaneous : Bool) : Bool := experts && simultaneous
+def art6aObjectionMonths : Nat := 3
+
+/-- Art. 7(1): the Statistical Programme Committee (Decision 89/382). -/
+def art7CommitteeName : String := "Statistical Programme Committee (Decision 89/382/EEC, Euratom)"
+
+/-- Art. 12: Regulation 1165/98 now covers market activities in sections B to N and P to S and
+    adds points (k) first base year and (l) pre-2009 series to Art. 17. -/
+def stsSections : List Char := ['B','C','D','E','F','G','H','I','J','K','L','M','N','P','Q','R','S']
+
+theorem sts_excludes_O : stsSections.contains 'O' = false := by decide
+
+/-- Art. 15: in Regulation 2150/2002, NACE Rev. 1 and Rev. 1.1 become NACE Rev. 2. -/
+def art15Replaces : List String := ["NACE Rev. 1", "NACE Rev. 1.1"]
+
 end EuLaw.Statistics.NACE

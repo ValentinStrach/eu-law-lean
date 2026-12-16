@@ -1032,4 +1032,64 @@ theorem urgent_stops (a o d : Date) (h : o ≤ d) : urgentApplies a (some o) d =
     individuals are reached through the national measures. -/
 def art12Addressees : List String := ["Member States"]
 
+/-! ## Content of information and consultation, and communication of national texts
+(Arts. 6(1), 8 and 11(2)), completing Arts. 3, 6, 8, 10 to 11 -/
+
+/-- Art. 6(1): the topics on which workers are informed: all aspects of safety and health of the
+    workstation, in particular the measures under Arts. 3, 7 and 9. -/
+inductive InformationTopic where
+  | workstationRisks | art3Measures | art7Breaks | art9EyeTests | otherMeasure
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1): the topics that must be covered in every case. -/
+def requiredTopics : List InformationTopic :=
+  [.workstationRisks, .art3Measures, .art7Breaks, .art9EyeTests]
+
+/-- Art. 6(1): information is complete when every required topic is given, and every measure
+    taken under the Directive is notified to workers or their representatives. -/
+def informationComplete (topics : List InformationTopic) (measuresTaken measuresNotified : Nat) :
+    Bool :=
+  requiredTopics.all (fun t => topics.contains t) && decide (measuresTaken ≤ measuresNotified)
+
+/-- Art. 6(1): leaving out the eye-test arrangements makes the information incomplete. -/
+theorem eye_tests_needed :
+    informationComplete [.workstationRisks, .art3Measures, .art7Breaks] 0 0 = false := rfl
+
+/-- Art. 6(1), second sentence: one unnotified measure is a breach. -/
+theorem unnotified_measure :
+    informationComplete requiredTopics 3 2 = false := rfl
+
+/-- Art. 8: consultation and participation under Art. 11 of Directive 89/391/EEC cover the
+    matters of the Directive, including the Annex: a consultation on the articles only, leaving
+    the Annex out, is incomplete. -/
+def consultationComplete (articlesCovered annexCovered : Bool) : Bool :=
+  articlesCovered && annexCovered
+
+/-- Art. 8: the Annex is part of the consultation. -/
+theorem annex_in_consultation : consultationComplete true false = false := rfl
+
+/-- Art. 10: delegated acts may only make strictly technical amendments to the Annex, for
+    technical progress, international regulations or knowledge; the urgency procedure is used
+    only for imminent, direct and serious risks requiring action in a very short timeframe. -/
+def annexAmendmentOk (strictlyTechnical : Bool) : Bool := strictlyTechnical
+
+/-- Art. 10, second paragraph: the three risk qualities and the urgency are all needed. -/
+def urgencyJustified (imminent direct serious veryShortTimeframe : Bool) : Bool :=
+  imminent && direct && serious && veryShortTimeframe
+
+/-- Art. 10: a serious but not imminent risk does not justify the urgency procedure. -/
+theorem not_imminent_no_urgency : urgencyJustified false true true true = false := rfl
+
+/-- Art. 10a(4): Member State experts are consulted before a delegated act is adopted. -/
+def expertsConsulted : Bool := true
+
+/-- Art. 11(2): Member States communicate to the Commission the national provisions adopted, or
+    already adopted, in the field: every adopted text must be communicated. -/
+def textsCommunicated (adopted communicated : List String) : Bool :=
+  adopted.all (fun t => communicated.contains t)
+
+/-- Art. 11(2): a pre-existing national text also has to be communicated. -/
+theorem preexisting_communicated :
+    textsCommunicated ["2005 decree", "1993 law"] ["1993 law"] = false := rfl
+
 end EuLaw.Social.DisplayScreens

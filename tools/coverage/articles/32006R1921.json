@@ -17,6 +17,7 @@
       "13"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
@@ -26,12 +27,11 @@
       "8",
       "9",
       "10",
+      "10a",
       "11",
       "12",
       "13"
     ],
-    "note": "12 of 14 covered; the variables and codes of the Annexes are data (Arts. 1, 5), the delegation exercise (Art. 10a) described only",
-    "partly": [],
     "version": "02006R1921-20140110"
   }
 }

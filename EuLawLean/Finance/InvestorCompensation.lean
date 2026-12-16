@@ -961,4 +961,93 @@ theorem subrogation_split (claim paid : Nat) (h : paid ≤ claim) :
     individuals are reached through the national measures. -/
 def art18Addressees : List String := ["Member States"]
 
+/-! ## Completion: definitions, membership, exclusion, branches, investor information and the
+right of action (Arts. 1, 2(1), 5, 7, 10, 11 and 13) -/
+
+/-- Art. 1(1): an investment firm is authorised under Art. 3 of Directive 93/22, or is a credit
+    institution whose authorisation covers at least one investment service. -/
+def isInvestmentFirm (authorisedUnder93_22 creditInstitutionWithService : Bool) : Bool :=
+  authorisedUnder93_22 || creditInstitutionWithService
+
+/-- Art. 1(4): an investor has entrusted money or instruments to a firm in connection with
+    investment business. -/
+def isInvestor (entrustedMoneyOrInstruments inConnectionWithBusiness : Bool) : Bool :=
+  entrustedMoneyOrInstruments && inConnectionWithBusiness
+
+/-- Art. 1(5): all places of business of a firm from another Member State in the same host State
+    count as a single branch. -/
+def singleBranchCount (placesInHostState : Nat) : Nat := if placesInHostState = 0 then 0 else 1
+
+/-- Art. 1(5): three offices in the same host State are one branch. -/
+theorem three_offices_one_branch : singleBranchCount 3 = 1 := rfl
+
+/-- Art. 2(1): a firm authorised in the Member State may carry on investment business only as a
+    member of a scheme, unless it is a credit institution exempt from deposit guarantee
+    membership (Art. 3(1) of Directive 94/19) giving investors equivalent protection, or it is
+    covered by the Art. 5(3) alternative arrangement. -/
+def businessAllowedArt2 (member exemptCreditInstitutionEquivalent art5_3Alternative : Bool) :
+    Bool :=
+  member || exemptCreditInstitutionEquivalent || art5_3Alternative
+
+/-- Art. 2(1): a non-member without an exemption cannot do investment business. -/
+theorem non_member_barred : businessAllowedArt2 false false false = false := rfl
+
+/-- Art. 5(1): a defaulting member is reported to its competent authorities, which take
+    measures, including penalties, with the scheme. -/
+def defaultReported (defaulting : Bool) : Bool := defaulting
+
+/-- Art. 5(3): an excluded firm may continue investment business only where national law
+    permits, with the express consent of its authorities, and if it had made alternative
+    arrangements ensuring equivalent cover. -/
+def continueAfterExclusion (nationalLawPermits consent alternativeEquivalent : Bool) : Bool :=
+  nationalLawPermits && consent && alternativeEquivalent
+
+/-- Art. 5(3): without the authorities' consent the excluded firm stops. -/
+theorem no_consent_stops : continueAfterExclusion true false true = false := rfl
+
+/-- Art. 7(1): the home scheme also covers investors at branches in other Member States; where
+    the host scheme offers more, the branch may join a host scheme voluntarily to top up the
+    cover. -/
+def branchTopUpAvailable (hostCoverCents homeCoverCents : Nat) : Bool :=
+  decide (homeCoverCents < hostCoverCents)
+
+/-- Art. 7(1): no top-up scheme is required where the home cover is at least the host cover. -/
+theorem no_top_up_when_equal : branchTopUpAvailable 2000000 2000000 = false := rfl
+
+/-- Art. 10(1) and (2): the information to make available: identification of the scheme or
+    arrangement, its provisions with amount and scope of cover, readily comprehensible, in the
+    official language(s) of the branch's State; conditions and formalities on request. -/
+structure InvestorInformation where
+  schemeIdentified : Bool
+  amountAndScope : Bool
+  comprehensible : Bool
+  officialLanguage : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 10(1) and (2): complete information. -/
+def InvestorInformation.complete (i : InvestorInformation) : Bool :=
+  i.schemeIdentified && i.amountAndScope && i.comprehensible && i.officialLanguage
+
+/-- Art. 10(2): information in a language not official in the branch State is not enough. -/
+theorem wrong_language : InvestorInformation.complete ⟨true, true, true, false⟩ = false := rfl
+
+/-- Art. 10(3): advertising use of the information is limited by national rules to protect the
+    stability of the banking system or investor confidence. -/
+def advertisingUseAllowed (withinNationalLimits : Bool) : Bool := withinNationalLimits
+
+/-- Art. 11(1): a branch of a firm with head office outside the Community is checked for
+    equivalent cover; failing it, the host State may require it to join a local scheme. -/
+def mayRequireJoining (equivalentCover : Bool) : Bool := !equivalentCover
+
+/-- Art. 11(1): with equivalent cover joining cannot be required. -/
+theorem equivalent_no_requirement : mayRequireJoining true = false := rfl
+
+/-- Art. 11(2) and (3): the third-country firm informs investors clearly, in the official
+    language(s) of the branch State. -/
+def thirdCountryInformationOk (relevantInfo clear officialLanguage : Bool) : Bool :=
+  relevantInfo && clear && officialLanguage
+
+/-- Art. 13: the investor may bring an action against the scheme for compensation. -/
+def actionAgainstScheme (hasRightToCompensation : Bool) : Bool := hasRightToCompensation
+
 end EuLaw.Finance.InvestorCompensation

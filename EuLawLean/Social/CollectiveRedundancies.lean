@@ -566,4 +566,80 @@ theorem nonvacuous :
       mayTakeEffect l false n .none e = true :=
   ⟨{ option := .thirtyDays }, ⟨2026, 2, 2⟩, ⟨2026, 3, 5⟩, by decide⟩
 
+/-! ## Wave completion: Arts. 2 to 7 and 10 -/
+
+/-- Art. 2(2): the minimum topics of the consultations. -/
+inductive ConsultationTopic where
+  | avoidRedundancies | reduceNumber | mitigateBySocialMeasures
+  deriving DecidableEq, Repr
+
+def minimumTopics : List ConsultationTopic := [.avoidRedundancies, .reduceNumber, .mitigateBySocialMeasures]
+
+/-- Art. 2(2): consultations cover at least the three minimum topics. -/
+def topicsCovered (covered : List ConsultationTopic) : Bool := minimumTopics.all (covered.contains ·)
+
+theorem mitigation_alone_insufficient : topicsCovered [.mitigateBySocialMeasures] = false := by decide
+
+/-- Art. 2(2), second subparagraph: experts are available only if national law so provides. -/
+def mayCallExperts (nationalLawProvides : Bool) : Bool := nationalLawProvides
+
+/-- Art. 2(4), second subparagraph: the defence "the controlling undertaking did not give the
+    information" is never taken into account. -/
+def controllerDefenceAdmissible : Bool := false
+
+/-- Art. 3(1): the authority to which notification is addressed. -/
+inductive NotifiedAuthority where
+  | competentPublicAuthority
+  /-- Third subparagraph (added by Directive 2015/1794): crew of a seagoing vessel. -/
+  | flagStateAuthority
+  deriving DecidableEq, Repr
+
+def notifiedAuthority (seagoingCrew : Bool) : NotifiedAuthority :=
+  if seagoingCrew then .flagStateAuthority else .competentPublicAuthority
+
+/-- Art. 3(1): judicial termination of the establishment may limit notification to the case
+    where the authority requests it, if national law so provides. -/
+def notificationDue (judicialTermination optionUsed authorityRequests : Bool) : Bool :=
+  if judicialTermination && optionUsed then authorityRequests else true
+
+theorem judicial_no_request : notificationDue true true false = false := rfl
+
+/-- Art. 3(1), last subparagraph: the particular items the notification must contain. -/
+inductive NotificationItem where
+  | reasons | numberRedundant | numberNormallyEmployed | period | consultationInfo
+  deriving DecidableEq, Repr
+
+def notificationItems : List NotificationItem :=
+  [.reasons, .numberRedundant, .numberNormallyEmployed, .period, .consultationInfo]
+
+def notificationContentOk (items : List NotificationItem) : Bool :=
+  notificationItems.all (items.contains ·)
+
+/-- Art. 3(2): the representatives receive a copy and may comment to the authority. -/
+def representativesMayComment (copyReceived : Bool) : Bool := copyReceived
+
+/-- Art. 4(2): what the standstill period is used for. -/
+def standstillPurpose : String := "the competent public authority seeks solutions to the problems raised"
+
+/-- Art. 4(4): a Member State need not apply Art. 4 to judicial terminations. -/
+def art4Applies (judicialTermination optedOut : Bool) : Bool := !(judicialTermination && optedOut)
+
+/-- Art. 5: a national rule may only add protection, never reduce it. -/
+def art5Permits (moreFavourableToWorkers : Bool) : Bool := moreFavourableToWorkers
+
+/-- Art. 6: who must have access to judicial or administrative enforcement procedures. -/
+inductive Enforcer where
+  | representatives | workers
+  deriving DecidableEq, Repr
+
+/-- Art. 6: "workers' representatives and/or workers": at least one of them. -/
+def art6Ok (available : List Enforcer) : Bool := !available.isEmpty
+
+/-- Art. 7: Member States forward fundamental national provisions, adopted or being adopted. -/
+def art7MustForward (fundamental adoptedOrInPreparation : Bool) : Bool :=
+  fundamental && adoptedOrInPreparation
+
+/-- Art. 10: addressees. -/
+def addressees : String := "the Member States"
+
 end EuLaw.Social.CollectiveRedundancies

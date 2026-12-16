@@ -2633,3 +2633,4 @@ import EuLawLean.Digital.CyberSolidarity
 import EuLawLean.Digital.CyberSolidarityTests
 import EuLawLean.Agriculture.DogsAndCatsWelfare
 import EuLawLean.Agriculture.DogsAndCatsWelfareTests
+import EuLawLean.Institutions.DelegationClause

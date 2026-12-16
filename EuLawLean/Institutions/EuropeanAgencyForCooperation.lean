@@ -150,4 +150,83 @@ theorem entryDate_ge (hol : List Date) (d : Date) : d.toDays + 3 ≤ entryDate h
   unfold entryDate
   exact days_le_periodEnd hol d 3
 
+/-! ## Establishment, finances, staff, privileges and liability (Arts. 1, 11 to 14, 17 and 18) -/
+
+/-- Art. 1: the European Agency for Cooperation is set up. -/
+def agencyName : String := "European Agency for Cooperation"
+
+/-- Art. 11(1) to (3): the three sources of revenue. -/
+inductive RevenueSource where
+  | budgetSubsidy | edfSubsidy | other
+  deriving DecidableEq, Repr
+
+/-- Art. 11: total revenue is the sum of the three sources. -/
+def totalRevenue (budget edf other : Nat) : Nat := budget + edf + other
+
+/-- Art. 12(1): the draft estimate must be in balance. -/
+def estimateBalanced (revenue expenditure : Nat) : Bool := revenue == expenditure
+
+/-- Art. 12(1): a draft with a deficit is not in balance. -/
+theorem deficit_unbalanced : estimateBalanced 90 100 = false := rfl
+
+/-- Art. 12(1) to (4): the steps of the estimate, in order. -/
+inductive EstimateStep where
+  | boardDraft | sentToCommission | committeeExamination | commissionDraft
+  | budgetAuthority | adoptedBeforeYear
+  deriving DecidableEq, Repr
+
+/-- Art. 12: the procedure order. -/
+def estimateSteps : List EstimateStep :=
+  [.boardDraft, .sentToCommission, .committeeExamination, .commissionDraft, .budgetAuthority,
+    .adoptedBeforeYear]
+
+/-- Art. 12(4): the Commission adopts the estimate before the beginning of the financial year
+    (calendar year, Art. 12(1)). -/
+def adoptedInTime (adopted : Date) (financialYear : Nat) : Bool :=
+  decide (adopted < ⟨financialYear, 1, 1⟩)
+
+/-- Art. 12(4): adopted on 31 December for the next year is in time, on 1 January late. -/
+theorem adoption_boundary :
+    adoptedInTime ⟨2026, 12, 31⟩ 2027 = true ∧ adoptedInTime ⟨2027, 1, 1⟩ 2027 = false := by
+  decide
+
+/-- Art. 12(5): the chairman may convene the committee during the year at the request of a
+    Member State or the Commission. -/
+def committeeConvenable (memberStateRequest commissionRequest : Bool) : Bool :=
+  memberStateRequest || commissionRequest
+
+/-- Art. 13(1) and (2): Commission implementation measures, published in the OJ, cover financial
+    administration, execution, auditing, contracts, accounts and inventory. -/
+def implementationMeasureSubjects : List String :=
+  ["financial administration", "execution of the estimate", "auditing",
+    "conclusion of contracts", "keeping of accounts", "inventory of assets"]
+
+/-- Art. 14: staff terms are adopted by the Commission after the committee of Art. 12(2) has
+    delivered its opinion. -/
+def staffTermsAdoptable (committeeOpinionDelivered : Bool) : Bool := committeeOpinionDelivered
+
+/-- Art. 14: before the committee opinion the staff terms cannot be adopted. -/
+theorem staff_needs_opinion : staffTermsAdoptable false = false := rfl
+
+/-- Art. 17: privileges and immunities of Chapters I and V of the Protocol. -/
+def protocolChapters : List Nat := [1, 5]
+
+/-- Art. 18(1) and (2): contractual liability follows the law of the contract; non-contractual
+    liability follows the general principles common to the Member States, with the Court of
+    Justice competent for compensation and staff disputes. -/
+inductive Liability where
+  | contractual | nonContractual
+  deriving DecidableEq, Repr
+
+/-- Art. 18: the governing law of each liability. -/
+def governingLaw : Liability → String
+  | .contractual => "law applicable to the contract"
+  | .nonContractual => "general principles common to the laws of the Member States"
+
+/-- Art. 18(2): the Court of Justice has jurisdiction over non-contractual compensation, but
+    contractual disputes with third parties follow the contract. -/
+def courtOfJusticeCompetent : Liability → Bool
+  | .contractual => false
+  | .nonContractual => true
+
 end EuLaw.Institutions.EuropeanAgencyForCooperation

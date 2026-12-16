@@ -1,5 +1,6 @@
 import EuLawLean.Time.Calendar
 import EuLawLean.Institutions.OfficialJournal
+import EuLawLean.Institutions.DelegationClause
 
 /-!
 # Statistics on landings of fishery products: Regulation (EC) No 1921/2006
@@ -164,5 +165,54 @@ def entryDate (d : Date) : Date :=
 /-- Art. 13: entry into force is exactly 20 days after publication. -/
 theorem entryDate_offset (d : Date) : (entryDate d).toDays = d.toDays + 20 :=
   EuLaw.Institutions.OfficialJournal.entryIntoForce_offset d .twentiethDay 20 rfl
+
+/-! ## Definitions (Art. 1) and the exercise of the delegation (Art. 10a) -/
+
+/-- Art. 1(1) and (2): a Community fishing vessel flies the flag of a Member State and is
+    registered in the Community (both needed); an EFTA fishing vessel flies the flag of, or is
+    registered in, an EFTA country (either suffices). -/
+def isCommunityVessel (memberStateFlag registeredInCommunity : Bool) : Bool :=
+  memberStateFlag && registeredInCommunity
+
+/-- Art. 1(2): an EFTA vessel needs only the flag or the registration. -/
+def isEftaVessel (eftaFlag eftaRegistered : Bool) : Bool := eftaFlag || eftaRegistered
+
+/-- Art. 1(1): a Member State flag without Community registration is not enough. -/
+theorem community_needs_both : isCommunityVessel true false = false := rfl
+
+/-- Art. 1(2): EFTA registration alone suffices. -/
+theorem efta_registration_suffices : isEftaVessel false true = true := rfl
+
+/-- Art. 1(3)(b): for products not immediately sold, the unit value is the estimated average
+    price per tonne; for products sold, Art. 1(3)(a) is the quotient of `unitValue`. -/
+def unitValueDefinition (immediatelySold : Bool) (value tonnes estimatedAverage : Nat) : Nat :=
+  if immediatelySold then unitValue value tonnes else estimatedAverage
+
+/-- Art. 1(3)(b): an unsold product takes the estimated average price. -/
+theorem unsold_uses_estimate : unitValueDefinition false 1000 10 95 = 95 := rfl
+
+/-- Art. 10a(2): the delegation of Art. 9, five years from 10 January 2014, report nine months
+    before the end, opposition to tacit extension three months before, objection period of two
+    months extendable by two (Art. 10a(5)). -/
+def delegation : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := ⟨2014, 1, 10⟩, periodYears := some 5, reportMonthsBefore := 9,
+    oppositionMonthsBefore := 3, objectionMonths := 2, extensionMonths := 2 }
+
+/-- Art. 10a(2): the first period ends on 10 January 2019, the report is due by 10 April 2018
+    and opposition to the extension by 10 October 2018. -/
+theorem delegation_dates :
+    delegation.firstEnd = some ⟨2019, 1, 10⟩ ∧ delegation.reportBy = some ⟨2018, 4, 10⟩ ∧
+      delegation.oppositionBy = some ⟨2018, 10, 10⟩ := by decide
+
+/-- Art. 10a(3) and (5): an objection by the Parliament or the Council blocks a delegated act. -/
+theorem delegated_act_blocked (n d : Date) (e p c : Bool) :
+    EuLaw.Institutions.DelegationClause.entersIntoForce delegation n d e true p c = false :=
+  EuLaw.Institutions.DelegationClause.objection_blocks _ _ _ _ _ _
+
+/-- Art. 10a(5): notified on 1 March 2015 without extension, the act can enter into force after
+    1 May 2015, and with the two-month extension only after 1 July 2015. -/
+theorem objection_window :
+    EuLaw.Institutions.DelegationClause.objectionEnd delegation ⟨2015, 3, 1⟩ false = ⟨2015, 5, 1⟩ ∧
+      EuLaw.Institutions.DelegationClause.objectionEnd delegation ⟨2015, 3, 1⟩ true = ⟨2015, 7, 1⟩ := by decide
 
 end EuLaw.Fisheries.LandingsStatistics

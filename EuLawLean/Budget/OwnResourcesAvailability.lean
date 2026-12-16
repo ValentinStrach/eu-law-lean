@@ -1081,4 +1081,98 @@ theorem advance_april_refused : (AdvanceRequest.mk 4 1200 1200 0).withinLimits =
 theorem advance_combined_refused : (AdvanceRequest.mk 2 1200 2400 600).withinLimits = false := by
   decide
 
+/-! ## Wave completion: Arts. 4, 5, 9, 10b, 14, 16, 18 and 19 -/
+
+/-- Art. 4(1): the three items each Member State notifies to the Commission. -/
+inductive Art4Item where
+  | departmentsAndRules | generalProvisions | recordTitles
+  deriving DecidableEq, Repr
+
+/-- Art. 4(1), last subparagraph: changes are notified immediately; Art. 4(2) the Commission
+    forwards the information to all Member States on a Member State's request. -/
+def mustForwardToAll (memberStateRequested : Bool) : Bool := memberStateRequested
+
+/-- Art. 5: the uniform GNI rate covers the part of the budget not financed by traditional own
+    resources, VAT, research contributions and other revenue (amounts in euros). -/
+def gniToCover (expenditure traditional vat research other : Nat) : Nat :=
+  expenditure - (traditional + vat + research + other)
+
+/-- Art. 5: the rate (as a rational) fully divides the GNI resource among the Member States. -/
+def uniformGniRate (expenditure traditional vat research other forecastGni : Nat) : Rat :=
+  if forecastGni = 0 then 0
+  else (gniToCover expenditure traditional vat research other : Rat) / forecastGni
+
+theorem gniToCover_example : gniToCover 1000 100 100 50 50 = 700 := rfl
+
+/-- Art. 9(1): the three account choices. -/
+inductive AccountChoice where
+  | treasury | nationalCentralBank | centralAccount
+  deriving DecidableEq, Repr
+
+/-- Art. 9(1): treasury and central bank accounts are in national currency and free of charge or
+    interest; the central account receives national currency too. -/
+def inNationalCurrency (_ : AccountChoice) : Bool := true
+
+/-- Art. 9(1): the account is debited only on Commission instruction, except negative interest. -/
+def debitAllowed (commissionInstruction negativeInterest : Bool) : Bool :=
+  commissionInstruction || negativeInterest
+
+/-- Art. 9(1): report on the central account within three years of entry into force. -/
+def centralAccountReportYears : Nat := 3
+
+/-- Art. 9(3): amounts accounted in euro under the Financial Regulation 966/2012 and Delegated
+    Regulation 1268/2012. -/
+def accountingCurrency : String := "euro"
+
+/-- Art. 10b(1): VAT balance, debit at the uniform rate on the capped base, credit of the twelve
+    payments (euros). -/
+def vatAdjustment (cappedBaseRateApplied paidTwelve : Int) : Int := cappedBaseRateApplied - paidTwelve
+
+/-- Art. 10b(2)(a): corrections made by 31 July give a general adjustment in the following year. -/
+def correctionGivesGeneralAdjustment (correctionMonth correctionDay : Nat) : Bool :=
+  decide (correctionMonth < 7 ∨ (correctionMonth = 7 ∧ correctionDay ≤ 31))
+
+/-- Art. 10b(2)(b)-(c): particular adjustments by agreement or on the date set by the Commission;
+    they are excluded from the net amount of Art. 10b(5). -/
+inductive Adjustment where
+  | general | particularByAgreement | particularByCommission
+  deriving DecidableEq, Repr
+
+def inNetAmount : Adjustment → Bool
+  | .general => true
+  | _ => false
+
+/-- Art. 10b(4): GNI changes after 30 November of the fourth following year are ignored unless
+    the point was notified in time. -/
+def gniChangeCountsArt10b (financialYear changeYear changeMonth : Nat) (notifiedPoint : Bool) : Bool :=
+  notifiedPoint || decide (changeYear < financialYear + 4 ∨
+    (changeYear = financialYear + 4 ∧ changeMonth < 12))
+
+/-- Art. 14(2): drawing in excess of the assets requires appropriations, the budgeted own
+    resources limit and advance information. -/
+def excessDrawingAllowed (appropriations withinLimit informedInAdvance : Bool) : Bool :=
+  appropriations && withinLimit && informedInAdvance
+
+/-- Art. 14(3): loan default allows provisional application irrespective of Art. 14(2). -/
+def loanDefaultOverride (defaultUnderCouncilLoan otherMeasuresTooLate : Bool) : Bool :=
+  defaultUnderCouncilLoan && otherMeasuresTooLate
+
+/-- Art. 16: the Advisory Committee on Own Resources, advisory procedure of Art. 4 of 182/2011. -/
+def art16Committee : String := "Advisory Committee on Own Resources (Regulation 608/2014, Art. 7)"
+def art16Procedure : String := "Regulation (EU) No 182/2011, Art. 4"
+
+/-- Art. 18(1): Regulation 1150/2000 repealed from 1 January 2014; Art. 18(3) references read via
+    Annex II. -/
+def repealedRegulation : String := "Regulation (EC, Euratom) No 1150/2000"
+def repealFrom : Date := ⟨2014, 1, 1⟩
+
+/-- Art. 18(2): Art. 10(7a) of 1150/2000 is repealed only from entry into force of this
+    Regulation, later than the general repeal date. -/
+def art10_7aRepealFrom (entryIntoForceDate : Date) : Date := entryIntoForceDate
+
+/-- Art. 19: entry into force with Decision 2014/335, application from 1 January 2014. -/
+def entersWith : String := "Decision 2014/335/EU, Euratom"
+
+theorem applies_from_repeal : repealFrom = ⟨2014, 1, 1⟩ := rfl
+
 end EuLaw.Budget.OwnResourcesAvailability

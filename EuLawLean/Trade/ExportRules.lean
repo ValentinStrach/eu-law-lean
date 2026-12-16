@@ -524,4 +524,51 @@ theorem review_committee_only_for_revocation (s : ReviewStep) :
     (reviewProcedure s).isSome = true ↔ s = .revokeOrAmend := by
   cases s <;> simp [reviewProcedure]
 
+/-! ## Wave completion: Arts. 2, 4, 6 to 11 -/
+
+/-- Art. 2: the notification of unusual developments is passed by the Commission to the other
+    Member States. -/
+def art2Recipients : List String := ["Commission", "other Member States (via the Commission)"]
+
+/-- Art. 4: steps of an export surveillance request. -/
+def art4Steps : List String :=
+  ["Commission requests data or surveillance", "Member State applies national law and Commission procedure",
+   "Member State forwards the data", "Commission informs the other Member States"]
+
+/-- Art. 6(1): measures need the interests of the Union. -/
+def art6UnionInterest (unionInterestsRequire : Bool) : Bool := unionInterestsRequire
+
+/-- Art. 7(1): review of measures in operation, on request of a Member State or on the
+    Commission's own initiative. -/
+def art7ReviewStarts (memberStateRequest ownInitiative : Bool) : Bool := memberStateRequest || ownInitiative
+
+/-- Art. 7(1): if the measure is still necessary, the Commission informs the Member States. -/
+def art7InformMemberStates (stillNecessary : Bool) : Bool := stillNecessary
+
+/-- Art. 8: national emergency sharing measures are notified to the Commission, which passes them
+    to the Council and the other Member States. -/
+def art8Chain : List String := ["Member State", "Commission", "Council and other Member States"]
+
+/-- Art. 9: implementation information goes into the annual trade defence report under
+    Art. 22a of Regulation 1225/2009. -/
+def art9Report : String := "annual report under Regulation (EC) No 1225/2009, Art. 22a"
+
+/-- Art. 10: the six grounds for national quantitative export restrictions. -/
+inductive Art10Ground where
+  | publicMorality | publicPolicy | publicSecurity | healthAndLife | nationalTreasures | industrialProperty
+  deriving DecidableEq, Repr
+
+def art10GroundsList : List Art10Ground :=
+  [.publicMorality, .publicPolicy, .publicSecurity, .healthAndLife, .nationalTreasures, .industrialProperty]
+
+theorem art10GroundsList_length : art10GroundsList.length = 6 := rfl
+
+/-- Art. 11: the Regulation complements the CMO and Art. 352 instruments; Art. 5 does not apply
+    where those rules provide for export restrictions, Art. 4 not where they require a licence. -/
+def art11Art5Applies (cmoProduct cmoProvidesRestrictions : Bool) : Bool :=
+  !(cmoProduct && cmoProvidesRestrictions)
+
+def art11Art4Applies (cmoProduct cmoRequiresLicence : Bool) : Bool :=
+  !(cmoProduct && cmoRequiresLicence)
+
 end EuLaw.Trade.ExportRules

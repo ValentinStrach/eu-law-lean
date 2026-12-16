@@ -693,4 +693,61 @@ theorem appliesFor_mono {m d e : Date} (h : appliesFor m d = true) (hde : d ≤ 
   simp only [appliesFor, decide_eq_true_eq] at *
   exact Nat.le_trans h hde
 
+/-! ## Wave completion: Arts. 2, 3, 6, 9, 10, 12 and 13 -/
+
+/-- Art. 2(1): the Community list is updated by the Commission and published in the OJ. -/
+def listUpdater : String := "Commission"
+def listPublishedInOJ : Bool := true
+
+/-- Art. 3(1): one applicant may represent several interested parties; applications go to the
+    Commission. -/
+def applicationAddressee : String := "Commission"
+def applicantMayRepresent (represented : Nat) : Bool := decide (1 ≤ represented)
+
+/-- Art. 3(4): factors the Commission takes into account, where applicable, when it ends the
+    procedure without an update. -/
+inductive DiscontinuationFactor where
+  | authorityOpinion | memberStateViews | unionLaw | otherLegitimate
+  deriving DecidableEq, Repr
+
+/-- Art. 3(3)-(4): the procedure ends with an implementing regulation, unless the Commission
+    judges the update not justified. -/
+def endsWithRegulation (updateJustified : Bool) : Bool := updateJustified
+
+/-- Art. 6(2): without the information in the additional period, the opinion is finalised on
+    the information already provided. -/
+def opinionBasis (infoReceivedInTime : Bool) : String :=
+  if infoReceivedInTime then "information including the additional data" else "information already provided"
+
+/-- Art. 6(3): information sent on the applicant's own initiative goes to the Authority and the
+    Commission and does not extend the period. -/
+def ownInitiativeRecipients : List String := ["Authority", "Commission"]
+
+/-- Art. 6(4)-(5): additional information is made available to the Member States and the
+    Commission and made public under Arts. 11 and 12. -/
+def additionalInfoPublic (confidentialityGranted : Bool) : Bool := !confidentialityGranted
+
+/-- Art. 9(1): topics of the implementing measures. -/
+inductive Art9Topic where
+  | applicationContent | validityChecks | opinionInformation
+  deriving DecidableEq, Repr
+
+def art9Topics : List Art9Topic := [.applicationContent, .validityChecks, .opinionInformation]
+
+/-- Art. 10: extension requires exceptional circumstances and the nature of the matter. -/
+def art10Justified (exceptional natureJustifies : Bool) : Bool := exceptional && natureJustifies
+
+theorem art10_both_needed : art10Justified true false = false := rfl
+
+/-- Art. 12(3): extra confidential items only on demonstration of significant harm and never for
+    safety-relevant information. -/
+def art12_3Confidential (significantHarmShown safetyRelevant : Bool) : Bool :=
+  significantHarmShown && !safetyRelevant
+
+/-- Art. 12(5): Art. 41 of Regulation 178/2002 (access to documents) is unaffected. -/
+def art12Unaffected : String := "Regulation (EC) No 178/2002, Art. 41"
+
+/-- Art. 13: emergencies concern a substance already on the Community list. -/
+def art13Applies (onList emergency : Bool) : Bool := onList && emergency
+
 end EuLaw.Food.CommonAuthorisation

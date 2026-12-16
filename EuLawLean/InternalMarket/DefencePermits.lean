@@ -139,4 +139,57 @@ def supported (_isSmeOrMidCap : Bool) : Bool := true
 /-- Art. 12: an annual statistical report is submitted. -/
 def annualReport (_year : Nat) : Bool := true
 
+/-! ## Definitions, online information and planning (Arts. 2, 5 and 9) -/
+
+/-- Art. 2(7): the permit-granting process runs from the confirmation that the application is
+    complete to the notification of the comprehensive decision; a date lies in the process when
+    it is between the two inclusive. -/
+def withinPermitProcess (confirmedComplete notified d : Date) : Bool :=
+  decide (confirmedComplete ≤ d) && decide (d ≤ notified)
+
+/-- Art. 2(7): a step before the completeness confirmation is outside the process. -/
+theorem before_completeness_outside :
+    withinPermitProcess ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 2, 28⟩ = false := by decide
+
+/-- Art. 2(8): a project promoter is an undertaking or consortium developing a defence readiness
+    project. -/
+def isProjectPromoter (undertakingOrConsortium developsProject : Bool) : Bool :=
+  undertakingOrConsortium && developsProject
+
+/-- Art. 2(4) to (6): the enterprise size classes referred to, defined in other acts. -/
+inductive SizeClass where
+  | sme | smallMidCap | midCap | large
+  deriving DecidableEq, Repr
+
+/-- Art. 5(a) to (f): the six items of information to publish online. -/
+def onlineItems : List String :=
+  ["single points of contact", "permit-granting process and dispute settlement",
+    "financing and investment services", "Union and national funding",
+    "business support services", "guidelines and templates"]
+
+/-- Art. 5: six items. -/
+theorem six_items : onlineItems.length = 6 := rfl
+
+/-- Art. 5: publication only to the extent it is without prejudice to national security and
+    with due regard to confidentiality. -/
+def publishItem (prejudicesSecurity confidential : Bool) : Bool :=
+  !prejudicesSecurity && !confidential
+
+/-- Art. 5: an item prejudicing national security is not published. -/
+theorem security_withholds : publishItem true false = false := rfl
+
+/-- Art. 9(1): plans include provisions for defence readiness projects where appropriate. -/
+def planIncludesDefence (appropriate : Bool) : Bool := appropriate
+
+/-- Art. 9(2): where a plan with such provisions needs both an SEA (Directive 2001/42) and an
+    appropriate assessment (Art. 6 of Directive 92/43), the assessments are combined. -/
+def assessmentsCombined (defenceProvisions seaRequired habitatsRequired : Bool) : Bool :=
+  defenceProvisions && seaRequired && habitatsRequired
+
+/-- Art. 9(2): the combined assessment may not prolong the time limits of the Regulation. -/
+def combinedWithinLimits (separateDays combinedDays : Nat) : Bool := combinedDays ≤ separateDays
+
+/-- Art. 9(2): combination requires both assessments. -/
+theorem combination_needs_both : assessmentsCombined true true false = false := rfl
+
 end EuLaw.InternalMarket.DefencePermits

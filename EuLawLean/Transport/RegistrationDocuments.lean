@@ -2,6 +2,7 @@ import EuLawLean.Time.Calendar
 import EuLawLean.Time.Reg1182_71
 import EuLawLean.Institutions.Population2026
 import EuLawLean.InternalMarket.VehicleTypeApproval
+import EuLawLean.Institutions.DelegationClause
 
 /-!
 # Directive 1999/37/EC: registration documents for vehicles
@@ -750,5 +751,80 @@ def stateToConsult (previous registering : MemberState) : Option MemberState :=
 /-- Art. 11 of 31999L0037: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art11Addressees : List String := ["Member States"]
+
+/-! ## Wave completion: Arts. 2, 3, 3a, 5 to 9 -/
+
+/-- Art. 2(a): vehicle definitions borrowed from Directives 70/156 (Art. 2) and 92/61 (Art. 1). -/
+def vehicleDefinedIn : List String := ["Directive 70/156/EEC, Art. 2", "Directive 92/61/EEC, Art. 1"]
+
+/-- Art. 2(e)-(f): a suspension ends without a new registration once its reasons cease; a
+    cancellation ends the authorisation. -/
+inductive RegistrationEnd where
+  | suspension | cancellation
+  deriving DecidableEq, Repr
+
+def needsNewRegistration : RegistrationEnd → Bool
+  | .suspension => false
+  | .cancellation => true
+
+/-- Art. 3(1): the certificate has one part (Annex I) or two (Annexes I and II); appointed
+    services such as manufacturers may fill in the technical parts. -/
+def partsAllowed (n : Nat) : Bool := n == 1 || n == 2
+
+/-- Art. 3(2): certificates re-issued for pre-Directive vehicles may show only available data. -/
+def reissueMayLimitParticulars (registeredBeforeDirective : Bool) : Bool := registeredBeforeDirective
+
+/-- Art. 3(4)(c): the electronic record includes the roadworthiness outcome and validity period;
+    Art. 3(5) technical data are available to testing centres. -/
+def recordIncludesRoadworthiness (outcome validity : Bool) : Bool := outcome && validity
+
+/-- Art. 3a(1): Member States may allow travel between repair place and test centre. -/
+def retestTravelMeasure (memberStateAllows : Bool) : Bool := memberStateAllows
+
+/-- Art. 3a(2): transfer of registration to the new owner, on the holder's request, if national
+    law allows it. -/
+def transferOnRequest (allowed holderRequested : Bool) : Bool := allowed && holderRequested
+
+/-- Art. 5(2): minimum keeping period (months), informing period (months), request window
+    (months). -/
+def keepMonths : Nat := 6
+def informMonths : Nat := 2
+def returnWindowMonths : Nat := 6
+
+theorem inform_within_keep : informMonths ≤ keepMonths := by decide
+
+/-- Art. 5(3): recognition of a valid roadworthiness certificate on change of ownership. -/
+def recognisedOnOwnershipChange (validProof : Bool) : Bool := validProof
+
+/-- Art. 6: subjects of delegated amendments. -/
+inductive Art6Subject where
+  | enlargementCodes | nonMandatoryElements
+  deriving DecidableEq, Repr
+
+/-- Art. 7: the clause as shared terms (five years from 19 May 2014). -/
+def delegationTerms : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := delegationStart, periodYears := some 5, reportMonthsBefore := 9,
+    oppositionMonthsBefore := 3, objectionMonths := 2, extensionMonths := 2 }
+
+theorem delegationTerms_firstEnd : delegationTerms.firstEnd = some ⟨2019, 5, 19⟩ := by decide
+
+/-- Art. 7(4): simultaneous notification to the Parliament and the Council. -/
+def art7Notification (toParliament toCouncil : Bool) : Bool := toParliament && toCouncil
+
+/-- Art. 8(1): immediate notification and a reference to the Directive; Art. 8(2) texts are
+    communicated and the Commission circulates the national certificate models. -/
+def art8Ok (notifiedImmediately reference textsCommunicated : Bool) : Bool :=
+  notifiedImmediately && reference && textsCommunicated
+
+def modelsCirculatedTo : String := "the Member States"
+
+/-- Art. 9: mutual assistance; a pre-registration check of legal status may use an electronic
+    network. -/
+inductive ExchangeLevel where
+  | bilateral | multilateral
+  deriving DecidableEq, Repr
+
+def art9CheckBeforeRegistration (previouslyRegisteredElsewhere necessary : Bool) : Bool :=
+  previouslyRegisteredElsewhere && necessary
 
 end EuLaw.Transport.RegistrationDocuments
