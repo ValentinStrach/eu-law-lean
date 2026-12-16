@@ -1320,6 +1320,8 @@ import EuLawLean.Procurement.Tests
 import EuLawLean.Procurement.Remedies
 import EuLawLean.Procurement.RemediesTests
 import EuLawLean.CivilJustice.JudicialCooperation
+import EuLawLean.CivilJustice.EEvidenceRepresentation
+import EuLawLean.CivilJustice.EEvidenceRepresentationTests
 import EuLawLean.CivilJustice.JudicialCooperationTests
 import EuLawLean.CivilJustice.Jurisdiction
 import EuLawLean.CivilJustice.LegalAid
