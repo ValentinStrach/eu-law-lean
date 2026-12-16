@@ -375,6 +375,8 @@ import EuLawLean.Fisheries.CookIslands2021
 import EuLawLean.Fisheries.CookIslands2021Tests
 import EuLawLean.Fisheries.MauritaniaAllocation
 import EuLawLean.Fisheries.MauritaniaAllocationTests
+import EuLawLean.Fisheries.Mediterranean2022
+import EuLawLean.Fisheries.Mediterranean2022Tests
 import EuLawLean.Fisheries.Mediterranean2026
 import EuLawLean.Fisheries.Mediterranean2026Tests
 import EuLawLean.Fisheries.Baltic2026
