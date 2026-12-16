@@ -363,6 +363,8 @@ import EuLawLean.Fisheries.CcamlrMeasures
 import EuLawLean.Fisheries.CcamlrMeasuresTests
 import EuLawLean.Fisheries.StatisticalDocuments
 import EuLawLean.Fisheries.StatisticalDocumentsTests
+import EuLawLean.Fisheries.MarketingStandards
+import EuLawLean.Fisheries.MarketingStandardsTests
 import EuLawLean.Fisheries.DeepSea
 import EuLawLean.Fisheries.DeepSeaTests
 import EuLawLean.Fisheries.EFCA
