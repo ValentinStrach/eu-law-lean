@@ -644,4 +644,56 @@ theorem art9_needs_employees (b : Bool) (t : Traction) (h : t.drivenByOwnEmploye
     finalLegOwnAccount b t = false := by
   simp [finalLegOwnAccount, Traction.ok, h]
 
+/-! ## Report content, transposition details, repeal and addressees (Arts. 5(1) and (2), 10,
+11 and 12), completing Arts. 1, 3 and 6 -/
+
+/-- Art. 5(1): the three subjects of the biennial report to the Council. -/
+def reportSubjects : List String :=
+  ["economic development of combined transport", "application of Community law",
+    "further promotion measures where necessary"]
+
+/-- Art. 5(2): the statistics analysed: links used, vehicles, swap bodies and containers carried
+    (a road train counting as one vehicle), tonnages and tonne-kilometres. -/
+structure ReportStatistics where
+  links : Nat
+  vehicles : Nat
+  swapBodies : Nat
+  containers : Nat
+  tonnes : Nat
+  tonneKm : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 5(2): a road train (motor vehicle with trailer) counts as a single vehicle. -/
+def vehicleCount (roadTrains singleVehicles : Nat) : Nat := roadTrains + singleVehicles
+
+/-- Art. 5(2): three road trains and two lorries are five vehicles, not eight units. -/
+theorem road_train_single : vehicleCount 3 2 = 5 := rfl
+
+/-- Art. 5(1): the third report (n = 2) was due on 1 July 1999. -/
+theorem third_report : reportDue 2 = ⟨1999, 7, 1⟩ := rfl
+
+/-- Art. 3: the stations or ports are recorded before the operation; the stamp is affixed after
+    the non-road part is completed: recording must not follow the start. -/
+def recordingTimely (recorded operationStart : Date) : Bool := decide (recorded ≤ operationStart)
+
+/-- Art. 3: recording after the start of the operation is late. -/
+theorem late_recording : recordingTimely ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = false := by decide
+
+/-- Art. 10(1): national measures refer to the Directive (in the text or on publication);
+    Art. 10(2): the main national provisions are communicated to the Commission. -/
+def transpositionFormOk (referenceMade mainProvisionsCommunicated : Bool) : Bool :=
+  referenceMade && mainProvisionsCommunicated
+
+/-- Art. 11(1) and (2): Directive 75/130/EEC is repealed, references to it read as references
+    to this Directive (correlation table, Annex Part B), without prejudice to its deadlines. -/
+def referenceTarget (cited : String) : String :=
+  if cited == "Directive 75/130/EEC" then "Directive 92/106/EEC" else cited
+
+/-- Art. 11(2): a reference to the repealed Directive now points here. -/
+theorem old_reference_redirected :
+    referenceTarget "Directive 75/130/EEC" = "Directive 92/106/EEC" := rfl
+
+/-- Art. 12: the Directive is addressed to the Member States. -/
+def addressees : String := "the Member States"
+
 end EuLaw.Transport.CombinedTransport

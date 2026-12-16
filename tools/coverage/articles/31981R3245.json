@@ -23,6 +23,7 @@
       "20"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
@@ -32,13 +33,17 @@
       "8",
       "9",
       "10",
+      "11",
+      "12",
+      "13",
+      "14",
       "15",
       "16",
+      "17",
+      "18",
       "19",
       "20"
     ],
-    "note": "Partial: 13 of 20 covered; the financial and staff provisions (Arts. 11 to 14, 17, 18) modelled structurally only",
-    "partly": [],
     "version": "31981R3245"
   }
 }

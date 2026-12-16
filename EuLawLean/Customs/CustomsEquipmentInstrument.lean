@@ -1,4 +1,5 @@
 import EuLawLean.Time.Calendar
+import EuLawLean.Institutions.DelegationClause
 
 /-!
 # Financial support for customs control equipment: Regulation (EU) 2021/1077
@@ -162,5 +163,54 @@ def applicationDate : Date := ⟨2021, 1, 1⟩
 
 /-- Art. 18: the application precedes the publication, so it is retroactive. -/
 theorem retroactive : applicationDate.toDays < publicationDate.toDays := by decide
+
+/-! ## Implementation, delegation and transition (Arts. 5, 14 and 17) -/
+
+/-- Art. 5(1): the Instrument is implemented under direct management. -/
+def management : String := "direct management under the Financial Regulation"
+
+/-- Art. 5(2): funding in any form of the Financial Regulation, in particular grants. -/
+def fundingForms : List String := ["grants", "procurement", "prizes", "other Financial Regulation forms"]
+
+/-- Art. 5(3): a coordination mechanism on interoperability is required when a supported action
+    involves the purchase or upgrade of customs control equipment. -/
+def coordinationMechanismRequired (purchaseOrUpgrade : Bool) : Bool := purchaseOrUpgrade
+
+/-- Art. 14(2): the delegation of Arts. 6(4) and 12(2) runs until 31 December 2027. -/
+def delegationEnd : Date := ⟨2027, 12, 31⟩
+
+/-- Art. 14(2): report nine months before, by 31 March 2027; opposition to the tacit extension
+    three months before, by 30 September 2027. -/
+theorem delegation_deadlines :
+    EuLaw.Institutions.DelegationClause.monthsBefore delegationEnd 9 = ⟨2027, 3, 31⟩ ∧
+      EuLaw.Institutions.DelegationClause.monthsBefore delegationEnd 3 = ⟨2027, 9, 30⟩ := by decide
+
+/-- Art. 14(4) to (6): Member State experts consulted before adoption; objection period of two
+    months extendable by two (the start date is irrelevant to the objection period). -/
+def delegation : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := ⟨2021, 7, 2⟩, periodYears := none, reportMonthsBefore := 9,
+    oppositionMonthsBefore := 3, objectionMonths := 2, extensionMonths := 2 }
+
+/-- Art. 14(4): the Commission consults experts designated by each Member State first. -/
+def expertsConsultedBeforeAdoption : Bool := true
+
+/-- Art. 14(6): an objection by either institution blocks the delegated act. -/
+theorem objection_blocks (n d : Date) (e p c : Bool) :
+    EuLaw.Institutions.DelegationClause.entersIntoForce delegation n d e true p c = false :=
+  EuLaw.Institutions.DelegationClause.objection_blocks _ _ _ _ _ _
+
+/-- Art. 14(6): notified on 15 January 2025, the objection period ends on 15 March 2025, or
+    15 May 2025 if extended. -/
+theorem objection_period :
+    EuLaw.Institutions.DelegationClause.objectionEnd delegation ⟨2025, 1, 15⟩ false = ⟨2025, 3, 15⟩ ∧
+      EuLaw.Institutions.DelegationClause.objectionEnd delegation ⟨2025, 1, 15⟩ true = ⟨2025, 5, 15⟩ := by decide
+
+/-- Art. 17: appropriations may be entered beyond 2027, if necessary, for actions not completed
+    by 31 December 2027. -/
+def appropriationsBeyond2027 (necessary completedBy2027 : Bool) : Bool :=
+  necessary && !completedBy2027
+
+/-- Art. 17: a completed action needs no appropriation beyond 2027. -/
+theorem completed_needs_none : appropriationsBeyond2027 true true = false := rfl
 
 end EuLaw.Customs.CustomsEquipmentInstrument

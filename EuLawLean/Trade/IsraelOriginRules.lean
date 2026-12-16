@@ -150,4 +150,44 @@ def appliesFrom : Date := ⟨1992, 1, 1⟩
 /-- Application starts 153 days after entry into force. -/
 theorem delay : appliesFrom.toDays = entryDate.toDays + 153 := by decide
 
+/-! ## Transitional rules, replacement and application (Decision Arts. 6 to 8) -/
+
+/-- Decision Art. 6(1): products exported before 1 January 1992 with a EUR 1 or EUR 2 are
+    considered originating under the rules in force on 1 January 1992. -/
+def harmonisedSystemStart : Date := ⟨1992, 1, 1⟩
+
+/-- Decision Art. 6(2): EUR 1 certificates and EUR 2 forms issued before 1 January 1992 under
+    the old rules are accepted up to and including 31 May 1992. -/
+def oldProofAcceptedUntil : Date := ⟨1992, 5, 31⟩
+
+/-- Decision Art. 6(2): an old proof is accepted when issued before 1 January 1992 and presented
+    by 31 May 1992 inclusive. -/
+def oldProofAccepted (issued presented : Date) : Bool :=
+  decide (issued < harmonisedSystemStart) && decide (presented ≤ oldProofAcceptedUntil)
+
+/-- Decision Art. 6(2): presented on 31 May 1992, accepted; on 1 June 1992, refused. -/
+theorem old_proof_boundary :
+    oldProofAccepted ⟨1991, 12, 20⟩ ⟨1992, 5, 31⟩ = true ∧
+      oldProofAccepted ⟨1991, 12, 20⟩ ⟨1992, 6, 1⟩ = false := by decide
+
+/-- Decision Art. 6(2): a proof issued on 1 January 1992 is not an old proof. -/
+theorem new_year_not_old : oldProofAccepted ⟨1992, 1, 1⟩ ⟨1992, 2, 1⟩ = false := by decide
+
+/-- Decision Art. 6(3): for goods exported before 1 January 1992, retrospective or duplicate
+    certificates (Arts. 19 and 20 of the Protocol) may be issued under the old rules. -/
+def retrospectiveUnderOldRules (exported : Date) : Bool := decide (exported < harmonisedSystemStart)
+
+/-- Decision Art. 6(3): an export of 31 December 1991 keeps the old rules for duplicates. -/
+theorem retrospective_example : retrospectiveUnderOldRules ⟨1991, 12, 31⟩ = true := by decide
+
+/-- Decision Art. 7: Decision 1/78 is replaced. -/
+def replacedDecision : String := "Decision No 1/78 of the EEC-Israel Cooperation Council"
+
+/-- Decision Art. 8: the Decision applies from 1 January 1992, the start of the harmonised
+    system rules. -/
+def decisionApplication : Date := ⟨1992, 1, 1⟩
+
+/-- Decision Arts. 6 and 8: the old-proof window closes after the application date. -/
+theorem window_after_application : decisionApplication < oldProofAcceptedUntil := by decide
+
 end EuLaw.Trade.IsraelOriginRules

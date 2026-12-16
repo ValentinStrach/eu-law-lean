@@ -165,4 +165,70 @@ theorem repeal_eq_application : repealDate = applicationDate := rfl
 /-- Art. 21: the application date is the start date of the Programme. -/
 theorem application_eq_start : applicationDate = startDate := rfl
 
+/-! ## Definitions, third countries and external experts (Arts. 2, 5 and 8) -/
+
+/-- Art. 2(3) and (4): a component of the European electronic systems is common (developed at
+    Union level, or identified as common by the Commission) or national (developed at national
+    level). -/
+inductive Component where
+  | common | national
+  deriving DecidableEq, Repr
+
+/-- Art. 2(3) and (4): the classification of a component. -/
+def classify (developedAtUnionLevel identifiedCommonByCommission : Bool) : Component :=
+  if developedAtUnionLevel || identifiedCommonByCommission then .common else .national
+
+/-- Art. 2(3): a nationally developed component identified as common by the Commission is
+    common. -/
+theorem identified_common : classify false true = .common := rfl
+
+/-- Art. 2(4): a component developed nationally and not identified as common is national. -/
+theorem national_component : classify false false = .national := rfl
+
+/-- Art. 2(5): a third country is a country that is not a Member State. -/
+def isThirdCountry (memberState : Bool) : Bool := !memberState
+
+/-- Art. 5(a) to (c): the three routes of third-country participation. -/
+inductive ThirdCountryRoute where
+  | candidate | neighbourhood | otherWithAgreement
+  deriving DecidableEq, Repr
+
+/-- Art. 5(c)(i) to (iv): an agreement for another third country must ensure a fair balance,
+    lay down the conditions and contributions, confer no decision-making power and guarantee
+    the Union's financial rights. -/
+def otherAgreementOk (fairBalance conditions noDecisionPower financialRights : Bool) : Bool :=
+  fairBalance && conditions && noDecisionPower && financialRights
+
+/-- Art. 5(a) to (c): candidates and neighbourhood countries participate under their framework
+    agreements; other countries only under an agreement meeting Art. 5(c). -/
+def mayParticipate (r : ThirdCountryRoute) (frameworkTerms : Bool)
+    (fair cond noPower rights : Bool) : Bool :=
+  match r with
+  | .candidate | .neighbourhood => frameworkTerms
+  | .otherWithAgreement => otherAgreementOk fair cond noPower rights
+
+/-- Art. 5(c)(iii): an agreement giving the third country decision-making power fails. -/
+theorem decision_power_excludes :
+    mayParticipate .otherWithAgreement true true true false true = false := rfl
+
+/-- Art. 5, last subparagraph: third-country contributions are assigned revenue (Art. 21(5) of
+    the Financial Regulation). -/
+def contributionsAssignedRevenue : Bool := true
+
+/-- Art. 8(1): external experts may take part where beneficial to an action implementing the
+    objectives of Art. 3. -/
+def expertMayTakePart (beneficialToObjectives : Bool) : Bool := beneficialToObjectives
+
+/-- Art. 8(2): their costs are eligible for reimbursement (Art. 238 of the Financial
+    Regulation). -/
+def expertCostsEligible (tookPart : Bool) : Bool := tookPart
+
+/-- Art. 8(3): experts in their personal capacity are selected on skills, experience and
+    knowledge, impartial and without conflict of interest; all four are needed. -/
+def personalCapacityExpertOk (skills impartial noConflict relevantToAction : Bool) : Bool :=
+  skills && impartial && noConflict && relevantToAction
+
+/-- Art. 8(3): a conflict of interest excludes the expert. -/
+theorem conflict_excludes : personalCapacityExpertOk true true false true = false := rfl
+
 end EuLaw.Customs.CustomsProgramme

@@ -165,4 +165,85 @@ def entryOn (d : Date) : Date :=
 /-- Art. 16: entry into force is the publication day itself. -/
 theorem entry_eq (d : Date) : entryOn d = d := rfl
 
+/-! ## Internal repression and monitoring equipment (Arts. 1a to 1c) and two derogations
+(Arts. 5 and 7) -/
+
+/-- Arts. 1a(1) and 1b(1): the destination test, a person, entity or body in Iran or use in
+    Iran. -/
+def iranDestination (personInIran forUseInIran : Bool) : Bool := personInIran || forUseInIran
+
+/-- Art. 1a(1)(a) to (c): selling Annex III equipment, or providing related technical
+    assistance, brokering or financing, to Iran is prohibited unless the Art. 1a(2) derogation
+    (solely for the protective use of Union and Member State personnel in Iran, authorised)
+    applies; Art. 1a(1)(d) also prohibits knowing circumvention. -/
+def annexIIIProhibited (annexIII destination protectiveUseAuthorised : Bool) : Bool :=
+  annexIII && destination && !protectiveUseAuthorised
+
+/-- Art. 1a(1)(a): equipment not listed in Annex III is outside the prohibition. -/
+theorem unlisted_not_prohibited : annexIIIProhibited false true false = false := rfl
+
+/-- Art. 1a(2): an authorised protective-use export is allowed. -/
+theorem protective_use_allowed : annexIIIProhibited true true true = false := rfl
+
+/-- Art. 1b(1) and (2): Annex IV monitoring equipment needs prior authorisation, and no
+    authorisation may be granted where there are reasonable grounds to believe it would be used
+    by the Iranian government for monitoring or interception of communications. -/
+def annexIVAuthorisable (reasonableGroundsMonitoring : Bool) : Bool := !reasonableGroundsMonitoring
+
+/-- Art. 1b(1): Annex IV exports are lawful only with prior authorisation. -/
+def annexIVLawful (authorised reasonableGroundsMonitoring : Bool) : Bool :=
+  authorised && annexIVAuthorisable reasonableGroundsMonitoring
+
+/-- Art. 1b(2): reasonable grounds of monitoring make the export unlawful even if a permit was
+    issued. -/
+theorem monitoring_bars : annexIVLawful true true = false := rfl
+
+/-- Art. 1b(4): other Member States and the Commission are informed within four weeks of an
+    authorisation. -/
+def informedInTime (authorised informed : Date) : Bool :=
+  decide (informed ≤ authorised.addDays 28)
+
+/-- Art. 1b(4): informed 28 days later is in time, 29 days later is late. -/
+theorem four_weeks_boundary :
+    informedInTime ⟨2026, 1, 1⟩ ⟨2026, 1, 29⟩ = true ∧
+      informedInTime ⟨2026, 1, 1⟩ ⟨2026, 1, 30⟩ = false := by decide
+
+/-- Art. 1c(1)(a) to (c): technical assistance, financing and monitoring or interception
+    services relating to Annex IV items are prohibited without prior authorisation on the basis
+    of Art. 1b(2). -/
+def annexIVServiceLawful (authorised reasonableGroundsMonitoring : Bool) : Bool :=
+  annexIVLawful authorised reasonableGroundsMonitoring
+
+/-- Art. 1c(1)(c): an unauthorised interception service is prohibited. -/
+theorem unauthorised_service : annexIVServiceLawful false false = false := rfl
+
+/-- Art. 5(1)(a) to (d): release for a prior lien or judgment needs the four conditions: lien or
+    judgment before listing, exclusive use for the secured claims, not for a listed person, not
+    contrary to public policy. -/
+def priorLienRelease (lienOrJudgment listing : Date) (exclusiveUse forListedPerson
+    contraryToPublicPolicy : Bool) : Bool :=
+  decide (lienOrJudgment < listing) && exclusiveUse && !forListedPerson && !contraryToPublicPolicy
+
+/-- Art. 5(1)(a): a lien established on the listing day itself does not qualify. -/
+theorem same_day_lien_fails :
+    priorLienRelease ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ true false false = false := by decide
+
+/-- Art. 5(1)(c): a lien for the benefit of a listed person fails. -/
+theorem listed_beneficiary_fails :
+    priorLienRelease ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ true true false = false := by decide
+
+/-- Art. 7(a) and (b): release for a payment due under a contract concluded before designation,
+    not in breach of Art. 2(2), after notifying the other Member States and the Commission at
+    least two weeks before the authorisation. -/
+def priorContractRelease (contract designation notified authorisation : Date)
+    (notBreachArt2_2 : Bool) : Bool :=
+  decide (contract < designation) && notBreachArt2_2 &&
+    decide (notified.addDays 14 ≤ authorisation)
+
+/-- Art. 7(b): notification exactly 14 days before is enough, 13 days is not. -/
+theorem two_weeks_boundary :
+    priorContractRelease ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ ⟨2026, 2, 15⟩ true = true ∧
+      priorContractRelease ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 2, 2⟩ ⟨2026, 2, 15⟩ true = false := by
+  decide
+
 end EuLaw.Sanctions.IranRestrictiveMeasures

@@ -848,4 +848,80 @@ theorem witness :
     reportOnTime ⟨2026, 6, 30⟩ ⟨2027, 3, 31⟩ = true := by
   decide
 
+/-! ## Subject matter, amendments, suspension, port State reports, flag State rules and
+information (Arts. 1, 7, 8, 10, 11 and 12), completed -/
+
+/-- Art. 1: the Directive covers the relationship of Member States with organisations for the
+    inspection, survey and certification of ships under the international conventions on safety
+    and pollution prevention, including hull, machinery and electrical and control installation
+    requirements. -/
+def subjectMatterItems : List String :=
+  ["inspection", "survey", "certification", "hull", "machinery",
+    "electrical and control installations"]
+
+/-- Art. 7(1)(a) and (b): delegated acts may incorporate convention amendments already in force
+    and alter the liability amounts of Art. 5(2)(b)(ii) and (iii), never broadening the scope. -/
+def delegatedAmendmentOk (conventionAmendmentInForce alterAmounts broadensScope : Bool) : Bool :=
+  (conventionAmendmentInForce || alterAmounts) && !broadensScope
+
+/-- Art. 7(1)(a): an amendment not yet in force cannot be incorporated. -/
+theorem not_in_force_excluded : delegatedAmendmentOk false false false = false := rfl
+
+/-- Art. 7(1): no delegated act may broaden the scope. -/
+theorem no_broadening : delegatedAmendmentOk true true true = false := rfl
+
+/-- Art. 7(2): amendments may be excluded from the Directive under Art. 5 of Regulation
+    2099/2002 (the COSS conformity check). -/
+def amendmentApplies (excludedUnderCOSS : Bool) : Bool := !excludedUnderCOSS
+
+/-- Art. 8: a Member State may suspend or withdraw an authorisation it considers no longer
+    justified, notwithstanding the minimum criteria, informing the Commission and the other
+    Member States without delay with substantiated reasons. -/
+structure Suspension where
+  considersUnfit : Bool
+  informedWithoutDelay : Bool
+  reasonsGiven : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 8: the suspension is lawful when the State considers the organisation unfit, and the
+    information duty is met with reasons. -/
+def Suspension.lawful (s : Suspension) : Bool :=
+  s.considersUnfit && s.informedWithoutDelay && s.reasonsGiven
+
+/-- Art. 8: an unreasoned suspension fails the information duty. -/
+theorem unreasoned_fails : Suspension.lawful ⟨true, true, false⟩ = false := rfl
+
+/-- Art. 10: a port State reports a case only if the ship is a serious threat to safety and the
+    environment, or shows particularly negligent behaviour of the organisation; the organisation
+    is advised at the initial inspection. -/
+def portStateReports (deficientCertificateOrClassFailure seriousThreat negligent : Bool) : Bool :=
+  deficientCertificateOrClassFailure && (seriousThreat || negligent)
+
+/-- Art. 10: a minor deficiency without serious threat or negligence is not reported. -/
+theorem minor_deficiency_not_reported : portStateReports true false false = false := rfl
+
+/-- Art. 10: a serious threat is reported. -/
+theorem serious_reported : portStateReports true true false = true := rfl
+
+/-- Art. 11(1): flag ships follow the rules of a recognised organisation; Art. 11(2): equivalent
+    national rules may be used only if notified immediately and not objected to and held
+    non-equivalent through the regulatory procedure. -/
+def flagRulesOk (orgRules nationalEquivalent notified heldNotEquivalent : Bool) : Bool :=
+  orgRules || (nationalEquivalent && notified && !heldNotEquivalent)
+
+/-- Art. 11(2): national rules held not equivalent cannot be used. -/
+theorem non_equivalent_refused : flagRulesOk false true true true = false := rfl
+
+/-- Art. 11(3): Member States cooperate with their organisations towards a consistent
+    interpretation of the conventions. -/
+def cooperationDuty : Bool := true
+
+/-- Art. 12: the Commission informs the Parliament and the Council every two years: after a
+    report in year `y`, the next is due in `y + 2`. -/
+def nextProgressReport (y : Nat) : Nat := y + 2
+
+/-- Art. 12: biennial reports from 2010 give 2012 and 2014. -/
+theorem biennial_reports : nextProgressReport 2010 = 2012 ∧ nextProgressReport 2012 = 2014 :=
+  ⟨rfl, rfl⟩
+
 end EuLaw.Transport.RecognisedOrganisations

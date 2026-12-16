@@ -325,4 +325,79 @@ theorem entryIntoForce_eq : entryIntoForce = ⟨2019, 8, 14⟩ := by decide
 /-- Art. 12 and 14: entry into force comes before the report. -/
 theorem entry_before_report : entryIntoForce < reportDate := by decide
 
+/-! ## Scope, notification of deployments, joint deployment, Steering Board activities and
+consular cooperation (Arts. 1, 4, 6, 8(2) to (4) and 11) -/
+
+/-- Art. 1(1): the three deploying authorities of immigration liaison officers. -/
+inductive Deployer where
+  | memberState | commission | unionAgency
+  deriving DecidableEq, Repr
+
+/-- Art. 1(2): the Regulation is without prejudice to each deployer's own definition of tasks
+    and reporting lines: the network never reassigns them. -/
+def networkSetsTasks (_d : Deployer) : Bool := false
+
+/-- Art. 4(1): every deployer informs the Steering Board of planned and actual deployments with
+    duties and duration; Art. 4(2): the information is on the platform of Art. 9. -/
+structure DeploymentNotice where
+  deployer : Deployer
+  planned : Bool
+  duties : Bool
+  duration : Bool
+  onPlatform : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 4(1) and (2): a notice is complete when it gives duties and duration and is on the
+    platform. -/
+def DeploymentNotice.complete (n : DeploymentNotice) : Bool := n.duties && n.duration && n.onPlatform
+
+/-- Art. 4(1): a notice without the duration is incomplete. -/
+theorem notice_needs_duration :
+    DeploymentNotice.complete ⟨.commission, true, true, false, true⟩ = false := rfl
+
+/-- Art. 6(1) to (3): Member States may agree that one officer looks after other Member States'
+    interests or share tasks; joint deployment by two or more Member States may receive support
+    under Regulation 515/2014. -/
+def jointSupportEligible (deployingStates : Nat) : Bool := decide (2 ≤ deployingStates)
+
+/-- Art. 6(3): a single Member State deployment is not a joint deployment. -/
+theorem single_not_joint : jointSupportEligible 1 = false ∧ jointSupportEligible 2 = true := by
+  decide
+
+/-- Art. 8(2)(a) to (e): the five planning activities of the Steering Board, the biennial work
+    programme and activity report (points (a) and (c)) being sent to the European Parliament. -/
+inductive PlanningActivity where
+  | workProgramme | review | activityReport | deploymentList | gaps
+  deriving DecidableEq, Repr
+
+/-- Art. 8(2), second subparagraph: only the work programme and the activity report go to the
+    European Parliament. -/
+def sentToParliament : PlanningActivity → Bool
+  | .workProgramme | .activityReport => true
+  | _ => false
+
+/-- Art. 8(2)(a): the work programme is biennial: a programme adopted for 2026 covers 2026 and
+    2027. -/
+def workProgrammeYears (first : Nat) : List Nat := [first, first + 1]
+
+/-- Art. 8(2)(a): two years. -/
+theorem biennial (y : Nat) : (workProgrammeYears y).length = 2 := rfl
+
+/-- Art. 8(3)(a) to (d): the four operational activities (ad hoc actions, monitoring information
+    availability, capability development, platform exchanges). -/
+def operationalActivities : List String :=
+  ["ad hoc network actions", "monitor information availability", "capability development",
+    "exchange through the platform"]
+
+/-- Art. 8(3)(c): common core curricula are supplementary and non-compulsory. -/
+def curriculaCompulsory : Bool := false
+
+/-- Art. 8(4): Member States may receive support under Regulation 515/2014 for Art. 8(2) and (3)
+    activities. -/
+def activitySupportPossible : Bool := true
+
+/-- Art. 11: the Regulation is without prejudice to local consular cooperation under the Visa
+    Code (Regulation 810/2009). -/
+def visaCodeConsularCooperationPrevails : Bool := true
+
 end EuLaw.Migration.ImmigrationLiaisonOfficers

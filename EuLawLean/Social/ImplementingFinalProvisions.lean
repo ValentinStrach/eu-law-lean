@@ -1083,4 +1083,115 @@ theorem residual_keeps_574 (c : Context96) (d : Date) (n : Nat) (hr : c.residual
   · rfl
   · simp [hr, hu, hn]
 
+/-! ## The articles left to the Administrative Commission, the Audit Board and implementing acts
+(Arts. 4(1), 31(4), 52, 53, 69 and 86a), completed
+
+These articles mostly confer powers; the model records who acts, on what, and the limits the
+text sets, which completes the parts already modelled in the other modules of the Regulation. -/
+
+/-- The bodies that complete the Regulation by their own acts. -/
+inductive Completer where
+  | administrativeCommission | auditBoard | commissionImplementingAct
+  deriving DecidableEq, Repr
+
+/-- Art. 4(1) and (3): the Administrative Commission lays down the structure, content, format
+    and arrangements for exchanging documents and structured electronic documents, and the
+    practical arrangements for sending documents to persons electronically. -/
+def art4Items : List String :=
+  ["structure", "content", "format", "detailed arrangements for exchange",
+    "electronic sending to persons"]
+
+/-- Art. 4(1): who decides the exchange formats. -/
+def art4Completer : Completer := .administrativeCommission
+
+/-- Art. 31(4): the Administrative Commission lays down implementing measures for Art. 31
+    where necessary; Art. 31(3): the institution of residence informs the competent institution
+    without delay of long-term care benefits in kind for the same purpose and their
+    reimbursement rate. -/
+def art31MeasuresNeeded (necessary : Bool) : Bool := necessary
+
+/-- Art. 31(3): the information sent back to the competent institution. -/
+structure Art31Reply where
+  sameCarePurposeBenefits : Bool
+  reimbursementRate : Bool
+  withoutDelay : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 31(3): a complete reply gives both elements without delay. -/
+def Art31Reply.complete (r : Art31Reply) : Bool :=
+  r.sameCarePurposeBenefits && r.reimbursementRate && r.withoutDelay
+
+/-- Art. 52(1)(a): institutions exchange identification elements of persons changing applicable
+    legislation and keep them corresponding, or else give the persons direct access. -/
+def identificationOk (exchangedAndCorresponding directAccessGiven : Bool) : Bool :=
+  exchangedAndCorresponding || directAccessGiven
+
+/-- Art. 52(1)(b): pension information is exchanged or made available sufficiently in advance of
+    the minimum pension age (or a national age): before that age. -/
+def pensionInfoInAdvance (infoAge minimumPensionAge : Nat) : Bool :=
+  decide (infoAge < minimumPensionAge)
+
+/-- Art. 52(1)(b): information given only at the pension age is not in advance. -/
+theorem info_at_pension_age_late : pensionInfoInAdvance 62 62 = false := rfl
+
+/-- Art. 52(2): the Administrative Commission determines the elements and procedures and
+    follows up; Art. 52(3): the institution of the first Member State allocating a PIN receives
+    the information. -/
+def art52Completer : Completer := .administrativeCommission
+
+/-- Art. 53(1): national rules on the responsible institution or scheme are applied taking into
+    account only periods completed under that Member State's legislation. -/
+def periodsForNationalAllocation (periods : List (Bool × Nat)) : Nat :=
+  (periods.filter (·.1)).foldl (fun s p => s + p.2) 0
+
+/-- Art. 53(1): foreign periods (flag false) are ignored for the national allocation rules. -/
+theorem foreign_ignored : periodsForNationalAllocation [(true, 10), (false, 7), (true, 3)] = 13 :=
+  rfl
+
+/-- Art. 53(2): national coordination rules between civil servants' special schemes and the
+    general scheme are not affected by the coordination Regulations. -/
+def civilServantCoordinationUnaffected : Bool := true
+
+/-- Art. 69(1): the Administrative Commission establishes the annual claims situation on the
+    Audit Board's report; liaison bodies notify the claims introduced, settled or contested in
+    both positions. -/
+inductive Position where
+  | creditor | debtor
+  deriving DecidableEq, Repr
+
+/-- Art. 69(1): the three figures notified for each position. -/
+structure ClaimsFigures where
+  introducedOrReceived : Nat
+  settled : Nat
+  contested : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 69(1): the outstanding amount of a position, the claims neither settled nor contested. -/
+def ClaimsFigures.outstanding (f : ClaimsFigures) : Nat :=
+  f.introducedOrReceived - f.settled - f.contested
+
+/-- Art. 69(1): 100 introduced, 60 settled and 15 contested leave 25 outstanding. -/
+theorem outstanding_example : ClaimsFigures.outstanding ⟨100, 60, 15⟩ = 25 := rfl
+
+/-- Art. 69(2): the Administrative Commission may check the statistical and accounting data. -/
+def art69Completer : Completer := .administrativeCommission
+
+/-- Art. 86a(1)(a) to (f): the six subjects of the implementing acts on recovery, adopted under
+    the examination procedure (Art. 86a(2)). -/
+def art86aSubjects : List String :=
+  ["electronic sending to the person (Art. 4)", "uniform instrument format (Art. 79)",
+    "progress and outcome information and time frame", "amendment or withdrawal of a claim",
+    "detailed rules for Arts. 75 to 85a", "minimum threshold for a recovery request"]
+
+/-- Art. 86a(1): six subjects. -/
+theorem six_subjects : art86aSubjects.length = 6 := rfl
+
+/-- Art. 86a(1)(f): a request below the minimum threshold fixed by implementing act cannot be
+    made. -/
+def recoveryRequestAdmissible (amountCents thresholdCents : Nat) : Bool :=
+  decide (thresholdCents ≤ amountCents)
+
+/-- Art. 86a(1)(f): exactly at the threshold the request can be made. -/
+theorem at_threshold : recoveryRequestAdmissible 5000 5000 = true := rfl
+
 end EuLaw.Social.ImplementingFinalProvisions
