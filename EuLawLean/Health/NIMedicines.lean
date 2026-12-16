@@ -52,6 +52,14 @@ namespace EuLaw.Health.NIMedicines
 
 open EuLaw.Time EuLaw.Institutions.OfficialJournal
 
+/-! ## Art. 2: definitions -/
+
+/-- Art. 2: the definitions of Regulation 726/2004 and Directive 2001/83/EC apply. -/
+def usesDefinitions (definitionsAvailable : Bool) : Bool := definitionsAvailable
+
+/-- Art. 2: without the definitions, the rules cannot be applied. -/
+theorem definitions_required : usesDefinitions false = false := rfl
+
 /-! ## Art. 3: imports by wholesale distributors -/
 
 /-- Art. 3(1): import from other parts of the United Kingdom by a wholesale distributor meeting the conditions. -/
