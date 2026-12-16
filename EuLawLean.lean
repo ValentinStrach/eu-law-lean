@@ -48,6 +48,8 @@ import EuLawLean.CrossRef.Report
 import EuLawLean.Time.Calendar
 import EuLawLean.Time.Reg1182_71
 import EuLawLean.Trade.AntiCoercion
+import EuLawLean.ExternalRelations.IPA3
+import EuLawLean.ExternalRelations.IPA3Tests
 import EuLawLean.Trade.UkrainianImports
 import EuLawLean.Trade.UkrainianImportsTests
 import EuLawLean.Trade.WesternBalkans
