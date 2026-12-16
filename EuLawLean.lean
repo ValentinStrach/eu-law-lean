@@ -353,6 +353,8 @@ import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation
 import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
+import EuLawLean.Fisheries.SouthernBluefinTuna
+import EuLawLean.Fisheries.SouthernBluefinTunaTests
 import EuLawLean.Fisheries.Mediterranean2026
 import EuLawLean.Fisheries.Mediterranean2026Tests
 import EuLawLean.Fisheries.Baltic2026
