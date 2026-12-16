@@ -54,6 +54,8 @@ import EuLawLean.Trade.USDutyAdjustment
 import EuLawLean.Trade.USDutyAdjustmentTests
 import EuLawLean.Trade.SteelOvercapacity
 import EuLawLean.Trade.SteelOvercapacityTests
+import EuLawLean.Trade.MercosurSafeguards
+import EuLawLean.Trade.MercosurSafeguardsTests
 import EuLawLean.Trade.ExportRulesOverseasDepartments
 import EuLawLean.Trade.ExportRulesOverseasDepartmentsTests
 import EuLawLean.Trade.LebanonOriginDecision
