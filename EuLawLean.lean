@@ -682,6 +682,8 @@ import EuLawLean.Social.ManualHandling
 import EuLawLean.Social.ManualHandlingTests
 import EuLawLean.Social.SafetySigns
 import EuLawLean.Social.SafetySignsTests
+import EuLawLean.Social.Atex
+import EuLawLean.Social.AtexTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
