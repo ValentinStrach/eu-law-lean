@@ -922,6 +922,8 @@ import EuLawLean.Chemicals.Authorisation
 import EuLawLean.Chemicals.Biocides
 import EuLawLean.Chemicals.BiocidesTests
 import EuLawLean.Chemicals.Restrictions
+import EuLawLean.Chemicals.BoardOfAppeal
+import EuLawLean.Chemicals.BoardOfAppealTests
 import EuLawLean.Chemicals.Tests
 import EuLawLean.Competition.Antitrust
 import EuLawLean.Competition.AntitrustProcedure
