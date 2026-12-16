@@ -367,6 +367,8 @@ import EuLawLean.Fisheries.BluefinTunaDocumentation
 import EuLawLean.Fisheries.BluefinTunaDocumentationTests
 import EuLawLean.Fisheries.CaboVerdeAllocation
 import EuLawLean.Fisheries.CaboVerdeAllocationTests
+import EuLawLean.Fisheries.KiribatiAllocation
+import EuLawLean.Fisheries.KiribatiAllocationTests
 import EuLawLean.Fisheries.SeychellesAllocation
 import EuLawLean.Fisheries.SeychellesAllocationTests
 import EuLawLean.Fisheries.BalticMonitoring
