@@ -2631,3 +2631,5 @@ import EuLawLean.IP.CompulsoryLicensing
 import EuLawLean.IP.CompulsoryLicensingTests
 import EuLawLean.Digital.CyberSolidarity
 import EuLawLean.Digital.CyberSolidarityTests
+import EuLawLean.Agriculture.DogsAndCatsWelfare
+import EuLawLean.Agriculture.DogsAndCatsWelfareTests
