@@ -518,6 +518,8 @@ import EuLawLean.Institutions.Weightings1987
 import EuLawLean.Institutions.Weightings1987Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
+import EuLawLean.Institutions.Remuneration3784
+import EuLawLean.Institutions.Remuneration3784Tests
 import EuLawLean.Institutions.InstitutionalTransition1967
 import EuLawLean.Institutions.InstitutionalTransition1967Tests
 import EuLawLean.Institutions.EuropeanAgencyForCooperation
