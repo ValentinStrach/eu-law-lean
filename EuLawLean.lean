@@ -853,6 +853,8 @@ import EuLawLean.Banking.InvestmentFirmsDirective
 import EuLawLean.Banking.InvestmentFirmsDirectiveTests
 import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
+import EuLawLean.Customs.SwissMeatQuota
+import EuLawLean.Customs.SwissMeatQuotaTests
 import EuLawLean.Customs.GreekTariffSubdivisions
 import EuLawLean.Customs.GreekTariffSubdivisionsTests
 import EuLawLean.Customs.DutyFreeFuelTanks
