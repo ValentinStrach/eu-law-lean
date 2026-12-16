@@ -1,0 +1,17 @@
+{
+  "32020R0699": {
+    "version": "32020R0699",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All 3 articles. Regulations 2157/2001 and 1435/2003 are referred to, not modelled; the financial year end is a parameter."
+  }
+}
