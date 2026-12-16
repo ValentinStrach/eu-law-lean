@@ -10,11 +10,11 @@
   "modelled_by_kind": {
    "delegated": 45,
    "implementing": 68,
-   "other (mostly pre-Lisbon)": 60
+   "other (mostly pre-Lisbon)": 62
   },
-  "modelled": 173,
+  "modelled": 175,
   "modelled_by_status": {
-   "formalised": 124,
+   "formalised": 126,
    "partial": 49
   },
   "chapters": [
@@ -130,7 +130,7 @@
     "chapter": "13",
     "name": "Industrial policy and internal market",
     "total": 722,
-    "modelled": 9,
+    "modelled": 11,
     "delegated": 67,
     "implementing": 499,
     "other (mostly pre-Lisbon)": 156
@@ -352,6 +352,16 @@
     "title": "Commission Regulation (EC) No 750/2005 of 18 May 2005 on the nomenclature of countries and territories for the external trade statistics of the Community and statistics of trade between Member States  (Text with EEA relevance)"
    },
    {
+    "celex": "32005R2073",
+    "act": "Reg 2073/2005",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "13",
+    "status": "formalised",
+    "modules": "Food/MicrobiologicalCriteria",
+    "title": "Commission Regulation (EC) No 2073/2005 of  15 November 2005  on microbiological criteria for foodstuffs   (Text with EEA relevance)"
+   },
+   {
     "celex": "32006L0111",
     "act": "Dir 2006/111",
     "by": "COM",
@@ -560,6 +570,16 @@
     "status": "formalised",
     "modules": "Competition/BlockExemptions, MotorVehicleAgreements",
     "title": "Commission Regulation (EU) No 461/2010 of 27 May 2010 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to categories of vertical agreements and concerted practices in the motor vehicle sector  (Text with EEA relevance)"
+   },
+   {
+    "celex": "32011R0010",
+    "act": "Reg 10/2011",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "13",
+    "status": "formalised",
+    "modules": "Food/PlasticFoodContact",
+    "title": "Commission Regulation (EU) No 10/2011 of 14 January 2011 on plastic materials and articles intended to come into contact with food  Text with EEA relevance"
    },
    {
     "celex": "32011R0110",
@@ -2481,8 +2501,10 @@
      "EuLawLean/Environment/Species.lean"
     ],
     "207": [
+     "EuLawLean/Customs/DutyFreeImports.lean",
      "EuLawLean/Nuclear/FoodWater.lean",
      "EuLawLean/Trade/AntiCoercion.lean",
+     "EuLawLean/Trade/ArmeniaTradeMeasures.lean",
      "EuLawLean/Trade/Enforcement.lean",
      "EuLawLean/Trade/ImportRules.lean",
      "EuLawLean/Trade/TradeBarriers.lean",
@@ -2724,6 +2746,7 @@
     "EuLawLean/Culture/ReturnOfObjects.lean",
     "EuLawLean/Customs/CanaryIndustrial.lean",
     "EuLawLean/Customs/CanaryTrq.lean",
+    "EuLawLean/Customs/DutyFreeImports.lean",
     "EuLawLean/Customs/IPEnforcement.lean",
     "EuLawLean/Digital/AudiovisualMedia.lean",
     "EuLawLean/Digital/BEREC.lean",
@@ -2854,6 +2877,7 @@
     "EuLawLean/Social/WorkersFreeMovement.lean",
     "EuLawLean/Tax/DirectTax.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
+    "EuLawLean/Trade/ArmeniaTradeMeasures.lean",
     "EuLawLean/Trade/Enforcement.lean",
     "EuLawLean/Trade/FDIScreening2026.lean",
     "EuLawLean/Trade/ImportRules.lean",
