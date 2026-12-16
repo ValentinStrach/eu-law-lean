@@ -363,6 +363,8 @@ import EuLawLean.Fisheries.CoteDIvoireAllocation
 import EuLawLean.Fisheries.CoteDIvoireAllocationTests
 import EuLawLean.Fisheries.GuineaBissauAllocation
 import EuLawLean.Fisheries.GuineaBissauAllocationTests
+import EuLawLean.Fisheries.BluefinTunaDocumentation
+import EuLawLean.Fisheries.BluefinTunaDocumentationTests
 import EuLawLean.Fisheries.SeychellesAllocation
 import EuLawLean.Fisheries.SeychellesAllocationTests
 import EuLawLean.Fisheries.BalticMonitoring
