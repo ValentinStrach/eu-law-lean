@@ -696,6 +696,8 @@ import EuLawLean.Social.Mining
 import EuLawLean.Social.MiningTests
 import EuLawLean.Social.FishingVessels
 import EuLawLean.Social.FishingVesselsTests
+import EuLawLean.Social.SeafarersHours
+import EuLawLean.Social.SeafarersHoursTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
