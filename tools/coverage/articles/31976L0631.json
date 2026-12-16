@@ -1,6 +1,6 @@
 {
   "31976L0631": {
-    "version": "31976L0631",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -11,7 +11,8 @@
       "2",
       "3"
     ],
+    "note": "All 3 articles (original text). The four departments, the three categories, the listed membership, the 1976 communication deadline and the single addressee are modelled; the Annex tables are not.",
     "partly": [],
-    "note": "All 3 articles (original text). The four departments, the three categories, the listed membership, the 1976 communication deadline and the single addressee are modelled; the Annex tables are not."
+    "version": "31976L0631"
   }
 }
