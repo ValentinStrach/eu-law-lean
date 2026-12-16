@@ -987,6 +987,8 @@ import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Social.ItalianReimbursements
 import EuLawLean.Social.ItalianReimbursementsTests
 import EuLawLean.Trade.Dumping
+import EuLawLean.Trade.IsraelSpainOriginRules
+import EuLawLean.Trade.IsraelSpainOriginRulesTests
 import EuLawLean.Trade.GeorgiaCircumvention
 import EuLawLean.Trade.GeorgiaCircumventionTests
 import EuLawLean.Trade.MoldovaSafeguard
