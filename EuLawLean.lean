@@ -52,6 +52,8 @@ import EuLawLean.Trade.UkrainianImports
 import EuLawLean.Trade.UkrainianImportsTests
 import EuLawLean.Trade.WesternBalkans
 import EuLawLean.Trade.WesternBalkansTests
+import EuLawLean.ExternalRelations.UKAgreementRights
+import EuLawLean.ExternalRelations.UKAgreementRightsTests
 import EuLawLean.Trade.ArmeniaTradeMeasures
 import EuLawLean.Trade.ArmeniaTradeMeasuresTests
 import EuLawLean.Trade.USDutyAdjustment
