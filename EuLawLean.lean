@@ -177,6 +177,8 @@ import EuLawLean.Agriculture.AdvisoryServices
 import EuLawLean.Agriculture.AdvisoryServicesTests
 import EuLawLean.Agriculture.AgriculturalResearchCoordination
 import EuLawLean.Agriculture.AgriculturalResearchCoordinationTests
+import EuLawLean.Agriculture.FrenchHillAreas
+import EuLawLean.Agriculture.FrenchHillAreasTests
 import EuLawLean.Agriculture.EaggfPortugal
 import EuLawLean.Agriculture.EaggfPortugalTests
 import EuLawLean.Agriculture.FoodAidFinancing
