@@ -1589,6 +1589,8 @@ import EuLawLean.Company.Esrs
 import EuLawLean.Company.EsrsTests
 import EuLawLean.Company.BrisSpecs
 import EuLawLean.Company.BrisSpecsTests
+import EuLawLean.Company.VoluntaryStandard2026
+import EuLawLean.Company.VoluntaryStandard2026Tests
 import EuLawLean.IP.TradeMark
 import EuLawLean.IP.TradeMarkTests
 import EuLawLean.Tax.ExciseCooperation
