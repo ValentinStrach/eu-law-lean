@@ -1673,6 +1673,8 @@ import EuLawLean.CriminalProcedure.MoneyLaunderingCrime
 import EuLawLean.CriminalProcedure.MoneyLaunderingCrimeTests
 import EuLawLean.CriminalProcedure.NonCashFraud
 import EuLawLean.CriminalProcedure.NonCashFraudTests
+import EuLawLean.CriminalProcedure.EuroCounterfeiting
+import EuLawLean.CriminalProcedure.EuroCounterfeitingTests
 import EuLawLean.CriminalProcedure.PNR
 import EuLawLean.CriminalProcedure.PNRTests
 import EuLawLean.CriminalProcedure.RightToInformation
