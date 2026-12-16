@@ -282,6 +282,9 @@ MODELLED = {
     "31973L0440": ("formalised", "Agriculture/RegionalDifferentiation", "Council Directive 73/440/EEC on the regional differentiation of the agricultural measures (original text): the 75 % main-occupation threshold with both boundaries and the full area proved (Art. 1(1)); the 70 % released-land threshold with both boundaries, the two thresholds ordered and a share between them proved to qualify only for the second (Art. 1(2)(b)); the one-year reference period boundary (Art. 1(2)(b)); the three age groups of farmers and the two-or-three group combinations, one and four refused (Art. 3(2)); the guidance measures applying only where neither of the other two Directives applies (Art. 1(4)); the region definer proved not the Commission (Art. 5); addressees all the Member States (Art. 6)."),
     "31979R0270": ("formalised", "Agriculture/AdvisoryServices", "Council Regulation (EEC) No 270/79 on the Italian agricultural advisory services (consolidated 01.01.1995): the two reimbursement rates, 50 % in the Mezzogiorno and 40 % elsewhere, with the per-adviser aid computed at 6 250 and 5 000 ECU of the 12 500 standard amount, the Mezzogiorno aid proved a quarter higher (Art. 11); the six-year maximum aid boundary (Art. 11); the 60 % Mezzogiorno share boundary, both sides (Art. 11); the outline plan reviewed at least every four years, both sides (Art. 2); the three adviser kinds proved distinct (Art. 3); the reimbursement deadline of 1 July of the following year and the annual report one month later, both computed, and entry into force on 17 February 1979, eight days after the publication (Arts. 12, 13 and 15). The Annex is not modelled."),
     "31974R1728": ("formalised", "Agriculture/AgriculturalResearchCoordination", "Council Regulation (EEC) No 1728/74 on the coordination of agricultural research (consolidated 05.06.2003): the four exchange forms, proved distinct (Art. 4); the two Council measures, the coordination and the joint projects, with the Art. 43 procedure proved distinct from the Art. 8 committee for the measures themselves (Art. 5); the committee of Member State representatives chaired by the Commission, two components, and the one-month committee period with a computed deadline (Arts. 7 and 8); the financial contribution decided by the Council, proved not the Commission (Art. 10); the periodic report with its four contents and two addressees (Art. 11). The research topics are not modelled."),
+    "31975L0271": ("formalised", "Agriculture/FrenchHillAreas", "Council Directive 75/271/EEC on the French less-favoured hill areas (consolidated 14.04.1998): the single category of Art. 3(3), proved to be the only one, and the listed-or-not membership (Art. 1); the communication by the end of 1975, both boundary dates proved and over 240 days after the adoption (Art. 2); the single addressee, the French Republic, proved a Member State against the 27 (Art. 3). Not modelled: the immense Annex."),
+    "31981L0645": ("formalised", "Agriculture/GreekLessFavouredAreas", "Council Directive 81/645/EEC on the Greek less-favoured farming areas (consolidated 28.07.1994): the three categories of Directive 75/268 and the listed-or-not membership (Art. 1); the communication within one year of the adoption, proved to be exactly 365 days, with both boundary dates proved (Art. 2); the single addressee, the Hellenic Republic, proved against the 27 Member States, and the 35-day publication delay computed (Art. 3). Not modelled: the immense Annex."),
+    "31975L0274": ("formalised", "Agriculture/LuxembourgLessFavouredAreas", "Council Directive 75/274/EEC on the Luxembourg less-favoured farming areas (original text): the two categories of Art. 3(4) and (5), both proved present, with the hill category Art. 3(3) proved absent, and the listed-or-not membership (Art. 1); the single addressee, the Grand Duchy of Luxembourg, proved a Member State against the 27 (Art. 2); the 21-day publication delay computed. Not modelled: the Annex."),
     "32015R0754": ("formalised", "Customs/CodifiedTrq", "Regulation (EU) 2015/754 on the tariff quotas for high-quality beef, pigmeat, poultrymeat, wheat and brans (codification of Regulation 774/94, original text): the six quotas with their volumes, duties and CN codes as data (20 000 t of beef at 20 %, the rest duty-free but the brans at EUR 30,60 or 62,25 per tonne per code band, 820 000 t and 19 codes in total) (Arts. 1 to 6); the inherited delegation from 9 April 2014 with its five-year period, report, opposition, revocation and 2+2-month objection figures, proved to predate the codification itself (Arts. 7 and 9); the three kinds of administration provisions (Art. 8); the CMO Committee, the examination procedure and the quarter-of-members termination of the written procedure with its two-sided boundary (Art. 10); the repeal of Regulation 774/94 (Art. 11); entry into force on 8 June 2015, the twentieth day after publication (Art. 12). Not modelled: the Annexes I and II of the codification."),
     "32016R0300": ("formalised", "Institutions/PublicOfficeholders", "Council Regulation (EU) 2016/300 on the emoluments of EU high-level public office holders (original text): the five covered institutions and the after-4-March-2016 scope (Art. 1); the 19 salary percentages of the table with the 138 % maximum and 90 % minimum (Art. 2); the residence allowance of 15 % proved monotone (Art. 5); the 50 % removal-ceiling excess by exact cross-multiplication with both boundaries (Art. 4); the 16 entertainment rows and the 3 special duty amounts (Arts. 7 and 8); the transitional allowance duration clamped to 6-24 months with its bounds, and the six service bands (40 to 65 %) checked at each boundary (Art. 10); the five early-drawdown coefficients (Art. 11); the pension doubling of the Staff Regulations rate and the twelfth-per-month share (Art. 12); disablement rates 30/60 %, the 7-year replacement, death-in-service continuation (Arts. 14 and 16); survivor rates 60/10/20 %, 36 % and the 12 % floor (Art. 18); sole-benefit non-accumulation, the opt-in deadline of 4 September 2016 with both boundaries, and five repealed acts (Arts. 21, 24 and 25); entry into force on 4 March 2016, the publication day itself (Art. 26). Not modelled: the Staff Regulations provisions referred to mutatis mutandis."),
     "32009R0617": ("formalised", "Customs/HiltonBeef", "Regulation (EC) No 617/2009 opening the autonomous tariff quota for high-quality beef (consolidated 01.07.2012): the 21 500 tonnes of Order 09.4449 over four CN codes at 0 %, increased to 48 200 tonnes from 1 August 2012 (26 700 more), the July-to-June quota year with its start-year function proved on both sides of July, and the within-quota boundary at the exact volume (Art. 1); the implementing-act management and the suspension if the United States or Canada miss their Memorandum steps with both MoUs named (Art. 2); the CMO Management Committee and the Art. 5 examination procedure (Art. 2a); entry into force on 18 July 2009, the third day after publication, with application from 1 August 2009 (Art. 3). Not modelled: the licence administration."),
@@ -2302,6 +2305,7 @@ def progress_svg(main, dark=False):
     done = f + pa
     st = art_stats(main)
     comp = st["complete"]
+    ann = st["complete_annexes_partial"]
     core = f - comp
     xr = sum(1 for a in main if a["xref"])
     step = 50 if done < 200 else 100
@@ -2317,8 +2321,8 @@ def progress_svg(main, dark=False):
         return f"{v:,}"
     def seg(x, w, col):
         return f'<rect x="{x:.2f}" y="176" width="{w:.2f}" height="18" fill="{col}"/>' if w > 0 else ""
-    ws = [max(bw * k / n, 3 if k else 0) for k in (comp, core, pa)]
-    xs = [x0, x0 + ws[0], x0 + ws[0] + ws[1]]
+    ws = [max(bw * k / n, 3 if k else 0) for k in (comp - ann, ann, core, pa)]
+    xs = [x0 + sum(ws[:i]) for i in range(4)]
     full = complete_chapters(main)
     notes = [f"Basic regulations and directives in force on {DATE}.",
              "Articles: covered articles of the started acts, from their consolidated texts."]
@@ -2336,9 +2340,11 @@ def progress_svg(main, dark=False):
             (f"Euratom Treaty articles modelled ({tr['Euratom']['cited']} cited)", tr["Euratom"]["modelled"], tr["Euratom"]["total"]),
             ("Acts with cross-references checked", xr, n),
             ("Dangling-reference candidates reviewed", cx["reviewed"], cx["operative_candidates"])]
-    H = 350 + 20 * len(notes) + 60 + 26 * len(rows) + 24
-    legend = [(dgreen, f"{num(comp)} complete", 0), (green, f"{num(core)} core provisions", 130),
-              (amber, f"{num(pa)} partial", 310), (track, f"{num(n - done)} to do", 430)]
+    H = 374 + 20 * len(notes) + 60 + 26 * len(rows) + 24
+    legend = [(dgreen, f"{num(comp - ann)} complete", 0, 226),
+              ("url(#annex)", f"{num(ann)} complete, annexes partly modelled", 170, 226),
+              (green, f"{num(core)} core provisions", 0, 250), (amber, f"{num(pa)} partial", 170, 250),
+              (track, f"{num(n - done)} to do", 300, 250)]
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         f'aria-label="{done} of {n} EU acts started in Lean ({pct(done, n)}), {comp} complete; {alt_articles(main)}">',
@@ -2348,17 +2354,19 @@ def progress_svg(main, dark=False):
         f'<text x="{x0}" y="146" font-family="{sans}" font-size="15" fill="{muted}">acts started ({num(done)} of {num(n)})</text>',
         f'<text x="{x0 + 300}" y="118" font-family="{serif}" font-size="44" fill="{ink}">{100 * st["covered"] / st["total"]:.1f}%</text>',
         f'<text x="{x0 + 300}" y="146" font-family="{sans}" font-size="15" fill="{muted}">of their articles covered ({num(st["covered"])} of {num(st["total"])})</text>',
-        '<defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath></defs>',
+        f'<defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath>'
+        f'<pattern id="annex" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        f'<rect width="6" height="6" fill="{dgreen}"/><rect width="3" height="6" fill="{green}"/></pattern></defs>',
         f'<rect x="{x0}" y="176" width="{bw}" height="18" rx="9" fill="{track}"/>',
-        f'<g clip-path="url(#bar)">{seg(xs[0], ws[0], dgreen)}{seg(xs[1], ws[1], green)}{seg(xs[2], ws[2], amber)}</g>',
+        f'<g clip-path="url(#bar)">{seg(xs[0], ws[0], dgreen)}{seg(xs[1], ws[1], "url(#annex)")}{seg(xs[2], ws[2], green)}{seg(xs[3], ws[3], amber)}</g>',
     ]
-    for col, label, dx in legend:
+    for col, label, dx, ly in legend:
         stroke = f' stroke="{border}"' if col == track else ""
-        out.append(f'<rect x="{x0 + dx}" y="214" width="13" height="13" rx="3" fill="{col}"{stroke}/>')
-        out.append(f'<text x="{x0 + dx + 20}" y="226" font-family="{sans}" font-size="15" fill="{ink}">{label}</text>')
-    out += [f'<text x="{x0}" y="{262 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
+        out.append(f'<rect x="{x0 + dx}" y="{ly - 12}" width="13" height="13" rx="3" fill="{col}"{stroke}/>')
+        out.append(f'<text x="{x0 + dx + 20}" y="{ly}" font-family="{sans}" font-size="15" fill="{ink}">{label}</text>')
+    out += [f'<text x="{x0}" y="{286 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
             for i, t in enumerate(notes)]
-    y = 262 + 20 * len(notes) + 30
+    y = 286 + 20 * len(notes) + 30
     out.append(f'<line x1="{x0}" y1="{y - 8}" x2="{x0 + bw}" y2="{y - 8}" stroke="{border}"/>')
     out.append(f'<text x="{x0}" y="{y + 18}" font-family="{serif}" font-size="19" fill="{ink}">Beyond basic acts</text>')
     y += 46
