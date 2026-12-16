@@ -297,6 +297,14 @@
       "effective": "2015-01-01",
       "reason": "spent: Art. 1 grants unlimited duty-free access to the Norwegian goods only from 1 January to 31 December 2014, and the act contains nothing else; no repealing act; CELLAR still flags it in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1322"
+    },
+    {
+      "celex": "32006L0066",
+      "inForce": false,
+      "repealedBy": "32023R1542",
+      "effective": "2025-08-18",
+      "reason": "repealed by Art. 95 of Regulation (EU) 2023/1542 on batteries and waste batteries with effect from 18 August 2025 (the Regulation applying from 18 February 2024, Art. 96(2)), Art. 11 continuing until 18 February 2027, Art. 12(4) and (5) until 31 December 2025 (data transmission to the Commission until 30 June 2027) and Art. 21(2) until 18 August 2026; the successor Regulation is not yet modelled here; CELLAR still flags the Directive in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542"
     }
   ]
 }
