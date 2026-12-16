@@ -355,6 +355,8 @@ import EuLawLean.Fisheries.Baltic2026
 import EuLawLean.Fisheries.Baltic2026Tests
 import EuLawLean.Fisheries.CookIslandsAllocation
 import EuLawLean.Fisheries.CookIslandsAllocationTests
+import EuLawLean.Fisheries.SaoTomeAllocation
+import EuLawLean.Fisheries.SaoTomeAllocationTests
 import EuLawLean.Fisheries.SeychellesAllocation
 import EuLawLean.Fisheries.SeychellesAllocationTests
 import EuLawLean.Fisheries.BalticMonitoring
