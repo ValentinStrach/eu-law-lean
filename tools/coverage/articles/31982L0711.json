@@ -1,0 +1,26 @@
+{
+  "31982L0711": {
+    "version": "01982L0711-19970901",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "partly": [],
+    "annexes": "partial",
+    "note": "All 7 articles of the consolidated text 01982L0711-19970901. The Annex is modelled for Chapter I (food types and simulants), Table 3 (time and temperature bands) and the general rules; the mixture table (Table 2), the substitute-test table (Table 4) and the alternative tests of Chapter IV are not modelled."
+  }
+}
