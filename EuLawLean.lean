@@ -1569,6 +1569,8 @@ import EuLawLean.Tax.ExciseCoopMessages
 import EuLawLean.Tax.ExciseCoopMessagesTests
 import EuLawLean.Tax.Faster
 import EuLawLean.Tax.FasterTests
+import EuLawLean.Tax.FasterMarketCap
+import EuLawLean.Tax.FasterMarketCapTests
 import EuLawLean.Tax.Exemptions
 import EuLawLean.Tax.ExemptionsTests
 import EuLawLean.Tax.DirectTax
