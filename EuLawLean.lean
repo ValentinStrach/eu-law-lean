@@ -361,6 +361,8 @@ import EuLawLean.Fisheries.ToothfishCds
 import EuLawLean.Fisheries.ToothfishCdsTests
 import EuLawLean.Fisheries.CcamlrMeasures
 import EuLawLean.Fisheries.CcamlrMeasuresTests
+import EuLawLean.Fisheries.StatisticalDocuments
+import EuLawLean.Fisheries.StatisticalDocumentsTests
 import EuLawLean.Fisheries.DeepSea
 import EuLawLean.Fisheries.DeepSeaTests
 import EuLawLean.Fisheries.EFCA
