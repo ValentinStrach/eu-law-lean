@@ -2093,6 +2093,8 @@ import EuLawLean.Sanctions.Russia833B
 import EuLawLean.Sanctions.Russia833BTests
 import EuLawLean.Nuclear.Safety
 import EuLawLean.Nuclear.SafetyTests
+import EuLawLean.Nuclear.TcaRights
+import EuLawLean.Nuclear.TcaRightsTests
 import EuLawLean.Nuclear.FoodWater
 import EuLawLean.Nuclear.FoodWaterTests
 import EuLawLean.Nuclear.Waste
