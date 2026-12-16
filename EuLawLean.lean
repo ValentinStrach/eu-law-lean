@@ -1828,6 +1828,8 @@ import EuLawLean.Tax.VatSpecialSchemesTests
 import EuLawLean.Tax.Excise
 import EuLawLean.Tax.ExciseTests
 import EuLawLean.Energy.Nuclear
+import EuLawLean.Energy.RussianGasPhaseOut
+import EuLawLean.Energy.RussianGasPhaseOutTests
 import EuLawLean.Energy.EcodesignRefrigeration
 import EuLawLean.Energy.EcodesignRefrigerationTests
 import EuLawLean.Energy.EcodesignDisplays
