@@ -512,6 +512,8 @@ import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
 import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
+import EuLawLean.Institutions.StandbyAllowance
+import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.InstitutionalTransition1967
 import EuLawLean.Institutions.InstitutionalTransition1967Tests
 import EuLawLean.Institutions.EuropeanAgencyForCooperation
