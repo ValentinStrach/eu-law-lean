@@ -126,6 +126,8 @@ import EuLawLean.Trade.SwissAgreement1972Tests
 import EuLawLean.Transport.InfrastructureSupport
 import EuLawLean.Transport.AviationSafetyContinuation
 import EuLawLean.Transport.AviationSafetyContinuationTests
+import EuLawLean.Transport.CovidCertificates
+import EuLawLean.Transport.CovidCertificatesTests
 import EuLawLean.Transport.VehicleTypeApprovalBrexit
 import EuLawLean.Transport.VehicleTypeApprovalBrexitTests
 import EuLawLean.Transport.TransportDiscrimination1960
