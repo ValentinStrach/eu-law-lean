@@ -516,6 +516,8 @@ import EuLawLean.Trade.JordanOriginRules
 import EuLawLean.Trade.JordanOriginRulesTests
 import EuLawLean.Trade.JordanSpainOriginRules
 import EuLawLean.Trade.JordanSpainOriginRulesTests
+import EuLawLean.Trade.AcpArrangements
+import EuLawLean.Trade.AcpArrangementsTests
 import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
 import EuLawLean.Institutions.StandbyAllowance
