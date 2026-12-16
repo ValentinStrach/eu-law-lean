@@ -1,0 +1,48 @@
+{
+  "32025R0305": {
+    "version": "32025R0305",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "18"
+    ],
+    "partly": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "note": "Arts. 4 to 17 are recorded only by the MiCA Art. 62(2) point each specifies; their detailed information requirements are not modelled. Arts. 1 and 2 have their item lists counted, Art. 3 the three-year horizons, and Art. 18 entry into force."
+  }
+}

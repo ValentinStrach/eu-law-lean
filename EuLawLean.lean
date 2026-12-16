@@ -968,6 +968,8 @@ import EuLawLean.Environment.WildlifeTrade
 import EuLawLean.Environment.WildlifeTradeTests
 import EuLawLean.Finance.AIFMD
 import EuLawLean.Finance.TaxonomyDisclosures
+import EuLawLean.Finance.CaspApplication
+import EuLawLean.Finance.CaspApplicationTests
 import EuLawLean.Finance.TaxonomyDisclosuresTests
 import EuLawLean.Finance.ShortSellingRules
 import EuLawLean.Finance.ShortSellingRulesTests
