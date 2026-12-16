@@ -2660,3 +2660,5 @@ import EuLawLean.Agriculture.DogsAndCatsWelfareTests
 import EuLawLean.Institutions.DelegationClause
 import EuLawLean.Agriculture.NGTPlants
 import EuLawLean.Agriculture.NGTPlantsTests
+import EuLawLean.Chemicals.ChemicalsDataPlatform
+import EuLawLean.Chemicals.ChemicalsDataPlatformTests
