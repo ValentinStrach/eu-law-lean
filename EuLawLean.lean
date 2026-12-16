@@ -1091,6 +1091,8 @@ import EuLawLean.Trade.MaltaOriginRules
 import EuLawLean.Trade.MaltaOriginRulesTests
 import EuLawLean.Trade.IcelandOriginRules
 import EuLawLean.Trade.IcelandOriginRulesTests
+import EuLawLean.Trade.CeutaMelillaOrigin
+import EuLawLean.Trade.CeutaMelillaOriginTests
 import EuLawLean.Trade.GeorgiaCircumvention
 import EuLawLean.Trade.GeorgiaCircumventionTests
 import EuLawLean.Trade.MoldovaSafeguard
