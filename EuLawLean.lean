@@ -2341,6 +2341,8 @@ import EuLawLean.CivilJustice.ServiceOfDocuments2007
 import EuLawLean.CivilJustice.ServiceOfDocuments2007Tests
 import EuLawLean.CivilJustice.SmallClaims
 import EuLawLean.CivilJustice.SmallClaimsTests
+import EuLawLean.CivilJustice.ThirdCountryAgreementsCivil
+import EuLawLean.CivilJustice.ThirdCountryAgreementsCivilTests
 import EuLawLean.CivilJustice.Succession
 import EuLawLean.CivilJustice.SuccessionTests
 import EuLawLean.CivilJustice.ThirdCountryAgreementsFamily
