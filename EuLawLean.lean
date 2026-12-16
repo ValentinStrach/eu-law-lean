@@ -369,6 +369,8 @@ import EuLawLean.Fisheries.MadagascarAllocation
 import EuLawLean.Fisheries.MadagascarAllocationTests
 import EuLawLean.Fisheries.SouthernBluefinTuna
 import EuLawLean.Fisheries.SouthernBluefinTunaTests
+import EuLawLean.Fisheries.CookIslands2021
+import EuLawLean.Fisheries.CookIslands2021Tests
 import EuLawLean.Fisheries.Mediterranean2026
 import EuLawLean.Fisheries.Mediterranean2026Tests
 import EuLawLean.Fisheries.Baltic2026
