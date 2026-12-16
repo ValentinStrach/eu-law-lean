@@ -54,6 +54,8 @@ import EuLawLean.Trade.WesternBalkans
 import EuLawLean.Trade.WesternBalkansTests
 import EuLawLean.ExternalRelations.UKAgreementRights
 import EuLawLean.ExternalRelations.UKAgreementRightsTests
+import EuLawLean.Trade.SteelAntiDumping
+import EuLawLean.Trade.SteelAntiDumpingTests
 import EuLawLean.Trade.ArmeniaTradeMeasures
 import EuLawLean.Trade.ArmeniaTradeMeasuresTests
 import EuLawLean.Trade.USDutyAdjustment
