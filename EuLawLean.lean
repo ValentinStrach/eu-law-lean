@@ -601,6 +601,8 @@ import EuLawLean.Institutions.TranslationCentreTests
 import EuLawLean.Institutions.IrishDerogation
 import EuLawLean.Institutions.IrishDerogationTests
 import EuLawLean.Institutions.PowerIndices
+import EuLawLean.Institutions.Cepol
+import EuLawLean.Institutions.CepolTests
 import EuLawLean.Institutions.Remuneration2009
 import EuLawLean.Institutions.Remuneration2009Tests
 import EuLawLean.Institutions.OmbudsmanReg
