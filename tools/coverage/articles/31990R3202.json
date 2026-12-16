@@ -1,0 +1,18 @@
+{
+  "31990R3202": {
+    "version": "31990R3202",
+    "articles": [
+      "1",
+      "2",
+      "32",
+      "33",
+      "34"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "The Regulation's two articles are covered. The attached Decision amends the origin protocol's Articles 19, 20 and 29 (the ids 32 to 34 are the flat-text digest of the annex, not article headings): the nine endorsement phrases, the eight duplicate words and the transitional rule are modelled from those amended articles, while the remaining technical amendments are not."
+  }
+}

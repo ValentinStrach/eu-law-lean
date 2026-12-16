@@ -1,21 +1,21 @@
 {
  "generated": "10 December 2026",
  "commission": {
-  "total": 7578,
+  "total": 7577,
   "by_kind": {
    "delegated": 760,
-   "implementing": 5069,
+   "implementing": 5068,
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 37,
-   "implementing": 59,
-   "other (mostly pre-Lisbon)": 54
+   "delegated": 44,
+   "implementing": 65,
+   "other (mostly pre-Lisbon)": 57
   },
-  "modelled": 150,
+  "modelled": 166,
   "modelled_by_status": {
-   "formalised": 100,
-   "partial": 50
+   "formalised": 114,
+   "partial": 52
   },
   "chapters": [
    {
@@ -30,10 +30,10 @@
    {
     "chapter": "02",
     "name": "Customs Union and free movement of goods",
-    "total": 841,
+    "total": 840,
     "modelled": 2,
     "delegated": 13,
-    "implementing": 482,
+    "implementing": 481,
     "other (mostly pre-Lisbon)": 346
    },
    {
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 9,
+    "modelled": 12,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -94,7 +94,7 @@
     "chapter": "09",
     "name": "Taxation",
     "total": 21,
-    "modelled": 11,
+    "modelled": 15,
     "delegated": 5,
     "implementing": 15,
     "other (mostly pre-Lisbon)": 1
@@ -103,7 +103,7 @@
     "chapter": "10",
     "name": "Economic and monetary policy and free movement of capital",
     "total": 107,
-    "modelled": 9,
+    "modelled": 10,
     "delegated": 66,
     "implementing": 29,
     "other (mostly pre-Lisbon)": 12
@@ -121,7 +121,7 @@
     "chapter": "12",
     "name": "Energy",
     "total": 96,
-    "modelled": 6,
+    "modelled": 10,
     "delegated": 26,
     "implementing": 20,
     "other (mostly pre-Lisbon)": 50
@@ -166,7 +166,7 @@
     "chapter": "17",
     "name": "Law relating to undertakings",
     "total": 9,
-    "modelled": 3,
+    "modelled": 7,
     "delegated": 4,
     "implementing": 5,
     "other (mostly pre-Lisbon)": 0
@@ -410,6 +410,16 @@
     "status": "formalised",
     "modules": "Statistics/ESSPROSTransmission",
     "title": "Commission Regulation (EC) No 1322/2007 of 12 November 2007 implementing Regulation (EC) No 458/2007 of the European Parliament and of the Council of the European system of integrated social protection statistics (ESSPROS) as regards the appropriate formats for transmission, results to be transmitted and criteria for measuring quality for the ESSPROS core system and the module on pension beneficiaries"
+   },
+   {
+    "celex": "32007R1569",
+    "act": "Reg 1569/2007",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "06",
+    "status": "formalised",
+    "modules": "Finance/AccountingEquivalence",
+    "title": "Commission Regulation (EC) No 1569/2007 of 21 December 2007 establishing a mechanism for the determination of equivalence of accounting standards applied by third country issuers of securities pursuant to Directives 2003/71/EC and 2004/109/EC of the European Parliament and of the Council"
    },
    {
     "celex": "32008L0063",
@@ -722,6 +732,16 @@
     "title": "Commission Implementing Regulation (EU) No 288/2014 of 25 February 2014 laying down rules pursuant to Regulation (EU) No 1303/2013 of the European Parliament and of the Council laying down common provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund, the European Agricultural Fund for Rural Development and the European Maritime and Fisheries Fund and laying down general provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund and the European Maritime and Fisheries Fund with regard to the model for operational programmes under the Investment for growth and jobs goal and pursuant to Regulation (EU) No 1299/2013 of the European Parliament and of the Council on specific provisions for the support from the European Regional Development Fund to the European territorial cooperation goal with regard to the model for cooperation programmes under the European territorial cooperation goal"
    },
    {
+    "celex": "32014R0312",
+    "act": "Reg 312/2014",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/GasBalancing",
+    "title": "Commission Regulation (EU) No 312/2014 of 26 March 2014 establishing a Network Code on Gas Balancing of Transmission Networks  Text with EEA relevance"
+   },
+   {
     "celex": "32014R0480",
     "act": "Reg 480/2014",
     "by": "COM del",
@@ -1022,6 +1042,16 @@
     "title": "Commission Delegated Regulation (EU) 2016/1675 of 14 July 2016 supplementing Directive (EU) 2015/849 of the European Parliament and of the Council by identifying high-risk third countries with strategic deficiencies (Text with EEA relevance)"
    },
    {
+    "celex": "32016R1719",
+    "act": "Reg 2016/1719",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/ForwardCapacity",
+    "title": "Commission Regulation (EU) 2016/1719 of 26 September 2016 establishing a guideline on forward capacity allocation (Text with EEA relevance)"
+   },
+   {
     "celex": "32016R1823",
     "act": "Reg 2016/1823",
     "by": "COM impl",
@@ -1192,6 +1222,16 @@
     "title": "Commission Delegated Regulation (EU) 2019/331 of 19 December 2018 determining transitional Union-wide rules for harmonised free allocation of emission allowances pursuant to Article 10a of Directive 2003/87/EC of the European Parliament and of the Council (Text with EEA relevance.)"
    },
    {
+    "celex": "32019R0758",
+    "act": "Reg 2019/758",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "09",
+    "status": "formalised",
+    "modules": "Finance/AmlThirdCountries",
+    "title": "Commission Delegated Regulation (EU) 2019/758 of 31 January 2019 supplementing Directive (EU) 2015/849 of the European Parliament and of the Council with regard to regulatory technical standards for the minimum action and the type of additional measures credit and financial institutions must take to mitigate money laundering and terrorist financing risk in certain third countries (Text with EEA relevance.)"
+   },
+   {
     "celex": "32019R0807",
     "act": "Reg 2019/807",
     "by": "COM del",
@@ -1252,6 +1292,26 @@
     "title": "Commission Delegated Regulation (EU) 2019/1974 of 17 May 2019 supplementing Regulation (EU) No 1295/2013 of the European Parliament and of the Council by establishing additional qualitative and quantitative performance indicators"
    },
    {
+    "celex": "32019R2014",
+    "act": "Reg 2019/2014",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "12",
+    "status": "formalised",
+    "modules": "Energy/WashingMachineLabel",
+    "title": "Commission Delegated Regulation (EU) 2019/2014 of 11 March 2019 supplementing Regulation (EU) 2017/1369 of the European Parliament and of the Council with regard to energy labelling of household washing machines and household washer-dryers and repealing Commission Delegated Regulation (EU) No 1061/2010 and Commission Directive 96/60/EC (Text with EEA relevance.)"
+   },
+   {
+    "celex": "32019R2017",
+    "act": "Reg 2019/2017",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "12",
+    "status": "formalised",
+    "modules": "Energy/DishwasherLabel",
+    "title": "Commission Delegated Regulation (EU) 2019/2017 of 11 March 2019 supplementing Regulation (EU) 2017/1369 of the European Parliament and of the Council with regard to energy labelling of household dishwashers and repealing Commission Delegated Regulation (EU) No 1059/2010 (Text with EEA relevance.)"
+   },
+   {
     "celex": "32019R2021",
     "act": "Reg 2019/2021",
     "by": "COM",
@@ -1260,6 +1320,16 @@
     "status": "formalised",
     "modules": "Energy/EcodesignDisplays",
     "title": "Commission Regulation (EU) 2019/2021 of 1 October 2019 laying down ecodesign requirements for electronic displays pursuant to Directive 2009/125/EC of the European Parliament and of the Council, amending Commission Regulation (EC) No 1275/2008 and repealing Commission Regulation (EC) No 642/2009 (Text with EEA relevance.)"
+   },
+   {
+    "celex": "32020R0194",
+    "act": "Reg 2020/194",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "09",
+    "status": "formalised",
+    "modules": "Tax/VatSpecialSchemes",
+    "title": "Commission Implementing Regulation (EU) 2020/194 of 12 February 2020 laying down detailed rules for the application of Council Regulation (EU) No 904/2010 as regards the special schemes for taxable persons supplying services to non-taxable persons, making distance sales of goods and certain domestic supplies of goods"
    },
    {
     "celex": "32020R1432",
@@ -1282,6 +1352,16 @@
     "title": "Commission Implementing Regulation (EU) 2020/1668 of 10 November 2020 specifying the details and functionalities of the information and communication system to be used for the purposes of Regulation (EU) 2019/515 of the European Parliament and of the Council on the mutual recognition of goods lawfully marketed in another Member State (Text with EEA relevance)"
    },
    {
+    "celex": "32021R0369",
+    "act": "Reg 2021/369",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "09",
+    "status": "formalised",
+    "modules": "Tax/BorisSystem",
+    "title": "Commission Implementing Regulation (EU) 2021/369 of 1 March 2021 establishing the technical specifications and procedures required for the system of interconnection of central registers referred to in Directive (EU) 2015/849 of the European Parliament and of the Council (Text with EEA relevance)"
+   },
+   {
     "celex": "32021R0447",
     "act": "Reg 2021/447",
     "by": "COM impl",
@@ -1302,6 +1382,16 @@
     "title": "Commission Implementing Regulation (EU) 2021/451 of 17 December 2020 laying down implementing technical standards for the application of Regulation (EU) No 575/2013 of the European Parliament and of the Council with regard to supervisory reporting of institutions and repealing Implementing Regulation (EU) No 680/2014 (Text with EEA relevance)"
    },
    {
+    "celex": "32021R0763",
+    "act": "Reg 2021/763",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "06",
+    "status": "formalised",
+    "modules": "Banking/MrelReporting",
+    "title": "Commission Implementing Regulation (EU) 2021/763 of 23 April 2021 laying down implementing technical standards for the application of Regulation (EU) No 575/2013 of the European Parliament and of the Council and Directive 2014/59/EU of the European Parliament and of the Council with regard to the supervisory reporting and public disclosure of the minimum requirement for own funds and eligible liabilities (Text with EEA relevance)"
+   },
+   {
     "celex": "32021R0861",
     "act": "Reg 2021/861",
     "by": "COM impl",
@@ -1310,6 +1400,16 @@
     "status": "partial",
     "modules": "Statistics/AdultEducationSurvey",
     "title": "Commission Implementing Regulation (EU) 2021/861 of 21 May 2021 specifying the technical items of the data set and establishing the technical formats for transmission of information on the organisation of a sample survey in the education and training domain pursuant to Regulation (EU) 2019/1700 of the European Parliament and of the Council (Text with EEA relevance)"
+   },
+   {
+    "celex": "32021R1042",
+    "act": "Reg 2021/1042",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "17",
+    "status": "formalised",
+    "modules": "Company/BrisSpecs",
+    "title": "Commission Implementing Regulation (EU) 2021/1042 of 18 June 2021 laying down rules for the application of Directive (EU) 2017/1132 of the European Parliament and of the Council as regards technical specifications and procedures for the system of interconnection of registers and repealing Commission Implementing Regulation (EU) 2020/2244 (Text with EEA relevance)"
    },
    {
     "celex": "32021R1698",
@@ -1492,6 +1592,16 @@
     "title": "Commission Regulation (EU) 2023/1066 of 1 June 2023 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to certain categories of research and development agreements (Text with EEA relevance)"
    },
    {
+    "celex": "32023R1127",
+    "act": "Reg 2023/1127",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "formalised",
+    "modules": "Digital/DsaSupervisoryFee",
+    "title": "Commission Delegated Regulation (EU) 2023/1127 of 2 March 2023 supplementing Regulation (EU) 2022/2065 of the European Parliament and of the Council with the detailed methodologies and procedures regarding the supervisory fees charged by the Commission on providers of very large online platforms and very large online search engines (Text with EEA relevance)"
+   },
+   {
     "celex": "32023R1441",
     "act": "Reg 2023/1441",
     "by": "COM impl",
@@ -1520,6 +1630,16 @@
     "status": "formalised",
     "modules": "Programmes/ErasmusIndicators",
     "title": "Commission Delegated Regulation (EU) 2023/2710 of 13 September 2023 supplementing Regulation (EU) 2021/817 of the European Parliament and of the Council with provisions on the establishment of a monitoring and evaluation framework for the Erasmus+ programme"
+   },
+   {
+    "celex": "32023R2772",
+    "act": "Reg 2023/2772",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "17",
+    "status": "formalised",
+    "modules": "Company/Esrs",
+    "title": "Commission Delegated Regulation (EU) 2023/2772 of 31 July 2023 supplementing Directive 2013/34/EU of the European Parliament and of the Council as regards sustainability reporting standards"
    },
    {
     "celex": "32023R2831",
@@ -1602,6 +1722,26 @@
     "title": "Commission Implementing Regulation (EU) 2024/2690 of 17 October 2024 laying down rules for the application of Directive (EU) 2022/2555 as regards technical and methodological requirements of cybersecurity risk-management measures and further specification of the cases in which an incident is considered to be significant with regard to DNS service providers, TLD name registries, cloud computing service providers, data centre service providers, content delivery network providers, managed service providers, managed security service providers, providers of online market places, of online search engines and of social networking services platforms, and trust service providers"
    },
    {
+    "celex": "32024R2952",
+    "act": "Reg 2024/2952",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "17",
+    "status": "formalised",
+    "modules": "Company/TaxReportingFormats",
+    "title": "Commission Implementing Regulation (EU) 2024/2952 of 29 November 2024 laying down a common template and electronic reporting formats for the application of Directive 2013/34/EU of the European Parliament and of the Council as regards the information to be presented in reports on income tax information"
+   },
+   {
+    "celex": "32024R2984",
+    "act": "Reg 2024/2984",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "10",
+    "status": "formalised",
+    "modules": "Finance/WhitePaperFormats",
+    "title": "Commission Implementing Regulation (EU) 2024/2984 of 29 November 2024 laying down implementing technical standards for the application of Regulation (EU) 2023/1114 of the European Parliament and of the Council with regard to forms, formats and templates for the crypto-asset white papers"
+   },
+   {
     "celex": "32025R0301",
     "act": "Reg 2025/301",
     "by": "COM del",
@@ -1630,6 +1770,16 @@
     "status": "partial",
     "modules": "Climate/CarbonCertificationAudits",
     "title": "Commission Implementing Regulation (EU) 2025/2358 of 20 November 2025 laying down rules on certification schemes, certification bodies, and audits under Regulation (EU) 2024/3012 of the European Parliament and of the Council"
+   },
+   {
+    "celex": "32026R0110",
+    "act": "Reg 2026/110",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "09",
+    "status": "formalised",
+    "modules": "Tax/FasterMarketCap",
+    "title": "Commission Delegated Regulation (EU) 2026/110 of 16 January 2026 supplementing Council Directive (EU) 2025/50 with regard to regulatory technical standards specifying the methodology for the calculation of market capitalisation and the market capitalisation ratio"
    },
    {
     "celex": "32026R0285",
@@ -1670,6 +1820,16 @@
     "status": "formalised",
     "modules": "Climate/ETSBenchmarks2026",
     "title": "Commission Implementing Regulation (EU) 2026/1412 of 26 June 2026 determining revised benchmark values for free allocation of emission allowances for the period from 2026 to 2030 pursuant to Article 10a(2) of Directive 2003/87/EC of the European Parliament and of the Council"
+   },
+   {
+    "celex": "32026R1560",
+    "act": "Reg 2026/1560",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "17",
+    "status": "formalised",
+    "modules": "Company/VoluntaryStandard2026",
+    "title": "Commission Delegated Regulation (EU) 2026/1560 of 3 July 2026 supplementing Directive 2013/34/EU of the European Parliament and of the Council by establishing sustainability reporting standards for voluntary use by undertakings protected by the value chain cap"
    },
    {
     "celex": "32026R2152",
@@ -1774,7 +1934,8 @@
     "50": [
      "EuLawLean/Programmes/ErasmusBrexitContinuation.lean",
      "EuLawLean/Regional/PeaceProgrammesContinuation.lean",
-     "EuLawLean/Social/BrexitContingency.lean"
+     "EuLawLean/Social/BrexitContingency.lean",
+     "EuLawLean/Transport/UkRailSafety.lean"
     ]
    },
    "files": [
@@ -1813,7 +1974,8 @@
     "EuLawLean/Social/BrexitContingency.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Trade/FDIScreening2026.lean",
-    "EuLawLean/Transport/CrossBorderTrafficOffences.lean"
+    "EuLawLean/Transport/CrossBorderTrafficOffences.lean",
+    "EuLawLean/Transport/UkRailSafety.lean"
    ]
   },
   "TFEU": {
@@ -2400,6 +2562,7 @@
      "EuLawLean/Agriculture/POSEI.lean",
      "EuLawLean/Aviation/AirServices.lean",
      "EuLawLean/Aviation/ReFuelEU.lean",
+     "EuLawLean/Customs/CanaryIndustrial.lean",
      "EuLawLean/Customs/CanaryTrq.lean",
      "EuLawLean/Environment/Landfill.lean",
      "EuLawLean/Environment/SulphurFuels.lean",
@@ -2480,6 +2643,7 @@
     "EuLawLean/CriminalProcedure/PNR.lean",
     "EuLawLean/Culture/CulturalGoodsImport.lean",
     "EuLawLean/Culture/ReturnOfObjects.lean",
+    "EuLawLean/Customs/CanaryIndustrial.lean",
     "EuLawLean/Customs/CanaryTrq.lean",
     "EuLawLean/Customs/IPEnforcement.lean",
     "EuLawLean/Digital/AudiovisualMedia.lean",
@@ -2811,19 +2975,25 @@
   "Protocols": {
    "total": 37,
    "source": "Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol",
-   "cited": 8,
-   "share": "21.6 %",
+   "cited": 9,
+   "share": "24.3 %",
    "modelled": 5,
    "modelled_share": "13.5 %",
    "out_of_range": [],
    "articles": {
+    "No 1": [
+     "EuLawLean/Agriculture/TunisiaOliveOil.lean"
+    ],
     "No 3": [
      "EuLawLean/Institutions/CivilServiceTribunal.lean"
     ],
     "No 4": [
+     "EuLawLean/Agriculture/TunisiaOliveOil.lean",
      "EuLawLean/Economy/MinimumReserves.lean"
     ],
     "No 7": [
+     "EuLawLean/Institutions/Cedefop.lean",
+     "EuLawLean/Institutions/Eurofound.lean",
      "EuLawLean/Institutions/OmbudsmanReg.lean"
     ],
     "No 9": [
@@ -2920,6 +3090,7 @@
     ]
    },
    "files": [
+    "EuLawLean/Agriculture/TunisiaOliveOil.lean",
     "EuLawLean/Banking/EIOPA.lean",
     "EuLawLean/Budget/EPPO.lean",
     "EuLawLean/Citizenship/VisaFormat.lean",
@@ -2951,8 +3122,10 @@
     "EuLawLean/Economy/FiscalRules.lean",
     "EuLawLean/Economy/MinimumReserves.lean",
     "EuLawLean/Finance/MarketAbuseSanctions.lean",
+    "EuLawLean/Institutions/Cedefop.lean",
     "EuLawLean/Institutions/CivilServiceTribunal.lean",
     "EuLawLean/Institutions/Comitology.lean",
+    "EuLawLean/Institutions/Eurofound.lean",
     "EuLawLean/Institutions/OmbudsmanReg.lean",
     "EuLawLean/Institutions/Voting.lean",
     "EuLawLean/Migration/AsylumProcedureDirective2005.lean",
