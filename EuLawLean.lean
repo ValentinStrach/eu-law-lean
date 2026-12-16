@@ -929,6 +929,8 @@ import EuLawLean.Customs.PharmaceuticalInns
 import EuLawLean.Customs.PharmaceuticalInnsTests
 import EuLawLean.Customs.NewsprintDuties
 import EuLawLean.Customs.NewsprintDutiesTests
+import EuLawLean.Customs.SwissMeatQuota
+import EuLawLean.Customs.SwissMeatQuotaTests
 import EuLawLean.Customs.GreekTariffSubdivisions
 import EuLawLean.Customs.GreekTariffSubdivisionsTests
 import EuLawLean.Customs.DutyFreeFuelTanks
