@@ -2327,6 +2327,8 @@ import EuLawLean.CivilJustice.SmallClaims
 import EuLawLean.CivilJustice.SmallClaimsTests
 import EuLawLean.CivilJustice.Succession
 import EuLawLean.CivilJustice.SuccessionTests
+import EuLawLean.CivilJustice.ThirdCountryAgreementsFamily
+import EuLawLean.CivilJustice.ThirdCountryAgreementsFamilyTests
 import EuLawLean.CivilJustice.TakingOfEvidence
 import EuLawLean.CivilJustice.TakingOfEvidenceTests
 import EuLawLean.Procurement.Concessions
