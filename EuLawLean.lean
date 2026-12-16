@@ -371,6 +371,8 @@ import EuLawLean.Fisheries.CaboVerdeAllocation
 import EuLawLean.Fisheries.CaboVerdeAllocationTests
 import EuLawLean.Fisheries.KiribatiAllocation
 import EuLawLean.Fisheries.KiribatiAllocationTests
+import EuLawLean.Fisheries.MauritiusAllocation
+import EuLawLean.Fisheries.MauritiusAllocationTests
 import EuLawLean.Fisheries.SeychellesAllocation
 import EuLawLean.Fisheries.SeychellesAllocationTests
 import EuLawLean.Fisheries.BalticMonitoring
