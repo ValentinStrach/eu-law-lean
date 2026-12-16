@@ -424,6 +424,8 @@ import EuLawLean.Food.MicrobiologicalCriteria
 import EuLawLean.Food.MicrobiologicalCriteriaTests
 import EuLawLean.Food.JamsAndMarmalades
 import EuLawLean.Food.JamsAndMarmaladesTests
+import EuLawLean.Food.Sugars
+import EuLawLean.Food.SugarsTests
 import EuLawLean.Food.FlavouringSubstances
 import EuLawLean.Food.FlavouringSubstancesTests
 import EuLawLean.Food.MigrationSimulants
