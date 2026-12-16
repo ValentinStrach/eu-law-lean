@@ -22,6 +22,11 @@ Checked figures and rules:
   cases preceding a bankruptcy are reported.
 * Art. 3(4): confidential investigations need the authorisation of the competent body.
 * Art. 4: follow-up reports on missing information and on the procedures and their outcome.
+* Art. 5(1): the Commission may use the information for risk analysis, reports and risk
+  identification systems. Art. 5(2): the information is covered by professional
+  confidentiality. Art. 5(3): it is disclosed only to persons whose duties require access,
+  unless the providing Member State expressly consents. Art. 5(4): it is used only to protect
+  the Union's financial interests, unless the providing authorities expressly consent.
 * Art. 6: entry into force on the day following publication (OJ, 10 November 2015, so
   11 November 2015).
 
@@ -29,7 +34,7 @@ Assumptions:
 - The amount of the Union contribution and the existence of a primary finding are inputs.
 - The derogation grounds are Boolean inputs.
 
-Not modelled: the use and processing of information (Art. 5) beyond its purpose limitation.
+Not modelled: the information technology support of the Commission's risk analysis.
 -/
 
 namespace EuLaw.Migration.IrregularityReportingDelegated
@@ -156,5 +161,55 @@ def entryIntoForce : Date := published.addDays 1
 
 /-- Art. 6: 11 November 2015. -/
 theorem entryIntoForce_eq : entryIntoForce = ⟨2015, 11, 11⟩ := by decide
+
+/-! ## Use and processing of information (Art. 5) -/
+
+/-- Art. 5(1): the uses the Commission may make of the information. -/
+inductive CommissionUse where
+  /-- Risk analysis. -/
+  | riskAnalysis
+  /-- Reports. -/
+  | reports
+  /-- Systems serving to identify risks more effectively. -/
+  | riskSystems
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1): the three permitted uses. -/
+def commissionUses : List CommissionUse := [.riskAnalysis, .reports, .riskSystems]
+
+/-- Art. 5(1): there are three permitted uses. -/
+theorem commissionUses_length : commissionUses.length = 3 := rfl
+
+/-- Art. 5(3): the information may be disclosed to a person whose duties in a Member State or a
+    Union institution require access, or to anyone else with the express consent of the
+    providing Member State. -/
+def mayDisclose (dutiesRequireAccess expressConsent : Bool) : Bool :=
+  dutiesRequireAccess || expressConsent
+
+/-- Art. 5(3): without need of access and without consent, no disclosure. -/
+theorem no_disclosure_without_need_or_consent : mayDisclose false false = false := rfl
+
+/-- Art. 5(3): express consent opens disclosure to other persons. -/
+theorem consent_allows_disclosure : mayDisclose false true = true := rfl
+
+/-- Art. 5(4): the purpose of a use of the information. -/
+inductive Purpose where
+  /-- The protection of the Union's financial interests. -/
+  | financialInterests
+  /-- Any other purpose. -/
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 5(4): the information is used for the financial interests, or for another purpose
+    only with the express consent of the authorities that provided it. -/
+def mayUse (purpose : Purpose) (expressConsent : Bool) : Bool :=
+  purpose == .financialInterests || expressConsent
+
+/-- Art. 5(4): the protection of the financial interests needs no consent. -/
+theorem financial_interests_free (c : Bool) : mayUse .financialInterests c = true := by
+  cases c <;> rfl
+
+/-- Art. 5(4): another purpose without consent is refused. -/
+theorem other_purpose_needs_consent : mayUse .other false = false := rfl
 
 end EuLaw.Migration.IrregularityReportingDelegated

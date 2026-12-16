@@ -13,7 +13,7 @@ retrieved from CELLAR on 16 December 2026.
 Checked figures and rules:
 * Art. 1: the objective is to prevent and reduce pollution by asbestos for the protection of
   human health and the environment, without prejudice to the workers' Directive 83/477/EEC
-  (Art. 1(2), only stated here).
+  (Art. 1(2)): an obligation of that Directive stays in force alongside this one.
 * Art. 2: asbestos is six fibrous silicates (crocidolite, actinolite, anthophyllite,
   chrysotile, amosite, tremolite); raw asbestos is crushed ore; use of asbestos is handling
   more than 100 kg of raw asbestos a year for ore production (without the mining process) or
@@ -57,7 +57,7 @@ Assumptions:
   Booleans.
 * The lists of minerals and product groups are closed inductives, with an `other` case.
 
-Not modelled: Art. 1(2) (without prejudice to Directive 83/477/EEC), the Annex, and the
+Not modelled: the Annex, and the
 national reporting obligations of Art. 6(3) beyond the Commission's report.
 -/
 
@@ -394,5 +394,16 @@ theorem addressed_to_member_state : addressed true = true := rfl
 
 /-- Art. 15: any other subject is not. -/
 theorem not_addressed_to_other : addressed false = false := rfl
+
+/-! ## Art. 1(2): without prejudice to Directive 83/477/EEC -/
+
+/-- Art. 1(2): a measure is required where Directive 83/477/EEC or this Directive requires
+    it; this Directive never removes an obligation of the workers' Directive. -/
+def requiredOverall (underWorkersDirective underThisDirective : Bool) : Bool :=
+  underWorkersDirective || underThisDirective
+
+/-- Art. 1(2): an obligation of Directive 83/477/EEC stays whatever this Directive says. -/
+theorem workers_directive_preserved (t : Bool) : requiredOverall true t = true := by
+  cases t <;> rfl
 
 end EuLaw.Chemicals.AsbestosPollution

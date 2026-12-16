@@ -1,5 +1,6 @@
 {
   "31996R2406": {
+    "annexes": "partial",
     "version": "01996R2406-20050602",
     "articles": [
       "1",
@@ -22,16 +23,22 @@
     "covered": [
       "1",
       "2",
+      "3",
       "4",
+      "5",
+      "6",
       "7",
+      "8",
       "9",
       "10",
+      "11",
+      "12",
       "13",
       "14",
       "15",
       "16"
     ],
     "partly": [],
-    "note": "10 of 16 covered: the definitions and standards (Arts. 1 and 2), the freshness categories (Art. 4), the herring size class (Art. 7), sampling (Art. 9), the minimum-size exemptions (Art. 10), the notification, report, repeal and entry dates (Arts. 13 to 16). Arts. 3, 5, 6, 8, 11 and 12 (species list, freshness criteria, presentation, lot identification, storage, notifications) are described by their headings but not formalised; the size tables are not modelled."
+    "note": "All 16 articles covered (consolidated 02.06.2005; amendments by Regulations 323/97, 2578/2000, 2495/2001 and 790/2005 checked). Still outside the model: the Annex I freshness criteria, the Annex II size tables and the detailed rules under Arts. 6(6) and 8(4)."
   }
 }

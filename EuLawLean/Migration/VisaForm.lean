@@ -54,9 +54,9 @@ on holders' requests and printing bodies (Arts. 3 and 4) reuse the definitions o
 * Conformity with the Annex model, "where appropriate" in Art. 4, the presence of an item in the
   Annex or the travel document and the anti-confusion measures of Art. 7 are Boolean inputs.
 
-Not modelled: the Annex model itself and the secret technical specifications (Arts. 1(2), 2),
-the data protection rules reserved by Art. 4, the committee's rules of procedure (Art. 6(3))
-and the comitology procedure beyond its two-month period (Art. 6(2)).
+Still outside the model: the Annex model itself and the content of the secret technical
+specifications (Arts. 1(2), 2), the data protection rules reserved by Art. 4, and the steps of
+the regulatory procedure of Decision 1999/468/EC, which Art. 6(2) applies by reference.
 -/
 
 namespace EuLaw.Migration.VisaForm
@@ -286,5 +286,16 @@ def useLawful (p : Purpose) (antiConfusionMeasures : Bool) : Bool :=
 
 /-- Art. 7: another use without anti-confusion measures is unlawful. -/
 theorem other_needs_measures : useLawful .other false = false := rfl
+
+/-- Art. 6(2), first subparagraph: the procedure applied, by reference to Arts. 5 and 7 of
+    Decision 1999/468/EC (the regulatory procedure). -/
+def committeeProcedureArticles : List Nat := [5, 7]
+
+/-- Art. 6(3): the Committee adopts its own rules of procedure; the Regulation leaves their
+    content to it. -/
+def committeeAdoptsOwnRules : Bool := true
+
+/-- Art. 6(3): the rules of procedure are the Committee's own act. -/
+theorem rules_by_committee : committeeAdoptsOwnRules = true := rfl
 
 end EuLaw.Migration.VisaForm

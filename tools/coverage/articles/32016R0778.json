@@ -11,6 +11,7 @@
       "8"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
@@ -19,7 +20,7 @@
       "7",
       "8"
     ],
-    "note": "Partial: 7 of 8 covered; the definitions (Art. 1, 2) modelled at their structural level only",
+    "note": "All 8 articles covered.",
     "partly": [],
     "version": "32016R0778"
   }

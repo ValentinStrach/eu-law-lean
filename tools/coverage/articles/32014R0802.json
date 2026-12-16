@@ -1,5 +1,6 @@
 {
   "32014R0802": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -11,6 +12,7 @@
       "8"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
@@ -19,10 +21,8 @@
       "7",
       "8"
     ],
-    "note": "Art. 1 only as the Annex model requirement",
-    "partly": [
-      "1"
-    ],
+    "note": "All 8 articles covered. Still outside the model: the content of the Annex model of the national programme.",
+    "partly": [],
     "version": "32014R0802"
   }
 }

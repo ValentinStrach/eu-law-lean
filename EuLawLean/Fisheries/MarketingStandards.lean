@@ -15,8 +15,24 @@ Checked figures and rules:
   parasite); the freshness rules without prejudice to the health Directive 91/493/EEC.
 * Art. 2: products may be marketed only if they meet the standards, except small
   quantities sold directly by inshore fishermen to retailers or consumers.
-* Art. 3: the species covered, saltwater fish of CN 0302 among them, and the standards,
-  freshness categories and size categories.
+* Art. 3 (as amended by Regulations 2578/2000 and 790/2005): four product groups, saltwater
+  fish of CN 0302 (38 indents, striped or red mullet, black sea bream and sprat added),
+  crustaceans of CN 0306 (3 indents), cephalopods of CN 0307 (cuttlefish) and, of CN 0307,
+  common scallop and common whelk; the standards comprise freshness and size categories.
+* Art. 5: a lot is of uniform freshness, except a small lot, placed in its lowest category;
+  the category is marked in characters at least 5 cm high.
+* Art. 6: a category B lot is ineligible for withdrawal aid; Extra is free of pressure marks,
+  injuries, blemishes and bad discolouration; A tolerates a very small proportion of slight
+  pressure marks and superficial injuries; B a small proportion of more serious ones, fish
+  still free of blemishes and bad discolouration; visible parasites are taken into account.
+* Art. 8: size categories by the Annex II scale, uniform size except a small lot, placed in its
+  lowest category; size and presentation marked at least 5 cm high, with the net weight in
+  kilograms unless standard boxes are shown to match their presumed contents.
+* Art. 11: imports from third countries only in packages marked with seven items, the country
+  of origin in Roman letters at least 20 mm high; direct landings from third-country vessels
+  follow the rules for Community catches.
+* Art. 12: the industry grades with experts designated by the trade organisations, under
+  Member State controls; failing that procedure, the national authorities may grade.
 * Art. 4: the freshness category by lot: Extra, A or B for fish, selachii, cephalopods
   and Norway lobsters; Extra or A for shrimps; live Norway lobsters in E.
 * Art. 7: the size table, with the kg per fish bounds, e.g. Atlantic herring of size 1
@@ -29,7 +45,9 @@ Checked figures and rules:
 * Art. 16: entry into force on 1 January 1997, with Art. 6(1) applying from
   1 January 2000.
 
-Assumptions: weights in grams. Not modelled: the full species list and size tables.
+Assumptions: weights in grams; the condition of a lot (marks, injuries, blemishes) is
+an input. Still outside the model: the Annex I freshness criteria and the Annex II size
+tables, and the detailed rules adopted under Arts. 6(6) and 8(4).
 -/
 
 namespace EuLaw.Fisheries.MarketingStandards
@@ -127,5 +145,193 @@ theorem notification_before : (⟨1996, 12, 1⟩ : Date).toDays < entryDate.toDa
 
 /-- Art. 14: the Commission report before 31 December 2001, after the Art. 6(1) start. -/
 theorem report_after : article6Date.toDays < (⟨2001, 12, 31⟩ : Date).toDays := by decide
+
+/-! ## Products covered (Art. 3) -/
+
+/-- Art. 3(1): the four product groups. -/
+inductive ProductGroup where
+  /-- (a): saltwater fish. -/
+  | saltwaterFish
+  /-- (b): crustaceans, live, fresh or chilled, or cooked by steaming or boiling in water. -/
+  | crustaceans
+  /-- (c): cephalopods. -/
+  | cephalopods
+  /-- (d), added by Regulation 2578/2000: common scallop and other aquatic invertebrates. -/
+  | invertebrates
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1): the CN heading of each group. -/
+def cnHeading : ProductGroup → Nat
+  | .saltwaterFish => 302
+  | .crustaceans => 306
+  | .cephalopods => 307
+  | .invertebrates => 307
+
+/-- Art. 3(1)(a), as amended: the saltwater fish indents. -/
+def saltwaterFish : List String :=
+  ["plaice",
+   "albacore or longfinned tuna",
+   "bluefin tuna",
+   "bigeye tuna",
+   "herring",
+   "cod",
+   "sardine",
+   "haddock",
+   "saithe",
+   "pollack",
+   "mackerel (Scomber scombrus)",
+   "mackerel (Scomber japonicus)",
+   "horse mackerel",
+   "dogfish",
+   "redfish",
+   "whiting",
+   "blue whiting",
+   "ling",
+   "anchovy",
+   "hake",
+   "megrim",
+   "Ray's bream",
+   "anglerfish",
+   "dab",
+   "lemon sole",
+   "pouting and poor cod",
+   "bogue",
+   "picarel",
+   "conger",
+   "gurnard",
+   "mullet",
+   "skate",
+   "common flounder",
+   "sole",
+   "scabbardfish",
+   "striped or red mullet",
+   "black sea bream",
+   "sprat"]
+
+/-- Art. 3(1)(a): 38 indents after the 2000 and 2005 additions. -/
+theorem saltwaterFish_length : saltwaterFish.length = 38 := rfl
+
+/-- Art. 3(1)(b) to (d): the other indents. -/
+def otherProducts : ProductGroup → List String
+  | .saltwaterFish => saltwaterFish
+  | .crustaceans => ["shrimps and pandalid shrimps", "edible crabs", "Norway lobsters"]
+  | .cephalopods => ["cuttlefish"]
+  | .invertebrates => ["common scallop", "common whelk"]
+
+/-- Art. 3(1)(a): sprat is covered since Regulation 790/2005. -/
+theorem sprat_covered : saltwaterFish.contains "sprat" = true := by decide
+
+/-- Art. 3(2): the two kinds of standard. -/
+def standards : List String := ["freshness categories", "size categories"]
+
+/-! ## Uniform lots and marking (Arts. 5 and 8) -/
+
+/-- Arts. 5(1) and 8(2): the category of a lot. A lot must be uniform; a small lot need not
+    be, and is then placed in its lowest category (categories ranked from 0, the lowest). -/
+def lotCategory (ranks : List Nat) : Option Nat := ranks.min?
+
+/-- Arts. 5(1) and 8(2): whether a lot is admissible as to uniformity. -/
+def lotAdmissible (smallLot uniform : Bool) : Bool := smallLot || uniform
+
+/-- Arts. 5(1) and 8(2): a non-uniform large lot is not admissible. -/
+theorem large_mixed_refused : lotAdmissible false false = false := rfl
+
+/-- Art. 5(1): a small mixed lot of ranks 2 and 1 is placed in rank 1. -/
+theorem small_mixed_lowest : lotCategory [2, 1] = some 1 := by decide
+
+/-- Arts. 5(2) and 8(3): minimum height of the marking on the labels, in millimetres. -/
+def labelCharMm : Nat := 50
+
+/-- Arts. 5(2) and 8(3): characters of at least 5 cm. -/
+def labelReadable (mm : Nat) : Bool := decide (labelCharMm ≤ mm)
+
+theorem label_at_50 : labelReadable 50 = true := by decide
+theorem label_at_49 : labelReadable 49 = false := by decide
+
+/-- Art. 8(3): the net weight is marked, unless the lot is in standard boxes whose contents
+    were shown, on weighing, to match the presumed contents. -/
+def netWeightMarkRequired (standardBoxes contentsVerified : Bool) : Bool :=
+  !(standardBoxes && contentsVerified)
+
+theorem net_weight_default : netWeightMarkRequired false false = true := rfl
+theorem verified_boxes_exempt : netWeightMarkRequired true true = false := rfl
+
+/-! ## Freshness criteria (Art. 6) -/
+
+/-- Art. 6: the condition of a lot. -/
+structure Condition where
+  /-- Slight pressure marks or superficial injuries, in a very small proportion. -/
+  slightMarks : Bool
+  /-- More serious pressure marks or superficial injuries, in a small proportion. -/
+  seriousMarks : Bool
+  /-- Blemishes or bad discolouration. -/
+  blemishes : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 6(2) to (4): the freshness category the condition permits (Extra, A or B), before
+    the Annex I criteria. -/
+def permits (cat : String) (c : Condition) : Bool :=
+  if cat == "Extra" then !c.slightMarks && !c.seriousMarks && !c.blemishes
+  else if cat == "A" then !c.seriousMarks && !c.blemishes
+  else if cat == "B" then !c.blemishes
+  else false
+
+/-- Art. 6(3): A tolerates slight marks, Extra does not. -/
+theorem slight_marks_a_not_extra :
+    permits "A" ⟨true, false, false⟩ = true ∧ permits "Extra" ⟨true, false, false⟩ = false := by
+  decide
+
+/-- Art. 6(4): even B refuses blemishes. -/
+theorem b_refuses_blemishes : permits "B" ⟨false, true, true⟩ = false := by decide
+
+/-- Art. 6(1): a category B lot is ineligible for withdrawal aid. -/
+def withdrawalAidEligible (cat : String) : Bool := cat != "B"
+
+theorem b_ineligible : withdrawalAidEligible "B" = false := by decide
+
+/-- Art. 6(5): visible parasites are taken into account in the classification. -/
+def parasitesConsidered : Bool := true
+
+/-! ## Imports (Art. 11) -/
+
+/-- Art. 11(1): the seven particulars on the packages of third-country products. -/
+def importParticulars : List String :=
+  ["country of origin", "scientific and trade name", "presentation",
+   "freshness and size categories", "net weight in kilograms",
+   "date of grading and date of dispatch", "name and address of consignor"]
+
+theorem importParticulars_length : importParticulars.length = 7 := rfl
+
+/-- Art. 11(1): minimum height of the country of origin, in millimetres. -/
+def originCharMm : Nat := 20
+
+/-- Art. 11: the rules for an import. A product landed in a Community port direct from the
+    fishing grounds by a third-country vessel follows the Community rules (Art. 11(2));
+    otherwise the package must bear the seven particulars with the origin at least 20 mm high. -/
+def importMarketable (directLanding allParticulars : Bool) (originMm : Nat) : Bool :=
+  directLanding || (allParticulars && decide (originCharMm ≤ originMm))
+
+theorem origin_too_small : importMarketable false true 19 = false := by decide
+theorem origin_ok : importMarketable false true 20 = true := by decide
+theorem direct_landing : importMarketable true false 0 = true := by decide
+
+/-! ## Grading (Art. 12) -/
+
+/-- Art. 12: who grades. The industry grades with designated experts; failing that procedure,
+    the competent national authorities may grade themselves. -/
+inductive Grader where
+  | industryWithExperts
+  | nationalAuthorities
+  deriving DecidableEq, Repr
+
+/-- Art. 12(2): the national authorities may grade only when the procedure of Art. 12(1) was
+    not followed. -/
+def mayGrade (g : Grader) (procedureFollowed : Bool) : Bool :=
+  match g with
+  | .industryWithExperts => true
+  | .nationalAuthorities => !procedureFollowed
+
+theorem authorities_fallback : mayGrade .nationalAuthorities false = true := rfl
+theorem authorities_not_first : mayGrade .nationalAuthorities true = false := rfl
 
 end EuLaw.Fisheries.MarketingStandards

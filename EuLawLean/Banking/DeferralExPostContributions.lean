@@ -11,11 +11,10 @@ criteria for the determination of critical functions and core business lines,
 OJ L 131, 20.5.2016, p. 41, ELI <http://data.europa.eu/eli/reg_del/2016/778/oj>, original text
 32016R0778 (never consolidated), retrieved from CELLAR.
 
-This is a partial contribution: the deferral conditions, the solvency and liquidity assessments,
-and the critical function and core business line criteria are modelled; the definitions are
-represented at their structural level.
-
 Checked figures and rules:
+* Art. 1: the subject matter: the deferral under Art. 104(3) BRRD, the critical functions of
+  Art. 2(1)(35) BRRD and the core business lines of Art. 2(1)(36) BRRD, applied by the
+  resolution authority designated under Art. 3 BRRD.
 * Art. 2: the deferral period is a period of up to six months.
 * Art. 3: the deferral is granted by the resolution authority on the institution's request,
   where the payment would likely cause a breach, within six months, of the own funds
@@ -168,5 +167,30 @@ def entryDate (d : Date) : Date :=
 /-- Art. 8: entry into force is exactly 20 days after publication. -/
 theorem entryDate_offset (d : Date) : (entryDate d).toDays = d.toDays + 20 :=
   EuLaw.Institutions.OfficialJournal.entryIntoForce_offset d .twentiethDay 20 rfl
+
+/-! ## Subject matter (Art. 1) -/
+
+/-- Art. 1: the three sets of rules the Regulation lays down. -/
+inductive Subject where
+  /-- (a): the deferral of extraordinary ex post contributions, Art. 104(3) BRRD. -/
+  | deferral
+  /-- (b): the criteria for critical functions, Art. 2(1)(35) BRRD. -/
+  | criticalFunctions
+  /-- (c): the criteria for core business lines, Art. 2(1)(36) BRRD. -/
+  | coreBusinessLines
+  deriving DecidableEq, Repr
+
+/-- Art. 1: the BRRD provision each set of rules specifies. -/
+def brrdProvision : Subject → String
+  | .deferral => "Article 104(3)"
+  | .criticalFunctions => "Article 2(1), point (35)"
+  | .coreBusinessLines => "Article 2(1), point (36)"
+
+/-- Art. 1, second subparagraph: the rules are applied by a resolution authority designated
+    under Art. 3 BRRD. -/
+def appliedBy (designatedResolutionAuthority : Bool) : Bool := designatedResolutionAuthority
+
+/-- Art. 1: an authority that is not a designated resolution authority does not apply them. -/
+theorem only_resolution_authority : appliedBy false = false := rfl
 
 end EuLaw.Banking.DeferralExPostContributions

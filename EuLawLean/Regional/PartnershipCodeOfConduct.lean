@@ -9,12 +9,13 @@ of conduct on partnership in the framework of the European Structural and Invest
 OJ L 74, 14.3.2014, p. 1, ELI <http://data.europa.eu/eli/reg_del/2014/240/oj>, original text
 32014R0240 (never consolidated), retrieved from CELLAR.
 
-This is a partial contribution: the duties of consultation, information, monitoring,
-evaluation and capacity building are modelled at their structural level, while the detailed
-lists of the partnership arrangements are left out.
+The duties of consultation, information, monitoring, evaluation and capacity building are
+modelled at their structural level. Still outside the model: the detailed lists of the
+partnership arrangements.
 
 Checked figures and rules:
-* Art. 1: the code of conduct on partnership for the Partnership Agreements and programmes.
+* Art. 1: the code of conduct on partnership for the Partnership Agreements and programmes
+  supported by the European Structural and Investment Funds.
 * Art. 2: the partners of Art. 5(1) of Regulation 1303/2013 are the most representative.
 * Arts. 3 and 4: identification of the relevant partners for the Agreement and each programme.
 * Art. 5: consultation of the partners in the preparation.
@@ -148,5 +149,25 @@ def entryDate (publication : Date) : Date :=
 theorem entryDate_offset (publication : Date) :
     (entryDate publication).toDays = publication.toDays + 1 :=
   EuLaw.Institutions.OfficialJournal.entryIntoForce_offset publication .dayFollowing 1 rfl
+
+/-! ## Subject matter and scope (Art. 1) -/
+
+/-- Art. 1: the instruments the code of conduct covers. -/
+inductive Instrument where
+  /-- A Partnership Agreement. -/
+  | partnershipAgreement
+  /-- A programme. -/
+  | programme
+  deriving DecidableEq, Repr
+
+/-- Art. 1: the code applies to a Partnership Agreement or a programme supported by the ESI
+    Funds. -/
+def inScope (_instrument : Instrument) (esiFundsSupport : Bool) : Bool := esiFundsSupport
+
+/-- Art. 1: a programme without ESI Funds support is outside the code. -/
+theorem outside_without_esi (i : Instrument) : inScope i false = false := rfl
+
+/-- Art. 1: a Partnership Agreement supported by the ESI Funds is covered. -/
+theorem agreement_in_scope : inScope .partnershipAgreement true = true := rfl
 
 end EuLaw.Regional.PartnershipCodeOfConduct

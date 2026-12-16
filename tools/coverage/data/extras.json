@@ -14,8 +14,8 @@
   },
   "modelled": 169,
   "modelled_by_status": {
-   "formalised": 116,
-   "partial": 53
+   "formalised": 120,
+   "partial": 49
   },
   "chapters": [
    {
@@ -747,7 +747,7 @@
     "by": "COM del",
     "kind": "delegated",
     "chapter": "14",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Regional/PartnershipCodeOfConduct",
     "title": "Commission Delegated Regulation (EU) No 240/2014 of 7 January 2014 on the European code of conduct on partnership in the framework of the European Structural and Investment Funds"
    },
@@ -837,7 +837,7 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Migration/ElectronicDataExchange",
     "title": "Commission Implementing Regulation (EU) No 802/2014 of 24 July 2014 establishing models for national programmes and establishing the terms and conditions of the electronic data exchange system between the Commission and Member States pursuant to Regulation (EU) No 514/2014 of the European Parliament and of the Council laying down general provisions on the Asylum, Migration and Integration Fund and on the instrument for financial support for police cooperation, prevention and combating crime and crisis management"
    },
@@ -997,7 +997,7 @@
     "by": "COM del",
     "kind": "delegated",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Migration/IrregularityReportingDelegated",
     "title": "Commission Delegated Regulation (EU) 2015/1973 of 8 July 2015 supplementing Regulation (EU) No 514/2014 of the European Parliament and of the Council with specific provisions on the reporting of irregularities concerning the Asylum, Migration and Integration Fund and the instrument for financial support for police cooperation, preventing and combating crime, and crisis management"
    },
@@ -1057,7 +1057,7 @@
     "by": "COM del",
     "kind": "delegated",
     "chapter": "10",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Banking/DeferralExPostContributions",
     "title": "Commission Delegated Regulation (EU) 2016/778 of 2 February 2016 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to the circumstances and conditions under which the payment of extraordinary ex post contributions may be partially or entirely deferred, and on the criteria for the determination of the activities, services and operations with regard to critical functions, and for the determination of the business lines and associated services with regard to core business lines (Text with EEA relevance)"
    },

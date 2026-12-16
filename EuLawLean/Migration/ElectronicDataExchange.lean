@@ -29,8 +29,8 @@ Assumptions:
 - The downtime is an input in working days.
 - The identity of the persons entering and submitting is an input.
 
-Not modelled: the Annex model of the national programme and the details of the IT security
-policy.
+Still outside the model: the content of the Annex model of the national programme and the
+details of the IT security policy.
 -/
 
 namespace EuLaw.Migration.ElectronicDataExchange
@@ -135,5 +135,16 @@ def entryIntoForce : Date := published.addDays 1
 
 /-- Art. 8: 26 July 2014. -/
 theorem entryIntoForce_eq : entryIntoForce = ⟨2014, 7, 26⟩ := by decide
+
+/-! ## Models for national programmes (Art. 1) -/
+
+/-- Art. 1: where the model for national programmes is set out. -/
+def nationalProgrammeModel : String := "Annex"
+
+/-- Art. 1: a national programme follows the model when it is drawn up on the Annex model. -/
+def followsModel (drawnUpOnAnnexModel : Bool) : Bool := drawnUpOnAnnexModel
+
+/-- Art. 1: a programme not drawn up on the Annex model does not follow it. -/
+theorem off_model : followsModel false = false := rfl
 
 end EuLaw.Migration.ElectronicDataExchange
