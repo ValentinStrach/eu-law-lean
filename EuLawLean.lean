@@ -175,6 +175,8 @@ import EuLawLean.Agriculture.RegionalDifferentiation
 import EuLawLean.Agriculture.RegionalDifferentiationTests
 import EuLawLean.Agriculture.AdvisoryServices
 import EuLawLean.Agriculture.AdvisoryServicesTests
+import EuLawLean.Agriculture.AgriculturalResearchCoordination
+import EuLawLean.Agriculture.AgriculturalResearchCoordinationTests
 import EuLawLean.Agriculture.EaggfPortugal
 import EuLawLean.Agriculture.EaggfPortugalTests
 import EuLawLean.Agriculture.FoodAidFinancing
