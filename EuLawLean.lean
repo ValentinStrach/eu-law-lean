@@ -2662,3 +2662,5 @@ import EuLawLean.Agriculture.NGTPlants
 import EuLawLean.Agriculture.NGTPlantsTests
 import EuLawLean.Chemicals.ChemicalsDataPlatform
 import EuLawLean.Chemicals.ChemicalsDataPlatformTests
+import EuLawLean.Programmes.UkraineSupportLoan
+import EuLawLean.Programmes.UkraineSupportLoanTests
