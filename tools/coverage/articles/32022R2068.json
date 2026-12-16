@@ -1,0 +1,17 @@
+{
+  "32022R2068": {
+    "version": "32022R2068",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All 3 articles: the duty rates and the invoice condition (Art. 1), the interaction with the safeguard duty (Art. 2) and entry into force (Art. 3). The recitals and the company tables beyond the rates are not modelled."
+  }
+}

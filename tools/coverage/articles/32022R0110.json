@@ -1,0 +1,44 @@
+{
+  "32022R0110": {
+    "version": "02022R0110-20220131",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "13",
+      "14",
+      "17",
+      "18",
+      "19",
+      "21"
+    ],
+    "partly": [],
+    "annexes": "partial",
+    "note": "Partial: only the articles with a rule modelled in Lean are covered. The others are not modelled (definitions, data transmission with Annex codes, the small pelagics, Adriatic and Black Sea quota limits set by the Annexes). Annexes I to VII are not modelled."
+  }
+}
