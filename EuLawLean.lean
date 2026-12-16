@@ -680,6 +680,8 @@ import EuLawLean.Competition.TransparencyDirectiveTests
 import EuLawLean.Social.DrivingTime
 import EuLawLean.Social.ManualHandling
 import EuLawLean.Social.ManualHandlingTests
+import EuLawLean.Social.SafetySigns
+import EuLawLean.Social.SafetySignsTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
