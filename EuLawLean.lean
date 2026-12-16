@@ -488,6 +488,8 @@ import EuLawLean.Social.SupplementaryPensionsTests
 import EuLawLean.Social.Tachographs
 import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
+import EuLawLean.Institutions.Remuneration3784
+import EuLawLean.Institutions.Remuneration3784Tests
 import EuLawLean.Institutions.InstitutionalTransition1967
 import EuLawLean.Institutions.InstitutionalTransition1967Tests
 import EuLawLean.Institutions.EuropeanAgencyForCooperation
