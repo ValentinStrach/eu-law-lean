@@ -48,6 +48,10 @@ import EuLawLean.CrossRef.Report
 import EuLawLean.Time.Calendar
 import EuLawLean.Time.Reg1182_71
 import EuLawLean.Trade.AntiCoercion
+import EuLawLean.Trade.PvaAntiDumping
+import EuLawLean.Trade.PvaAntiDumpingTests
+import EuLawLean.Trade.WeldedPipesAntiDumping
+import EuLawLean.Trade.WeldedPipesAntiDumpingTests
 import EuLawLean.Trade.FastenerAntiDumping
 import EuLawLean.Trade.FastenerAntiDumpingTests
 import EuLawLean.ExternalRelations.IPA3
@@ -369,6 +373,8 @@ import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation
 import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
+import EuLawLean.Fisheries.GabonAllocation
+import EuLawLean.Fisheries.GabonAllocationTests
 import EuLawLean.Fisheries.MadagascarAllocation
 import EuLawLean.Fisheries.MadagascarAllocationTests
 import EuLawLean.Fisheries.SouthernBluefinTuna
@@ -1574,6 +1580,8 @@ import EuLawLean.Citizenship.ConsularProtectionTests
 import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
+import EuLawLean.Statistics.GniVerificationIssues
+import EuLawLean.Statistics.GniVerificationIssuesTests
 import EuLawLean.Statistics.HealthStatistics
 import EuLawLean.Statistics.HealthStatisticsTests
 import EuLawLean.Statistics.SecondAdultEducationSurvey
@@ -1950,6 +1958,10 @@ import EuLawLean.Energy.ProductsTests
 import EuLawLean.Energy.OilAndMethane
 import EuLawLean.Energy.OilAndMethaneTests
 import EuLawLean.Economy.Misc
+import EuLawLean.Economy.OwnResourcesMeasures
+import EuLawLean.Economy.OwnResourcesMeasuresTests
+import EuLawLean.Economy.PlasticOwnResource
+import EuLawLean.Economy.PlasticOwnResourceTests
 import EuLawLean.Economy.ECBCapitalIncrease
 import EuLawLean.Economy.ECBCapitalIncreaseTests
 import EuLawLean.Economy.ECBForeignReserveCall
