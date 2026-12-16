@@ -2302,6 +2302,7 @@ def progress_svg(main, dark=False):
     done = f + pa
     st = art_stats(main)
     comp = st["complete"]
+    ann = st["complete_annexes_partial"]
     core = f - comp
     xr = sum(1 for a in main if a["xref"])
     step = 50 if done < 200 else 100
@@ -2317,8 +2318,8 @@ def progress_svg(main, dark=False):
         return f"{v:,}"
     def seg(x, w, col):
         return f'<rect x="{x:.2f}" y="176" width="{w:.2f}" height="18" fill="{col}"/>' if w > 0 else ""
-    ws = [max(bw * k / n, 3 if k else 0) for k in (comp, core, pa)]
-    xs = [x0, x0 + ws[0], x0 + ws[0] + ws[1]]
+    ws = [max(bw * k / n, 3 if k else 0) for k in (comp - ann, ann, core, pa)]
+    xs = [x0 + sum(ws[:i]) for i in range(4)]
     full = complete_chapters(main)
     notes = [f"Basic regulations and directives in force on {DATE}.",
              "Articles: covered articles of the started acts, from their consolidated texts."]
@@ -2336,9 +2337,11 @@ def progress_svg(main, dark=False):
             (f"Euratom Treaty articles modelled ({tr['Euratom']['cited']} cited)", tr["Euratom"]["modelled"], tr["Euratom"]["total"]),
             ("Acts with cross-references checked", xr, n),
             ("Dangling-reference candidates reviewed", cx["reviewed"], cx["operative_candidates"])]
-    H = 350 + 20 * len(notes) + 60 + 26 * len(rows) + 24
-    legend = [(dgreen, f"{num(comp)} complete", 0), (green, f"{num(core)} core provisions", 130),
-              (amber, f"{num(pa)} partial", 310), (track, f"{num(n - done)} to do", 430)]
+    H = 374 + 20 * len(notes) + 60 + 26 * len(rows) + 24
+    legend = [(dgreen, f"{num(comp - ann)} complete", 0, 226),
+              ("url(#annex)", f"{num(ann)} complete, annexes partly modelled", 170, 226),
+              (green, f"{num(core)} core provisions", 0, 250), (amber, f"{num(pa)} partial", 170, 250),
+              (track, f"{num(n - done)} to do", 300, 250)]
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         f'aria-label="{done} of {n} EU acts started in Lean ({pct(done, n)}), {comp} complete; {alt_articles(main)}">',
@@ -2348,17 +2351,19 @@ def progress_svg(main, dark=False):
         f'<text x="{x0}" y="146" font-family="{sans}" font-size="15" fill="{muted}">acts started ({num(done)} of {num(n)})</text>',
         f'<text x="{x0 + 300}" y="118" font-family="{serif}" font-size="44" fill="{ink}">{100 * st["covered"] / st["total"]:.1f}%</text>',
         f'<text x="{x0 + 300}" y="146" font-family="{sans}" font-size="15" fill="{muted}">of their articles covered ({num(st["covered"])} of {num(st["total"])})</text>',
-        '<defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath></defs>',
+        f'<defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath>'
+        f'<pattern id="annex" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        f'<rect width="6" height="6" fill="{dgreen}"/><rect width="3" height="6" fill="{green}"/></pattern></defs>',
         f'<rect x="{x0}" y="176" width="{bw}" height="18" rx="9" fill="{track}"/>',
-        f'<g clip-path="url(#bar)">{seg(xs[0], ws[0], dgreen)}{seg(xs[1], ws[1], green)}{seg(xs[2], ws[2], amber)}</g>',
+        f'<g clip-path="url(#bar)">{seg(xs[0], ws[0], dgreen)}{seg(xs[1], ws[1], "url(#annex)")}{seg(xs[2], ws[2], green)}{seg(xs[3], ws[3], amber)}</g>',
     ]
-    for col, label, dx in legend:
+    for col, label, dx, ly in legend:
         stroke = f' stroke="{border}"' if col == track else ""
-        out.append(f'<rect x="{x0 + dx}" y="214" width="13" height="13" rx="3" fill="{col}"{stroke}/>')
-        out.append(f'<text x="{x0 + dx + 20}" y="226" font-family="{sans}" font-size="15" fill="{ink}">{label}</text>')
-    out += [f'<text x="{x0}" y="{262 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
+        out.append(f'<rect x="{x0 + dx}" y="{ly - 12}" width="13" height="13" rx="3" fill="{col}"{stroke}/>')
+        out.append(f'<text x="{x0 + dx + 20}" y="{ly}" font-family="{sans}" font-size="15" fill="{ink}">{label}</text>')
+    out += [f'<text x="{x0}" y="{286 + 20 * i}" font-family="{sans}" font-size="14" fill="{muted}">{t}</text>'
             for i, t in enumerate(notes)]
-    y = 262 + 20 * len(notes) + 30
+    y = 286 + 20 * len(notes) + 30
     out.append(f'<line x1="{x0}" y1="{y - 8}" x2="{x0 + bw}" y2="{y - 8}" stroke="{border}"/>')
     out.append(f'<text x="{x0}" y="{y + 18}" font-family="{serif}" font-size="19" fill="{ink}">Beyond basic acts</text>')
     y += 46
