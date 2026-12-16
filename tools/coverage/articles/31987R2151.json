@@ -1,0 +1,15 @@
+{
+  "31987R2151": {
+    "version": "31987R2151",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "Both articles (never consolidated, plain CELEX version). The 17 weightings of Art. 1 are modelled as data with their dates of effect; the Staff Regulations rules of Art. 82(1) are cross-referenced, not modelled."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "31992L0058": {
+    "version": "01992L0058-20190726",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "9a",
+      "9b",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [],
+    "note": "All 14 article ids of the consolidated text (9a and 9b inserted by Directive (EU) 2019/1243). The Annexes are represented by the sign categories and the nine-annex list; their detailed design requirements are not modelled."
+  }
+}
