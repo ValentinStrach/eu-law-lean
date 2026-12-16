@@ -1735,6 +1735,8 @@ import EuLawLean.Economy.Capital
 import EuLawLean.Economy.CapitalTests
 import EuLawLean.Economy.ClaimsBlocking94
 import EuLawLean.Economy.ClaimsBlocking94Tests
+import EuLawLean.Economy.HaitiClaims
+import EuLawLean.Economy.HaitiClaimsTests
 import EuLawLean.Economy.EuroProtectionExtension
 import EuLawLean.Economy.EuroProtectionExtensionTests
 import EuLawLean.Economy.ExclusionDatabase
