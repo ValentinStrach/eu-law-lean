@@ -1266,6 +1266,8 @@ import EuLawLean.Procurement.Value
 import EuLawLean.Programmes.AntiFraud
 import EuLawLean.Programmes.ErasmusIndicators
 import EuLawLean.Programmes.ErasmusIndicatorsTests
+import EuLawLean.Programmes.AgileDefence
+import EuLawLean.Programmes.AgileDefenceTests
 import EuLawLean.Programmes.ErasmusBrexitContinuation
 import EuLawLean.Programmes.ErasmusBrexitContinuationTests
 import EuLawLean.Programmes.AntiFraudTests
