@@ -359,6 +359,8 @@ import EuLawLean.Fisheries.SaoTomeAllocation
 import EuLawLean.Fisheries.SaoTomeAllocationTests
 import EuLawLean.Fisheries.CoteDIvoireAllocation
 import EuLawLean.Fisheries.CoteDIvoireAllocationTests
+import EuLawLean.Fisheries.GuineaBissauAllocation
+import EuLawLean.Fisheries.GuineaBissauAllocationTests
 import EuLawLean.Fisheries.SeychellesAllocation
 import EuLawLean.Fisheries.SeychellesAllocationTests
 import EuLawLean.Fisheries.BalticMonitoring
