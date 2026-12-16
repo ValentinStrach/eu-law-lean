@@ -9,13 +9,13 @@
   },
   "modelled_by_kind": {
    "delegated": 44,
-   "implementing": 65,
-   "other (mostly pre-Lisbon)": 57
+   "implementing": 67,
+   "other (mostly pre-Lisbon)": 58
   },
-  "modelled": 166,
+  "modelled": 169,
   "modelled_by_status": {
-   "formalised": 114,
-   "partial": 52
+   "formalised": 120,
+   "partial": 49
   },
   "chapters": [
    {
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 8,
+    "modelled": 9,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -130,7 +130,7 @@
     "chapter": "13",
     "name": "Industrial policy and internal market",
     "total": 722,
-    "modelled": 6,
+    "modelled": 8,
     "delegated": 67,
     "implementing": 499,
     "other (mostly pre-Lisbon)": 156
@@ -402,6 +402,16 @@
     "title": "Commission Directive 2007/42/EC of 29 June 2007 relating to materials and articles made of regenerated cellulose film intended to come into contact with foodstuffs (Codified version) (Text with EEA relevance)"
    },
    {
+    "celex": "32007R1238",
+    "act": "Reg 1238/2007",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Chemicals/BoardOfAppeal",
+    "title": "Commission Regulation (EC) No 1238/2007 of 23 October 2007 on laying down rules on the qualifications of the members of the Board of Appeal of the European Chemicals Agency"
+   },
+   {
     "celex": "32007R1322",
     "act": "Reg 1322/2007",
     "by": "COM",
@@ -612,6 +622,26 @@
     "title": "Commission Regulation (EU) No 1046/2012 of 8 November 2012 implementing Regulation (EC) No 1059/2003 of the European Parliament and of the Council on the establishment of a common classification of territorial units for statistics (NUTS), as regards the transmission of the time series for the new regional breakdown"
    },
    {
+    "celex": "32013R0354",
+    "act": "Reg 354/2013",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "13",
+    "status": "partial",
+    "modules": "Chemicals/BiocideChanges",
+    "title": "Commission Implementing Regulation (EU) No 354/2013 of 18 April 2013 on changes of biocidal products authorised in accordance with Regulation (EU) No 528/2012 of the European Parliament and of the Council  Text with EEA relevance"
+   },
+   {
+    "celex": "32013R0414",
+    "act": "Reg 414/2013",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "13",
+    "status": "formalised",
+    "modules": "Chemicals/SameBiocidalProducts",
+    "title": "Commission Implementing Regulation (EU) No 414/2013 of 6 May 2013 specifying a procedure for the authorisation of same biocidal products in accordance with Regulation (EU) No 528/2012 of the European Parliament and of the Council  Text with EEA relevance"
+   },
+   {
     "celex": "32013R0543",
     "act": "Reg 543/2013",
     "by": "COM",
@@ -717,7 +747,7 @@
     "by": "COM del",
     "kind": "delegated",
     "chapter": "14",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Regional/PartnershipCodeOfConduct",
     "title": "Commission Delegated Regulation (EU) No 240/2014 of 7 January 2014 on the European code of conduct on partnership in the framework of the European Structural and Investment Funds"
    },
@@ -807,7 +837,7 @@
     "by": "COM impl",
     "kind": "implementing",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Migration/ElectronicDataExchange",
     "title": "Commission Implementing Regulation (EU) No 802/2014 of 24 July 2014 establishing models for national programmes and establishing the terms and conditions of the electronic data exchange system between the Commission and Member States pursuant to Regulation (EU) No 514/2014 of the European Parliament and of the Council laying down general provisions on the Asylum, Migration and Integration Fund and on the instrument for financial support for police cooperation, prevention and combating crime and crisis management"
    },
@@ -967,7 +997,7 @@
     "by": "COM del",
     "kind": "delegated",
     "chapter": "19",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Migration/IrregularityReportingDelegated",
     "title": "Commission Delegated Regulation (EU) 2015/1973 of 8 July 2015 supplementing Regulation (EU) No 514/2014 of the European Parliament and of the Council with specific provisions on the reporting of irregularities concerning the Asylum, Migration and Integration Fund and the instrument for financial support for police cooperation, preventing and combating crime, and crisis management"
    },
@@ -1027,7 +1057,7 @@
     "by": "COM del",
     "kind": "delegated",
     "chapter": "10",
-    "status": "partial",
+    "status": "formalised",
     "modules": "Banking/DeferralExPostContributions",
     "title": "Commission Delegated Regulation (EU) 2016/778 of 2 February 2016 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to the circumstances and conditions under which the payment of extraordinary ex post contributions may be partially or entirely deferred, and on the criteria for the determination of the activities, services and operations with regard to critical functions, and for the determination of the business lines and associated services with regard to core business lines (Text with EEA relevance)"
    },
@@ -2210,6 +2240,7 @@
      "EuLawLean/Migration/EuLISA.lean"
     ],
     "77": [
+     "EuLawLean/Citizenship/IdentityCards.lean",
      "EuLawLean/Migration/EuLISA.lean"
     ],
     "78": [
@@ -2522,6 +2553,7 @@
      "EuLawLean/Institutions/FundamentalRightsAgency.lean"
     ],
     "297": [
+     "EuLawLean/Chemicals/ChemicalsDataPlatform.lean",
      "EuLawLean/CivilJustice/RomeII.lean",
      "EuLawLean/Company/MultipleVoteShares.lean",
      "EuLawLean/Economy/ECBStatistics.lean",
@@ -2541,11 +2573,14 @@
     ],
     "331": [
      "EuLawLean/Budget/EPPO.lean",
-     "EuLawLean/CivilJustice/RomeIII.lean"
+     "EuLawLean/CivilJustice/RomeIII.lean",
+     "EuLawLean/Programmes/UkraineSupportLoan.lean",
+     "EuLawLean/Programmes/UkraineSupportLoanTests.lean"
     ],
     "332": [
      "EuLawLean/Budget/MFF.lean",
-     "EuLawLean/Economy/MFF2014.lean"
+     "EuLawLean/Economy/MFF2014.lean",
+     "EuLawLean/Programmes/UkraineSupportLoan.lean"
     ],
     "342": [
      "EuLawLean/Social/CoordinationCooperation.lean"
@@ -2611,9 +2646,11 @@
     "EuLawLean/Banking/ESMA.lean",
     "EuLawLean/Budget/EPPO.lean",
     "EuLawLean/Budget/MFF.lean",
+    "EuLawLean/Chemicals/ChemicalsDataPlatform.lean",
     "EuLawLean/Citizenship/ConsularProtection.lean",
     "EuLawLean/Citizenship/EPElections.lean",
     "EuLawLean/Citizenship/FamilyMembers.lean",
+    "EuLawLean/Citizenship/IdentityCards.lean",
     "EuLawLean/Citizenship/MunicipalElections.lean",
     "EuLawLean/Citizenship/Residence.lean",
     "EuLawLean/CivilJustice/RomeII.lean",
@@ -2737,6 +2774,8 @@
     "EuLawLean/Programmes/NDICI.lean",
     "EuLawLean/Programmes/SpaceProgramme.lean",
     "EuLawLean/Programmes/SpaceProgrammeTests.lean",
+    "EuLawLean/Programmes/UkraineSupportLoan.lean",
+    "EuLawLean/Programmes/UkraineSupportLoanTests.lean",
     "EuLawLean/Regional/CPR2014.lean",
     "EuLawLean/Regional/CanaryIslands.lean",
     "EuLawLean/Regional/ERDF.lean",
@@ -3021,6 +3060,7 @@
      "EuLawLean/CriminalProcedure/ChildSexualAbuse.lean",
      "EuLawLean/CriminalProcedure/ChildSuspects.lean",
      "EuLawLean/CriminalProcedure/Confiscation.lean",
+     "EuLawLean/CriminalProcedure/EuroCounterfeiting.lean",
      "EuLawLean/CriminalProcedure/FreezingConfiscationOrders.lean",
      "EuLawLean/CriminalProcedure/InformationSystemsAttacks.lean",
      "EuLawLean/CriminalProcedure/Interpretation.lean",
@@ -3040,6 +3080,7 @@
     ],
     "No 21, Art. 3": [
      "EuLawLean/CivilJustice/AccountPreservation.lean",
+     "EuLawLean/CriminalProcedure/EuroCounterfeiting.lean",
      "EuLawLean/CriminalProcedure/Interpretation.lean"
     ],
     "No 21, Art. 4": [
@@ -3065,6 +3106,7 @@
      "EuLawLean/CriminalProcedure/ChildSexualAbuse.lean",
      "EuLawLean/CriminalProcedure/ChildSuspects.lean",
      "EuLawLean/CriminalProcedure/Confiscation.lean",
+     "EuLawLean/CriminalProcedure/EuroCounterfeiting.lean",
      "EuLawLean/CriminalProcedure/FinancialInformation.lean",
      "EuLawLean/CriminalProcedure/FreezingConfiscationOrders.lean",
      "EuLawLean/CriminalProcedure/InformationSystemsAttacks.lean",
@@ -3107,6 +3149,7 @@
     "EuLawLean/CriminalProcedure/ChildSexualAbuse.lean",
     "EuLawLean/CriminalProcedure/ChildSuspects.lean",
     "EuLawLean/CriminalProcedure/Confiscation.lean",
+    "EuLawLean/CriminalProcedure/EuroCounterfeiting.lean",
     "EuLawLean/CriminalProcedure/FinancialInformation.lean",
     "EuLawLean/CriminalProcedure/FreezingConfiscationOrders.lean",
     "EuLawLean/CriminalProcedure/InformationSystemsAttacks.lean",
@@ -3142,13 +3185,13 @@
   }
  },
  "case_law": {
-  "distinct": 1274,
+  "distinct": 1275,
   "by_court": {
-   "Court of Justice": 1231,
+   "Court of Justice": 1232,
    "General Court": 37,
    "Civil Service Tribunal": 6
   },
-  "files": 681,
+  "files": 682,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -7042,6 +7085,9 @@
    "C-48/22": [
     "EuLawLean/Competition/DamagesTests.lean"
    ],
+   "C-61/22": [
+    "EuLawLean/Citizenship/IdentityCards.lean"
+   ],
    "C-66/22": [
     "EuLawLean/Procurement/Exclusion.lean"
    ],
@@ -10294,6 +10340,9 @@
    ],
    "EuLawLean/Citizenship/EPElectionsTests.lean": [
     "C-673/20"
+   ],
+   "EuLawLean/Citizenship/IdentityCards.lean": [
+    "C-61/22"
    ],
    "EuLawLean/Citizenship/MunicipalElectionsTests.lean": [
     "C-323/97"

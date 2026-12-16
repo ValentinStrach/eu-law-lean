@@ -1,0 +1,30 @@
+{
+  "32003R1984": {
+    "version": "02003R1984-20221222",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "7a",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "4 of 15 covered: the species, the three flows, the two length thresholds with the gap case, the document forms and the validation routes, the ICCAT record condition. Arts. 5 to 14 (Member State requirements, export and re-export documents, electronic scheme, committee, final provisions) are not formalised; the Annexes' templates and TARIC lists are not modelled."
+  }
+}

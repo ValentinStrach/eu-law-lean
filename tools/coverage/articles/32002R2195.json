@@ -1,5 +1,6 @@
 {
   "32002R2195": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -7,14 +8,13 @@
       "4"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4"
     ],
-    "note": "Art. 1 is partial: all 401 division 30 main codes and their published check digits, the main hierarchy, divisions and supplementary groups are modelled. Individual office descriptions, complete catalogues in other divisions and the supplementary vocabulary, and the full correspondence tables remain outside scope.",
-    "partly": [
-      "1"
-    ],
+    "note": "All articles covered. Art. 1 adopts the CPV of the Annexes: all 401 division 30 main codes and their check digits, the main hierarchy, divisions and supplementary groups are modelled. Still outside the model: the individual descriptions and catalogues of the other divisions, the full supplementary vocabulary and the correspondence tables.",
+    "partly": [],
     "version": "02002R2195-20220710"
   }
 }

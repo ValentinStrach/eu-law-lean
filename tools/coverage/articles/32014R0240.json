@@ -22,6 +22,7 @@
       "19"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
@@ -41,7 +42,7 @@
       "18",
       "19"
     ],
-    "note": "Partial: the duties are modelled at their structural level; the detailed partnership arrangements are left out",
+    "note": "All 19 articles covered; the detailed partnership arrangements are modelled at their structural level.",
     "partly": [],
     "version": "32014R0240"
   }

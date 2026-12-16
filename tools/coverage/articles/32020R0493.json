@@ -1,0 +1,32 @@
+{
+  "32020R0493": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "9",
+      "10"
+    ],
+    "note": "original text, no consolidated version and no amendment; the act has no monitoring or evaluation clause; the date of effective implementation comes from an implementing act outside the text and is an input; need to know, designation, delegated act coverage, agreements and necessity of personal data are Boolean inputs; related official documents issued by the Union are read as outside Art. 2(1)",
+    "partly": [
+      "7",
+      "8"
+    ],
+    "version": "32020R0493"
+  }
+}

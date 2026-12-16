@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-126 basic acts of the Parliament and Council or of the Council: 64 formalised, 11 partial (a few articles), 51 to do (formalised in Lean: 59.5 %). Articles: 459 of 1,448 covered (31.7 %), 136 partly, in the 75 of 75 modelled acts that have an article list; 59 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 840.
+126 basic acts of the Parliament and Council or of the Council: 65 formalised, 11 partial (a few articles), 50 to do (formalised in Lean: 60.3 %). Articles: 461 of 1,450 covered (31.8 %), 136 partly, in the 76 of 76 modelled acts that have an article list; 60 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 840.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -78,11 +78,11 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.30 Application of the Common Customs Tariff
 
-47 acts, 30 to do.
+47 acts, 29 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [31973R3539](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3539) | Reg 3539/73 | C | on the rate of import charges collected on small non-commercial consignments of agricultural products and... | 02, 03 | 1/0 |  | to do |
+| [31973R3539](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3539) | Reg 3539/73 | C | on the rate of import charges collected on small non-commercial consignments of agricultural products and... | 02, 03 | 1/0 | 2/2 | complete: Flat rate import charges on small non-commercial consignments, Regulation (EEC) No 3539/73 (original text): the CCT flat rate of 10 % as the recital states it, proved never above the value and exact on whole units of ten cents, with the charges it replaces (CAP and 1059/69 goods) proved and customs duty not replaced twice (Art. 1(1)); the flat charge proved to cover all the charges of the transaction, independent of their number and amount (Art. 1(2)); the addressee's request proved to exclude the flat rate only before the charge is imposed, a late request ignored, and the normal charges then payable (Art. 1(3)); the commercial exclusion of the CCT rule; entry into force the day following publication on 29 December 1973, proved as 30 December 1973 (Art. 2). Not modelled: the Common Customs Tariff (Regulation 950/68), which sets the rate and the value limit. |
 | [31974R3301](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R3301) | Reg 3301/74 | C | on the duty-free importation of goods in small consignments of a non-commercial character within the Community | 02 | 0/0 |  | to do |
 | [31976R0102](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R0102) | Reg 102/76 | C | on customs treatment to be applied to certain fishery products originating in Norway | 02, 11 | 0/0 |  | to do |
 | [31977R1694](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1694) | Reg 1694/77 | C | extending for the sixth time the system of temporary partial suspension of the Common Customs Tariff... | 02 | 0/0 |  | to do |

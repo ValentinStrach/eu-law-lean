@@ -1,0 +1,35 @@
+{
+  "32003R1954": {
+    "version": "02003R1954-20140101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [],
+    "note": "9 of the 15 listed article ids covered: the areas, effort definition, thresholds, exclusions, the notification and decision chain and the adjustment request. Arts. 7, 8 and 13 to 16 (permits, record, committee, final provisions) are described by their headings but not formalised; the Annex is not modelled."
+  }
+}
