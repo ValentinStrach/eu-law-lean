@@ -412,6 +412,8 @@ import EuLawLean.Food.MigrationTesting
 import EuLawLean.Food.MigrationTestingTests
 import EuLawLean.Food.PlasticFoodContact
 import EuLawLean.Food.PlasticFoodContactTests
+import EuLawLean.Food.VinylChloride
+import EuLawLean.Food.VinylChlorideTests
 import EuLawLean.Food.FlavouringSubstances
 import EuLawLean.Food.FlavouringSubstancesTests
 import EuLawLean.Food.MigrationSimulants
