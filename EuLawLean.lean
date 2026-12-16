@@ -921,6 +921,8 @@ import EuLawLean.Chemicals.Articles
 import EuLawLean.Chemicals.Authorisation
 import EuLawLean.Chemicals.Biocides
 import EuLawLean.Chemicals.BiocidesTests
+import EuLawLean.Chemicals.AgencyFees
+import EuLawLean.Chemicals.AgencyFeesTests
 import EuLawLean.Chemicals.Restrictions
 import EuLawLean.Chemicals.Tests
 import EuLawLean.Competition.Antitrust
