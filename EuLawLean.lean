@@ -704,6 +704,8 @@ import EuLawLean.Social.FishingVessels
 import EuLawLean.Social.FishingVesselsTests
 import EuLawLean.Social.SeafarersHours
 import EuLawLean.Social.SeafarersHoursTests
+import EuLawLean.Transport.InlandFleet
+import EuLawLean.Transport.InlandFleetTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
