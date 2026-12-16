@@ -734,4 +734,68 @@ def agreementCompliant (enablesArt3_2 : Bool) : Bool := enablesArt3_2
 theorem nonMember_data_ecb : gatherer .nonMemberCountry = .ecb ∧ storer .nonMemberCountry = .ecb :=
   ⟨rfl, rfl⟩
 
+/-! ## Wave completion: Arts. 2, 4, 5, 7 to 10 -/
+
+/-- Art. 2(a): a counterfeit is a euro note or coin, or one with the appearance of one,
+    fraudulently made or altered. -/
+def art2Counterfeit (denominatedInEuro euroAppearance fraudulentlyMadeOrAltered : Bool) : Bool :=
+  (denominatedInEuro || euroAppearance) && fraudulentlyMadeOrAltered
+
+theorem lookalike_counterfeit : art2Counterfeit false true true = true := rfl
+
+/-- Art. 2: the instruments the definitions refer to. -/
+def art2References : List (String × String) :=
+  [("credit institutions", "Directive 2006/48/EC, Art. 4(1)(a)"),
+   ("Geneva Convention", "International Convention for the Suppression of Counterfeiting Currency, Geneva, 20 April 1929"),
+   ("Europol Convention", "Convention of 26 July 1995"),
+   ("payment service providers", "Directive 2007/64/EC, Art. 1(1)")]
+
+/-- Art. 2(d): technical and statistical data, by kind. -/
+inductive DataKind where
+  | technicalDescription | countByOrigin
+  deriving DecidableEq, Repr
+
+/-- Art. 4(1) and 5(1): the NAC is designated in agreement with the ECB, the CNAC is not. -/
+def designationNeedsEcb : Bool → Bool
+  | true => true   -- notes (NAC)
+  | false => false -- coins (CNAC)
+
+/-- Arts. 4(3) and 5(3): when counterfeits are retained as evidence, a part of the batch may
+    still be sent for examination. -/
+def partOfBatchMaySend (_retainedAsEvidence : Bool) : Bool := true
+
+/-- Arts. 4(2) and 5(2): counterfeits in transport are always accompanied by a transport order. -/
+def transportLawful (permittedRoute accompaniedByOrder : Bool) : Bool :=
+  permittedRoute && accompaniedByOrder
+
+theorem transport_needs_order : transportLawful true false = false := rfl
+
+/-- Art. 5(4): the ETSC has access to the coin data stored at the ECB. -/
+def etscAccessToEcbCoinData : Bool := true
+
+/-- Art. 7(1): the Commission and the ECB negotiate an agreement with Europol. -/
+def europolAgreementNegotiators : List String := ["Commission", "European Central Bank"]
+
+/-- Art. 8(1): the route of national information: national central office, Europol national
+    unit, Europol. -/
+def art8Route : List String := ["national central office", "Europol national unit", "Europol"]
+
+/-- Art. 8(1): communication starts as soon as a case is detected. -/
+def art8MustCommunicate (caseDetected : Bool) : Bool := caseDetected
+
+/-- Art. 9(2): agreements with non-member countries include provisions applying Art. 3(2). -/
+def art9AgreementOk (includesArt3_2 : Bool) : Bool := includesArt3_2
+
+/-- Art. 10: the list of competent authorities is sent to the ECB and the Commission and
+    published in the Official Journal. -/
+structure AuthorityList where
+  sentToEcb : Bool
+  sentToCommission : Bool
+  publishedInOJ : Bool
+
+def AuthorityList.art10Ok (l : AuthorityList) : Bool :=
+  l.sentToEcb && l.sentToCommission && l.publishedInOJ
+
+theorem unpublished_list_fails : (AuthorityList.mk true true false).art10Ok = false := rfl
+
 end EuLaw.Economy.EuroCounterfeiting

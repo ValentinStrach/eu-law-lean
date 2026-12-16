@@ -810,4 +810,60 @@ inductive Addressee where
 /-- Art. 14: the Directive is addressed to the Member States only. -/
 def addressees : List Addressee := [.memberStates]
 
+/-! ## Wave completion: Arts. 1, 3, 4, 6, 7, 8 and 11 -/
+
+/-- Art. 1: the purpose of the Directive, informed choice by consumers of new passenger cars
+    offered for sale or lease. -/
+def purposeCovers (offeredForSale offeredForLease isNew : Bool) : Bool :=
+  isNew && (offeredForSale || offeredForLease)
+
+theorem lease_in_purpose : purposeCovers false true true = true := rfl
+
+/-- Art. 3: the label is attached to or displayed near each new car model, clearly visible. -/
+def art3Display (attachedOrNear clearlyVisible annexIConform : Bool) : Bool :=
+  attachedOrNear && clearlyVisible && annexIConform
+
+/-- Art. 4: conditions on the national guide beyond its Annex II content. -/
+structure GuideDistribution where
+  /-- Produced in consultation with manufacturers. -/
+  consultedManufacturers : Bool
+  /-- Months since the previous edition. -/
+  monthsSinceLast : Nat
+  /-- Portable and compact. -/
+  portableCompact : Bool
+  /-- Free of charge on request. -/
+  freeOfCharge : Bool
+  /-- Available at the point of sale. -/
+  atPointOfSale : Bool
+  /-- Available from a designated body in the Member State. -/
+  fromDesignatedBody : Bool
+
+/-- Art. 4: "at least an annual basis" read as an edition at most 12 months after the previous. -/
+def GuideDistribution.art4Ok (g : GuideDistribution) : Bool :=
+  g.consultedManufacturers && decide (g.monthsSinceLast ≤ 12) && g.portableCompact &&
+    g.freeOfCharge && g.atPointOfSale && g.fromDesignatedBody
+
+theorem paid_guide_fails (c p s d : Bool) (m : Nat) :
+    (GuideDistribution.mk c m p false s d).art4Ok = false := by
+  simp [GuideDistribution.art4Ok]
+
+/-- Art. 4, last sentence: the Art. 8 authorities may cooperate in the preparation of the guide. -/
+def authorityMayCooperate : Bool := true
+
+/-- Art. 6, second subparagraph: other promotional material indicates the official data of the
+    specific model "as appropriate", i.e. when the Member State so provides. -/
+def otherMaterialMustShow (nationalProvision : Bool) : Bool := nationalProvision
+
+/-- Art. 7: a non-compliant mark is prohibited only if it might cause confusion. -/
+def art7Prohibited (nonCompliant mightConfuse : Bool) : Bool := nonCompliant && mightConfuse
+
+theorem art7_needs_confusion : art7Prohibited true false = false := rfl
+
+/-- Art. 8: the Member State notifies the Commission of at least one competent authority. -/
+def art8Ok (notifiedAuthorities : List String) : Bool := !notifiedAuthorities.isEmpty
+
+/-- Art. 11: penalties are effective, proportionate and dissuasive. -/
+def art11Ok (effective proportionate dissuasive : Bool) : Bool :=
+  effective && proportionate && dissuasive
+
 end EuLaw.Climate.CarLabelling

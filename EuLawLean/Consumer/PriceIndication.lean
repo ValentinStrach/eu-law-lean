@@ -779,4 +779,66 @@ def nationalMeasuresAdequate (effective proportionate dissuasive informed : Bool
 def moreFavourableAllowed (moreFavourable treatyCompatible : Bool) : Bool :=
   moreFavourable && treatyCompatible
 
+/-! ## Wave completion: Arts. 4 to 8, 10 and 14 -/
+
+/-- Art. 4(1): a Member State may cap the number of prices to be indicated. -/
+def priceCountOk (cap : Option Nat) (shown : Nat) : Bool :=
+  match cap with
+  | some c => decide (shown ≤ c)
+  | none => true
+
+/-- Art. 4(2): with both net and net drained weight required, the drained weight unit price
+    suffices. -/
+def unitPriceQuantity (drainedWeightRequired : Bool) : String :=
+  if drainedWeightRequired then "net drained weight" else "declared quantity"
+
+/-- Art. 5(1): grounds for waiving the unit price. -/
+inductive WaiverGround where
+  | notUsefulByNature | notUsefulByPurpose | liableToConfuse
+  deriving DecidableEq, Repr
+
+/-- Art. 5(2): the positive list technique applies only to non-food products. -/
+def positiveListAllowed (food : Bool) : Bool := !food
+
+/-- Art. 6: grounds of excessive burden for small retailers. -/
+inductive BurdenGround where
+  | numberOfProducts | salesArea | placeOfSale | notDirectlyAccessible | formOfBusiness
+  deriving DecidableEq, Repr
+
+/-- Art. 6: the transitional exemption needs a small retail business and an excessive burden,
+    and never covers bulk products. -/
+def art6ExemptionAvailable (small excessiveBurden bulk : Bool) : Bool := small && excessiveBurden && !bulk
+
+theorem art6_never_bulk (s b : Bool) : art6ExemptionAvailable s b true = false := by
+  cases s <;> cases b <;> rfl
+
+/-- Art. 6a(2): the reference period for the prior price is at least 30 days. -/
+def art6aMinimumDays : Nat := 30
+
+/-- Art. 6a(3)-(5): the Member State options. -/
+inductive Art6aOption where
+  | perishableRules | shorterPeriodNewProduct | progressiveReference
+  deriving DecidableEq, Repr
+
+/-- Art. 6a(4): the shorter period is only for a product on the market for less than 30 days. -/
+def shorterPeriodAvailable (daysOnMarket : Nat) : Bool := decide (daysOnMarket < art6aMinimumDays)
+
+/-- Art. 7: Member States inform all persons concerned of the transposing law. -/
+def art7Ok (informationMeasures : Bool) : Bool := informationMeasures
+
+/-- Art. 8(1): penalties effective, proportionate and dissuasive and actually implemented. -/
+def art8PenaltiesOk (effective proportionate dissuasive implemented : Bool) : Bool :=
+  effective && proportionate && dissuasive && implemented
+
+/-- Art. 8(2)(e): cross-border penalties are taken into account only where information is
+    available through the mechanism of Regulation 2017/2394. -/
+def crossBorderPenaltyConsidered (crossBorder infoViaCPC : Bool) : Bool := crossBorder && infoViaCPC
+
+/-- Art. 10: more favourable provisions on consumer information and price comparison are allowed,
+    within the Treaty. -/
+def art10Allowed (moreFavourable treatyCompatible : Bool) : Bool := moreFavourable && treatyCompatible
+
+/-- Art. 14: addressees. -/
+def addresseesArt14 : String := "the Member States"
+
 end EuLaw.Consumer.PriceIndication

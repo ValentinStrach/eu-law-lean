@@ -1,5 +1,6 @@
 import EuLawLean.Social.OccupationalSafety
 import EuLawLean.Institutions.OfficialJournal
+import EuLawLean.Institutions.DelegationClause
 
 /-!
 # Directive 89/656/EEC: use of personal protective equipment at work
@@ -1003,5 +1004,77 @@ theorem annexAmend_inForce :
 /-- Art. 11 of 31989L0656: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art11Addressees : List String := ["Member States"]
+
+/-! ## Wave completion: Arts. 1, 4, 7 to 10 -/
+
+/-- Art. 1(1): the third individual directive under Art. 16(1) of Directive 89/391. -/
+def individualDirectiveNumber : Nat := 3
+
+/-- Art. 1(2): Directive 89/391 applies fully, a stricter or more specific rule of this
+    Directive prevails. -/
+def frameworkRuleApplies (thisDirectiveStricterOrSpecific : Bool) : Bool :=
+  !thisDirectiveStricterOrSpecific
+
+/-- Art. 4(3): factors that determine the conditions of use, notably wearing time. -/
+inductive UseFactor where
+  | seriousness | frequency | workstation | performance
+  deriving DecidableEq, Repr
+
+def useFactors : List UseFactor := [.seriousness, .frequency, .workstation, .performance]
+
+/-- Art. 4(3): conditions of use are determined only when all four factors were considered. -/
+def useConditionsBasisOk (considered : List UseFactor) : Bool := useFactors.all (considered.contains ·)
+
+theorem two_factors_insufficient : useConditionsBasisOk [.seriousness, .frequency] = false := by decide
+
+/-- Art. 4(5), (7), (8): information on each item, prior information on the risks, training and,
+    where appropriate, demonstrations. -/
+def art4InfoTraining (itemInfo risksInformedFirst training demoNeeded demoHeld : Bool) : Bool :=
+  itemInfo && risksInformedFirst && training && (!demoNeeded || demoHeld)
+
+/-- Art. 4(9): use for another purpose only in specific and exceptional circumstances, and in
+    accordance with understandable instructions. -/
+def art4_9Ok (specifiedPurpose exceptional followsInstructions understandable : Bool) : Bool :=
+  (specifiedPurpose || exceptional) && followsInstructions && understandable
+
+/-- Art. 7: workers and/or representatives are informed of all measures. -/
+def art7Ok (workersInformed representativesInformed : Bool) : Bool :=
+  workersInformed || representativesInformed
+
+/-- Art. 8: consultation under Art. 11 of Directive 89/391, Annexes included. -/
+def art8Basis : String := "Directive 89/391/EEC, Art. 11"
+
+/-- Art. 9: grounds for strictly technical amendments to the Annexes. -/
+inductive AmendmentGround where
+  | harmonisationStandardisation | technicalProgress | internationalRules | knowledge
+  deriving DecidableEq, Repr
+
+/-- Art. 9, second paragraph: the urgency procedure of Art. 9b needs imminent, direct and serious
+    risks and imperative grounds of urgency. -/
+def urgencyProcedureApplies (imminentDirectSerious imperativeUrgency : Bool) : Bool :=
+  imminentDirectSerious && imperativeUrgency
+
+/-- Art. 9a: the clause as shared terms (five years from 26 July 2019, report nine months and
+    opposition three months before the end, two plus two months of objection). -/
+def delegationTerms : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := delegationStart, periodYears := some 5, reportMonthsBefore := 9,
+    oppositionMonthsBefore := 3, objectionMonths := 2, extensionMonths := 2 }
+
+theorem delegationTerms_firstEnd : delegationTerms.firstEnd = some ⟨2024, 7, 26⟩ := by decide
+
+/-- Art. 9a(4)-(5): experts of each Member State consulted before adoption, simultaneous
+    notification after. -/
+def art9aProcedureOk (expertsConsulted notifiedToBoth : Bool) : Bool := expertsConsulted && notifiedToBoth
+
+/-- Art. 9b(1): the notification states the reasons for urgency; Art. 9b(2): after an objection
+    the Commission repeals the act immediately. -/
+def urgentNotificationOk (reasonsStated : Bool) : Bool := reasonsStated
+
+def mustRepealUrgentAct (objectionNotified : Bool) : Bool := objectionNotified
+
+/-- Art. 10(1): the Commission is informed immediately; Art. 10(2) texts of new and existing
+    national provisions are communicated. -/
+def art10Ok (informedImmediately newTexts existingTexts : Bool) : Bool :=
+  informedImmediately && newTexts && existingTexts
 
 end EuLaw.Social.PPEUse

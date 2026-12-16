@@ -900,4 +900,54 @@ theorem entryIntoForce_2008 :
 /-- Art. 27: the Directive is addressed to the Member States. -/
 def addressedToMemberStates : Bool := true
 
+/-! ## Wave completion: Arts. 4, 6, 7, 13, 17, 18, 20 and 23 -/
+
+/-- Art. 4: a schedule is needed for every Annex II genus or species, and for rootstocks of
+    other genera when Annex II material is or has to be grafted on them. -/
+def scheduleRequired (annexIIGenus rootstockForAnnexII : Bool) : Bool := annexIIGenus || rootstockForAnnexII
+
+/-- Art. 4(a)-(b): planting material conditions go to Annex I Part A, propagating material to
+    Part B. -/
+def annexIPartFor (planting : Bool) : String := if planting then "Annex I, Part A" else "Annex I, Part B"
+
+/-- Art. 6(2): laboratories are accredited after verification and re-accredited for new
+    activities. -/
+def laboratoryRenewal (newActivity : Bool) : Bool := newActivity
+
+/-- Art. 6(3)-(4): action when requirements cease to be met, taking account of Art. 7 checks;
+    free access at all times. -/
+def art6Action (requirementsMet : Bool) : Bool := !requirementsMet
+def supervisorFreeAccess : Bool := true
+
+/-- Art. 7(1): Commission on-the-spot checks only as far as necessary for uniform application,
+    with the Member State's assistance; results go to the Member States. -/
+def art7CheckAllowed (necessaryForUniformity : Bool) : Bool := necessaryForUniformity
+
+/-- Art. 13: temporary supply difficulties allow less stringent requirements, plant health rules
+    unaffected. -/
+def art13MeasureAllowed (temporaryDifficulty : Bool) : Bool := temporaryDifficulty
+
+/-- Art. 17: official sampling inspections during production and marketing. -/
+inductive InspectionStage where
+  | production | marketing
+  deriving DecidableEq, Repr
+
+def art17Stages : List InspectionStage := [.production, .marketing]
+
+/-- Art. 18: implementing procedures cover the controls of Art. 5 and the inspections of
+    Arts. 10 and 17, including sampling methods. -/
+def art18Covers : List Nat := [5, 10, 17]
+
+/-- Art. 20(2): optional content of comparative trials. -/
+inductive ComparativeContent where
+  | thirdCountryMaterial | organicMaterial | geneticDiversityMaterial
+  deriving DecidableEq, Repr
+
+/-- Art. 20(4): plant health problems are notified to the Standing Committee on Plant Health. -/
+def notifyPlantHealthCommittee (plantHealthProblem : Bool) : Bool := plantHealthProblem
+
+/-- Art. 23(1): material produced for marketing must comply; Art. 23(2) a plant health failure
+    requires official measures to eliminate the risk. -/
+def art23MeasuresRequired (plantHealthFailure : Bool) : Bool := plantHealthFailure
+
 end EuLaw.Agriculture.VegetablePropagating

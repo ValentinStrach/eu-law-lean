@@ -775,4 +775,54 @@ def sampleGrant : Grant :=
 theorem sample_compliant : exceptionApplies sampleGrant = false ∧ art3Compliant sampleGrant = true := by
   decide
 
+/-! ## Completion of Arts. 1, 4 to 6 and 8, and Arts. 12 and 16 -/
+
+/-- Art. 1(2): an entity is a natural or legal person, or a group of them, that applies for, is
+    likely to apply for or holds an authorization. -/
+def isEntity (applies likelyToApply holds : Bool) : Bool := applies || likelyToApply || holds
+
+/-- Art. 1(2): a prospective applicant is already an entity. -/
+theorem prospective_is_entity : isEntity false true false = true := rfl
+
+/-- Art. 1(3): an authorization grants an exclusive right for at least one activity. -/
+def authorizationWellFormed (activities : List Activity) : Bool := !activities.isEmpty
+
+/-- Art. 4(c): exclusive rights are not retained beyond the period necessary for the proper
+    performance of the authorized activities. -/
+def retentionOk (heldMonths necessaryMonths : Nat) : Bool := decide (heldMonths ≤ necessaryMonths)
+
+/-- Art. 5(3) to (5): changes notified to all interested entities, non-discriminatory
+    application, and reasons given on request to an unsuccessful applicant. -/
+def procedureFair (changesNotifiedToAll nonDiscriminatory reasonsOnRequest : Bool) : Bool :=
+  changesNotifiedToAll && nonDiscriminatory && reasonsOnRequest
+
+/-- Art. 5(5): an unsuccessful applicant who asks is told the reasons. -/
+theorem reasons_on_request : procedureFair true true false = false := rfl
+
+/-- Art. 6(3), last subparagraph: where the State's participation is managed by a legal person
+    that also holds authorizations, separate accounts and no information flow from the managing
+    part to the holding part are required. -/
+def stateManagerOk (alsoHolder separateAccounts noInformationFlow : Bool) : Bool :=
+  !alsoHolder || (separateAccounts && noInformationFlow)
+
+/-- Art. 6(3): a manager that is also a holder without separate accounts breaches the rule. -/
+theorem no_separate_accounts : stateManagerOk true false true = false := rfl
+
+/-- Art. 8(1): Member States inform the Commission of general difficulties of entities in third
+    countries brought to their attention, respecting commercial confidentiality. -/
+def difficultyReported (generalDifficulty broughtToAttention : Bool) : Bool :=
+  generalDifficulty && broughtToAttention
+
+/-- Art. 8(5): the Article is without prejudice to the Community's international obligations;
+    a refusal under Art. 8(4) is possible only on a Council authorization. -/
+def refusalUnderArt8_4 (councilAuthorised controlledByThirdCountry : Bool) : Bool :=
+  councilAuthorised && controlledByThirdCountry
+
+/-- Art. 12: added Art. 3(5) of Directive 90/531/EEC: from compliance with this Directive the
+    exemption conditions of Art. 3(1) are deemed satisfied for oil and gas exploitation. -/
+def art3_5Applies (compliedWithDirective94_22 : Bool) : Bool := compliedWithDirective94_22
+
+/-- Art. 16: addressed to the Member States. -/
+def addressees : String := "the Member States"
+
 end EuLaw.Energy.Hydrocarbons

@@ -775,4 +775,67 @@ theorem report_three_years : commissionReport.year = transpositionLimit.year + 3
 /-- Arts. 11(1), 13: entry into force precedes the transposition limit. -/
 theorem inForce_before_transposition : inForce < transpositionLimit := by decide
 
+/-! ## Completion of Arts. 1, 2, 4, 9 and 10, and Arts. 10a and 14 -/
+
+/-- Art. 1(c): collateral security is in scope when provided for participation in a system or
+    for operations of the national central banks or the ECB as central banks. -/
+def collateralInScope (forParticipation forCentralBankOperations : Bool) : Bool :=
+  forParticipation || forCentralBankOperations
+
+/-- Art. 1(c): central bank collateral is in scope even outside any system. -/
+theorem central_bank_collateral : collateralInScope false true = true := rfl
+
+/-- Art. 2(a), second subparagraph: a two-participant arrangement may be designated case by case
+    on systemic risk grounds; an arrangement between interoperable systems is never a system. -/
+def designableAsSystem (participants : Nat) (systemicRisk betweenInteroperableSystems : Bool) :
+    Bool :=
+  !betweenInteroperableSystems && (decide (3 ≤ participants) || (participants == 2 && systemicRisk))
+
+/-- Art. 2(a): two participants without systemic risk cannot be designated. -/
+theorem two_without_risk : designableAsSystem 2 false false = false := rfl
+
+/-- Art. 2(a): an arrangement between interoperable systems is not a system, whatever its size. -/
+theorem interoperable_arrangement_not_designable : designableAsSystem 5 true true = false := rfl
+
+/-- Art. 2(b), last subparagraph: in a supervised system executing only securities transfer
+    orders, a Member State may treat responsible participants as institutions if at least three
+    participants are institutions of the listed kinds. -/
+def extendedInstitutionsAllowed (listedInstitutionParticipants : Nat) : Bool :=
+  decide (3 ≤ listedInstitutionParticipants)
+
+/-- Art. 4: the option is limited to the business day of the opening of insolvency proceedings:
+    settlement account funds may be used on that day only. -/
+def settlementAccountUsable (openingDay useDay : Date) (optionUsed : Bool) : Bool :=
+  optionUsed && useDay == openingDay
+
+/-- Art. 4: the day after the opening the funds can no longer be used under Art. 4. -/
+theorem next_day_not_usable :
+    settlementAccountUsable ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true = false := by decide
+
+/-- Art. 9(1), second subparagraph: collateral provided by one system operator to another in an
+    interoperable system is unaffected by insolvency proceedings against the receiving operator. -/
+def operatorCollateralProtected (providedToOtherOperator receivingOperatorInsolvent : Bool) :
+    Bool :=
+  providedToOtherOperator || !receivingOperatorInsolvent
+
+/-- Art. 10(1): Member States notify designated systems and operators to ESMA, which publishes
+    them; operators indicate participants, indirect ones included, and changes; an institution
+    informs anyone with a legitimate interest, on request, of its systems and their main rules. -/
+def informationOnRequest (legitimateInterest requested : Bool) : Bool :=
+  legitimateInterest && requested
+
+/-- Art. 10(1): without a legitimate interest no information is owed. -/
+theorem no_interest_no_information : informationOnRequest false true = false := rfl
+
+/-- Art. 10(1): the notification reaches ESMA, and ESMA publishes it. -/
+def designationPublicised (notifiedToESMA : Bool) : Bool := notifiedToESMA
+
+/-- Art. 10a(1) and (2): competent authorities cooperate with ESMA and provide it, without
+    delay, with all information necessary for its duties (Art. 35 of Regulation 1095/2010). -/
+def esmaInformed (necessaryForDuties providedWithoutDelay : Bool) : Bool :=
+  !necessaryForDuties || providedWithoutDelay
+
+/-- Art. 14: addressed to the Member States. -/
+def addressees : String := "the Member States"
+
 end EuLaw.Finance.SettlementFinality

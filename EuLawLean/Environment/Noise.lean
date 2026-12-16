@@ -841,4 +841,82 @@ theorem reportDeadline_after (hol : List Date) (d : Date) (hd : d.Valid) :
     individuals are reached through the national measures. -/
 def art16Addressees : List String := ["Member States"]
 
+/-! ## Wave completion: Arts. 1, 4 to 6, 9, 11 to 13 -/
+
+/-- Art. 1(1): the three actions implemented progressively. -/
+inductive Action where
+  | noiseMapping | publicInformation | actionPlans
+  deriving DecidableEq, Repr
+
+def actions : List Action := [.noiseMapping, .publicInformation, .actionPlans]
+
+/-- Art. 1(1)(c): action plans aim at reducing noise where necessary and at preserving
+    environmental noise quality where it is good. -/
+def actionPlanAim (qualityGood : Bool) : String :=
+  if qualityGood then "preserve" else "prevent and reduce"
+
+/-- Art. 1(2): major sources targeted by Community measures. -/
+def majorSources : List String :=
+  ["road and rail vehicles and infrastructure", "aircraft", "outdoor and industrial equipment",
+   "mobile machinery"]
+
+/-- Art. 4(1): tasks of the designated authorities. -/
+inductive AuthorityTask where
+  | makeOrApproveMapsAndPlans | collectMapsAndPlans
+  deriving DecidableEq, Repr
+
+/-- Art. 4(2): the designation is made available to the Commission and the public. -/
+def art4Recipients : List String := ["Commission", "public"]
+
+/-- Art. 5(1): converted national data are usable only if at most three years old. -/
+def nationalDataFresh (ageYears : Nat) : Bool := decide (ageYears ≤ 3)
+
+theorem four_year_old_data_stale : nationalDataFresh 4 = false := rfl
+
+/-- Art. 5(4): the source categories of the limit values to communicate. -/
+inductive LimitValueSource where
+  | roadTraffic | railTraffic | aircraftAroundAirports | industrialSites
+  deriving DecidableEq, Repr
+
+def limitValueSources : List LimitValueSource := [.roadTraffic, .railTraffic, .aircraftAroundAirports, .industrialSites]
+
+/-- Art. 5(4): limit values expressed in Lden and Lnight, and Lday and Levening where
+    appropriate. -/
+def limitIndicators (dayEveningAppropriate : Bool) : List String :=
+  if dayEveningAppropriate then ["Lden", "Lnight", "Lday", "Levening"] else ["Lden", "Lnight"]
+
+/-- Art. 6(1)-(3): Lden and Lnight by the Annex II methods; harmful effects may use the Annex III
+    dose-effect relations; both annexes amendable by delegated acts under Art. 12a. -/
+def art6Methods : List String := ["Annex II (Lden, Lnight)", "Annex III (dose-effect)"]
+
+/-- Art. 9(1)-(2): maps and plans disseminated under Directives 2003/4 and 2007/2, clear,
+    comprehensible and accessible, with a summary of the main points. -/
+def art9Ok (disseminated clear comprehensible accessible summary : Bool) : Bool :=
+  disseminated && clear && comprehensible && accessible && summary
+
+theorem no_summary_fails : art9Ok true true true true false = false := rfl
+
+/-- Art. 11(1): first implementation report no later than 18 July 2009; Art. 11(5) reviewed
+    every five years. -/
+def firstImplementationReport : Date := ⟨2009, 7, 18⟩
+
+def art11ReviewDue (k : Nat) : Date := firstImplementationReport.addMonths (60 * k)
+
+theorem art11_second_review : art11ReviewDue 1 = ⟨2014, 7, 18⟩ := by decide
+
+/-- Art. 11(3): main selection criteria of strategies and measures. -/
+def art11Criteria : List String := ["reduction of harmful effects", "cost-effectiveness ratio"]
+
+/-- Art. 11(4): points to reconsider after the first maps. -/
+def art11Reconsider : List String :=
+  ["1.5 m measurement height for one-storey houses", "lower limit of exposure bands in Annex VI"]
+
+/-- Art. 12: delegated amendments of Annex I point 3 and Annexes II and III for technical and
+    scientific progress. -/
+def art12Amendable : List String := ["Annex I, point 3", "Annex II", "Annex III"]
+
+/-- Art. 13: the committee of Art. 18 of Directive 2000/14, with a three-month period. -/
+def art13Committee : String := "committee set up by Article 18 of Directive 2000/14/EC"
+def art13PeriodMonths : Nat := 3
+
 end EuLaw.Environment.Noise

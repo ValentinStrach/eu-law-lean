@@ -290,4 +290,80 @@ def entryIntoForce : Date :=
     individuals are reached through the national measures. -/
 def art12Addressees : List String := ["Member States"]
 
+/-! ## Wave completion: Arts. 1, 3, 4, 7 to 10 -/
+
+/-- Art. 1: subject matter, EC or national type-approval as regards emissions and safe
+    functioning of air-conditioning systems, plus retrofitting and refilling. -/
+inductive SubjectMatter where
+  | ecTypeApproval | nationalTypeApproval | retrofitting | refilling
+  deriving DecidableEq, Repr
+
+def subjectMatter : List SubjectMatter := [.ecTypeApproval, .nationalTypeApproval, .retrofitting, .refilling]
+
+/-- Art. 3(2): a vehicle type is defined in section B of Annex II of Directive 70/156. -/
+def vehicleTypeDefinedIn : String := "Directive 70/156/EEC, Annex II, section B"
+
+/-- Art. 3(4): systems that are not dual evaporator systems are single evaporator systems. -/
+def System.isDual (s : System) : Bool := s.engineCompartmentEvaporator && s.otherCompartmentEvaporator
+
+theorem single_without_engine_evaporator (o : Bool) (r : Refrigerant) (p : Bool) :
+    (System.mk p false o r).isDual = false := rfl
+
+/-- Art. 3(6)-(7): a seven-carbon HFC is not a fluorinated greenhouse gas in this sense. -/
+theorem hfc7_excluded : (GasFamily.hfc 7).fluorinated = false := rfl
+
+/-- Art. 3(8): the relevant GWP values are those of the IPCC third assessment report (2001). -/
+def gwpSource : String := "IPCC Third Assessment Report (2001), 100-year horizon"
+
+/-- Art. 3(10): retrofitting is installation after first registration. -/
+def isRetrofitting (installedAfterRegistration : Bool) : Bool := installedAfterRegistration
+
+/-- Art. 4(1): type-approval only for vehicle types satisfying the Directive. -/
+def art4MayApprove (satisfies : Bool) : Bool := satisfies
+
+/-- Art. 4(2): whole vehicle type-approval requires the manufacturer's information on the
+    refrigerant type. -/
+def art4WholeVehicleOk (refrigerantTypeSupplied : Bool) : Bool := refrigerantTypeSupplied
+
+/-- Art. 4(3): the leakage check under the harmonised test applies only to high-GWP designs
+    (GWP above 150). -/
+def art4LeakageCheckRequired (r : Refrigerant) : Bool := r.highGwp
+
+/-- Art. 7(2) and (4): measures follow the procedure of Art. 13 of Directive 70/156; Art. 7(3)
+    they are published in the Official Journal. -/
+def art7Procedure : String := "Directive 70/156/EEC, Art. 13"
+
+/-- Art. 7(4): matters for which further measures may be adopted. -/
+inductive Art7Topic where
+  | safeFunctioningAndServicing | retrofittingAndRefilling | gwpMethodAdaptation
+  deriving DecidableEq, Repr
+
+/-- Art. 7(4)(b): retrofit and refill measures only to the extent not covered by Art. 6. -/
+def art7RetrofitMeasureAllowed (coveredByArt6 : Bool) : Bool := !coveredByArt6
+
+/-- Art. 8(1): review report by 4 July 2011. -/
+def reviewReportDue : Date := ⟨2011, 7, 4⟩
+
+/-- Art. 8(1): categories the review must consider. -/
+def reviewCategories : List String := ["M2", "M3", "N1 class II", "N1 class III"]
+
+/-- Art. 8(2): a new high-GWP gas in a future IPCC report triggers an assessment. -/
+def art8AssessmentDue (gwpAbove150 inFutureIpccReport alreadyCovered : Bool) : Bool :=
+  gwpAbove150 && inFutureIpccReport && !alreadyCovered
+
+theorem review_after_test : testMeasuresDue.toDays < reviewReportDue.toDays := by decide
+
+/-- Art. 9: Directive 70/156 amended in accordance with Part 1 of the Annex. -/
+def art9Amends : String := "Directive 70/156/EEC (Annex, Part 1)"
+
+/-- Art. 10(1): national measures apply from 5 January 2008, the day after the adoption deadline. -/
+def applicationFrom : Date := ⟨2008, 1, 5⟩
+
+theorem application_day_after : transpositionBy.toDays + 1 = applicationFrom.toDays := by decide
+
+/-- Art. 10(1)-(2): national measures refer to the Directive and their main provisions are
+    communicated to the Commission. -/
+def art10Ok (referenceMade mainProvisionsCommunicated : Bool) : Bool :=
+  referenceMade && mainProvisionsCommunicated
+
 end EuLaw.Transport.MobileAirConditioning

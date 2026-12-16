@@ -2511,7 +2511,8 @@
      "EuLawLean/Social/PartTimeWork.lean"
     ],
     "290": [
-     "EuLawLean/Banking/EBA.lean"
+     "EuLawLean/Banking/EBA.lean",
+     "EuLawLean/Institutions/DelegationClause.lean"
     ],
     "291": [
      "EuLawLean/Banking/EBA.lean",
@@ -2695,6 +2696,7 @@
     "EuLawLean/Institutions/CivilServiceTribunal.lean",
     "EuLawLean/Institutions/Comitology.lean",
     "EuLawLean/Institutions/ComitologyTests.lean",
+    "EuLawLean/Institutions/DelegationClause.lean",
     "EuLawLean/Institutions/FundamentalRightsAgency.lean",
     "EuLawLean/Institutions/OfficialJournal.lean",
     "EuLawLean/Institutions/OmbudsmanReg.lean",

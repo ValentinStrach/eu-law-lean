@@ -691,4 +691,126 @@ theorem daily_log_ok (l : InspectionLog) (hs : l.system = .frequentAttention)
     individuals are reached through the national measures. -/
 def art12Addressees : List String := ["Member States"]
 
+/-! ## Wave completion: Arts. 2 to 6, 8 and 9 -/
+
+/-- Art. 2(3): the competent authorities are those defined in Art. 3(3) of Regulation 2017/625. -/
+def competentAuthorityDefinedIn : String := "Regulation (EU) 2017/625, Art. 3(3)"
+
+/-- Art. 2(2): a person who is only temporarily in charge of animals is an owner or keeper. -/
+def responsibleOnBasis (permanent temporary : Bool) : Bool := permanent || temporary
+
+theorem temporary_basis_suffices : responsibleOnBasis false true = true := rfl
+
+/-- Art. 3: the general duty of the owner or keeper. -/
+structure WelfareSteps where
+  /-- All reasonable steps taken to ensure welfare. -/
+  reasonableSteps : Bool
+  /-- Unnecessary pain caused. -/
+  unnecessaryPain : Bool
+  /-- Unnecessary suffering caused. -/
+  unnecessarySuffering : Bool
+  /-- Unnecessary injury caused. -/
+  unnecessaryInjury : Bool
+
+/-- Art. 3: compliance needs reasonable steps and no unnecessary pain, suffering or injury. -/
+def WelfareSteps.art3Ok (w : WelfareSteps) : Bool :=
+  w.reasonableSteps && !w.unnecessaryPain && !w.unnecessarySuffering && !w.unnecessaryInjury
+
+theorem art3_injury_breaches (r p s : Bool) : (WelfareSteps.mk r p s true).art3Ok = false := by
+  cases r <;> cases p <;> cases s <;> rfl
+
+/-- Art. 4: factors the Annex conditions are assessed against. -/
+inductive Art4Factor where
+  | species | development | adaptation | domestication | physiologicalNeeds | ethologicalNeeds
+  deriving DecidableEq, Repr
+
+/-- Art. 4: the six factors listed. -/
+def art4Factors : List Art4Factor :=
+  [.species, .development, .adaptation, .domestication, .physiologicalNeeds, .ethologicalNeeds]
+
+theorem art4Factors_length : art4Factors.length = 6 := rfl
+
+/-- Art. 4: the Annex applies to farm animals other than fish, reptiles or amphibians. -/
+def art4AnnexTaxon : Taxon → Bool
+  | .fish | .reptile | .amphibian => false
+  | _ => true
+
+/-- Art. 5(1): basis of Commission proposals. -/
+inductive Art5Basis where
+  /-- Uniform application of the European Convention for the Protection of Animals Kept for Farming Purposes. -/
+  | conventionUniformApplication
+  /-- Recommendations under the Convention, on the basis of a scientific evaluation. -/
+  | conventionRecommendation
+  /-- Any other appropriate specific rules. -/
+  | otherSpecificRules
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1): a recommendation is transposed only on the basis of a scientific evaluation. -/
+def art5ProposalGrounded : Art5Basis → Bool → Bool
+  | .conventionRecommendation, scientificEvaluation => scientificEvaluation
+  | _, _ => true
+
+/-- Art. 5(2): the Council acts by qualified majority on the Commission proposals. -/
+def art5CouncilVoting : String := "qualified majority"
+
+/-- Art. 5(2): the n-th five-yearly report (n ≥ 1) is due n × 60 months after entry into force. -/
+def art5ReportDue (n : Nat) : Date := inForce.addMonths (60 * n)
+
+theorem art5ReportDue_first : art5ReportDue 1 = ⟨2003, 8, 8⟩ := by decide
+
+/-- Art. 6(2): the content of the annual inspection report. -/
+structure InspectionReport where
+  /-- Report year. -/
+  year : Nat
+  /-- Date of submission. -/
+  submitted : Date
+  /-- Analysis of the most serious findings of non-compliance. -/
+  seriousFindingsAnalysis : Bool
+  /-- National action plan for the forthcoming years. -/
+  nationalActionPlan : Bool
+
+/-- Art. 6(2): due by 31 August of the following year, with the analysis and the action plan. -/
+def InspectionReport.art6Ok (r : InspectionReport) : Bool :=
+  decide (r.submitted.toDays ≤ (Date.mk (r.year + 1) 8 31).toDays) &&
+    r.seriousFindingsAnalysis && r.nationalActionPlan
+
+theorem report_without_plan_fails (y : Nat) (d : Date) (a : Bool) :
+    (InspectionReport.mk y d a false).art6Ok = false := by
+  simp [InspectionReport.art6Ok]
+
+/-- Art. 6(2): the Commission sends summaries of the reports to the Member States. -/
+def art6SummaryAddressees : String := "the Member States"
+
+/-- Art. 8(1): the three items of the Commission report. -/
+inductive Art8Item where
+  | thirdCountryComparison | internationalAcceptance | competitionRisk
+  deriving DecidableEq, Repr
+
+def art8Items : List Art8Item := [.thirdCountryComparison, .internationalAcceptance, .competitionRisk]
+
+/-- Art. 8(1): a report covers every item and is submitted before 30 June 1999. -/
+def art8ReportOk (covered : List Art8Item) (submitted : Date) : Bool :=
+  art8Items.all (covered.contains ·) && decide (submitted.toDays < art8ReportBefore.toDays)
+
+theorem art8_missing_item :
+    art8ReportOk [.thirdCountryComparison, .competitionRisk] ⟨1999, 1, 1⟩ = false := by decide
+
+/-- Art. 8(2): the report is accompanied by any necessary proposals to remove distortions of
+    competition. -/
+def art8ProposalsNeeded (distortion : Bool) : Bool := distortion
+
+/-- Art. 9(1): the assisting committee. -/
+def art9Committee : String := "Standing Committee on the Food Chain and Animal Health (Regulation 178/2002, Art. 58)"
+
+/-- Art. 9(2): Arts. 5 and 7 of Decision 1999/468 apply (regulatory procedure). -/
+def art9DecisionArticles : List Nat := [5, 7]
+
+/-- Art. 9(2): the Council has three months to act after referral. -/
+def art9CouncilDeadline (referral : Date) : Date := referral.addMonths committeePeriodMonths
+
+theorem art9_example : art9CouncilDeadline ⟨2010, 1, 15⟩ = ⟨2010, 4, 15⟩ := by decide
+
+/-- Art. 9(3): the Committee adopts its own rules of procedure. -/
+def art9RulesAdoptedBy : String := "the Committee"
+
 end EuLaw.Agriculture.FarmAnimals

@@ -863,4 +863,74 @@ theorem examplePlan_complete : examplePlan.complete = true := by decide
 theorem pre1980_insufficient :
     (TargetBasis.mk [.pre1980Data] false).valid = false := by decide
 
+/-! ## Wave completion: Arts. 1, 2, 6, 7, 9 to 12 -/
+
+/-- Art. 1(3): measures are without prejudice to Directives 92/43 and 2000/60. -/
+def withoutPrejudiceTo : List String := ["Directive 92/43/EEC", "Directive 2000/60/EC"]
+
+/-- Art. 1(2): the Black Sea decision follows the Art. 30(2) procedure of Regulation 2371/2002
+    after consulting STECF. -/
+def blackSeaProcedure : String := "Regulation (EC) No 2371/2002, Art. 30(2), after STECF consultation"
+
+/-- Art. 2(2): basins are defined having maximum regard to the WFD administrative arrangements. -/
+def basinsFollowWfd : String := "Directive 2000/60/EC, Art. 3"
+
+/-- Art. 2(10): non-fishery mortality measures are required as soon as possible unless not
+    necessary for the objective. -/
+def nonFisheryMeasuresRequired (necessaryForObjective : Bool) : Bool := necessaryForObjective
+
+/-- Art. 2(12): a plan is a national management plan within a Community conservation measure
+    under Art. 24(1)(v) of Regulation 1198/2006 (EFF). -/
+def effStatus : String := "Regulation (EC) No 1198/2006, Art. 24(1)(v)"
+
+/-- Art. 6(2): a basin extending beyond the Union, plan for the Union part only if the third
+    countries do not participate. -/
+def unionPartPlanAllowed (thirdCountriesParticipate : Bool) : Bool := !thirdCountriesParticipate
+
+/-- Art. 6(3): Arts. 2, 4 and 5 apply mutatis mutandis to transboundary plans. -/
+def art6_3Articles : List Nat := [2, 4, 5]
+
+/-- Art. 7(4): plans state the quantity of eels under 20 cm needed for restocking. -/
+def restockingQuantityStated (stated : Bool) : Bool := stated
+
+/-- Art. 7(5): annual Commission report on prices of eels under 12 cm; Member States monitor and
+    report prices annually. -/
+def priceReportFrequencyMonths : Nat := 12
+
+/-- Art. 7(7): after the 2011 evaluation the Council decides by qualified majority on a
+    Commission proposal. -/
+def art7_7Voting : String := "qualified majority, on a Commission proposal"
+
+/-- Art. 9(1): the four best estimates every report contains. -/
+inductive ReportEstimate where
+  | escapementProportion | fishingEffort | nonFisheryMortality | smallEelUse
+  deriving DecidableEq, Repr
+
+/-- Art. 9(2): the 2013 evaluation is accompanied by an STECF opinion. -/
+def art9_2Ok (statisticalScientific stecfOpinion : Bool) : Bool := statisticalScientific && stecfOpinion
+
+/-- Art. 9(3): the Council decides by qualified majority on alternative measures after the
+    Commission proposal. -/
+def art9_3Voting : String := "qualified majority"
+
+/-- Art. 10(1): consistency with Regulation 2847/93; Art. 10(2) all allocation systems,
+    including privately owned waters. -/
+def art10Ok (consistentWith2847 allocationDescribed privateWatersIncluded : Bool) : Bool :=
+  consistentWith2847 && allocationDescribed && privateWatersIncluded
+
+/-- Art. 11(3): the information is provided on a Commission request. -/
+def art11MustProvide (commissionRequested : Bool) : Bool := commissionRequested
+
+/-- Art. 11(1): the three lists. -/
+inductive Art11List where
+  | flagVessels | basinFishers | firstMarketing
+  deriving DecidableEq, Repr
+
+/-- Art. 12: the three trade duties. -/
+inductive TradeDuty where
+  | liveEelTraceability | exportConsistency | importRfmoConsistency
+  deriving DecidableEq, Repr
+
+def tradeDuties : List TradeDuty := [.liveEelTraceability, .exportConsistency, .importRfmoConsistency]
+
 end EuLaw.Fisheries.Eel

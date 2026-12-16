@@ -1227,4 +1227,86 @@ theorem art17_equalPricing : OpenInternet.equalPricingFrom = ⟨2029, 1, 1⟩ �
 theorem art17_caps_after_2028 : OpenInternet.art5aInForce ⟨2028, 12, 31⟩ = true ∧
     OpenInternet.art5aInForce ⟨2029, 1, 1⟩ = true := by decide
 
+/-! ## Wave completion: Arts. 1, 2, 11, 12, 14 to 17 -/
+
+/-- Art. 1(1): the two means of the Regulation. -/
+inductive Means where
+  | jointUseOfExisting | efficientNewDeployment
+  deriving DecidableEq, Repr
+
+/-- Art. 1(3): stricter national measures are allowed only if they serve one of the two means
+    and the provision is not maximum-harmonised under Art. 1(4). -/
+def stricterNationalAllowed (servesMeans maxHarmonisedProvision : Bool) : Bool :=
+  servesMeans && !maxHarmonisedProvision
+
+/-- Art. 1(5): national security and essential State functions are unaffected. -/
+def nationalSecurityUnaffected : Bool := true
+
+/-- Art. 2(3): a public sector body is a State, regional or local authority, a body governed by
+    public law, or an association of them. -/
+def isPublicSectorBody (authority bodyUnderPublicLaw associationOfThem : Bool) : Bool :=
+  authority || bodyUnderPublicLaw || associationOfThem
+
+/-- Art. 2(5): civil works fulfil an economic or technical function and entail a physical
+    infrastructure element. -/
+def isCivilWorks (functionOnItsOwn entailsInfrastructure : Bool) : Bool := functionOnItsOwn && entailsInfrastructure
+
+/-- Art. 2(6): in-building physical infrastructure connects the building access point with the
+    network termination point. -/
+def isInBuildingInfrastructure (atEndUserLocation hostsAccessNetwork : Bool) : Bool :=
+  atEndUserLocation && hostsAccessNetwork
+
+/-- Art. 11(1): roll-out up to the access point at the provider's own cost. -/
+def rollOutRightCostBearer : String := "the provider"
+
+/-- Art. 11(2): access to in-building infrastructure where duplication is technically impossible
+    or economically inefficient. -/
+def inBuildingAccessJustified (technicallyImpossible economicallyInefficient : Bool) : Bool :=
+  technicallyImpossible || economicallyInefficient
+
+/-- Art. 11(4): termination at the subscriber's premises needs no fibre-ready infrastructure,
+    the owner's or subscriber's agreement and minimal impact on third parties. -/
+def terminationAtPremises (fibreReadyAvailable agreement minimisesImpact : Bool) : Bool :=
+  !fibreReadyAvailable && agreement && minimisesImpact
+
+/-- Art. 11(6): BEREC guidelines on in-building access terms by 12 November 2025. -/
+def berecInBuildingGuidelines : Date := ⟨2025, 11, 12⟩
+
+/-- Art. 12(1)-(3): digital tools for all rights and obligations and a single national digital
+    entry point. -/
+def art12Ok (digitalToolsForAll singleEntryPoint adequateResources : Bool) : Bool :=
+  digitalToolsForAll && singleEntryPoint && adequateResources
+
+/-- Art. 14(2): only competent appeal bodies may suspend or overturn dispute decisions. -/
+def maySuspendDecision (isAppealBody : Bool) : Bool := isAppealBody
+
+/-- Art. 14(3) and (5): fees may cover the costs of dispute settlement and of single
+    information points. -/
+def feesMayCoverCosts : Bool := true
+
+/-- Art. 14(9): competent bodies are notified before designation or modification takes effect. -/
+def notifiedInTime (notification effect : Date) : Bool := decide (notification.toDays < effect.toDays)
+
+/-- Art. 14(10): appeal to a fully independent body, Art. 31 of Directive 2018/1972 mutatis
+    mutandis, court action unaffected. -/
+def appealBasis : String := "Directive (EU) 2018/1972, Art. 31"
+
+/-- Art. 15: penalties appropriate, effective, proportionate and dissuasive, also for breaches
+    of binding decisions of the competent bodies. -/
+def art15Covers : List String := ["the Regulation", "binding decisions of the Art. 14 bodies"]
+
+/-- Art. 16(1): report by 12 May 2028; Art. 16(2) monitoring indicators by 12 November 2025
+    through the Communications Committee. -/
+def art16Report : Date := ⟨2028, 5, 12⟩
+def art16Indicators : Date := ⟨2025, 11, 12⟩
+
+theorem indicators_before_report : art16Indicators.toDays < art16Report.toDays := by decide
+
+/-- Art. 17: the 2015/2120 amendments: equal retail prices for domestic and intra-EU
+    communications from 1 January 2029 (subject to safeguard rules), voluntary compliance from
+    1 January 2025, review by 30 June 2027, technical rules by 30 June 2028. -/
+def art17Dates : List (String × Date) :=
+  [("voluntary equal pricing", ⟨2025, 1, 1⟩), ("review", ⟨2027, 6, 30⟩),
+   ("technical safeguard rules", ⟨2028, 6, 30⟩), ("mandatory equal pricing", ⟨2029, 1, 1⟩)]
+
 end EuLaw.Digital.GigabitInfrastructure

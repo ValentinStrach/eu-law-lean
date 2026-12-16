@@ -611,4 +611,60 @@ theorem custodySuspect_in_scope : custodySuspect.inScope .strict = true := by de
     individuals are reached through the national measures. -/
 def art14Addressees : List String := ["Member States"]
 
+/-! ## Wave completion: Arts. 1, 3, 4, 6 to 9 and 11 -/
+
+/-- Art. 1(2): Directives the legal aid rules complement and never limit. -/
+def complementsDirectives : List String := ["Directive 2013/48/EU", "Directive (EU) 2016/800"]
+
+/-- Art. 3: legal aid is funding by a Member State of a lawyer's assistance. -/
+def isLegalAid (fundedByMemberState lawyerAssistance : Bool) : Bool := fundedByMemberState && lawyerAssistance
+
+theorem private_funding_not_legal_aid : isLegalAid false true = false := rfl
+
+/-- Art. 4(3): factors a means test takes into account ("such as": examples of the relevant
+    and objective factors, not a closed list). -/
+inductive MeansFactor where
+  | income | capital | familySituation | lawyerCosts | standardOfLiving
+  deriving DecidableEq, Repr
+
+def meansFactors : List MeansFactor := [.income, .capital, .familySituation, .lawyerCosts, .standardOfLiving]
+
+/-- Art. 4(4): factors of a merits test. -/
+inductive MeritsFactor where
+  | seriousness | complexity | severityOfSanction
+  deriving DecidableEq, Repr
+
+def meritsFactors : List MeritsFactor := [.seriousness, .complexity, .severityOfSanction]
+
+/-- Art. 6(1): decisions without undue delay by a competent authority, diligently and respecting
+    the rights of the defence. -/
+def art6_1Ok (competentAuthority withoutUndueDelay diligent defenceRespected : Bool) : Bool :=
+  competentAuthority && withoutUndueDelay && diligent && defenceRespected
+
+/-- Art. 6(2): partial refusals also require written information. -/
+def writtenInformationDue (refusedInFull refusedInPart : Bool) : Bool := refusedInFull || refusedInPart
+
+theorem partial_refusal_in_writing : writtenInformationDue false true = true := rfl
+
+/-- Art. 7(2)-(3): training duties: decision staff must be trained, lawyers' training is promoted. -/
+inductive TrainingDuty where
+  | ensureStaffTraining | promoteLawyerTraining
+  deriving DecidableEq, Repr
+
+def trainingDutyFor (decisionStaff : Bool) : TrainingDuty :=
+  if decisionStaff then .ensureStaffTraining else .promoteLawyerTraining
+
+/-- Art. 7(4): replacement of the assigned lawyer on request where circumstances justify it. -/
+def replacementRight (requested justified : Bool) : Bool := requested && justified
+
+/-- Art. 8: the persons who have an effective remedy. -/
+def remedyHolders : List Beneficiary := [.suspectOrAccused, .requested]
+
+/-- Art. 9: vulnerable persons' particular needs are taken into account. -/
+def vulnerableNeedsConsidered (vulnerable considered : Bool) : Bool := !vulnerable || considered
+
+/-- Art. 11: non-regression against the Charter, the ECHR, international law and more protective
+    national law. -/
+def nonRegressionSources : List String := ["Charter", "ECHR", "international law", "more protective national law"]
+
 end EuLaw.CriminalProcedure.LegalAid

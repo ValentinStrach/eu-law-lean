@@ -1167,4 +1167,98 @@ theorem guarantee_unaffected (b : Bool) (f : Dir2019_771.ConformityFacts)
     (h : f.conforms = false) : ClaimType.legalGuarantee ∈ availableClaims b f := by
   cases b <;> simp [availableClaims, h]
 
+/-! ## Wave completion: Arts. 1, 3, 4, 7, 9, 19 and 24 -/
+
+/-- Art. 1: the twin objectives. -/
+inductive Objective where
+  | internalMarket | highProtection
+  deriving DecidableEq, Repr
+
+def objectives : List Objective := [.internalMarket, .highProtection]
+
+/-- Art. 1: only natural persons are compensated under the Directive. -/
+def compensatedPerson (naturalPerson : Bool) : Bool := naturalPerson
+
+/-- Art. 3: maximum harmonisation, a diverging national rule (stricter or laxer) is allowed only
+    where the Directive provides otherwise. -/
+def art3NationalRuleAllowed (diverges providedForInDirective : Bool) : Bool :=
+  !diverges || providedForInDirective
+
+theorem stricter_rule_barred : art3NationalRuleAllowed true false = false := rfl
+
+/-- Art. 4(5): manufacturer's control. -/
+def manufacturersControl (performsOrAuthorisesIntegration performsOrAuthorisesModification
+    canSupplyUpdates : Bool) : Bool :=
+  performsOrAuthorisesIntegration || performsOrAuthorisesModification || canSupplyUpdates
+
+/-- Art. 4(8)-(9): putting into service only counts where the product was not placed on the
+    market before its first use. -/
+def isPuttingIntoService (firstUseInUnion commercial previouslyPlaced : Bool) : Bool :=
+  firstUseInUnion && commercial && !previouslyPlaced
+
+/-- Art. 4(10): the three manufacturer limbs. -/
+def isManufacturer (developsOrProduces hasDesignedOrBrands ownUse : Bool) : Bool :=
+  developsOrProduces || hasDesignedOrBrands || ownUse
+
+/-- Art. 4(13): fulfilment services. -/
+inductive FulfilmentService where
+  | warehousing | packaging | addressing | dispatching
+  deriving DecidableEq, Repr
+
+/-- Art. 4(13): at least two services, without ownership, and not a postal, parcel or freight
+    service. -/
+def isFulfilmentProvider (services : List FulfilmentService) (owner postalOrFreight : Bool) : Bool :=
+  decide (2 ≤ services.eraseDups.length) && !owner && !postalOrFreight
+
+theorem warehousing_alone_not_fsp : isFulfilmentProvider [.warehousing] false false = false := by decide
+
+theorem fsp_two_services : isFulfilmentProvider [.warehousing, .dispatching] false false = true := by decide
+
+/-- Art. 4(18)(b): absent a threshold in safety rules, a modification is substantial when it
+    changes performance, purpose or type unforeseen in the initial risk assessment and changes or
+    increases the hazard. -/
+def substantialModification (safetyRuleThreshold : Option Bool)
+    (unforeseenChange hazardChanged : Bool) : Bool :=
+  match safetyRuleThreshold with
+  | some verdict => verdict
+  | none => unforeseenChange && hazardChanged
+
+theorem foreseen_change_not_substantial : substantialModification none false true = false := rfl
+
+/-- Art. 7(1): the expected safety, or the safety required by Union or national law. -/
+def art7Defective (meetsExpectedSafety meetsLegalSafety : Bool) : Bool :=
+  !meetsExpectedSafety || !meetsLegalSafety
+
+/-- Art. 9(1)-(2): disclosure requests by claimant or defendant. -/
+inductive DisclosureSide where
+  | byClaimant | byDefendant
+  deriving DecidableEq, Repr
+
+/-- Art. 9(1)-(4): disclosure is ordered on a sufficient showing and is limited to what is
+    necessary and proportionate, weighing all legitimate interests. -/
+def art9DisclosureAllowed (sufficientShowing necessary proportionate : Bool) : Bool :=
+  sufficientShowing && necessary && proportionate
+
+/-- Art. 9(5): courts may protect trade secrets on request or of their own motion. -/
+def tradeSecretMeasuresAvailable (reasonedRequest ownInitiative : Bool) : Bool :=
+  reasonedRequest || ownInitiative
+
+/-- Art. 9(6): accessible presentation may be required only if proportionate in cost and effort. -/
+def accessiblePresentationOrdered (requestedOrAppropriate proportionate : Bool) : Bool :=
+  requestedOrAppropriate && proportionate
+
+/-- Art. 9(7): national pre-trial disclosure rules are unaffected. -/
+def pretrialRulesUnaffected : Bool := true
+
+/-- Art. 19(1): final judgments of appeal or highest courts are published electronically. -/
+def art19MustPublish (finalJudgment appealOrHighest : Bool) : Bool := finalJudgment && appealOrHighest
+
+theorem first_instance_not_required : art19MustPublish true false = false := rfl
+
+/-- Art. 19(2): the Commission keeps a public database of those judgments. -/
+def judgmentDatabaseKeeper : String := "Commission"
+
+/-- Art. 24: addressees. -/
+def directiveAddressees : String := "the Member States"
+
 end EuLaw.Consumer.ProductLiability

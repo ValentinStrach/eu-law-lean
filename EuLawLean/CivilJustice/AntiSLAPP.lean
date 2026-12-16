@@ -807,4 +807,57 @@ theorem witness_domestic :
       Proceedings).safeguardsAvailable = false := by
   decide
 
+/-! ## Wave completion: Arts. 3, 4, 7, 9, 11, 12, 15 and 19 -/
+
+/-- Art. 3(2): implementation never reduces the existing level of safeguards. -/
+def art3NoReduction (newLevel oldLevel : Nat) : Bool := decide (oldLevel ≤ newLevel)
+
+theorem reduction_barred : art3NoReduction 1 2 = false := rfl
+
+/-- Art. 4(1): preparatory, supporting or assisting actions directly linked to the statement or
+    activity are also public participation. -/
+def linkedActionCovered (directlyLinked : Bool) : Bool := directlyLinked
+
+/-- Art. 4(2): "areas such as": the listed areas are examples, not a closed list. -/
+def publicInterestAreasClosed : Bool := false
+
+/-- Art. 7(1)-(2): applications under Art. 6(1)(a)-(b) must be accelerated; under Art. 6(1)(c)
+    they may be, where possible. -/
+inductive Acceleration where
+  | mandatory | wherePossible
+  deriving DecidableEq, Repr
+
+def accelerationFor (art6Point : Char) : Option Acceleration :=
+  match art6Point with
+  | 'a' | 'b' => some .mandatory
+  | 'c' => some .wherePossible
+  | _ => none
+
+theorem point_c_optional : accelerationFor 'c' = some .wherePossible := rfl
+
+/-- Art. 9: an entity with a legitimate interest may support the defendant only with the
+    defendant's approval, or provide information. -/
+def supportAllowed (legitimateInterest defendantApproves : Bool) : Bool :=
+  legitimateInterest && defendantApproves
+
+theorem support_needs_approval : supportAllowed true false = false := rfl
+
+/-- Art. 11: early dismissal after appropriate examination, at the earliest possible stage. -/
+def earlyDismissalAllowed (appropriateExamination manifestlyUnfounded : Bool) : Bool :=
+  appropriateExamination && manifestlyUnfounded
+
+/-- Art. 12(1)-(2): the claimant bears the burden of proof and, on an early-dismissal
+    application, must substantiate the claim. -/
+def mustSubstantiate (earlyDismissalApplied : Bool) : Bool := earlyDismissalApplied
+
+/-- Art. 15: penalties or equally effective measures are imposed on the party that brought the
+    abusive proceedings. -/
+def penaltyTarget : String := "the party who brought the proceedings"
+
+/-- Art. 19(1): information in one single place, easily accessible, e.g. the e-Justice Portal. -/
+def art19InformationOk (singlePlace accessible : Bool) : Bool := singlePlace && accessible
+
+/-- Art. 19(2): cross-border legal aid under Directive 2003/8. -/
+def crossBorderLegalAidBasis : String := "Directive 2003/8/EC"
+
 end EuLaw.CivilJustice.AntiSLAPP

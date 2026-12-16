@@ -701,4 +701,48 @@ theorem inForce_eq : inForce = ⟨2002, 12, 19⟩ := by decide
 /-- Art. 7 and Art. 12: the Regulation was adopted before it entered into force. -/
 theorem adoption_before_inForce : adoption < inForce := by decide
 
+/-! ## Wave completion: Arts. 1, 5 to 10 -/
+
+/-- Art. 1: the three fields whose legislation the Regulation aims to implement better. -/
+inductive ImprovedField where
+  | maritimeSafety | pollutionPrevention | shipboardConditions
+  deriving DecidableEq, Repr
+
+def improvedFields : List ImprovedField := [.maritimeSafety, .pollutionPrevention, .shipboardConditions]
+
+theorem improvedFields_length : improvedFields.length = 3 := rfl
+
+/-- Art. 5(1): means of cooperation to define a common position in international fora. -/
+inductive CoordinationMeans where
+  | coordinationMeeting | otherAppropriate
+  deriving DecidableEq, Repr
+
+/-- Art. 5(2), second sentence: the procedure only amends acts within implementing powers
+    in fields covered by the regulatory procedure. -/
+def conformityProcedureUsable (regulatoryProcedureField withinImplementingPowers : Bool) : Bool :=
+  regulatoryProcedureField && withinImplementingPowers
+
+theorem not_outside_implementing : conformityProcedureUsable true false = false := rfl
+
+/-- Art. 5(3): the Commission submits its proposal to COSS without delay after adoption of
+    the international amendment; a Member State may request initiation. -/
+def proposalTrigger (amendmentAdopted : Bool) : Bool := amendmentAdopted
+
+/-- Art. 6: integrated amendments are published "for information purposes" only. -/
+def publicationIsConstitutive : Bool := false
+
+/-- Art. 7, first subparagraph: COSS exercises the powers conferred by Union maritime
+    legislation in force; a power from a repealed act lapses. -/
+def cossExercises (conferredByActInForce : Bool) : Bool := conferredByActInForce
+
+/-- Arts. 8 and 9: the up-to-date versions of the Conventions apply (dynamic reference). -/
+def conventionsUpToDate : Bool := true
+
+/-- Arts. 8(2) and 9(2): Conventions named in the amended definitions. -/
+def art8Conventions : List String := ["SOLAS 1974", "Load Lines 1966 (LL66)", "MARPOL 73/78"]
+
+/-- Arts. 8 and 9, and Art. 10 (Regulation 3051/95): in each amended Regulation, the committee adopts its own rules of procedure,
+    and Arts. 5 and 7 of Decision 1999/468 apply having regard to its Art. 8. -/
+def amendedCommitteeDecisionArticles : List Nat := [5, 7]
+
 end EuLaw.Transport.COSS

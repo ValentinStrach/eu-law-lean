@@ -44,8 +44,12 @@ Assumptions:
 * The facts relevant to the risks and procedural steps are Boolean inputs.
 * The interception location is one of the four situations of Art. 10.
 
-Not modelled: the detailed interception rules of Arts. 6 to 8, the search and rescue rules of
-Art. 9 beyond the disembarkation choice, and the solidarity mechanisms of Art. 12.
+* Arts. 3, 5 to 9, 11, 12: safety at sea, detection reports, two-tier interception measures by
+  zone with authorisation, evidence, proportionality and the contiguous-zone necessity test,
+  stateless vessels, the uncertainty, alert and distress phases and the RCC to contact, the
+  amendment of Regulation 2007/2004 and the solidarity requests.
+
+Assumptions (interception): the authorising State and the evidence are Boolean inputs.
 -/
 
 namespace EuLaw.Migration.SeaBorders
@@ -258,5 +262,182 @@ def oldDecisionApplies (intoForce : Bool) : Bool :=
 
 /-- Art. 14: after entry into force the old Decision does not apply. -/
 theorem old_decision_ends : oldDecisionApplies true = false := rfl
+
+/-! ## Safety at sea (Art. 3) -/
+
+/-- Art. 3: measures ensure the safety of intercepted or rescued persons, participating units and
+    third parties. -/
+def art3Safe (persons units thirdParties : Bool) : Bool := persons && units && thirdParties
+
+/-! ## Detection (Art. 5) -/
+
+/-- Art. 5: to which national coordination centre the ICC forwards detection information. -/
+inductive DetectionCase where
+  /-- Art. 5(1): suspect vessel in the operation. -/
+  | inOperation
+  /-- Art. 5(2): vessel entering a non-participating Member State's waters. -/
+  | nonParticipatingWaters
+  /-- Art. 5(3): other illegal activity outside the operation's scope. -/
+  | otherIllegalActivity
+  deriving DecidableEq, Repr
+
+def forwardedTo : DetectionCase → String
+  | .inOperation => "National Coordination Centre of the host Member State"
+  | _ => "National Coordination Centre of the Member State concerned"
+
+/-! ## Interception (Arts. 6 to 8) -/
+
+/-- The maritime zone of the interception. -/
+inductive Zone where
+  | territorialSea | highSeas | contiguousZone
+  deriving DecidableEq, Repr
+
+/-- Arts. 6(1)-(2) and 7(1)-(2): measures in two tiers. -/
+inductive Measure where
+  /-- Request for information and documentation (first tier). -/
+  | requestInformation
+  /-- Stop, board, search and question (first tier). -/
+  | stopBoardSearch
+  /-- Seize the vessel and apprehend persons (second tier). -/
+  | seize
+  /-- Order to alter course (second tier). -/
+  | alterCourse
+  /-- Conduct to a third country (second tier, high seas only). -/
+  | conductToThirdCountry
+  /-- Conduct to the coastal, host or neighbouring participating Member State (second tier). -/
+  | conductToMemberState
+  deriving DecidableEq, Repr
+
+def Measure.secondTier : Measure → Bool
+  | .requestInformation | .stopBoardSearch => false
+  | _ => true
+
+/-- Art. 6(2)(c), 7(2)(c): conduct to a third country is available only on the high seas. -/
+def measureExists : Zone → Measure → Bool
+  | .highSeas, _ => true
+  | _, .conductToThirdCountry => false
+  | _, _ => true
+
+theorem no_third_country_from_territorial_sea : measureExists .territorialSea .conductToThirdCountry = false := rfl
+
+/-- Facts of an interception. -/
+structure Interception where
+  zone : Zone
+  /-- Reasonable grounds to suspect the vessel. -/
+  reasonableGrounds : Bool
+  /-- Evidence confirming the suspicion. -/
+  evidenceConfirmed : Bool
+  /-- Authorisation of the competent State (coastal State, or flag State on the high seas). -/
+  authorised : Bool
+  /-- Art. 8(1): the measure is necessary to prevent infringement in the territory or
+      territorial sea (contiguous zone only). -/
+  necessaryForTerritory : Bool
+  /-- Arts. 6(3), 7(3): proportionate and limited to what is necessary. -/
+  proportionate : Bool
+
+/-- Arts. 6 to 8: a measure is lawful if it exists in the zone, there are reasonable grounds,
+    second-tier measures have confirming evidence, the competent State authorised it, it is
+    proportionate and, in the contiguous zone, necessary for the territory. -/
+def Interception.lawful (i : Interception) (m : Measure) : Bool :=
+  measureExists i.zone m && i.reasonableGrounds && (!m.secondTier || i.evidenceConfirmed) &&
+    i.authorised && i.proportionate && (i.zone != .contiguousZone || i.necessaryForTerritory)
+
+theorem seizure_needs_evidence (z : Zone) (g a n p : Bool) :
+    (Interception.mk z g false a n p).lawful .seize = false := by
+  cases z <;> cases g <;> cases a <;> cases n <;> cases p <;> rfl
+
+theorem high_seas_needs_flag_state (g e n p : Bool) :
+    (Interception.mk .highSeas g e false n p).lawful .requestInformation = false := by
+  cases g <;> cases e <;> cases n <;> cases p <;> rfl
+
+/-- Art. 7(10): pending flag-State authorisation, only surveillance at a prudent distance,
+    except measures to relieve imminent danger to life or under agreements. -/
+def pendingAuthorisationAllowed (surveillance imminentDanger agreement : Bool) : Bool :=
+  surveillance || imminentDanger || agreement
+
+/-- Art. 7(6): the steps with a foreign or non-participating flag State. -/
+def flagStateSteps : List String :=
+  ["notify the flag State", "request confirmation of registry",
+   "request the flag State to suppress the smuggling", "request authorisation if unwilling or unable"]
+
+/-- Arts. 6(5), 7(11), 8(3): stateless vessels. On the high seas, boarding to verify
+    statelessness is allowed on reasonable grounds. -/
+def statelessBoardingAllowed (reasonableGrounds : Bool) : Bool := reasonableGrounds
+
+/-- Arts. 7(14), 8(2): unfounded suspicion or no jurisdiction, monitoring continues if a
+    reasonable suspicion of circumventing border checks remains. -/
+def continueMonitoring (suspicionRemains : Bool) : Bool := suspicionRemains
+
+/-- Art. 7(12): the flag State is promptly informed of the outcome of first-tier measures. -/
+def informFlagStateOfOutcome (firstTierTaken : Bool) : Bool := firstTierTaken
+
+/-! ## Search and rescue (Art. 9) -/
+
+/-- Art. 9(2)(c)-(e): phases of an emergency at sea. -/
+inductive Phase where
+  | none | uncertainty | alert | distress
+  deriving DecidableEq, Repr
+
+/-- Art. 9(2)(c)-(e): facts that trigger the phases. -/
+structure SarFacts where
+  missingOrOverdue : Bool
+  missedReport : Bool
+  contactFailedAfterUncertainty : Bool
+  efficiencyImpairedNotDistress : Bool
+  positiveDangerInformation : Bool
+  furtherFailureAfterAlert : Bool
+  efficiencyImpairedDistressLikely : Bool
+
+/-- Art. 9(2)(c)-(e): the most serious phase the facts establish. -/
+def SarFacts.phase (f : SarFacts) : Phase :=
+  if f.positiveDangerInformation || f.furtherFailureAfterAlert || f.efficiencyImpairedDistressLikely then .distress
+  else if f.contactFailedAfterUncertainty || f.efficiencyImpairedNotDistress then .alert
+  else if f.missingOrOverdue || f.missedReport then .uncertainty
+  else .none
+
+/-- Art. 9(2)(f): the ten factors transmitted to the Rescue Coordination Centre. -/
+def sarFactors : Nat := 10
+
+/-- Art. 9(2)(f)(i): a request for assistance is never the sole factor for distress. -/
+def requestAloneDecisive : Bool := false
+
+/-- Art. 9(2)(a), (i): which RCC to contact; if a third-country RCC does not respond, the host
+    Member State's RCC, unless another recognised RCC is better placed. -/
+def rccToContact (thirdCountryRccResponds anotherBetterPlaced : Bool) : String :=
+  if thirdCountryRccResponds then "responsible RCC"
+  else if anotherBetterPlaced then "other internationally recognised RCC"
+  else "RCC of the host Member State"
+
+/-- Art. 9(1): assistance regardless of nationality, status or circumstances. -/
+def mustAssist (inDistress : Bool) (_nationality _status : String) : Bool := inDistress
+
+/-- Art. 9(3): after the SAR situation, the operation resumes in consultation with the ICC. -/
+def resumeAfterSar (concluded : Bool) : Bool := concluded
+
+/-! ## Amendment and solidarity (Arts. 11, 12) -/
+
+/-- Art. 11: operational plans under Arts. 3a(1) and 8e(1) of Regulation 2007/2004 follow this
+    Regulation. -/
+def art11Amends : String := "Regulation (EC) No 2007/2004, Arts. 3a(1)(j) and 8e(1)(j)"
+
+/-- Art. 12: the five solidarity requests and their legal basis. -/
+inductive Solidarity where
+  | borderGuardTeams | agencyAssistance | isfBordersEmergency | asylumSupportTeam | amifEmergency
+  deriving DecidableEq, Repr
+
+def Solidarity.basis : Solidarity → String
+  | .borderGuardTeams => "Regulation 2007/2004, Art. 8a"
+  | .agencyAssistance => "Regulation 2007/2004, Art. 8"
+  | .isfBordersEmergency => "Regulation 515/2014, Art. 14"
+  | .asylumSupportTeam => "Regulation 439/2010, Art. 13"
+  | .amifEmergency => "Regulation 516/2014, Art. 21"
+
+/-- Art. 12(1)-(2): border pressure opens (a) to (c) of paragraph 1, reception and asylum
+    pressure opens paragraph 2. -/
+def availableSolidarity (borderPressure asylumPressure : Bool) : List Solidarity :=
+  (if borderPressure then [.borderGuardTeams, .agencyAssistance, .isfBordersEmergency] else []) ++
+  (if asylumPressure then [.asylumSupportTeam, .amifEmergency] else [])
+
+theorem asylum_only : availableSolidarity false true = [.asylumSupportTeam, .amifEmergency] := rfl
 
 end EuLaw.Migration.SeaBorders

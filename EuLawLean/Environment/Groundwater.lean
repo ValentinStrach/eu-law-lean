@@ -999,4 +999,84 @@ def isInput (humanActivity : Bool) : Bool := humanActivity
     individuals are reached through the national measures. -/
 def art14Addressees : List String := ["Member States"]
 
+/-! ## Wave completion: Arts. 1, 2, 5, 6, 6a, 8, 9 and 11 -/
+
+/-- Art. 1(1): the two sets of criteria the Directive lays down under Art. 17 of 2000/60. -/
+inductive CriteriaSet where
+  | goodChemicalStatus | trendIdentificationAndReversal
+  deriving DecidableEq, Repr
+
+/-- Art. 1(2): the Directive also aims to prevent deterioration of all groundwater bodies. -/
+def aimsAtAllBodies : Bool := true
+
+/-- Art. 2(2): a threshold value is set at Union level (Annex II Part D) or by a Member State
+    under Art. 3(1)(b). -/
+inductive ThresholdOrigin where
+  | unionPartD | memberStateArt3
+  deriving DecidableEq, Repr
+
+/-- Art. 2(4): an input results from human activity, directly or indirectly. -/
+def isInputArt2 (humanActivity : Bool) : Bool := humanActivity
+
+/-- Art. 2(6): the baseline reference years. -/
+def baselineYears : List Nat := [2007, 2008]
+
+/-- Art. 2(6): substances identified later use their first representative monitoring period. -/
+def baselinePeriod (identifiedAfter2008 : Bool) : String :=
+  if identifiedAfter2008 then "first representative monitoring period" else "2007 and 2008"
+
+/-- Art. 5(2): risks that require trend reversal. -/
+inductive TrendRisk where
+  | aquaticEcosystems | terrestrialEcosystems | humanHealth | legitimateUses
+  deriving DecidableEq, Repr
+
+/-- Art. 5(4): two items summarised in the river basin management plans. -/
+def art5PlanSummary : List String := ["contribution of monitoring points to the trend assessment", "reasons for the starting points"]
+
+/-- Art. 5(5): additional trend assessments for plumes, which must not expand, not deteriorate
+    the status and not present a risk. -/
+def plumeAcceptable (expands deteriorates risk : Bool) : Bool := !expands && !deteriorates && !risk
+
+theorem expanding_plume_fails : plumeAcceptable true false false = false := rfl
+
+/-- Art. 6(1)(b): limiting measures take account at least of best practice, BEP and BAT. -/
+def art6_1bBasisOk (bestPractice bep bat : Bool) : Bool := bestPractice && bep && bat
+
+/-- Art. 6(1): Annex VIII points 1-6 of 2000/60 are hazardous families, points 7-9 only where
+    considered hazardous. -/
+def annexVIIIHazardous (point : Nat) (consideredHazardous : Bool) : Bool :=
+  if 1 ≤ point && point ≤ 6 then true else if 7 ≤ point && point ≤ 9 then consideredHazardous else false
+
+theorem metals_depend : annexVIIIHazardous 7 false = false := by decide
+
+/-- Art. 6a(1): microplastics and antimicrobial resistance indicators enter the watch list once
+    reliable, not excessively costly methods exist; methods identified by 1 December 2027. -/
+def microplasticsMethodsDeadline : Date := ⟨2027, 12, 1⟩
+
+def mustIncludeMicroplasticsOrAmr (reliableAffordableMethod : Bool) : Bool := reliableAffordableMethod
+
+/-- Art. 6a(2): number of information sources (points (a) to (i)) for ECHA's reports. -/
+def art6aSources : Nat := 9
+
+/-- Art. 8(5): Annex parts amendable by delegated acts. -/
+def art8DelegatedParts : List String := ["Annex II Part A", "Annex II Part C", "Annex III", "Annex IV"]
+
+/-- Art. 8(6): ECHA reports include proposed standards and an analytical method. -/
+def art8EchaReportOk (proposedStandards analyticalMethod : Bool) : Bool := proposedStandards && analyticalMethod
+
+/-- Art. 8(7): first ECHA summary report by 11 May 2030, then every six years. -/
+def echaSummaryDue (k : Nat) : Date := (⟨2030, 5, 11⟩ : Date).addMonths (72 * k)
+
+theorem echaSummary_second : echaSummaryDue 1 = ⟨2036, 5, 11⟩ := by decide
+
+/-- Art. 8(8): at the next review the Commission considers a PFAS Total quality standard. -/
+def pfasTotalToConsider : Bool := true
+
+/-- Art. 9(1)-(2): a committee under Regulation 182/2011, examination procedure, no adoption
+    without opinion. -/
+def art9Procedure : String := "Regulation (EU) No 182/2011, Art. 5"
+
+/-- Art. 11: the evaluation sits in the Commission report under Art. 18(1) of 2000/60. -/
+def art11Vehicle : String := "Directive 2000/60/EC, Art. 18(1) report"
+
 end EuLaw.Environment.Groundwater
