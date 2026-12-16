@@ -48,6 +48,25 @@ namespace EuLaw.Fisheries.SouthernBluefinTuna
 
 open EuLaw.Time EuLaw.Institutions.OfficialJournal
 
+/-! ## Art. 3: definitions -/
+
+/-- Art. 3: the number of definitions (SBF, Record of Vessels, ...). -/
+def definitionCount : Nat := 20
+
+/-- Art. 3: twenty definitions. -/
+theorem twenty_definitions : definitionCount = 20 := rfl
+
+/-! ## Art. 7: catch tagging form -/
+
+/-- Art. 7(1): the catch tagging form is completed for SBF intended for export or re-export. -/
+def taggingFormRequired (intendedForExport : Bool) : Bool := intendedForExport
+
+/-- Art. 7(1): the length and weight are measured before freezing. -/
+def measuredBeforeFreezing (alreadyFrozen : Bool) : Bool := !alreadyFrozen
+
+/-- Art. 7(1): a fish already frozen cannot be measured in time. -/
+theorem frozen_not_measured : measuredBeforeFreezing true = false := rfl
+
 /-! ## Art. 4: no targeting -/
 
 /-- Art. 4: targeting is prohibited. -/
@@ -177,10 +196,16 @@ def contactDesignated (isContact : Bool) : Bool := isContact
 theorem contact_required : contactDesignated false = false := rfl
 
 /-- Art. 24(1): confidentiality and personal data protection are ensured. -/
-def dataProtected (protected : Bool) : Bool := protected
+def dataProtected (isProtected : Bool) : Bool := isProtected
 
 /-- Art. 24(1): unprotected data fail the obligation. -/
 theorem data_must_be_protected : dataProtected false = false := rfl
+
+/-- Art. 13(1): a Secretariat report on the CDS is reviewed. -/
+def reportReviewed (isReport : Bool) : Bool := isReport
+
+/-- Art. 13(1): without a report, nothing to investigate. -/
+theorem report_required : reportReviewed false = false := rfl
 
 /-! ## Arts. 22, 23, 25 to 27: reporting, delegation, entry into force -/
 
