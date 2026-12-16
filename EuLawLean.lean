@@ -928,6 +928,8 @@ import EuLawLean.Chemicals.BiocideChangesTests
 import EuLawLean.Chemicals.SameBiocidalProducts
 import EuLawLean.Chemicals.SameBiocidalProductsTests
 import EuLawLean.Chemicals.Restrictions
+import EuLawLean.Chemicals.BoardOfAppeal
+import EuLawLean.Chemicals.BoardOfAppealTests
 import EuLawLean.Chemicals.Tests
 import EuLawLean.Competition.Antitrust
 import EuLawLean.Competition.AntitrustProcedure
