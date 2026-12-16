@@ -875,6 +875,8 @@ import EuLawLean.Customs.NeumCorridorWaiver
 import EuLawLean.Customs.NeumCorridorWaiverTests
 import EuLawLean.Customs.TrqApportionment
 import EuLawLean.Customs.TrqApportionmentTests
+import EuLawLean.Customs.HiltonBeef
+import EuLawLean.Customs.HiltonBeefTests
 import EuLawLean.Customs.CctSuspension
 import EuLawLean.Customs.CctSuspensionTests
 import EuLawLean.Customs.CanaryTrq
