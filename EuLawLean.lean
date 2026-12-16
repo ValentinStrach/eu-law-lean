@@ -1055,6 +1055,8 @@ import EuLawLean.Trade.IstcProvisional
 import EuLawLean.Trade.IstcProvisionalTests
 import EuLawLean.Trade.StcuAccession
 import EuLawLean.Trade.StcuAccessionTests
+import EuLawLean.Trade.IsraelOriginRules
+import EuLawLean.Trade.IsraelOriginRulesTests
 import EuLawLean.Trade.GeorgiaCircumvention
 import EuLawLean.Trade.GeorgiaCircumventionTests
 import EuLawLean.Trade.MoldovaSafeguard
