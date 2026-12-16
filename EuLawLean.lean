@@ -361,6 +361,8 @@ import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.MadagascarAllocation
 import EuLawLean.Fisheries.MadagascarAllocationTests
+import EuLawLean.Fisheries.SouthernBluefinTuna
+import EuLawLean.Fisheries.SouthernBluefinTunaTests
 import EuLawLean.Fisheries.Mediterranean2026
 import EuLawLean.Fisheries.Mediterranean2026Tests
 import EuLawLean.Fisheries.Baltic2026
