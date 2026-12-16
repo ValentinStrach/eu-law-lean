@@ -660,6 +660,8 @@ import EuLawLean.Competition.Tests
 import EuLawLean.Competition.TransparencyDirective
 import EuLawLean.Competition.TransparencyDirectiveTests
 import EuLawLean.Social.DrivingTime
+import EuLawLean.Transport.InlandFleet
+import EuLawLean.Transport.InlandFleetTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
