@@ -1,0 +1,55 @@
+{
+  "32001R1035": {
+    "version": "02001R1035-20061006",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "22a",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "10",
+      "11",
+      "17",
+      "26"
+    ],
+    "partly": [
+      "3",
+      "5",
+      "6",
+      "7",
+      "14",
+      "16",
+      "21",
+      "22",
+      "22a",
+      "23"
+    ],
+    "note": "6 of 27 covered: the purpose (Art. 1), the scope (Art. 2), the validation (Art. 10), the VMS check (Art. 11), the document prohibition (Art. 17) and entry into force (Art. 26). 10 partly covered: the definitions, the transhipment, landing and shipment checks, the issued forms, the notification and quarterly reports, the seized products and the amendment of the three Annexes. The other 11 articles are not covered, and the field-by-field Annex I content is not modelled."
+  }
+}
