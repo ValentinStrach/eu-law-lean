@@ -167,6 +167,8 @@ import EuLawLean.GDPR.LawfulBasis
 import EuLawLean.AIAct.Classification
 import EuLawLean.AIAct.Timeline
 import EuLawLean.Agriculture.AegeanIslands
+import EuLawLean.Agriculture.TraceElements
+import EuLawLean.Agriculture.TraceElementsTests
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
