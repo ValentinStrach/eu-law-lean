@@ -1,0 +1,37 @@
+{
+  "31999L0095": {
+    "version": "31999L0095",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "partly": [],
+    "note": "All 13 articles (never consolidated, plain CELEX version). The ILO 180 hours-and-rest figures are in the Agreement annexed to Directive 1999/63/EC, not in this act, and are not modelled here."
+  }
+}

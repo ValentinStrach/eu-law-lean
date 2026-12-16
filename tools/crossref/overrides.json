@@ -283,6 +283,20 @@
       "effective": "2014-06-30",
       "reason": "spent: the autonomous CCT duties on CN code 2707 99 99 heavy oils are suspended only from 4 April 2013 to 30 June 2014 (Art. 1), a retroactive window closed a year before publication; no repealing act; CELLAR still flags it in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015R0802"
+    },
+    {
+      "celex": "32011R1386",
+      "inForce": false,
+      "effective": "2022-01-01",
+      "reason": "spent: Arts. 1 and 2 suspend the Common Customs Tariff duties on imports into the Canary Islands of certain industrial products only from 1 January 2012 to 31 December 2021, and Regulation (EU) 2021/2048 opened the successor suspensions from 1 January 2022 (modelled as Customs/CanaryIndustrial) without a formal repeal article; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2048"
+    },
+    {
+      "celex": "32013R1322",
+      "inForce": false,
+      "effective": "2015-01-01",
+      "reason": "spent: Art. 1 grants unlimited duty-free access to the Norwegian goods only from 1 January to 31 December 2014, and the act contains nothing else; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1322"
     }
   ]
 }

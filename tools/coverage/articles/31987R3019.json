@@ -1,0 +1,41 @@
+{
+  "31987R3019": {
+    "version": "31987R3019",
+    "articles": [
+      "1",
+      "101a",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27"
+    ],
+    "covered": [
+      "1",
+      "101a"
+    ],
+    "partly": [],
+    "note": "2 of 28 covered: the amending article (Art. 1) and the inserted Art. 101a. The content modelled is that of Annex X (its Articles 1 to 13: leave, the living-conditions scale, the additional allowance, the weighting, the retraining limit), cited in the module docstring under the Annex's own numbering; the remaining amendments of the Staff Regulations (the CELLAR ids 2 to 27) are not formalised."
+  }
+}

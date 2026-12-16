@@ -1,0 +1,23 @@
+{
+  "32007R0129": {
+    "version": "32007R0129",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [],
+    "note": "All 6 articles (never consolidated, plain CELEX version). The mechanism of each article is modelled (annex structure, the salt/ester/hydrate conjunction, the net intermediates, the dates); the thousands of INN entries of Annex I are not."
+  }
+}
