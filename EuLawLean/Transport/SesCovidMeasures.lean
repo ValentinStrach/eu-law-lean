@@ -88,6 +88,23 @@ theorem not_2021 : (2021 ∈ incentiveYears) = false := by decide
 /-- Art. 3(3)(a): 2022 is included. -/
 theorem is_2022 : (2022 ∈ incentiveYears) = true := by decide
 
+/-! ## Art. 4: the DUC indicator -/
+
+/-- Art. 4(1): the DUC indicator for 2020 and 2021 is a single combined value. -/
+def combinedYears : List Nat := [2020, 2021]
+
+/-- Two years are combined. -/
+theorem combined_count : combinedYears.length = 2 := rfl
+
+/-- Art. 4(1): the average DUC is a ratio of totals, costs over service units. -/
+def averageDuc (costs serviceUnits : Nat) : Nat := costs / serviceUnits
+
+/-- Art. 4(1): a hundred of costs for ten units gives ten. -/
+theorem duc_ten : averageDuc 100 10 = 10 := rfl
+
+/-- Art. 4(1): with twice the units, the average is halved. -/
+theorem duc_halves : averageDuc 100 20 = 5 := rfl
+
 /-! ## Art. 5: the adjustments -/
 
 /-- Art. 5(1): the two years 2020 and 2021 form a single period. -/
