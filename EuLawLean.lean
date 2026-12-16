@@ -146,6 +146,8 @@ import EuLawLean.Trade.RomaniaAgreement1980Tests
 import EuLawLean.Trade.SwissAgreement1972
 import EuLawLean.Trade.SwissAgreement1972Tests
 import EuLawLean.Transport.InfrastructureSupport
+import EuLawLean.Transport.CovidCertificateExtensions
+import EuLawLean.Transport.CovidCertificateExtensionsTests
 import EuLawLean.Transport.SecureParkingAreas
 import EuLawLean.Transport.SecureParkingAreasTests
 import EuLawLean.Transport.SesCovidMeasures
