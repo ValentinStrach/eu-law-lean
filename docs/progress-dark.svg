@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="726" viewBox="0 0 640 726" role="img" aria-label="1282 of 1966 EU acts started in Lean (65.2 %), 516 complete; articles: 12607 of 38583 in modelled acts covered (32.7 %), 516 acts complete (132 with annexes partly modelled)">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="726" viewBox="0 0 640 726" role="img" aria-label="1284 of 1966 EU acts started in Lean (65.3 %), 518 complete; articles: 12641 of 38617 in modelled acts covered (32.7 %), 518 acts complete (134 with annexes partly modelled)">
 <rect x="1" y="1" width="638" height="724" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 <text x="32" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#e6edf3">EU law in Lean: 1,966 acts in force</text>
-<text x="32" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">65.2%</text>
-<text x="32" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">acts started (1,282 of 1,966)</text>
+<text x="32" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">65.3%</text>
+<text x="32" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">acts started (1,284 of 1,966)</text>
 <text x="332" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">32.7%</text>
-<text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">of their articles covered (12,607 of 38,583)</text>
+<text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">of their articles covered (12,641 of 38,617)</text>
 <defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath><pattern id="annex" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2ea043"/><rect width="3" height="6" fill="#7ee787"/></pattern></defs>
 <rect x="32" y="176" width="576" height="18" rx="9" fill="#21262d"/>
-<g clip-path="url(#bar)"><rect x="32.00" y="176" width="112.50" height="18" fill="#2ea043"/><rect x="144.50" y="176" width="38.67" height="18" fill="url(#annex)"/><rect x="183.18" y="176" width="78.23" height="18" fill="#7ee787"/><rect x="261.40" y="176" width="146.20" height="18" fill="#d29922"/></g>
+<g clip-path="url(#bar)"><rect x="32.00" y="176" width="112.50" height="18" fill="#2ea043"/><rect x="144.50" y="176" width="39.26" height="18" fill="url(#annex)"/><rect x="183.76" y="176" width="78.23" height="18" fill="#7ee787"/><rect x="261.99" y="176" width="146.20" height="18" fill="#d29922"/></g>
 <rect x="32" y="214" width="13" height="13" rx="3" fill="#2ea043"/>
 <text x="52" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">384 complete</text>
 <rect x="202" y="214" width="13" height="13" rx="3" fill="url(#annex)"/>
-<text x="222" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">132 complete, annexes partly modelled</text>
+<text x="222" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">134 complete, annexes partly modelled</text>
 <rect x="32" y="238" width="13" height="13" rx="3" fill="#7ee787"/>
 <text x="52" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">267 core provisions</text>
 <rect x="202" y="238" width="13" height="13" rx="3" fill="#d29922"/>
 <text x="222" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">499 partial</text>
 <rect x="332" y="238" width="13" height="13" rx="3" fill="#21262d" stroke="#30363d"/>
-<text x="352" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">684 to do</text>
+<text x="352" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">682 to do</text>
 <text x="32" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">Basic regulations and directives in force on 10 December 2026.</text>
 <text x="32" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">Articles: covered articles of the started acts, from their consolidated texts.</text>
 <text x="32" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">Chapters with every act started: 08, 09, 10, 12, 14, 16, 17, 18, 19, 20 (of 20).</text>
@@ -26,11 +26,11 @@
 <text x="32" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">Started acts reviewed by a person</text>
 <rect x="332" y="412" width="150" height="10" rx="5" fill="#21262d"/>
 <rect x="332" y="412" width="0.00" height="10" rx="5" fill="#4493f8"/>
-<text x="494" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">0 of 1,282</text>
+<text x="494" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">0 of 1,284</text>
 <text x="32" y="448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">Commission acts modelled</text>
 <rect x="332" y="438" width="150" height="10" rx="5" fill="#21262d"/>
-<rect x="332" y="438" width="3.39" height="10" rx="5" fill="#4493f8"/>
-<text x="494" y="448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">171 of 7,577</text>
+<rect x="332" y="438" width="3.42" height="10" rx="5" fill="#4493f8"/>
+<text x="494" y="448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">173 of 7,577</text>
 <text x="32" y="474" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">TFEU articles modelled (130 cited)</text>
 <rect x="332" y="464" width="150" height="10" rx="5" fill="#21262d"/>
 <rect x="332" y="464" width="44.41" height="10" rx="5" fill="#4493f8"/>
@@ -56,7 +56,7 @@
 <rect x="332" y="594" width="3.70" height="10" rx="5" fill="#4493f8"/>
 <text x="494" y="604" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">33 of 1,337</text>
 <text x="32" y="630" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8b949e">Also: 1,275 CJEU judgments cited; 9 stale references confirmed by hand.</text>
-<text x="32" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">Next milestone: <tspan font-weight="700">1,300</tspan> acts started, 18 to go</text>
+<text x="32" y="674" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">Next milestone: <tspan font-weight="700">1,300</tspan> acts started, 16 to go</text>
 <rect x="32" y="690" width="200" height="8" rx="4" fill="#21262d"/>
-<rect x="32" y="690" width="197.23" height="8" rx="4" fill="#4493f8"/>
+<rect x="32" y="690" width="197.54" height="8" rx="4" fill="#4493f8"/>
 </svg>

@@ -9,12 +9,12 @@
   },
   "modelled_by_kind": {
    "delegated": 45,
-   "implementing": 67,
-   "other (mostly pre-Lisbon)": 59
+   "implementing": 68,
+   "other (mostly pre-Lisbon)": 60
   },
-  "modelled": 171,
+  "modelled": 173,
   "modelled_by_status": {
-   "formalised": 122,
+   "formalised": 124,
    "partial": 49
   },
   "chapters": [
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 10,
+    "modelled": 11,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -130,7 +130,7 @@
     "chapter": "13",
     "name": "Industrial policy and internal market",
     "total": 722,
-    "modelled": 8,
+    "modelled": 9,
     "delegated": 67,
     "implementing": 499,
     "other (mostly pre-Lisbon)": 156
@@ -472,6 +472,16 @@
     "title": "Commission Regulation (EC) No 340/2008 of 16 April 2008 on the fees and charges payable to the European Chemicals Agency pursuant to Regulation (EC) No 1907/2006 of the European Parliament and of the Council on the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH) (Text with EEA relevance)"
    },
    {
+    "celex": "32008R0771",
+    "act": "Reg 771/2008",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Chemicals/BoardProcedure",
+    "title": "Commission Regulation (EC) No 771/2008 of 1 August 2008 laying down the rules of organisation and procedure of the Board of Appeal of the European Chemicals Agency (Text with EEA relevance)"
+   },
+   {
     "celex": "32008R1235",
     "act": "Reg 1235/2008",
     "by": "COM",
@@ -600,6 +610,16 @@
     "status": "partial",
     "modules": "Finance/ShortSellingDisclosure",
     "title": "Commission Implementing Regulation (EU) No 827/2012 of 29 June 2012 laying down implementing technical standards with regard to the means for public disclosure of net position in shares, the format of the information to be provided to the European Securities and Markets Authority in relation to net short positions, the types of agreements, arrangements and measures to adequately ensure that shares or sovereign debt instruments are available for settlement and the dates and period for the determination of the principal venue for a share according to Regulation (EU) No 236/2012 of the European Parliament and of the Council on short selling and certain aspects of credit default swaps  Text with EEA relevance"
+   },
+   {
+    "celex": "32012R0872",
+    "act": "Reg 872/2012",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "13",
+    "status": "formalised",
+    "modules": "Food/FlavouringSubstances",
+    "title": "Commission Implementing Regulation (EU) No 872/2012 of 1 October 2012 adopting the list of flavouring substances provided for by Regulation (EC) No 2232/96 of the European Parliament and of the Council, introducing it in Annex I to Regulation (EC) No 1334/2008 of the European Parliament and of the Council and repealing Commission Regulation (EC) No 1565/2000 and Commission Decision 1999/217/EC  Text with EEA relevance"
    },
    {
     "celex": "32012R0918",

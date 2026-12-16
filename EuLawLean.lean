@@ -406,6 +406,10 @@ import EuLawLean.Food.AddedNutrients
 import EuLawLean.Food.AddedNutrientsTests
 import EuLawLean.Food.Additives
 import EuLawLean.Food.AdditivesTests
+import EuLawLean.Food.FlavouringSubstances
+import EuLawLean.Food.FlavouringSubstancesTests
+import EuLawLean.Food.MigrationSimulants
+import EuLawLean.Food.MigrationSimulantsTests
 import EuLawLean.Food.AnimalByProducts
 import EuLawLean.Food.AnimalByProductsTests
 import EuLawLean.Food.AromatisedWine
@@ -945,6 +949,8 @@ import EuLawLean.Chemicals.Articles
 import EuLawLean.Chemicals.Authorisation
 import EuLawLean.Chemicals.Biocides
 import EuLawLean.Chemicals.BiocidesTests
+import EuLawLean.Chemicals.BoardProcedure
+import EuLawLean.Chemicals.BoardProcedureTests
 import EuLawLean.Chemicals.AsbestosPollution
 import EuLawLean.Chemicals.AsbestosPollutionTests
 import EuLawLean.Chemicals.BiocideChanges
@@ -2007,6 +2013,8 @@ import EuLawLean.Social.BiologicalAgents
 import EuLawLean.Social.BiologicalAgentsTests
 import EuLawLean.Social.ChemicalAgents
 import EuLawLean.Social.ChemicalAgentsTests
+import EuLawLean.Social.AsbestosWorkers
+import EuLawLean.Social.AsbestosWorkersTests
 import EuLawLean.Social.CollectiveRedundancies
 import EuLawLean.Social.CollectiveRedundanciesTests
 import EuLawLean.Social.Reimbursements
