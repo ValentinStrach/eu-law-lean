@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 47 formalised, 15 partial (a few articles), 165 to do (formalised in Lean: 27.3 %). Articles: 452 of 1,181 covered (38.3 %), 162 partly, in the 62 of 62 modelled acts that have an article list; 39 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 48 formalised, 15 partial (a few articles), 164 to do (formalised in Lean: 27.8 %). Articles: 454 of 1,183 covered (38.4 %), 162 partly, in the 63 of 63 modelled acts that have an article list; 40 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -143,7 +143,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.20 External relations
 
-114 acts, 89 to do.
+114 acts, 88 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -260,7 +260,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32025R1193](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1193) | Reg 2025/1193 | C | on the allocation of fishing opportunities under the Protocol on the implementation of the Fisheries... | 04, 11 | 0/0 |  | to do |
 | [32025R2257](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2257) | Reg 2025/2257 | C | on the allocation of fishing opportunities under the Protocol on the implementation of the Fisheries... | 04 | 0/0 |  | to do |
 | [32025R2627](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2627) | Reg 2025/2627 | C | on the allocation of the fishing opportunities provided for in the Protocol on the implementation of the... | 04 | 0/0 |  | to do |
-| [32026R1933](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1933) | Reg 2026/1933 | C | on the allocation of the fishing opportunities provided for in the Protocol on the implementation of the... | 04 | 0/0 |  | to do |
+| [32026R1933](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1933) | Reg 2026/1933 | C | on the allocation of the fishing opportunities provided for in the Protocol on the implementation of the... | 04 | 0/0 | 2/2 | complete: Fishing opportunities under the EU-Seychelles Protocol, Regulation (EU) 2026/1933 (original text): the six allocation lines as data, the tuna purse seine total proved 30 (17 + 12 + 1) and the surface longliner total proved 8 (2 + 4 + 2), each category proved shared among three Member States and each total positive (Art. 1); entry into force the day after publication, proved as 12 August 2026, with application from 27 July 2026 proved retroactive and before publication, on the provisional application of the Protocol (Art. 2). |
 
 ## Most cited Commission acts of this chapter
 
