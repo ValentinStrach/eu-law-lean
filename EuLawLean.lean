@@ -1958,6 +1958,8 @@ import EuLawLean.Energy.ProductsTests
 import EuLawLean.Energy.OilAndMethane
 import EuLawLean.Energy.OilAndMethaneTests
 import EuLawLean.Economy.Misc
+import EuLawLean.Economy.EmergencySupportCovid
+import EuLawLean.Economy.EmergencySupportCovidTests
 import EuLawLean.Economy.OwnResourcesMeasures
 import EuLawLean.Economy.OwnResourcesMeasuresTests
 import EuLawLean.Economy.PlasticOwnResource
