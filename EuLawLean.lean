@@ -512,6 +512,12 @@ import EuLawLean.Social.SupplementaryPensionsTests
 import EuLawLean.Social.Tachographs
 import EuLawLean.Social.TachographsTests
 import EuLawLean.Institutions.Voting
+import EuLawLean.Trade.JordanOriginRules
+import EuLawLean.Trade.JordanOriginRulesTests
+import EuLawLean.Trade.JordanSpainOriginRules
+import EuLawLean.Trade.JordanSpainOriginRulesTests
+import EuLawLean.Trade.AcpArrangements
+import EuLawLean.Trade.AcpArrangementsTests
 import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
 import EuLawLean.Institutions.StandbyAllowance
@@ -1085,6 +1091,8 @@ import EuLawLean.Trade.MaltaOriginRules
 import EuLawLean.Trade.MaltaOriginRulesTests
 import EuLawLean.Trade.IcelandOriginRules
 import EuLawLean.Trade.IcelandOriginRulesTests
+import EuLawLean.Trade.CeutaMelillaOrigin
+import EuLawLean.Trade.CeutaMelillaOriginTests
 import EuLawLean.Trade.GeorgiaCircumvention
 import EuLawLean.Trade.GeorgiaCircumventionTests
 import EuLawLean.Trade.MoldovaSafeguard
@@ -2619,3 +2627,9 @@ import EuLawLean.Migration.TalentPool
 import EuLawLean.Migration.TalentPoolTests
 import EuLawLean.Trade.FDIScreening2026
 import EuLawLean.Trade.FDIScreening2026Tests
+import EuLawLean.IP.CompulsoryLicensing
+import EuLawLean.IP.CompulsoryLicensingTests
+import EuLawLean.Digital.CyberSolidarity
+import EuLawLean.Digital.CyberSolidarityTests
+import EuLawLean.Agriculture.DogsAndCatsWelfare
+import EuLawLean.Agriculture.DogsAndCatsWelfareTests

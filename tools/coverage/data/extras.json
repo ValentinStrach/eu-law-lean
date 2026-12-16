@@ -2482,7 +2482,8 @@
      "EuLawLean/Programmes/ISF.lean"
     ],
     "261": [
-     "EuLawLean/Economy/ECBSanctions.lean"
+     "EuLawLean/Economy/ECBSanctions.lean",
+     "EuLawLean/IP/CompulsoryLicensing.lean"
     ],
     "263": [
      "EuLawLean/Banking/EBA.lean",
@@ -2687,6 +2688,7 @@
     "EuLawLean/Health/DrugPrecursors.lean",
     "EuLawLean/Health/ECDC.lean",
     "EuLawLean/Health/HTA.lean",
+    "EuLawLean/IP/CompulsoryLicensing.lean",
     "EuLawLean/IP/PlantVariety.lean",
     "EuLawLean/Institutions/Aarhus.lean",
     "EuLawLean/Institutions/AccessToDocuments.lean",
