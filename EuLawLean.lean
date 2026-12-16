@@ -666,6 +666,8 @@ import EuLawLean.Digital.CybersecurityCentre
 import EuLawLean.Digital.CybersecurityCentreTests
 import EuLawLean.Digital.DMA
 import EuLawLean.Digital.DSA
+import EuLawLean.Digital.DsaSupervisoryFee
+import EuLawLean.Digital.DsaSupervisoryFeeTests
 import EuLawLean.Digital.DMADSATests
 import EuLawLean.Competition.MergerThresholds
 import EuLawLean.Competition.AgricultureCompetition
