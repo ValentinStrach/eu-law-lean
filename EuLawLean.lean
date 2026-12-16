@@ -1063,6 +1063,8 @@ import EuLawLean.Trade.IsraelSpainOriginRules
 import EuLawLean.Trade.IsraelSpainOriginRulesTests
 import EuLawLean.Trade.MaltaOriginRules
 import EuLawLean.Trade.MaltaOriginRulesTests
+import EuLawLean.Trade.IcelandOriginRules
+import EuLawLean.Trade.IcelandOriginRulesTests
 import EuLawLean.Trade.GeorgiaCircumvention
 import EuLawLean.Trade.GeorgiaCircumventionTests
 import EuLawLean.Trade.MoldovaSafeguard
