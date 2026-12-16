@@ -33,6 +33,8 @@ import EuLawLean.Banking.DifferenceInTreatment
 import EuLawLean.Banking.DifferenceInTreatmentTests
 import EuLawLean.Banking.ResolutionValuation
 import EuLawLean.Banking.ResolutionValuationTests
+import EuLawLean.Banking.MrelReporting
+import EuLawLean.Banking.MrelReportingTests
 import EuLawLean.Banking.DeferralExPostContributions
 import EuLawLean.Banking.DeferralExPostContributionsTests
 import EuLawLean.Banking.FinancialReporting
