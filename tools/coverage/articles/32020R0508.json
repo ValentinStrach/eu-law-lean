@@ -1,0 +1,17 @@
+{
+  "32020R0508": {
+    "version": "32020R0508",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All 3 articles: the rates, the invoice condition, the security deposit (Art. 1), the deadlines (Art. 2), entry into force and the six-month duration (Art. 3). The recitals and the dumping margins are not modelled."
+  }
+}
