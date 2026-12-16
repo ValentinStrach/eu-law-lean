@@ -2271,6 +2271,8 @@ import EuLawLean.Migration.StudentsResearchers
 import EuLawLean.Migration.StudentsResearchersTests
 import EuLawLean.Migration.VisaCode
 import EuLawLean.Migration.VisaCodeTests
+import EuLawLean.Migration.FacilitatedTransit
+import EuLawLean.Migration.FacilitatedTransitTests
 import EuLawLean.Migration.VisaList
 import EuLawLean.Migration.VisaListTests
 import EuLawLean.Migration.VisaForm

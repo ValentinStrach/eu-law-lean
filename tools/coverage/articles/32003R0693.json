@@ -1,0 +1,38 @@
+{
+  "32003R0693": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "9",
+      "12",
+      "13",
+      "14"
+    ],
+    "note": "only consolidated text, identical to the original; validity counted in calendar months with addMonths and transits in whole hours; with several issuing Member States and a first entry in none of them no State is designated; either cancellation or revocation satisfies Art. 9; Art. 11 is spent",
+    "partly": [
+      "5",
+      "8"
+    ],
+    "version": "02003R0693-20030418"
+  }
+}
