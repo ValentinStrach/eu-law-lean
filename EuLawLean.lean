@@ -1728,6 +1728,8 @@ import EuLawLean.Energy.GasTests
 import EuLawLean.Energy.Products
 import EuLawLean.Energy.WashingMachineLabel
 import EuLawLean.Energy.WashingMachineLabelTests
+import EuLawLean.Energy.DishwasherLabel
+import EuLawLean.Energy.DishwasherLabelTests
 import EuLawLean.Energy.ProductsTests
 import EuLawLean.Energy.OilAndMethane
 import EuLawLean.Energy.OilAndMethaneTests
