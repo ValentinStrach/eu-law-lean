@@ -1756,6 +1756,8 @@ import EuLawLean.Competition.ForeignSubsidiesTests
 import EuLawLean.Copyright.Marrakesh
 import EuLawLean.Copyright.MarrakeshTests
 import EuLawLean.Company.LatePayment
+import EuLawLean.Company.SeSceMeetings
+import EuLawLean.Company.SeSceMeetingsTests
 import EuLawLean.Company.LatePaymentTests
 import EuLawLean.Company.Audit
 import EuLawLean.Company.AuditTests
