@@ -953,6 +953,8 @@ import EuLawLean.Chemicals.SameBiocidalProducts
 import EuLawLean.Chemicals.SameBiocidalProductsTests
 import EuLawLean.Chemicals.AgencyFees
 import EuLawLean.Chemicals.AgencyFeesTests
+import EuLawLean.Chemicals.ReviewProgramme
+import EuLawLean.Chemicals.ReviewProgrammeTests
 import EuLawLean.Chemicals.Restrictions
 import EuLawLean.Chemicals.BoardOfAppeal
 import EuLawLean.Chemicals.BoardOfAppealTests
