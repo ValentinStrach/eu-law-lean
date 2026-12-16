@@ -690,6 +690,8 @@ import EuLawLean.Social.ConstructionSites
 import EuLawLean.Social.ConstructionSitesTests
 import EuLawLean.Social.ShipMedical
 import EuLawLean.Social.ShipMedicalTests
+import EuLawLean.Social.Drilling
+import EuLawLean.Social.DrillingTests
 import EuLawLean.Social.EURES
 import EuLawLean.Social.EURESTests
 import EuLawLean.Social.UnemploymentBenefits
