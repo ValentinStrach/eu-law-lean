@@ -1,0 +1,46 @@
+{
+  "32023R2833": {
+    "version": "02023R2833-20251213",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "partly": [],
+    "annexes": "partial",
+    "note": "All 17 articles of the consolidated text 02023R2833-20251213: each article has its main rule modelled (Arts. 5 to 12 partly, at the level of the rules stated in the module docstring). Annexes I to III (BCD format, data and instructions) are not modelled."
+  }
+}
