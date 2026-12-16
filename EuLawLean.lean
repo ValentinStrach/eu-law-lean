@@ -130,6 +130,8 @@ import EuLawLean.Transport.RoadRates
 import EuLawLean.Transport.RoadRatesTests
 import EuLawLean.Transport.RoadSafetyManagement
 import EuLawLean.Transport.RoadSafetyManagementTests
+import EuLawLean.Transport.Cableway
+import EuLawLean.Transport.CablewayTests
 import EuLawLean.Transport.AviationSafetyContinuation
 import EuLawLean.Transport.AviationSafetyContinuationTests
 import EuLawLean.Transport.CovidCertificates
