@@ -1617,6 +1617,8 @@ import EuLawLean.Company.VoluntaryStandard2026
 import EuLawLean.Company.VoluntaryStandard2026Tests
 import EuLawLean.IP.TradeMark
 import EuLawLean.IP.TradeMarkTests
+import EuLawLean.IP.LisbonGeneva
+import EuLawLean.IP.LisbonGenevaTests
 import EuLawLean.Tax.ExciseCooperation
 import EuLawLean.Tax.ExciseCooperationTests
 import EuLawLean.Tax.BorisSystem
