@@ -1,0 +1,15 @@
+{
+  "32023R2772": {
+    "version": "02023R2772-20250101",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "Both articles (consolidated 01.01.2025). The ESRS content (disclosure requirements, datapoints) is not modelled, only the architecture of Annex I: the twelve standards and their groups, and the double-materiality rule."
+  }
+}
