@@ -367,6 +367,8 @@ import EuLawLean.Fisheries.MarketingStandards
 import EuLawLean.Fisheries.MarketingStandardsTests
 import EuLawLean.Fisheries.EffortAreas2003
 import EuLawLean.Fisheries.EffortAreas2003Tests
+import EuLawLean.Fisheries.DeepSeaTacs
+import EuLawLean.Fisheries.DeepSeaTacsTests
 import EuLawLean.Fisheries.DeepSea
 import EuLawLean.Fisheries.DeepSeaTests
 import EuLawLean.Fisheries.EFCA
