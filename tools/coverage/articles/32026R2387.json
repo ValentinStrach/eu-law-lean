@@ -1,6 +1,6 @@
 {
   "32026R2387": {
-    "version": "32026R2387",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -55,7 +55,8 @@
       "24",
       "25"
     ],
+    "note": "All 25 articles. The Annexes and the work programme are not modelled; the programme conditions are Booleans and the budget amounts the figures of Art. 4.",
     "partly": [],
-    "note": "All 25 articles. The Annexes and the work programme are not modelled; the programme conditions are Booleans and the budget amounts the figures of Art. 4."
+    "version": "32026R2387"
   }
 }

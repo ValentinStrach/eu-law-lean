@@ -1,6 +1,6 @@
 {
   "32024R0795": {
-    "version": "02024R0795-20251223",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -45,7 +45,8 @@
       "19",
       "20"
     ],
+    "note": "All 20 articles of the consolidated text 02024R0795-20251223. The amending articles (Arts. 9 to 19) are modelled by the list of amended acts, not their detailed amendments; the Annexes are not modelled.",
     "partly": [],
-    "note": "All 20 articles of the consolidated text 02024R0795-20251223. The amending articles (Arts. 9 to 19) are modelled by the list of amended acts, not their detailed amendments; the Annexes are not modelled."
+    "version": "02024R0795-20251223"
   }
 }

@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 45,
+   "delegated": 46,
    "implementing": 68,
    "other (mostly pre-Lisbon)": 62
   },
-  "modelled": 175,
+  "modelled": 176,
   "modelled_by_status": {
    "formalised": 126,
-   "partial": 49
+   "partial": 50
   },
   "chapters": [
    {
@@ -103,7 +103,7 @@
     "chapter": "10",
     "name": "Economic and monetary policy and free movement of capital",
     "total": 107,
-    "modelled": 10,
+    "modelled": 11,
     "delegated": 66,
     "implementing": 29,
     "other (mostly pre-Lisbon)": 12
@@ -1842,6 +1842,16 @@
     "title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the content and time limits for the initial notification of, and intermediate and final report on, major ICT-related incidents, and the content of the voluntary notification for significant cyber threats"
    },
    {
+    "celex": "32025R0305",
+    "act": "Reg 2025/305",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "10",
+    "status": "partial",
+    "modules": "Finance/CaspApplication",
+    "title": "Commission Delegated Regulation (EU) 2025/305 of 31 October 2024 supplementing Regulation (EU) 2023/1114 of the European Parliament and of the Council with regard to regulatory technical standards specifying the information to be included in an application for authorisation as a crypto-asset service provider"
+   },
+   {
     "celex": "32025R1410",
     "act": "Reg 2025/1410",
     "by": "COM impl",
@@ -2184,6 +2194,7 @@
     ],
     "43": [
      "EuLawLean/Agriculture/CMO/Intervention.lean",
+     "EuLawLean/ExternalRelations/UKAgreementRights.lean",
      "EuLawLean/Fisheries/BluefinTuna.lean",
      "EuLawLean/Fisheries/TechnicalMeasures.lean"
     ],
@@ -2774,6 +2785,7 @@
     "EuLawLean/Environment/SulphurFuels.lean",
     "EuLawLean/Environment/UrbanWastewaterRecast.lean",
     "EuLawLean/Environment/WaterFramework.lean",
+    "EuLawLean/ExternalRelations/UKAgreementRights.lean",
     "EuLawLean/Finance/AIFMD.lean",
     "EuLawLean/Finance/EcbEsrbTasks.lean",
     "EuLawLean/Finance/SEPA.lean",
