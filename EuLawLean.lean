@@ -603,6 +603,8 @@ import EuLawLean.Institutions.IrishDerogationTests
 import EuLawLean.Institutions.PowerIndices
 import EuLawLean.Institutions.PublicOfficeholders
 import EuLawLean.Institutions.PublicOfficeholdersTests
+import EuLawLean.Institutions.Eurofound
+import EuLawLean.Institutions.EurofoundTests
 import EuLawLean.Institutions.Remuneration2009
 import EuLawLean.Institutions.Remuneration2009Tests
 import EuLawLean.Institutions.OmbudsmanReg
