@@ -128,6 +128,8 @@ import EuLawLean.Trade.SwissAgreement1972Tests
 import EuLawLean.Transport.InfrastructureSupport
 import EuLawLean.Transport.RoadRates
 import EuLawLean.Transport.RoadRatesTests
+import EuLawLean.Transport.RoadSafetyManagement
+import EuLawLean.Transport.RoadSafetyManagementTests
 import EuLawLean.Transport.AviationSafetyContinuation
 import EuLawLean.Transport.AviationSafetyContinuationTests
 import EuLawLean.Transport.CovidCertificates
