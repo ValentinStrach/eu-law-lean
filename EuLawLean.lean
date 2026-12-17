@@ -231,6 +231,8 @@ import EuLawLean.Agriculture.RuralDevelopmentTransition
 import EuLawLean.Agriculture.RuralDevelopmentTransitionTests
 import EuLawLean.Agriculture.CessationOfFarming
 import EuLawLean.Agriculture.CessationOfFarmingTests
+import EuLawLean.Agriculture.AgriculturalTraining
+import EuLawLean.Agriculture.AgriculturalTrainingTests
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
