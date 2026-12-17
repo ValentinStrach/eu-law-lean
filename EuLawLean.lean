@@ -668,6 +668,8 @@ import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
 import EuLawLean.Institutions.Weightings1987Tests
+import EuLawLean.Institutions.EuropeanPoliticalParties2025
+import EuLawLean.Institutions.EuropeanPoliticalParties2025Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
