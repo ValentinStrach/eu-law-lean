@@ -3116,3 +3116,5 @@ import EuLawLean.Chemicals.ChemicalsDataPlatform
 import EuLawLean.Chemicals.ChemicalsDataPlatformTests
 import EuLawLean.Programmes.UkraineSupportLoan
 import EuLawLean.Programmes.UkraineSupportLoanTests
+import EuLawLean.Transport.RoRoInspections
+import EuLawLean.Transport.RoRoInspectionsTests
