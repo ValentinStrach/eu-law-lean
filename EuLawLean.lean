@@ -80,6 +80,8 @@ import EuLawLean.ExternalRelations.EgyptCooperationDecision
 import EuLawLean.ExternalRelations.EgyptCooperationDecisionTests
 import EuLawLean.ExternalRelations.MaltaAssociationDecision
 import EuLawLean.ExternalRelations.MaltaAssociationDecisionTests
+import EuLawLean.ExternalRelations.CyprusAssociationDecision
+import EuLawLean.ExternalRelations.CyprusAssociationDecisionTests
 import EuLawLean.Trade.UkrainianImports
 import EuLawLean.Trade.UkrainianImportsTests
 import EuLawLean.Trade.WesternBalkans
