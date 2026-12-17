@@ -188,6 +188,8 @@ import EuLawLean.Transport.EMSAFunding
 import EuLawLean.Transport.EMSAFundingTests
 import EuLawLean.Transport.ISMCode
 import EuLawLean.Transport.ISMCodeTests
+import EuLawLean.Transport.ShipTransferRegisters
+import EuLawLean.Transport.ShipTransferRegistersTests
 import EuLawLean.Transport.VehicleRecyclability
 import EuLawLean.Transport.VehicleRecyclabilityTests
 import EuLawLean.Transport.RoadRates
