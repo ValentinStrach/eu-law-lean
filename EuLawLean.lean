@@ -1311,6 +1311,8 @@ import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
 import EuLawLean.Customs.FisheryDutySuspension
 import EuLawLean.Customs.FisheryDutySuspensionTests
+import EuLawLean.Customs.TIRAnnexes1976
+import EuLawLean.Customs.TIRAnnexes1976Tests
 import EuLawLean.Customs.SmallConsignments1974
 import EuLawLean.Customs.SmallConsignments1974Tests
 import EuLawLean.Customs.TurkishWine1977
