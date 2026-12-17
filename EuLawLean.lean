@@ -2135,6 +2135,8 @@ import EuLawLean.Energy.Gas
 import EuLawLean.Energy.GasTests
 import EuLawLean.Energy.CapacityAllocation2017
 import EuLawLean.Energy.CapacityAllocation2017Tests
+import EuLawLean.Energy.SystemOperation2017
+import EuLawLean.Energy.SystemOperation2017Tests
 import EuLawLean.Energy.Products
 import EuLawLean.Energy.WashingMachineLabel
 import EuLawLean.Energy.WashingMachineLabelTests
