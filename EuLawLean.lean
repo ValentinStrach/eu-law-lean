@@ -299,6 +299,8 @@ import EuLawLean.Agriculture.GeneticResources2004
 import EuLawLean.Agriculture.GeneticResources2004Tests
 import EuLawLean.Agriculture.CatDogFur2007
 import EuLawLean.Agriculture.CatDogFur2007Tests
+import EuLawLean.Agriculture.Calves2008
+import EuLawLean.Agriculture.Calves2008Tests
 import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
 import EuLawLean.Agriculture.PotatoVarietyRight1996
