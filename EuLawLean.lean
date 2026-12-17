@@ -684,6 +684,8 @@ import EuLawLean.Social.VibrationAtWork
 import EuLawLean.Social.VibrationAtWorkTests
 import EuLawLean.Social.OpticalRadiation
 import EuLawLean.Social.OpticalRadiationTests
+import EuLawLean.Social.SeafarersFinancialSecurity
+import EuLawLean.Social.SeafarersFinancialSecurityTests
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Social.OldApplicableLegislation
 import EuLawLean.Social.OldApplicableLegislationTests
