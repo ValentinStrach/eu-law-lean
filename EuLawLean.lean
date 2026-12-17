@@ -1476,6 +1476,8 @@ import EuLawLean.Health.MedicinePricingProcedureTests
 import EuLawLean.Health.Authorisation
 import EuLawLean.Health.Blood
 import EuLawLean.Health.BloodTests
+import EuLawLean.Health.HealthDataSpace2025
+import EuLawLean.Health.HealthDataSpace2025Tests
 import EuLawLean.Health.Protection
 import EuLawLean.Health.Orphan
 import EuLawLean.Health.SPC
