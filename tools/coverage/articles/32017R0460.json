@@ -42,7 +42,6 @@
       "38"
     ],
     "covered": [
-      "13",
       "14",
       "21",
       "23",
@@ -61,6 +60,7 @@
       "10",
       "11",
       "12",
+      "13",
       "15",
       "16",
       "17",
@@ -83,6 +83,6 @@
       "36",
       "37"
     ],
-    "note": "The multiplier ranges (Art. 13), the reserve price formula (Art. 14), the bundled price (Art. 21), the clearing price (Art. 23) and the entry into force (Art. 38) are modelled; the remaining articles are cited and recorded in the docstring. The Annexes are not modelled."
+    "note": "The multiplier ranges (Art. 13), the reserve price formula (Art. 14), the bundled price (Art. 21), the clearing price (Art. 23) and the entry into force (Art. 38) are modelled; the remaining articles are cited and recorded in the docstring. The Annexes are not modelled. Art. 13 is partly covered: the duly justified exceptions of Art. 13(1)(b), seasonal factors (Art. 13(2)) and the conditional 2023 cap of 1.5 (Art. 13(3)) are not modelled."
   }
 }

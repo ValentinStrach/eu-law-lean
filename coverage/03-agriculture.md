@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 62 formalised, 52 partial (a few articles), 46 to do (formalised in Lean: 71.2 %). Articles: 933 of 3,145 covered (29.7 %), 638 partly, in the 113 of 114 modelled acts that have an article list; 59 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 63 formalised, 52 partial (a few articles), 45 to do (formalised in Lean: 71.9 %). Articles: 936 of 3,148 covered (29.7 %), 638 partly, in the 114 of 115 modelled acts that have an article list; 60 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -169,7 +169,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.60 Products subject to market organisation
 
-31 acts, 21 to do.
+31 acts, 20 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -182,7 +182,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31976R1526](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1526) | Reg 1526/76 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 2/0 |  | to do |
 | [31977R0482](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R0482) | Reg 482/77 | C | concluding the Agreement in the form of an Exchange of Letters between the European Economic Community and... | 03, 11 | 0/0 | 3/3 | complete: Morocco: wine with designation of origin: Community approval, designation of the signatory, entry into force |
 | [31977R1251](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1251) | Reg 1251/77 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 2/0 |  | to do |
-| [31982R2099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2099) | Reg 2099/82 | C | on the transfer to the Italian intervention agency of skimmed-milk powder held by the intervention... | 03 | 0/0 |  | to do |
+| [31982R2099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2099) | Reg 2099/82 | C | on the transfer to the Italian intervention agency of skimmed-milk powder held by the intervention... | 03 | 0/0 | 3/3 | complete: Transfer of skimmed-milk powder to Italy, Regulation 2099/82 consolidated 1983: the 10 000 tonnes proved ten million kilograms (Art. 1(1)); the takeover deadline of 1 April 1983 modelled with the previous day accepted and that day refused, and the two permitted uses as data, proved to exclude other uses (Art. 1(2)); the application rules under Art. 30 of Regulation 804/68 recorded (Art. 1(3)); the two agencies as data and the zero debit and credit bookings modelled as a null net, with the monthly valuation under Art. 8 of Regulation 1883/78 and the transport cost entries recorded (Art. 2); entry into force on the 31 July 1982 publication day, proved to precede the takeover deadline (Art. 3). |
 | [31984R2006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R2006) | Reg 2006/84 | C | providing for direct cooperation between the authorities of the Member States of the European Economic... | 03 | 0/0 |  | to do |
 | [31989R3488](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R3488) | Reg 3488/89 | C | laying down the method of decision for certain provisions laid down for agricultural products in the... | 03 | 0/0 | 3/3 | complete: Method of decision, Regulation 3488/89: the wine quantities of the five countries as data, their total proved 927 000 hl and Yugoslavia's allocation the largest, with the Cyprus liqueur allocation proved above its ordinary one (Art. 1); the fruit and vegetable quantities as data, the oranges' total proved 660 000 t with Israel's largest and Egypt's smallest, the tomato sub-quotas proved to fit within the annual quota and to be under half of it, and the Moroccan mandarins allocation proved the largest of the other products (Art. 2); entry into force on the third day following the 23 November 1989 publication, the third day being Sunday 26 November, so computed to Monday 27 November 1989 (Art. 3). |
 | [31990R3657](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31990R3657) | Reg 3657/90 | C | on the application in Portugal of the common price for pig carcases | 03 | 1/0 |  | to do |
