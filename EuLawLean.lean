@@ -58,6 +58,8 @@ import EuLawLean.Trade.StainlessSteelProvisional
 import EuLawLean.Trade.StainlessSteelProvisionalTests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
+import EuLawLean.Trade.VesselInjuriousPricing
+import EuLawLean.Trade.VesselInjuriousPricingTests
 import EuLawLean.Trade.PvaAntiDumping
 import EuLawLean.Trade.PvaAntiDumpingTests
 import EuLawLean.Trade.WeldedPipesAntiDumping
