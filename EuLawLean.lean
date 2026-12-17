@@ -766,6 +766,8 @@ import EuLawLean.Institutions.Weightings1987
 import EuLawLean.Institutions.Weightings1987Tests
 import EuLawLean.Institutions.CedefopFinances1976
 import EuLawLean.Institutions.CedefopFinances1976Tests
+import EuLawLean.Institutions.FoundationStaff1976
+import EuLawLean.Institutions.FoundationStaff1976Tests
 import EuLawLean.Institutions.MunichWeighting1992
 import EuLawLean.Institutions.MunichWeighting1992Tests
 import EuLawLean.Institutions.GreeceWeighting1997
