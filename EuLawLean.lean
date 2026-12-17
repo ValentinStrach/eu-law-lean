@@ -353,6 +353,8 @@ import EuLawLean.CrossRef.Report.Transport
 import EuLawLean.Culture.CulturalGoodsImport
 import EuLawLean.Culture.CreativeEuropeIndicators
 import EuLawLean.Culture.CreativeEuropeIndicatorsTests
+import EuLawLean.Culture.CulturalGoodsExport2009
+import EuLawLean.Culture.CulturalGoodsExport2009Tests
 import EuLawLean.Culture.CulturalGoodsImportTests
 import EuLawLean.MDR.Classification
 import EuLawLean.MDR.Conformity
