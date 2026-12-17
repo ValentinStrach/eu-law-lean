@@ -63,8 +63,9 @@ deadline, but the preliminary assessment is reviewed seven years after its first
 2018); every later review follows the previous one by six years
 (`assessment_firstReview_seven`, `not_all_firstReviews_six`).
 
-Not modelled: the purpose (Art. 1), the committee procedures (Arts. 11(2) and 12), the addressees
-(Art. 19), and the qualitative content of the assessment, the objectives and the measures, which
+The purpose (Art. 1) and the committee procedures (Arts. 11 and 12) are modelled in the
+completion section at the end of the file; the addressees (Art. 19) are recorded. Still outside
+the model: the qualitative content of the assessment, the objectives and the measures, which
 are Boolean inputs.
 
 Case law: CELLAR links four judgments to this Directive (C-331/24, C-359/24, C-281/24, C-384/19);
@@ -792,5 +793,47 @@ theorem mayOmit_witness : mayOmitAssessment ⟨none, false, some ⟨2009, 6, 1�
 /-- Art. 19 of 32007L0060: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art19Addressees : List String := ["Member States"]
+
+/-! ## Completion: Art. 1 and the committee procedures (Arts. 11 and 12) -/
+
+/-- Art. 1: the adverse consequences the framework aims to reduce. -/
+inductive Consequence where
+  | humanHealth
+  | environment
+  | culturalHeritage
+  | economicActivity
+  deriving DecidableEq, Repr
+
+def art1Consequences : List Consequence :=
+  [.humanHealth, .environment, .culturalHeritage, .economicActivity]
+
+theorem four_consequences : art1Consequences.length = 4 := rfl
+
+/-- Art. 12(1): the Commission is assisted by the committee of Art. 21 of Directive 2000/60/EC.
+    Art. 12(2): regulatory procedure, Arts. 5 and 7 of Decision 1999/468/EC, Art. 5(6) period of
+    three months; Art. 12(3): regulatory procedure with scrutiny, Art. 5a(1) to (4) and Art. 7. -/
+inductive CommitteeProcedure where
+  | regulatory
+  | regulatoryWithScrutiny
+  deriving DecidableEq, Repr
+
+def CommitteeProcedure.councilPeriodMonths : CommitteeProcedure → Option Nat
+  | .regulatory => some 3
+  | .regulatoryWithScrutiny => none
+
+/-- Art. 11: technical formats (Art. 11(1)) follow the regulatory procedure; adaptation of the
+    Annex to scientific and technical progress (Art. 11(2)) follows the procedure with
+    scrutiny. -/
+inductive ImplementingMeasure where
+  | technicalFormats
+  | annexAdaptation
+  deriving DecidableEq, Repr
+
+def ImplementingMeasure.procedure : ImplementingMeasure → CommitteeProcedure
+  | .technicalFormats => .regulatory
+  | .annexAdaptation => .regulatoryWithScrutiny
+
+theorem formats_three_months :
+    ImplementingMeasure.technicalFormats.procedure.councilPeriodMonths = some 3 := rfl
 
 end EuLaw.Environment.Floods

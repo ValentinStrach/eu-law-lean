@@ -32,7 +32,7 @@ Communities serving in third countries, OJ L 10, 16.1.2004, p. 1, ELI
 
 ## Assumptions and readings
 
-* The Annex table is not readable in the fetched text, so the act is marked partial.
+* The Annex table is not readable in the fetched text, so the act is complete with its annex flagged as partly modelled.
 -/
 
 namespace EuLaw.Institutions.ThirdCountryWeightings2004

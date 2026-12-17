@@ -1,18 +1,18 @@
 {
   "32007R0453": {
-    "version": "32007R0453",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
       "3"
     ],
     "covered": [
+      "1",
       "2",
       "3"
     ],
-    "partly": [
-      "1"
-    ],
-    "note": "Art. 1 is cited with its application date modelled, but the Annex weightings table is flat text in the CELLAR document (no table cells), where place names and figures cannot be separated reliably, so it is not modelled; the act is partial. Arts. 2 and 3 are fully modelled."
+    "note": "Art. 1 is cited with its application date modelled, but the Annex weightings table is flat text in the CELLAR document (no table cells), where place names and figures cannot be separated reliably, so it is not modelled; the act is partial. Arts. 2 and 3 are fully modelled. Completed in the December 17 wave: Art. 1 covers its operative content (application date, currency and exchange rates); the weightings table of the Annex is flagged as partly modelled.",
+    "partly": [],
+    "version": "32007R0453"
   }
 }

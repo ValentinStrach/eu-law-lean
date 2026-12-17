@@ -129,4 +129,14 @@ theorem spain_leads : franceShare < spainShare := by decide
 /-- By twelve points. -/
 theorem difference : spainShare - franceShare = 12 := by decide
 
+/-! ## Completion: Art. 4 (catch notification) -/
+
+/-- Art. 4: Member States whose vessels fish under the Regulation notify the Commission of the
+quantities of each stock caught in the Senegalese fishing zone, under Regulation 500/2001. -/
+def notificationRegulation : String := "500/2001"
+
+def notificationDuty (fishesUnderRegulation : Bool) : Bool := fishesUnderRegulation
+
+theorem no_vessels_no_duty : notificationDuty false = false := rfl
+
 end EuLaw.Fisheries.SenegalProtocol2002

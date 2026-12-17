@@ -27,27 +27,27 @@
       "1",
       "2",
       "3",
+      "4",
+      "5",
       "6",
+      "7",
       "8",
       "9",
+      "10",
       "11",
+      "12",
       "13",
+      "14",
+      "15",
+      "16",
       "17",
       "18",
       "19",
-      "20"
+      "20",
+      "21"
     ],
-    "note": "Supplier duties and the 12-month records are Art. 7 (Art. 6 is registration); the label or document is Art. 8(2); official inspection is Art. 12; third countries are Art. 11; Art. 16 is a release for minimal economic importance. Qualitative standards are Boolean inputs.",
-    "partly": [
-      "4",
-      "5",
-      "7",
-      "10",
-      "12",
-      "14",
-      "15",
-      "16"
-    ],
+    "note": "Supplier duties and the 12-month records are Art. 7 (Art. 6 is registration); the label or document is Art. 8(2); official inspection is Art. 12; third countries are Art. 11; Art. 16 is a release for minimal economic importance. Qualitative standards are Boolean inputs. Completed in the December 17 wave: Art. 14 reporting and plant health consultation, Art. 21; Arts. 4, 5, 7, 10, 12, 15 and 16 were already modelled, with quality standards as Boolean inputs",
+    "partly": [],
     "version": "01998L0056-20140630"
   }
 }

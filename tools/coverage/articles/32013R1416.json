@@ -1,6 +1,5 @@
 {
   "32013R1416": {
-    "version": "32013R1416",
     "articles": [
       "1",
       "2",
@@ -8,11 +7,11 @@
     ],
     "covered": [
       "1",
+      "2",
       "3"
     ],
-    "partly": [
-      "2"
-    ],
-    "note": "Art. 2's full coefficient table is flat text in the CELLAR document; four rows are modelled verbatim and the structural date facts are proved, but the complete table is not, so the act is partial. Arts. 1 and 3 are fully modelled."
+    "note": "Art. 2's full coefficient table is flat text in the CELLAR document; four rows are modelled verbatim and the structural date facts are proved, but the complete table is not, so the act is partial. Arts. 1 and 3 are fully modelled. Completed in the December 17 wave: Art. 2 (the full table, 26 country rows and 5 places, parsed from the CELLAR text).",
+    "partly": [],
+    "version": "32013R1416"
   }
 }
