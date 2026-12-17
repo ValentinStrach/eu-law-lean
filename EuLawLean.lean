@@ -186,6 +186,8 @@ import EuLawLean.Transport.UnfairPricing
 import EuLawLean.Transport.UnfairPricingTests
 import EuLawLean.Transport.EMSAFunding
 import EuLawLean.Transport.EMSAFundingTests
+import EuLawLean.Transport.ISMCode
+import EuLawLean.Transport.ISMCodeTests
 import EuLawLean.Transport.VehicleRecyclability
 import EuLawLean.Transport.VehicleRecyclabilityTests
 import EuLawLean.Transport.RoadRates
