@@ -774,6 +774,16 @@ import EuLawLean.Trade.AcpArrangements
 import EuLawLean.Trade.AcpArrangementsTests
 import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
+import EuLawLean.Institutions.RemunerationAdjustment2005
+import EuLawLean.Institutions.RemunerationAdjustment2005Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2007
+import EuLawLean.Institutions.ThirdCountryWeightings2007Tests
+import EuLawLean.Institutions.PensionContribution2008
+import EuLawLean.Institutions.PensionContribution2008Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2009
+import EuLawLean.Institutions.ThirdCountryWeightings2009Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2013
+import EuLawLean.Institutions.ThirdCountryWeightings2013Tests
 import EuLawLean.Institutions.LaissezPasser2013
 import EuLawLean.Institutions.LaissezPasser2013Tests
 import EuLawLean.Institutions.IsraelJointCommittee1977
@@ -814,6 +824,10 @@ import EuLawLean.Institutions.WeightingsLithuania2006
 import EuLawLean.Institutions.WeightingsLithuania2006Tests
 import EuLawLean.Institutions.ThirdCountryWeightings2004b
 import EuLawLean.Institutions.ThirdCountryWeightings2004bTests
+import EuLawLean.Institutions.AccessionRecruitment2007
+import EuLawLean.Institutions.AccessionRecruitment2007Tests
+import EuLawLean.Institutions.Weightings2008
+import EuLawLean.Institutions.Weightings2008Tests
 import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987

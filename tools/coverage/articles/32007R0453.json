@@ -1,0 +1,18 @@
+{
+  "32007R0453": {
+    "version": "32007R0453",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "2",
+      "3"
+    ],
+    "partly": [
+      "1"
+    ],
+    "note": "Art. 1 is cited with its application date modelled, but the Annex weightings table is flat text in the CELLAR document (no table cells), where place names and figures cannot be separated reliably, so it is not modelled; the act is partial. Arts. 2 and 3 are fully modelled."
+  }
+}
