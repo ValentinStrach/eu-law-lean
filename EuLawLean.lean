@@ -291,6 +291,8 @@ import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998Tests
 import EuLawLean.Agriculture.FinlandLessFavouredAreas1995
 import EuLawLean.Agriculture.FinlandLessFavouredAreas1995Tests
+import EuLawLean.Agriculture.GermanyLessFavouredAreas1986
+import EuLawLean.Agriculture.GermanyLessFavouredAreas1986Tests
 import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
 import EuLawLean.Agriculture.PotatoVarietyRight1996
