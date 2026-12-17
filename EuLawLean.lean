@@ -1690,6 +1690,8 @@ import EuLawLean.Regional.NUTSTimeSeries
 import EuLawLean.Regional.NUTSTimeSeriesTests
 import EuLawLean.Regional.FEADIrregularities
 import EuLawLean.Regional.FEADIrregularitiesTests
+import EuLawLean.Regional.FEADIrregularitiesDelegated
+import EuLawLean.Regional.FEADIrregularitiesDelegatedTests
 import EuLawLean.Regional.CooperationEligibleExpenditure
 import EuLawLean.Regional.CooperationEligibleExpenditureTests
 import EuLawLean.Regional.PartnershipCodeOfConduct
