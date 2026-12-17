@@ -202,6 +202,8 @@ import EuLawLean.Transport.ISMCode
 import EuLawLean.Transport.ISMCodeTests
 import EuLawLean.Transport.ShipTransferRegisters
 import EuLawLean.Transport.ShipTransferRegistersTests
+import EuLawLean.Transport.CRSCodeOfConduct
+import EuLawLean.Transport.CRSCodeOfConductTests
 import EuLawLean.Transport.VehicleRecyclability
 import EuLawLean.Transport.VehicleRecyclabilityTests
 import EuLawLean.Transport.RoadRates
