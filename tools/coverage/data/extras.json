@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 48,
-   "implementing": 74,
+   "delegated": 50,
+   "implementing": 76,
    "other (mostly pre-Lisbon)": 62
   },
-  "modelled": 184,
+  "modelled": 188,
   "modelled_by_status": {
-   "formalised": 134,
-   "partial": 50
+   "formalised": 135,
+   "partial": 53
   },
   "chapters": [
    {
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 12,
+    "modelled": 14,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -103,7 +103,7 @@
     "chapter": "10",
     "name": "Economic and monetary policy and free movement of capital",
     "total": 107,
-    "modelled": 11,
+    "modelled": 12,
     "delegated": 66,
     "implementing": 29,
     "other (mostly pre-Lisbon)": 12
@@ -166,7 +166,7 @@
     "chapter": "17",
     "name": "Law relating to undertakings",
     "total": 9,
-    "modelled": 7,
+    "modelled": 8,
     "delegated": 4,
     "implementing": 5,
     "other (mostly pre-Lisbon)": 0
@@ -652,6 +652,16 @@
     "title": "Commission Delegated Regulation (EU) No 918/2012 of 5 July 2012 supplementing Regulation (EU) No 236/2012 of the European Parliament and of the Council on short selling and certain aspects of credit default swaps with regard to definitions, the calculation of net short positions, covered sovereign credit default swaps, notification thresholds, liquidity thresholds for suspending restrictions, significant falls in the value of financial instruments and adverse events  Text with EEA relevance"
    },
    {
+    "celex": "32012R0919",
+    "act": "Reg 919/2012",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "10",
+    "status": "partial",
+    "modules": "Finance/ShortSellingFallValue",
+    "title": "Commission Delegated Regulation (EU) No 919/2012 of 5 July 2012 supplementing Regulation (EU) No 236/2012 of the European Parliament and of the Council on short selling and certain aspects of credit default swaps with regard to regulatory technical standards for the method of calculation of the fall in value for liquid shares and other financial instruments  Text with EEA relevance"
+   },
+   {
     "celex": "32012R0965",
     "act": "Reg 965/2012",
     "by": "COM",
@@ -1052,6 +1062,16 @@
     "title": "Commission Regulation (EU) 2015/1222 of 24 July 2015 establishing a guideline on capacity allocation and congestion management (Text with EEA relevance)"
    },
    {
+    "celex": "32015R1972",
+    "act": "Reg 2015/1972",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "05",
+    "status": "partial",
+    "modules": "Regional/FEADIrregularitiesDelegated",
+    "title": "Commission Delegated Regulation (EU) 2015/1972 of 8 July 2015 supplementing Regulation (EU) No 223/2014 of the European Parliament and of the Council with specific provisions on the reporting of irregularities concerning the Fund for European Aid to the Most Deprived"
+   },
+   {
     "celex": "32015R1973",
     "act": "Reg 2015/1973",
     "by": "COM del",
@@ -1070,6 +1090,16 @@
     "status": "formalised",
     "modules": "Regional/IrregularityReporting",
     "title": "Commission Implementing Regulation (EU) 2015/1974 of 8 July 2015 setting out the frequency and the format of the reporting of irregularities concerning the European Regional Development Fund, the European Social Fund, the Cohesion Fund and the European Maritime and Fisheries Fund, under Regulation (EU) No 1303/2013 of the European Parliament and of the Council"
+   },
+   {
+    "celex": "32015R1976",
+    "act": "Reg 2015/1976",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Regional/FEADIrregularities",
+    "title": "Commission Implementing Regulation (EU) 2015/1976 of 8 July 2015 setting out the frequency and the format of the reporting of irregularities concerning the Fund for European Aid to the Most Deprived, under Regulation (EU) No 223/2014 of the European Parliament and of the Council"
    },
    {
     "celex": "32015R1977",
@@ -1942,6 +1972,16 @@
     "title": "Commission Implementing Regulation (EU) 2025/1410 of 9 July 2025 on the format, template and technical specifications of the labels and transparency notices of political advertisements in accordance with Articles 11 and 12 of Regulation (EU) 2024/900 of the European Parliament and of the Council"
    },
    {
+    "celex": "32025R1956",
+    "act": "Reg 2025/1956",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "17",
+    "status": "partial",
+    "modules": "IP/CraftIndustrialGI",
+    "title": "Commission Implementing Regulation (EU) 2025/1956 of 29 September 2025 laying down rules for the application of Regulation (EU) 2023/2411 of the European Parliament and of the Council on geographical indication protection for craft and industrial products"
+   },
+   {
     "celex": "32025R2358",
     "act": "Reg 2025/2358",
     "by": "COM impl",
@@ -2443,6 +2483,7 @@
     ],
     "101": [
      "EuLawLean/Agriculture/CMO/ExceptionalMeasures.lean",
+     "EuLawLean/Aviation/AirTransportExemption.lean",
      "EuLawLean/Climate/CarCO2.lean",
      "EuLawLean/Competition/Antitrust.lean",
      "EuLawLean/Competition/AntitrustProcedure.lean",
@@ -2490,6 +2531,7 @@
      "EuLawLean/Fisheries/EMFAF.lean",
      "EuLawLean/InternalMarket/MEQR.lean",
      "EuLawLean/Procurement/Award.lean",
+     "EuLawLean/Regional/ManMadeFibres.lean",
      "EuLawLean/Transport/PublicServiceContracts.lean"
     ],
     "108": [
@@ -2501,6 +2543,7 @@
      "EuLawLean/Competition/StateAidDeMinimis.lean",
      "EuLawLean/Competition/StateAidProcedure.lean",
      "EuLawLean/Fisheries/EMFAF.lean",
+     "EuLawLean/Regional/ManMadeFibres.lean",
      "EuLawLean/Transport/PublicServiceContracts.lean"
     ],
     "109": [
@@ -2508,7 +2551,8 @@
      "EuLawLean/Agriculture/CAPTransition.lean",
      "EuLawLean/Agriculture/POSEI.lean",
      "EuLawLean/Agriculture/Promotion.lean",
-     "EuLawLean/Fisheries/EMFAF.lean"
+     "EuLawLean/Fisheries/EMFAF.lean",
+     "EuLawLean/Regional/ManMadeFibres.lean"
     ],
     "110": [
      "EuLawLean/Regional/CanaryIslands.lean"
@@ -2780,6 +2824,7 @@
      "EuLawLean/Institutions/Voting.lean"
     ],
     "355": [
+     "EuLawLean/Aviation/AircraftNoise.lean",
      "EuLawLean/Regional/CanaryIslands.lean"
     ]
    },
@@ -2795,6 +2840,8 @@
     "EuLawLean/Agriculture/Promotion.lean",
     "EuLawLean/Agriculture/RuralDevelopment.lean",
     "EuLawLean/Aviation/AirServices.lean",
+    "EuLawLean/Aviation/AirTransportExemption.lean",
+    "EuLawLean/Aviation/AircraftNoise.lean",
     "EuLawLean/Aviation/ReFuelEU.lean",
     "EuLawLean/Banking/EBA.lean",
     "EuLawLean/Banking/ESMA.lean",
@@ -2938,6 +2985,7 @@
     "EuLawLean/Regional/ERDF.lean",
     "EuLawLean/Regional/ESF2014.lean",
     "EuLawLean/Regional/Interreg.lean",
+    "EuLawLean/Regional/ManMadeFibres.lean",
     "EuLawLean/Regional/NUTS.lean",
     "EuLawLean/Regional/SolidarityFund.lean",
     "EuLawLean/Sanctions/AfricaA.lean",
@@ -3176,14 +3224,22 @@
   "Protocols": {
    "total": 37,
    "source": "Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol",
-   "cited": 9,
-   "share": "24.3 %",
-   "modelled": 5,
-   "modelled_share": "13.5 %",
+   "cited": 10,
+   "share": "27.0 %",
+   "modelled": 7,
+   "modelled_share": "18.9 %",
    "out_of_range": [],
    "articles": {
     "No 1": [
-     "EuLawLean/Agriculture/TunisiaOliveOil.lean"
+     "EuLawLean/Agriculture/TunisiaOliveOil.lean",
+     "EuLawLean/ExternalRelations/NorwayExchangeLetters.lean"
+    ],
+    "No 1, Art. 3": [
+     "EuLawLean/ExternalRelations/NorwayExchangeLetters.lean"
+    ],
+    "No 2": [
+     "EuLawLean/ExternalRelations/EgyptCooperationDecision.lean",
+     "EuLawLean/ExternalRelations/EgyptCooperationDecision2.lean"
     ],
     "No 3": [
      "EuLawLean/Institutions/CivilServiceTribunal.lean"
@@ -3326,6 +3382,9 @@
     "EuLawLean/Economy/BudgetaryFrameworksTests.lean",
     "EuLawLean/Economy/FiscalRules.lean",
     "EuLawLean/Economy/MinimumReserves.lean",
+    "EuLawLean/ExternalRelations/EgyptCooperationDecision.lean",
+    "EuLawLean/ExternalRelations/EgyptCooperationDecision2.lean",
+    "EuLawLean/ExternalRelations/NorwayExchangeLetters.lean",
     "EuLawLean/Finance/MarketAbuseSanctions.lean",
     "EuLawLean/Institutions/Cedefop.lean",
     "EuLawLean/Institutions/CivilServiceTribunal.lean",
