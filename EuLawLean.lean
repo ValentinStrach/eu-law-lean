@@ -186,6 +186,8 @@ import EuLawLean.Transport.SecureParkingAreas
 import EuLawLean.Transport.SecureParkingAreasTests
 import EuLawLean.Transport.SesCovidMeasures
 import EuLawLean.Transport.SesCovidMeasuresTests
+import EuLawLean.Transport.RiverInformationServices
+import EuLawLean.Transport.RiverInformationServicesTests
 import EuLawLean.Transport.RoadHaulageCrisis
 import EuLawLean.Transport.RoadHaulageCrisisTests
 import EuLawLean.Transport.OceanTradeAccess
