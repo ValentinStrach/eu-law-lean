@@ -301,6 +301,8 @@ import EuLawLean.Agriculture.CatDogFur2007
 import EuLawLean.Agriculture.CatDogFur2007Tests
 import EuLawLean.Agriculture.Calves2008
 import EuLawLean.Agriculture.Calves2008Tests
+import EuLawLean.Agriculture.GattDecision1989
+import EuLawLean.Agriculture.GattDecision1989Tests
 import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
 import EuLawLean.Agriculture.PotatoVarietyRight1996
@@ -499,8 +501,16 @@ import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
+import EuLawLean.Fisheries.Baltic2008
+import EuLawLean.Fisheries.Baltic2008Tests
+import EuLawLean.Fisheries.BlackSea2008
+import EuLawLean.Fisheries.BlackSea2008Tests
+import EuLawLean.Fisheries.AlienSpeciesAquaculture2007
+import EuLawLean.Fisheries.AlienSpeciesAquaculture2007Tests
 import EuLawLean.Fisheries.VulnerableMarineEcosystems2008
 import EuLawLean.Fisheries.VulnerableMarineEcosystems2008Tests
+import EuLawLean.Fisheries.HighlyMigratory2007
+import EuLawLean.Fisheries.HighlyMigratory2007Tests
 import EuLawLean.Fisheries.SenegalProtocol2002
 import EuLawLean.Fisheries.SenegalProtocol2002Tests
 import EuLawLean.Fisheries.LatviaFisheries
