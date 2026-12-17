@@ -817,6 +817,8 @@ import EuLawLean.Institutions.Tests
 import EuLawLean.Digital.NIS2
 import EuLawLean.Digital.EuropeanRepositoryAdvertisements
 import EuLawLean.Digital.EuropeanRepositoryAdvertisementsTests
+import EuLawLean.Digital.DectBand
+import EuLawLean.Digital.DectBandTests
 import EuLawLean.Digital.DORA
 import EuLawLean.Digital.NIS2DORATests
 import EuLawLean.Digital.NonPersonalData
