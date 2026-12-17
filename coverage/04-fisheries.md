@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-227 basic acts of the Parliament and Council or of the Council: 73 formalised, 14 partial (a few articles), 140 to do (formalised in Lean: 38.3 %). Articles: 661 of 1,375 covered (48.1 %), 153 partly, in the 87 of 87 modelled acts that have an article list; 65 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
+227 basic acts of the Parliament and Council or of the Council: 74 formalised, 14 partial (a few articles), 139 to do (formalised in Lean: 38.8 %). Articles: 675 of 1,389 covered (48.6 %), 153 partly, in the 88 of 88 modelled acts that have an article list; 66 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 196.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -28,7 +28,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 04.10 Common fisheries policy
 
-108 acts, 71 to do.
+108 acts, 70 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -60,7 +60,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [32007R1404](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1404) | Reg 1404/2007 | C | fixing the fishing opportunities and associated conditions for certain fish stocks and groups of fish... | 04 | 2/0 |  | to do |
 | [32007R1579](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1579) | Reg 1579/2007 | C | fixing the fishing opportunities and the conditions relating thereto for certain fish stocks and groups of... | 04 | 2/0 |  | to do |
 | [32008R0040](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0040) | Reg 40/2008 | C | fixing for 2008 the fishing opportunities and associated conditions for certain fish stocks and groups of... | 04 | 69/5 |  | to do |
-| [32008R0734](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0734) | Reg 734/2008 | C | on the protection of vulnerable marine ecosystems in the high seas from the adverse impacts of bottom... | 04, 15 | 2/2 |  | to do |
+| [32008R0734](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0734) | Reg 734/2008 | C | on the protection of vulnerable marine ecosystems in the high seas from the adverse impacts of bottom... | 04, 15 | 2/2 | 14/14 | complete: Protection of vulnerable marine ecosystems from bottom fishing, Regulation 734/2008: scope with the regional-organisation exclusion, and the four defined terms as data (Arts. 1, 2); the permit requirement and the plan conformity condition (Arts. 3 to 5); the unassessed-area prohibition as the identity of permission and assessment (Art. 6); the five-nautical-mile relocation minimum proved exact on both sides and the relocation count modelled on the encounters list (Art. 7); area closures, monitoring, observers (Arts. 8, 9, 11); the unjustified departure treated as fishing without a permit (Art. 10); the half-yearly reports with the deadlines computed to 30 September and 31 March, the deadline day proved in time and the next day late (Art. 12); the review deadline proved after the entry into force (Art. 13); entry into force as a Regulation 1182/71 thirty-day period computed to 29 August 2008 (Art. 14). |
 | [32008R0744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R0744) | Reg 744/2008 | C | instituting a temporary specific action aiming to promote the restructuring of the European Community... | 04 | 1/0 |  | to do |
 | [32008R1005](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1005) | Reg 1005/2008 | C | establishing a Community system to prevent, deter and eliminate illegal, unreported and unregulated... | 04 | 86/5 | 9/61, 16 partly | partial: IUU Regulation as amended by Reg 2023/2842: presumption of IUU fishing and serious infringements (Arts. 3, 42), port access for third-country vessels with designated ports, three-working-day prior notice, catch certificate and Union IUU and non-cooperating country bans (Arts. 4 to 7, 11, 37, 38), port inspections of at least 5 % (Art. 9), catch certificates, documents for indirect and processed imports, CATCH submission three working days before arrival with the 2026-2028 transition, quantity management, verifications and refusal grounds (Arts. 12 to 18), non-cooperating third countries procedure and measures (Arts. 31 to 34, 36, 38), sanctions under former Art. 44 and Art. 43 with Art. 91a of Reg 1224/2009 (5x and 8x maximum, 1x and 2x minimum). Not modelled: transit and re-export, flag State notifications, alerts and the Union IUU vessel list procedure, nationals, sightings, mutual assistance, Annexes II to IV.; cross-references checked (agriculture) |
 | [32008R1139](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1139) | Reg 1139/2008 | C | fixing the fishing opportunities and the conditions relating thereto for certain fish stocks applicable in... | 04 | 4/0 |  | to do |

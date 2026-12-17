@@ -1,0 +1,52 @@
+{
+  "32007R1558": {
+    "version": "32007R1558",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "12",
+      "13",
+      "14",
+      "15",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "6",
+      "10",
+      "11",
+      "16"
+    ],
+    "note": "Arts. 2, 3, 6, 10, 11 and 16 replace salary, coefficient and kilometric tables; they are cited but not modelled. The other articles are modelled on their readable content."
+  }
+}

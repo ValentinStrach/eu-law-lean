@@ -1,0 +1,30 @@
+{
+  "31999R2793": {
+    "version": "01999R2793-20040501",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "partly": [
+      "2"
+    ],
+    "note": "Art. 2's Annex table of products and quotas is cited but not modelled; the MFN definition of Art. 2(2) is modelled. The other articles are modelled on their readable content. Partial."
+  }
+}

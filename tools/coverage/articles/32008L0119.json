@@ -1,0 +1,38 @@
+{
+  "32008L0119": {
+    "version": "02008L0119-20191214",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "partly": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "note": "Arts. 1 to 8 modelled on their operative content. The headings of the other listed articles were not located in the fetched consolidated text; they are cited only in the docstring. The act is partial; the detailed Annex provisions are not modelled."
+  }
+}

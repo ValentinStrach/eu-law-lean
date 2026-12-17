@@ -1,0 +1,56 @@
+{
+  "32009R1217": {
+    "version": "02009R1217-20240101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "5a",
+      "5b",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "16",
+      "16a",
+      "16b",
+      "17",
+      "19",
+      "19a",
+      "19b",
+      "19c",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "partly": [
+      "4a",
+      "5a",
+      "5b",
+      "8a",
+      "16",
+      "16a",
+      "16b",
+      "17",
+      "19",
+      "19a",
+      "19b",
+      "19c",
+      "20",
+      "21"
+    ],
+    "note": "The consolidated text fetched contains Arts. 1 to 8 as operative text; the other listed articles (4a, 5a, 5b, 8a, 16, 16a, 16b, 17, 19, 19a, 19b, 19c, 20, 21) were not located as operative text and are cited only. Arts. 9 to 15 and 18 were deleted by the consolidation. The act is partial; the Annexes are not modelled."
+  }
+}

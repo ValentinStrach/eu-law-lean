@@ -10,11 +10,11 @@
   "modelled_by_kind": {
    "delegated": 51,
    "implementing": 76,
-   "other (mostly pre-Lisbon)": 65
+   "other (mostly pre-Lisbon)": 70
   },
-  "modelled": 192,
+  "modelled": 197,
   "modelled_by_status": {
-   "formalised": 135,
+   "formalised": 140,
    "partial": 57
   },
   "chapters": [
@@ -31,7 +31,7 @@
     "chapter": "02",
     "name": "Customs Union and free movement of goods",
     "total": 840,
-    "modelled": 2,
+    "modelled": 5,
     "delegated": 13,
     "implementing": 481,
     "other (mostly pre-Lisbon)": 346
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 14,
+    "modelled": 16,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -212,6 +212,26 @@
     "title": "Regulation (EEC) No 2364/75 of the Commission of 15 September 1975 on the calculation of aids in the form of loans at reduced rates of interest or of interest rebates which are not specified in percentage points"
    },
    {
+    "celex": "31990R0028",
+    "act": "Reg 28/90",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Customs/NomenclatureClassification1990",
+    "title": "Commission Regulation (EEC) No 28/90 of 4 January 1990 concerning the classification of certain goods in the codes 1108 11 00, 1108 12 00, 1108 13 00 and 1108 14 00 of the combined nomenclature and repealing Regulation (EEC) No 1463/87"
+   },
+   {
+    "celex": "31991L0322",
+    "act": "Dir 91/322",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Social/OELValues1991",
+    "title": "Commission Directive 91/322/EEC of 29 May 1991 on establishing indicative limit values by implementing Council Directive 80/1107/EEC on the protection of workers from the risks related to exposure to chemical, physical and biological agents at work"
+   },
+   {
     "celex": "31992L0002",
     "act": "Dir 92/2",
     "by": "COM",
@@ -220,6 +240,16 @@
     "status": "formalised",
     "modules": "Food/QuickFrozenInspection",
     "title": "Commission Directive 92/2/EEC of 13 January 1992 laying down the sampling procedure and the Community method of analysis for the official control of the temperatures of quick-frozen foods intended for human consumption"
+   },
+   {
+    "celex": "31992R3513",
+    "act": "Reg 3513/92",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Customs/NomenclatureClassification1992",
+    "title": "Commission Regulation (EEC) No 3513/92 of 3 December 1992 concerning the classification of certain goods in the combined nomenclature"
    },
    {
     "celex": "31993R3199",
@@ -270,6 +300,16 @@
     "status": "partial",
     "modules": "Health/OrphanMedicinalProducts",
     "title": "Commission Regulation (EC) No 847/2000 of 27 April 2000 laying down the provisions for implementation of the criteria for designation of a medicinal product as an orphan medicinal product and definitions of the concepts 'similar medicinal product' and 'clinical superiority'"
+   },
+   {
+    "celex": "32000R2032",
+    "act": "Reg 2032/2000",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Statistics/Geonom2000",
+    "title": "Commission Regulation (EC) No 2032/2000 of 27 September 2000 on the nomenclature of countries and territories for the external trade statistics of the Community and statistics of trade between Member States (Text with EEA relevance)"
    },
    {
     "celex": "32002L0077",
@@ -480,6 +520,16 @@
     "status": "formalised",
     "modules": "Chemicals/AgencyFees",
     "title": "Commission Regulation (EC) No 340/2008 of 16 April 2008 on the fees and charges payable to the European Chemicals Agency pursuant to Regulation (EC) No 1907/2006 of the European Parliament and of the Council on the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH) (Text with EEA relevance)"
+   },
+   {
+    "celex": "32008R0365",
+    "act": "Reg 365/2008",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Statistics/LFSModules2008",
+    "title": "Commission Regulation (EC) No 365/2008 of 23 April 2008 adopting the programme of ad hoc modules, covering the years 2010, 2011 and 2012, for the labour force sample survey provided for by Council Regulation (EC) No 577/98 Text with EEA relevance"
    },
    {
     "celex": "32008R0771",

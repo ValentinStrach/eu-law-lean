@@ -1,0 +1,16 @@
+{
+  "32000R2032": {
+    "version": "32000R2032",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "Both articles modelled (version date, entry into force, transitional code permission). The Annex nomenclature table is a placeholder in the CELLAR text and is not modelled, so the act is marked partial.",
+    "annexes": "partial"
+  }
+}

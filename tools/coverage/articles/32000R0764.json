@@ -1,0 +1,36 @@
+{
+  "32000R0764": {
+    "version": "32000R0764",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [
+      "4"
+    ],
+    "note": "Art. 4 lists the cooperation areas; it is cited but its long list is not modelled (partial). The other articles are modelled on their operative content."
+  }
+}

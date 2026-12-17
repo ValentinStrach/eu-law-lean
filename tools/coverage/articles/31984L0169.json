@@ -1,0 +1,18 @@
+{
+  "31984L0169": {
+    "version": "01984L0169-19910122",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All three articles modelled (the cited paragraphs, the repeal, the addressees). The Annex parish lists are not modelled, so the act is partial.",
+    "annexes": "partial"
+  }
+}
