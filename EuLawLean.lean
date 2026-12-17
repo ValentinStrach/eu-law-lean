@@ -774,6 +774,8 @@ import EuLawLean.Trade.AcpArrangements
 import EuLawLean.Trade.AcpArrangementsTests
 import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
+import EuLawLean.Institutions.RemunerationAdjustment2007
+import EuLawLean.Institutions.RemunerationAdjustment2007Tests
 import EuLawLean.Institutions.RemunerationAdjustment2005
 import EuLawLean.Institutions.RemunerationAdjustment2005Tests
 import EuLawLean.Institutions.ThirdCountryWeightings2007
