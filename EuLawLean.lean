@@ -58,6 +58,8 @@ import EuLawLean.Trade.FastenerAntiDumping
 import EuLawLean.Trade.FastenerAntiDumpingTests
 import EuLawLean.ExternalRelations.IPA3
 import EuLawLean.ExternalRelations.IPA3Tests
+import EuLawLean.ExternalRelations.BulgariaEuropeAgreement
+import EuLawLean.ExternalRelations.BulgariaEuropeAgreementTests
 import EuLawLean.Trade.UkrainianImports
 import EuLawLean.Trade.UkrainianImportsTests
 import EuLawLean.Trade.WesternBalkans
