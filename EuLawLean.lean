@@ -704,6 +704,8 @@ import EuLawLean.Agriculture.SeedPotatoes
 import EuLawLean.Agriculture.SeedPotatoesTests
 import EuLawLean.Agriculture.CAP.DirectPayments
 import EuLawLean.Agriculture.CAP.Conditionality
+import EuLawLean.Agriculture.CAP.AdjustmentRate2013
+import EuLawLean.Agriculture.CAP.AdjustmentRate2013Tests
 import EuLawLean.Agriculture.CAP.Tests
 import EuLawLean.Agriculture.CAPTransition
 import EuLawLean.Agriculture.CAPTransitionTests
