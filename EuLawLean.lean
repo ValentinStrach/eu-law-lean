@@ -162,6 +162,8 @@ import EuLawLean.Transport.SesCovidMeasures
 import EuLawLean.Transport.SesCovidMeasuresTests
 import EuLawLean.Transport.RoadHaulageCrisis
 import EuLawLean.Transport.RoadHaulageCrisisTests
+import EuLawLean.Transport.OceanTradeAccess
+import EuLawLean.Transport.OceanTradeAccessTests
 import EuLawLean.Transport.VehicleRecyclability
 import EuLawLean.Transport.VehicleRecyclabilityTests
 import EuLawLean.Transport.RoadRates
