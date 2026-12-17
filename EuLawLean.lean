@@ -1726,6 +1726,8 @@ import EuLawLean.Statistics.DemographicStatistics
 import EuLawLean.Statistics.DemographicStatisticsTests
 import EuLawLean.Statistics.LabourCosts
 import EuLawLean.Statistics.LabourCostsTests
+import EuLawLean.Statistics.LabourCostSurvey1992
+import EuLawLean.Statistics.LabourCostSurvey1992Tests
 import EuLawLean.Statistics.GniVerificationIssues
 import EuLawLean.Statistics.GniVerificationIssuesTests
 import EuLawLean.Statistics.HealthStatistics
