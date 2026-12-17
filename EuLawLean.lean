@@ -1896,6 +1896,8 @@ import EuLawLean.Statistics.InvestmentSurveys
 import EuLawLean.Statistics.InvestmentSurveysTests
 import EuLawLean.Statistics.Geonom2000
 import EuLawLean.Statistics.Geonom2000Tests
+import EuLawLean.Statistics.LFSModules2008
+import EuLawLean.Statistics.LFSModules2008Tests
 import EuLawLean.Statistics.IndustrialActivitySurveys
 import EuLawLean.Statistics.IndustrialActivitySurveysTests
 import EuLawLean.Statistics.JobVacancies
