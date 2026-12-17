@@ -379,6 +379,8 @@ import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
+import EuLawLean.Fisheries.GabonAgreement1998
+import EuLawLean.Fisheries.GabonAgreement1998Tests
 import EuLawLean.Fisheries.IattcMeasures
 import EuLawLean.Fisheries.IattcMeasuresTests
 import EuLawLean.Fisheries.MadagascarAllocation
