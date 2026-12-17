@@ -1,0 +1,17 @@
+{
+  "32013R1414": {
+    "version": "32013R1414",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All three articles modelled: the Annex weightings as data (Art. 1), back-payments and retrospective adjustments with the recovery window (Art. 2), entry into force on the publication day (Art. 3). The parity and exchange-rate columns of the Annex are read only, not modelled."
+  }
+}

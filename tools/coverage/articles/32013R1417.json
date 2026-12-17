@@ -1,0 +1,29 @@
+{
+  "32013R1417": {
+    "version": "02013R1417-20131228",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "partly": [],
+    "note": "All nine articles modelled: the recipient categories and scope (Art. 1), process and Union property (Art. 2), linguistic regime (Art. 3), validity bounds (Art. 4), personal data and the fingerprint fallback (Art. 5), technical specifications (Art. 6), committee procedure (Art. 7), repeal and transitional provisions (Art. 8), and entry into force (Art. 9). Annexes I and II are not modelled; Annex II restarts its own article numbering."
+  }
+}

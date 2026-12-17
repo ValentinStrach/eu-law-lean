@@ -1,0 +1,32 @@
+{
+  "31998R2762": {
+    "version": "31998R2762",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10"
+    ],
+    "partly": [
+      "2",
+      "3",
+      "7"
+    ],
+    "note": "Arts. 2, 3 and 7 replace salary, allowance and Annex VII tables that the CELLAR text renders as placeholders, so they are cited but not modelled; Arts. 1, 4, 5, 6, 8, 9 and 10 are modelled on their readable content."
+  }
+}
