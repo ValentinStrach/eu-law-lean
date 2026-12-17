@@ -778,6 +778,8 @@ import EuLawLean.Consumer.TextileLabellingTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.EmploymentMeasures1984
 import EuLawLean.Social.EmploymentMeasures1984Tests
+import EuLawLean.Social.OELValues1991
+import EuLawLean.Social.OELValues1991Tests
 import EuLawLean.Social.NoiseAtWork
 import EuLawLean.Social.NoiseAtWorkTests
 import EuLawLean.Social.VibrationAtWork
