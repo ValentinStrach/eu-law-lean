@@ -519,6 +519,8 @@ import EuLawLean.Fisheries.NorthEastAtlanticDeepSea2016
 import EuLawLean.Fisheries.NorthEastAtlanticDeepSea2016Tests
 import EuLawLean.Fisheries.Baltic2019
 import EuLawLean.Fisheries.Baltic2019Tests
+import EuLawLean.Fisheries.DataCollection2017
+import EuLawLean.Fisheries.DataCollection2017Tests
 import EuLawLean.Fisheries.Baltic2008
 import EuLawLean.Fisheries.Baltic2008Tests
 import EuLawLean.Fisheries.BlackSea2008
