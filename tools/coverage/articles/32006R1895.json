@@ -1,0 +1,54 @@
+{
+  "32006R1895": {
+    "version": "32006R1895",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "5",
+      "6",
+      "9",
+      "10",
+      "13",
+      "14",
+      "15",
+      "16",
+      "18",
+      "20",
+      "21"
+    ],
+    "partly": [
+      "2",
+      "4",
+      "7",
+      "8",
+      "11",
+      "12",
+      "17",
+      "19"
+    ],
+    "note": "Arts. 2, 4, 7, 8, 11, 12 and 17 replace salary, coefficient and kilometric tables, and Art. 19 has a three-decimal figure whose unit is ambiguous; they are cited but not modelled. The other articles are modelled on their readable content."
+  }
+}
