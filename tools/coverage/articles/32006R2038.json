@@ -1,0 +1,25 @@
+{
+  "32006R2038": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "9"
+    ],
+    "note": "Action groups, envelope and period, penalty criteria, mid-term evaluation and entry into force modelled. Arts. 1, 2, 5 and 7 are not. The OJ text is headed Regulation 1891/2006 and cites itself under that number; the CELEX title uses 2038/2006.",
+    "partly": [],
+    "version": "32006R2038"
+  }
+}

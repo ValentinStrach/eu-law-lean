@@ -1,0 +1,29 @@
+{
+  "31997R0023": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "5",
+      "9",
+      "11",
+      "12"
+    ],
+    "note": "Reference period, NACE scope, required information, transmission period, committee and entry into force modelled. Common provisions, units, collection, processing and implementing arrangements (Arts. 1, 4, 6 to 8, 10) are not; the Annex's special provisions are inputs.",
+    "partly": [],
+    "version": "31997R0023"
+  }
+}
