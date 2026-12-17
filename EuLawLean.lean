@@ -790,6 +790,8 @@ import EuLawLean.Institutions.RemunerationAdjustment2007
 import EuLawLean.Institutions.RemunerationAdjustment2007Tests
 import EuLawLean.Institutions.PensionContribution2012
 import EuLawLean.Institutions.PensionContribution2012Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2011
+import EuLawLean.Institutions.ThirdCountryWeightings2011Tests
 import EuLawLean.Institutions.RemunerationAdjustment2005
 import EuLawLean.Institutions.RemunerationAdjustment2005Tests
 import EuLawLean.Institutions.ThirdCountryWeightings2007

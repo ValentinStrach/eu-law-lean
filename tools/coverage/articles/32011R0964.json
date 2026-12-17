@@ -1,0 +1,18 @@
+{
+  "32011R0964": {
+    "version": "32011R0964",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "2",
+      "3"
+    ],
+    "partly": [
+      "1"
+    ],
+    "note": "Art. 1 is cited with its application date modelled, but the Annex weightings table is not parsed; the act is partial. Arts. 2 and 3 are fully modelled."
+  }
+}
