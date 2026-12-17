@@ -692,6 +692,8 @@ import EuLawLean.Social.SeafarersFinancialSecurity
 import EuLawLean.Social.SeafarersFinancialSecurityTests
 import EuLawLean.Social.SCEInvolvement
 import EuLawLean.Social.SCEInvolvementTests
+import EuLawLean.Social.SharpInjuries
+import EuLawLean.Social.SharpInjuriesTests
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Social.OldApplicableLegislation
 import EuLawLean.Social.OldApplicableLegislationTests
