@@ -1,6 +1,6 @@
 {
   "32008L0119": {
-    "version": "02008L0119-20191214",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -24,15 +24,15 @@
       "5",
       "6",
       "7",
-      "8"
-    ],
-    "partly": [
+      "8",
       "10",
       "11",
       "12",
       "13",
       "14"
     ],
-    "note": "Arts. 1 to 8 modelled on their operative content. The headings of the other listed articles were not located in the fetched consolidated text; they are cited only in the docstring. The act is partial; the detailed Annex provisions are not modelled."
+    "note": "Arts. 1 to 8 modelled on their operative content. The headings of the other listed articles were not located in the fetched consolidated text; they are cited only in the docstring. The act is partial; the detailed Annex provisions are not modelled. Completed in the December 17 wave: Arts. 10 to 14 (committee, stricter national rules, repeal of 91/629, entry into force, addressees)",
+    "partly": [],
+    "version": "02008L0119-20191214"
   }
 }

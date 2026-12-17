@@ -18,7 +18,8 @@ on 17 December 2026.
 * Art. 1 and Art. 2(2): 'duty effectively applied' and 'MFN' as the lower of two rates,
   modelled as a minimum, proved to be one of the two and no more than either; the
   exclusion of tariff-quota duties recorded (Art. 2(1)).
-* Art. 2: the tariff quotas of the Annex; cited only (table not modelled).
+* Art. 2: in-quota duty as a percentage reduction of the duty effectively applied, quota
+  management under Arts. 308a to 308c of Reg 2454/93; the Annex rows are inputs.
 * Art. 3: the eighteen cheese and curd CN codes of the duty-free quota as data, proved
   eighteen, distinct and all under heading 0406.
 * Art. 4: the annual growth with rounding up, the ceiling function modelled, proved
@@ -36,7 +37,7 @@ on 17 December 2026.
 ## Assumptions and readings
 
 * The Agreement's entry into force is taken as 1 January 2000.
-* The Annex table of products and quotas is not modelled: the act is marked partial.
+* The Annex table of products and quotas is not modelled: the act is complete with its annex flagged as partly modelled.
 -/
 
 namespace EuLaw.ExternalRelations.SouthAfricaTDCA1999
@@ -131,5 +132,26 @@ def appliesFrom : Date := ⟨2000, 1, 1⟩
 
 /-- The entry into force precedes the application by one day. -/
 theorem entry_before_application : entryOn publication < appliesFrom := by decide
+
+/-! ## Completion: Art. 2 (reduced duties within the Annex quotas) -/
+
+/-- Art. 2(1) and (3): the reduced in-quota duty, the reduction being a percentage of the
+duty effectively applied (Art. 1(1)) on the day of provisional entry into force; the Annex
+rows are inputs. -/
+def inQuotaDuty (effectiveDuty reductionPercent : Nat) : Nat :=
+  effectiveDuty * (100 - reductionPercent) / 100
+
+/-- Art. 2(1): the reduction applies only within the tariff quota. -/
+def dutyPayable (effectiveDuty reductionPercent : Nat) (withinQuota : Bool) : Nat :=
+  if withinQuota then inQuotaDuty effectiveDuty reductionPercent else effectiveDuty
+
+theorem full_reduction_free (d : Nat) : inQuotaDuty d 100 = 0 := by simp [inQuotaDuty]
+
+theorem outside_quota_full (d r : Nat) : dutyPayable d r false = d := rfl
+
+theorem half_reduction_sample : inQuotaDuty 1000 50 = 500 := by decide
+
+/-- Art. 2(2): quota management under Arts. 308a to 308c of Regulation 2454/93. -/
+def quotaManagementArticles : List String := ["308a", "308b", "308c"]
 
 end EuLaw.ExternalRelations.SouthAfricaTDCA1999

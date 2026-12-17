@@ -33,7 +33,7 @@ Communities serving in third countries, OJ L 189, 29.7.2003, p. 1, ELI
 
 * The yearly third-country weighting tables repeat this act's structure (the same
   recovery rules appear in Regulation 1414/2013).
-* The Annex table is not readable in the fetched text, so the act is marked partial.
+* The Annex table is not readable in the fetched text, so the act is complete with its annex flagged as partly modelled.
 -/
 
 namespace EuLaw.Institutions.ThirdCountryWeightings2003

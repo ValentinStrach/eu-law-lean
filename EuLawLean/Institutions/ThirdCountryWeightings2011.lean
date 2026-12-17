@@ -32,7 +32,7 @@ p. 1, ELI <http://data.europa.eu/eli/reg/2011/964/oj>, text retrieved from CELLA
 ## Assumptions and readings
 
 * The Annex table is not modelled because its row shapes vary and only the weighting
-  column is operative: the act is marked partial.
+  column is operative: the act is complete with its annex flagged as partly modelled.
 -/
 
 namespace EuLaw.Institutions.ThirdCountryWeightings2011

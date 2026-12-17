@@ -66,7 +66,7 @@ Checked figures and rules:
   treatment at least every four years.
 * Art. 18(1): Commission implementing act on common indicators by 19 June 2026, examination
   procedure (Art. 22(2)). Art. 18(2): Member States report by 19 June 2031 and every 5 years
-  thereafter. Art. 18(3): Commission report.
+  thereafter. Art. 18(3): Commission report (completion section).
 * Art. 19: dialogue with the European Parliament (annual invitation, resolutions).
 * Art. 20: more favourable provisions allowed; no reduction of protection on implementation.
 * Art. 21: personal data only where necessary for a task; safeguards for the special categories of
@@ -855,5 +855,75 @@ theorem exampleFramework_compliant : exampleFramework.compliant = true := by dec
 theorem decisions_need_party_rights :
     ({ exampleFramework with forms := [.opinion, .decision] } : Framework).compliant = false := by
   decide
+
+/-! ## Completion: Arts. 14, 15, 18(3) and 19 -/
+
+/-- Art. 14: the partners with which equality bodies must have cooperation mechanisms. -/
+inductive CooperationPartner where
+  | otherEqualityBodySameState
+  | labourInspectorate
+  | socialPartners
+  | civilSociety
+  | otherMemberStateBody
+  | unionOrInternationalBody
+  deriving DecidableEq, Repr
+
+def cooperationPartners : List CooperationPartner :=
+  [.otherEqualityBodySameState, .labourInspectorate, .socialPartners, .civilSociety,
+   .otherMemberStateBody, .unionOrInternationalBody]
+
+/-- Art. 14: mechanisms are in place for every listed partner. -/
+def cooperationCompliant (hasMechanism : CooperationPartner → Bool) : Bool :=
+  cooperationPartners.all hasMechanism
+
+/-- Art. 15: consultation procedures exist, and the body may make, publish and request
+    follow-up of recommendations. -/
+structure Consultation where
+  consultedOnLegislation : Bool
+  mayRecommend : Bool
+  mayPublish : Bool
+  mayRequestFollowUp : Bool
+  deriving DecidableEq, Repr
+
+def Consultation.compliant (c : Consultation) : Bool :=
+  c.consultedOnLegislation && c.mayRecommend && c.mayPublish && c.mayRequestFollowUp
+
+/-- Art. 18(3): sources of the Commission report on the application and practical effects of the
+    Directive; it addresses independence and effectiveness using the Art. 18(1) indicators. The
+    text sets no date. -/
+inductive ReportSource where
+  | memberStateInformation
+  | equalityBodies
+  | unionNetworks
+  | civilSociety
+  | fundamentalRightsAgency
+  | genderEqualityInstitute
+  deriving DecidableEq, Repr
+
+structure CommissionReport where
+  usesMemberStateInformation : Bool
+  addressesIndependenceAndEffectiveness : Bool
+  basedOnIndicators : Bool
+  deriving DecidableEq, Repr
+
+def CommissionReport.compliant (r : CommissionReport) : Bool :=
+  r.usesMemberStateInformation && r.addressesIndependenceAndEffectiveness && r.basedOnIndicators
+
+/-- Art. 19(1)-(3): the European Parliament may invite the Commission annually and adopt
+    resolutions; the Commission takes their elements into account as appropriate, including
+    when reviewing the Directive. Parliament's steps are discretionary. -/
+structure Dialogue where
+  invitationsInYear : Nat
+  resolutionAdopted : Bool
+  commissionTookIntoAccount : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 19: the Commission's duty arises only when Parliament has expressed views. -/
+def Dialogue.compliant (d : Dialogue) : Bool :=
+  (d.invitationsInYear == 0 && !d.resolutionAdopted) || d.commissionTookIntoAccount
+
+theorem no_dialogue_no_duty :
+    ({ invitationsInYear := 0, resolutionAdopted := false,
+       commissionTookIntoAccount := false } : Dialogue).compliant = true := by decide
 
 end EuLaw.Social.EqualityBodies

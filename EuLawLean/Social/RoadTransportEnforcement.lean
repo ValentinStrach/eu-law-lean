@@ -1115,4 +1115,36 @@ def art12ExaminationProcedure : Bool := true
 /-- Art. 12(2) of 32006L0022: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
 def art12NoOpinionBars : Bool := true
 
+/-! ## Completion: Arts. 13, 14, 15 and 17 -/
+
+/-- Art. 13: aims of Commission implementing measures adopted under the Art. 12(2) procedure, at
+    the request of a Member State or on the Commission's own initiative. -/
+inductive ImplementingAim where
+  /-- Art. 13(a). -/
+  | commonApproach
+  /-- Art. 13(b). -/
+  | coherentInterpretation
+  /-- Art. 13(c). -/
+  | sectorDialogue
+  deriving DecidableEq, Repr
+
+/-- Art. 13: who may trigger an implementing measure. -/
+def implementingMeasureTriggered (memberStateRequest commissionInitiative : Bool) : Bool :=
+  memberStateRequest || commissionInitiative
+
+/-- Art. 14, second paragraph: pending agreements with third countries, the returns to the
+    Commission include data on checks of third-country vehicles. -/
+def returnsComplete (thirdCountryAgreement includesThirdCountryChecks : Bool) : Bool :=
+  thirdCountryAgreement || includesThirdCountryChecks
+
+theorem third_country_data_needed : returnsComplete false false = false := by decide
+
+/-- Art. 15: amendments of the Annexes to follow best practice use the Art. 12(2)
+    procedure. -/
+def annexUpdateProcedure : String := "Art. 12(2)"
+
+/-- Art. 17: Directive 88/599/EEC is repealed; references to it are read as references to this
+    Directive. -/
+def repealed : String := "Directive 88/599/EEC"
+
 end EuLaw.Social.RoadTransportEnforcement

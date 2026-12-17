@@ -94,8 +94,9 @@ Regulation". The Data Act applies from 12 September 2025 (its Art. 50); the date
   whenever the database was made.
 * Art. 6(3) is applied to both Art. 6(1) and 6(2) ("this Article").
 
-Not modelled: Art. 7(3) transfer and licensing, Art. 12 remedies, Art. 13 other rights,
-Art. 16(2), (3) communication and reports, Art. 17.
+Arts. 4(2), 7(3), 12, 13, 16(2), 16(3) and 17 are modelled in the completion section at the
+end of the file; Art. 16(3) "the end of the third year after" 1 January 1998 is read as
+31 December 2000.
 -/
 
 namespace EuLaw.Copyright.Databases
@@ -675,5 +676,52 @@ theorem art15_scope : Clause.excludesOptionalException.void = false := rfl
 /-- Art. 17 of 31996L0009: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art17Addressees : List String := ["Member States"]
+
+/-! ## Completion: Arts. 4(2), 7(3), 12, 13, 16(2)-(3) and 17 -/
+
+/-- Art. 4(2): where national law recognises collective works, the economic rights belong to
+    the person holding the copyright (an input); otherwise the Art. 4(1) author holds them. -/
+def economicRightsHolder (collectiveWorksRecognised : Bool) (author copyrightHolder : String) :
+    String :=
+  if collectiveWorksRecognised then copyrightHolder else author
+
+/-- Art. 7(3): ways in which the sui generis right may be dealt with. -/
+inductive Dealing where
+  | transfer
+  | assignment
+  | contractualLicence
+  deriving DecidableEq, Repr
+
+/-- Art. 7(3): every listed dealing is permitted. -/
+def Dealing.permitted : Dealing → Bool := fun _ => true
+
+/-- Art. 12: Member States provide appropriate remedies for infringement (adequacy is an
+    input). -/
+def remediesCompliant (appropriateRemedies : Bool) : Bool := appropriateRemedies
+
+/-- Art. 13: rules the Directive leaves untouched. -/
+inductive OtherRule where
+  | copyrightInContents | relatedRights | patents | tradeMarks | designs | nationalTreasures
+  | competition | unfairCompetition | tradeSecrets | security | confidentiality
+  | dataProtection | accessToDocuments | contractLaw
+  deriving DecidableEq, Repr
+
+/-- Art. 13: the Directive is without prejudice to each of these rules. -/
+def withoutPrejudice : OtherRule → Bool := fun _ => true
+
+/-- Art. 16(2): national provisions are communicated to the Commission (with the Art. 16(1)
+    reference). -/
+def transpositionFormalities (referencesDirective communicated : Bool) : Bool :=
+  referencesDirective && communicated
+
+/-- Art. 16(3): the Commission reports at the end of the third year after 1 January 1998 and
+    every three years thereafter; read as 31 December 2000, then every three years. The
+    report examines Arts. 8 and 9 and abuse of dominance, possibly non-voluntary licensing. -/
+def commissionReport (n : Nat) : Date := ⟨2000 + 3 * n, 12, 31⟩
+
+theorem first_report : commissionReport 0 = ⟨2000, 12, 31⟩ := rfl
+
+/-- Art. 17: the Directive is addressed to the Member States. -/
+def addressedToMemberStates : Bool := true
 
 end EuLaw.Copyright.Databases

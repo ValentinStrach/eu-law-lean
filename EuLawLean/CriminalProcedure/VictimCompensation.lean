@@ -704,4 +704,40 @@ theorem residence_not_required  [DecidableEq S] (c : Case S) (h : c.residence â‰
     individuals are reached through the national measures. -/
 def art21Addressees : List String := ["Member States"]
 
+/-! ## Completion: Arts. 3(3), 13(2), 15, 16 (meetings), 17(a) and 18(3)-(4) -/
+
+/-- Art. 3(3): Member States endeavour to keep the applicant's administrative formalities to a
+    minimum (an open standard, entered as an input). -/
+def formalitiesMinimal (keptToMinimum : Bool) : Bool := keptToMinimum
+
+/-- Art. 13(2): the Commission, with the Member States, establishes and publishes on the
+    internet a manual of the Art. 13(1) information and arranges its translations. -/
+structure Manual where
+  containsNotifiedInformation : Bool
+  publishedOnline : Bool
+  translated : Bool
+  deriving DecidableEq, Repr
+
+def Manual.compliant (m : Manual) : Bool :=
+  m.containsNotifiedInformation && m.publishedOnline && m.translated
+
+/-- Art. 15(2): the committee follows Arts. 3 and 7 of Decision 1999/468/EC (advisory
+    procedure); Art. 15(3): it adopts its rules of procedure. -/
+def committeeDecisionArticles : List Nat := [3, 7]
+
+/-- Art. 16, last sentence: the central contact points meet regularly. -/
+def contactPointsMeetRegularly : Bool := true
+
+/-- Art. 17(a): more favourable national provisions are allowed if compatible with the
+    Directive. -/
+def moreFavourableAllowed (moreFavourable compatible : Bool) : Bool :=
+  moreFavourable && compatible
+
+theorem incompatible_not_saved : moreFavourableAllowed true false = false := by decide
+
+/-- Art. 18(3)-(4): national measures refer to the Directive and the main provisions of
+    domestic law are communicated to the Commission. -/
+def transpositionFormalities (referencesDirective communicatesMainProvisions : Bool) : Bool :=
+  referencesDirective && communicatesMainProvisions
+
 end EuLaw.CriminalProcedure.VictimCompensation

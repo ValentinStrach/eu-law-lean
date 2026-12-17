@@ -120,7 +120,8 @@ whose content is left to implementing acts; these are Boolean inputs here. Amoun
 
 Not modelled: the content of implementing acts (labels, schedules, inspection procedures), the
 detailed rules of Arts. 3(3), 7(4), 9(4), 11(4), 12(2), 14(6), committee rules of procedure
-(Arts. 17(3)), Art. 19(2) and (3), Art. 21.
+(Arts. 17(3)), Art. 19(2) and (3). Art. 14(1) and (3) reporting and Art. 21 are in the completion
+section at the end of the file; quality standards of Arts. 4, 5 and 15 are Boolean inputs.
 -/
 
 namespace EuLaw.Agriculture.OrnamentalPlants
@@ -843,5 +844,29 @@ def soundMaterial : Material :=
 theorem compliant_sale_exists :
     ({ material := soundMaterial, inLots := true, labelOrDocument := true } : Sale).mayMarket
       = true := by decide
+
+/-! ## Completion: Art. 14(1) and (3), Art. 21 -/
+
+/-- Art. 14(1) and (3): trials or tests on samples check compliance, harmonise the technical
+    methods of examination, and progress reports go to the Commission and the Art. 17
+    committee; Art. 14 (consolidated (4)): where organisms of Directive 77/93/EEC are concerned,
+    the Standing Committee on Plant Health is notified and consulted on Community protocols. -/
+structure TrialReport where
+  sentToCommission : Bool
+  submittedToCommittee : Bool
+  plantHealthOrganisms : Bool
+  plantHealthCommitteeConsulted : Bool
+  deriving DecidableEq, Repr
+
+def TrialReport.compliant (r : TrialReport) : Bool :=
+  r.sentToCommission && r.submittedToCommittee &&
+    (!r.plantHealthOrganisms || r.plantHealthCommitteeConsulted)
+
+theorem plant_health_consultation :
+    ({ sentToCommission := true, submittedToCommittee := true, plantHealthOrganisms := true,
+       plantHealthCommitteeConsulted := false } : TrialReport).compliant = false := by decide
+
+/-- Art. 21: the Directive is addressed to the Member States. -/
+def addressedToMemberStates : Bool := true
 
 end EuLaw.Agriculture.OrnamentalPlants

@@ -1,6 +1,5 @@
 {
   "32002R2265": {
-    "version": "32002R2265",
     "articles": [
       "1",
       "2",
@@ -15,18 +14,18 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
       "4",
       "5",
       "6",
+      "7",
       "8",
       "9",
       "10"
     ],
-    "partly": [
-      "2",
-      "7"
-    ],
-    "note": "Arts. 2 and 7 replace salary and Annex VII tables rendered as placeholders in the CELLAR text, and the Art. 6(2) weightings table likewise; they are cited but not modelled. The other articles are modelled on their readable content."
+    "note": "Arts. 2 and 7 replace salary and Annex VII tables rendered as placeholders in the CELLAR text, and the Art. 6(2) weightings table likewise; they are cited but not modelled. The other articles are modelled on their readable content. Completed in the December 17 wave: Arts. 1(a), 2, 6 and 7 tables (salaries, other servants' salaries, weightings, Annex VII daily allowances) read from the OJ PDF, since the CELLAR text renders them as placeholders.",
+    "partly": [],
+    "version": "32002R2265"
   }
 }

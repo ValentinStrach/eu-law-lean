@@ -1,6 +1,5 @@
 {
   "32005R2104": {
-    "version": "32005R2104",
     "articles": [
       "1",
       "2",
@@ -25,28 +24,28 @@
     ],
     "covered": [
       "1",
+      "2",
+      "3",
       "4",
       "5",
       "6",
       "7",
       "8",
       "9",
+      "10",
+      "11",
       "12",
       "13",
       "14",
       "15",
+      "16",
       "17",
       "18",
       "19",
       "20"
     ],
-    "partly": [
-      "2",
-      "3",
-      "10",
-      "11",
-      "16"
-    ],
-    "note": "Arts. 2, 3, 10, 11 and 16 replace salary and coefficient tables; they are cited but not modelled. The other articles are modelled on their readable content."
+    "note": "Arts. 2, 3, 10, 11 and 16 replace salary and coefficient tables; they are cited but not modelled. The other articles are modelled on their readable content. Completed in the December 17 wave: Arts. 2, 3, 10, 11 and 16 tables (salaries, correction coefficients, other servants' salaries, Annex XIII table) read from the OJ PDF, since the CELLAR text has no table content.",
+    "partly": [],
+    "version": "32005R2104"
   }
 }

@@ -1,6 +1,6 @@
 {
   "32000R1362": {
-    "version": "02000R1362-20200813",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -12,15 +12,15 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
+      "4",
       "5",
       "6",
       "7"
     ],
-    "partly": [
-      "2",
-      "4"
-    ],
-    "note": "Art. 2's Annex quotas table and Art. 4's amendment mechanics are cited but not modelled; the other articles are modelled on their readable content. Partial."
+    "note": "Art. 2's Annex quotas table and Art. 4's amendment mechanics are cited but not modelled; the other articles are modelled on their readable content. Partial. Completed in the December 17 wave: Arts. 2 (in-quota duty, quota management, export documents, 6 % duty of quota 09.1857, quota years, last opening of 09.1847, 2500-unit vehicles quota) and 4 (Commission adaptations); the Annex table is flagged as partly modelled.",
+    "partly": [],
+    "version": "02000R1362-20200813"
   }
 }

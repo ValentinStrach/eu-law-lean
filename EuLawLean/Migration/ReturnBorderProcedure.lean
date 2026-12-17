@@ -66,7 +66,7 @@ is reused from `EuLaw.Migration.Return`.
 * Art. 9: amendments to Regulation 2021/1148: "solidarity action", external assigned revenue,
   a Union contribution of up to 100 % of eligible expenditure for solidarity actions (new
   Art. 12(7a)), reporting, Annex II, Annex VI codes (Table 1 code 030; Table 3 codes 005 to 009).
-* Art. 10: challenge by public authorities under national law (not modelled).
+* Art. 10: challenge by public authorities under national law (completion section).
 * Art. 11: computation of periods: the day of the event does not count; weeks end on the same
   weekday; Saturdays, Sundays and official holidays included; a time limit ending on one of
   them ends on the next working day.
@@ -686,5 +686,14 @@ def table3Codes : List (Nat × String) :=
 
 /-- Art. 9(3): the contribution for a solidarity action is within the cap. -/
 def solidarityShareLawful (shareBp : Nat) : Bool := shareBp ≤ solidarityMaxShareBp
+
+/-! ## Completion: Art. 10 -/
+
+/-- Art. 10: the Regulation does not affect the possibility, under national law, for public
+    authorities to challenge administrative or judicial decisions; the Regulation itself neither
+    grants nor removes it. -/
+def publicAuthorityMayChallenge (nationalLawAllows : Bool) : Bool := nationalLawAllows
+
+theorem challenge_follows_national_law (b : Bool) : publicAuthorityMayChallenge b = b := rfl
 
 end EuLaw.Migration.ReturnBorderProcedure

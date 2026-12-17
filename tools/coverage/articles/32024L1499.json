@@ -31,12 +31,23 @@
     "covered": [
       "1",
       "2",
+      "3",
+      "4",
+      "5",
       "6",
+      "7",
       "8",
       "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
       "15",
       "16",
       "17",
+      "18",
+      "19",
       "20",
       "21",
       "22",
@@ -46,20 +57,8 @@
       "26"
     ],
     "deleted": [],
-    "note": "Shared standards reuse EqualityBodies. Qualitative assessments, national admissibility and the first reporting anchor are inputs. Parliament’s discretionary activities and the detailed implementing indicators are not modelled.",
-    "partly": [
-      "3",
-      "4",
-      "5",
-      "7",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "18",
-      "19"
-    ],
+    "note": "Shared standards reuse EqualityBodies. Qualitative assessments, national admissibility and the first reporting anchor are inputs. Parliament’s discretionary activities and the detailed implementing indicators are not modelled. Completed in the December 17 wave: reclassified: Arts. 3 to 5, 7 and 10 to 14 are modelled through the shared EqualityBodies standards per mandate and Arts. 18 and 19 by Indicators and CommissionReport; qualitative adequacy stays a Boolean input",
+    "partly": [],
     "version": "32024L1499"
   }
 }

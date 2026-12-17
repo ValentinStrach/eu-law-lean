@@ -133,4 +133,33 @@ def inTime (deadline d : Date) : Bool := decide (d.toDays ≤ deadline.toDays)
 theorem report_in_time : inTime (annualReportDeadline 2000) ⟨2000, 8, 31⟩ = true := by decide
 theorem report_late : inTime (annualReportDeadline 2000) ⟨2000, 9, 1⟩ = false := by decide
 
+/-! ## Completion: Arts. 10 to 14 -/
+
+/-- Art. 10(1)-(2): the Commission is assisted by the Standing Committee on the
+Food Chain and Animal Health (Art. 58 of Regulation 178/2002); Arts. 5 and 7 of
+Decision 1999/468/EC apply and the period of Art. 5(6) is three months. -/
+def committee : String := "Standing Committee on the Food Chain and Animal Health"
+def art5_6PeriodMonths : Nat := 3
+
+/-- Art. 11: Member States may keep or apply stricter national provisions for the
+protection of calves, provided they inform the Commission. -/
+def stricterNationalRuleAllowed (stricter informedCommission : Bool) : Bool :=
+  stricter && informedCommission
+
+theorem stricter_needs_information : stricterNationalRuleAllowed true false = false := by decide
+
+/-- Art. 12: Directive 91/629/EEC is repealed; references to it are read as
+references to this Directive per the correlation table in Annex III. -/
+def repealed : String := "Directive 91/629/EEC"
+
+/-- Art. 13: entry into force on the twentieth day following publication
+(OJ L 10, 15.1.2009). -/
+def publication : Date := ⟨2009, 1, 15⟩
+def entersIntoForce : Date := entryIntoForce publication (some .twentiethDay)
+
+theorem in_force_4_february_2009 : entersIntoForce = ⟨2009, 2, 4⟩ := by decide
+
+/-- Art. 14: the Directive is addressed to the Member States. -/
+def addressedToMemberStates : Bool := true
+
 end EuLaw.Agriculture.Calves2008

@@ -1,6 +1,6 @@
 {
   "31999R2793": {
-    "version": "01999R2793-20040501",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -14,6 +14,7 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
       "4",
       "5",
@@ -22,9 +23,8 @@
       "8",
       "9"
     ],
-    "partly": [
-      "2"
-    ],
-    "note": "Art. 2's Annex table of products and quotas is cited but not modelled; the MFN definition of Art. 2(2) is modelled. The other articles are modelled on their readable content. Partial."
+    "note": "Art. 2's Annex table of products and quotas is cited but not modelled; the MFN definition of Art. 2(2) is modelled. The other articles are modelled on their readable content. Partial. Completed in the December 17 wave: Art. 2 (in-quota duty as a percentage reduction, quota management); the Annex table of products and quotas is flagged as partly modelled.",
+    "partly": [],
+    "version": "01999R2793-20040501"
   }
 }

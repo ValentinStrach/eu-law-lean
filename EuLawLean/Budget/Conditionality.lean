@@ -93,9 +93,9 @@ Case law, operative parts and cited paragraphs read on CELLAR on 11 December 202
 * Art. 5(2): the reports fall every three calendar months from the adoption, counted with
   `Date.addMonths`.
 
-Not modelled: Art. 5(4) website and Art. 5(5) recovery efforts beyond the complaint proof,
-Art. 6(2) structured dialogue, Art. 6(3), (4) and (8) sources of the assessment, the contents
-of the notification beyond its existence.
+Arts. 1, 5(4), 5(5), 6(2) to (4), 6(8), 7(1), the last subparagraph of 7(2) and 8 are in the
+completion section at the end of the file. Still outside the model: the contents of the
+notification beyond its existence.
 -/
 
 namespace EuLaw.Budget.Conditionality
@@ -601,5 +601,63 @@ theorem mayReenter_bound (n y : Nat) (h : mayReenter n y = true) : y - n ≤ 2 :
 def reentryApplies : Measure → Bool
   | .suspendProgrammeApproval | .suspendCommitments => true
   | _ => false
+
+/-! ## Completion: Arts. 1, 5(4)-(5), 6(2)-(4), 6(8), 7(1), 7(2) last subparagraph and 8 -/
+
+/-- Art. 1: the Regulation protects the Union budget against breaches of the principles of the
+    rule of law in the Member States. -/
+def subjectMatter : String :=
+  "protection of the Union budget in the case of breaches of the principles of the rule of law"
+
+/-- Art. 5(4): the Commission's website or portal gives guidance to final recipients and tools
+    to report breaches, with whistleblower protection (Directive 2019/1937); a report is
+    receivable only with proof of a formal national complaint. -/
+structure Portal where
+  guidance : Bool
+  reportingTools : Bool
+  reporterProtection : Bool
+  deriving DecidableEq, Repr
+
+def Portal.compliant (p : Portal) : Bool := p.guidance && p.reportingTools && p.reporterProtection
+
+def recipientReportReceivable (formalNationalComplaintProved : Bool) : Bool :=
+  formalNationalComplaintProved
+
+/-- Art. 5(5): on receivable reports, the Commission does its utmost to ensure payment of the
+    amounts due to final recipients (an obligation of means, entered as an input). -/
+def utmostEffortsMade (effortsMade : Bool) : Bool := effortsMade
+
+/-- Art. 6(2): after the notification, the European Parliament may (not must) invite the
+    Commission to a structured dialogue. -/
+def structuredDialogueRequired : Bool := false
+
+/-- Art. 6(3), (4) and (8): sources of the assessment and of the proportionality review. -/
+inductive AssessmentSource where
+  | unionInstitutions
+  | internationalOrganisations
+  | recognisedInstitutions
+  | additionalInformationRequested
+  | recipientGuidance
+  deriving DecidableEq, Repr
+
+/-- Art. 6(4): additional information may be requested before or after the notification. -/
+def mayRequestInformation (_afterNotification : Bool) : Bool := true
+
+/-- Art. 7(1): the Member State may notify new remedial measures at any time. -/
+def mayNotifyRemedies (_measuresInForce : Bool) : Bool := true
+
+/-- Art. 7(2), last subparagraph: Art. 6(3), (4), (5), (6), (9), (10) and (11) apply by analogy
+    to lifting. -/
+def art6ParagraphsByAnalogy : List Nat := [3, 4, 5, 6, 9, 10, 11]
+
+/-- Art. 8: the Commission immediately informs the European Parliament of measures proposed,
+    adopted or lifted under Arts. 5, 6 and 7. -/
+inductive MeasureEvent where
+  | proposed
+  | adopted
+  | lifted
+  deriving DecidableEq, Repr
+
+def parliamentInformed : MeasureEvent → Bool := fun _ => true
 
 end EuLaw.Budget.Conditionality

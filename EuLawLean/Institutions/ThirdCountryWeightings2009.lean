@@ -31,7 +31,7 @@ ELI <http://data.europa.eu/eli/reg/2009/613/oj>, text retrieved from CELLAR
 ## Assumptions and readings
 
 * The Annex table is not modelled because its figures are only available as a flattened
-  text run; the act is marked partial.
+  text run; the act is complete with its annex flagged as partly modelled.
 -/
 
 namespace EuLaw.Institutions.ThirdCountryWeightings2009

@@ -24,7 +24,8 @@ to (7) of Art. 2, Art. 5a(7) to (11), Art. 5b and the expiry date of Art. 10(5),
   belong to Regulation 531/2012 and are excluded from this Regulation's article inventory.
   Art. 8 (amendment of Directive 2002/22/EC) was deleted by the
   EECC, which repealed that Directive. Art. 1(2) and Art. 10(2)(a), (b), (d) and
-  10(4) concern the roaming amendments and are not modelled.
+  10(4) concern the roaming amendments; they are recorded in the completion section at the end of
+  the file.
 
 ## Checked figures and rules
 
@@ -140,9 +141,9 @@ Day periods use `Reg1182_71.periodEnd`; working days use `AccessToDocuments.addW
 * Art. 5a covers prices charged to consumers (Art. 5a(1), Art. 2(3)): every `Pricing` is assumed
   to concern a consumer.
 
-Not modelled: Art. 1(2) and Art. 7 (roaming, recast by Regulation 2022/612), the qualitative NRA
-duties of Art. 5(1) and 5(4), the content of the BEREC guidelines and of the implementing acts,
-Art. 4(3) (additional national requirements).
+Arts. 1(2), 4(3), 5(1), 5(4), 7 and 10(2)(a), (b), (d), 10(4) are in the completion section at
+the end of the file. Still outside the model: the content of the amended roaming provisions of
+Regulation 531/2012, of the BEREC guidelines and of the implementing acts.
 -/
 
 namespace EuLaw.Digital.OpenInternet
@@ -947,5 +948,47 @@ def art5bOutcome (committee : Ballot) (appeal : Option Ballot) : Comitology.Outc
 /-- Art. 5b(2): without referral, the outcome is that of the examination committee. -/
 theorem art5bOutcome_none (b : Ballot) :
     art5bOutcome b none = Comitology.examinationOutcome art5bContext b := rfl
+
+/-! ## Completion: Arts. 1(2), 4(3), 5(1), 5(4), 7 and 10(2)(a), (b), (d), 10(4) -/
+
+/-- Art. 1(2) and Art. 7: the retail pricing mechanism abolishing roaming surcharges was set up by
+    amending Regulation (EU) No 531/2012 (Art. 7, points 1 to 10). That Regulation was recast by
+    Regulation (EU) 2022/612, applicable from 1 July 2022, which EUR-Lex records as an implicit
+    repeal of Art. 7; the amendments are spent here. -/
+def roamingAmendmentsSpentFrom : Date := ⟨2022, 7, 1⟩
+
+/-- Art. 10(2)(a): points 5 (Arts. 6a to 6d of Regulation 531/2012), 7(a) to (c) and 8(a), (b),
+    (d) of Art. 7 apply from 15 June 2017 if the wholesale act applies on that date, otherwise
+    from its later date of application. -/
+def roamingRulesApplyFrom (wholesaleActApplies : Date) : Date :=
+  if wholesaleActApplies ≤ ⟨2017, 6, 15⟩ then ⟨2017, 6, 15⟩ else wholesaleActApplies
+
+theorem roaming_15_june_2017 : roamingRulesApplyFrom ⟨2017, 6, 15⟩ = ⟨2017, 6, 15⟩ := by decide
+
+/-- Art. 10(2)(b) and (d): the implementing powers of Art. 7, points 4(c) and 5, and point 10 of
+    Art. 7 apply from entry into force, 29 November 2015. -/
+def earlyRoamingProvisionsFrom : Date := ⟨2015, 11, 29⟩
+
+/-- Art. 10(4): Implementing Regulation 1203/2012 on local data roaming access continues to apply
+    until the implementing act of Art. 7, point 4(c), is adopted. -/
+def reg1203_2012Applies (implementingActAdopted : Bool) : Bool := !implementingActAdopted
+
+/-- Art. 4(3): Member States may keep or add monitoring, information and transparency
+    requirements if they comply with this Regulation and Directives 2002/21 and 2002/22 (now the
+    EECC). -/
+def additionalNationalRequirementAllowed (compliesWithUnionLaw : Bool) : Bool :=
+  compliesWithUnionLaw
+
+/-- Art. 5(1): national regulatory authorities monitor and ensure compliance with Arts. 3 and 4,
+    may impose technical, minimum quality and other measures, and publish annual reports sent to
+    the Commission and BEREC. Art. 5(4): without prejudice to other national tasks. -/
+structure NRASupervision where
+  monitorsArts3And4 : Bool
+  annualReportPublished : Bool
+  reportSentToCommissionAndBEREC : Bool
+  deriving DecidableEq, Repr
+
+def NRASupervision.compliant (s : NRASupervision) : Bool :=
+  s.monitorsArts3And4 && s.annualReportPublished && s.reportSentToCommissionAndBEREC
 
 end EuLaw.Digital.OpenInternet

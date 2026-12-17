@@ -120,9 +120,9 @@ justification test (`Test`), the kinds of proceedings and the burden-of-proof sh
   2007 or from the date chosen by a deferring Member State, capped at 21 December 2009.
 * Art. 8(2): a prior upper limit is non-compliant when it is below the loss suffered.
 
-Not modelled: Art. 7 (non-regression), Art. 8(4) (national time limits), Art. 9(2) (more
-favourable rules of evidence), Art. 11 (dialogue), Art. 13 (compliance of laws and contracts),
-Art. 15 (dissemination), Art. 17(2) and Art. 19; the standards of Directive 2024/1499.
+Arts. 6, 7, 8(4), 9(2), 11, 13, 15, 16(2) and 17 are modelled in the completion section at the
+end of the file. Art. 19 (addressees) needs no model. Still outside the model: the standards of
+Directive 2024/1499.
 -/
 
 namespace EuLaw.Social.GenderGoodsServices
@@ -685,5 +685,88 @@ theorem dates_in_order :
 /-- Art. 19 of 32004L0113: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art19Addressees : List String := ["Member States"]
+
+/-! ## Completion: Arts. 6, 7, 8(4), 9(2), 11, 13, 15 and the remaining duties -/
+
+/-- Art. 6: positive action. Equal treatment does not prevent specific measures to prevent or
+    compensate for disadvantages linked to sex. -/
+def positiveActionPermitted (preventsOrCompensatesSexDisadvantage : Bool) : Bool :=
+  preventsOrCompensatesSexDisadvantage
+
+/-- Art. 7(1) and (2): minimum requirements. A national rule may be more favourable to equal
+    treatment, but implementing the Directive may never reduce the existing level of protection.
+    Levels are ordinal scores. -/
+def nationalLevelCompliant (existingLevel newLevel : Nat) : Bool :=
+  decide (existingLevel ≤ newLevel)
+
+theorem no_regression : nationalLevelCompliant 3 2 = false := by decide
+theorem more_favourable_ok : nationalLevelCompliant 3 5 = true := by decide
+
+/-- Art. 8(4): Art. 8(1) and (3) are without prejudice to national time limits for actions. -/
+def actionAdmissible (withinNationalTimeLimit considersWronged : Bool) : Bool :=
+  withinNationalTimeLimit && procedureAvailable considersWronged true
+
+/-- Art. 9(2): Member States may adopt rules of evidence more favourable to plaintiffs; the
+    burden shift of Art. 9(1) is then a floor. -/
+def burdenOnRespondent (cl : Claimant) (p : Proceedings)
+    (inquisitorialShift primaFacie moreFavourableNationalRule : Bool) : Bool :=
+  burdenShifts cl p inquisitorialShift primaFacie || (cl.mayAct && moreFavourableNationalRule)
+
+theorem national_rule_extends (cl : Claimant) (p : Proceedings) (i f : Bool) :
+    burdenShifts cl p i f = true → burdenOnRespondent cl p i f false = true := by
+  intro h; simp [burdenOnRespondent, h]
+
+/-- Art. 11: Member States encourage dialogue with stakeholders that have a legitimate interest
+    under national law and practice in fighting sex discrimination in goods and services. -/
+def dialoguePartner (legitimateInterest : Bool) : Bool := legitimateInterest
+
+/-- Art. 13: compliance. A provision contrary to equal treatment is abolished if it is a law,
+    regulation or administrative provision (Art. 13(a)), and is or may be declared null and void
+    or amended if it is a contractual provision, internal rule of an undertaking or rule of an
+    association (Art. 13(b)). -/
+inductive ProvisionKind where
+  | lawOrRegulation
+  | contractOrInternalRule
+  deriving DecidableEq, Repr
+
+inductive ComplianceMeasure where
+  | abolished
+  | nullOrAmended
+  deriving DecidableEq, Repr
+
+def complianceMeasure : ProvisionKind → ComplianceMeasure
+  | .lawOrRegulation => .abolished
+  | .contractOrInternalRule => .nullOrAmended
+
+/-- Art. 14: penalties may comprise compensation to the victim; they are notified by
+    21 December 2007 and amendments without delay. -/
+def penaltiesNotification : Date := ⟨2007, 12, 21⟩
+
+theorem penalties_with_transposition : penaltiesNotification = transpositionDeadline := rfl
+
+/-- Art. 15: the national provisions are brought to the attention of the persons concerned by
+    all appropriate means throughout the territory. -/
+def disseminationDuty : Bool := true
+
+/-- Art. 16(1)-(2): the Commission's summary report reviews the use of sex in premiums and
+    benefits (Art. 5) and takes account of stakeholders' views. -/
+structure CommissionReport where
+  reviewsArt5Practice : Bool
+  stakeholderViews : Bool
+  deriving DecidableEq, Repr
+
+def CommissionReport.compliant (r : CommissionReport) : Bool :=
+  r.reviewsArt5Practice && r.stakeholderViews
+
+/-- Art. 17(1)-(2): national measures refer to the Directive, and their text and the main
+    provisions in the field are communicated to the Commission. -/
+structure Transposition where
+  inForceBy : Date
+  referencesDirective : Bool
+  communicated : Bool
+  deriving DecidableEq, Repr
+
+def Transposition.timely (t : Transposition) : Bool :=
+  decide (t.inForceBy ≤ transpositionDeadline) && t.referencesDirective && t.communicated
 
 end EuLaw.Social.GenderGoodsServices

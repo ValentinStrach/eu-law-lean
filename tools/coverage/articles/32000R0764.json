@@ -1,6 +1,5 @@
 {
   "32000R0764": {
-    "version": "32000R0764",
     "articles": [
       "1",
       "2",
@@ -19,6 +18,7 @@
       "1",
       "2",
       "3",
+      "4",
       "5",
       "6",
       "7",
@@ -28,9 +28,8 @@
       "11",
       "12"
     ],
-    "partly": [
-      "4"
-    ],
-    "note": "Art. 4 lists the cooperation areas; it is cited but its long list is not modelled (partial). The other articles are modelled on their operative content."
+    "note": "Art. 4 lists the cooperation areas; it is cited but its long list is not modelled (partial). The other articles are modelled on their operative content. Completed in the December 17 wave: Art. 4 (the ten cooperation areas, an illustrative list).",
+    "partly": [],
+    "version": "32000R0764"
   }
 }

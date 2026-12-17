@@ -29,8 +29,9 @@ p. 24, ELI <http://data.europa.eu/eli/reg/2013/1416/oj>, text retrieved from CEL
 ## Assumptions and readings
 
 * Coefficients are kept in basis points (134.8 % is 13480).
-* The table is flat text in the CELLAR document, so only sample rows are modelled: the
-  act is marked partial.
+* The table is flat text in the CELLAR document; it is parsed in full in `countryRows` (26
+  countries) and `placeCoefficients` (5 places), and the four sample rows are proved to be
+  rows of it.
 -/
 
 namespace EuLaw.Institutions.CorrectionCoefficients2013
@@ -116,5 +117,55 @@ theorem retroactive : (⟨2013, 7, 1⟩ : Date) < entryOn publication := by deci
 /-- The transfer coefficients apply only from 1 January 2014, after the entry into force.
 -/
 theorem transfer_in_future : entryOn publication < ⟨2014, 1, 1⟩ := by decide
+
+/-! ## Completion: the full table of Art. 2 -/
+
+/-- Art. 2: every country row of the table (columns 2, 3 and 4), in basis points. -/
+def countryRows : List CoefficientRow :=
+  [⟨"Bulgaria", 5750, 5680, 10000⟩,
+   ⟨"Czech Rep.", 8000, 7480, 10000⟩,
+   ⟨"Denmark", 13480, 13220, 13220⟩,
+   ⟨"Germany", 9680, 9650, 10000⟩,
+   ⟨"Estonia", 7890, 7920, 10000⟩,
+   ⟨"Ireland", 11300, 10580, 10580⟩,
+   ⟨"Greece", 9120, 9170, 10000⟩,
+   ⟨"Spain", 9630, 9130, 10000⟩,
+   ⟨"France", 11740, 10920, 10920⟩,
+   ⟨"Croatia", 8000, 7500, 10000⟩,
+   ⟨"Italy", 10440, 9790, 10000⟩,
+   ⟨"Cyprus", 8370, 8690, 10000⟩,
+   ⟨"Latvia", 7610, 7370, 10000⟩,
+   ⟨"Lithuania", 7190, 7110, 10000⟩,
+   ⟨"Hungary", 7610, 6700, 10000⟩,
+   ⟨"Malta", 8440, 8450, 10000⟩,
+   ⟨"Netherlands", 10890, 10560, 10560⟩,
+   ⟨"Austria", 10830, 10480, 10480⟩,
+   ⟨"Poland", 7300, 6600, 10000⟩,
+   ⟨"Portugal", 8310, 8510, 10000⟩,
+   ⟨"Romania", 6980, 6240, 10000⟩,
+   ⟨"Slovenia", 8540, 8060, 10000⟩,
+   ⟨"Slovakia", 8020, 7320, 10000⟩,
+   ⟨"Finland", 12370, 11490, 11490⟩,
+   ⟨"Sweden", 13290, 12440, 12440⟩,
+   ⟨"United Kingdom", 13920, 11350, 11350⟩]
+
+theorem countryRows_length : countryRows.length = 26 := rfl
+
+/-- Every sampled row is a row of the full table. -/
+theorem sample_in_full : sampleRows.all (countryRows.contains ·) = true := by decide
+
+/-- Art. 2, first subparagraph: places with their own remuneration coefficient (column 2
+only), in basis points. -/
+def placeCoefficients : List (String × Nat) :=
+  [("Bonn", 9490),
+   ("Karlsruhe", 9280),
+   ("Munich", 10820),
+   ("Varese", 9280),
+   ("Culham", 10760)]
+
+theorem placeCoefficients_length : placeCoefficients.length = 5 := rfl
+
+/-- No pension coefficient of the table is below 100. -/
+theorem pension_floor : countryRows.all (fun r => 10000 ≤ r.pension) = true := by decide
 
 end EuLaw.Institutions.CorrectionCoefficients2013

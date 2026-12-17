@@ -20,7 +20,7 @@ of measures to intensify the EC-Turkey customs union, OJ L 94, 14.4.2000, p. 1, 
   three-year amount of 5 million a year.
 * Art. 3: the beneficiaries as data, the Turkish State and regions plus seven other kinds
   of body, nine in all.
-* Art. 4: the cooperation areas; cited only (the list is long).
+* Art. 4: the ten cooperation areas (a) to (j), an illustrative list.
 * Art. 5: the form of support (grants) recorded.
 * Art. 6: the Commission administering the operations under the Financial Regulation.
 * Art. 7: the MED Committee of Regulation 1488/96, with the two articles of Decision
@@ -113,5 +113,34 @@ theorem entry_after_publication : publication < entryOn publication := by decide
 
 /-- Entry precedes the assessment deadline by two years. -/
 theorem entry_before_assessment : entryOn publication < assessmentDeadline := by decide
+
+/-! ## Completion: Art. 4 (cooperation areas) -/
+
+/-- Art. 4: the areas (a) to (j) in which projects and operations may in particular be
+financed. -/
+inductive CooperationArea where
+  | legislativeAlignment
+  | singleMarketAccess
+  | capitalMovements
+  | customsUnion
+  | agriculturalPolicy
+  | veterinaryPlantHealth
+  | communityProgrammes
+  | competitionConsumerInfoSociety
+  | justiceHomeAffairs
+  | democracyRuleOfLaw
+  deriving DecidableEq, Repr
+
+def cooperationAreas : List CooperationArea :=
+  [.legislativeAlignment, .singleMarketAccess, .capitalMovements, .customsUnion,
+   .agriculturalPolicy, .veterinaryPlantHealth, .communityProgrammes,
+   .competitionConsumerInfoSociety, .justiceHomeAffairs, .democracyRuleOfLaw]
+
+theorem cooperationAreas_length : cooperationAreas.length = 10 := rfl
+
+/-- Art. 4: the list is illustrative ("in particular"): a project outside it may still be
+financed if it serves the Regulation's objectives (input). -/
+def financeable (area : Option CooperationArea) (servesObjectives : Bool) : Bool :=
+  area.isSome || servesObjectives
 
 end EuLaw.ExternalRelations.TurkeyCustomsUnion2000
