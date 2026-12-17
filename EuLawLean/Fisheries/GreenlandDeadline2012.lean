@@ -137,7 +137,7 @@ theorem monthBefore_january (y day : Nat) (hy : 2 ≤ y) :
 /-- 31 March clamps to the actual Gregorian February length. -/
 theorem monthBefore_march31 (y : Nat) :
     monthBefore ⟨y, 3, 31⟩ = ⟨y, 2, if isLeapYear y then 29 else 28⟩ := by
-  rw [monthBefore_same_year (d := ⟨y, 3, 31⟩) (by decide) (by decide)] <;>
+  rw [monthBefore_same_year (d := ⟨y, 3, 31⟩) (by show (2:Nat) ≤ 3; decide) (by show (3:Nat) ≤ 12; decide)] <;>
     cases h : isLeapYear y <;> simp [daysInMonth, h]
 
 /-- The old round trip is only valid when the earlier month contains the
@@ -234,7 +234,7 @@ theorem earlier_snapshot_subset (y : Nat) (hy : 1 ≤ y) (s : Stock) (r : Date)
 theorem cod_information_dates (y : Nat) :
     informationDates y .codICESXIVNAFO1 = (⟨y, 9, 30⟩, ⟨y, 10, 31⟩) := by
   change (monthBefore ⟨y, 10, 31⟩, (⟨y, 10, 31⟩ : Date)) = _
-  rw [monthBefore_same_year (d := ⟨y, 10, 31⟩) (by decide) (by decide)] <;> rfl
+  rw [monthBefore_same_year (d := ⟨y, 10, 31⟩) (by show (2:Nat) ≤ 10; decide) (by show (10:Nat) ≤ 12; decide)] <;> rfl
 
 /-- Clamping is lossy: adding one month back does not recover 31 October. -/
 theorem cod_not_roundtrip (y : Nat) :
