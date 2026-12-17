@@ -776,6 +776,8 @@ import EuLawLean.Institutions.RemunerationAdjustment1995
 import EuLawLean.Institutions.RemunerationAdjustment1995Tests
 import EuLawLean.Institutions.RemunerationAdjustment1996
 import EuLawLean.Institutions.RemunerationAdjustment1996Tests
+import EuLawLean.Institutions.EUOSHA2019
+import EuLawLean.Institutions.EUOSHA2019Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
