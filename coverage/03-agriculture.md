@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 65 formalised, 50 partial (a few articles), 45 to do (formalised in Lean: 71.9 %). Articles: 950 of 3,148 covered (30.2 %), 625 partly, in the 114 of 115 modelled acts that have an article list; 62 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 66 formalised, 50 partial (a few articles), 44 to do (formalised in Lean: 72.5 %). Articles: 953 of 3,151 covered (30.2 %), 625 partly, in the 115 of 116 modelled acts that have an article list; 63 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -169,7 +169,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.60 Products subject to market organisation
 
-31 acts, 20 to do.
+31 acts, 19 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -177,7 +177,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31976R1513](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1513) | Reg 1513/76 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 1/0 |  | to do |
 | [31976R1518](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1518) | Reg 1518/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 21 of the cooperation... | 03, 11 | 0/0 | 3/3 | complete: Algeria: bran and sharps: Community approval, designation of the signatory, entry into force |
 | [31976R1519](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1519) | Reg 1519/76 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 2/0 |  | to do |
-| [31976R1520](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1520) | Reg 1520/76 | C | on imports of durum wheat originating in Morocco | 03, 11 | 1/0 |  | to do |
+| [31976R1520](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1520) | Reg 1520/76 | C | on imports of durum wheat originating in Morocco | 03, 11 | 1/0 | 3/3 | complete: Durum wheat imports from Morocco, Regulation 1520/76: the levy of Art. 13 of Regulation 2727/75 less 0.5 unit of account per tonne, modelled in tenths, the reduction proved never to exceed the base levy and to reduce it strictly above five tenths, with a sample (Art. 1); the Moroccan origin and direct transport modelled as a conjunction with its truth table (Art. 1); the subheading as data (Art. 1); application from the Interim Agreement entry kept as a parameter, with any later date proved to follow the entry into force (Art. 2); entry into force on the third day following the 28 June 1976 publication, computed to 1 July 1976 (Art. 3). |
 | [31976R1525](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1525) | Reg 1525/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 23 of the Cooperation... | 03, 11 | 0/0 | 3/3 | complete: Morocco: bran and sharps: Community approval, designation of the signatory, entry into force |
 | [31976R1526](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1526) | Reg 1526/76 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 2/0 |  | to do |
 | [31977R0482](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R0482) | Reg 482/77 | C | concluding the Agreement in the form of an Exchange of Letters between the European Economic Community and... | 03, 11 | 0/0 | 3/3 | complete: Morocco: wine with designation of origin: Community approval, designation of the signatory, entry into force |
