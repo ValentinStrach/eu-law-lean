@@ -750,6 +750,8 @@ import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
 import EuLawLean.Institutions.Weightings1987Tests
+import EuLawLean.Institutions.FoundationStaff1976
+import EuLawLean.Institutions.FoundationStaff1976Tests
 import EuLawLean.Institutions.MunichWeighting1992
 import EuLawLean.Institutions.MunichWeighting1992Tests
 import EuLawLean.Institutions.GreeceWeighting1997
