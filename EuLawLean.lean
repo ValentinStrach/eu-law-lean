@@ -1097,6 +1097,8 @@ import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
 import EuLawLean.Customs.FisheryDutySuspension
 import EuLawLean.Customs.FisheryDutySuspensionTests
+import EuLawLean.Customs.PeatClassification
+import EuLawLean.Customs.PeatClassificationTests
 import EuLawLean.Customs.PharmaceuticalInns
 import EuLawLean.Customs.PharmaceuticalInnsTests
 import EuLawLean.Customs.NewsprintDuties
