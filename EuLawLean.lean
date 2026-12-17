@@ -68,6 +68,8 @@ import EuLawLean.Trade.FastenerAntiDumping
 import EuLawLean.Trade.FastenerAntiDumpingTests
 import EuLawLean.ExternalRelations.IPA3
 import EuLawLean.ExternalRelations.IPA3Tests
+import EuLawLean.ExternalRelations.IsraelCooperationDecision
+import EuLawLean.ExternalRelations.IsraelCooperationDecisionTests
 import EuLawLean.ExternalRelations.NorwayExchangeLetters
 import EuLawLean.ExternalRelations.NorwayExchangeLettersTests
 import EuLawLean.ExternalRelations.HungaryInterimProcedures
