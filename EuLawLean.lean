@@ -782,6 +782,8 @@ import EuLawLean.Institutions.RemunerationAdjustment1997
 import EuLawLean.Institutions.RemunerationAdjustment1997Tests
 import EuLawLean.Institutions.RemunerationAdjustment2014
 import EuLawLean.Institutions.RemunerationAdjustment2014Tests
+import EuLawLean.Social.WorkEquipment2009
+import EuLawLean.Social.WorkEquipment2009Tests
 import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
