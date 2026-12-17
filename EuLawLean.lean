@@ -196,6 +196,8 @@ import EuLawLean.Trade.SwissAgreement1972Tests
 import EuLawLean.Transport.InfrastructureSupport
 import EuLawLean.Transport.CovidCertificateExtensions
 import EuLawLean.Transport.CovidCertificateExtensionsTests
+import EuLawLean.Transport.FrontierControls2008
+import EuLawLean.Transport.FrontierControls2008Tests
 import EuLawLean.Transport.SecureParkingAreas
 import EuLawLean.Transport.SecureParkingAreasTests
 import EuLawLean.Transport.SesCovidMeasures
