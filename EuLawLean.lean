@@ -511,6 +511,8 @@ import EuLawLean.Fisheries.BlackSea2014
 import EuLawLean.Fisheries.BlackSea2014Tests
 import EuLawLean.Fisheries.LiberiaAllocation2015
 import EuLawLean.Fisheries.LiberiaAllocation2015Tests
+import EuLawLean.Fisheries.NonSustainableFishing2012
+import EuLawLean.Fisheries.NonSustainableFishing2012Tests
 import EuLawLean.Fisheries.Baltic2008
 import EuLawLean.Fisheries.Baltic2008Tests
 import EuLawLean.Fisheries.BlackSea2008
