@@ -1332,6 +1332,8 @@ import EuLawLean.Trade.Tests
 import EuLawLean.Procurement.Thresholds
 import EuLawLean.Procurement.Value
 import EuLawLean.Programmes.AntiFraud
+import EuLawLean.Programmes.FP6Participation
+import EuLawLean.Programmes.FP6ParticipationTests
 import EuLawLean.Programmes.ErasmusIndicators
 import EuLawLean.Programmes.ErasmusIndicatorsTests
 import EuLawLean.Programmes.AgileDefence
