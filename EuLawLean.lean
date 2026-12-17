@@ -702,6 +702,8 @@ import EuLawLean.Institutions.MunichWeighting1992
 import EuLawLean.Institutions.MunichWeighting1992Tests
 import EuLawLean.Institutions.GreeceWeighting1997
 import EuLawLean.Institutions.GreeceWeighting1997Tests
+import EuLawLean.Institutions.RemunerationAdjustment1988
+import EuLawLean.Institutions.RemunerationAdjustment1988Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
