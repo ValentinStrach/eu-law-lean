@@ -249,6 +249,8 @@ import EuLawLean.AIAct.Timeline
 import EuLawLean.Agriculture.AegeanIslands
 import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
+import EuLawLean.Agriculture.GreekAgriculturalDevelopment1982
+import EuLawLean.Agriculture.GreekAgriculturalDevelopment1982Tests
 import EuLawLean.Agriculture.TraceElements
 import EuLawLean.Agriculture.TraceElementsTests
 import EuLawLean.Agriculture.PigInvestmentAids
