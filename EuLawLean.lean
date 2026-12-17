@@ -776,6 +776,8 @@ import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
 import EuLawLean.Institutions.RemunerationAdjustment2005
 import EuLawLean.Institutions.RemunerationAdjustment2005Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2007
+import EuLawLean.Institutions.ThirdCountryWeightings2007Tests
 import EuLawLean.Institutions.LaissezPasser2013
 import EuLawLean.Institutions.LaissezPasser2013Tests
 import EuLawLean.Institutions.IsraelJointCommittee1977
