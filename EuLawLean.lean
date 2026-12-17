@@ -515,6 +515,8 @@ import EuLawLean.Fisheries.NonSustainableFishing2012
 import EuLawLean.Fisheries.NonSustainableFishing2012Tests
 import EuLawLean.Fisheries.VesselCharacteristics2017
 import EuLawLean.Fisheries.VesselCharacteristics2017Tests
+import EuLawLean.Fisheries.NorthEastAtlanticDeepSea2016
+import EuLawLean.Fisheries.NorthEastAtlanticDeepSea2016Tests
 import EuLawLean.Fisheries.Baltic2008
 import EuLawLean.Fisheries.Baltic2008Tests
 import EuLawLean.Fisheries.BlackSea2008
