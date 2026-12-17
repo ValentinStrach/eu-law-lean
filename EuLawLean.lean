@@ -680,6 +680,8 @@ import EuLawLean.Social.EmploymentMeasures1984
 import EuLawLean.Social.EmploymentMeasures1984Tests
 import EuLawLean.Social.NoiseAtWork
 import EuLawLean.Social.NoiseAtWorkTests
+import EuLawLean.Social.VibrationAtWork
+import EuLawLean.Social.VibrationAtWorkTests
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Social.OldApplicableLegislation
 import EuLawLean.Social.OldApplicableLegislationTests
