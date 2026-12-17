@@ -1,0 +1,23 @@
+{
+  "32019R2180": {
+    "version": "32019R2180",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [],
+    "note": "All six articles modelled on their operative content. The Annex quality criteria and statistical concepts are recorded as data only, not modelled in detail."
+  }
+}
