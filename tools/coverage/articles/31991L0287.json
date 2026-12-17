@@ -1,0 +1,21 @@
+{
+  "31991L0287": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "All five articles modelled: DECT system, band and priority, the two dates, the report and the addressees. The ETS standard and CEPT Recommendation are external references (conformity Boolean).",
+    "partly": [],
+    "version": "31991L0287"
+  }
+}

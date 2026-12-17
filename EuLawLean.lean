@@ -857,6 +857,8 @@ import EuLawLean.Digital.EuropeanRepositoryAdvertisements
 import EuLawLean.Digital.EuropeanRepositoryAdvertisementsTests
 import EuLawLean.Digital.GsmBands
 import EuLawLean.Digital.GsmBandsTests
+import EuLawLean.Digital.DectBand
+import EuLawLean.Digital.DectBandTests
 import EuLawLean.Digital.DORA
 import EuLawLean.Digital.NIS2DORATests
 import EuLawLean.Digital.NonPersonalData
