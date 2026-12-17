@@ -65,9 +65,10 @@ against their text; none is modelled.
   above 20 mm; single-piece tariffs without special discounts, net of VAT, delivered to the
   addressee's premises, the least expensive where several items qualify.
 
-Not modelled: Art. 1 (subject matter), Art. 6(4) (Commission guidelines), Art. 9
-(confidentiality), Art. 10 (without prejudice clause), Art. 12 (committee procedure), the
-contents of Art. 11(a) to (d), and Annex criterion (b) on the size of parcels.
+Arts. 1, 3 to 12 are completed in the last section (subject matter, qualitative assessment
+elements, guidelines, evidence, publication, consumer information, confidentiality, the without
+prejudice clause, the review contents and the committee). Not modelled: Annex criterion (b) on
+the size of parcels.
 
 ## Assumptions
 
@@ -769,5 +770,81 @@ def art12ExaminationProcedure : Bool := true
 
 /-- Art. 12(2) of 32018R0644: no provision that a missing opinion bars adoption. -/
 def art12NoOpinionBars : Bool := false
+
+/-! ## Completion: Arts. 1 and 3 to 12 -/
+
+/-- Art. 1: the three subjects, in addition to Directive 97/67. -/
+inductive Subject where
+  | regulatoryOversight
+  | tariffTransparencyAndAssessment
+  | consumerInformation
+  deriving DecidableEq, Repr
+
+/-- Art. 4(2): changes reported within 30 days. -/
+def changeReportDays : Nat := 30
+
+/-- Art. 6(2): elements the authority must take into account; Art. 6(3): optional ones. -/
+inductive AssessmentElement where
+  | domesticAndRelevantTariffs
+  | uniformTariff
+  | volumesCostsQuality
+  | impactOnUsers
+  | specificPriceRegulation
+  | abuseOfDominance
+  deriving DecidableEq, Repr
+
+def AssessmentElement.mandatory : AssessmentElement → Bool
+  | .specificPriceRegulation => false
+  | .abuseOfDominance => false
+  | _ => true
+
+def assessmentComplete (considered : List AssessmentElement) : Bool :=
+  [AssessmentElement.domesticAndRelevantTariffs, .uniformTariff, .volumesCostsQuality,
+    .impactOnUsers].all considered.contains
+
+theorem optional_not_needed :
+    assessmentComplete [.domesticAndRelevantTariffs, .uniformTariff, .volumesCostsQuality,
+      .impactOnUsers] = true := by decide
+
+/-- Art. 6(4): the Commission sets methodology guidelines for those elements. -/
+def guidelinesBy : String := "Commission"
+
+/-- Art. 6(6): evidence within one month of the request; Art. 6(7): assessment to the Commission
+by 30 June with a non-confidential version (`assessmentDeadline` above); Art. 6(8): publication within one month. -/
+def evidenceDue (request : Date) : Date := request.addMonths 1
+
+def publicationDue (received : Date) : Date := received.addMonths 1
+
+theorem evidence_example : evidenceDue ⟨2026, 3, 15⟩ = ⟨2026, 4, 15⟩ := by decide
+
+/-- Art. 7: traders inform consumers, where possible and applicable, of cross-border delivery
+options, charges and, where applicable, their own complaint-handling policies (contracts under Directive
+2011/83). -/
+def traderMustInform (underDirective2011_83 crossBorderParcel : Bool) : Bool :=
+  underDirective2011_83 && crossBorderParcel
+
+/-- Art. 8: penalties effective, proportionate and dissuasive, notified by 23 November 2019. -/
+theorem penalties_notified_by : art8ApplicationDate = ⟨2019, 11, 23⟩ := rfl
+
+/-- Art. 9: confidential business information stays confidential. -/
+def mayDisclose (confidentialBusinessInformation : Bool) : Bool := !confidentialBusinessInformation
+
+/-- Art. 10: Union and national law, authorisations, social and employment rules and other
+information duties are unaffected unless the Regulation provides otherwise. -/
+def otherLawUnaffected (regulationProvidesOtherwise : Bool) : Bool := !regulationProvidesOtherwise
+
+/-- Art. 11(a) to (d): the minimum evaluation topics. -/
+inductive ReviewTopic where
+  | improvementAndAffordability
+  | deliveryLevelsAndECommerce
+  | nraDifficulties
+  | otherSingleMarketInitiatives
+  deriving DecidableEq, Repr
+
+/-- Art. 12: the Postal Directive Committee (Art. 21 of Directive 97/67), examination procedure
+(Art. 5 of Regulation 182/2011). -/
+def committee : String := "Postal Directive Committee"
+
+def procedureArticleOf182 : Nat := 5
 
 end EuLaw.Postal.ParcelDelivery

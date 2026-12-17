@@ -136,4 +136,90 @@ theorem not_before_march (agreementEntry : Date) :
   · assumption
   · exact Nat.le_refl _
 
+/-! ## Arts. 1 to 4 and 6 to 10: which procedure applies
+
+The article list of this act also carries an entry "27": it is the heading picked up from
+Art. 5's reference to Art. 27(2) and (3) of the Agreement (the consultation in the Joint
+Committee), modelled here as `consultationRoute`. -/
+
+/-- Situations the Regulation routes to a procedure. -/
+inductive Situation where
+  /-- Art. 1: levy products and CN 0711 90 50, 2003 10 10 under Art. 14(2), (4). -/
+  | levyAgriculture
+  /-- Art. 2: measures of Arts. 22 and 44(2) of the Agreement. -/
+  | jointCommitteeReferral
+  /-- Art. 3(1): practice justifying Community measures under Art. 33. -/
+  | practiceByPoland
+  /-- Art. 3(1): the same, for aid covered by Regulation 2423/88. -/
+  | practiceAidUnder2423
+  /-- Art. 3(2): practice that may trigger Polish measures under Art. 33. -/
+  | practiceByCommunity
+  /-- Art. 4: dumping under Art. 23 of the Agreement. -/
+  | dumping
+  /-- Art. 8: agricultural safeguard under Arts. 15 or 24. -/
+  | agriculturalSafeguard
+  /-- Arts. 5 and 6: safeguards under Arts. 24 or 25. -/
+  | otherSafeguard
+  deriving DecidableEq, Repr
+
+/-- The procedure used. -/
+inductive Procedure where
+  | cmoCommittee
+  | councilArt113
+  | antiDumpingReg2423
+  | commissionCompetitionCriteria
+  | arts5and6
+  deriving DecidableEq, Repr
+
+/-- Arts. 1 to 4 and 8. -/
+def procedure : Situation → Procedure
+  | .levyAgriculture => .cmoCommittee
+  | .jointCommitteeReferral => .councilArt113
+  | .practiceByPoland => .councilArt113
+  | .practiceAidUnder2423 => .antiDumpingReg2423
+  | .practiceByCommunity => .commissionCompetitionCriteria
+  | .dumping => .antiDumpingReg2423
+  | .agriculturalSafeguard => .cmoCommittee
+  | .otherSafeguard => .arts5and6
+
+/-- Art. 4 and the list entry "27": anti-dumping follows the consultation of Art. 27(2) and (3)(b) or (d) of the Agreement. -/
+def consultationRoute : String := "Agreement Art. 27(2) and (3)(b) or (d)"
+
+/-- Art. 1 second sentence: import certificates where the CMO has none. -/
+def mayIntroduceImportCertificates (cmoHasCertificates : Bool) : Bool := !cmoHasCertificates
+
+/-- Art. 3(1) last sentence: only under the conditions of Art. 32(6) of the Agreement. -/
+def measureAllowed (art32_6Met : Bool) : Bool := art32_6Met
+
+/-- Art. 6(1): immediate measures in exceptional circumstances (Art. 27(3)(d) of the Agreement). -/
+def mayTakeImmediateMeasures (exceptional : Bool) (s : Situation) : Bool :=
+  exceptional && procedure s == .arts5and6
+
+/-- Art. 6(3): a Member State may refer to the Council a decision, or the absence of one after five working days. -/
+def mayReferToCouncil (decisionTaken : Bool) (workingDaysElapsed : Nat) : Bool :=
+  decisionTaken || informationWorkingDays < workingDaysElapsed
+
+theorem referral_after_silence : mayReferToCouncil false 6 = true := by decide
+theorem no_referral_too_early : mayReferToCouncil false 5 = false := by decide
+
+/-- Art. 7: Arts. 5 and 6 do not apply to Protocol 1 products. -/
+def arts5and6Apply (protocol1Product : Bool) (s : Situation) : Bool :=
+  !protocol1Product && procedure s == .arts5and6
+
+theorem protocol1_excluded (s : Situation) : arts5and6Apply true s = false := by
+  simp [arts5and6Apply]
+
+/-- Art. 8 proviso: the CMO route needs the conditions of Art. 15 or Art. 27(2), (3). -/
+def agriculturalRouteOpen (art15Met art27Met : Bool) : Bool := art15Met || art27Met
+
+/-- Art. 9: the Commission notifies the Joint Committee. -/
+def jointCommitteeNotifierIsCommission : Bool := true
+
+/-- Art. 10: Treaty safeguards (Arts. 108 and 109) remain available. -/
+def treatySafeguardsAvailable : Bool := true
+
+theorem agriculture_cmo :
+    procedure .levyAgriculture = .cmoCommittee ∧
+      procedure .agriculturalSafeguard = .cmoCommittee := ⟨rfl, rfl⟩
+
 end EuLaw.ExternalRelations.PolandInterimProcedures

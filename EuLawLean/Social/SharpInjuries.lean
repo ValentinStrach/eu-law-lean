@@ -131,4 +131,20 @@ def addressees : List String := ["Member States"]
 
 theorem addressed_to_member_states : addressees = ["Member States"] := rfl
 
+/-! ## Art. 1: the Framework Agreement -/
+
+/-- Art. 1: the Directive implements the Framework Agreement signed by HOSPEEM and EPSU. -/
+def signatories : List String := ["HOSPEEM", "EPSU"]
+
+theorem two_signatories : signatories.length = 2 := rfl
+
+/-- Art. 1: the Agreement was signed on 17 July 2009, before the publication of the
+    Directive. -/
+def agreementSigned : Date := ⟨2009, 7, 17⟩
+
+theorem signed_before_publication : agreementSigned < publication := by decide
+
+/-- Art. 1: the sector covered, hospital and healthcare. -/
+def sector : String := "hospital and healthcare"
+
 end EuLaw.Social.SharpInjuries

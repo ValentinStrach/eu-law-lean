@@ -16,15 +16,19 @@
     ],
     "covered": [
       "1",
+      "2",
+      "3",
       "4",
       "5",
       "6",
       "7",
       "8",
       "9",
+      "10",
+      "11",
       "12"
     ],
-    "note": "Scope, sources, back data, quality dimensions, feasibility period, financing, committee votes and entry into force modelled. Definitions (Art. 2), reference dates (Art. 3), the report (Art. 10) and publication (Art. 11) are not.",
+    "note": "Scope, sources, back data, quality dimensions, feasibility period, financing, committee votes and entry into force modelled. Definitions (Art. 2), reference dates (Art. 3), the report (Art. 10) and publication (Art. 11) are not. Completed in the December 17 wave: Arts. 2, 3, 10 and 11 (job vacancy and occupied post, seasonal adjustment, reports from 24 June 2010 every three years, quarterly publication).",
     "partly": [],
     "version": "32008R0453"
   }

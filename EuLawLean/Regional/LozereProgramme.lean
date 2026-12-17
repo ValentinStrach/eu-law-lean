@@ -140,4 +140,66 @@ def applicationDeadline (year : Nat) : Date :=
 /-- For the expenditure of 2026 the deadline is 1 July 2027, after the year ends. -/
 theorem deadline_after_year : (⟨2026, 12, 31⟩ : Date) < applicationDeadline 2026 := by decide
 
+/-! ## Art. 1: the common measure -/
+
+/-- Art. 1(2): the Fund (EAGGF Guidance) co-finances the Title II agricultural measures of the
+    programme, once the programme has a favourable Commission opinion under Art. 4(3). -/
+def fundParticipates (agriculturalMeasure favourableOpinion : Bool) : Bool :=
+  agriculturalMeasure && favourableOpinion
+
+theorem no_opinion_no_fund : fundParticipates true false = false := rfl
+
+theorem infrastructure_not_fund : fundParticipates false true = false := rfl
+
+/-! ## Art. 2: the programme -/
+
+/-- Art. 2: the programme reaches beyond agriculture. -/
+def programmeFields : List String :=
+  ["agriculture", "marketing and processing", "infrastructure", "tourism", "crafts and industry",
+   "complementary activities"]
+
+theorem programmeFields_count : programmeFields.length = 6 := rfl
+
+/-! ## Art. 4: forwarding and opinion -/
+
+/-- Art. 4: France forwards the programme, gives extra information on request, and the
+    Commission issues an opinion on it and on any amendment. -/
+inductive Step where
+  | forwarded | infoOnRequest | opinion
+  deriving DecidableEq, Repr
+
+def steps : List Step := [.forwarded, .infoOnRequest, .opinion]
+
+theorem opinion_last : steps.getLast? = some .opinion := rfl
+
+/-! ## Art. 5: agricultural measures -/
+
+/-- Art. 5(1): the six agricultural measures the Fund finances. -/
+def fundedMeasures : List String :=
+  ["land and pasture improvement", "reparcelling", "cattle and sheep farming structure",
+   "chestnut plantation renovation", "winter isolation of farms", "forest clearings"]
+
+theorem fundedMeasures_count : fundedMeasures.length = 6 := rfl
+
+/-- Art. 5(1): premiums per unit of production are excluded from the livestock measure. -/
+def livestockEligible (perUnitPremium : Bool) : Bool := !perUnitPremium
+
+theorem headage_excluded : livestockEligible true = false := rfl
+
+/-! ## Art. 8: monitoring -/
+
+/-- Art. 8: the reporting arrangements are fixed in agreement with France, which designates the
+    bodies for technical execution. -/
+def monitoringAgreed (withFrance bodiesDesignated : Bool) : Bool := withFrance && bodiesDesignated
+
+/-! ## Art. 10: entry into force -/
+
+/-- OJ L 197 of 20 July 1981. -/
+def publication : Date := ⟨1981, 7, 20⟩
+
+/-- Art. 10: entry into force on the third day following publication. -/
+def entryDate : Date := publication.addDays 3
+
+theorem entry_eq : entryDate = ⟨1981, 7, 23⟩ := by decide
+
 end EuLaw.Regional.LozereProgramme

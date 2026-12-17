@@ -492,4 +492,77 @@ theorem equalityBody_switch :
     individuals are reached through the national measures. -/
 def art19Addressees : List String := ["Member States"]
 
+/-! ## Completion: Arts. 5 to 12, 14, 15, 17 and 19 -/
+
+/-- Art. 5: positive action is a permission, never an obligation, and must aim at disadvantages
+linked to racial or ethnic origin. -/
+def positiveActionPermitted (aimsAtOriginDisadvantage : Bool) : Bool := aimsAtOriginDisadvantage
+
+/-- Art. 6(1): more favourable national provisions are allowed; Art. 6(2): implementation never
+justifies lowering the existing level of protection (levels compared as numbers). -/
+def nonRegression (levelBefore levelAfter : Nat) : Bool := decide (levelBefore ≤ levelAfter)
+
+theorem regression_forbidden : nonRegression 3 2 = false := by decide
+
+/-- Art. 7(1): procedures stay open after the relationship has ended. -/
+theorem open_after_end : procedureAvailable true true = true := rfl
+
+/-- Art. 7(2): an association with a legitimate interest acts on behalf or in support of the
+complainant only with his or her approval. -/
+def associationMayAct (legitimateInterest complainantApproves : Bool) : Bool :=
+  legitimateInterest && complainantApproves
+
+theorem no_action_without_approval : associationMayAct true false = false := rfl
+
+/-- Art. 7(3): national time limits for bringing actions are unaffected. -/
+def withinNationalTimeLimit (daysElapsed nationalLimitDays : Nat) : Bool :=
+  decide (daysElapsed ≤ nationalLimitDays)
+
+/-- Art. 8(2): Member States may adopt rules of evidence more favourable to plaintiffs. -/
+def moreFavourableEvidenceAllowed : Bool := true
+
+/-- Art. 9: protection covers adverse treatment or consequences reacting to a complaint or proceedings. -/
+theorem victimisation_needs_reaction : victimisation true false = false := by
+  simp [victimisation, EqualTreatment.victimisation]
+
+/-- Arts. 10 to 12: information, social dialogue (with collective agreements respecting the
+Directive's minimum requirements) and dialogue with NGOs. -/
+inductive PromotionDuty where
+  | disseminateInformation
+  | promoteSocialDialogue
+  | encourageAntiDiscriminationAgreements
+  | dialogueWithNGOs
+  deriving DecidableEq, Repr
+
+def collectiveAgreementValid (respectsMinimumRequirements : Bool) : Bool :=
+  respectsMinimumRequirements
+
+/-- Art. 14: contrary laws abolished (a); contrary contract, agreement and association rules null
+and void or amended (b). -/
+inductive ContraryRule where
+  | lawOrRegulation
+  | contractOrRules
+  deriving DecidableEq, Repr
+
+inductive Remedy14 where
+  | abolished
+  | voidOrAmended
+  deriving DecidableEq, Repr
+
+def art14Remedy : ContraryRule → Remedy14
+  | .lawOrRegulation => .abolished
+  | .contractOrRules => .voidOrAmended
+
+/-- Art. 15: sanction rules notified by 19 July 2003, amendments without delay. -/
+def sanctionsNotificationDate : Date := ⟨2003, 7, 19⟩
+
+/-- Art. 17(1): information by 19 July 2005 and every five years; Art. 17(2): the report weighs
+the Monitoring Centre, social partners and NGOs and assesses impact on women and men. -/
+def reportInformationDate (n : Nat) : Date := ⟨2005 + 5 * n, 7, 19⟩
+
+theorem third_round : reportInformationDate 2 = ⟨2015, 7, 19⟩ := rfl
+
+/-- Art. 19: addressed to the Member States. -/
+def addressees : String := "Member States"
+
 end EuLaw.Social.RaceEquality

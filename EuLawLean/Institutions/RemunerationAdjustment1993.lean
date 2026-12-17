@@ -131,4 +131,55 @@ theorem retroactive_may : firstWeightingDate < entryOn publication := by decide
 /-- The July weighting date is retroactive too. -/
 theorem retroactive_july : secondWeightingDate < entryOn publication := by decide
 
+/-! ## Art. 1: basic salaries of officials (Art. 66 of the Staff Regulations) -/
+
+/-- Art. 1: grade A 1, steps 1 to 6, in Bfrs, from 1 July 1993. -/
+def gradeA1 : List Nat := [412056, 433946, 455836, 477726, 499616, 521506]
+
+/-- Art. 1: grade A 3 / LA 3, steps 1 to 8. -/
+def gradeA3 : List Nat := [302840, 321110, 339380, 357650, 375920, 394190, 412460, 430730]
+
+/-- Art. 1: A 1 steps rise by 21 890 each. -/
+theorem gradeA1_even_steps :
+    (List.zipWith (fun a b => b - a) gradeA1 gradeA1.tail).all (· == 21890) = true := by decide
+
+/-- Art. 1: A 3 steps rise by 18 270 each. -/
+theorem gradeA3_even_steps :
+    (List.zipWith (fun a b => b - a) gradeA3 gradeA3.tail).all (· == 18270) = true := by decide
+
+/-- Art. 1: the top A 3 step overlaps the bottom of A 1. -/
+theorem a3_top_above_a1_start : 412056 < 430730 := by decide
+
+/-! ## Art. 2: other servants (Art. 63 of the Conditions of Employment) -/
+
+/-- Art. 2: category A, group I, steps 1 to 4, from 1 July 1993. -/
+def groupI : List Nat := [193463, 217427, 241391, 265355]
+
+theorem groupI_even_steps :
+    (List.zipWith (fun a b => b - a) groupI groupI.tail).all (· == 23964) = true := by decide
+
+/-! ## Art. 4: pensions -/
+
+/-- Art. 4: pensions accrued by 1 July 1993 are calculated on the Art. 1(a) table from that
+    date. -/
+def pensionTableFrom : Date := newReferenceDate
+
+def newTableApplies (accrued : Date) : Bool := decide (accrued ≤ pensionTableFrom)
+
+theorem accrued_before : newTableApplies ⟨1990, 3, 1⟩ = true := by decide
+
+/-! ## Art. 7: daily subsistence allowances (Annex VII, Art. 10(1)) -/
+
+/-- Art. 7: Bfrs per day from 1 July 1993 (with household allowance: days 1-15, from day 16;
+    without: same split). -/
+def subsistenceRates : List (String × List Nat) :=
+  [("A 1 to A 3 and LA 3", [2432, 1146, 1671, 959]),
+   ("A 4 to A 8, LA 4 to LA 8 and category B", [2360, 1070, 1602, 836]),
+   ("Other grades", [2141, 997, 1378, 689])]
+
+theorem drops_from_day_16 :
+    subsistenceRates.all (fun r => match r.2 with
+      | [a, b, c, d] => decide (b < a) && decide (d < c)
+      | _ => false) = true := by decide
+
 end EuLaw.Institutions.RemunerationAdjustment1993

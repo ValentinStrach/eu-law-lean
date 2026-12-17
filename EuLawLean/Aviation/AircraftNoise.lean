@@ -179,4 +179,19 @@ theorem entryOn_offset (d : Date) : (entryOn d).toDays = d.toDays + 20 :=
 /-- The Directive entered into force on 16 January 2007. -/
 theorem entryIntoForce_eq : entryOn publication = ⟨2007, 1, 16⟩ := by decide
 
+/-! ## Art. 4: communication of national provisions -/
+
+/-- Art. 4: Member States communicate the texts of their national provisions to the
+    Commission; compliance needs the communication. -/
+def communicated (adopted sentToCommission : Bool) : Bool := adopted && sentToCommission
+
+theorem adopted_not_sent : communicated true false = false := rfl
+
+/-! ## Art. 8: addressees -/
+
+/-- Art. 8: the Directive is addressed to the Member States. -/
+def addressees : List String := ["Member States"]
+
+theorem addressed_to_member_states : addressees.length = 1 := rfl
+
 end EuLaw.Aviation.AircraftNoise

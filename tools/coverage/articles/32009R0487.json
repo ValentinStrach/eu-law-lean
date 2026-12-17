@@ -12,15 +12,17 @@
       "9"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
       "5",
       "6",
       "7",
+      "8",
       "9"
     ],
-    "note": "Art. 1 (the Regulation applies to air transport) and Art. 8 (repeal of 3976/87 and the Annex II correlation table) are not modelled.",
+    "note": "Art. 1 (the Regulation applies to air transport) and Art. 8 (repeal of 3976/87 and the Annex II correlation table) are not modelled. Completed in the December 17 wave: Arts. 1 and 8 (scope limited to air transport, repeal of Regulation 3976/87 with the correlation table).",
     "partly": [],
     "version": "32009R0487"
   }

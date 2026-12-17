@@ -178,4 +178,99 @@ theorem inForce_day : inForce.toDays = (⟨2021, 2, 15⟩ : Date).toDays := by
   rw [inForce_offset]
   decide
 
+/-! ## Arts. 8 to 10, 14, 20 to 23 and 28 -/
+
+/-- Protected species with a full retention ban (Arts. 8(1), 9(1)) and the purse-seine silky shark ban (Art. 10(1)). -/
+inductive Species where
+  | oceanicWhitetip
+  | mobulidRay
+  | silkyShark
+  | hammerhead
+  | other
+  deriving DecidableEq, Repr
+
+inductive Gear where
+  | purseSeine
+  | longline
+  | other
+  deriving DecidableEq, Repr
+
+/-- Arts. 8(1), 9(1), 10(1): retention, transhipment, landing, storage and sale prohibited. -/
+def retentionProhibited : Species → Gear → Bool
+  | .oceanicWhitetip, _ => true
+  | .mobulidRay, _ => true
+  | .silkyShark, .purseSeine => true
+  | _, _ => false
+
+theorem silky_longline_retainable : retentionProhibited .silkyShark .longline = false := rfl
+
+/-- Arts. 9(2), 10(2): a frozen unintended catch is surrendered whole and never sold; it may be
+donated for domestic human consumption. -/
+def maySell (surrendered : Bool) : Bool := !surrendered
+
+/-- Arts. 8(3), 9(4), 14(2): observers record numbers and status. -/
+inductive Status where
+  | dead
+  | alive
+  deriving DecidableEq, Repr
+
+/-- Art. 10(3): longline silky shark bycatch at most 20 % of the trip's catch by weight
+(cross-multiplied). -/
+def silkyBycatchOk (silkyKg totalKg : Nat) : Bool := decide (silkyKg * 100 ≤ 20 * totalKg)
+
+theorem twenty_percent_boundary : silkyBycatchOk 20 100 = true ∧ silkyBycatchOk 21 100 = false := by
+  decide
+
+/-- Art. 10(4): no fishing in IATTC-identified pupping areas. -/
+def mayFishIn (puppingArea : Bool) : Bool := !puppingArea
+
+/-- Art. 14(1): silky and hammerhead catch data to the Commission by 31 March each year. -/
+def sharkDataDeadline (year : Nat) : Date := ⟨year, 3, 31⟩
+
+/-- Art. 20(1): the sixteen items for the Regional Vessel Register, points (a) to (p). -/
+def registerItemCount : Nat := 16
+
+/-- Art. 20(3)(b): grounds for deletion from the record. -/
+inductive Deletion where
+  | relinquishedOrNotRenewed
+  | authorisationWithdrawn
+  | flagLost
+  | scrappedDecommissionedLost
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 20(4): active vessels of the previous year notified by 30 May. -/
+def activeVesselsDeadline (year : Nat) : Date := ⟨year, 5, 30⟩
+
+/-- Art. 21: a sealed well is tamper-proof, isolated, inspected, needs an AIDCP observer and is
+opened only in emergency with the observer present. -/
+def mayOpenSealedWell (emergency observerPresent atSea : Bool) : Bool :=
+  emergency && (!atSea || observerPresent)
+
+theorem no_open_without_emergency (o a : Bool) : mayOpenSealedWell false o a = false := rfl
+
+/-- Art. 22(3): aggregated data by 31 May of the following year, forwarded by 30 June. -/
+def aggregatedDataDeadline (dataYear : Nat) : Date := ⟨dataYear + 1, 5, 31⟩
+
+def forwardDeadline (dataYear : Nat) : Date := ⟨dataYear + 1, 6, 30⟩
+
+theorem forward_after_submission : aggregatedDataDeadline 2025 < forwardDeadline 2025 := by
+  decide
+
+/-- Art. 23(1): imported bigeye tuna needs the statistical document, except purse-seine and
+bait-boat catches destined principally for canneries. -/
+def needsStatisticalDocument (purseSeineOrBaitBoat forCanneries : Bool) : Bool :=
+  !(purseSeineOrBaitBoat && forCanneries)
+
+/-- Art. 23(3): trade data for July to December by 1 April, for January to June by 1 October. -/
+def tradeDataDeadline (secondHalfOfPreviousYear : Bool) (year : Nat) : Date :=
+  if secondHalfOfPreviousYear then ⟨year, 4, 1⟩ else ⟨year, 10, 1⟩
+
+/-- Art. 23(7): transhipped tunas, tuna-like species and sharks carry the declaration until first sale. -/
+def declarationRequired (transhipped firstSaleDone : Bool) : Bool := transhipped && !firstSaleDone
+
+/-- Art. 28(1): fifteen subjects, points (a) to (o), open to delegated amendment, strictly
+limited to implementing IATTC measures (Art. 28(2)). -/
+def delegatedSubjects : Nat := 15
+
 end EuLaw.Fisheries.IattcMeasures

@@ -125,9 +125,9 @@ No judgment of the Court of Justice is linked to the Directive by CELLAR; none i
 * Qualitative standards (necessity, high integrity, appropriate safeguards, secure
   communications) are Boolean inputs.
 
-Not modelled: the content of Art. 16(3) of Directive 2024/1640, Art. 5(2) and (3), Art. 6(4),
-Art. 14(2), Art. 15, Art. 18 (optional restrictions of data subjects' rights), the comitology
-votes (see `EuLaw.Institutions.Comitology`).
+Arts. 1(2), 5(2), (3), 6(4), 14(2), 15, 16, 18 and the without-prejudice clauses are completed
+in the last section. Not modelled: the content of Art. 16(3) of Directive 2024/1640 (only the
+reference of Art. 2(7)), the comitology votes (see `EuLaw.Institutions.Comitology`).
 -/
 
 namespace EuLaw.CriminalProcedure.FinancialInformation
@@ -949,5 +949,74 @@ def aroSearch : Search :=
 
 /-- Arts. 4 and 5: the witness search is required on 11 December 2026. -/
 theorem aroSearch_required : powerRequired true ⟨2026, 12, 11⟩ aroSearch = true := by decide
+
+/-! ## Completion: Arts. 1, 2, 5, 6, 14 to 16, 18 to 20 -/
+
+/-- Art. 1(2): instruments left unaffected. -/
+def unaffectedInstruments : List String :=
+  ["Directive 2015/849 and FIU independence", "other channels and powers of competent authorities",
+   "Regulation 2016/794", "mutual legal assistance and mutual recognition, Framework Decision 2006/960"]
+
+/-- Art. 2(7): from 10 July 2027 the bank account information definition refers to Art. 16(3) of
+Directive 2024/1640 (reference only). -/
+def bankAccountInformationSource (d : Date) : String :=
+  if decide (⟨2027, 7, 10⟩ ≤ d) then "Directive 2024/1640, Art. 16(3)" else "the list of Art. 2(7)"
+
+/-- Art. 5(2): staff confidentiality, data protection, integrity and skills; Art. 5(3): security
+measures to high technological standards. -/
+structure StaffAndSecurity where
+  confidentiality : Bool
+  dataProtection : Bool
+  integrity : Bool
+  skilled : Bool
+  securityMeasures : Bool
+  deriving Repr
+
+def StaffAndSecurity.compliant (x : StaffAndSecurity) : Bool :=
+  x.confidentiality && x.dataProtection && x.integrity && x.skilled && x.securityMeasures
+
+/-- Art. 6(4): registry staff are made aware of the law, including through specialised training. -/
+def registryStaffTrained (awarenessMeasures specialisedTraining : Bool) : Bool :=
+  awarenessMeasures && specialisedTraining
+
+/-- Art. 14(2): Europol informs its data protection officer of each exchange under Arts. 11 to 13. -/
+def dpoInformedOf (article : Nat) : Bool := decide (11 ≤ article) && decide (article ≤ 13)
+
+theorem art12_exchange_reported : dpoInformedOf 12 = true := by decide
+
+/-- Art. 15: Chapter V applies only to designated authorities and FIUs for Chapter III exchanges
+and to Chapter IV exchanges involving Europol national units. -/
+inductive ExchangeKind where
+  | chapterIII
+  | chapterIVWithEuropolNationalUnit
+  | other
+  deriving DecidableEq, Repr
+
+def chapterVApplies : ExchangeKind → Bool
+  | .other => false
+  | _ => true
+
+/-- Art. 16: sensitive data only with safeguards, by specifically trained and authorised staff
+under the guidance of the data protection officer. -/
+def sensitiveProcessingAllowed (safeguards trained authorised : Bool) : Bool :=
+  safeguards && trained && authorised
+
+theorem untrained_staff_barred : sensitiveProcessingAllowed true false true = false := rfl
+
+/-- Art. 18: Member States may restrict access rights under Art. 23(1) GDPR or Art. 15(1) of
+Directive 2016/680, as applicable. -/
+inductive RestrictionBasis where
+  | gdprArt23
+  | lawEnforcementDirectiveArt15
+  deriving DecidableEq, Repr
+
+def mayRestrictAccess (_b : RestrictionBasis) : Bool := true
+
+/-- Art. 19(2): the monitoring programme was due by 1 February 2020 (`monitoringProgrammeDue`). -/
+theorem programme_date : monitoringProgrammeDue = ⟨2020, 2, 1⟩ := rfl
+
+/-- Art. 20(1): agreements between Member States are allowed if compatible with Union law;
+Art. 20(2): existing agreements with third countries are unaffected. -/
+def intraEUAgreementAllowed (compatibleWithUnionLaw : Bool) : Bool := compatibleWithUnionLaw
 
 end EuLaw.CriminalProcedure.FinancialInformation

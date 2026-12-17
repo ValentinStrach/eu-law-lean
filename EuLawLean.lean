@@ -84,8 +84,8 @@ import EuLawLean.ExternalRelations.CyprusAssociationDecision
 import EuLawLean.ExternalRelations.CyprusAssociationDecisionTests
 import EuLawLean.ExternalRelations.EgyptCooperationDecision2
 import EuLawLean.ExternalRelations.EgyptCooperationDecision2Tests
-import EuLawLean.ExternalRelations.BulgariaEuropeAgreement
-import EuLawLean.ExternalRelations.BulgariaEuropeAgreementTests
+import EuLawLean.ExternalRelations.CzechEuropeAgreement
+import EuLawLean.ExternalRelations.CzechEuropeAgreementTests
 import EuLawLean.Trade.UkrainianImports
 import EuLawLean.Trade.UkrainianImportsTests
 import EuLawLean.Trade.WesternBalkans

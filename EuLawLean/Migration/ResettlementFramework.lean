@@ -32,9 +32,10 @@ Assumptions:
 * The protection need and the categories are Boolean inputs.
 * The categories of vulnerable persons are an enumerated list.
 
-Not modelled: the admission procedure of Art. 9, the operational cooperation of Art. 10, the
-High-Level Committee of Art. 11, association of Iceland, Liechtenstein, Norway and Switzerland
-(Art. 12), financial support (Art. 13) and the amendment of Regulation 2021/1147 (Art. 14).
+Completed in the December 17 wave: Arts. 1 to 4 and 9 to 14 (no right to admission,
+forms of admission, aims, referrers and preferences, contact points, High-Level Committee,
+associated countries, AMIF funding and the lump sums of Art. 14); the qualitative findings are
+Boolean inputs.
 -/
 
 namespace EuLaw.Migration.ResettlementFramework
@@ -205,5 +206,118 @@ def art9_24Date : Date := ⟨2026, 6, 12⟩
 
 /-- Art. 16: the special application date comes after entry into force. -/
 theorem entry_before_art9_24 : entryIntoForce < art9_24Date := by decide
+
+/-! ## Completion: subject matter, definitions, aims, admission procedure, cooperation,
+committee, association, funding (Arts. 1-4, 9-14) -/
+
+/-- Art. 1(2) and (3): the Regulation gives no right to admission and imposes no obligation on a
+Member State to admit a particular person. -/
+def rightToAdmission : Bool := false
+
+/-- Art. 1(3): admission remains the Member State's decision. -/
+theorem no_right_to_admission : rightToAdmission = false := rfl
+
+/-- Art. 1(4): Member State contributions to the Union Plan are voluntary. -/
+def contributionVoluntary : Bool := true
+
+/-- Art. 2: the three forms of admission defined. -/
+inductive AdmissionForm where
+  | resettlement
+  | humanitarianAdmission
+  | emergencyAdmission
+  deriving DecidableEq, Repr
+
+/-- Art. 2: emergency admission is a form of humanitarian admission for urgent cases. -/
+def emergencyIsHumanitarian : AdmissionForm → Bool
+  | .emergencyAdmission => true
+  | .humanitarianAdmission => true
+  | .resettlement => false
+
+/-- Art. 3: the three aims (a) to (c). -/
+inductive Aim where
+  | legalSafeRoutes
+  | durableSolutions
+  | globalSolidarity
+  deriving DecidableEq, Repr
+
+/-- Art. 3: three aims. -/
+def aims : List Aim := [.legalSafeRoutes, .durableSolutions, .globalSolidarity]
+
+theorem aims_length : aims.length = 3 := rfl
+
+/-- Art. 4: the three bases for admission, (a) resettlement, (b) humanitarian admission,
+(c) emergency admission. -/
+def admissionForms : List AdmissionForm :=
+  [.resettlement, .humanitarianAdmission, .emergencyAdmission]
+
+theorem admissionForms_length : admissionForms.length = 3 := rfl
+
+/-- Art. 9(1): who refers a person: the UNHCR for resettlement; the Asylum Agency, the UNHCR
+or another relevant body for humanitarian admission. -/
+inductive Referrer where
+  | unhcr
+  | asylumAgency
+  | otherRelevantBody
+  deriving DecidableEq, Repr
+
+/-- Art. 9(1): admissible referrer for each form. -/
+def referrerAllowed : AdmissionForm → Referrer → Bool
+  | .resettlement, .unhcr => true
+  | .resettlement, _ => false
+  | _, _ => true
+
+theorem resettlement_needs_unhcr : referrerAllowed .resettlement .asylumAgency = false := rfl
+
+/-- Art. 9(2): grounds on which a Member State may give preference: family links, social links
+and vulnerabilities (inputs). -/
+def preferenceGiven (familyLinks socialLinks vulnerability : Bool) : Bool :=
+  familyLinks || socialLinks || vulnerability
+
+/-- Art. 9: a person proceeds to a decision only after eligibility, consent and the absence of
+a refusal ground (Arts. 5 to 7 combined). -/
+def proceedsToDecision (eligibleP consent refusal : Bool) : Bool :=
+  eligibleP && consent && !refusal
+
+theorem refusal_stops (e c : Bool) : proceedsToDecision e c true = false := by
+  cases e <;> cases c <;> rfl
+
+/-- Art. 10: each Member State designates a national contact point; the Asylum Agency supports
+on request (inputs). -/
+def cooperationInPlace (contactPoint : Bool) : Bool := contactPoint
+
+/-- Art. 11: the High-Level Resettlement and Humanitarian Admission Committee, chaired by the
+Commission, meets at least once a year. -/
+def committeeMinMeetingsPerYear : Nat := 1
+
+/-- Art. 11: minutes published, subject to Art. 4 of Regulation 1049/2001. -/
+def minutesPublished (exceptionApplies : Bool) : Bool := !exceptionApplies
+
+/-- Art. 12: the associated countries that may be invited. -/
+inductive Associated where
+  | iceland
+  | liechtenstein
+  | norway
+  | switzerland
+  deriving DecidableEq, Repr
+
+def associatedCountries : List Associated := [.iceland, .liechtenstein, .norway, .switzerland]
+
+theorem associatedCountries_length : associatedCountries.length = 4 := rfl
+
+/-- Art. 13: financial support comes from the Asylum, Migration and Integration Fund
+(Regulation 2021/1147). -/
+def fundedUnder : String := "Regulation (EU) 2021/1147"
+
+/-- Art. 14 (amending Art. 19 of Regulation 2021/1147): lump sum in euros per person admitted.
+Resettled persons EUR 10 000; humanitarian admission EUR 6 000, raised to EUR 8 000 for the
+vulnerable groups listed in points (a) to (d). -/
+def lumpSum (form : AdmissionForm) (vulnerableAD : Bool) : Nat :=
+  match form with
+  | .resettlement => 10000
+  | _ => if vulnerableAD then 8000 else 6000
+
+theorem lumpSum_resettlement (v : Bool) : lumpSum .resettlement v = 10000 := rfl
+theorem lumpSum_humanitarian : lumpSum .humanitarianAdmission false = 6000 := rfl
+theorem lumpSum_vulnerable : lumpSum .emergencyAdmission true = 8000 := rfl
 
 end EuLaw.Migration.ResettlementFramework

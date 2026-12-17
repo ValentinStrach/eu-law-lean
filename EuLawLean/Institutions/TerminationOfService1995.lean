@@ -172,4 +172,32 @@ theorem in_member_state : weighting true 115 = 115 := rfl
 /-- Outside the Community it is 100, whatever the national rate. -/
 theorem outside_community (r : Nat) : weighting false r = 100 := rfl
 
+/-! ## Art. 5: former ECSC officials -/
+
+/-- Art. 5(1): officials of the last subparagraph of Art. 2 of Regulation 259/68 and of
+    Art. 102(5) of the Staff Regulations may ask for settlement under Art. 34 of the ECSC Staff
+    Regulations and Art. 50 of the ECSC Rules, except former A1 or A2 ECSC officials established
+    before 1 January 1962 to whom Art. 1 is applied. -/
+def ecscSettlementOption (formerEcscOfficial a1A2Before1962 measureApplied : Bool) : Bool :=
+  formerEcscOfficial && !(a1A2Before1962 && measureApplied)
+
+theorem ordinary_former_ecsc : ecscSettlementOption true false true = true := rfl
+
+theorem senior_excluded : ecscSettlementOption true true true = false := rfl
+
+/-- Art. 5(2): Art. 4(3), (5) and (9) keep applying to them. -/
+def stillApplicable : List Nat := [3, 5, 9]
+
+theorem stillApplicable_count : stillApplicable.length = 3 := rfl
+
+/-! ## Art. 6: entry into force -/
+
+/-- OJ L 280 of 23 November 1995. -/
+def publication : Date := ⟨1995, 11, 23⟩
+
+/-- Art. 6: entry into force on the day following publication. -/
+def entryDate : Date := publication.addDays 1
+
+theorem entry_eq : entryDate = ⟨1995, 11, 24⟩ := by decide
+
 end EuLaw.Institutions.TerminationOfService1995

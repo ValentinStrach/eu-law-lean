@@ -100,9 +100,9 @@ Case law used (operative parts read on CELLAR in this run):
 * Qualitative criteria (consumer expectations, simple non-industrial handling, freely
   determined prices, scales of sufficient scope) are Boolean inputs.
 
-Not modelled: Art. 7(3) (final stage of harmonisation), Art. 14(3) and Art. 15(2) beyond Boolean
-inputs, the content of the Art. 19 reports, Art. 20 (communication of national law), Art. 23
-(addressees), Annexes I and II.
+Arts. 1, 6, 7(2) to (4), 15, 16, 17, 19 to 21 and 23 are completed in the last section.
+Not modelled: Art. 14(3) beyond Boolean inputs, the content of the Art. 19 reports, Annexes I
+and II (list of repealed Directives and correlation table).
 -/
 
 namespace EuLaw.Tax.TobaccoExcise
@@ -859,5 +859,71 @@ theorem witness :
     art10Met .germany 2026 (overall 10000 2000 30000) 30000 = true ∧
     decide (6000 * 30000 ≤ 10000 * overall 10000 2000 30000) = false := by
   decide
+
+/-! ## Completion: Arts. 1, 6, 7, 15 to 17, 19 to 21 and 23 -/
+
+/-- Art. 1: the Directive harmonises the structure and rates of excise duty on manufactured tobacco. -/
+inductive Harmonised where
+  | structure
+  | rates
+  deriving DecidableEq, Repr
+
+/-- Art. 6: a converter not established in the Union is not a manufacturer. -/
+theorem outside_union_not_manufacturer (c : Bool) : isManufacturer false c = false := rfl
+
+/-- Art. 7(2): one ad valorem rate and one specific amount for all cigarettes. -/
+def uniformRates (adValoremRates specificAmounts : List Nat) : Bool :=
+  adValoremRates.all (· == adValoremRates.headD 0) && specificAmounts.all (· == specificAmounts.headD 0)
+
+theorem two_rates_not_uniform : uniformRates [500, 600] [100, 100] = false := by decide
+
+/-- Art. 7(3): at the final stage, the same ratio between the specific duty and the ad valorem
+duty plus turnover tax in all Member States (ratios compared by cross-multiplication). -/
+def sameRatio (spec1 adv1 spec2 adv2 : Nat) : Bool := spec1 * adv2 == spec2 * adv1
+
+theorem ratio_example : sameRatio 1 3 2 6 = true := by decide
+
+/-- Art. 7(4): a minimum tax component is allowed if the mixed structure and the Art. 8 band of
+the specific component are respected. -/
+def minimumComponentAllowed (mixedStructureKept art8BandRespected : Bool) : Bool :=
+  mixedStructureKept && art8BandRespected
+
+/-- Art. 15(1): who fixes the maximum retail selling price; national price controls compatible
+with Union law are not hindered. -/
+inductive PriceSetter where
+  | manufacturer
+  | representative
+  | importer
+  | memberState
+  deriving DecidableEq, Repr
+
+def mayFixMaxRetailPrice : PriceSetter → Bool
+  | .memberState => false
+  | _ => true
+
+/-- Art. 16(1): collection by other means must not obstruct intra-Union trade; Art. 16(2):
+importers and Union manufacturers follow the same system. -/
+def otherMeansCompliant (obstacleToTrade : Bool) : Bool := !obstacleToTrade
+
+/-- Art. 17 last paragraph: Member States set the conditions and formalities. -/
+def conditionsSetBy : String := "Member States"
+
+/-- Art. 19(3), (4): statistical data exclude individual persons and entities, and no trade
+secrets are divulged. -/
+def dataMayBeListed (individualPersonData : Bool) : Bool := !individualPersonData
+
+def mayDivulge (revealsSecret : Bool) : Bool := !revealsSecret
+
+/-- Art. 20: the main provisions of national law are communicated to the Commission. -/
+def communicationRequired (mainProvisionAdopted : Bool) : Bool := mainProvisionAdopted
+
+/-- Art. 21: references to the repealed Directives read as references to this Directive. -/
+def readReference (ref : String) : String :=
+  if ref == "92/79/EEC" || ref == "92/80/EEC" || ref == "95/59/EC" then "2011/64/EU" else ref
+
+theorem old_reference : readReference "95/59/EC" = "2011/64/EU" := by decide
+
+/-- Art. 23: addressed to the Member States. -/
+def addressees : String := "Member States"
 
 end EuLaw.Tax.TobaccoExcise

@@ -24,26 +24,26 @@
     "covered": [
       "1",
       "2",
-      "4",
-      "6",
-      "12",
-      "15",
-      "16",
-      "18",
-      "19"
-    ],
-    "note": "Ranges of FMSY and reference points are inputs requested from ICES (Arts. 4(2), 6); the Regulation has no annex. Art. 7(1) read as the proportional ICES rule. No prior notification period or designated ports in the act (Joint Statement on control).",
-    "partly": [
       "3",
+      "4",
       "5",
+      "6",
       "7",
       "8",
       "9",
       "10",
       "11",
+      "12",
+      "13",
       "14",
-      "17"
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
     ],
+    "note": "Ranges of FMSY and reference points are inputs requested from ICES (Arts. 4(2), 6); the Regulation has no annex. Art. 7(1) read as the proportional ICES rule. No prior notification period or designated ports in the act (Joint Statement on control). Completed in the December 17 wave: objectives of Art. 3(1) to (4), choice of measures under Art. 7(4), allocation in mixed fisheries (Art. 10(1)) and stocks of common interest (Art. 13); the content of delegated acts stays outside the model.",
+    "partly": [],
     "version": "02018R0973-20190814"
   }
 }

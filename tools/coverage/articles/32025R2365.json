@@ -1,6 +1,6 @@
 {
   "32025R2365": {
-    "version": "32025R2365",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -40,6 +40,7 @@
       "8",
       "9",
       "10",
+      "11",
       "12",
       "13",
       "14",
@@ -56,8 +57,8 @@
       "25",
       "26"
     ],
+    "note": "Partial: Art. 11 is listed by CELLAR but has no heading in the CELEX text retrieved, so it is not modelled. Annexes I to IV (risk management plan, declaration form, carrier actions, certificate form) are not modelled. Completed in the December 17 wave: Art. 11 (the six published items, the Annex I and safety exceptions, the Commission lists).",
     "partly": [],
-    "annexes": "partial",
-    "note": "Partial: Art. 11 is listed by CELLAR but has no heading in the CELEX text retrieved, so it is not modelled. Annexes I to IV (risk management plan, declaration form, carrier actions, certificate form) are not modelled."
+    "version": "32025R2365"
   }
 }

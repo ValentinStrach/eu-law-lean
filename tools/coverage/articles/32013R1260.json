@@ -15,12 +15,20 @@
       "12"
     ],
     "covered": [
+      "1",
+      "2",
+      "3",
       "4",
       "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
       "11",
       "12"
     ],
-    "note": "The eight-month population deadline, the reference date range, the review dates and the entry into force and cessation modelled. Definitions, data content, exchange standards, sources, feasibility studies, quality and committee (Arts. 1 to 3, 6 to 10) are not.",
+    "note": "The eight-month population deadline, the reference date range, the review dates and the entry into force and cessation modelled. Definitions, data content, exchange standards, sources, feasibility studies, quality and committee (Arts. 1 to 3, 6 to 10) are not. Completed in the December 17 wave: subject matter (Art. 1), the regional NUTS levels and the usual residence test with its fallback excluded for Art. 4 (Art. 2), the population breakdowns and the eight birth and seven death variables (Art. 3), Single Entry Point provision (Art. 6), national sources (Art. 7), the 31 December 2016 feasibility deadline (Art. 8), the seven quality criteria and consistency with Regulation 862/2007 (Art. 9), the ESS Committee and examination procedure (Arts. 3(4), 10).",
     "partly": [],
     "version": "32013R1260"
   }

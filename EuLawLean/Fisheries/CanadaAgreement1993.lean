@@ -129,4 +129,24 @@ theorem lastDay_le_allocationDeadline (hol : List Date) (d : Date) :
     (d.addMonths 2).toDays ≤ allocationDeadline hol d :=
   Reg1182_71.lastDay_le_periodEnd hol d (.months 2)
 
+/-! ## Art. 3: consultations with Canada -/
+
+/-- Art. 3: the memorandum of understanding points under which the Commission conducts the
+    consultations: I(d), (e), (g), (h) and II. -/
+def consultationPoints : List String := ["I(d)", "I(e)", "I(g)", "I(h)", "II"]
+
+theorem consultationPoints_count : consultationPoints.length = 5 := rfl
+
+/-- Art. 3: the Commission conducts the consultations only when assisted by the committee of
+    Member State representatives, and only under the listed points. -/
+def consultationValid (byCommission committeeAssisting : Bool) (point : String) : Bool :=
+  byCommission && committeeAssisting && consultationPoints.contains point
+
+theorem point_Ig_valid : consultationValid true true "I(g)" = true := by decide
+
+/-- Art. 3: point I(f) is not among them. -/
+theorem point_If_not : consultationValid true true "I(f)" = false := by decide
+
+theorem without_committee : consultationValid true false "II" = false := by decide
+
 end EuLaw.Fisheries.CanadaAgreement1993

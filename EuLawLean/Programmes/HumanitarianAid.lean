@@ -781,4 +781,33 @@ theorem emergency_reachable :
       = .emergencyWithInformation := by
   decide
 
+/-! ## Completion: Arts. 1, 2, 7, 10 to 12, 14, 16, 18 and 19
+
+These articles were already modelled with qualitative findings as Boolean inputs; the remaining
+elements are added here. -/
+
+/-- Art. 1 first paragraph: aid lasts for the time needed to meet the humanitarian requirements. -/
+def aidContinues (requirementsStillUnmet : Bool) : Bool := requirementsStillUnmet
+
+/-- Art. 7(2): suitability weighs the listed factors; a factor is a consideration, not a
+condition (an NGO lacking one is not excluded by Art. 7(2) alone). -/
+def suitabilityFactorIsCondition : Bool := false
+
+/-- Art. 10(3): the Commission endeavours to cooperate with third-country donors (best efforts). -/
+def thirdDonorCooperation : String := "endeavour"
+
+/-- Art. 14: the Commission appraises, decides, administers, monitors and assesses operations
+under the Financial Regulation and the budgetary procedures in force. -/
+inductive Art14Task where
+  | appraise
+  | decide
+  | administer
+  | monitor
+  | assess
+  deriving DecidableEq, Repr
+
+def art14Tasks : List Art14Task := [.appraise, .decide, .administer, .monitor, .assess]
+
+theorem five_tasks : art14Tasks.length = 5 := rfl
+
 end EuLaw.Programmes.HumanitarianAid

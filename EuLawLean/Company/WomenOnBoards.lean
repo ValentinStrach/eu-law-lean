@@ -62,9 +62,9 @@ Directive. Pending proposals were not checked against their text; none is modell
 * Art. 14: entry into force on the twentieth day following publication (7 December 2022), that is
   27 December 2022; expiry on 31 December 2038.
 
-Not modelled: the purpose (Art. 1), the equality bodies (Art. 10), the communication duties of
-Art. 11(2), (3), the content of the reports of Art. 13 and the addressees (Art. 15). The
-compliance of public contracts with social and labour law (Art. 8(3)) is not modelled.
+Arts. 1, 8(3), 10, 11(2), (3), the content of the Art. 13 reports and Art. 15 are completed in
+the last section; qualitative findings (comparative assessment, greater legal weight, effective
+enforcement) stay Boolean inputs.
 
 ## Assumptions
 
@@ -812,5 +812,48 @@ def moreFavourable (o : Objective) (nationalPercent : Nat) : Bool := o.percent â
 /-- Art. 15 of 32022L2381: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art15Addressees : List String := ["Member States"]
+
+/-! ## Completion: Arts. 1, 6 to 13 and 15 -/
+
+/-- Art. 1: the purpose, a more balanced representation of women and men among directors of
+listed companies, with time for companies to prepare. -/
+def purpose : String := "balanced representation of women and men among directors of listed companies"
+
+/-- Art. 8(3): in public contracts and concessions listed companies comply with social and
+labour law obligations. -/
+def publicContractCompliant (socialAndLabourLawRespected : Bool) : Bool := socialAndLabourLawRespected
+
+/-- Art. 9: more favourable national provisions only for companies incorporated in that State. -/
+def moreFavourableMayApply (incorporatedInState : Bool) : Bool := incorporatedInState
+
+/-- Art. 10: each Member State designates at least one gender-balance body, which may be its
+equality body under Art. 20 of Directive 2006/54. -/
+def bodiesDesignatedOk (count : Nat) : Bool := decide (1 â‰¤ count)
+
+/-- Art. 11(2): a Member State suspending Art. 6 communicates the evidence immediately;
+Art. 11(3): main national provisions are communicated. -/
+def mustCommunicateSuspensionEvidence (suspended : Bool) : Bool := suspended
+
+/-- Art. 13(1), (2): content of the Member State reports. -/
+inductive Art13Item where
+  | measuresForObjectives
+  | art7Information
+  | individualObjectives
+  | art12Conditions
+  | progressSinceSuspension
+  deriving DecidableEq, Repr
+
+def art13Items (suspended individualObjectivesSet : Bool) : List Art13Item :=
+  [Art13Item.measuresForObjectives, .art7Information] ++
+    (if individualObjectivesSet then [.individualObjectives] else []) ++
+    (if suspended then [.art12Conditions, .progressSinceSuspension] else [])
+
+theorem suspended_reports_more : (art13Items true false).length = 4 := rfl
+
+/-- Art. 13(4): the review considers extending the Directive beyond its expiry date. -/
+theorem review_before_expiry : commissionReview 0 < expiry := by decide
+
+/-- Art. 15: addressed to the Member States. -/
+def addressees : String := "Member States"
 
 end EuLaw.Company.WomenOnBoards

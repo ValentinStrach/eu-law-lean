@@ -97,8 +97,10 @@ Regulation in its own wrappers.
   Regulation 508/2014. Art. 18: repeal of Regulations 676/2007 and 1342/2008. Art. 19: entry into
   force on the twentieth day following publication (16 July 2018), so 5 August 2018.
 
-Not modelled: the objectives of Art. 3(1) to (4), stocks of common interest (Art. 13), the
-choice of measures of Art. 7(4), the content of delegated acts. The Joint Statement on control
+Completed in the December 17 wave: the objectives of Art. 3(1) to (4), the choice of measures
+of Art. 7(4), allocation in mixed fisheries (Art. 10(1)) and stocks of common interest
+(Art. 13), with qualitative findings as Boolean inputs. Still outside the model: the content of
+the delegated acts. The Joint Statement on control
 announces that prior notifications, logbooks and designated ports for the North Sea will be dealt
 with in the review of the Control Regulation 1224/2009: this Regulation itself sets no prior
 notification period and no designated ports.
@@ -768,5 +770,76 @@ def published : Date := ⟨2018, 7, 16⟩
 theorem inForce : entryIntoForce published none = ⟨2018, 8, 5⟩ ∧
     entryIntoForce published none = delegationStart := by
   decide
+
+/-! ## Completion: objectives, choice of safeguard measures, allocation and stocks of common
+interest (Arts. 3(1) to (4), 7(4), 10(1), 13) -/
+
+/-- Art. 3(1) to (4): the objectives of the plan. -/
+inductive PlanObjective where
+  /-- Art. 3(1): CFP objectives (Art. 2 of Regulation 1380/2013), precautionary approach,
+  populations above levels producing MSY. -/
+  | cfpAndMsy
+  /-- Art. 3(2): elimination of discards and landing obligation. -/
+  | discards
+  /-- Art. 3(3): ecosystem-based approach, good environmental status by 2020 (Directive
+  2008/56/EC, Art. 1(1)). -/
+  | ecosystem
+  /-- Art. 3(4)(a): descriptor 3 of Annex I to Directive 2008/56/EC fulfilled. -/
+  | descriptor3
+  /-- Art. 3(4)(b): other descriptors in proportion to the role of fisheries. -/
+  | otherDescriptors
+  deriving DecidableEq, Repr
+
+def planObjectives : List PlanObjective :=
+  [.cfpAndMsy, .discards, .ecosystem, .descriptor3, .otherDescriptors]
+
+theorem planObjectives_length : planObjectives.length = 5 := rfl
+
+/-- Art. 3(3): the year of good environmental status. -/
+def goodEnvironmentalStatusYear : Nat := 2020
+
+/-- Art. 7(4): the factors that determine the choice of safeguard measures. -/
+inductive SafeguardFactor where
+  | nature
+  | seriousness
+  | duration
+  | repetition
+  deriving DecidableEq, Repr
+
+def safeguardFactors : List SafeguardFactor := [.nature, .seriousness, .duration, .repetition]
+
+theorem safeguardFactors_length : safeguardFactors.length = 4 := rfl
+
+/-- Art. 7(4): a choice of measures is properly reasoned when every factor was taken into
+account (the factors considered are an input). -/
+def choiceReasoned (considered : List SafeguardFactor) : Bool :=
+  safeguardFactors.all considered.contains
+
+theorem choice_without_duration_not_reasoned :
+    choiceReasoned [.nature, .seriousness, .repetition] = false := by decide
+
+/-- Art. 10(1): when allocating fishing opportunities under Art. 17 CFP, a Member State takes
+account of the likely catch composition of vessels in mixed fisheries (input). -/
+def allocationLawful (catchCompositionConsidered : Bool) : Bool := catchCompositionConsidered
+
+/-- Art. 13(1): for stocks of common interest also exploited by third countries, the Union
+seeks a formal agreement and, failing one, common arrangements. -/
+inductive CommonStockArrangement where
+  | formalAgreement
+  | commonArrangements
+  | none
+  deriving DecidableEq, Repr
+
+/-- Art. 13(1): the next step the Union must pursue. -/
+def nextStep (sharedWithThirdCountry formalAgreementReached : Bool) : CommonStockArrangement :=
+  if !sharedWithThirdCountry then .none
+  else if formalAgreementReached then .formalAgreement
+  else .commonArrangements
+
+theorem no_agreement_common_arrangements : nextStep true false = .commonArrangements := rfl
+
+/-- Art. 13(2): in joint management, the Union may exchange fishing opportunities with third
+countries under Art. 33(2) of Regulation 1380/2013. -/
+def mayExchangeWithThirdCountry (jointManagement : Bool) : Bool := jointManagement
 
 end EuLaw.Fisheries.NorthSea

@@ -148,4 +148,70 @@ theorem adjustment_example : adjustmentDeadline ⟨2005, 1, 15⟩ = ⟨2005, 2, 
 theorem report_after_chain :
     (⟨2004, 7, 31⟩ : Date).toDays < (⟨2006, 12, 31⟩ : Date).toDays := by decide
 
+/-! ## Art. 7: lists of vessels -/
+
+/-- Art. 7(2): a vessel may replace another on the list only if total effort in the area and
+    fishery does not increase. -/
+def replacementAllowed (effortBefore effortAfter : Nat) : Bool := decide (effortAfter ≤ effortBefore)
+
+theorem same_effort_replacement : replacementAllowed (effort 500 100) (effort 400 125) = true := by
+  decide
+
+theorem bigger_replacement : replacementAllowed (effort 500 100) (effort 600 100) = false := by decide
+
+/-! ## Art. 8: regulation of fishing effort -/
+
+/-- Art. 8(1): regulation is needed when free access for listed vessels would exceed the
+    allocated effort. -/
+def regulationNeeded (freeAccessEffort allocated : Nat) : Bool := decide (allocated < freeAccessEffort)
+
+theorem within_allocation : regulationNeeded 900 1000 = false := by decide
+
+theorem over_allocation : regulationNeeded 1001 1000 = true := by decide
+
+/-- Art. 8(3): a special fishing permit under Regulation 1627/94 is required. -/
+def mayFish (listed specialPermit : Bool) : Bool := listed && specialPermit
+
+/-! ## Art. 13: control provisions -/
+
+/-- Art. 13: Title IIA of Regulation 2847/93 applies in full in the Art. 6(1) area; elsewhere,
+    Arts. 19a(3), 19b, 19c, 19d and 19e(3) are exempted. -/
+def exemptedElsewhere : List String := ["19a(3)", "19b", "19c", "19d", "19e(3)"]
+
+def titleIIAApplies (inArt61Area : Bool) (article : String) : Bool :=
+  inArt61Area || !exemptedElsewhere.contains article
+
+theorem full_in_art61_area : titleIIAApplies true "19b" = true := by decide
+
+theorem exempt_elsewhere : titleIIAApplies false "19b" = false := by decide
+
+theorem recording_elsewhere : titleIIAApplies false "19g" = true := by decide
+
+/-! ## Art. 14: amendments to Regulation 2847/93 -/
+
+/-- Art. 14: Art. 19a(2) as replaced: no fishing in an area concerned without the flag State's
+    authorisation. -/
+def mayFishArea (flagAuthorised : Bool) : Bool := flagAuthorised
+
+/-! ## Art. 15: repeal -/
+
+/-- Art. 15(1): Regulations 685/95 and 2027/95 are repealed at the earlier of the entry into force
+    of the Art. 11 Regulation and 1 August 2004. -/
+def repealDate (art11Entry : Date) : Date :=
+  if art11Entry < ⟨2004, 8, 1⟩ then art11Entry else ⟨2004, 8, 1⟩
+
+theorem early_art11 : repealDate ⟨2004, 5, 1⟩ = ⟨2004, 5, 1⟩ := by decide
+
+theorem late_art11 : repealDate ⟨2004, 10, 1⟩ = ⟨2004, 8, 1⟩ := by decide
+
+/-! ## Art. 16: entry into force -/
+
+/-- OJ L 289 of 7 November 2003. -/
+def publication : Date := ⟨2003, 11, 7⟩
+
+/-- Art. 16: the seventh day following publication. -/
+def entryDate : Date := publication.addDays 7
+
+theorem entry_eq : entryDate = ⟨2003, 11, 14⟩ := by decide
+
 end EuLaw.Fisheries.EffortAreas2003

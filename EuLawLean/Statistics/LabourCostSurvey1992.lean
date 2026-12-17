@@ -133,4 +133,37 @@ theorem entryIntoForce_eq : entryOn publication = ⟨1993, 1, 1⟩ := by decide
 /-- That is exactly the first day of the survey year. -/
 theorem entry_is_survey_year_start : entryOn publication = ⟨surveyYear 1992, 1, 1⟩ := by decide
 
+/-! ## Art. 3: employers' duty -/
+
+/-- Art. 3: employers of sampled undertakings or local units give the information from the
+    1992 accounting data. -/
+def accountingYear : Nat := 1992
+
+def mustReply (inSample : Bool) : Bool := inSample
+
+theorem sampled_reply : mustReply true = true := rfl
+
+theorem not_sampled_free : mustReply false = false := rfl
+
+/-! ## Art. 5: collection -/
+
+/-- Art. 5(2): a reply complies only if truthful, complete and on time. -/
+def replyCompliant (truthful complete onTime : Bool) : Bool := truthful && complete && onTime
+
+theorem late_reply : replyCompliant true true false = false := rfl
+
+/-- Art. 5(1): the national statistical offices collect; the Commission fixes the
+    characteristics, definitions, dates and deadlines in cooperation with them. -/
+def collector : String := "national statistical offices"
+
+/-! ## Art. 6: processing and breakdown -/
+
+/-- Art. 6(2): the three breakdowns of the results. -/
+def breakdowns : List String := ["NACE Rev. 1 sector", "region", "size category"]
+
+theorem breakdowns_count : breakdowns.length = 3 := rfl
+
+/-- Art. 6(1): confidential data are forwarded too, under Regulation 1588/90. -/
+def forwardedWithConfidential : Bool := true
+
 end EuLaw.Statistics.LabourCostSurvey1992

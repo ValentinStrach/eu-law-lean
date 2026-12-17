@@ -1,14 +1,14 @@
-import EuLawLean.ExternalRelations.BulgariaEuropeAgreement
+import EuLawLean.ExternalRelations.CzechEuropeAgreement
 
 /-!
 # Regulation (EC) No 3296/94: tests
 
-Worked cases for `BulgariaEuropeAgreement.lean`.
+Worked cases for `CzechEuropeAgreement.lean`.
 -/
 
-namespace EuLaw.ExternalRelations.BulgariaEuropeAgreementTests
+namespace EuLaw.ExternalRelations.CzechEuropeAgreementTests
 
-open EuLaw.Time EuLaw.ExternalRelations.BulgariaEuropeAgreement
+open EuLaw.Time EuLaw.ExternalRelations.CzechEuropeAgreement
 
 #guard informationWorkingDays == 5
 #guard referralWorkingDays == 10
@@ -19,4 +19,4 @@ open EuLaw.Time EuLaw.ExternalRelations.BulgariaEuropeAgreement
 #guard !applies ⟨1995, 2, 1⟩ ⟨1994, 12, 31⟩
 #guard applies ⟨1995, 2, 1⟩ ⟨1995, 2, 1⟩
 
-end EuLaw.ExternalRelations.BulgariaEuropeAgreementTests
+end EuLaw.ExternalRelations.CzechEuropeAgreementTests

@@ -1,5 +1,6 @@
 {
   "32018R0644": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -16,20 +17,22 @@
       "13"
     ],
     "covered": [
+      "1",
       "2",
-      "12",
-      "13"
-    ],
-    "note": "Arts. 3, 6, 7 and 8 are qualitative duties modelled as Boolean inputs; Art. 11 only the report dates.",
-    "partly": [
       "3",
       "4",
       "5",
       "6",
       "7",
       "8",
-      "11"
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
     ],
+    "note": "Arts. 3, 6, 7 and 8 are qualitative duties modelled as Boolean inputs; Art. 11 only the report dates. Completed in the December 17 wave: the three subjects (Art. 1), the 30-day change report (Art. 4(2)), the mandatory and optional assessment elements, Commission guidelines, the one-month evidence and publication periods (Art. 6), trader information (Art. 7), penalties (Art. 8), confidentiality (Art. 9), the without prejudice clause (Art. 10), the four review topics (Art. 11) and the committee with the examination procedure (Art. 12); Annex criterion (b) on parcel size remains outside the model.",
+    "partly": [],
     "version": "32018R0644"
   }
 }

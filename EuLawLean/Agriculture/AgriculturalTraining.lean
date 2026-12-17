@@ -34,8 +34,9 @@ consolidated version of 1 January 1985 (`01972L0161-19850101`), retrieved from C
 * Amounts are whole ECU with exact natural arithmetic; the refund keeps the integer division
   by 100, documented by its guards.
 * The units of account of Art. 9 are counted as plain naturals.
-* Not modelled: Arts. 1 to 4, 6, 8, 10(1), (2), (4), 11(1), (2), 12(1), (3), 13, 15 and the
-  remaining articles on committees and final provisions.
+* Arts. 1 to 4, 6, 8, 10(1), (2), (4), 11(1), (2), 12(1), (3), 13, 15, 17 to 19 are completed
+  in the last section. The committee majority of Art. 11(2) (twelve weighted votes in the 1972
+  text, changed by later accessions) is an input.
 -/
 
 namespace EuLaw.Agriculture.AgriculturalTraining
@@ -151,5 +152,101 @@ def reportDeadline (year : Nat) : Date :=
 /-- The 2026 report comes after the 1 July 2026 deadline for 2025 expenditure. -/
 theorem report_after_application : applicationDeadline 2025 < reportDeadline 2026 := by
   decide
+
+/-! ## Completion: Arts. 1 to 4, 6, 8, 10 to 13, 15 and 17 to 19 -/
+
+/-- Art. 1(1): socio-economic guidance schemes for farmers and their hired and family labour;
+Art. 1(2): incentives may vary by region and measures may be left out in some regions. -/
+def regionalVariationAllowed : Bool := true
+
+/-- Art. 2: the two components of a guidance scheme. -/
+inductive SchemeComponent where
+  /-- Art. 2(a): public or approved guidance services, or special departments. -/
+  | guidanceServices
+  /-- Art. 2(b): the State bears the cost of training counsellors. -/
+  | counsellorTraining
+  deriving DecidableEq, Repr
+
+/-- Art. 2(a): a guidance service is public or expressly appointed and approved. -/
+def serviceEligible (isPublic appointedAndApproved : Bool) : Bool := isPublic || appointedAndApproved
+
+/-- Art. 3: the six aims of guidance, points (a) to (f). -/
+inductive GuidanceAim where
+  | informGenerally
+  | studyIndividualCases
+  | contactAdvisoryService
+  | adviseOnOccupation
+  | informOnTraining
+  | directToSpecialisedServices
+  deriving DecidableEq, Repr
+
+/-- Art. 3(d): the three occupational choices on which advice is given. -/
+inductive OccupationalChoice where
+  | continueInAgriculture
+  | occupationOutsideAgriculture
+  | retirement
+  deriving DecidableEq, Repr
+
+/-- Art. 4(2) and Art. 6(2): the minimum requirements Member States lay down for approval. -/
+structure CourseRequirements where
+  admissionQualifications : Bool
+  minimumProgramme : Bool
+  minimumLength : Bool
+  structureQualityAndCost : Bool
+  deriving Repr
+
+def CourseRequirements.approvable (c : CourseRequirements) : Bool :=
+  c.admissionQualifications && c.minimumProgramme && c.minimumLength && c.structureQualityAndCost
+
+/-- Art. 4(2)(d): counsellor courses also need the means of attesting the training. -/
+def counsellorCourseApprovable (c : CourseRequirements) (attestation : Bool) : Bool :=
+  c.approvable && attestation
+
+/-- Art. 6(1): training through public or approved centres or in-service courses; Art. 6(3):
+establishment of centres and grants for attendance. -/
+def trainingProviderEligible (isPublic appointedAndApproved : Bool) : Bool :=
+  isPublic || appointedAndApproved
+
+/-- Art. 8: the measures are common measures under Art. 6(1) of Regulation 729/70. -/
+def commonMeasureOf : String := "Art. 6(1) of Regulation (EEC) No 729/70"
+
+/-- Art. 10(1), (2), (4): drafts, existing texts with an explanatory memorandum on regional
+conditions, and adopted texts are sent to the Commission. -/
+inductive Transmission where
+  | draft
+  | existingText
+  | adoptedText
+  deriving DecidableEq, Repr
+
+def memorandumRequired : Transmission → Bool
+  | .adoptedText => false
+  | _ => true
+
+/-- Art. 11(1): two months to submit a draft decision; Art. 11(2): the committee decides by the
+weighted majority of Art. 148(2) (input); Art. 11(3): deferral up to one month. -/
+def draftDecisionMonths : Nat := 2
+
+def committeeFavourable (votes majority : Nat) : Bool := decide (majority ≤ votes)
+
+/-- Art. 12(1): eligible expenditure under Arts. 2, 6(3) and 7; Art. 12(3): detailed rules
+under Art. 13 of Regulation 729/70. -/
+def eligibleArticle (art : Nat) : Bool := art == 2 || art == 6 || art == 7
+
+/-- Art. 13(1): no contribution without a favourable Art. 11 decision; Art. 13(2): only aid
+decided after the Directive took effect. -/
+def contributionEligible (favourableDecision decidedAfterEffect : Bool) : Bool :=
+  favourableDecision && decidedAfterEffect
+
+theorem no_decision_no_contribution (b : Bool) : contributionEligible false b = false := rfl
+
+/-- Art. 15: additional national aid is allowed if compatible with Arts. 92 to 94 of the Treaty;
+Art. 17: Member States may add implementing conditions. -/
+def additionalAidAllowed (stateAidCompatible : Bool) : Bool := stateAidCompatible
+
+/-- Art. 18: compliance within one year of notification. -/
+def complianceMonths : Nat := 12
+
+/-- Art. 19: addressed to the Member States. -/
+def addressees : String := "Member States"
 
 end EuLaw.Agriculture.AgriculturalTraining

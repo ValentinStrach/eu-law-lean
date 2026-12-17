@@ -169,4 +169,25 @@ theorem not_applying_after_own_entry : applies ⟨1998, 11, 1⟩ ⟨1998, 2, 1�
 /-- From the Agreement's entry into force on, it does. -/
 theorem applying_from_agreement : applies ⟨1998, 11, 1⟩ ⟨1998, 11, 1⟩ = true := by decide
 
+/-! ## Art. 1: agricultural products of Art. 15(2) of the Agreement -/
+
+/-- Art. 1: the products concerned: cattle, sheep and goats, beef, sheepmeat, goatmeat and
+    sour cherries. -/
+def article15Products : List String :=
+  ["cattle", "sheep", "goats", "beef", "sheepmeat", "goatmeat", "sour cherries"]
+
+theorem article15Products_count : article15Products.length = 7 := rfl
+
+/-- Art. 1: the implementing provisions follow the Art. 27 procedure of Regulation 805/68
+    (beef and veal) or the corresponding provision of the relevant market organisation. -/
+def procedureFor (product : String) : String :=
+  if ["cattle", "beef"].contains product then "Art. 27 of Regulation 805/68"
+  else "corresponding provision of the relevant common market organisation"
+
+theorem beef_procedure : procedureFor "beef" = "Art. 27 of Regulation 805/68" := by decide
+
+theorem cherries_procedure :
+    procedureFor "sour cherries" = "corresponding provision of the relevant common market organisation" := by
+  decide
+
 end EuLaw.Trade.MacedoniaCooperation

@@ -1,6 +1,5 @@
 {
   "32021R0056": {
-    "version": "32021R0056",
     "articles": [
       "1",
       "2",
@@ -42,23 +41,33 @@
       "5",
       "6",
       "7",
+      "8",
+      "9",
+      "10",
       "11",
       "12",
       "13",
+      "14",
       "15",
       "16",
       "17",
       "18",
       "19",
+      "20",
+      "21",
+      "22",
+      "23",
       "24",
       "25",
       "26",
       "27",
+      "28",
       "29",
       "30",
       "31"
     ],
+    "note": "Partial: only the articles with a rule modelled in Lean are covered (protected species and gears, seabird area, turtles and dolphins, observer coverage, register and trade conditions, reports, delegation and entry into force). The detailed purse seine closure periods and FAD management rules are not modelled. Completed in the December 17 wave: the whitetip, Mobulid and purse-seine silky shark retention bans, surrender without sale, observer status records, the 20 % longline silky bycatch cap and pupping areas (Arts. 8 to 10), the 31 March shark data deadline (Art. 14), the sixteen register items, deletion grounds and the 30 May active-vessel list (Art. 20), sealed wells (Art. 21), the 31 May and 30 June data deadlines (Art. 22), the bigeye statistical document with its cannery exception, trade-data deadlines and transhipment declaration (Art. 23), the fifteen delegated subjects (Art. 28).",
     "partly": [],
-    "note": "Partial: only the articles with a rule modelled in Lean are covered (protected species and gears, seabird area, turtles and dolphins, observer coverage, register and trade conditions, reports, delegation and entry into force). The detailed purse seine closure periods and FAD management rules are not modelled."
+    "version": "32021R0056"
   }
 }

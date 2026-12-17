@@ -13,14 +13,18 @@
       "10"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
+      "4",
       "5",
       "6",
+      "7",
       "8",
       "9",
       "10"
     ],
-    "note": "Allowances, reference date, the 16 May weightings, shiftwork, tax weighting and entry into force modelled. The salary table, the full July weighting table, pensions and other allowances are not.",
+    "note": "Allowances, reference date, the 16 May weightings, shiftwork, tax weighting and entry into force modelled. The salary table, the full July weighting table, pensions and other allowances are not. Completed in the December 17 wave: Arts. 1, 2, 4 and 7 (salary tables read through representative rows, pensions on the new table, subsistence allowances from 1 July 1993).",
     "partly": [],
     "version": "31993R3608"
   }

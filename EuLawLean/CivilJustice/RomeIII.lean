@@ -108,9 +108,10 @@ The Member State type is `BrusselsIa.Country`. Art. 2 is linked to the Brussels 
   the court is seised, not on the date of conclusion.
 * Art. 7 does not apply to a designation made before the court under Art. 5(3), which must be
   recorded in court under the law of the forum (Art. 7(1) names only Art. 5(1) and (2)).
-* Art. 6 (consent and material validity), the equal-access limb of Art. 10, Art. 12 and
-  Arts. 14 to 16 and 19 are modelled with Boolean or abstract inputs; whether a law grants equal
-  access is an input about that law in the abstract.
+* Art. 6 (the putative law and the habitual-residence fallback), the equal-access limb of
+  Art. 10, Art. 12 and Arts. 14 to 16 and 19 are modelled over abstract laws, units and
+  Boolean findings; whether a law grants equal access, or whether applying the putative law is
+  unreasonable, is an input.
 * Art. 10 is applied to the law chosen under Art. 5 or designated by Art. 8 (also in a conversion
   falling back on Art. 8 under Art. 9(2)), not to the law carried over under Art. 9(1), which
   Art. 10 does not name.
@@ -738,5 +739,74 @@ def residenceNotPrecluded (diplomaticPosting intentionCentre stablePresence : Bo
 theorem diplomat_needs_both (i s : Bool) (h : residenceNotPrecluded true i s = true) :
     i = true ∧ s = true := by
   cases i <;> cases s <;> simp_all [residenceNotPrecluded]
+
+/-! ## Completion: Arts. 2, 6, 12 to 17, 19 and 20 -/
+
+/-- Art. 6(1): consent and material validity are judged under the law that would govern the
+agreement if it were valid (the putative law), given as a function of the agreement. -/
+def putativeLaw {α β : Type} (governingIfValid : β → α) (agreement : β) : α :=
+  governingIfValid agreement
+
+/-- Art. 6(2): to show that he did not consent, a spouse may instead rely on the law of his
+habitual residence when the court is seised, if applying the putative law to his conduct would
+not be reasonable. -/
+def consentLaw {α : Type} (putative residenceAtSeisin : α) (putativeUnreasonable : Bool) : α :=
+  if putativeUnreasonable then residenceAtSeisin else putative
+
+theorem consent_default {α : Type} (p r : α) : consentLaw p r false = p := rfl
+theorem consent_fallback {α : Type} (p r : α) : consentLaw p r true = r := rfl
+
+/-- Art. 12: a mere incompatibility never allows refusal. -/
+theorem mere_not_enough : mayRefuse .mere = false := rfl
+
+/-- Art. 13: a forum that provides for divorce and deems the marriage valid cannot decline. -/
+theorem art13_no_decline : mayDeclineDivorce true true = false := rfl
+
+/-- Art. 14(a): a reference to the law of a multi-unit State is to the law of the relevant unit;
+Art. 14(b): habitual residence in that State is residence in a unit. -/
+def art14a {σ υ L : Type} (lawOfUnit : υ → L) (relevantUnit : σ → υ) (s : σ) : L :=
+  lawOfUnit (relevantUnit s)
+
+def art14b {υ : Type} (residenceUnit : υ) : υ := residenceUnit
+
+/-- Art. 14(c): failing State rules, the parties' choice; failing that, the closest connection. -/
+theorem art14c_choice {α : Type} (p cl : α) : art14c none (some p) cl = p := rfl
+
+theorem art14c_closest {α : Type} (cl : α) : art14c (none : Option α) none cl = cl := rfl
+
+/-- Art. 15: without rules in force, the closest connection. -/
+theorem art15_closest {α : Type} (cl : α) : art15 (none : Option α) cl = cl := rfl
+
+/-- Art. 17(1): the two items communicated, and Art. 17(2): published through the European
+Judicial Network in civil and commercial matters. -/
+inductive Art17Item where
+  /-- Art. 17(1)(a): formal requirements for choice-of-law agreements under Art. 7(2) to (4). -/
+  | formalRequirements
+  /-- Art. 17(1)(b): possibility of designating the law before the court under Art. 5(3). -/
+  | designationBeforeCourt
+  deriving DecidableEq, Repr
+
+def art17Publication : String := "European Judicial Network in civil and commercial matters"
+
+/-- Art. 17(1) second subparagraph: later changes are also communicated. -/
+def mustCommunicateChange (provisionChanged : Bool) : Bool := provisionChanged
+
+/-- Art. 19(1): the relevant moment for existing conventions is the adoption of the Regulation or
+of a participation decision under Art. 331(1) TFEU. -/
+def conventionCutoff (participationDecision : Option Date) : Date :=
+  participationDecision.getD ⟨2010, 12, 20⟩
+
+theorem cutoff_original : conventionCutoff none = ⟨2010, 12, 20⟩ := rfl
+
+/-- Art. 19(2): a convention between participating States only gives way to the Regulation. -/
+theorem exclusive_convention_yields (p : Bool) : conventionApplies p true = false := by
+  cases p <;> rfl
+
+/-- Art. 20(1): reports go to the Parliament, the Council and the EESC; Art. 20(2): participating
+Member States communicate information on their courts' application. -/
+def reportAddressees : List String :=
+  ["European Parliament", "Council", "European Economic and Social Committee"]
+
+theorem second_report : reviewDate 1 = ⟨2020, 12, 31⟩ := rfl
 
 end EuLaw.CivilJustice.RomeIII

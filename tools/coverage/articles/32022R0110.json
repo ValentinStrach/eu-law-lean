@@ -1,6 +1,6 @@
 {
   "32022R0110": {
-    "version": "02022R0110-20220131",
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -25,20 +25,30 @@
       "21"
     ],
     "covered": [
+      "1",
+      "2",
+      "3",
       "4",
       "5",
       "6",
       "7",
       "8",
+      "9",
+      "10",
+      "11",
+      "12",
       "13",
       "14",
+      "15",
+      "16",
       "17",
       "18",
       "19",
+      "20",
       "21"
     ],
+    "note": "Partial: only the articles with a rule modelled in Lean are covered. The others are not modelled (definitions, data transmission with Annex codes, the small pelagics, Adriatic and Black Sea quota limits set by the Annexes). Annexes I to VII are not modelled. Completed in the December 17 wave: subject matter (Art. 1), the stocks of each area and recreational fisheries (Art. 2), the TAC basis, analytical quota and FAD definitions (Art. 3), the Annex codes for data (Arts. 9, 12, 20), the Annex IV limits and effort transfers with a national conversion factor (Arts. 10, 11), the sprat autonomous quota and turbot TAC (Arts. 15, 16); the quota tables of the Annexes remain outside the model.",
     "partly": [],
-    "annexes": "partial",
-    "note": "Partial: only the articles with a rule modelled in Lean are covered. The others are not modelled (definitions, data transmission with Annex codes, the small pelagics, Adriatic and Black Sea quota limits set by the Annexes). Annexes I to VII are not modelled."
+    "version": "02022R0110-20220131"
   }
 }

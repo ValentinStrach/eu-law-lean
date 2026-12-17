@@ -206,4 +206,29 @@ theorem entryOn_offset (d : Date) : (entryOn d).toDays = d.toDays + 20 :=
 /-- The Regulation entered into force on 1 July 2009. -/
 theorem entryIntoForce_eq : entryOn publication = ⟨2009, 7, 1⟩ := by decide
 
+/-! ## Art. 1: scope -/
+
+/-- Art. 1: the Regulation applies to air transport. -/
+inductive Mode where
+  | air | rail | road | maritime
+  deriving DecidableEq, Repr
+
+def inScope (m : Mode) : Bool := m == .air
+
+theorem air_in_scope : inScope .air = true := rfl
+
+theorem road_out_of_scope : inScope .road = false := rfl
+
+/-! ## Art. 8: repeal of Regulation 3976/87 -/
+
+/-- Art. 8: references to the repealed Regulation 3976/87 are read as references to this
+    Regulation, following the correlation table in Annex II. -/
+def readReference (ref : String) : String :=
+  if ref == "Regulation (EEC) No 3976/87" then "Regulation (EC) No 487/2009" else ref
+
+theorem repealed_redirected :
+    readReference "Regulation (EEC) No 3976/87" = "Regulation (EC) No 487/2009" := by decide
+
+theorem other_unchanged : readReference "Regulation 1/2003" = "Regulation 1/2003" := by decide
+
 end EuLaw.Aviation.AirTransportExemption

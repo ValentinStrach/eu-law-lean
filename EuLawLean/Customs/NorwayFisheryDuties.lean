@@ -115,4 +115,18 @@ def entryDate : Date := ⟨1976, 2, 1⟩
 /-- Entry after adoption. -/
 theorem adoption_before_entry : adoptionDate < entryDate := by decide
 
+/-! ## Art. 2: origin and administrative cooperation -/
+
+/-- Art. 2: the concept of originating products and the administrative cooperation
+    arrangements are those laid down in the Annex; a product benefits from the treatment
+    only when the Annex origin rules are met and the cooperation evidence is presented. -/
+def originTreatment (originatingUnderAnnex evidencePresented : Bool) : Bool :=
+  originatingUnderAnnex && evidencePresented
+
+/-- Art. 2: an originating product with evidence benefits. -/
+theorem origin_with_evidence : originTreatment true true = true := rfl
+
+/-- Art. 2: a non-originating product does not. -/
+theorem non_originating_excluded : originTreatment false true = false := rfl
+
 end EuLaw.Customs.NorwayFisheryDuties

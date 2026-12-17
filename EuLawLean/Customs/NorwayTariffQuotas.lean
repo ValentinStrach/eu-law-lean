@@ -146,4 +146,50 @@ def applicationStart : Date := ⟨1995, 1, 1⟩
 /-- The application date precedes the consolidated version of 2025. -/
 theorem application_before_consolidation : applicationStart < ⟨2025, 1, 1⟩ := by decide
 
+/-! ## Art. 1: the quotas -/
+
+/-- Art. 1(1): within the quota, the duty is suspended or reduced to the Annex I level;
+    above it, the normal duty applies. -/
+def dutyApplied (inQuota : Bool) (quotaDuty normalDuty : Nat) : Nat :=
+  if inQuota then quotaDuty else normalDuty
+
+theorem within_quota : dutyApplied true 0 12 = 0 := rfl
+
+theorem above_quota : dutyApplied false 0 12 = 12 := rfl
+
+/-- Art. 1(2): order numbers 09.0703 and 09.0711 qualify only if the free-at-frontier price
+    reaches any reference price fixed by the Community. -/
+def priceConditioned : List String := ["09.0703", "09.0711"]
+
+def qualifies (orderNo : String) (freeAtFrontier referencePrice : Nat) : Bool :=
+  !priceConditioned.contains orderNo || decide (referencePrice ≤ freeAtFrontier)
+
+theorem under_reference_price : qualifies "09.0703" 90 100 = false := by decide
+
+theorem at_reference_price : qualifies "09.0711" 100 100 = true := by decide
+
+theorem other_order_free : qualifies "09.0705" 90 100 = true := by decide
+
+/-- Art. 1(3): origin follows the Protocol annexed to the EEC-Norway Agreement. -/
+def originRules : String := "Protocol to the EEC-Norway Agreement"
+
+/-! ## Art. 5: implementing provisions -/
+
+/-- Art. 5(2): what the implementing provisions may not do. -/
+inductive Forbidden where
+  | carryOver | amendTimetables | transferBetweenQuotas | openNewQuotas
+  deriving DecidableEq, Repr
+
+def forbidden : List Forbidden := [.carryOver, .amendTimetables, .transferBetweenQuotas, .openNewQuotas]
+
+theorem forbidden_count : forbidden.length = 4 := rfl
+
+/-- Art. 5(1): the two permitted kinds, nomenclature adaptations and Council-decided changes. -/
+def permittedKinds : List String := ["CN and Taric adaptations", "volume, period and duty adaptations"]
+
+/-! ## Art. 7: cooperation -/
+
+/-- Art. 7: compliance rests on close cooperation of the Member States and the Commission. -/
+def cooperating : List String := ["Member States", "Commission"]
+
 end EuLaw.Customs.NorwayTariffQuotas

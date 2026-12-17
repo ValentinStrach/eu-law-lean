@@ -183,4 +183,43 @@ def reportBy : Date := ⟨1995, 12, 31⟩
 /-- The report falls due after the entry into force, so after the Regulation applies. -/
 theorem entry_before_report : entryDate < reportBy := by decide
 
+/-! ## Art. 5: the Advisory Committee -/
+
+/-- Art. 5: the four tasks of the Advisory Committee. -/
+inductive CommitteeTask where
+  | followMarket | adviseDataCollection | adviseMemberStateRequest | adviseCrisisMeasures
+  deriving DecidableEq, Repr
+
+def committeeTasks : List CommitteeTask :=
+  [.followMarket, .adviseDataCollection, .adviseMemberStateRequest, .adviseCrisisMeasures]
+
+theorem committeeTasks_count : committeeTasks.length = 4 := rfl
+
+/-- Art. 5: data collection and Member State requests are advised on only at the Commission's
+    request; market follow-up and crisis measures always. -/
+def needsCommissionRequest : CommitteeTask → Bool
+  | .adviseDataCollection | .adviseMemberStateRequest => true
+  | _ => false
+
+theorem crisis_without_request : needsCommissionRequest .adviseCrisisMeasures = false := rfl
+
+/-! ## Art. 6: the advisory procedure -/
+
+/-- Art. 6: the Commission takes the utmost account of the opinion and informs the Committee
+    how it did so; the opinion does not bind it. -/
+structure AdvisoryOutcome where
+  opinionRecorded : Bool
+  commissionInformed : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 6: a regular procedure records the opinion in the minutes and informs the Committee. -/
+def regular (o : AdvisoryOutcome) : Bool := o.opinionRecorded && o.commissionInformed
+
+theorem both_needed : regular ⟨true, false⟩ = false := rfl
+
+/-- Art. 6: each Member State may have its own position recorded in addition. -/
+def recordedPositions (opinion : Nat) (memberStatesAsking : Nat) : Nat := opinion + memberStatesAsking
+
+theorem one_plus_two : recordedPositions 1 2 = 3 := rfl
+
 end EuLaw.Transport.RoadHaulageCrisis

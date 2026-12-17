@@ -140,4 +140,26 @@ def transpositionDeadline : Date := ⟨2020, 2, 16⟩
 /-- Entry into force precedes transposition. -/
 theorem entry_before_transposition : entryOn publication < transpositionDeadline := by decide
 
+/-! ## Arts. 1 and 2: the social partners' agreement -/
+
+/-- Art. 1: the agreement of ECSA and ETF of 5 December 2016, following the 2014 MLC
+    amendments. -/
+def agreementParties : List String := ["ECSA", "ETF"]
+
+def agreementDate : Date := ⟨2016, 12, 5⟩
+
+theorem agreement_before_publication : agreementDate < publication := by decide
+
+/-- Art. 2: the Annex to Directive 2009/13 is amended; the repatriation standard becomes
+    A2.5.1 and the financial security standard A2.5.2 is inserted. -/
+def standards : List String := ["A2.5.1 Repatriation", "A2.5.2 Financial security"]
+
+theorem standards_count : standards.length = 2 := rfl
+
+/-! ## Art. 5: addressees -/
+
+def addressees : List String := ["Member States"]
+
+theorem addressed_to_member_states : addressees.length = 1 := rfl
+
 end EuLaw.Social.SeafarersFinancialSecurity

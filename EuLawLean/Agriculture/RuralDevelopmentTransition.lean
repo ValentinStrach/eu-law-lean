@@ -170,4 +170,51 @@ def applicationStart : Date := ⟨2014, 1, 1⟩
 /-- Application starts after entry into force. -/
 theorem application_after_entry : entryOn publication < applicationStart := by decide
 
+/-! ## Art. 4: Regulation 73/2009 in 2014 -/
+
+/-- Art. 4: for 2014, references of Regulation 1305/2013 are read as references to Regulation
+    73/2009 (cross-compliance, active farmer, young farmers). -/
+def readIn2014 (ref : String) : String :=
+  if ref == "Chapter I of Title VI of Regulation 1306/2013" then "Arts. 5 and 6 and Annexes II and III of Regulation 73/2009"
+  else if ref == "Art. 19 of Regulation 1307/2013" then "Art. 132 of Regulation 73/2009"
+  else if ref == "Art. 17 of Regulation 1307/2013" then "Art. 121 of Regulation 73/2009"
+  else ref
+
+theorem crosscompliance_2014 :
+    readIn2014 "Chapter I of Title VI of Regulation 1306/2013" =
+      "Arts. 5 and 6 and Annexes II and III of Regulation 73/2009" := by decide
+
+theorem art19_2014 : readIn2014 "Art. 19 of Regulation 1307/2013" = "Art. 132 of Regulation 73/2009" := by
+  decide
+
+/-! ## Arts. 7 to 10: amendments to the four CAP Regulations -/
+
+/-- Arts. 7 to 10: the Regulations amended, one per article. -/
+def amendedRegulations : List (Nat × String) :=
+  [(7, "1307/2013"), (8, "1306/2013"), (9, "1308/2013"), (10, "1305/2013")]
+
+theorem amended_count : amendedRegulations.length = 4 := rfl
+
+/-- Art. 8(2), new Art. 119a of Regulation 1306/2013: for financial year 2014 the certification
+    body need not opine on legality and regularity. -/
+def legalityOpinionNeeded (financialYear : Nat) : Bool := financialYear != 2014
+
+theorem not_in_2014 : legalityOpinionNeeded 2014 = false := rfl
+
+theorem needed_in_2015 : legalityOpinionNeeded 2015 = true := rfl
+
+/-- Art. 9(1), new Art. 214a of Regulation 1308/2013: Finland's national aids must be
+    degressive and in 2020 at most 30 % of the 2013 amount. -/
+def finnishAidOk (aid2013 aid2020 : Nat) : Bool := decide (aid2020 * 100 ≤ aid2013 * 30)
+
+theorem thirty_percent_ok : finnishAidOk 1000 300 = true := by decide
+
+theorem above_thirty : finnishAidOk 1000 301 = false := by decide
+
+/-- Art. 10(1), new Art. 31(6) of Regulation 1305/2013: Croatia completes the fine-tuning by
+    31 December 2014. -/
+def croatianFineTuningBy : Date := ⟨2014, 12, 31⟩
+
+theorem fineTuning_in_first_year : applicationStart < croatianFineTuningBy := by decide
+
 end EuLaw.Agriculture.RuralDevelopmentTransition

@@ -226,4 +226,89 @@ def appliesUntil : Date := ⟨2022, 12, 31⟩
 /-- Art. 21: the application period is ordered. -/
 theorem period_ordered : appliesFrom.toDays < appliesUntil.toDays := by decide
 
+/-! ## Arts. 1 to 3, 9 to 12, 15, 16 and 20 -/
+
+/-- Art. 1: fishing opportunities fixed for 2022. -/
+def year : Nat := 2022
+
+/-- Art. 2(1): the sea areas of the scope, by point. -/
+inductive Area where
+  | mediterranean
+  | westernMediterranean
+  | adriaticSmallPelagic
+  | adriaticDemersal
+  | sicilyIonianLevant
+  | alboranSea
+  | blackSea
+  deriving DecidableEq, Repr
+
+/-- Art. 2(1): the stocks covered in each area. -/
+def stocks : Area → List String
+  | .mediterranean => ["European eel", "red coral", "common dolphinfish"]
+  | .westernMediterranean => ["blue and red shrimp", "deep-water rose shrimp", "giant red shrimp",
+      "European hake", "Norway lobster", "red mullet"]
+  | .adriaticSmallPelagic => ["anchovy", "sardine"]
+  | .adriaticDemersal => ["European hake", "Norway lobster", "common sole",
+      "deep-water rose shrimp", "red mullet"]
+  | .sicilyIonianLevant => ["giant red shrimp", "blue and red shrimp"]
+  | .alboranSea => ["blackspot seabream"]
+  | .blackSea => ["sprat", "turbot"]
+
+theorem western_six : (stocks .westernMediterranean).length = 6 := rfl
+
+/-- Art. 2(2): recreational fisheries only where expressly referred to. -/
+def appliesToRecreational (expresslyReferred : Bool) : Bool := expresslyReferred
+
+/-- Art. 3(c): TAC is landings under a landing-obligation exemption, catches otherwise. -/
+inductive TacBasis where
+  | landed
+  | caught
+  deriving DecidableEq, Repr
+
+def tacBasis (landingObligationExempt : Bool) : TacBasis :=
+  if landingObligationExempt then .landed else .caught
+
+/-- Art. 3(e), (f): an analytical quota is a Union autonomous quota with an analytical assessment. -/
+def isAnalyticalQuota (autonomousQuota hasAnalyticalAssessment : Bool) : Bool :=
+  autonomousQuota && hasAnalyticalAssessment
+
+/-- Art. 3(h): a FAD is anchored and floating. -/
+def isFad (anchored floating : Bool) : Bool := anchored && floating
+
+/-- Arts. 9, 12 and 20: data are sent with the codes of the Annex of each chapter. -/
+def codesAnnex : Area → Option String
+  | .westernMediterranean => some "Annex III"
+  | .adriaticSmallPelagic => some "Annex IV"
+  | .adriaticDemersal => some "Annex IV"
+  | .blackSea => some "Annex VII"
+  | _ => none
+
+/-- Art. 10(2), (3) and Art. 11(2): catch, effort and capacity limits in Annex IV. -/
+def withinAnnexLimit (value limit : Nat) : Bool := decide (value ≤ limit)
+
+/-- Art. 11(3): fishing days moved across effort groups of the same area or gear need a
+scientifically supported national conversion factor. -/
+def transferAllowed (sameAreaOrGear scientificConversionFactor : Bool) : Bool :=
+  sameAreaOrGear && scientificConversionFactor
+
+/-- Art. 11(4): effort managed under Arts. 26 to 35 of Regulation 1224/2009. -/
+def controlArticles : List Nat := (List.range 10).map (· + 26)
+
+theorem control_articles_ends : controlArticles.head? = some 26 ∧ controlArticles.getLast? = some 35 := by
+  decide
+
+/-- Arts. 15 and 16: sprat has a Union autonomous quota, turbot a TAC (Annex VII). -/
+inductive BlackSeaLimit where
+  | autonomousQuota
+  | tac
+  deriving DecidableEq, Repr
+
+def blackSeaLimit : String → Option BlackSeaLimit
+  | "sprat" => some .autonomousQuota
+  | "turbot" => some .tac
+  | _ => none
+
+theorem sprat_autonomous : blackSeaLimit "sprat" = some .autonomousQuota := rfl
+theorem turbot_tac : blackSeaLimit "turbot" = some .tac := rfl
+
 end EuLaw.Fisheries.Mediterranean2022

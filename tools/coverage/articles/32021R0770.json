@@ -1,6 +1,5 @@
 {
   "32021R0770": {
-    "version": "32021R0770",
     "articles": [
       "1",
       "2",
@@ -26,12 +25,19 @@
       "4",
       "5",
       "6",
+      "7",
       "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
       "14",
       "15",
       "16"
     ],
+    "note": "Partial: only the articles cited and modelled in the module are covered (the retention, the statements, the twelfths, the GNI effect, the committee and the application). The other articles are not modelled: the accounts, the calculation details, the cash requirements, the transition. Completed in the December 17 wave: Arts. 7 and 9 to 13 (Regulation 609/2014 applied mutatis mutandis, adjustments, advance twelfths capped at two, the notice periods, interest-bearing amounts, the expert group).",
     "partly": [],
-    "note": "Partial: only the articles cited and modelled in the module are covered (the retention, the statements, the twelfths, the GNI effect, the committee and the application). The other articles are not modelled: the accounts, the calculation details, the cash requirements, the transition."
+    "version": "32021R0770"
   }
 }

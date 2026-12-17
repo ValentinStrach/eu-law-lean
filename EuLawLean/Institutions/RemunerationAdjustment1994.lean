@@ -138,4 +138,49 @@ theorem entryIntoForce_eq : entryOn publication = ⟨1994, 12, 24⟩ := by decid
 /-- The July adjustment date is retroactive. -/
 theorem retroactive : newReferenceDate < entryOn publication := by decide
 
+/-! ## Art. 1: basic salaries of officials (Art. 66 of the Staff Regulations) -/
+
+/-- Art. 1: grade A 1, steps 1 to 6, in Bfrs, from 1 July 1994. -/
+def gradeA1 : List Nat := [414118, 436117, 458116, 480115, 502114, 524113]
+
+/-- Art. 1: grade A 4 / LA 4, steps 1 to 8. -/
+def gradeA4 : List Nat := [255689, 270021, 284353, 298685, 313017, 327349, 341681, 356013]
+
+theorem gradeA1_even_steps :
+    (List.zipWith (fun a b => b - a) gradeA1 gradeA1.tail).all (· == 21999) = true := by decide
+
+theorem gradeA4_even_steps :
+    (List.zipWith (fun a b => b - a) gradeA4 gradeA4.tail).all (· == 14332) = true := by decide
+
+/-! ## Art. 2: other servants (Art. 63 of the Conditions of Employment) -/
+
+/-- Art. 2: category A, group I, steps 1 to 4, from 1 July 1994. -/
+def groupI : List Nat := [194430, 218514, 242598, 266682]
+
+theorem groupI_even_steps :
+    (List.zipWith (fun a b => b - a) groupI groupI.tail).all (· == 24084) = true := by decide
+
+/-! ## Art. 4: pensions -/
+
+/-- Art. 4: pensions accrued by 1 July 1994 are calculated on the Art. 1(a) table from that
+    date. -/
+def pensionTableFrom : Date := newReferenceDate
+
+def newTableApplies (accrued : Date) : Bool := decide (accrued ≤ pensionTableFrom)
+
+theorem accrued_on_the_day : newTableApplies ⟨1994, 7, 1⟩ = true := by decide
+
+/-! ## Art. 7: daily subsistence allowances (Annex VII, Art. 10(1)) -/
+
+/-- Art. 7: Bfrs per day from 1 July 1994. -/
+def subsistenceRates : List (String × List Nat) :=
+  [("A 1 to A 3 and LA 3", [2444, 1152, 1679, 963]),
+   ("A 4 to A 8, LA 4 to LA 8 and category B", [2372, 1075, 1610, 840]),
+   ("Other grades", [2152, 1002, 1385, 692])]
+
+theorem drops_from_day_16 :
+    subsistenceRates.all (fun r => match r.2 with
+      | [a, b, c, d] => decide (b < a) && decide (d < c)
+      | _ => false) = true := by decide
+
 end EuLaw.Institutions.RemunerationAdjustment1994

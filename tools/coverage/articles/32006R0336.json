@@ -1,5 +1,6 @@
 {
   "32006R0336": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -18,12 +19,23 @@
       "14"
     ],
     "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
       "8",
+      "9",
       "10",
+      "11",
+      "11a",
+      "12",
       "13",
       "14"
     ],
-    "note": "Certificate validity, reporting periods, repeal and application dates modelled. Objective, definitions, ship scope, requirements, certification, derogation, penalties, amendments and committee are not; the ISM Code annex is an international standard.",
+    "note": "Certificate validity, reporting periods, repeal and application dates modelled. Objective, definitions, ship scope, requirements, certification, derogation, penalties, amendments and committee are not; the ISM Code annex is an international standard. Completed in the December 17 wave: objective (Art. 1), passenger and cargo ships, passengers and regular services (Art. 2), scope with the four situations and five exclusions, the 500 GT boundary proved (Art. 3), Parts A and B (Arts. 4 to 6), the derogable paragraphs and six-month rejection window (Art. 7), penalties (Art. 9), the delegation of Arts. 11 and 11a as inserted by Regulation 2019/1243 (Art. 11), COSS (Art. 12); the Code itself (Annexes I and II) stays outside the model.",
     "partly": [],
     "version": "02006R0336-20190726"
   }
