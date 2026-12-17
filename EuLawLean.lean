@@ -2258,6 +2258,8 @@ import EuLawLean.Tax.ExciseTests
 import EuLawLean.Energy.Nuclear
 import EuLawLean.Energy.RussianGasPhaseOut
 import EuLawLean.Energy.RussianGasPhaseOutTests
+import EuLawLean.Energy.GasTariffNetworkCode2017
+import EuLawLean.Energy.GasTariffNetworkCode2017Tests
 import EuLawLean.Energy.EcodesignRefrigeration
 import EuLawLean.Energy.EcodesignRefrigerationTests
 import EuLawLean.Energy.EcodesignDisplays
