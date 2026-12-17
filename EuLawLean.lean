@@ -2284,6 +2284,8 @@ import EuLawLean.Sanctions.AmericasTests
 import EuLawLean.Sanctions.Russia833
 import EuLawLean.Sanctions.Russia833Tests
 import EuLawLean.Security.Firearms
+import EuLawLean.Security.EDIP2025
+import EuLawLean.Security.EDIP2025Tests
 import EuLawLean.Security.InternalSecurityFund
 import EuLawLean.Security.InternalSecurityFundTests
 import EuLawLean.Security.FirearmsDirective
