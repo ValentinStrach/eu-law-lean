@@ -796,6 +796,8 @@ import EuLawLean.Institutions.Weightings1991
 import EuLawLean.Institutions.Weightings1991Tests
 import EuLawLean.Institutions.Weightings1992
 import EuLawLean.Institutions.Weightings1992Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2013
+import EuLawLean.Institutions.ThirdCountryWeightings2013Tests
 import EuLawLean.Institutions.RemunerationAdjustment1993
 import EuLawLean.Institutions.RemunerationAdjustment1993Tests
 import EuLawLean.Institutions.RemunerationAdjustment1992
