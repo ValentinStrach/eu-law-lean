@@ -76,6 +76,8 @@ import EuLawLean.ExternalRelations.IcelandSafeguards2015
 import EuLawLean.ExternalRelations.IcelandSafeguards2015Tests
 import EuLawLean.ExternalRelations.KoreaLetters2005
 import EuLawLean.ExternalRelations.KoreaLetters2005Tests
+import EuLawLean.ExternalRelations.JapanLetters2005
+import EuLawLean.ExternalRelations.JapanLetters2005Tests
 import EuLawLean.ExternalRelations.PolandEuropeAgreement1993
 import EuLawLean.ExternalRelations.PolandEuropeAgreement1993Tests
 import EuLawLean.ExternalRelations.EuropeAgreementProcedures1998
