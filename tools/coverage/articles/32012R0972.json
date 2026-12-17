@@ -10,7 +10,6 @@
       "2"
     ],
     "partly": [],
-    "note": "Both articles modelled: the coverage rule, the deadline and information dates (Art. 1), entry into force and application (Art. 2). The Annex (the nine stock dates) is not modelled; a sample date is used.",
-    "annexes": "partial"
+    "note": "Both articles modelled: the coverage rule, ten-working-day response deadline, nine Annex stocks and both inclusive calendar cutoffs (Art. 1), entry into force and application (Art. 2). The Annex's complete stock/date table is modelled."
   }
 }

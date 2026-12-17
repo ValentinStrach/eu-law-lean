@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="726" viewBox="0 0 640 726" role="img" aria-label="1526 of 1965 EU acts started in Lean (77.7 %), 755 complete; articles: 14749 of 41374 in modelled acts covered (35.6 %), 755 acts complete (193 with annexes partly modelled)">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="726" viewBox="0 0 640 726" role="img" aria-label="1526 of 1965 EU acts started in Lean (77.7 %), 755 complete; articles: 14749 of 41374 in modelled acts covered (35.6 %), 755 acts complete (192 with annexes partly modelled)">
 <rect x="1" y="1" width="638" height="724" rx="18" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="32" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#1f2328">EU law in Lean: 1,965 acts in force</text>
 <text x="32" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#1f2328">77.7%</text>
@@ -7,11 +7,11 @@
 <text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6e7781">of their articles covered (14,749 of 41,374)</text>
 <defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath><pattern id="annex" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#1a5e2a"/><rect width="3" height="6" fill="#7cc68a"/></pattern></defs>
 <rect x="32" y="176" width="576" height="18" rx="9" fill="#eef1f4"/>
-<g clip-path="url(#bar)"><rect x="32.00" y="176" width="164.74" height="18" fill="#1a5e2a"/><rect x="196.74" y="176" width="56.57" height="18" fill="url(#annex)"/><rect x="253.31" y="176" width="78.85" height="18" fill="#7cc68a"/><rect x="332.16" y="176" width="147.15" height="18" fill="#c98a12"/></g>
+<g clip-path="url(#bar)"><rect x="32.00" y="176" width="165.03" height="18" fill="#1a5e2a"/><rect x="197.03" y="176" width="56.28" height="18" fill="url(#annex)"/><rect x="253.31" y="176" width="78.85" height="18" fill="#7cc68a"/><rect x="332.16" y="176" width="147.15" height="18" fill="#c98a12"/></g>
 <rect x="32" y="214" width="13" height="13" rx="3" fill="#1a5e2a"/>
-<text x="52" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">562 complete</text>
+<text x="52" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">563 complete</text>
 <rect x="202" y="214" width="13" height="13" rx="3" fill="url(#annex)"/>
-<text x="222" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">193 complete, annexes partly modelled</text>
+<text x="222" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">192 complete, annexes partly modelled</text>
 <rect x="32" y="238" width="13" height="13" rx="3" fill="#7cc68a"/>
 <text x="52" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328">269 core provisions</text>
 <rect x="202" y="238" width="13" height="13" rx="3" fill="#c98a12"/>
