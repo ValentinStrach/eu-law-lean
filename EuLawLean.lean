@@ -774,6 +774,8 @@ import EuLawLean.Trade.AcpArrangements
 import EuLawLean.Trade.AcpArrangementsTests
 import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
+import EuLawLean.Institutions.ThirdCountryWeightings2013
+import EuLawLean.Institutions.ThirdCountryWeightings2013Tests
 import EuLawLean.Institutions.LaissezPasser2013
 import EuLawLean.Institutions.LaissezPasser2013Tests
 import EuLawLean.Institutions.IsraelJointCommittee1977
