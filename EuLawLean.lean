@@ -511,6 +511,8 @@ import EuLawLean.Fisheries.AngolaDenunciation2006
 import EuLawLean.Fisheries.AngolaDenunciation2006Tests
 import EuLawLean.Fisheries.SaoTomeExtension2006
 import EuLawLean.Fisheries.SaoTomeExtension2006Tests
+import EuLawLean.Fisheries.SolomonAllocation2010
+import EuLawLean.Fisheries.SolomonAllocation2010Tests
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2012
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2012Tests
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2013
