@@ -1,0 +1,30 @@
+{
+  "32004R0847": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "10"
+    ],
+    "note": "Art. 7 (committee procedure) is not modelled. Art. 1(2) exceptional circumstances, Art. 4(3) provisional application and Art. 9 Gibraltar's political positions are noted in the docstring.",
+    "partly": [],
+    "version": "32004R0847"
+  }
+}
