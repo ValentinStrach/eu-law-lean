@@ -289,6 +289,8 @@ import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
+import EuLawLean.Agriculture.PotatoVarietyRight1996
+import EuLawLean.Agriculture.PotatoVarietyRight1996Tests
 import EuLawLean.Agriculture.ChannelIslands1973
 import EuLawLean.Agriculture.ChannelIslands1973Tests
 import EuLawLean.Agriculture.GreekAgriculturalDevelopment1982
