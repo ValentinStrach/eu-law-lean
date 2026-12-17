@@ -271,6 +271,8 @@ import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
 import EuLawLean.Agriculture.ChannelIslands1973
 import EuLawLean.Agriculture.ChannelIslands1973Tests
+import EuLawLean.Agriculture.GreekAgriculturalDevelopment1982
+import EuLawLean.Agriculture.GreekAgriculturalDevelopment1982Tests
 import EuLawLean.Agriculture.TraceElements
 import EuLawLean.Agriculture.TraceElementsTests
 import EuLawLean.Agriculture.PigInvestmentAids
