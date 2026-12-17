@@ -768,6 +768,8 @@ import EuLawLean.Institutions.ShiftworkAllowance
 import EuLawLean.Institutions.ShiftworkAllowanceTests
 import EuLawLean.Institutions.LaissezPasser2013
 import EuLawLean.Institutions.LaissezPasser2013Tests
+import EuLawLean.Institutions.IsraelJointCommittee1977
+import EuLawLean.Institutions.IsraelJointCommittee1977Tests
 import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
