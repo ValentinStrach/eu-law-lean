@@ -70,6 +70,8 @@ import EuLawLean.Trade.FastenerAntiDumping
 import EuLawLean.Trade.FastenerAntiDumpingTests
 import EuLawLean.ExternalRelations.IPA3
 import EuLawLean.ExternalRelations.IPA3Tests
+import EuLawLean.ExternalRelations.IcelandSafeguards2015
+import EuLawLean.ExternalRelations.IcelandSafeguards2015Tests
 import EuLawLean.ExternalRelations.PolandEuropeAgreement1993
 import EuLawLean.ExternalRelations.PolandEuropeAgreement1993Tests
 import EuLawLean.ExternalRelations.EuropeAgreementProcedures1998
