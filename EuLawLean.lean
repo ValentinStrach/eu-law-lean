@@ -501,6 +501,8 @@ import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
 import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
+import EuLawLean.Fisheries.AnchovyBayOfBiscay2012
+import EuLawLean.Fisheries.AnchovyBayOfBiscay2012Tests
 import EuLawLean.Fisheries.Baltic2008
 import EuLawLean.Fisheries.Baltic2008Tests
 import EuLawLean.Fisheries.BlackSea2008
