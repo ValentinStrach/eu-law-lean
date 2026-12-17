@@ -48,6 +48,7 @@
       "21"
     ],
     "partly": [],
-    "note": "All 21 articles cited; the operative thresholds and dates are modelled and the procedural ones recorded. Annex I is not modelled, so the act is marked partial."
+    "note": "All 21 articles cited; the operative thresholds and dates are modelled and the procedural ones recorded. Annex I (species list) is not modelled: the act is complete with its annex flagged as partly modelled.",
+    "annexes": "partial"
   }
 }
