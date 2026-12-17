@@ -50,6 +50,8 @@ import EuLawLean.Time.Reg1182_71
 import EuLawLean.Trade.AntiCoercion
 import EuLawLean.Trade.StainlessSteelProvisional
 import EuLawLean.Trade.StainlessSteelProvisionalTests
+import EuLawLean.Trade.VesselInjuriousPricing
+import EuLawLean.Trade.VesselInjuriousPricingTests
 import EuLawLean.Trade.PvaAntiDumping
 import EuLawLean.Trade.PvaAntiDumpingTests
 import EuLawLean.Trade.WeldedPipesAntiDumping
