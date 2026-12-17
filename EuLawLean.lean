@@ -784,6 +784,8 @@ import EuLawLean.Institutions.EUOSHA2019
 import EuLawLean.Institutions.EUOSHA2019Tests
 import EuLawLean.Institutions.EuropeanPoliticalParties2025
 import EuLawLean.Institutions.EuropeanPoliticalParties2025Tests
+import EuLawLean.Institutions.JointUndertakings2021
+import EuLawLean.Institutions.JointUndertakings2021Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
