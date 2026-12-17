@@ -144,4 +144,21 @@ theorem example_fully_allocated : unallocated 18 [10, 5, 3] = 0 := by decide
 /-- Example: one short leaves one. -/
 theorem example_one_short : unallocated 19 [10, 5, 3] = 1 := by decide
 
+/-! ## Art. 3: catch notifications -/
+
+/-- Art. 3: a Member State whose vessels fish under the Protocol notifies the Commission of
+    the catches of each stock taken in the Malagasy zone, under Regulation 500/2001. -/
+def mustNotify (vesselsFishing : Bool) : Bool := vesselsFishing
+
+/-- Art. 3: one notification per stock caught. -/
+def notificationsDue (stocksCaught : List String) (vesselsFishing : Bool) : Nat :=
+  if mustNotify vesselsFishing then stocksCaught.length else 0
+
+theorem three_stocks : notificationsDue ["skipjack", "yellowfin", "bigeye"] true = 3 := rfl
+
+theorem no_vessels_no_notification : notificationsDue ["skipjack"] false = 0 := rfl
+
+/-- Art. 3: the rules are those of Commission Regulation 500/2001. -/
+def notificationRules : String := "Commission Regulation (EC) No 500/2001"
+
 end EuLaw.Fisheries.MadagascarProtocol

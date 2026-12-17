@@ -255,4 +255,78 @@ def mayWithdraw (grounds : List WithdrawalGround) : Bool := !grounds.isEmpty
     individuals are reached through the national measures. -/
 def art19Addressees : List String := ["Member States"]
 
+/-! ## Completion: Arts. 1, 2, 4, 5, 7, 9 to 12 and 15 -/
+
+/-- Art. 1: permits of limited duration, tied to the length of national proceedings, for
+cooperating victims of trafficking or of facilitation of illegal immigration. -/
+inductive Offence where
+  /-- Art. 2(c): Arts. 1 to 3 of Framework Decision 2002/629/JHA. -/
+  | trafficking
+  /-- Art. 2(b): Arts. 1 and 2 of Directive 2002/90/EC. -/
+  | facilitationOfIllegalImmigration
+  deriving DecidableEq, Repr
+
+/-- Art. 2(a): a third-country national is not a Union citizen. -/
+def isThirdCountryNational (unionCitizen : Bool) : Bool := !unionCitizen
+
+/-- Art. 2(f): an unaccompanied minor is under eighteen and not effectively in the care of a
+responsible adult (on arrival or after being left alone). -/
+def isUnaccompaniedMinor (age : Nat) (inCareOfResponsibleAdult : Bool) : Bool :=
+  decide (age < 18) && !inCareOfResponsibleAdult
+
+theorem seventeen_alone : isUnaccompaniedMinor 17 false = true := by decide
+theorem eighteen_not_minor : isUnaccompaniedMinor 18 false = false := by decide
+
+/-- Art. 4: more favourable national provisions are allowed. -/
+def moreFavourableAllowed : Bool := true
+
+/-- Art. 5: the authorities inform the person; an appointed NGO or association may also inform. -/
+inductive Informer where
+  | competentAuthority
+  | appointedNGO
+  deriving DecidableEq, Repr
+
+def informerAllowed (appointedByState : Bool) : Informer → Bool
+  | .competentAuthority => true
+  | .appointedNGO => appointedByState
+
+/-- Art. 7: treatment before the permit. Subsistence and emergency care (1), safety (2),
+translation and interpretation where appropriate (3) are duties; free legal aid (4) is optional. -/
+inductive Treatment where
+  | subsistence
+  | emergencyMedical
+  | safetyAndProtection
+  | translationInterpreting
+  | freeLegalAid
+  deriving DecidableEq, Repr
+
+def mandatoryBeforePermit : Treatment → Bool
+  | .freeLegalAid => false
+  | _ => true
+
+/-- Art. 9(1): after the permit, at least the Art. 7 treatment. -/
+def mandatoryAfterPermit (t : Treatment) : Bool := mandatoryBeforePermit t
+
+theorem after_at_least_before (t : Treatment) :
+    mandatoryBeforePermit t = true → mandatoryAfterPermit t = true := id
+
+/-- Art. 10(b): minors access education like nationals, possibly limited to public education. -/
+def educationAccess (publicOnlyRule isPublic : Bool) : Bool := !publicOnlyRule || isPublic
+
+/-- Art. 10(c): duties for unaccompanied minors. -/
+def unaccompaniedMinorDuties : List String :=
+  ["establish identity", "establish nationality", "establish the fact of being unaccompanied",
+   "locate the family", "ensure legal representation"]
+
+/-- Art. 11(2): conditions of access to work and training are set by national authorities;
+Art. 11(1): never beyond the permit. -/
+def accessDay (permitDays day : Nat) (nationalConditionsMet : Bool) : Bool :=
+  nationalConditionsMet && decide (day < permitDays)
+
+/-- Art. 12(1): programmes by the State or by NGOs with specific agreements. -/
+def programmeProviderOk (byState ngoWithAgreement : Bool) : Bool := byState || ngoWithAgreement
+
+/-- Art. 15: national rules protecting victims and witnesses are unaffected. -/
+def nationalWitnessRulesUnaffected : Bool := true
+
 end EuLaw.Migration.VictimPermit

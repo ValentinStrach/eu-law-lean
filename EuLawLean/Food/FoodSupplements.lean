@@ -664,4 +664,79 @@ theorem derogation_counterexample :
     individuals are reached through the national measures. -/
 def art17Addressees : List String := ["Member States"]
 
+/-! ## Completion: Arts. 4 to 7 and 9 to 14 -/
+
+/-- Art. 4(2) to (4): which purity criteria apply to an Annex II substance. -/
+inductive PurityCriteria where
+  /-- Art. 4(2): criteria adopted under this Directive. -/
+  | adoptedUnderDirective
+  /-- Art. 4(3): criteria in other Union food legislation. -/
+  | otherUnionLegislation
+  /-- Art. 4(4): international criteria, national stricter rules may be kept. -/
+  | internationalBodies
+  deriving DecidableEq, Repr
+
+def purityCriteria (otherUnionCriteria adoptedHere : Bool) : PurityCriteria :=
+  if otherUnionCriteria then .otherUnionLegislation
+  else if adoptedHere then .adoptedUnderDirective
+  else .internationalBodies
+
+/-- Art. 4(4): stricter national purity rules may be kept only while no Union criteria exist. -/
+def stricterNationalAllowed (c : PurityCriteria) : Bool := c == .internationalBodies
+
+/-- Art. 4(7): existing national bans on non-listed substances may continue, within the Treaty. -/
+def nationalBanMayContinue (existing treatyCompliant : Bool) : Bool := existing && treatyCompliant
+
+/-- Art. 4(8): report on other nutrients by 12 July 2007. -/
+def otherNutrientsReport : Date := ⟨2007, 7, 12⟩
+
+/-- Art. 5(1), (2): factors for maximum amounts; Art. 5(3): minimum amounts for significant presence. -/
+inductive MaxFactor where
+  | upperSafeLevels
+  | otherDietarySources
+  | referenceIntakes
+  deriving DecidableEq, Repr
+
+def maxFactors : List MaxFactor := [.upperSafeLevels, .otherDietarySources, .referenceIntakes]
+
+def amountPerDailyPortionOk (minAmount maxAmount amount : Nat) : Bool :=
+  decide (minAmount ≤ amount) && decide (amount ≤ maxAmount)
+
+theorem above_max_fails : amountPerDailyPortionOk 1 10 11 = false := by decide
+
+/-- Art. 6(1): the sales name is "food supplement"; Art. 6(2): no disease claims. -/
+def salesName : String := "food supplement"
+
+def claimAllowed (preventsTreatsCures : Bool) : Bool := !preventsTreatsCures
+
+/-- Art. 7: no mention implying a varied diet cannot provide enough nutrients. -/
+def dietMentionAllowed (impliesDietInsufficient : Bool) : Bool := !impliesDietInsufficient
+
+/-- Art. 9(1): declared values are averages of the manufacturer's analysis; Art. 9(2): the
+percentage of reference values may also be graphical. -/
+def averageDeclared (analyses : List Nat) : Nat :=
+  if analyses.isEmpty then 0 else analyses.foldl (· + ·) 0 / analyses.length
+
+theorem average_example : averageDeclared [10, 12, 14] = 12 := by decide
+
+def graphicalAllowed : Bool := true
+
+/-- Art. 10: a Member State may require notification with a model of the label. -/
+def notificationCompliant (required labelForwarded : Bool) : Bool := !required || labelForwarded
+
+/-- Art. 11(1): compliant products may not be banned for composition, specifications,
+presentation or labelling, save national bans under Art. 4(7). -/
+def mayRestrictTrade (compliant art4_7Ban : Bool) : Bool := !compliant || art4_7Ban
+
+/-- Art. 12: temporary national suspension on detailed health grounds, with immediate
+information; kept until the Union amendments are adopted (Art. 12(3)). -/
+def safeguardLawful (detailedHealthGrounds informedImmediately : Bool) : Bool :=
+  detailedHealthGrounds && informedImmediately
+
+/-- Art. 13(1): the Standing Committee on the Food Chain and Animal Health assists. -/
+def committee : String := "Standing Committee on the Food Chain and Animal Health"
+
+/-- Art. 14: public-health provisions are adopted after consulting EFSA. -/
+def efsaConsultationRequired (publicHealthEffect : Bool) : Bool := publicHealthEffect
+
 end EuLaw.Food.FoodSupplements

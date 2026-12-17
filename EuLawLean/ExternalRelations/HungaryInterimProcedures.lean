@@ -165,4 +165,99 @@ theorem later_agreement :
   unfold latest
   rw [ite_eq_left (by decide)]
 
+/-! ## Arts. 1 to 4, 7 to 10: which procedure applies -/
+
+/-- The situations the Regulation routes to a procedure. -/
+inductive Situation where
+  /-- Art. 1: levy products and CN 0711 90 50, 2003 10 10 under Art. 14(2), (4). -/
+  | levyAgriculture
+  /-- Art. 2: measures of Arts. 22 and 43(2) of the Agreement. -/
+  | jointCommitteeReferral
+  /-- Art. 3(1): practice justifying Community measures under Art. 32. -/
+  | practiceByHungary
+  /-- Art. 3(1): the same, for aid covered by Regulation 2423/88. -/
+  | practiceAidUnder2423
+  /-- Art. 3(2): practice that may trigger Hungarian measures under Art. 32. -/
+  | practiceByCommunity
+  /-- Art. 4: dumping under Art. 23 of the Agreement. -/
+  | dumping
+  /-- Art. 8: agricultural safeguard under Arts. 15 or 24. -/
+  | agriculturalSafeguard
+  /-- Other safeguard cases under Arts. 5 and 6. -/
+  | otherSafeguard
+  deriving DecidableEq, Repr
+
+/-- The procedure used. -/
+inductive Procedure where
+  /-- Management committee procedure of Art. 26 of Regulation 2727/75 or the corresponding CMO rule (Arts. 1 and 8). -/
+  | cmoCommittee
+  /-- Council under Art. 113 of the Treaty (Arts. 2 and 3(1)). -/
+  | councilArt113
+  /-- Regulation 2423/88 (Arts. 3(1) and 4). -/
+  | antiDumpingReg2423
+  /-- Commission decision on Arts. 85, 86 and 92 criteria (Art. 3(2)). -/
+  | commissionCompetitionCriteria
+  /-- The safeguard procedure of Arts. 5 and 6. -/
+  | arts5and6
+  deriving DecidableEq, Repr
+
+/-- Arts. 1 to 4 and 8. -/
+def procedure : Situation → Procedure
+  | .levyAgriculture => .cmoCommittee
+  | .jointCommitteeReferral => .councilArt113
+  | .practiceByHungary => .councilArt113
+  | .practiceAidUnder2423 => .antiDumpingReg2423
+  | .practiceByCommunity => .commissionCompetitionCriteria
+  | .dumping => .antiDumpingReg2423
+  | .agriculturalSafeguard => .cmoCommittee
+  | .otherSafeguard => .arts5and6
+
+/-- Art. 1 second sentence: import certificates may be introduced where the CMO has none. -/
+def mayIntroduceImportCertificates (cmoHasCertificates : Bool) : Bool := !cmoHasCertificates
+
+/-- Art. 2: the Commission may propose on its own initiative or at a Member State's request. -/
+def commissionMayPropose (ownInitiative memberStateRequest : Bool) : Bool :=
+  ownInitiative || memberStateRequest
+
+/-- Art. 3(1) last sentence: measures only under the conditions of Art. 32(6) of the Agreement. -/
+def measureAllowed (art32_6Met : Bool) : Bool := art32_6Met
+
+/-- Art. 7: Arts. 5 and 6 do not apply to products of Protocol 1 (textiles). -/
+def arts5and6Apply (protocol1Product : Bool) (s : Situation) : Bool :=
+  !protocol1Product && procedure s == .arts5and6
+
+/-- Art. 8 proviso: the CMO route needs the conditions of Art. 15 or Art. 27(2), (3). -/
+def agriculturalRouteOpen (art15Met art27Met : Bool) : Bool := art15Met || art27Met
+
+/-- Art. 9: the Commission notifies the Joint Committee on behalf of the Community. -/
+inductive Notifier where
+  | commission
+  | council
+  | memberState
+  deriving DecidableEq, Repr
+
+def jointCommitteeNotifier : Notifier := .commission
+
+/-- Art. 10: Treaty safeguards (Arts. 108 and 109) remain available. -/
+def treatySafeguardsAvailable : Bool := true
+
+/-- Arts. 1 and 8 route agricultural cases to the CMO procedure. -/
+theorem agriculture_cmo :
+    procedure .levyAgriculture = .cmoCommittee ∧
+      procedure .agriculturalSafeguard = .cmoCommittee := ⟨rfl, rfl⟩
+
+/-- Art. 3(1): aid under 2423/88 leaves the Art. 113 route. -/
+theorem aid_route : procedure .practiceAidUnder2423 ≠ procedure .practiceByHungary := by decide
+
+/-- Art. 7: Protocol 1 products never use Arts. 5 and 6. -/
+theorem protocol1_excluded (s : Situation) : arts5and6Apply true s = false := by
+  simp [arts5and6Apply]
+
+/-- Art. 8 derogation: an agricultural safeguard is outside Arts. 5 and 6. -/
+theorem agri_outside (p : Bool) : arts5and6Apply p .agriculturalSafeguard = false := by
+  cases p <;> rfl
+
+/-- Art. 9. -/
+theorem notifier_commission : jointCommitteeNotifier = .commission := rfl
+
 end EuLaw.ExternalRelations.HungaryInterimProcedures

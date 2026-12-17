@@ -145,4 +145,38 @@ def addressees : List String := ["Member States"]
 
 theorem addressed_to_member_states : addressees = ["Member States"] := rfl
 
+/-! ## Art. 5: forwarding the results -/
+
+/-- Art. 5: results go to the Commission every year, broken down by three-digit NACE heading,
+    except information under national statistical secrecy. -/
+def nacedigits : Nat := 3
+
+def forwarded (secret : Bool) : Bool := !secret
+
+theorem secret_kept : forwarded true = false := rfl
+
+/-- Art. 5: a Member State using another nomenclature must transpose its results into NACE. -/
+def transpositionNeeded (usesNace : Bool) : Bool := !usesNace
+
+theorem other_nomenclature_transposed : transpositionNeeded false = true := rfl
+
+/-! ## Art. 6: speed -/
+
+/-- Art. 6: the Member States keep the processing time to a minimum; a shorter processing time
+    is always preferred. -/
+def faster (a b : Nat) : Bool := decide (a < b)
+
+theorem six_months_faster_than_nine : faster 6 9 = true := by decide
+
+/-! ## Art. 7: costs -/
+
+/-- Art. 7: the national budgets bear the cost of the surveys, not the Community budget. -/
+inductive Payer where
+  | nationalBudget | communityBudget
+  deriving DecidableEq, Repr
+
+def surveyPayer : Payer := .nationalBudget
+
+theorem not_community : surveyPayer ≠ .communityBudget := by decide
+
 end EuLaw.Statistics.IndustrialActivitySurveys

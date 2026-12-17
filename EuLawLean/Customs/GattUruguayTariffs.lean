@@ -108,4 +108,20 @@ theorem entryIntoForce_eq : entryOn publication = ⟨1994, 12, 28⟩ := rfl
 /-- Art. 3(2): it applies from 1 January 1995, four days later. -/
 theorem application_after_entry : entryOn publication < firstReduction := by decide
 
+/-! ## Art. 2: chemical products of Annex B -/
+
+/-- Art. 2: for the chemical products listed in Annex B, the rate applicable on 1 January
+    1995 is the one in column 6 of that Annex, not the reduced rate of Art. 1. -/
+def rateOn1995 (inAnnexB : Bool) (column6Tenths presentRateTenths : Nat) : Nat :=
+  if inAnnexB then column6Tenths else reducedRate presentRateTenths
+
+theorem annexB_column6 : rateOn1995 true 40 65 = 40 := rfl
+
+theorem other_reduced : rateOn1995 false 40 65 = 60 := by decide
+
+/-- Art. 2: the Annex B rates apply from the first reduction date. -/
+def annexBFrom : Date := firstReduction
+
+theorem annexB_date : annexBFrom = ⟨1995, 1, 1⟩ := rfl
+
 end EuLaw.Customs.GattUruguayTariffs

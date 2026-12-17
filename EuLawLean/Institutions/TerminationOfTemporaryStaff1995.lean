@@ -146,4 +146,18 @@ theorem in_member_state : weighting true 115 = 115 := rfl
 
 theorem outside_community (r : Nat) : weighting false r = 100 := rfl
 
+/-! ## Art. 5: entry into force -/
+
+/-- OJ L 280 of 23 November 1995. -/
+def publication : Date := ⟨1995, 11, 23⟩
+
+/-- Art. 5: entry into force on the day following publication. -/
+def entryDate : Date := publication.addDays 1
+
+theorem entry_eq : entryDate = ⟨1995, 11, 24⟩ := by decide
+
+/-- Art. 5: the Regulation enters into force after the start of the termination window, so
+    it applies to a window already running. -/
+theorem window_already_open : windowStart < entryDate := by decide
+
 end EuLaw.Institutions.TerminationOfTemporaryStaff1995

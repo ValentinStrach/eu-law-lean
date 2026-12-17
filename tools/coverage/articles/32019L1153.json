@@ -30,8 +30,12 @@
       "26"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
       "4",
+      "5",
+      "6",
       "6a",
       "7",
       "8",
@@ -40,7 +44,13 @@
       "11",
       "12",
       "13",
+      "14",
+      "15",
+      "16",
       "17",
+      "18",
+      "19",
+      "20",
       "21",
       "22",
       "23",
@@ -48,17 +58,8 @@
       "25",
       "26"
     ],
-    "note": "Chapters II to IV modelled with qualitative conditions (necessity, safeguards, secure channels) as Boolean inputs; Art. 2(7) after 10 July 2027 refers to Art. 16(3) of Directive 2024/1640, not modelled; Arts. 15 and 18 not modelled.",
-    "partly": [
-      "1",
-      "2",
-      "5",
-      "6",
-      "14",
-      "16",
-      "19",
-      "20"
-    ],
+    "note": "Chapters II to IV modelled with qualitative conditions (necessity, safeguards, secure channels) as Boolean inputs; Art. 2(7) after 10 July 2027 refers to Art. 16(3) of Directive 2024/1640, not modelled; Arts. 15 and 18 not modelled. Completed in the December 17 wave: the without-prejudice list (Art. 1(2)), the Art. 2(7) reference switching to Directive 2024/1640 on 10 July 2027 (content not modelled), staff and security (Art. 5(2), (3)), registry staff training (Art. 6(4)), Europol DPO information (Art. 14(2)), the scope of Chapter V (Art. 15), sensitive data (Art. 16), optional restrictions (Art. 18), the monitoring programme date (Art. 19(2)), intra-EU agreements (Art. 20(1), (2)).",
+    "partly": [],
     "version": "02019L1153-20240709"
   }
 }

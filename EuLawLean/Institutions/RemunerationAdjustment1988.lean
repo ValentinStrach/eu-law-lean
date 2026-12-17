@@ -134,4 +134,34 @@ theorem entryIntoForce_eq : entryOn publication = ⟨1988, 12, 23⟩ := by decid
 /-- The 1 July 1988 effects precede the entry into force. -/
 theorem retroactive : pensionRecalculationFrom < entryOn publication := by decide
 
+/-! ## Art. 7: daily subsistence allowances (Annex VII, Art. 10(1)) -/
+
+/-- Art. 7: the four daily rates in Bfrs per grade group, from 1 July 1988: entitled to the
+    household allowance (1st to 15th day, from 16th day), then not entitled (same split). -/
+def subsistenceRates : List (String × List Nat) :=
+  [("A 1 to A 3 and LA 3", [1998, 941, 1373, 788]),
+   ("A 4 to A 8, LA 4 to LA 8 and category B", [1939, 879, 1315, 687]),
+   ("Other grades", [1759, 819, 1132, 566])]
+
+/-- Art. 7: three grade groups. -/
+theorem subsistence_groups : subsistenceRates.length = 3 := rfl
+
+/-- Art. 7: in every group the rate drops from the 16th day, with or without the household
+    allowance. -/
+theorem drops_from_day_16 :
+    subsistenceRates.all (fun r => match r.2 with
+      | [a, b, c, d] => decide (b < a) && decide (d < c)
+      | _ => false) = true := by decide
+
+/-- Art. 7: holders of the household allowance always get more. -/
+theorem household_higher :
+    subsistenceRates.all (fun r => match r.2 with
+      | [a, b, c, d] => decide (c < a) && decide (d < b)
+      | _ => false) = true := by decide
+
+/-- Art. 7: with effect from 1 July 1988, the same date as the pension recalculation. -/
+def subsistenceFrom : Date := ⟨1988, 7, 1⟩
+
+theorem subsistence_same_date : subsistenceFrom = pensionRecalculationFrom := rfl
+
 end EuLaw.Institutions.RemunerationAdjustment1988

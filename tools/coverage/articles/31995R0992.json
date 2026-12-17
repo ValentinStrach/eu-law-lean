@@ -1,5 +1,6 @@
 {
   "31995R0992": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -11,13 +12,16 @@
       "8"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
+      "5",
       "6",
+      "7",
       "8"
     ],
-    "note": "Quota period and extension (Art. 2), management range (Art. 3), access while the balance allows (Art. 4), the Commission limits, deferral and committee (Art. 6) and the dates (Art. 8) modelled. Eligibility and origin (Art. 1), implementing measures (Art. 5), cooperation (Art. 7) and the Annex volumes are not.",
+    "note": "Quota period and extension (Art. 2), management range (Art. 3), access while the balance allows (Art. 4), the Commission limits, deferral and committee (Art. 6) and the dates (Art. 8) modelled. Eligibility and origin (Art. 1), implementing measures (Art. 5), cooperation (Art. 7) and the Annex volumes are not. Completed in the December 17 wave: Arts. 1, 5 and 7 (in-quota duties, the reference-price condition of 09.0703 and 09.0711, origin, the limits of implementing provisions, cooperation), read on the original text.",
     "partly": [],
     "version": "01995R0992-20250101"
   }

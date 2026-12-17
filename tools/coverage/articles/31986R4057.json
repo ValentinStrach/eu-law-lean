@@ -20,21 +20,25 @@
       "18"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
       "5",
       "6",
       "7",
+      "8",
       "9",
+      "10",
       "11",
+      "12",
       "13",
       "14",
       "15",
       "16",
       "18"
     ],
-    "note": "Arts. 1 (objective), 8 (confidentiality), 10 (undertakings), 12 (trade-policy considerations) are not modelled. Art. 17 (final provisions) is in the text but absent from the CELLAR article list, so it is not modelled either.",
+    "note": "Arts. 1 (objective), 8 (confidentiality), 10 (undertakings), 12 (trade-policy considerations) are not modelled. Art. 17 (final provisions) is in the text but absent from the CELLAR article list, so it is not modelled either. Completed in the December 17 wave: Arts. 1, 8, 10 and 12 (objective, confidentiality and disregard of information, undertakings, the Council's considerations).",
     "partly": [],
     "version": "31986R4057"
   }

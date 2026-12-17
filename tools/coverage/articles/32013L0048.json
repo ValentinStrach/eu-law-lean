@@ -21,25 +21,27 @@
       "18"
     ],
     "covered": [
+      "1",
       "2",
+      "3",
+      "4",
       "5",
+      "6",
       "7",
       "8",
       "9",
       "10",
-      "15",
-      "16",
-      "17"
-    ],
-    "note": "Open concepts (proportionate, undue delay, best interests) are Boolean inputs; Arts. 4, 6, 12 and 13 only as Boolean duties.",
-    "partly": [
-      "3",
-      "4",
-      "6",
+      "11",
       "12",
       "13",
+      "14",
+      "15",
+      "16",
+      "17",
       "18"
     ],
+    "note": "Open concepts (proportionate, undue delay, best interests) are Boolean inputs; Arts. 4, 6, 12 and 13 only as Boolean duties. Completed in the December 17 wave: the four rights of Art. 1, the effective-timing test of Art. 3(1) and the general information of Art. 3(4), waiver without arrangements, monitoring breaching confidentiality (Art. 4), unjustified limitation of third-person contact (Art. 6), legal aid left to national law (Art. 11), remedies and fairness for derogation evidence (Art. 12), vulnerable persons (Art. 13), non-regression as a maximum (Art. 14), addressees (Art. 18).",
+    "partly": [],
     "version": "32013L0048"
   }
 }

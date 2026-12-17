@@ -158,4 +158,20 @@ def reportBy : Date := ⟨1980, 7, 1⟩
 /-- The report comes after the decision cut-off. -/
 theorem cutOff_before_report : decisionCutOff < reportBy := by decide
 
+/-! ## Art. 4: the State aid rules -/
+
+/-- Art. 4: the Regulation does not prejudice Arts. 92 to 94 of the Treaty (now Arts. 107
+    to 109 TFEU); the aid must also not alter competition incompatibly with the regional-aid
+    coordination principles. Compatible only if both hold. -/
+def aidCompatible (treatyRulesRespected regionalPrinciplesRespected : Bool) : Bool :=
+  treatyRulesRespected && regionalPrinciplesRespected
+
+/-- Art. 4: the three Treaty articles left unaffected. -/
+def treatyArticles : List Nat := [92, 93, 94]
+
+theorem treatyArticles_count : treatyArticles.length = 3 := rfl
+
+/-- Art. 4: aid breaching the regional-aid principles is not compatible. -/
+theorem breach_incompatible : aidCompatible true false = false := rfl
+
 end EuLaw.Regional.ManMadeFibres

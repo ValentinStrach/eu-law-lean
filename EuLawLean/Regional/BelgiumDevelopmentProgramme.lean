@@ -33,8 +33,9 @@ version of 1 January 1986 (`01981R1941-19860101`), retrieved from CELLAR
 * The 35 % cap is compared exactly: `grant * 10000 ≤ 3500 * cost`, no division, so no rounding
   hides a wrong threshold. The grant and the cost are in the same unit (cents).
 * "The third day following publication" is a period of three days under Regulation 1182/71.
-* Not modelled: Arts. 1 to 8, 11(1), 12 and 13 (framework, programme content, payment and
-  committee procedure).
+* Arts. 1 to 8, 11(1), 12 and 13 (framework, programme content, projects, applications, payment,
+  recovery and committee procedure) are in the last section. The 45-vote majority of Art. 13(2)
+  is the figure of the original text; later accessions changed the weighting of Art. 148(2).
 -/
 
 namespace EuLaw.Regional.BelgiumDevelopmentProgramme
@@ -123,5 +124,107 @@ theorem entryDeadline_eq : entryDeadline [] publication = (⟨1981, 7, 23⟩ : D
 theorem three_days_le_entryDeadline (hol : List Date) (d : Date) :
     d.toDays + 3 ≤ entryDeadline hol d :=
   Reg1182_71.days_le_periodEnd hol d 3
+
+/-! ## Arts. 1 to 8, 12 and 13 -/
+
+/-- Art. 1(1): the common measure covers Belgium's less-favoured areas under Directive 75/269. -/
+def commonMeasureArea (lessFavouredUnder75_269 : Bool) : Bool := lessFavouredUnder75_269
+
+/-- Art. 1(2): Fund participation needs a programme with a favourable opinion (Art. 4(3)). -/
+def fundMayParticipate (favourableOpinion : Bool) : Bool := favourableOpinion
+
+/-- Art. 2: the programme covers agriculture and the complementary socio-economic activities. -/
+inductive ProgrammeField where
+  | agriculture
+  | marketingAndProcessing
+  | infrastructure
+  | tourism
+  | craftsAndIndustry
+  | otherComplementary
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1): the seven items of the programme. -/
+def programmeItems : List String :=
+  ["present situation", "objectives and priorities", "measures under way and funds",
+   "further measures", "costs, funds and timetable", "other Community instruments",
+   "implementation period"]
+
+theorem seven_items : programmeItems.length = 7 := rfl
+
+/-- Art. 3(1) last indent: the period should not in principle exceed five years. -/
+def periodInPrinciple (years : Nat) : Bool := decide (years ≤ durationYears)
+
+/-- Art. 3(2): measures fit the regional development programme of Art. 6 of Regulation 724/75. -/
+def withinRegionalProgramme (fits : Bool) : Bool := fits
+
+/-- Art. 4: Belgium forwards the programme, the Commission gives an opinion. -/
+inductive ProgrammeStep where
+  | forwardedByBelgium
+  | additionalInformation
+  | commissionOpinion
+  | progressReportingArrangements
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1): the three kinds of project financed. -/
+inductive ProjectKind where
+  | farmLevelProblems
+  | experimentalCentres
+  | agriculturalInfrastructure
+  deriving DecidableEq, Repr
+
+/-- Art. 5(2): farm-level measures not by a public service and not advisory work. -/
+def farmMeasureEligible (byPublicService advisoryWork : Bool) : Bool :=
+  !byPublicService && !advisoryWork
+
+/-- Art. 6: a project is a material investment or a specific public action. -/
+def isProject (materialInvestment specificPublicAction : Bool) : Bool :=
+  materialInvestment || specificPublicAction
+
+/-- Art. 7: an application goes through Belgium, has its favourable opinion, Belgian
+co-financing and the Title I documentation with progress information. -/
+structure Application where
+  throughBelgium : Bool
+  belgianFavourableOpinion : Bool
+  belgianCofinancing : Bool
+  documentation : Bool
+  deriving Repr
+
+def Application.admissible (a : Application) : Bool :=
+  a.throughBelgium && a.belgianFavourableOpinion && a.belgianCofinancing && a.documentation
+
+theorem no_cofinancing_inadmissible :
+    Application.admissible ⟨true, true, false, true⟩ = false := rfl
+
+/-- Art. 8: the Commission decides under Art. 13 and notifies Belgium and the recipient. -/
+def notifiedParties : List String := ["Kingdom of Belgium", "recipient"]
+
+/-- Art. 12(2): grounds to suspend, reduce or withdraw aid; work not started within two years. -/
+def startYears : Nat := 2
+
+def mayWithdraw (notImplemented conditionsUnmet : Bool) (yearsWithoutStart : Nat)
+    (guarantees : Bool) : Bool :=
+  notImplemented || conditionsUnmet || (decide (startYears ≤ yearsWithoutStart) && !guarantees)
+
+theorem guarantees_save_late_start : mayWithdraw false false 3 true = false := rfl
+theorem late_start_without_guarantees : mayWithdraw false false 2 false = true := rfl
+
+/-- Art. 12(3): freed appropriations may finance other Art. 5 projects. -/
+def freedAppropriationsReusable : Bool := true
+
+/-- Art. 13(2): the Standing Committee on Agricultural Structures opines by 45 weighted votes
+(original text). -/
+def committeeMajority : Nat := 45
+
+def favourableOpinion (votes : Nat) : Bool := decide (committeeMajority ≤ votes)
+
+/-- Art. 13(3): deferral of at most one month, and the Council may decide differently within one month. -/
+def deferralMonths : Nat := 1
+
+def councilMonthsArt13 : Nat := 1
+
+theorem opinion_threshold : favourableOpinion 44 = false ∧ favourableOpinion 45 = true := by decide
+
+/-- Art. 11(1): aid is a capital grant paid in one or more instalments. -/
+def validInstalments (n : Nat) : Bool := decide (1 ≤ n)
 
 end EuLaw.Regional.BelgiumDevelopmentProgramme

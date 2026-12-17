@@ -25,30 +25,29 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
       "4",
       "5",
+      "6",
       "7",
       "8",
       "9",
       "10",
       "11",
-      "18",
-      "21"
-    ],
-    "note": "Participation of Lithuania, Greece and Estonia from the Commission decisions; Arts. 6, 12 to 16 and 19 as Boolean or abstract inputs.",
-    "partly": [
-      "2",
-      "6",
       "12",
       "13",
       "14",
       "15",
       "16",
       "17",
+      "18",
       "19",
-      "20"
+      "20",
+      "21"
     ],
+    "note": "Participation of Lithuania, Greece and Estonia from the Commission decisions; Arts. 6, 12 to 16 and 19 as Boolean or abstract inputs. Completed in the December 17 wave: the putative law of Art. 6(1) and the habitual-residence fallback of Art. 6(2), Arts. 12 and 13 with their negative cases, Art. 14(a) and (b) over abstract units with the Art. 14(c) and 15 fallbacks proved, the two Art. 17(1) items, later changes and EJN publication (Art. 17), the Art. 19(1) cutoff at adoption or a participation decision and Art. 19(2) precedence, the report addressees and courts' information (Art. 20).",
+    "partly": [],
     "version": "32010R1259"
   }
 }

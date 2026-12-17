@@ -69,7 +69,7 @@ Assumptions:
   them.
 * Penalties and quantities are compared in integers, dates in calendar days.
 
-Not modelled: Art. 11, the contents of the Annexes, and the detailed procedures of
+Not modelled: the contents of the Annexes, and the detailed procedures of
 certification and verification.
 -/
 
@@ -465,5 +465,39 @@ def seaTransportPartiesFrom : Date := ⟨2028, 12, 17⟩
 
 /-- Art. 26: the sea transport provisions come last. -/
 theorem sea_transport_later : appliesFrom.toDays < seaTransportPartiesFrom.toDays := by decide
+
+/-! ## Art. 11: public access to information -/
+
+/-- Art. 11(1): the six kinds of information competent authorities publish online, free of
+    charge and without registration. -/
+inductive PublicItem where
+  | infoArts3And4 | riskManagementPlan | selfDeclaration | certificate | permit | emsAssessment
+  deriving DecidableEq, Repr
+
+def publicItems : List PublicItem :=
+  [.infoArts3And4, .riskManagementPlan, .selfDeclaration, .certificate, .permit, .emsAssessment]
+
+theorem publicItems_count : publicItems.length = 6 := rfl
+
+/-- Art. 11(2): the Annex I, para. 1(b) information of a risk management plan is never
+    disclosed; other parts of points (a) and (b) may be withheld for safety or for an
+    Art. 4(2) Directive 2003/4 interest. -/
+def disclosed (annexI1b safetyOrInterest : Bool) (item : PublicItem) : Bool :=
+  if annexI1b then false
+  else if safetyOrInterest && (item == .infoArts3And4 || item == .riskManagementPlan) then false
+  else true
+
+theorem annex_part_never : disclosed true false .riskManagementPlan = false := rfl
+
+theorem safety_withheld : disclosed false true .infoArts3And4 = false := rfl
+
+/-- Art. 11(2): the safety ground does not reach certificates (points (a) and (b) only). -/
+theorem certificate_still_public : disclosed false true .certificate = true := rfl
+
+/-- Art. 11(3) and (4): the Commission publishes the list of national websites and the list of
+    authorised representatives of non-EU carriers. -/
+def commissionLists : List String := ["national websites", "authorised representatives"]
+
+theorem commissionLists_count : commissionLists.length = 2 := rfl
 
 end EuLaw.Chemicals.PlasticPellets

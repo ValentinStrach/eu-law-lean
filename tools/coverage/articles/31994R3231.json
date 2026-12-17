@@ -1,5 +1,6 @@
 {
   "31994R3231": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -7,9 +8,10 @@
     ],
     "covered": [
       "1",
+      "2",
       "3"
     ],
-    "note": "The half-point reductions, the truncation edge, the dates and the entry into force modelled. Art. 2 (the chemical rates of Annex B) and the Annex A list are data, not modelled.",
+    "note": "The half-point reductions, the truncation edge, the dates and the entry into force modelled. Art. 2 (the chemical rates of Annex B) and the Annex A list are data, not modelled. Completed in the December 17 wave: Art. 2 (column 6 rates for the chemical products of Annex B from 1 January 1995).",
     "partly": [],
     "version": "31994R3231"
   }

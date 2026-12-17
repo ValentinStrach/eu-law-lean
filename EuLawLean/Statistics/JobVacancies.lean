@@ -173,4 +173,52 @@ theorem entryOn_offset (d : Date) : (entryOn d).toDays = d.toDays + 20 :=
 /-- The Regulation entered into force on 24 June 2008. -/
 theorem entryIntoForce_eq : entryOn publication = ⟨2008, 6, 24⟩ := by decide
 
+/-! ## Art. 2: definitions -/
+
+/-- Art. 2(1): a job vacancy is a paid post (new, unoccupied or about to become vacant) for
+    which the employer actively seeks an outside candidate and intends to fill immediately or
+    within a specific period. -/
+def isVacancy (paidPost activeExternalSearch intendsToFill : Bool) : Bool :=
+  paidPost && activeExternalSearch && intendsToFill
+
+theorem internal_search_only : isVacancy true false true = false := rfl
+
+theorem genuine_vacancy : isVacancy true true true = true := rfl
+
+/-- Art. 2(2): an occupied post has an employee assigned. -/
+def isOccupied (employeeAssigned : Bool) : Bool := employeeAssigned
+
+/-- Job vacancy rate used to standardise (Art. 3(2)), in basis points:
+    vacancies / (vacancies + occupied). -/
+def vacancyRateBp (vacancies occupied : Nat) : Nat :=
+  if vacancies + occupied = 0 then 0 else vacancies * 10000 / (vacancies + occupied)
+
+theorem rate_example : vacancyRateBp 20 980 = 200 := by decide
+
+/-! ## Art. 3: reference dates and seasonal adjustment -/
+
+/-- Art. 3(3): quarterly data must be seasonally adjusted. -/
+def seasonalAdjustmentRequired : Bool := true
+
+/-- Art. 3(1): quarterly data, four reference quarters a year. -/
+def quartersPerYear : Nat := 4
+
+/-! ## Art. 10: implementation reports -/
+
+/-- Art. 10: the first report by 24 June 2010, then every three years. -/
+def reportDue (n : Nat) : Date := ⟨2010 + 3 * n, 6, 24⟩
+
+theorem first_report : reportDue 0 = ⟨2010, 6, 24⟩ := rfl
+
+theorem third_report : reportDue 2 = ⟨2016, 6, 24⟩ := rfl
+
+theorem first_report_after_entry : entryOn publication < reportDue 0 := by decide
+
+/-! ## Art. 11: publication -/
+
+/-- Art. 11: Eurostat publishes the statistics quarterly, notably through EURES. -/
+def publicationsPerYear : Nat := quartersPerYear
+
+theorem quarterly_publication : publicationsPerYear = 4 := rfl
+
 end EuLaw.Statistics.JobVacancies

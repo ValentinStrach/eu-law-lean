@@ -15,14 +15,20 @@
       "12"
     ],
     "covered": [
+      "1",
       "2",
       "3",
+      "4",
       "5",
+      "6",
+      "7",
+      "8",
       "9",
+      "10",
       "11",
       "12"
     ],
-    "note": "Reference period, NACE scope, required information, transmission period, committee and entry into force modelled. Common provisions, units, collection, processing and implementing arrangements (Arts. 1, 4, 6 to 8, 10) are not; the Annex's special provisions are inputs.",
+    "note": "Reference period, NACE scope, required information, transmission period, committee and entry into force modelled. Common provisions, units, collection, processing and implementing arrangements (Arts. 1, 4, 6 to 8, 10) are not; the Annex's special provisions are inputs. Completed in the December 17 wave: Arts. 1, 4, 6, 7, 8 and 10 (the 10-person threshold and NUTS 1, the survey waiver for equivalent sources, the 3 % relative standard error, processing, implementing matters).",
     "partly": [],
     "version": "31997R0023"
   }

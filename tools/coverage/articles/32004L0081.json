@@ -22,24 +22,28 @@
       "19"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
+      "4",
+      "5",
       "6",
+      "7",
       "8",
+      "9",
+      "10",
+      "11",
+      "12",
       "13",
       "14",
+      "15",
       "16",
       "17",
       "18",
       "19"
     ],
-    "note": "never amended; the reflection period is a whole number of days fixed by national law; validity and the reporting interval use addMonths; the Art. 8(1) assessments, public policy and fraud are Boolean inputs; Arts. 7(2) to (4), 10(b), (c), 11(2) and 12(1) not modelled",
-    "partly": [
-      "7",
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
+    "note": "never amended; the reflection period is a whole number of days fixed by national law; validity and the reporting interval use addMonths; the Art. 8(1) assessments, public policy and fraud are Boolean inputs; Arts. 7(2) to (4), 10(b), (c), 11(2) and 12(1) not modelled Completed in the December 17 wave: purpose and offences (Art. 1), third-country national and unaccompanied minor (Art. 2), more favourable provisions (Art. 4), information by authorities or appointed NGOs (Art. 5), the treatment before and after the permit with optional legal aid (Arts. 7, 9), education and duties for unaccompanied minors (Art. 10(b), (c)), national access conditions within the permit (Art. 11), programme providers (Art. 12(1)), the safeguard clause (Art. 15).",
+    "partly": [],
     "version": "32004L0081"
   }
 }

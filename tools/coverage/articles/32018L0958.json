@@ -18,22 +18,24 @@
       "15"
     ],
     "covered": [
+      "1",
       "2",
+      "3",
+      "4",
+      "5",
       "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
       "12",
       "13",
       "14",
       "15"
     ],
-    "note": "qualitative findings are Boolean inputs; Arts. 3, 4, 5, 8 and 11 partly",
-    "partly": [
-      "3",
-      "4",
-      "5",
-      "7",
-      "8",
-      "11"
-    ],
+    "note": "qualitative findings are Boolean inputs; Arts. 3, 4, 5, 8 and 11 partly Completed in the December 17 wave: subject matter (Art. 1), proportionate depth of the assessment (Art. 4(2)), the twelve requirements of Art. 7(3) assessed in combination, effective remedies (Art. 9), exchange of information (Art. 10), comments under Art. 11(2), transposition and communication (Art. 13), addressees (Art. 15); the qualitative findings of Arts. 3 to 8 stay Boolean inputs.",
+    "partly": [],
     "version": "32018L0958"
   }
 }

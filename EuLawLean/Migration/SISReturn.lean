@@ -1096,4 +1096,73 @@ def sireneDeletion (lastDay : Nat) : Option (Nat × Bool) → Bool
     here, where silence favours the other Member State). -/
 theorem sirene_silence (lastDay : Nat) : sireneDeletion lastDay none = true := rfl
 
+/-! ## Completion: Arts. 1, 2, 5, 13 and 15 to 19 -/
+
+/-- Art. 1: the Regulation covers entry and processing of return alerts and supplementary
+information exchange. -/
+inductive Scope where
+  | entryAndProcessing
+  | supplementaryInformation
+  deriving DecidableEq, Repr
+
+/-- Art. 2: source instrument of each defined term. -/
+inductive Source where
+  | returnDirective2008_115
+  | sisRegulation2018_1861
+  | gdpr2016_679
+  | schengenBordersCode2016_399
+  | schengenConvention
+  | thisRegulation
+  deriving DecidableEq, Repr
+
+def definitionSource : String → Source
+  | "return" => .returnDirective2008_115
+  | "third-country national" => .returnDirective2008_115
+  | "removal" => .returnDirective2008_115
+  | "voluntary departure" => .returnDirective2008_115
+  | "alert" => .sisRegulation2018_1861
+  | "supplementary information" => .sisRegulation2018_1861
+  | "issuing Member State" => .sisRegulation2018_1861
+  | "granting Member State" => .sisRegulation2018_1861
+  | "executing Member State" => .sisRegulation2018_1861
+  | "CS-SIS" => .sisRegulation2018_1861
+  | "hit" => .sisRegulation2018_1861
+  | "personal data" => .gdpr2016_679
+  | "residence permit" => .schengenBordersCode2016_399
+  | "threat to public health" => .schengenBordersCode2016_399
+  | "external borders" => .schengenBordersCode2016_399
+  | "long-stay visa" => .schengenConvention
+  | _ => .thisRegulation
+
+/-- Art. 2(3): a return decision declares the stay illegal and imposes an obligation to return. -/
+def isReturnDecision (declaresStayIllegal imposesReturn : Bool) : Bool :=
+  declaresStayIllegal && imposesReturn
+
+/-- Art. 5: the SIRENE Bureau of Art. 7 of Regulation 2018/1861 exchanges supplementary information. -/
+def supplementaryInformationAuthority : String := "SIRENE Bureau"
+
+/-- Art. 13: annual statistics to eu-LISA on Arts. 8 to 12 exchanges and missed deadlines. -/
+def art13Periodicity : Periodicity := .annual
+
+/-- Art. 15(4): transfers never prejudice non-refoulement or the Art. 30 Directive 2013/32
+disclosure ban for protection applicants and beneficiaries. -/
+def transferRespectsProtection (t : Transfer) (protectionApplicant breachesArt30 : Bool) : Bool :=
+  t.allowed && !(protectionApplicant && breachesArt30)
+
+theorem art30_blocks (t : Transfer) : transferRespectsProtection t true true = false := by
+  simp [transferRespectsProtection]
+
+/-- Art. 15(6): transfers, including under Art. 49(1)(d) GDPR, are monitored by the supervisory
+authorities of Art. 51(1) GDPR. -/
+def transferMonitor : String := "independent supervisory authorities (Art. 51(1) GDPR)"
+
+/-- Art. 18: evaluation within two years of the start of application, with synergies with the
+Entry/Exit System Regulation 2017/2226. -/
+theorem evaluation_two_years : evaluationDue = ⟨2025, 3, 7⟩ := by decide
+
+def evaluationCovers : List String := ["application of this Regulation", "synergies with Regulation 2017/2226"]
+
+/-- Art. 19: what is not laid down here follows the listed provisions of Regulation 2018/1861. -/
+def governedBy2018_1861 (laidDownHere : Bool) : Bool := !laidDownHere
+
 end EuLaw.Migration.SISReturn

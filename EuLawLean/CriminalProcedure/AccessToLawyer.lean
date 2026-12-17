@@ -681,4 +681,55 @@ theorem remoteness_postpones :
       accessStart (Triggers.withoutDeprivation ⟨some 10, none, some 2, none⟩) = some 10 := by
   decide
 
+/-! ## Completion: Arts. 1, 3, 4, 6, 11 to 14 and 18 (Art. 1 proceedings: `Proceedings` above) -/
+
+/-- Art. 1: the four rights laid down. -/
+inductive Right where
+  | accessToLawyer
+  | thirdPartyInformed
+  | communicateWithThirdPersons
+  | communicateWithConsularAuthorities
+  deriving DecidableEq, Repr
+
+
+/-- Art. 3(1): access in time and manner allowing a practical and effective defence. -/
+def art3_1Compliant (accessBeforeDefenceStep practicalAndEffective : Bool) : Bool :=
+  accessBeforeDefenceStep && practicalAndEffective
+
+/-- Art. 3(4) first subparagraph: Member States endeavour to make general information available
+(for instance a website or a leaflet at police stations) to help suspects find a lawyer. -/
+def generalInformationAvailable (madeAvailable : Bool) : Bool := madeAvailable
+
+/-- Art. 3(4): a waived right needs no arrangements. -/
+theorem waived_no_arrangements (d : Bool) : arrangementsRequired d true = false := by
+  cases d <;> rfl
+
+/-- Art. 4: monitoring a lawyer communication breaches confidentiality. -/
+theorem monitoring_breaches (c : Communication) : art4Compliant c true = false := rfl
+
+/-- Art. 6: without communication and without a justified limitation, a person deprived of
+liberty is not treated compliantly. -/
+theorem unjustified_limit_breaches : art6Compliant true false false = false := rfl
+
+/-- Art. 11: national legal aid law applies, in line with the Charter and the ECHR. -/
+def legalAidGovernedBy : String := "national law, applied in accordance with the Charter and the ECHR"
+
+/-- Art. 12(1): every breach gives a remedy; Art. 12(2): fairness also for derogation evidence. -/
+theorem breach_gives_remedy : remedyDue true = true := rfl
+
+theorem derogation_evidence_fairness : fairnessAssessmentRequired false true = true := rfl
+
+/-- Art. 13: a vulnerable person whose needs are ignored is not treated compliantly. -/
+theorem vulnerable_needs : art13Compliant true false = false := rfl
+
+/-- Art. 14: the protection level never falls below the Charter, ECHR, international or
+national law offering more (levels compared as numbers). -/
+def nonRegression (higherSourceLevel directiveApplied : Nat) : Nat :=
+  max higherSourceLevel directiveApplied
+
+theorem non_regression_ge (h d : Nat) : h ≤ nonRegression h d := Nat.le_max_left h d
+
+/-- Art. 18: addressed to the Member States in accordance with the Treaties. -/
+def addressees : String := "Member States"
+
 end EuLaw.CriminalProcedure.AccessToLawyer

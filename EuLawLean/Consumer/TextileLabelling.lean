@@ -1197,4 +1197,90 @@ def delegatedAmendmentAllowed : Annex → Purpose → Bool
 theorem annexIII_not_delegated (p : Purpose) : delegatedAmendmentAllowed .iii p = false := by
   cases p <;> rfl
 
+/-! ## Completion: Arts. 1, 3, 5, 6, 13, 14, 16, 18 and 19 -/
+
+/-- Art. 1: the three subjects of the Regulation. -/
+inductive Subject where
+  | fibreNamesAndComposition
+  | nonTextileAnimalParts
+  | quantitativeAnalysis
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1)(b)(ii): a strip or tube is a textile fibre only if its apparent width (folded,
+flattened or averaged, point (c)) is at most 5 mm, in tenths of a millimetre. -/
+def stripIsFibre (apparentWidthTenthsMm : Nat) (fromTable2Substance textileUse : Bool) : Bool :=
+  decide (apparentWidthTenthsMm ≤ 50) && fromTable2Substance && textileUse
+
+theorem five_mm_boundary : stripIsFibre 50 true true = true ∧ stripIsFibre 51 true true = false := by
+  decide
+
+/-- Art. 3(1)(g), (h), (i): labelling attaches a label, marking applies it to the product,
+inclusive labelling uses one label for several products or components. -/
+inductive Indication where
+  | label
+  | marking
+  | inclusiveLabel
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1)(e): extraneous fibres are those not stated on the label. -/
+def isExtraneous (stated : List String) (fibre : String) : Bool := !stated.contains fibre
+
+/-- Art. 5(2): an Annex I name is reserved; "silk" never describes a continuous filament shape. -/
+def nameUseAllowed (natureMatchesAnnexI : Bool) (silkForFilamentShape : Bool) : Bool :=
+  natureMatchesAnnexI && !silkForFilamentShape
+
+/-- Art. 6: an application for a new name comes from a manufacturer or its representative with
+an Annex II technical file. -/
+def applicationAdmissible (byManufacturerOrAgent technicalFile : Bool) : Bool :=
+  byManufacturerOrAgent && technicalFile
+
+/-- Art. 13: Annex IV products follow the Annex IV rules (input). -/
+def annexIVRulesApply (listedInAnnexIV : Bool) : Bool := listedInAnnexIV
+
+/-- Art. 14(1): durable, legible, visible, accessible and, for a label, securely attached. -/
+def indicationValid (i : Indication) (durable legible visible accessible securelyAttached : Bool) :
+    Bool :=
+  durable && legible && visible && accessible && (i != .label || securelyAttached)
+
+/-- Art. 14(2): commercial documents may replace labels within the supply chain or for a
+contracting authority's order; Art. 14(3): abbreviations only as a processing code or defined in
+international standards and explained (`abbreviationAllowed` above). -/
+def documentsMayReplace (toEconomicOperator publicOrder : Bool) : Bool :=
+  toEconomicOperator || publicOrder
+
+/-- Art. 16(1): visible to the consumer before purchase, online purchases included. -/
+def visibleBeforePurchase (shownBeforePurchase : Bool) : Bool := shownBeforePurchase
+
+/-- Art. 16(2): a trade mark containing a fibre name sits immediately before or after the
+composition; other information is always separate. -/
+inductive Placement where
+  | immediatelyAdjacent
+  | separate
+  | mixedIn
+  deriving DecidableEq, Repr
+
+def trademarkPlacementOk (containsFibreName : Bool) : Placement → Bool
+  | .immediatelyAdjacent => true
+  | .separate => !containsFibreName
+  | .mixedIn => false
+
+/-- Art. 16(3): language of the Member State where made available, unless it provides otherwise;
+small yarns sold individually may use any official Union language if inclusively labelled. -/
+def languageOk (inLocalLanguage stateAllowsOther smallYarnIndividually inclusivelyLabelled : Bool) :
+    Bool :=
+  inLocalLanguage || stateAllowsOther || (smallYarnIndividually && inclusivelyLabelled)
+
+/-- Art. 18: market surveillance checks composition against the information supplied. -/
+def checkPasses (declared measured : List (String × Nat)) : Bool := declared == measured
+
+/-- Art. 19(1): Annex VIII methods or harmonised standards; Art. 19(4): without a uniform
+method, the report states result, method and accuracy. -/
+structure AnalysisReport where
+  result : Bool
+  method : Bool
+  accuracy : Bool
+  deriving Repr
+
+def reportComplete (r : AnalysisReport) : Bool := r.result && r.method && r.accuracy
+
 end EuLaw.Consumer.TextileLabelling

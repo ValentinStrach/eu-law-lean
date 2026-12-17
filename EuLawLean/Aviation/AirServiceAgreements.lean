@@ -213,4 +213,23 @@ theorem entryOn_offset (d : Date) : (entryOn d).toDays = d.toDays + 30 :=
 /-- The Regulation entered into force on 30 May 2004. -/
 theorem entryIntoForce_eq : entryOn publication = ⟨2004, 5, 30⟩ := by decide
 
+/-! ## Art. 7: committee procedure -/
+
+/-- Art. 7(1): the committee of Art. 11 of Regulation 2408/92 assists the Commission. -/
+def committee : String := "Article 11 committee of Regulation (EEC) No 2408/92"
+
+/-- Art. 7(2): Arts. 3 and 7 of Decision 1999/468, the advisory procedure. -/
+def comitologyArticles : List Nat := [3, 7]
+
+theorem advisory_procedure : comitologyArticles = [3, 7] := rfl
+
+/-- Art. 7(2): the advisory procedure leaves the final decision to the Commission, whatever
+    the committee opinion. -/
+def commissionMayAdopt (_opinionFavourable : Bool) : Bool := true
+
+theorem adopts_despite_opinion : commissionMayAdopt false = true := rfl
+
+/-- Art. 7(3): the committee adopts its own rules of procedure. -/
+def ownRules : Bool := true
+
 end EuLaw.Aviation.AirServiceAgreements

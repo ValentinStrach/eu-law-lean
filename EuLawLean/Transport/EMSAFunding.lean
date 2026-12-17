@@ -149,4 +149,50 @@ theorem next_day_funding : (⟨2006, 12, 31⟩ : Date).addDays 1 = fundingStart 
 /-- So the entry precedes the funding period. -/
 theorem entry_before_funding : entryOn publication < fundingStart := by decide
 
+/-! ## Art. 1: objective -/
+
+/-- Art. 1: the Regulation sets the Community contribution to the Agency's budget for its
+    pollution response tasks under Art. 2 of Regulation 1406/2002. -/
+def legalBasisTasks : String := "Article 2 of Regulation (EC) No 1406/2002"
+
+/-! ## Art. 2: definitions -/
+
+/-- Art. 2: the two pollutant kinds, oil (OPRC 1990) and hazardous and noxious substances
+    (OPRC-HNS Protocol 2000). -/
+inductive Pollutant where
+  | oil | hns
+  deriving DecidableEq, Repr
+
+/-- Art. 2(c) and (d): HNS means any substance other than oil, so the two kinds do not
+    overlap. -/
+def classify (isPetroleum : Bool) : Pollutant := if isPetroleum then .oil else .hns
+
+theorem crude_is_oil : classify true = .oil := rfl
+
+theorem chemical_is_hns : classify false = .hns := rfl
+
+/-- Art. 2(b): regional agreements are between coastal States for mutual assistance. -/
+def regionalAgreement (betweenCoastalStates mutualAssistance : Bool) : Bool :=
+  betweenCoastalStates && mutualAssistance
+
+/-! ## Art. 5: monitoring existing capabilities -/
+
+/-- Art. 5: the Agency lists private and State response mechanisms per region, regularly. -/
+def capabilityKinds : List String := ["private", "State"]
+
+theorem capabilityKinds_count : capabilityKinds.length = 2 := rfl
+
+/-! ## Art. 7: amendments to Regulation 1406/2002 -/
+
+/-- Art. 7(b): the Executive Director reports by 31 January each year on the financial
+    execution of the pollution plan. -/
+def annualReportBy (year : Nat) : Date := ⟨year, 1, 31⟩
+
+theorem report_2008 : annualReportBy 2008 = ⟨2008, 1, 31⟩ := rfl
+
+/-- Art. 7: the two provisions added to Regulation 1406/2002. -/
+def addedPoints : List String := ["Article 10(2)(l)", "Article 15(2)(g)"]
+
+theorem addedPoints_count : addedPoints.length = 2 := rfl
+
 end EuLaw.Transport.EMSAFunding

@@ -244,4 +244,35 @@ theorem entryIntoForce_eq : entryOn publication = ⟨2003, 5, 10⟩ := by decide
 /-- Entry into force precedes the 1 July 2003 application date. -/
 theorem entry_before_application : entryOn publication < interimStart := by decide
 
+/-! ## Art. 1: objective -/
+
+/-- Art. 1: the Regulation reaches ships flying a Member State flag or operating under its
+    authority, and any ship sailing to or from a Member State port. -/
+def reached (memberStateFlag memberStateAuthority callsAtEuPort : Bool) : Bool :=
+  memberStateFlag || memberStateAuthority || callsAtEuPort
+
+theorem foreign_ship_calling : reached false false true = true := rfl
+
+theorem foreign_ship_elsewhere : reached false false false = false := rfl
+
+/-! ## Art. 8: adaptations -/
+
+/-- Art. 8: what may be amended by the Art. 9(2) procedure. -/
+def adaptable : List String :=
+  ["AFS-Convention references", "AFS-Certificate", "AFS-Declaration", "AFS-Statement of Compliance",
+   "Annexes"]
+
+theorem adaptable_count : adaptable.length = 5 := rfl
+
+/-! ## Art. 9: the COSS -/
+
+/-- Art. 9(2): the regulatory procedure, with the Council period of Art. 5(6) of Decision
+    1999/468 set at three months. -/
+def councilPeriodMonths : Nat := 3
+
+theorem council_three_months : councilPeriodMonths = 3 := rfl
+
+/-- Art. 9(1): the committee is the COSS of Regulation 2099/2002. -/
+def committee : String := "COSS (Article 3 of Regulation (EC) No 2099/2002)"
+
 end EuLaw.Transport.AntiFouling

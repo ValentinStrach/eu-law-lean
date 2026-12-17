@@ -39,9 +39,8 @@ Pending proposals were not checked against their text; none is modelled.
 * Review reports (Art. 12(1)), transposition deadline (Art. 13(1)) and entry into force
   (Art. 14).
 
-Not modelled: the subject matter (Art. 1), effective remedies (Art. 9), exchange of
-information (Art. 10), comments under Art. 11(2), the information duties of Art. 13 and the
-addressees (Art. 15).
+Arts. 1, 9, 10, 11(2), 13 and 15 are completed in the last section. Qualitative findings
+(suitability, necessity, the Art. 7 considerations) stay Boolean inputs.
 
 ## Checked figures and rules
 
@@ -918,5 +917,71 @@ theorem deadline_lt_first_review : transpositionDeadline < reviewReport 0 := by 
 /-- Art. 15 of 32018L0958: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art15Addressees : List String := ["Member States"]
+
+/-! ## Completion: Arts. 1, 4, 7, 9 to 11, 13 and 15 (Art. 5: `Discrimination` above) -/
+
+/-- Art. 1: the Directive frames proportionality assessments before new or amended provisions
+restricting regulated professions, leaving the decision whether and how to regulate to the
+Member States. -/
+def memberStatesDecideWhetherToRegulate : Bool := true
+
+/-- Art. 4(2): the depth of the assessment is proportionate to the provision's nature, content
+and impact (ordinal scale). -/
+def assessmentDepthOk (impactLevel depthLevel : Nat) : Bool := decide (impactLevel ≤ depthLevel)
+
+/-- Art. 7(3): the twelve kinds of requirement whose combined effect is assessed, points (a) to (l). -/
+inductive CombinedRequirement where
+  | reservedOrProtectedTitle
+  | continuousDevelopment
+  | organisationEthicsSupervision
+  | membershipRegistrationAuthorisation
+  | quantitativeRestrictions
+  | legalFormShareholding
+  | territorialRestrictions
+  | jointExerciseIncompatibility
+  | insurance
+  | languageKnowledge
+  | tariffs
+  | advertising
+  deriving DecidableEq, Repr
+
+def combinedRequirements : List CombinedRequirement :=
+  [.reservedOrProtectedTitle, .continuousDevelopment, .organisationEthicsSupervision,
+   .membershipRegistrationAuthorisation, .quantitativeRestrictions, .legalFormShareholding,
+   .territorialRestrictions, .jointExerciseIncompatibility, .insurance, .languageKnowledge,
+   .tariffs, .advertising]
+
+theorem twelve_requirements : combinedRequirements.length = 12 := rfl
+
+/-- Art. 9: an effective remedy is available under national procedures. -/
+def remedyAvailable (matterCoveredByDirective : Bool) : Bool := matterCoveredByDirective
+
+/-- Art. 10(1): Member States encourage exchanges, facilitated by the Commission; Art. 10(2):
+they tell the Commission which authorities send and receive information. -/
+structure ExchangeArrangements where
+  encouraged : Bool
+  authoritiesNotified : Bool
+  deriving Repr
+
+def ExchangeArrangements.compliant (e : ExchangeArrangements) : Bool :=
+  e.encouraged && e.authoritiesNotified
+
+/-- Art. 11(2): Member States and other interested parties may comment, and the Commission takes
+the comments into account in its Art. 59(8) summary report. -/
+inductive Commenter where
+  | memberState
+  | interestedParty
+  deriving DecidableEq, Repr
+
+def mayComment (_c : Commenter) : Bool := true
+
+/-- Art. 13(1): transposition by 30 July 2020 (`transpositionDeadline` above). -/
+theorem transposition_date : transpositionDeadline = ⟨2020, 7, 30⟩ := rfl
+
+/-- Art. 13(2): the main national measures are communicated to the Commission. -/
+def mainMeasuresCommunicated (adopted : Bool) : Bool := adopted
+
+/-- Art. 15: addressed to the Member States. -/
+def addressees : String := "Member States"
 
 end EuLaw.InternalMarket.ProportionalityTest

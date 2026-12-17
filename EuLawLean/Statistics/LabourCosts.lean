@@ -138,4 +138,60 @@ theorem entryOn_offset (d : Date) : (entryOn d).toDays = d.toDays + 20 :=
 /-- The Regulation entered into force on 30 January 1997. -/
 theorem entryIntoForce_eq : entryOn publication = ⟨1997, 1, 30⟩ := by decide
 
+/-! ## Art. 1: general provisions -/
+
+/-- Art. 1: the Member States and the Commission produce Community statistics on the level and
+    structure of employers' labour costs. -/
+def producers : List String := ["Member States", "Commission"]
+
+/-! ## Art. 4: information requirements -/
+
+/-- Art. 4: information is required only for enterprises with at least 10 persons occupied. -/
+def minPersons : Nat := 10
+
+def required (personsOccupied : Nat) : Bool := decide (minPersons ≤ personsOccupied)
+
+theorem nine_not_required : required 9 = false := by decide
+
+theorem ten_required : required 10 = true := by decide
+
+/-- Art. 4: regional breakdown at least at NUTS 1. -/
+def minNutsLevel : Nat := 1
+
+/-! ## Art. 6: data collection -/
+
+/-- Art. 6(3): no survey is needed if other sources or estimates are at least equivalent in
+    quality. -/
+def surveyNeeded (otherSourcesEquivalent : Bool) : Bool := !otherSourcesEquivalent
+
+theorem equivalent_sources : surveyNeeded true = false := rfl
+
+/-- Art. 6(2): replies must be truthful, complete and on time. -/
+def replyCompliant (truthful complete onTime : Bool) : Bool := truthful && complete && onTime
+
+/-! ## Art. 7: representativeness -/
+
+/-- Art. 7: the relative standard error of hourly labour costs by NACE division must not exceed
+    3 %, in basis points. -/
+def maxRelativeErrorBp : Nat := 300
+
+def representative (errorBp : Nat) : Bool := decide (errorBp ≤ maxRelativeErrorBp)
+
+theorem at_three_percent : representative 300 = true := by decide
+
+theorem above_three_percent : representative 301 = false := by decide
+
+/-! ## Art. 8: processing -/
+
+/-- Art. 8: replies or other-source information are processed into comparable results. -/
+def processedSources : List String := ["survey replies", "other sources"]
+
+/-! ## Art. 10: implementing arrangements -/
+
+/-- Art. 10: the five matters settled by the Art. 11 committee procedure. -/
+def implementingMatters : List String :=
+  ["definitions", "breakdown levels", "accuracy and quality", "transmission forms", "results"]
+
+theorem implementingMatters_count : implementingMatters.length = 5 := rfl
+
 end EuLaw.Statistics.LabourCosts

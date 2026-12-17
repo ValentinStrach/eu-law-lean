@@ -1,4 +1,5 @@
 import EuLawLean.Time.Reg1182_71
+import EuLawLean.Institutions.DelegationClause
 
 /-!
 # Regulation (EC) No 789/2004: transfer of ships between registers
@@ -35,8 +36,9 @@ Community and repealing Council Regulation (EEC) No 613/91, consolidated version
   other persons on board for a reason connected with the ship's business, which the model
   leaves to the input).
 * Dates are compared as day numbers; the certificates and conventions are external standards.
-* Not modelled: Arts. 1, 4 to 7, 9, 9a and 11 (purpose, transfer procedure, certificates of the
-  receiving register, refusal and appeal, committee details, amendments, entry into force).
+* Arts. 1, 4 to 7, 9, 9a and 11 (purpose, transfer procedure, certificates of the receiving
+  register, refusal and referral, committee, delegated amendments of Regulation 2019/1243,
+  entry into force): see the last section.
 -/
 
 namespace EuLaw.Transport.ShipTransferRegisters
@@ -148,5 +150,91 @@ def applies (repealed : Bool) : Bool := !repealed
 
 theorem repealed_not_applying : applies true = false := rfl
 theorem kept_applying : applies false = true := rfl
+
+/-! ## Arts. 1, 4 to 7, 9, 9a and 11 -/
+
+/-- Art. 1: purpose, removing technical barriers while keeping safety and environmental protection. -/
+inductive Aim where
+  | removeTechnicalBarriers
+  | shipSafety
+  | environmentalProtection
+  deriving DecidableEq, Repr
+
+/-- A ship presented for transfer (Art. 4(1)). -/
+structure TransferShip where
+  compliesWithRequirements : Bool
+  validCertificates : Bool
+  equipmentApprovedUnderDir96_98 : Bool
+  deriving Repr
+
+/-- Art. 4(1): registration may not be withheld for technical reasons when the three conditions hold. -/
+def mayNotWithholdForTechnicalReasons (s : TransferShip) : Bool :=
+  s.compliesWithRequirements && s.validCertificates && s.equipmentApprovedUnderDir96_98
+
+/-- Art. 4(1) second subparagraph: additional rules only under regional instruments ratified before 1 January 1992. -/
+def regionalCutoff : Date := ⟨1992, 1, 1⟩
+
+def additionalRulesAllowed (ratified : Date) : Bool := decide (ratified < regionalCutoff)
+
+theorem ratified_1991_ok : additionalRulesAllowed ⟨1991, 12, 31⟩ = true := by decide
+theorem ratified_1992_not : additionalRulesAllowed ⟨1992, 1, 1⟩ = false := by decide
+
+/-- Art. 4(3): information the losing register provides. -/
+def losingRegisterInformation : List String :=
+  ["history file", "improvements required and overdue surveys", "certificates and particulars",
+   "flag State inspection records", "port State control records"]
+
+/-- Art. 4(4), (5) and Art. 6(1): outcome of the optional inspection. -/
+inductive InspectionOutcome where
+  | confirmed
+  | rectifiedAfterOpportunity
+  | notConfirmed
+  deriving DecidableEq, Repr
+
+/-- Art. 4(5): the receiving register notifies the Commission only when correspondence is not confirmed. -/
+def notifyCommission : InspectionOutcome → Bool
+  | .notConfirmed => true
+  | _ => false
+
+/-- Art. 5(1): certificates issued under the same conditions while the grounds still apply. -/
+def sameConditions (groundsStillApply : Bool) : Bool := groundsStillApply
+
+/-- Art. 5(2): no new requirements on renewal while existing-ship requirements are unchanged. -/
+def mayImposeNewRequirementsOnRenewal (requirementsUnchanged : Bool) : Bool := !requirementsUnchanged
+
+/-- Art. 6(1): the Commission starts proceedings unless told of an agreement within one month. -/
+def agreementWindowMonths : Nat := 1
+
+def commissionInitiatesProceedings (agreementNotified : Bool) (monthsElapsed : Nat) : Bool :=
+  !agreementNotified && agreementWindowMonths ≤ monthsElapsed
+
+theorem agreement_stops_proceedings (m : Nat) : commissionInitiatesProceedings true m = false := rfl
+
+/-- Art. 6(2): suspension for serious danger to safety, security or the environment. -/
+def maySuspend (danger : Bool) : Bool := danger
+
+/-- Art. 7(1): the Committee on Safe Seas and the Prevention of Pollution from Ships (COSS). -/
+def committee : String := "COSS"
+
+/-- Arts. 9 and 9a, as amended by Regulation 2019/1243: delegation to amend the definitions of
+Art. 2, five years from 26 July 2019, report nine months and opposition three months before the
+end, objection two months extendable by two. -/
+def delegation : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := ⟨2019, 7, 26⟩, periodYears := some 5, reportMonthsBefore := 9,
+    oppositionMonthsBefore := 3, objectionMonths := 2, extensionMonths := 2 }
+
+theorem delegation_dates :
+    delegation.firstEnd = some ⟨2024, 7, 26⟩ ∧ delegation.reportBy = some ⟨2023, 10, 26⟩ := by
+  decide
+
+/-- Art. 9(2): amendments to the Conventions may be excluded from the scope. -/
+def conventionAmendmentExcludable : Bool := true
+
+/-- Art. 11: entry into force on the twentieth day after publication (OJ L 138, 30.4.2004). -/
+def publication : Date := ⟨2004, 4, 30⟩
+
+def entryIntoForce : Date := ⟨2004, 5, 20⟩
+
+theorem entry_twenty_days : entryIntoForce.toDays = publication.toDays + 20 := by decide
 
 end EuLaw.Transport.ShipTransferRegisters

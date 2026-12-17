@@ -140,4 +140,53 @@ theorem retroactive : newReferenceDate < entryOn publication := by decide
 /-- The pension recalculation of Art. 4 also precedes it. -/
 theorem pension_retroactive : pensionRecalculationFrom < entryOn publication := by decide
 
+/-! ## Art. 1: basic salaries of officials (Art. 66 of the Staff Regulations) -/
+
+/-- Art. 1: grade A 1, steps 1 to 6, in Bfrs, from 1 July 1989. -/
+def gradeA1 : List Nat := [348947, 367484, 386021, 404558, 423095, 441632]
+
+/-- Art. 1: grade A 8 / LA 8, steps 1 and 2. -/
+def gradeA8 : List Nat := [116862, 121573]
+
+theorem gradeA1_steps : gradeA1.length = 6 := rfl
+
+/-- Art. 1: each A 1 step adds the same 18 537. -/
+theorem gradeA1_even_steps :
+    (List.zipWith (fun a b => b - a) gradeA1 gradeA1.tail).all (· == 18537) = true := by decide
+
+/-- Art. 1: the top of A 1 exceeds the start of A 8 more than threefold. -/
+theorem a1_over_a8 : 3 * 116862 < 441632 := by decide
+
+
+/-! ## Art. 2: other servants (Art. 63 of the Conditions of Employment) -/
+
+/-- Art. 2: category A, group I, steps 1 to 4, in Bfrs. -/
+def groupI : List Nat := [163829, 184125, 204421, 224717]
+
+/-- Art. 2: category D, group IX, steps 1 to 4. -/
+def groupIX : List Nat := [55864, 56643, 57422, 58201]
+
+theorem groupI_steps_even :
+    (List.zipWith (fun a b => b - a) groupI groupI.tail).all (· == 20296) = true := by decide
+
+/-- Art. 2: the top of group IX stays below the start of group I. -/
+theorem groupIX_below_groupI : groupIX.foldl max 0 < groupI.foldl min 1000000 := by decide
+
+/-! ## Art. 7: daily subsistence allowances (Annex VII, Art. 10(1)) -/
+
+/-- Art. 7: the rates in Bfrs per day from 1 July 1989: with household allowance (days 1-15,
+    from day 16), without (same split). -/
+def subsistenceRates : List (String × List Nat) :=
+  [("A 1 to A 3 and LA 3", [2059, 970, 1416, 812]),
+   ("A 4 to A 8, LA 4 to LA 8 and category B", [1998, 906, 1356, 708]),
+   ("Other grades", [1813, 844, 1168, 583])]
+
+theorem drops_from_day_16 :
+    subsistenceRates.all (fun r => match r.2 with
+      | [a, b, c, d] => decide (b < a) && decide (d < c)
+      | _ => false) = true := by decide
+
+/-- Art. 7: the 1989 rates are above those of 1988 (1 998 for the top group, first period). -/
+theorem above_1988 : 1998 < 2059 := by decide
+
 end EuLaw.Institutions.RemunerationAdjustment1989

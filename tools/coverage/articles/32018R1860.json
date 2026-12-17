@@ -23,8 +23,11 @@
       "20"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
       "4",
+      "5",
       "6",
       "7",
       "8",
@@ -32,21 +35,17 @@
       "10",
       "11",
       "12",
-      "14",
-      "20"
-    ],
-    "note": "Art. 15 without paras. 4 and 6 (para. 2 a Boolean); Art. 17 access only by purpose; Art. 19 modelled for the list of applied articles and Art. 39 of Regulation 2018/1861 (review period); statistics as periodicities.",
-    "partly": [
-      "1",
-      "2",
-      "5",
       "13",
+      "14",
       "15",
       "16",
       "17",
       "18",
-      "19"
+      "19",
+      "20"
     ],
+    "note": "Art. 15 without paras. 4 and 6 (para. 2 a Boolean); Art. 17 access only by purpose; Art. 19 modelled for the list of applied articles and Art. 39 of Regulation 2018/1861 (review period); statistics as periodicities. Completed in the December 17 wave: scope (Art. 1), the source of each definition and the return decision (Art. 2), the SIRENE Bureau (Art. 5), annual Art. 13 statistics, protection of international protection applicants under Art. 30 of Directive 2013/32 and supervisory monitoring of transfers (Art. 15(4), (6)), the two-year evaluation with Entry/Exit System synergies (Art. 18), and the residual reference to Regulation 2018/1861 (Art. 19); the substantive conditions of Regulation 2018/1861 applied by Arts. 17 and 19 are modelled in that Regulation's terms only as references.",
+    "partly": [],
     "version": "02018R1860-20210803"
   }
 }

@@ -1,6 +1,5 @@
 {
   "32003R1954": {
-    "version": "02003R1954-20140101",
     "articles": [
       "1",
       "2",
@@ -24,12 +23,19 @@
       "3",
       "4",
       "6",
+      "7",
+      "8",
       "9",
       "10",
       "11",
-      "12"
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
     ],
+    "note": "9 of the 15 listed article ids covered: the areas, effort definition, thresholds, exclusions, the notification and decision chain and the adjustment request. Arts. 7, 8 and 13 to 16 (permits, record, committee, final provisions) are described by their headings but not formalised; the Annex is not modelled. Completed in the December 17 wave: Arts. 7, 8 and 13 to 16 (vessel replacement without more effort, effort regulation and special permits, the Title IIA exemptions, the amended Art. 19a(2), the repeal at the earlier date, entry into force on 14 November 2003), read on the original text.",
     "partly": [],
-    "note": "9 of the 15 listed article ids covered: the areas, effort definition, thresholds, exclusions, the notification and decision chain and the adjustment request. Arts. 7, 8 and 13 to 16 (permits, record, committee, final provisions) are described by their headings but not formalised; the Annex is not modelled."
+    "version": "02003R1954-20140101"
   }
 }

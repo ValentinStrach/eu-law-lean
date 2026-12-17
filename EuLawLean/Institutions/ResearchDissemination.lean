@@ -160,4 +160,52 @@ theorem three_days_le_entryDeadline (hol : List Date) (d : Date) :
     d.toDays + 3 ≤ entryDeadline hol d :=
   Reg1182_71.days_le_periodEnd hol d 3
 
+/-! ## Art. 2: Community property -/
+
+/-- Art. 2: information and inventions from Community research belong to the Community, which
+    the Commission protects where appropriate. -/
+inductive Owner where
+  | community | contractor
+  deriving DecidableEq, Repr
+
+def ownerOfOwnResearch : Owner := .community
+
+/-! ## Art. 3: research under contract -/
+
+/-- Art. 3: where an invention belongs to the contractor, the Community has a free licence for
+    its own needs. -/
+def communityFreeLicence (owner : Owner) : Bool := owner == .contractor || owner == .community
+
+theorem licence_when_contractor_owns : communityFreeLicence .contractor = true := rfl
+
+/-- Art. 3: if the contractor fails, without legitimate reason, to exploit the invention in
+    the contract period, the Commission may grant sublicences. -/
+def maySublicense (exploitedInTime legitimateReason : Bool) : Bool :=
+  !exploitedInTime && !legitimateReason
+
+theorem idle_without_reason : maySublicense false false = true := rfl
+
+theorem idle_with_reason : maySublicense false true = false := rfl
+
+theorem exploited : maySublicense true false = false := rfl
+
+/-! ## Art. 5: publication -/
+
+/-- Art. 5: information without industrial use and needing no restriction is published. -/
+def published (industrialUse restrictionJustified : Bool) : Bool :=
+  !industrialUse && !restrictionJustified
+
+theorem pure_knowledge_published : published false false = true := rfl
+
+/-! ## Art. 8: third countries -/
+
+/-- Art. 8: transfer or exchange with a third country or international organisation only
+    within an agreement concluded under Art. 228 of the Treaty. -/
+def transferAllowed (underArt228Agreement : Bool) : Bool := underArt228Agreement
+
+/-! ## Art. 9: contract clauses -/
+
+/-- Art. 9: research contracts must carry clauses ensuring compliance. -/
+def contractCompliant (clausesIncluded : Bool) : Bool := clausesIncluded
+
 end EuLaw.Institutions.ResearchDissemination

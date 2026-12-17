@@ -300,4 +300,62 @@ def adoptionDate : Date := ⟨1986, 12, 22⟩
 
 theorem adoption_before_entry : adoptionDate < entryDate := by decide
 
+/-! ## Art. 1: objective -/
+
+/-- Art. 1: the procedure targets unfair pricing by third-country shipowners in international
+    cargo liner shipping that seriously disrupts the freight pattern on a route to, from or
+    within the Community and causes or threatens major injury. -/
+def withinObjective (thirdCountryOwner linerCargo communityRoute seriousDisruption injuryOrThreat : Bool) :
+    Bool :=
+  thirdCountryOwner && linerCargo && communityRoute && seriousDisruption && injuryOrThreat
+
+theorem community_owner_outside : withinObjective false true true true true = false := rfl
+
+theorem threat_suffices : withinObjective true true true true true = true := rfl
+
+/-! ## Art. 8: confidentiality -/
+
+/-- Art. 8(2): confidential information is revealed only with the supplier's specific
+    permission. -/
+def mayReveal (confidentialRequested supplierPermits : Bool) : Bool :=
+  !confidentialRequested || supplierPermits
+
+theorem confidential_kept : mayReveal true false = false := rfl
+
+/-- Art. 8(2)(b): a confidentiality request must give reasons and a non-confidential summary
+    (or why none is possible). -/
+def requestValid (reasons summaryOrWhyNot : Bool) : Bool := reasons && summaryOrWhyNot
+
+/-- Art. 8(4): an unwarranted request, with the supplier refusing disclosure, lets the
+    information be disregarded; so does a warranted one without any summary. -/
+def mayDisregard (warranted supplierRefusesDisclosure summaryGiven : Bool) : Bool :=
+  (!warranted && supplierRefusesDisclosure) || (warranted && !summaryGiven)
+
+theorem unwarranted_disregarded : mayDisregard false true true = true := rfl
+
+theorem warranted_with_summary_kept : mayDisregard true true true = false := rfl
+
+/-! ## Art. 10: undertakings -/
+
+/-- Art. 10(1): an acceptable undertaking may end the investigation without duties; save in
+    exceptional circumstances it must come before the end of the Art. 7(4)(c)(iii) period. -/
+def undertakingAdmissible (offeredInPeriod exceptional : Bool) : Bool :=
+  offeredInPeriod || exceptional
+
+theorem late_undertaking : undertakingAdmissible false false = false := rfl
+
+/-- Art. 10(3): not offering an undertaking does not prejudice the case. -/
+def prejudicesCase (_undertakingRefused : Bool) : Bool := false
+
+theorem refusal_no_prejudice : prejudicesCase true = false := rfl
+
+/-! ## Art. 12: considerations for the duties -/
+
+/-- Art. 12: the Council also weighs external trade policy, port interests and shipping
+    policy of the Member States concerned. -/
+def dutyConsiderations : List String :=
+  ["external trade policy", "port interests", "shipping policy"]
+
+theorem dutyConsiderations_count : dutyConsiderations.length = 3 := rfl
+
 end EuLaw.Transport.UnfairPricing

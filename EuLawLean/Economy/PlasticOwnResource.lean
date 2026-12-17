@@ -156,4 +156,58 @@ def published : Date := ⟨2021, 5, 11⟩
 /-- Application precedes publication. -/
 theorem applies_before_publication : appliesFrom.toDays < published.toDays := by decide
 
+/-! ## Arts. 7 and 12: treasury and cash management -/
+
+/-- Arts. 7 and 12: Arts. 9, 14 and 15 of Regulation 609/2014 apply mutatis mutandis. -/
+def borrowedArticles : List Nat := [9, 14, 15]
+
+theorem borrowedArticles_count : borrowedArticles.length = 3 := rfl
+
+/-! ## Art. 9: adjustments -/
+
+/-- Art. 9(1): the adjustment is the real amount minus the forecast (debit if positive, credit
+    if negative), in euros, as an integer. -/
+def adjustment (forecast real : Int) : Int := real - forecast
+
+theorem debit_example : adjustment 100 120 = 20 := rfl
+
+theorem credit_example : adjustment 100 90 = -10 := rfl
+
+/-! ## Art. 10: bringing twelfths forward -/
+
+/-- Art. 10(3): in any month, at most two additional twelfths may be requested in advance. -/
+def maxExtraTwelfths : Nat := 2
+
+/-- Art. 10(1) and (2): the EAGF advance (one twelfth, first quarter) and the ESIF advance (half a
+    twelfth, first six months), in halves of a twelfth, capped at two twelfths a month. -/
+def advanceHalves (eagfHalves esifHalves : Nat) : Nat :=
+  min (eagfHalves + esifHalves) (2 * maxExtraTwelfths)
+
+theorem capped : advanceHalves 4 1 = 4 := by decide
+
+theorem under_cap : advanceHalves 2 1 = 3 := by decide
+
+/-- Art. 10(5) and (6): notice of two weeks for any advance, and six weeks of intention for the
+    ESIF advance. -/
+def noticeDays (esif : Bool) : Nat := if esif then 42 else 14
+
+theorem esif_six_weeks : noticeDays true = 42 := rfl
+
+/-! ## Art. 11: interest -/
+
+/-- Art. 11(1): the four kinds of late amounts bearing interest. -/
+def interestBearing : List String :=
+  ["Art. 8 amounts", "Art. 9(1) adjustments", "Art. 9(3) particular adjustments",
+   "data failures attributable to the Member State"]
+
+theorem interestBearing_count : interestBearing.length = 4 := rfl
+
+/-! ## Art. 13: expert group -/
+
+/-- Art. 13: all Member States are represented and the Commission chairs; the group issues an
+    opinion every year on the data. -/
+def expertGroupMembers (memberStates : Nat) : Nat := memberStates + 1
+
+theorem with_chair : expertGroupMembers 27 = 28 := rfl
+
 end EuLaw.Economy.PlasticOwnResource
