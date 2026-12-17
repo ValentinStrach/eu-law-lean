@@ -72,6 +72,8 @@ import EuLawLean.ExternalRelations.NorwayExchangeLetters
 import EuLawLean.ExternalRelations.NorwayExchangeLettersTests
 import EuLawLean.ExternalRelations.HungaryInterimProcedures
 import EuLawLean.ExternalRelations.HungaryInterimProceduresTests
+import EuLawLean.ExternalRelations.PolandInterimProcedures
+import EuLawLean.ExternalRelations.PolandInterimProceduresTests
 import EuLawLean.Trade.UkrainianImports
 import EuLawLean.Trade.UkrainianImportsTests
 import EuLawLean.Trade.WesternBalkans
