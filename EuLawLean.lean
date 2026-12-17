@@ -708,6 +708,8 @@ import EuLawLean.Institutions.RemunerationAdjustment1989
 import EuLawLean.Institutions.RemunerationAdjustment1989Tests
 import EuLawLean.Institutions.ResearchDissemination
 import EuLawLean.Institutions.ResearchDisseminationTests
+import EuLawLean.Institutions.Weightings1996
+import EuLawLean.Institutions.Weightings1996Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
