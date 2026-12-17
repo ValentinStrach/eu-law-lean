@@ -1586,6 +1586,8 @@ import EuLawLean.Citizenship.ConsularProtectionTests
 import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
+import EuLawLean.Statistics.LabourCostSurvey1992
+import EuLawLean.Statistics.LabourCostSurvey1992Tests
 import EuLawLean.Statistics.GniVerificationIssues
 import EuLawLean.Statistics.GniVerificationIssuesTests
 import EuLawLean.Statistics.HealthStatistics
