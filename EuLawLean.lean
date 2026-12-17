@@ -1724,6 +1724,8 @@ import EuLawLean.Regional.FEADIrregularitiesDelegated
 import EuLawLean.Regional.FEADIrregularitiesDelegatedTests
 import EuLawLean.Regional.LozereProgramme
 import EuLawLean.Regional.LozereProgrammeTests
+import EuLawLean.Regional.BelgiumDevelopmentProgramme
+import EuLawLean.Regional.BelgiumDevelopmentProgrammeTests
 import EuLawLean.Regional.CooperationEligibleExpenditure
 import EuLawLean.Regional.CooperationEligibleExpenditureTests
 import EuLawLean.Regional.PartnershipCodeOfConduct
