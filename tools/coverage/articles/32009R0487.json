@@ -1,0 +1,27 @@
+{
+  "32009R0487": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    "note": "Art. 1 (the Regulation applies to air transport) and Art. 8 (repeal of 3976/87 and the Annex II correlation table) are not modelled.",
+    "partly": [],
+    "version": "32009R0487"
+  }
+}
