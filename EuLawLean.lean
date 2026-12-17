@@ -746,6 +746,8 @@ import EuLawLean.Institutions.Weightings1995
 import EuLawLean.Institutions.Weightings1995Tests
 import EuLawLean.Institutions.TerminationOfService1995
 import EuLawLean.Institutions.TerminationOfService1995Tests
+import EuLawLean.Institutions.TerminationOfTemporaryStaff1995
+import EuLawLean.Institutions.TerminationOfTemporaryStaff1995Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
