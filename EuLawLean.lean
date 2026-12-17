@@ -413,6 +413,8 @@ import EuLawLean.Fisheries.LatviaFisheries
 import EuLawLean.Fisheries.LatviaFisheriesTests
 import EuLawLean.Fisheries.LatviaJointEnterprises
 import EuLawLean.Fisheries.LatviaJointEnterprisesTests
+import EuLawLean.Fisheries.MadagascarProtocol
+import EuLawLean.Fisheries.MadagascarProtocolTests
 import EuLawLean.Fisheries.IattcMeasures
 import EuLawLean.Fisheries.IattcMeasuresTests
 import EuLawLean.Fisheries.MadagascarAllocation
