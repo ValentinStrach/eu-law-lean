@@ -515,6 +515,8 @@ import EuLawLean.Fisheries.SolomonAllocation2010
 import EuLawLean.Fisheries.SolomonAllocation2010Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
+import EuLawLean.Fisheries.IvoryCoastAllocation2013
+import EuLawLean.Fisheries.IvoryCoastAllocation2013Tests
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2012
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2012Tests
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2013
