@@ -295,6 +295,8 @@ import EuLawLean.Agriculture.GermanyLessFavouredAreas1986
 import EuLawLean.Agriculture.GermanyLessFavouredAreas1986Tests
 import EuLawLean.Agriculture.FSDN2009
 import EuLawLean.Agriculture.FSDN2009Tests
+import EuLawLean.Agriculture.GeneticResources2004
+import EuLawLean.Agriculture.GeneticResources2004Tests
 import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
 import EuLawLean.Agriculture.PotatoVarietyRight1996
