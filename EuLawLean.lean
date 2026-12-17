@@ -205,6 +205,8 @@ import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
 import EuLawLean.Agriculture.TraceElements
 import EuLawLean.Agriculture.TraceElementsTests
+import EuLawLean.Agriculture.CessationOfFarming
+import EuLawLean.Agriculture.CessationOfFarmingTests
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
