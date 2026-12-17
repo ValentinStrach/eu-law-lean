@@ -1628,6 +1628,8 @@ import EuLawLean.Citizenship.ConsularProtectionTests
 import EuLawLean.Copyright.OrphanWorks
 import EuLawLean.Copyright.OrphanWorksTests
 import EuLawLean.Statistics.Education
+import EuLawLean.Statistics.InvestmentSurveys
+import EuLawLean.Statistics.InvestmentSurveysTests
 import EuLawLean.Statistics.GniVerificationIssues
 import EuLawLean.Statistics.GniVerificationIssuesTests
 import EuLawLean.Statistics.HealthStatistics
