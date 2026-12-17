@@ -501,6 +501,8 @@ import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
 import EuLawLean.Fisheries.VulnerableMarineEcosystems2008
 import EuLawLean.Fisheries.VulnerableMarineEcosystems2008Tests
+import EuLawLean.Fisheries.HighlyMigratory2007
+import EuLawLean.Fisheries.HighlyMigratory2007Tests
 import EuLawLean.Fisheries.SenegalProtocol2002
 import EuLawLean.Fisheries.SenegalProtocol2002Tests
 import EuLawLean.Fisheries.LatviaFisheries
