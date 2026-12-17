@@ -794,6 +794,8 @@ import EuLawLean.Institutions.WeightingsEstonia2007
 import EuLawLean.Institutions.WeightingsEstonia2007Tests
 import EuLawLean.Institutions.PensionContribution2005
 import EuLawLean.Institutions.PensionContribution2005Tests
+import EuLawLean.Institutions.RemunerationAdjustment2000
+import EuLawLean.Institutions.RemunerationAdjustment2000Tests
 import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
