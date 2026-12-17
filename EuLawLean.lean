@@ -778,6 +778,8 @@ import EuLawLean.Institutions.CorrectionCoefficients2013
 import EuLawLean.Institutions.CorrectionCoefficients2013Tests
 import EuLawLean.Institutions.EstoniaCoefficient2011
 import EuLawLean.Institutions.EstoniaCoefficient2011Tests
+import EuLawLean.Institutions.EstoniaCoefficient2012
+import EuLawLean.Institutions.EstoniaCoefficient2012Tests
 import EuLawLean.Institutions.RemunerationAdjustment2005
 import EuLawLean.Institutions.RemunerationAdjustment2005Tests
 import EuLawLean.Institutions.ThirdCountryWeightings2007
