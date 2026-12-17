@@ -1225,6 +1225,8 @@ import EuLawLean.Banking.Tests
 import EuLawLean.Customs.Nomenclature
 import EuLawLean.Customs.FisheryDutySuspension
 import EuLawLean.Customs.FisheryDutySuspensionTests
+import EuLawLean.Customs.SmallConsignments1974
+import EuLawLean.Customs.SmallConsignments1974Tests
 import EuLawLean.Customs.NorwayFisheryDuties
 import EuLawLean.Customs.NorwayFisheryDutiesTests
 import EuLawLean.Customs.NorwayTariffQuotas
