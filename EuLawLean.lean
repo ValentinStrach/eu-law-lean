@@ -778,6 +778,8 @@ import EuLawLean.Institutions.RemunerationAdjustment2005
 import EuLawLean.Institutions.RemunerationAdjustment2005Tests
 import EuLawLean.Institutions.ThirdCountryWeightings2007
 import EuLawLean.Institutions.ThirdCountryWeightings2007Tests
+import EuLawLean.Institutions.PensionContribution2008
+import EuLawLean.Institutions.PensionContribution2008Tests
 import EuLawLean.Institutions.LaissezPasser2013
 import EuLawLean.Institutions.LaissezPasser2013Tests
 import EuLawLean.Institutions.IsraelJointCommittee1977
