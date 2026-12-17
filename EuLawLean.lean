@@ -812,6 +812,8 @@ import EuLawLean.Institutions.RemunerationAdjustment2001
 import EuLawLean.Institutions.RemunerationAdjustment2001Tests
 import EuLawLean.Institutions.WeightingsLithuania2006
 import EuLawLean.Institutions.WeightingsLithuania2006Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2004b
+import EuLawLean.Institutions.ThirdCountryWeightings2004bTests
 import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
