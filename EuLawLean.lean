@@ -1163,6 +1163,8 @@ import EuLawLean.Customs.NorwayFisheryDuties
 import EuLawLean.Customs.NorwayFisheryDutiesTests
 import EuLawLean.Customs.NorwayTariffQuotas
 import EuLawLean.Customs.NorwayTariffQuotasTests
+import EuLawLean.Customs.PeatClassification
+import EuLawLean.Customs.PeatClassificationTests
 import EuLawLean.Customs.PharmaceuticalInns
 import EuLawLean.Customs.PharmaceuticalInnsTests
 import EuLawLean.Customs.NewsprintDuties
