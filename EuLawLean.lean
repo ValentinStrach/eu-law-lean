@@ -1133,6 +1133,8 @@ import EuLawLean.Environment.WaterQualityStandardsTests
 import EuLawLean.Environment.WildlifeTrade
 import EuLawLean.Environment.WildlifeTradeTests
 import EuLawLean.Finance.AIFMD
+import EuLawLean.Finance.ShortSellingFallValue
+import EuLawLean.Finance.ShortSellingFallValueTests
 import EuLawLean.Finance.TaxonomyDisclosures
 import EuLawLean.Finance.CaspApplication
 import EuLawLean.Finance.CaspApplicationTests
