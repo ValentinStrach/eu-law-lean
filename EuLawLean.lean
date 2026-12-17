@@ -507,6 +507,8 @@ import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
 import EuLawLean.Fisheries.MoroccoFPA2006
 import EuLawLean.Fisheries.MoroccoFPA2006Tests
+import EuLawLean.Fisheries.AngolaDenunciation2006
+import EuLawLean.Fisheries.AngolaDenunciation2006Tests
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2012
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2012Tests
 import EuLawLean.Fisheries.AnchovyBayOfBiscay2013
