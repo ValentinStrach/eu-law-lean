@@ -18,21 +18,19 @@
     ],
     "covered": [
       "1",
-      "2",
       "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
       "10",
       "11",
       "12",
       "13",
       "14"
     ],
-    "note": "Arts. 1 to 8 modelled on their operative content. The headings of the other listed articles were not located in the fetched consolidated text; they are cited only in the docstring. The act is partial; the detailed Annex provisions are not modelled. Completed in the December 17 wave: Arts. 10 to 14 (committee, stricter national rules, repeal of 91/629, entry into force, addressees)",
-    "partly": [],
+    "note": "Art. 1 scope and Art. 3 housing rules modelled at day/measurement precision with explicit applicability, exact scaled length checks and a whole-cm ceiling. Art. 2(1) age only; Arts. 6 and 7(3) deadlines only. Arts. 4, 5 and 8 are references, not executable checks. Annex I is not modelled. Arts. 10 to 14 completion retained.",
+    "partly": [
+      "2",
+      "6",
+      "7"
+    ],
     "version": "02008L0119-20191214"
   }
 }
