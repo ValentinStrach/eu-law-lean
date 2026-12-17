@@ -1,0 +1,25 @@
+{
+  "31990R3916": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "note": "Arts. 5 and 6 (Advisory Committee, committee procedure with the chairman's time limit) are not modelled: procedural provisions without computable rules.",
+    "partly": [],
+    "version": "31990R3916"
+  }
+}
