@@ -1650,6 +1650,8 @@ import EuLawLean.Statistics.JobVacancies
 import EuLawLean.Statistics.JobVacanciesTests
 import EuLawLean.Statistics.DemographicStatistics
 import EuLawLean.Statistics.DemographicStatisticsTests
+import EuLawLean.Statistics.LabourCosts
+import EuLawLean.Statistics.LabourCostsTests
 import EuLawLean.Statistics.GniVerificationIssues
 import EuLawLean.Statistics.GniVerificationIssuesTests
 import EuLawLean.Statistics.HealthStatistics
