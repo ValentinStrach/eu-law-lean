@@ -441,6 +441,8 @@ import EuLawLean.Fisheries.MadagascarProtocol
 import EuLawLean.Fisheries.MadagascarProtocolTests
 import EuLawLean.Fisheries.GabonAgreement1998
 import EuLawLean.Fisheries.GabonAgreement1998Tests
+import EuLawLean.Fisheries.ArgentinaAgreement
+import EuLawLean.Fisheries.ArgentinaAgreementTests
 import EuLawLean.Fisheries.IattcMeasures
 import EuLawLean.Fisheries.IattcMeasuresTests
 import EuLawLean.Fisheries.MadagascarAllocation
