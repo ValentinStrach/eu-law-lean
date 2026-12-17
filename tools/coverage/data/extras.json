@@ -10,11 +10,11 @@
   "modelled_by_kind": {
    "delegated": 51,
    "implementing": 76,
-   "other (mostly pre-Lisbon)": 70
+   "other (mostly pre-Lisbon)": 71
   },
-  "modelled": 197,
+  "modelled": 198,
   "modelled_by_status": {
-   "formalised": 140,
+   "formalised": 141,
    "partial": 57
   },
   "chapters": [
@@ -121,7 +121,7 @@
     "chapter": "12",
     "name": "Energy",
     "total": 96,
-    "modelled": 12,
+    "modelled": 13,
     "delegated": 26,
     "implementing": 20,
     "other (mostly pre-Lisbon)": 50
@@ -1260,6 +1260,16 @@
     "status": "partial",
     "modules": "Energy/CapacityAllocation2017",
     "title": "Commission Regulation (EU) 2017/459 of 16 March 2017 establishing a network code on capacity allocation mechanisms in gas transmission systems and repealing Regulation (EU) No 984/2013 (Text with EEA relevance. )"
+   },
+   {
+    "celex": "32017R0460",
+    "act": "Reg 2017/460",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "formalised",
+    "modules": "Energy/GasTariffNetworkCode2017",
+    "title": "Commission Regulation (EU) 2017/460 of 16 March 2017 establishing a network code on harmonised transmission tariff structures for gas (Text with EEA relevance. )"
    },
    {
     "celex": "32017R0543",
