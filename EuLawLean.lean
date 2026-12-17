@@ -8,6 +8,8 @@ import EuLawLean.Aviation.AirCarrierInsurance
 import EuLawLean.Aviation.AirCarrierInsuranceTests
 import EuLawLean.Aviation.AirSafetyList
 import EuLawLean.Aviation.AirSafetyListTests
+import EuLawLean.Aviation.AircraftNoise
+import EuLawLean.Aviation.AircraftNoiseTests
 import EuLawLean.Aviation.AirServices
 import EuLawLean.Aviation.AirServicesTests
 import EuLawLean.Aviation.AirportCharges
