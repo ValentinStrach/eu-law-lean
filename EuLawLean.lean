@@ -267,6 +267,8 @@ import EuLawLean.AIAct.Timeline
 import EuLawLean.Agriculture.AegeanIslands
 import EuLawLean.Agriculture.OrganicProduction2008
 import EuLawLean.Agriculture.OrganicProduction2008Tests
+import EuLawLean.Agriculture.GermanyLessFavouredAreas1986
+import EuLawLean.Agriculture.GermanyLessFavouredAreas1986Tests
 import EuLawLean.Agriculture.PlantVarietyRights
 import EuLawLean.Agriculture.PlantVarietyRightsTests
 import EuLawLean.Agriculture.ChannelIslands1973
