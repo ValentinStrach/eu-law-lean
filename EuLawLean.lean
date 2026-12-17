@@ -804,6 +804,8 @@ import EuLawLean.Institutions.ThirdCountryWeightings2004
 import EuLawLean.Institutions.ThirdCountryWeightings2004Tests
 import EuLawLean.Institutions.RemunerationAdjustment2003
 import EuLawLean.Institutions.RemunerationAdjustment2003Tests
+import EuLawLean.Institutions.PensionContribution2005b
+import EuLawLean.Institutions.PensionContribution2005bTests
 import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
