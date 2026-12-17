@@ -760,6 +760,8 @@ import EuLawLean.Institutions.RemunerationAdjustment1992
 import EuLawLean.Institutions.RemunerationAdjustment1992Tests
 import EuLawLean.Institutions.RemunerationAdjustment1994
 import EuLawLean.Institutions.RemunerationAdjustment1994Tests
+import EuLawLean.Institutions.RemunerationAdjustment1995
+import EuLawLean.Institutions.RemunerationAdjustment1995Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
