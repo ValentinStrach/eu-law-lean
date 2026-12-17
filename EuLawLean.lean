@@ -798,6 +798,8 @@ import EuLawLean.Institutions.RemunerationAdjustment2000
 import EuLawLean.Institutions.RemunerationAdjustment2000Tests
 import EuLawLean.Institutions.RemunerationAdjustment2002
 import EuLawLean.Institutions.RemunerationAdjustment2002Tests
+import EuLawLean.Institutions.ThirdCountryWeightings2003
+import EuLawLean.Institutions.ThirdCountryWeightings2003Tests
 import EuLawLean.Institutions.StandbyAllowance
 import EuLawLean.Institutions.StandbyAllowanceTests
 import EuLawLean.Institutions.Weightings1987
