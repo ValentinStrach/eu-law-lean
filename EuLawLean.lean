@@ -225,6 +225,8 @@ import EuLawLean.Agriculture.TraceElements
 import EuLawLean.Agriculture.TraceElementsTests
 import EuLawLean.Agriculture.PigInvestmentAids
 import EuLawLean.Agriculture.PigInvestmentAidsTests
+import EuLawLean.Agriculture.GuidancePremium
+import EuLawLean.Agriculture.GuidancePremiumTests
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
