@@ -642,6 +642,8 @@ import EuLawLean.Consumer.TextileLabellingTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.EmploymentMeasures1984
 import EuLawLean.Social.EmploymentMeasures1984Tests
+import EuLawLean.Social.SCEInvolvement
+import EuLawLean.Social.SCEInvolvementTests
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Social.OldApplicableLegislation
 import EuLawLean.Social.OldApplicableLegislationTests
