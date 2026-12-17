@@ -158,6 +158,8 @@ import EuLawLean.Transport.SecureParkingAreas
 import EuLawLean.Transport.SecureParkingAreasTests
 import EuLawLean.Transport.SesCovidMeasures
 import EuLawLean.Transport.SesCovidMeasuresTests
+import EuLawLean.Transport.DeepSeaPilots
+import EuLawLean.Transport.DeepSeaPilotsTests
 import EuLawLean.Transport.VehicleRecyclability
 import EuLawLean.Transport.VehicleRecyclabilityTests
 import EuLawLean.Transport.RoadRates
