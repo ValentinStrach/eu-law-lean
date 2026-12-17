@@ -752,6 +752,8 @@ import EuLawLean.Institutions.Weightings1991
 import EuLawLean.Institutions.Weightings1991Tests
 import EuLawLean.Institutions.Weightings1992
 import EuLawLean.Institutions.Weightings1992Tests
+import EuLawLean.Institutions.RemunerationAdjustment1993
+import EuLawLean.Institutions.RemunerationAdjustment1993Tests
 import EuLawLean.Institutions.PrivilegesProtocol
 import EuLawLean.Institutions.PrivilegesProtocolTests
 import EuLawLean.Institutions.Remuneration3784
