@@ -503,6 +503,8 @@ import EuLawLean.MDR.PRRC
 import EuLawLean.MDR.ClinicalInvestigation
 import EuLawLean.MDR.PostMarketTests
 import EuLawLean.Fisheries.LandingObligation
+import EuLawLean.Fisheries.AnchovyBiscay2010
+import EuLawLean.Fisheries.AnchovyBiscay2010Tests
 import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
 import EuLawLean.Fisheries.MoroccoFPA2006
