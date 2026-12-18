@@ -1,0 +1,25 @@
+{
+  "31997R2006": {
+    "version": "31997R2006",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "partly": [],
+    "note": "All seven articles modelled. The detailed implementing rules of Art. 4 are referenced, not modelled. The ambiguous cap wording of Art. 2(2) is modelled under both readings."
+  }
+}
