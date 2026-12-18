@@ -1528,6 +1528,8 @@ import EuLawLean.Customs.CdsoaDuties
 import EuLawLean.Customs.CdsoaDutiesTests
 import EuLawLean.Customs.CanaryIndustrial
 import EuLawLean.Customs.CanaryIndustrialTests
+import EuLawLean.Customs.FisheryTariffQuotas2000
+import EuLawLean.Customs.FisheryTariffQuotas2000Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
