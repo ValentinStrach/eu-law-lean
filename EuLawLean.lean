@@ -331,6 +331,8 @@ import EuLawLean.Agriculture.FarmModernisation
 import EuLawLean.Agriculture.FarmModernisationTests
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
+import EuLawLean.Agriculture.ActiveSubstanceAssessment2008
+import EuLawLean.Agriculture.ActiveSubstanceAssessment2008Tests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
