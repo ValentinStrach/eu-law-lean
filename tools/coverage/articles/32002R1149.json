@@ -1,0 +1,17 @@
+{
+  "32002R1149": {
+    "version": "32002R1149",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All three articles modelled. The detailed implementing rules referred to in Art. 2 are not modelled."
+  }
+}
