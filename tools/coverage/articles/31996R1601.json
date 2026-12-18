@@ -1,0 +1,15 @@
+{
+  "31996R1601": {
+    "version": "31996R1601",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "Both articles modelled. The Annex aid table is a CELLAR placeholder, so the amounts are not modelled, which keeps the act partial."
+  }
+}
