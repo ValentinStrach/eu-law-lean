@@ -1,0 +1,19 @@
+{
+  "31999R1110": {
+    "version": "31999R1110",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "All four articles modelled. The three Annex lists are not modelled (CELLAR tables), which keeps the act partial."
+  }
+}
