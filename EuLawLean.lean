@@ -3258,3 +3258,5 @@ import EuLawLean.Statistics.BusinessStatistics
 import EuLawLean.Statistics.BusinessStatisticsTests
 import EuLawLean.Transport.RoRoInspections
 import EuLawLean.Transport.RoRoInspectionsTests
+import EuLawLean.Trade.TextileImports
+import EuLawLean.Trade.TextileImportsTests
