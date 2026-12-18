@@ -1,0 +1,19 @@
+{
+  "32000R2803": {
+    "version": "02000R2803-20031013",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "All four articles modelled. The Annex quota table is not modelled in full, which keeps the act partial."
+  }
+}
