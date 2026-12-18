@@ -1914,6 +1914,8 @@ import EuLawLean.Chemicals.POPs
 import EuLawLean.Chemicals.POPsTests
 import EuLawLean.Chemicals.PlantProtectionProducts
 import EuLawLean.Chemicals.PlantProtectionProductsTests
+import EuLawLean.Chemicals.ReachTestMethods
+import EuLawLean.Chemicals.ReachTestMethodsTests
 import EuLawLean.CrossRef.Report.All
 import EuLawLean.Culture.ReturnOfObjects
 import EuLawLean.Culture.ReturnOfObjectsTests
