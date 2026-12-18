@@ -1435,6 +1435,8 @@ import EuLawLean.Customs.FisheryDutySuspension
 import EuLawLean.Customs.FisheryDutySuspensionTests
 import EuLawLean.Customs.NomenclatureClassification1992
 import EuLawLean.Customs.NomenclatureClassification1992Tests
+import EuLawLean.Customs.ConsignmentMonitoring
+import EuLawLean.Customs.ConsignmentMonitoringTests
 import EuLawLean.Customs.CanaryTextileImports1997
 import EuLawLean.Customs.CanaryTextileImports1997Tests
 import EuLawLean.Customs.TIRAnnexes1976
