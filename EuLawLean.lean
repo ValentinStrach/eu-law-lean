@@ -331,6 +331,8 @@ import EuLawLean.Agriculture.FarmModernisation
 import EuLawLean.Agriculture.FarmModernisationTests
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
+import EuLawLean.Agriculture.OliveOilRefunds1972
+import EuLawLean.Agriculture.OliveOilRefunds1972Tests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
