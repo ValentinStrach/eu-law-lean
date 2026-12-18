@@ -289,6 +289,8 @@ import EuLawLean.Agriculture.DurumMorocco1976
 import EuLawLean.Agriculture.DurumMorocco1976Tests
 import EuLawLean.Agriculture.SkimmedMilkTransfer1982
 import EuLawLean.Agriculture.SkimmedMilkTransfer1982Tests
+import EuLawLean.Trade.RussiaSteelDoubleChecking2003
+import EuLawLean.Trade.RussiaSteelDoubleChecking2003Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
