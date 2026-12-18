@@ -3207,6 +3207,8 @@ import EuLawLean.Transport.AccompaniedDriving
 import EuLawLean.Transport.AccompaniedDrivingTests
 import EuLawLean.Transport.UkrainianDriverDocuments
 import EuLawLean.Transport.UkrainianDriverDocumentsTests
+import EuLawLean.Transport.RoadWaterwayControls1992
+import EuLawLean.Transport.RoadWaterwayControls1992Tests
 import EuLawLean.Digital.MediaFreedomAct
 import EuLawLean.Digital.MediaFreedomActTests
 import EuLawLean.Migration.QualificationDirective2004
