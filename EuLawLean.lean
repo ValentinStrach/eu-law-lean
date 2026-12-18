@@ -289,6 +289,8 @@ import EuLawLean.Agriculture.DurumMorocco1976
 import EuLawLean.Agriculture.DurumMorocco1976Tests
 import EuLawLean.Agriculture.SkimmedMilkTransfer1982
 import EuLawLean.Agriculture.SkimmedMilkTransfer1982Tests
+import EuLawLean.Health.MedicinalColours2009
+import EuLawLean.Health.MedicinalColours2009Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
