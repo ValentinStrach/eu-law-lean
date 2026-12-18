@@ -1,0 +1,23 @@
+{
+  "31997R2007": {
+    "version": "31997R2007",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [],
+    "note": "All six articles modelled. The detailed implementing rules of Art. 3 are referenced, not modelled."
+  }
+}
