@@ -3089,6 +3089,8 @@ import EuLawLean.IP.TradeMarkApplications
 import EuLawLean.IP.TradeMarkApplicationsTests
 import EuLawLean.IP.TradeMarkOpposition
 import EuLawLean.IP.TradeMarkOppositionTests
+import EuLawLean.IP.SemiconductorTopographies
+import EuLawLean.IP.SemiconductorTopographiesTests
 import EuLawLean.Climate.ETSMonitoring
 import EuLawLean.Climate.ETSMonitoringTests
 import EuLawLean.Climate.IncumbentAllocation
