@@ -2413,6 +2413,8 @@ import EuLawLean.Economy.Assistance
 import EuLawLean.Economy.AssistanceTests
 import EuLawLean.Finance.MiCA
 import EuLawLean.Finance.MiCATests
+import EuLawLean.Finance.EMIRClearingThresholds
+import EuLawLean.Finance.EMIRClearingThresholdsTests
 import EuLawLean.Finance.WhitePaperFormats
 import EuLawLean.Finance.WhitePaperFormatsTests
 import EuLawLean.Finance.MiFID
