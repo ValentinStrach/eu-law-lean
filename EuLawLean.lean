@@ -331,6 +331,8 @@ import EuLawLean.Agriculture.FarmModernisation
 import EuLawLean.Agriculture.FarmModernisationTests
 import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
+import EuLawLean.Agriculture.BroilerWelfare
+import EuLawLean.Agriculture.BroilerWelfareTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
