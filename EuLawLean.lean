@@ -3616,3 +3616,5 @@ import EuLawLean.Transport.RoRoInspections
 import EuLawLean.Transport.RoRoInspectionsTests
 import EuLawLean.Transport.TunnelSafety
 import EuLawLean.Transport.TunnelSafetyTests
+import EuLawLean.Trade.ISDSFinancialResponsibility
+import EuLawLean.Trade.ISDSFinancialResponsibilityTests
