@@ -1600,6 +1600,8 @@ import EuLawLean.Customs.PostalFeesAbolition
 import EuLawLean.Customs.PostalFeesAbolitionTests
 import EuLawLean.Customs.TurkeyAssociationAmendment1973
 import EuLawLean.Customs.TurkeyAssociationAmendment1973Tests
+import EuLawLean.Customs.NatoForm302
+import EuLawLean.Customs.NatoForm302Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
