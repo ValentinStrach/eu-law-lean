@@ -41,6 +41,8 @@ import EuLawLean.Banking.OwnFundsRequirements2014
 import EuLawLean.Banking.OwnFundsRequirements2014Tests
 import EuLawLean.Banking.ResolutionValuation
 import EuLawLean.Banking.ResolutionValuationTests
+import EuLawLean.Banking.SRBContributions
+import EuLawLean.Banking.SRBContributionsTests
 import EuLawLean.Banking.MrelReporting
 import EuLawLean.Banking.MrelReportingTests
 import EuLawLean.Banking.DeferralExPostContributions
