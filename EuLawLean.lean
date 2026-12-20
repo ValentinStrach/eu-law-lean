@@ -405,6 +405,8 @@ import EuLawLean.ExternalRelations.YugoslaviaSafeguards1980
 import EuLawLean.ExternalRelations.YugoslaviaSafeguards1980Tests
 import EuLawLean.ExternalRelations.JordanSafeguards1977
 import EuLawLean.ExternalRelations.JordanSafeguards1977Tests
+import EuLawLean.ExternalRelations.SyriaSafeguards1977
+import EuLawLean.ExternalRelations.SyriaSafeguards1977Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
