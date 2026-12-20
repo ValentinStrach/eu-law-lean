@@ -351,6 +351,8 @@ import EuLawLean.Agriculture.CanaryAgriculturalMeasures
 import EuLawLean.Agriculture.CanaryAgriculturalMeasuresTests
 import EuLawLean.Agriculture.LessFavouredAreasAustria1995
 import EuLawLean.Agriculture.LessFavouredAreasAustria1995Tests
+import EuLawLean.Agriculture.LessFavouredAreasSweden1995
+import EuLawLean.Agriculture.LessFavouredAreasSweden1995Tests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
