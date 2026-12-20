@@ -3620,3 +3620,5 @@ import EuLawLean.Trade.ISDSFinancialResponsibility
 import EuLawLean.Trade.ISDSFinancialResponsibilityTests
 import EuLawLean.Food.FoodEnzymes
 import EuLawLean.Food.FoodEnzymesTests
+import EuLawLean.Trade.TextileImports
+import EuLawLean.Trade.TextileImportsTests
