@@ -1562,6 +1562,8 @@ import EuLawLean.Customs.PharmaceuticalINNs467
 import EuLawLean.Customs.PharmaceuticalINNs467Tests
 import EuLawLean.Customs.SlovakCzechFishQuotas
 import EuLawLean.Customs.SlovakCzechFishQuotasTests
+import EuLawLean.Customs.FaroeIslandFishQuotas
+import EuLawLean.Customs.FaroeIslandFishQuotasTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
