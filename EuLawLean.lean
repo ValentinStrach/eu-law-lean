@@ -359,6 +359,8 @@ import EuLawLean.Agriculture.PigCarcasePricePortugal
 import EuLawLean.Agriculture.PigCarcasePricePortugalTests
 import EuLawLean.Agriculture.MilkCompensation1994
 import EuLawLean.Agriculture.MilkCompensation1994Tests
+import EuLawLean.Agriculture.HopsAid1995
+import EuLawLean.Agriculture.HopsAid1995Tests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
