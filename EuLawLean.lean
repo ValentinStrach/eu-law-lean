@@ -1604,6 +1604,8 @@ import EuLawLean.Customs.NatoForm302
 import EuLawLean.Customs.NatoForm302Tests
 import EuLawLean.Customs.ProcessedAgriculturalProducts
 import EuLawLean.Customs.ProcessedAgriculturalProductsTests
+import EuLawLean.Customs.OutwardProcessingTextiles
+import EuLawLean.Customs.OutwardProcessingTextilesTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
