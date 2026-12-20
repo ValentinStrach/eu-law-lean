@@ -393,6 +393,8 @@ import EuLawLean.Agriculture.TurkeyFinancialCooperation2001
 import EuLawLean.Agriculture.TurkeyFinancialCooperation2001Tests
 import EuLawLean.ExternalRelations.CyprusInstrument2006
 import EuLawLean.ExternalRelations.CyprusInstrument2006Tests
+import EuLawLean.Agriculture.AidYugoslavia1992
+import EuLawLean.Agriculture.AidYugoslavia1992Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
