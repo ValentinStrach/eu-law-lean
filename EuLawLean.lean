@@ -373,6 +373,8 @@ import EuLawLean.Trade.BilateralSafeguards2019
 import EuLawLean.Trade.BilateralSafeguards2019Tests
 import EuLawLean.Agriculture.MoldovaSupply1994
 import EuLawLean.Agriculture.MoldovaSupply1994Tests
+import EuLawLean.Economy.ExportCreditGuarantees1971
+import EuLawLean.Economy.ExportCreditGuarantees1971Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
