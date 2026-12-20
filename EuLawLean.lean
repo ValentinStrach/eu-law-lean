@@ -371,6 +371,8 @@ import EuLawLean.Agriculture.BroilerWelfare
 import EuLawLean.Agriculture.BroilerWelfareTests
 import EuLawLean.Agriculture.GeographicalIndications1996
 import EuLawLean.Agriculture.GeographicalIndications1996Tests
+import EuLawLean.Agriculture.AnimalHealthDiseaseCategories
+import EuLawLean.Agriculture.AnimalHealthDiseaseCategoriesTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
