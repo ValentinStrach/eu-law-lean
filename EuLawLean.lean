@@ -437,6 +437,8 @@ import EuLawLean.Trade.SteelCoilsAD2004
 import EuLawLean.Trade.SteelCoilsAD2004Tests
 import EuLawLean.Trade.SalmonAD2003
 import EuLawLean.Trade.SalmonAD2003Tests
+import EuLawLean.Trade.EcscTransition2002
+import EuLawLean.Trade.EcscTransition2002Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
