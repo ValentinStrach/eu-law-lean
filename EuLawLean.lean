@@ -317,6 +317,8 @@ import EuLawLean.Health.MedicinalColours2009
 import EuLawLean.Health.MedicinalColours2009Tests
 import EuLawLean.Food.CaseinsCaseinates2015
 import EuLawLean.Food.CaseinsCaseinates2015Tests
+import EuLawLean.Energy.EnergyStar2008
+import EuLawLean.Energy.EnergyStar2008Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
