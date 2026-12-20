@@ -1655,6 +1655,8 @@ import EuLawLean.Customs.ConsignmentMonitoring
 import EuLawLean.Customs.ConsignmentMonitoringTests
 import EuLawLean.Customs.ChileTariff2003
 import EuLawLean.Customs.ChileTariff2003Tests
+import EuLawLean.Customs.OriginRules1992
+import EuLawLean.Customs.OriginRules1992Tests
 import EuLawLean.Customs.CanaryTextileImports1997
 import EuLawLean.Customs.CanaryTextileImports1997Tests
 import EuLawLean.Customs.TIRAnnexes1976
