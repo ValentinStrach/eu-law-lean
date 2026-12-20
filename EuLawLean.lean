@@ -1638,6 +1638,8 @@ import EuLawLean.Customs.CerealResiduesEgypt
 import EuLawLean.Customs.CerealResiduesEgyptTests
 import EuLawLean.Customs.CerealResiduesAlgeria
 import EuLawLean.Customs.CerealResiduesAlgeriaTests
+import EuLawLean.Customs.CerealResiduesMorocco
+import EuLawLean.Customs.CerealResiduesMoroccoTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
