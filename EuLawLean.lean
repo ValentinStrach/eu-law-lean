@@ -1584,6 +1584,8 @@ import EuLawLean.Customs.FisheryQuotas2004
 import EuLawLean.Customs.FisheryQuotas2004Tests
 import EuLawLean.Customs.CannedTunaQuota2003
 import EuLawLean.Customs.CannedTunaQuota2003Tests
+import EuLawLean.Customs.HighQualityBeefQuotas2006
+import EuLawLean.Customs.HighQualityBeefQuotas2006Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
