@@ -1598,6 +1598,8 @@ import EuLawLean.Customs.CommonTransit1988
 import EuLawLean.Customs.CommonTransit1988Tests
 import EuLawLean.Customs.PostalFeesAbolition
 import EuLawLean.Customs.PostalFeesAbolitionTests
+import EuLawLean.Customs.TurkeyAssociationAmendment1973
+import EuLawLean.Customs.TurkeyAssociationAmendment1973Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
