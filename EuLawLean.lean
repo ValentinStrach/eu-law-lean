@@ -3237,6 +3237,8 @@ import EuLawLean.Social.CouncilEquality
 import EuLawLean.Social.CouncilEqualityTests
 import EuLawLean.Social.FlagStateResponsibilities
 import EuLawLean.Social.FlagStateResponsibilitiesTests
+import EuLawLean.Social.ElectromagneticFields
+import EuLawLean.Social.ElectromagneticFieldsTests
 import EuLawLean.Citizenship.DisabilityCards
 import EuLawLean.Citizenship.DisabilityCardsTests
 import EuLawLean.Transport.LicenceValidity
