@@ -642,6 +642,8 @@ import EuLawLean.Health.SoHO
 import EuLawLean.Health.SoHOTests
 import EuLawLean.Health.OrphanMedicinalProducts
 import EuLawLean.Health.OrphanMedicinalProductsTests
+import EuLawLean.Health.GmoCovidTrials
+import EuLawLean.Health.GmoCovidTrialsTests
 import EuLawLean.GDPR.EUDPR
 import EuLawLean.GDPR.EUDPRTests
 import EuLawLean.MDR.PostMarket
