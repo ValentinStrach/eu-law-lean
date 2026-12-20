@@ -327,6 +327,8 @@ import EuLawLean.Statistics.LabourForceAdHoc2000
 import EuLawLean.Statistics.LabourForceAdHoc2000Tests
 import EuLawLean.Statistics.LabourCostStats1999
 import EuLawLean.Statistics.LabourCostStats1999Tests
+import EuLawLean.Statistics.EarningsStructure2000
+import EuLawLean.Statistics.EarningsStructure2000Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
