@@ -1,0 +1,27 @@
+{
+  "32003R1500": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7"
+    ],
+    "note": "All eight in-force articles modelled or recorded: the period to 31 December 2004, the 31 March presentation deadline proved after the shipment year and the exclusion of earlier shipments (Art. 1); the five-working-day issue deadline and three-working-day deemed receipt modelled with addWorkingDays and proved bounded and ordered, the ten application elements proved distinct and the four-month validity with renewal proved (Art. 2); the strict 5 % tolerance proved with 499 bp accepted and 500 refused (Art. 3); the first-ten-days communication proved on both sides and the ten acceding States of 2004 proved distinct, with the shipment-date exemption (Art. 4, Art. 4a); electronic notices recorded (Art. 5); the three-month committee period under Reg 1182/71 (Art. 6); entry into force on the fifteenth day after publication proved to precede the end of the period (Art. 7). The Annexes (product list, specimens, authorities) are not modelled.",
+    "partly": [],
+    "version": "02003R1500-20040501"
+  }
+}

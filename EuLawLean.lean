@@ -331,6 +331,8 @@ import EuLawLean.Statistics.EarningsStructure2000
 import EuLawLean.Statistics.EarningsStructure2000Tests
 import EuLawLean.Trade.SteelKazakhstan2006
 import EuLawLean.Trade.SteelKazakhstan2006Tests
+import EuLawLean.Trade.RussiaSteelDoubleChecking2003
+import EuLawLean.Trade.RussiaSteelDoubleChecking2003Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
