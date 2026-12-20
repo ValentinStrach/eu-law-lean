@@ -10,6 +10,7 @@
       "2"
     ],
     "partly": [],
-    "note": "Both articles modelled, with the three area categories and the 50 % reimbursement. The Annex list of municipalities is not modelled, which keeps the act partial."
+    "note": "Both articles modelled, with the three area categories and the 50 % reimbursement. The Annex list of municipalities is not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

@@ -24,6 +24,7 @@
       "9"
     ],
     "partly": [],
-    "note": "All nine articles modelled for their structure and conditions, with the Annex I allocations and Annex II technical measures. The Table 2 data requirements are not modelled, which keeps the act partial."
+    "note": "All nine articles modelled for their structure and conditions, with the Annex I allocations and Annex II technical measures. The Table 2 data requirements are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

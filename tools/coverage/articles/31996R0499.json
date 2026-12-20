@@ -20,6 +20,7 @@
       "8"
     ],
     "partly": [],
-    "note": "All seven listed articles modelled (1, 2, 4, 5, 6, 7, 8; there is no Art. 3 in force). The Annex quota table is not modelled, which keeps the act partial."
+    "note": "All seven listed articles modelled (1, 2, 4, 5, 6, 7, 8; there is no Art. 3 in force). The Annex quota table is not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

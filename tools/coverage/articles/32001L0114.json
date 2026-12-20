@@ -20,6 +20,7 @@
       "10"
     ],
     "partly": [],
-    "note": "All seven in-force articles modelled on their operative content, with the Annex I composition rules. Annex II designations and the hygiene cross-references are not modelled, which keeps the act partial."
+    "note": "All seven in-force articles modelled on their operative content, with the Annex I composition rules. Annex II designations and the hygiene cross-references are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

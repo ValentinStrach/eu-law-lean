@@ -16,6 +16,7 @@
       "5"
     ],
     "partly": [],
-    "note": "All five articles modelled. The four Annex lists of INNs, CN codes, CAS numbers and products are not modelled, which keeps the act partial."
+    "note": "All five articles modelled. The four Annex lists of INNs, CN codes, CAS numbers and products are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

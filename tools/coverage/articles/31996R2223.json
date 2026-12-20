@@ -24,6 +24,7 @@
       "9"
     ],
     "partly": [],
-    "note": "All nine articles modelled on their operative content. Annexes A (methodology) and B (tables and time limits) are not modelled, which keeps the act partial."
+    "note": "All nine articles modelled on their operative content. Annexes A (methodology) and B (tables and time limits) are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

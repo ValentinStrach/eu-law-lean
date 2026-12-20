@@ -34,6 +34,7 @@
       "14"
     ],
     "partly": [],
-    "note": "All fourteen articles modelled on their operative content. The Annexes (variables, breakdowns and scope limitations) are not modelled, which keeps the act partial."
+    "note": "All fourteen articles modelled on their operative content. The Annexes (variables, breakdowns and scope limitations) are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

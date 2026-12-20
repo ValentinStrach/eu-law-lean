@@ -22,6 +22,7 @@
       "8"
     ],
     "partly": [],
-    "note": "All eight articles modelled for their structure, exceptions, conditions and dates. The Annex opportunity tables are not modelled, which keeps the act partial."
+    "note": "All eight articles modelled for their structure, exceptions, conditions and dates. The Annex opportunity tables are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

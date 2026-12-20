@@ -20,6 +20,7 @@
     ],
     "note": "All seven articles modelled or recorded: the fixed period with the shipment cutoff proved on both sides and the presentation deadline (Art. 1); the five- and three-working-day deadlines modelled with addWorkingDays, the ten application elements proved distinct and the four-month validity with renewal (Art. 2); the strict 5 % tolerance (Art. 3); the first-ten-days communication (Art. 4); electronic notices recorded (Art. 5); the three-month committee period under Reg 1182/71 (Art. 6); entry into force on the fifteenth day after publication, proved to fall exactly on the first day of the period (Art. 7). The Annexes are not modelled.",
     "partly": [],
-    "version": "32004R1762"
+    "version": "32004R1762",
+    "annexes": "partial"
   }
 }

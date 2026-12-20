@@ -10,6 +10,7 @@
       "2"
     ],
     "partly": [],
-    "note": "Both articles modelled. The Annex aid table is a CELLAR placeholder, so the amounts are not modelled, which keeps the act partial."
+    "note": "Both articles modelled. The Annex aid table is a CELLAR placeholder, so the amounts are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

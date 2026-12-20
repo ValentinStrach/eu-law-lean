@@ -46,6 +46,7 @@
       "20"
     ],
     "partly": [],
-    "note": "All twenty articles modelled on their operative content. Annex I (safety measures) and Annex II (commissioning and safety documentation) are not modelled, which keeps the act partial."
+    "note": "All twenty articles modelled on their operative content. Annex I (safety measures) and Annex II (commissioning and safety documentation) are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

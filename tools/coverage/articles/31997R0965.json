@@ -18,6 +18,7 @@
       "6"
     ],
     "partly": [],
-    "note": "All six articles modelled. The Annex product table (a CELLAR placeholder) and the pro-rata formula are not modelled, which keeps the act partial."
+    "note": "All six articles modelled. The Annex product table (a CELLAR placeholder) and the pro-rata formula are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

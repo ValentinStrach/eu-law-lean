@@ -20,6 +20,7 @@
       "7"
     ],
     "partly": [],
-    "note": "All seven articles modelled for their structure, definitions and conditions. The Annex tables are not modelled, which keeps the act partial."
+    "note": "All seven articles modelled for their structure, definitions and conditions. The Annex tables are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

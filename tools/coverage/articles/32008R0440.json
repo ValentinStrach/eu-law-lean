@@ -14,6 +14,7 @@
       "4"
     ],
     "partly": [],
-    "note": "All four articles modelled. The Annex, which carries the test methods themselves, is not modelled, so the act is partial."
+    "note": "All four articles modelled. The Annex, which carries the test methods themselves, is not modelled, so the annexes are flagged as partly modelled.",
+    "annexes": "partial"
   }
 }

@@ -12,6 +12,7 @@
       "3"
     ],
     "partly": [],
-    "note": "All three articles modelled for their structure, dates and the BTI rule. The Annex table is a CELLAR placeholder with image files, so the goods and CN codes are not modelled, which keeps the act partial."
+    "note": "All three articles modelled for their structure, dates and the BTI rule. The Annex table is a CELLAR placeholder with image files, so the goods and CN codes are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

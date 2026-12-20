@@ -44,6 +44,7 @@
       "19"
     ],
     "partly": [],
-    "note": "All nineteen articles modelled on their operative content. Annexes I to IV (physical quantities, ELVs, ALs and the correlation table) are not modelled, which keeps the act partial."
+    "note": "All nineteen articles modelled on their operative content. Annexes I to IV (physical quantities, ELVs, ALs and the correlation table) are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

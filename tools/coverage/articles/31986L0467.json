@@ -10,6 +10,7 @@
       "2"
     ],
     "partly": [],
-    "note": "Both articles modelled, with the three Annex territorial levels. The Annex list is not modelled, which keeps the act partial."
+    "note": "Both articles modelled, with the three Annex territorial levels. The Annex list is not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

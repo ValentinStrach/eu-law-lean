@@ -23,25 +23,26 @@
     ],
     "covered": [
       "1",
-      "2",
-      "3",
       "4",
       "5",
       "6",
       "7",
       "8",
       "9",
-      "10",
       "11",
       "12",
       "13",
       "14",
-      "15",
       "16",
-      "17",
       "18"
     ],
-    "partly": [],
-    "note": "All eighteen articles modelled: amounts, bands and dates as data. The salary tables of Arts. 2, 10, 15, 17 and the correction-coefficient table of Art. 3 are cited but not modelled, which keeps the act partial."
+    "partly": [
+      "2",
+      "3",
+      "10",
+      "15",
+      "17"
+    ],
+    "note": "Arts. 2, 3, 10, 15 and 17 partly covered (their tables are cited, not modelled); the other articles modelled: amounts, bands and dates as data. The salary tables of Arts. 2, 10, 15, 17 and the correction-coefficient table of Art. 3 are cited but not modelled, which keeps the act partial."
   }
 }

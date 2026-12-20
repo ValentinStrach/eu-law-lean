@@ -8,21 +8,21 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 51,
-   "implementing": 76,
-   "other (mostly pre-Lisbon)": 71
+   "delegated": 58,
+   "implementing": 79,
+   "other (mostly pre-Lisbon)": 86
   },
-  "modelled": 198,
+  "modelled": 223,
   "modelled_by_status": {
-   "formalised": 141,
-   "partial": 57
+   "formalised": 158,
+   "partial": 65
   },
   "chapters": [
    {
     "chapter": "01",
     "name": "General, financial and institutional matters",
     "total": 102,
-    "modelled": 7,
+    "modelled": 12,
     "delegated": 19,
     "implementing": 21,
     "other (mostly pre-Lisbon)": 62
@@ -31,7 +31,7 @@
     "chapter": "02",
     "name": "Customs Union and free movement of goods",
     "total": 840,
-    "modelled": 5,
+    "modelled": 11,
     "delegated": 13,
     "implementing": 481,
     "other (mostly pre-Lisbon)": 346
@@ -40,7 +40,7 @@
     "chapter": "03",
     "name": "Agriculture",
     "total": 2199,
-    "modelled": 5,
+    "modelled": 11,
     "delegated": 112,
     "implementing": 1453,
     "other (mostly pre-Lisbon)": 634
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 16,
+    "modelled": 22,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -67,7 +67,7 @@
     "chapter": "06",
     "name": "Right of establishment and freedom to provide services",
     "total": 465,
-    "modelled": 12,
+    "modelled": 14,
     "delegated": 270,
     "implementing": 165,
     "other (mostly pre-Lisbon)": 30
@@ -202,6 +202,16 @@
     "title": "Commission Directive 70/50/EEC of 22 December 1969 based on the provisions of Article 33 (7), on the abolition of measures which have an effect equivalent to quantitative restrictions on imports and are not covered by other provisions adopted in pursuance of the EEC Treaty"
    },
    {
+    "celex": "31972R0616",
+    "act": "Reg 616/72",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "03",
+    "status": "formalised",
+    "modules": "Agriculture/OliveOilRefunds1972",
+    "title": "Regulation (EEC) No 616/72 of the Commission of 27 March 1972 on detailed rules for the application of export refunds and levies on olive oil"
+   },
+   {
     "celex": "31975R2364",
     "act": "Reg 2364/75",
     "by": "COM",
@@ -252,6 +262,16 @@
     "title": "Commission Regulation (EEC) No 3513/92 of 3 December 1992 concerning the classification of certain goods in the combined nomenclature"
    },
    {
+    "celex": "31992R3600",
+    "act": "Reg 3600/92",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "03",
+    "status": "partial",
+    "modules": "Agriculture/PlantProtectionReview1992",
+    "title": "Commission Regulation (EEC) No 3600/92 of 11 December 1992 laying down the detailed rules for the implementation of the first stage of the programme of work referred to in Article 8 (2) of Council Directive 91/414/EEC concerning the placing of plant protection products on the market"
+   },
+   {
     "celex": "31993R3199",
     "act": "Reg 3199/93",
     "by": "COM",
@@ -282,6 +302,46 @@
     "title": "Commission Regulation (EC) No 2268/95 of 27 September 1995 concerning the second list of priority substances as foreseen under Council Regulation (EEC) No 793/93"
    },
    {
+    "celex": "31996R1107",
+    "act": "Reg 1107/96",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "03",
+    "status": "formalised",
+    "modules": "Agriculture/GeographicalIndications1996",
+    "title": "Commission Regulation (EC) No 1107/96 of 12 June 1996 on the registration of geographical indications and designations of origin under the procedure laid down in Article 17 of Council Regulation (EEC) No 2081/92"
+   },
+   {
+    "celex": "31999R1726",
+    "act": "Reg 1726/1999",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Statistics/LabourCostStats1999",
+    "title": "Commission Regulation (EC) No 1726/1999 of 27 July 1999 Implementing Council Regulation (EC) No 530/1999 concerning structural statistics on earnings and on labour costs as regards the definition and transmission of information on labour costs"
+   },
+   {
+    "celex": "31999R2543",
+    "act": "Reg 2543/1999",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Customs/CountryNomenclature1999",
+    "title": "Commission Regulation (EC) No 2543/1999 of 1 December 1999 on the nomenclature of countries and territories for the external trade statistics of the Community and statistics of trade between Member States (Text with EEA relevance)"
+   },
+   {
+    "celex": "32000R0451",
+    "act": "Reg 451/2000",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "03",
+    "status": "partial",
+    "modules": "Agriculture/PlantProtectionReview2000",
+    "title": "Commission Regulation (EC) No 451/2000 of 28 February 2000 laying down the detailed rules for the implementation of the second and third stages of the work programme referred to in Article 8(2) of Council Directive 91/414/EEC"
+   },
+   {
     "celex": "32000R0643",
     "act": "Reg 643/2000",
     "by": "COM",
@@ -302,6 +362,26 @@
     "title": "Commission Regulation (EC) No 847/2000 of 27 April 2000 laying down the provisions for implementation of the criteria for designation of a medicinal product as an orphan medicinal product and definitions of the concepts 'similar medicinal product' and 'clinical superiority'"
    },
    {
+    "celex": "32000R1626",
+    "act": "Reg 1626/2000",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Statistics/LabourForceAdHoc2000",
+    "title": "Commission Regulation (EC) No 1626/2000 of 24 July 2000 implementing Council Regulation (EC) No 577/98 on the organisation of a labour force sample survey in the Community as regards the 2001 to 2004 programme of ad hoc modules to the labour force survey"
+   },
+   {
+    "celex": "32000R1916",
+    "act": "Reg 1916/2000",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Statistics/EarningsStructure2000",
+    "title": "Commission Regulation (EC) No 1916/2000 of 8 September 2000 on implementing Council Regulation (EC) No 530/1999 concerning structural statistics on earnings and on labour costs as regards the definition and transmission of information on structure of earnings (Text with EEA relevance)"
+   },
+   {
     "celex": "32000R2032",
     "act": "Reg 2032/2000",
     "by": "COM",
@@ -310,6 +390,16 @@
     "status": "formalised",
     "modules": "Statistics/Geonom2000",
     "title": "Commission Regulation (EC) No 2032/2000 of 27 September 2000 on the nomenclature of countries and territories for the external trade statistics of the Community and statistics of trade between Member States (Text with EEA relevance)"
+   },
+   {
+    "celex": "32001R2020",
+    "act": "Reg 2020/2001",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Customs/CountryNomenclature2001",
+    "title": "Commission Regulation (EC) No 2020/2001 of 15 October 2001 on the nomenclature of countries and territories for the external trade statistics of the Community and statistics of trade between Member States (Text with EEA relevance)"
    },
    {
     "celex": "32002L0077",
@@ -322,6 +412,16 @@
     "title": "Commission Directive 2002/77/EC of 16 September 2002 on competition in the markets for electronic communications networks and services (Text with EEA relevance)"
    },
    {
+    "celex": "32002R2375",
+    "act": "Reg 2375/2002",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Agriculture/WheatQuota2002",
+    "title": "Commission Regulation (EC) No 2375/2002 of 27 December 2002 opening and providing for the administration of Community tariff quotas for common wheat of a quality other than high quality from third countries and derogating from Council Regulation (EEC) No 1766/92"
+   },
+   {
     "celex": "32004R0065",
     "act": "Reg 65/2004",
     "by": "COM",
@@ -330,6 +430,16 @@
     "status": "formalised",
     "modules": "Food/GMOIdentifiers",
     "title": "Commission Regulation (EC) No 65/2004 of 14 January 2004 establishing a system for the development and assignment of unique identifiers for genetically modified organisms"
+   },
+   {
+    "celex": "32004R0384",
+    "act": "Reg 384/2004",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Customs/CnClassification2004",
+    "title": "Commission Regulation (EC) No 384/2004 of 1 March 2004 concerning the classification of certain goods in the Combined Nomenclature"
    },
    {
     "celex": "32004R0773",
@@ -422,6 +532,16 @@
     "title": "Commission Regulation (EC) No 865/2006 of  4 May 2006  laying down detailed rules concerning the implementation of Council Regulation (EC) No 338/97 on the protection of species of wild fauna and flora by regulating trade therein"
    },
    {
+    "celex": "32006R0888",
+    "act": "Reg 888/2006",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "01",
+    "status": "formalised",
+    "modules": "Customs/SecurityDeviceClassification",
+    "title": "Commission Regulation (EC) No 888/2006 of  16 June 2006  concerning the classification of certain goods in the Combined Nomenclature"
+   },
+   {
     "celex": "32006R1828",
     "act": "Reg 1828/2006",
     "by": "COM",
@@ -512,6 +632,16 @@
     "title": "Commission Regulation (EC) No 11/2008 of 8 January 2008 implementing Regulation (EC) No 1059/2003 of the European Parliament and of the Council on the establishment of a common classification of territorial units for statistics (NUTS) on the transmission of the time series for the new regional breakdown"
    },
    {
+    "celex": "32008R0033",
+    "act": "Reg 33/2008",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "03",
+    "status": "partial",
+    "modules": "Agriculture/ActiveSubstanceAssessment2008",
+    "title": "Commission Regulation (EC) No 33/2008 of 17 January 2008 laying down detailed rules for the application of Council Directive 91/414/EEC as regards a regular and an accelerated procedure for the assessment of active substances which were part of the programme of work referred to in Article 8(2) of that Directive but have not been included into its Annex I (Text with EEA relevance)"
+   },
+   {
     "celex": "32008R0340",
     "act": "Reg 340/2008",
     "by": "COM",
@@ -530,6 +660,16 @@
     "status": "formalised",
     "modules": "Statistics/LFSModules2008",
     "title": "Commission Regulation (EC) No 365/2008 of 23 April 2008 adopting the programme of ad hoc modules, covering the years 2010, 2011 and 2012, for the labour force sample survey provided for by Council Regulation (EC) No 577/98 Text with EEA relevance"
+   },
+   {
+    "celex": "32008R0440",
+    "act": "Reg 440/2008",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Chemicals/ReachTestMethods",
+    "title": "Council Regulation (EC) No 440/2008 of 30 May 2008 laying down test methods pursuant to Regulation (EC) No 1907/2006 of the European Parliament and of the Council on the Registration, Evaluation, Authorisation and Restriction of Chemicals (REACH) (Text with EEA relevance)"
    },
    {
     "celex": "32008R0771",
@@ -742,6 +882,26 @@
     "title": "Commission Regulation (EU) No 1046/2012 of 8 November 2012 implementing Regulation (EC) No 1059/2003 of the European Parliament and of the Council on the establishment of a common classification of territorial units for statistics (NUTS), as regards the transmission of the time series for the new regional breakdown"
    },
    {
+    "celex": "32013R0149",
+    "act": "Reg 149/2013",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "partial",
+    "modules": "Finance/EMIRClearingThresholds",
+    "title": "Commission Delegated Regulation (EU) No 149/2013 of 19 December 2012 supplementing Regulation (EU) No 648/2012 of the European Parliament and of the Council with regard to regulatory technical standards on indirect clearing arrangements, the clearing obligation, the public register, access to a trading venue, non-financial counterparties, and risk mitigation techniques for OTC derivatives contracts not cleared by a CCP  Text with EEA relevance"
+   },
+   {
+    "celex": "32013R0318",
+    "act": "Reg 318/2013",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Statistics/LabourForceAdHoc2013",
+    "title": "Commission Regulation (EU) No 318/2013 of 8 April 2013 adopting the programme of ad-hoc modules, covering the years 2016 to 2018, for the labour force sample survey provided for by Council Regulation (EC) No 577/98  Text with EEA relevance"
+   },
+   {
     "celex": "32013R0354",
     "act": "Reg 354/2013",
     "by": "COM impl",
@@ -800,6 +960,16 @@
     "status": "formalised",
     "modules": "Statistics/Education",
     "title": "Commission Regulation (EU) No 912/2013 of 23 September 2013 implementing Regulation (EC) No 452/2008 of the European Parliament and of the Council concerning the production and development of statistics on education and lifelong learning, as regards statistics on education and training systems  Text with EEA relevance"
+   },
+   {
+    "celex": "32013R1003",
+    "act": "Reg 1003/2013",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "01",
+    "status": "partial",
+    "modules": "Finance/ESMATradeRepositoryFees",
+    "title": "Commission Delegated Regulation (EU) No 1003/2013 of 12 July 2013 supplementing Regulation (EU) No 648/2012 of the European Parliament and of the Council with regard to fees charged by the European Securities and Markets Authority to trade repositories  Text with EEA relevance"
    },
    {
     "celex": "32013R1159",
@@ -1202,6 +1372,16 @@
     "title": "Commission Regulation (EU) 2015/2381 of 17 December 2015 implementing Regulation (EC) No 1059/2003 of the European Parliament and the Council on the establishment of a common classification of territorial units for statistics (NUTS), as regards the transmission of the time series for the new regional breakdown"
    },
    {
+    "celex": "32015R2401",
+    "act": "Reg 2015/2401",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "01",
+    "status": "formalised",
+    "modules": "Institutions/PoliticalPartiesRegister",
+    "title": "Commission Delegated Regulation (EU, Euratom) 2015/2401 of 2 October 2015 on the content and functioning of the Register of European political parties and foundations"
+   },
+   {
     "celex": "32016R0323",
     "act": "Reg 2016/323",
     "by": "COM impl",
@@ -1282,6 +1462,16 @@
     "title": "Commission Implementing Regulation (EU) 2017/543 of 22 March 2017 laying down rules for the application of Regulation (EC) No 763/2008 of the European Parliament and of the Council on population and housing censuses as regards the technical specifications of the topics and of their breakdowns (Text with EEA relevance. )"
    },
    {
+    "celex": "32017R0590",
+    "act": "Reg 2017/590",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "06",
+    "status": "partial",
+    "modules": "Finance/MiFIRTransactionReporting",
+    "title": "Commission Delegated Regulation (EU) 2017/590 of 28 July 2016 supplementing Regulation (EU) No 600/2014 of the European Parliament and of the Council with regard to regulatory technical standards for the reporting of transactions to competent authorities (Text with EEA relevance. )"
+   },
+   {
     "celex": "32017R0747",
     "act": "Reg 2017/747",
     "by": "COM del",
@@ -1310,6 +1500,16 @@
     "status": "partial",
     "modules": "Energy/SystemOperation2017",
     "title": "Commission Regulation (EU) 2017/1485 of 2 August 2017 establishing a guideline on electricity transmission system operation (Text with EEA relevance. )"
+   },
+   {
+    "celex": "32017R2361",
+    "act": "Reg 2017/2361",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "01",
+    "status": "partial",
+    "modules": "Banking/SRBContributions",
+    "title": "Commission Delegated Regulation (EU) 2017/2361 of 14 September 2017 on the final system of contributions to the administrative expenditures of the Single Resolution Board"
    },
    {
     "celex": "32018R0032",
@@ -1382,6 +1582,16 @@
     "title": "Commission Implementing Regulation (EU) 2018/626 of 5 March 2018 laying down detailed rules for implementing certain provisions of Regulation (EU) 2017/1001 of the European Parliament and of the Council on the European Union trade mark, and repealing Implementing Regulation (EU) 2017/1431"
    },
    {
+    "celex": "32018R0764",
+    "act": "Reg 2018/764",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "01",
+    "status": "formalised",
+    "modules": "Institutions/RailAgencyFees",
+    "title": "Commission Implementing Regulation (EU) 2018/764 of 2 May 2018 on the fees and charges payable to the European Union Agency for Railways and their conditions of payment (Text with EEA relevance. )"
+   },
+   {
     "celex": "32018R0775",
     "act": "Reg 2018/775",
     "by": "COM impl",
@@ -1410,6 +1620,16 @@
     "status": "formalised",
     "modules": "Finance/CentralContactPoints",
     "title": "Commission Delegated Regulation (EU) 2018/1108 of 7 May 2018 supplementing Directive (EU) 2015/849 of the European Parliament and of the Council with regulatory technical standards on the criteria for the appointment of central contact points for electronic money issuers and payment service providers and with rules on their functions (Text with EEA relevance.)"
+   },
+   {
+    "celex": "32018R1882",
+    "act": "Reg 2018/1882",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "03",
+    "status": "formalised",
+    "modules": "Agriculture/AnimalHealthDiseaseCategories",
+    "title": "Commission Implementing Regulation (EU) 2018/1882 of 3 December 2018 on the application of certain disease prevention and control rules to categories of listed diseases and establishing a list of species and groups of species posing a considerable risk for the spread of those listed diseases (Text with EEA relevance.)"
    },
    {
     "celex": "32018R2066",
@@ -1482,6 +1702,16 @@
     "title": "Commission Delegated Regulation (EU) 2019/1122 of 12 March 2019 supplementing Directive 2003/87/EC of the European Parliament and of the Council as regards the functioning of the Union Registry (Text with EEA relevance.)"
    },
    {
+    "celex": "32019R1666",
+    "act": "Reg 2019/1666",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "02",
+    "status": "formalised",
+    "modules": "Customs/ConsignmentMonitoring",
+    "title": "Commission Delegated Regulation (EU) 2019/1666 of 24 June 2019 supplementing Regulation (EU) 2017/625 of the European Parliament and of the Council as regards conditions for monitoring the transport and arrival of consignments of certain goods from the border control post of arrival to the establishment at the place of destination in the Union (Text with EEA relevance)"
+   },
+   {
     "celex": "32019R1715",
     "act": "Reg 2019/1715",
     "by": "COM impl",
@@ -1542,6 +1772,16 @@
     "title": "Commission Regulation (EU) 2019/2021 of 1 October 2019 laying down ecodesign requirements for electronic displays pursuant to Directive 2009/125/EC of the European Parliament and of the Council, amending Commission Regulation (EC) No 1275/2008 and repealing Commission Regulation (EC) No 642/2009 (Text with EEA relevance.)"
    },
    {
+    "celex": "32019R2180",
+    "act": "Reg 2019/2180",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Statistics/QualityReports",
+    "title": "Commission Implementing Regulation (EU) 2019/2180 of 16 December 2019 specifying the detailed arrangements and content for the quality reports pursuant to Regulation (EU) 2019/1700 of the European Parliament and of the Council (Text with EEA relevance)"
+   },
+   {
     "celex": "32020R0194",
     "act": "Reg 2020/194",
     "by": "COM impl",
@@ -1560,6 +1800,16 @@
     "status": "formalised",
     "modules": "Trade/StainlessSteelProvisional",
     "title": "Commission Implementing Regulation (EU) 2020/508 of 7 April 2020 imposing a provisional anti-dumping duty on imports of certain hot rolled stainless steel sheets and coils originating in Indonesia, the People’s Republic of China and Taiwan"
+   },
+   {
+    "celex": "32020R0760",
+    "act": "Reg 2020/760",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "02",
+    "status": "partial",
+    "modules": "Agriculture/TariffQuotaLicences",
+    "title": "Commission Delegated Regulation (EU) 2020/760 of 17 December 2019 supplementing Regulation (EU) No 1308/2013 of the European Parliament and of the Council as regards the rules for the administration of import and export tariff quotas subject to licences and supplementing Regulation (EU) No 1306/2013 of the European Parliament and of the Council as regards the lodging of securities in the administration of tariff quotas"
    },
    {
     "celex": "32020R1336",
@@ -2192,7 +2442,8 @@
     ],
     "4": [
      "EuLawLean/GDPR/LawEnforcement.lean",
-     "EuLawLean/Trade/FDIScreening2026.lean"
+     "EuLawLean/Trade/FDIScreening2026.lean",
+     "EuLawLean/Trade/ISDSFinancialResponsibility.lean"
     ],
     "6": [
      "EuLawLean/CriminalProcedure/EEvidence.lean",
@@ -2294,6 +2545,7 @@
     "EuLawLean/Social/BrexitContingency.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Trade/FDIScreening2026.lean",
+    "EuLawLean/Trade/ISDSFinancialResponsibility.lean",
     "EuLawLean/Transport/CrossBorderTrafficOffences.lean",
     "EuLawLean/Transport/UkRailSafety.lean"
    ]
@@ -2862,6 +3114,7 @@
      "EuLawLean/Institutions/OfficialJournal.lean",
      "EuLawLean/Procurement/DefenceProcurement.lean",
      "EuLawLean/Programmes/NDICI.lean",
+     "EuLawLean/Trade/ISDSFinancialResponsibility.lean",
      "EuLawLean/Trade/IsraelAgreement.lean",
      "EuLawLean/Trade/PakistanCooperationAgreement.lean"
     ],
@@ -2913,6 +3166,8 @@
      "EuLawLean/Regional/Interreg.lean",
      "EuLawLean/Regional/NUTS.lean",
      "EuLawLean/Regional/SolidarityFund.lean",
+     "EuLawLean/Trade/CentralAmericaSafeguard.lean",
+     "EuLawLean/Trade/ColombiaPeruSafeguard.lean",
      "EuLawLean/Transport/FuelEUMaritime.lean",
      "EuLawLean/Transport/PortServices.lean"
     ],
@@ -3124,8 +3379,11 @@
     "EuLawLean/Tax/DirectTax.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Trade/ArmeniaTradeMeasures.lean",
+    "EuLawLean/Trade/CentralAmericaSafeguard.lean",
+    "EuLawLean/Trade/ColombiaPeruSafeguard.lean",
     "EuLawLean/Trade/Enforcement.lean",
     "EuLawLean/Trade/FDIScreening2026.lean",
+    "EuLawLean/Trade/ISDSFinancialResponsibility.lean",
     "EuLawLean/Trade/ImportRules.lean",
     "EuLawLean/Trade/IsraelAgreement.lean",
     "EuLawLean/Trade/PakistanCooperationAgreement.lean",

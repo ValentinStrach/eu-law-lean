@@ -10,6 +10,7 @@
       "2"
     ],
     "partly": [],
-    "note": "Both articles modelled, with the three Annexes and their category mapping. The Annex lists are not modelled, which keeps the act partial."
+    "note": "Both articles modelled, with the three Annexes and their category mapping. The Annex lists are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

@@ -22,10 +22,8 @@
     "covered": [
       "1",
       "2",
-      "3",
       "5",
       "6",
-      "7",
       "8",
       "9",
       "10",
@@ -37,7 +35,10 @@
       "15a",
       "16"
     ],
-    "partly": [],
-    "note": "All sixteen listed articles modelled. Art. 4 is absent from the in-force list (repealed by the 2024 amendment) and Art. 15a is the 2021 transitional fee. The exact first-year supervisory fee formula and the detailed turnover calculation are not modelled, which keeps the act partial."
+    "partly": [
+      "3",
+      "7"
+    ],
+    "note": "Arts. 3 and 7 partly covered (detailed turnover calculation and first-year fee formula of Art. 7(4)); the other listed articles modelled. Art. 4 is absent from the in-force list (repealed by the 2024 amendment) and Art. 15a is the 2021 transitional fee. The exact first-year supervisory fee formula and the detailed turnover calculation are not modelled, which keeps the act partial."
   }
 }

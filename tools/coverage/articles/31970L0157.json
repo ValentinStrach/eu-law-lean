@@ -18,6 +18,7 @@
       "5"
     ],
     "partly": [],
-    "note": "All six articles in force modelled. Annexes I and II (limit values and test methods) not modelled, which keeps the act partial."
+    "note": "All six articles in force modelled. Annexes I and II (limit values and test methods) not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

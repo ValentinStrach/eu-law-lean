@@ -14,6 +14,7 @@
       "4"
     ],
     "partly": [],
-    "note": "All four articles modelled. The three Annex lists are not modelled (CELLAR tables), which keeps the act partial."
+    "note": "All four articles modelled. The three Annex lists are not modelled (CELLAR tables) (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }

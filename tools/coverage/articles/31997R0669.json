@@ -22,6 +22,7 @@
       "10"
     ],
     "partly": [],
-    "note": "All eight in-force articles modelled (1, 2, 3, 5, 6, 8, 9, 10; Arts. 4 and 7 were repealed). The Annex quota table is not modelled, which keeps the act partial."
+    "note": "All eight in-force articles modelled (1, 2, 3, 5, 6, 8, 9, 10; Arts. 4 and 7 were repealed). The Annex quota table is not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
   }
 }
