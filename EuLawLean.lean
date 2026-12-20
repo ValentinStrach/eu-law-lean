@@ -367,6 +367,8 @@ import EuLawLean.Agriculture.AcpBananaFramework
 import EuLawLean.Agriculture.AcpBananaFrameworkTests
 import EuLawLean.Agriculture.GlucoseLactose2006
 import EuLawLean.Agriculture.GlucoseLactose2006Tests
+import EuLawLean.Agriculture.BroilerWelfare
+import EuLawLean.Agriculture.BroilerWelfareTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
