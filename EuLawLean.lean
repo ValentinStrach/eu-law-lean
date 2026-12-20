@@ -369,6 +369,8 @@ import EuLawLean.Agriculture.GlucoseLactose2006
 import EuLawLean.Agriculture.GlucoseLactose2006Tests
 import EuLawLean.Agriculture.BroilerWelfare
 import EuLawLean.Agriculture.BroilerWelfareTests
+import EuLawLean.Agriculture.GeographicalIndications1996
+import EuLawLean.Agriculture.GeographicalIndications1996Tests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
