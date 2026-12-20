@@ -409,6 +409,8 @@ import EuLawLean.ExternalRelations.SyriaSafeguards1977
 import EuLawLean.ExternalRelations.SyriaSafeguards1977Tests
 import EuLawLean.ExternalRelations.MaltaTradeArrangements1980
 import EuLawLean.ExternalRelations.MaltaTradeArrangements1980Tests
+import EuLawLean.ExternalRelations.USSurveillance1986
+import EuLawLean.ExternalRelations.USSurveillance1986Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
