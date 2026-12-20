@@ -1572,6 +1572,8 @@ import EuLawLean.Customs.GattTariffQuotas2000
 import EuLawLean.Customs.GattTariffQuotas2000Tests
 import EuLawLean.Customs.FisheryTariffQuotas2000
 import EuLawLean.Customs.FisheryTariffQuotas2000Tests
+import EuLawLean.Customs.FisheryTariffQuotas2803
+import EuLawLean.Customs.FisheryTariffQuotas2803Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
