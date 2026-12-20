@@ -1596,6 +1596,8 @@ import EuLawLean.Customs.RussianWoodQuotas
 import EuLawLean.Customs.RussianWoodQuotasTests
 import EuLawLean.Customs.CommonTransit1988
 import EuLawLean.Customs.CommonTransit1988Tests
+import EuLawLean.Customs.PostalFeesAbolition
+import EuLawLean.Customs.PostalFeesAbolitionTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
