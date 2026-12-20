@@ -1570,6 +1570,8 @@ import EuLawLean.Customs.PharmaceuticalINNs1110
 import EuLawLean.Customs.PharmaceuticalINNs1110Tests
 import EuLawLean.Customs.GattTariffQuotas2000
 import EuLawLean.Customs.GattTariffQuotas2000Tests
+import EuLawLean.Customs.FisheryTariffQuotas2000
+import EuLawLean.Customs.FisheryTariffQuotas2000Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
