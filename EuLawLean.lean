@@ -1554,6 +1554,8 @@ import EuLawLean.Customs.MaltaTurkeySuspension
 import EuLawLean.Customs.MaltaTurkeySuspensionTests
 import EuLawLean.Customs.SecurityDeviceClassification
 import EuLawLean.Customs.SecurityDeviceClassificationTests
+import EuLawLean.Customs.AircraftDutySuspension95
+import EuLawLean.Customs.AircraftDutySuspension95Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests

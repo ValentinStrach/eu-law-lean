@@ -1,0 +1,19 @@
+{
+  "31995R3050": {
+    "version": "31995R3050",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "All four articles modelled. The Annex product table, a CELLAR table placeholder, is not modelled, which keeps the act partial."
+  }
+}
