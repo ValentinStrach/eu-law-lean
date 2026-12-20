@@ -1556,6 +1556,8 @@ import EuLawLean.Customs.SecurityDeviceClassification
 import EuLawLean.Customs.SecurityDeviceClassificationTests
 import EuLawLean.Customs.AircraftDutySuspension95
 import EuLawLean.Customs.AircraftDutySuspension95Tests
+import EuLawLean.Customs.IcelandFisheryQuotas
+import EuLawLean.Customs.IcelandFisheryQuotasTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
