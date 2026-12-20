@@ -305,6 +305,8 @@ import EuLawLean.Agriculture.FoodHygieneRepeal2004
 import EuLawLean.Agriculture.FoodHygieneRepeal2004Tests
 import EuLawLean.Agriculture.LatviaAgreementProcedures1995
 import EuLawLean.Agriculture.LatviaAgreementProcedures1995Tests
+import EuLawLean.Agriculture.LithuaniaAgreementProcedures1995
+import EuLawLean.Agriculture.LithuaniaAgreementProcedures1995Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
