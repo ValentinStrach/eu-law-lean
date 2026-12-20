@@ -561,6 +561,8 @@ import EuLawLean.Fisheries.BalticSea2008
 import EuLawLean.Fisheries.BalticSea2008Tests
 import EuLawLean.Fisheries.BalticSea2010
 import EuLawLean.Fisheries.BalticSea2010Tests
+import EuLawLean.Fisheries.AnchovyBiscay2011
+import EuLawLean.Fisheries.AnchovyBiscay2011Tests
 import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
 import EuLawLean.Fisheries.MoroccoFPA2006
