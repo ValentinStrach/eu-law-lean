@@ -417,6 +417,8 @@ import EuLawLean.Transport.FishingVessels1997
 import EuLawLean.Transport.FishingVessels1997Tests
 import EuLawLean.Aviation.AirportNoise2014
 import EuLawLean.Aviation.AirportNoise2014Tests
+import EuLawLean.Transport.PassengerShipRegistration1998
+import EuLawLean.Transport.PassengerShipRegistration1998Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
