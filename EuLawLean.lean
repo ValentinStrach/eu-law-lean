@@ -379,6 +379,8 @@ import EuLawLean.Agriculture.OliveOilRefunds1972
 import EuLawLean.Agriculture.OliveOilRefunds1972Tests
 import EuLawLean.Agriculture.PlantProtectionReview2000
 import EuLawLean.Agriculture.PlantProtectionReview2000Tests
+import EuLawLean.Agriculture.ActiveSubstanceAssessment2008
+import EuLawLean.Agriculture.ActiveSubstanceAssessment2008Tests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
