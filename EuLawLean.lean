@@ -345,6 +345,8 @@ import EuLawLean.Trade.KazakhstanSteel2008
 import EuLawLean.Trade.KazakhstanSteel2008Tests
 import EuLawLean.Agriculture.WheatQuota2002
 import EuLawLean.Agriculture.WheatQuota2002Tests
+import EuLawLean.Agriculture.EmergencySupplyRomania1990
+import EuLawLean.Agriculture.EmergencySupplyRomania1990Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
