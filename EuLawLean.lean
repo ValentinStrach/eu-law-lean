@@ -557,6 +557,8 @@ import EuLawLean.Fisheries.DeepSeaOpportunities2006
 import EuLawLean.Fisheries.DeepSeaOpportunities2006Tests
 import EuLawLean.Fisheries.BlackSeaOpportunities2008
 import EuLawLean.Fisheries.BlackSeaOpportunities2008Tests
+import EuLawLean.Fisheries.BalticSea2008
+import EuLawLean.Fisheries.BalticSea2008Tests
 import EuLawLean.Fisheries.GabonAllocation
 import EuLawLean.Fisheries.GabonAllocationTests
 import EuLawLean.Fisheries.MoroccoFPA2006
