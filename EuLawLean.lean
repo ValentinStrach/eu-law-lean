@@ -381,6 +381,8 @@ import EuLawLean.Trade.VoluntaryRestraintIncrease1970
 import EuLawLean.Trade.VoluntaryRestraintIncrease1970Tests
 import EuLawLean.ExternalRelations.IsraelSafeguards1975
 import EuLawLean.ExternalRelations.IsraelSafeguards1975Tests
+import EuLawLean.ExternalRelations.EgyptSafeguards1977
+import EuLawLean.ExternalRelations.EgyptSafeguards1977Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
