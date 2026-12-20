@@ -988,6 +988,8 @@ import EuLawLean.Institutions.PensionContribution2014
 import EuLawLean.Institutions.PensionContribution2014Tests
 import EuLawLean.Institutions.Weightings2004
 import EuLawLean.Institutions.Weightings2004Tests
+import EuLawLean.Institutions.RailAgencyFees
+import EuLawLean.Institutions.RailAgencyFeesTests
 import EuLawLean.Institutions.Weightings1992
 import EuLawLean.Institutions.Weightings1992Tests
 import EuLawLean.Institutions.ThirdCountryWeightings2013
