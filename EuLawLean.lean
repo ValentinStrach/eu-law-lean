@@ -1590,6 +1590,8 @@ import EuLawLean.Customs.SolubleCoffeeQuota
 import EuLawLean.Customs.SolubleCoffeeQuotaTests
 import EuLawLean.Customs.SwissFruitQuotas
 import EuLawLean.Customs.SwissFruitQuotasTests
+import EuLawLean.Customs.TurkeyAssociationDecisions
+import EuLawLean.Customs.TurkeyAssociationDecisionsTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
