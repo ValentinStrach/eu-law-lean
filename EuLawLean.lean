@@ -425,6 +425,8 @@ import EuLawLean.ExternalRelations.MaltaTrade1990
 import EuLawLean.ExternalRelations.MaltaTrade1990Tests
 import EuLawLean.ExternalRelations.GreeceTurkeyTrade1988
 import EuLawLean.ExternalRelations.GreeceTurkeyTrade1988Tests
+import EuLawLean.ExternalRelations.MoroccoSardines1998
+import EuLawLean.ExternalRelations.MoroccoSardines1998Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
