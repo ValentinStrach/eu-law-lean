@@ -337,6 +337,8 @@ import EuLawLean.ExternalRelations.AndorraTobacco2001
 import EuLawLean.ExternalRelations.AndorraTobacco2001Tests
 import EuLawLean.Trade.MoldovaSteelDoubleChecking2004
 import EuLawLean.Trade.MoldovaSteelDoubleChecking2004Tests
+import EuLawLean.Agriculture.SugarAccompanyingMeasures2006
+import EuLawLean.Agriculture.SugarAccompanyingMeasures2006Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
