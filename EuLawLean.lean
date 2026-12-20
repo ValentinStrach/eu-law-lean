@@ -401,6 +401,8 @@ import EuLawLean.Agriculture.TranscaucasusAid1994
 import EuLawLean.Agriculture.TranscaucasusAid1994Tests
 import EuLawLean.Economy.ExportCreditJointGuarantees1984
 import EuLawLean.Economy.ExportCreditJointGuarantees1984Tests
+import EuLawLean.ExternalRelations.YugoslaviaSafeguards1980
+import EuLawLean.ExternalRelations.YugoslaviaSafeguards1980Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
