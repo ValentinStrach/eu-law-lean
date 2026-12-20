@@ -2407,6 +2407,8 @@ import EuLawLean.Economy.MFF2014
 import EuLawLean.Economy.MFF2014Tests
 import EuLawLean.Economy.EuroSurveillance
 import EuLawLean.Economy.EuroSurveillanceTests
+import EuLawLean.Economy.EcuReplacement
+import EuLawLean.Economy.EcuReplacementTests
 import EuLawLean.Economy.Capital
 import EuLawLean.Economy.CapitalTests
 import EuLawLean.Economy.ClaimsBlocking94
