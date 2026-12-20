@@ -369,6 +369,8 @@ import EuLawLean.ExternalRelations.CroatiaSaaProcedures2001
 import EuLawLean.ExternalRelations.CroatiaSaaProcedures2001Tests
 import EuLawLean.Trade.BilateralInvestment2012
 import EuLawLean.Trade.BilateralInvestment2012Tests
+import EuLawLean.Trade.BilateralSafeguards2019
+import EuLawLean.Trade.BilateralSafeguards2019Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
