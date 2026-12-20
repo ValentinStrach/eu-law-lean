@@ -1552,6 +1552,8 @@ import EuLawLean.Customs.BalticTariffQuotas
 import EuLawLean.Customs.BalticTariffQuotasTests
 import EuLawLean.Customs.MaltaTurkeySuspension
 import EuLawLean.Customs.MaltaTurkeySuspensionTests
+import EuLawLean.Customs.SecurityDeviceClassification
+import EuLawLean.Customs.SecurityDeviceClassificationTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
