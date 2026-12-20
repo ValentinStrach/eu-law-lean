@@ -1608,6 +1608,8 @@ import EuLawLean.Customs.OutwardProcessingTextiles
 import EuLawLean.Customs.OutwardProcessingTextilesTests
 import EuLawLean.Customs.CountryNomenclature1999
 import EuLawLean.Customs.CountryNomenclature1999Tests
+import EuLawLean.Customs.CountryNomenclature2001
+import EuLawLean.Customs.CountryNomenclature2001Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
