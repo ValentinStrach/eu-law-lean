@@ -1,0 +1,32 @@
+{
+  "32016R0128": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "partly": [],
+    "note": "Art. 4 (name of the food, Annex IV) is not modelled; Annex I compositional requirements only referenced.",
+    "version": "02016R0128-20210715"
+  }
+}
