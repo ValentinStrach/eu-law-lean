@@ -1647,6 +1647,8 @@ import EuLawLean.Customs.LebanonOliveOilTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
+import EuLawLean.Consumer.PreservedMilk
+import EuLawLean.Consumer.PreservedMilkTests
 import EuLawLean.Competition.StateAidProcedure
 import EuLawLean.Competition.StateAidProcedureTests
 import EuLawLean.Sanctions.Ownership
