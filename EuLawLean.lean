@@ -1602,6 +1602,8 @@ import EuLawLean.Customs.TurkeyAssociationAmendment1973
 import EuLawLean.Customs.TurkeyAssociationAmendment1973Tests
 import EuLawLean.Customs.NatoForm302
 import EuLawLean.Customs.NatoForm302Tests
+import EuLawLean.Customs.ProcessedAgriculturalProducts
+import EuLawLean.Customs.ProcessedAgriculturalProductsTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
