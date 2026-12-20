@@ -441,6 +441,8 @@ import EuLawLean.Trade.EcscTransition2002
 import EuLawLean.Trade.EcscTransition2002Tests
 import EuLawLean.Trade.SiliconAD2006
 import EuLawLean.Trade.SiliconAD2006Tests
+import EuLawLean.Trade.SalmonScope2009
+import EuLawLean.Trade.SalmonScope2009Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
