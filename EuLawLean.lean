@@ -2327,6 +2327,8 @@ import EuLawLean.Energy.Renewables
 import EuLawLean.Energy.RenewablesTests
 import EuLawLean.Energy.Efficiency
 import EuLawLean.Energy.EfficiencyTests
+import EuLawLean.Energy.Boilers
+import EuLawLean.Energy.BoilersTests
 import EuLawLean.Energy.Statistics
 import EuLawLean.Energy.StatisticsTests
 import EuLawLean.Environment.AirPollutants
