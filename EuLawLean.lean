@@ -1580,6 +1580,8 @@ import EuLawLean.Customs.MediterraneanQuotas2001
 import EuLawLean.Customs.MediterraneanQuotas2001Tests
 import EuLawLean.Customs.HighQualityBeefQuota
 import EuLawLean.Customs.HighQualityBeefQuotaTests
+import EuLawLean.Customs.FisheryQuotas2004
+import EuLawLean.Customs.FisheryQuotas2004Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
