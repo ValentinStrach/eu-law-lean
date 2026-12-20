@@ -341,6 +341,8 @@ import EuLawLean.Agriculture.VinePropagationMaterial
 import EuLawLean.Agriculture.VinePropagationMaterialTests
 import EuLawLean.Agriculture.TariffQuotaLicences
 import EuLawLean.Agriculture.TariffQuotaLicencesTests
+import EuLawLean.Agriculture.LessFavouredAreasSpain1986
+import EuLawLean.Agriculture.LessFavouredAreasSpain1986Tests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
