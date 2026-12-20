@@ -3205,6 +3205,8 @@ import EuLawLean.InternalMarket.MeasurementUnits
 import EuLawLean.InternalMarket.MeasurementUnitsTests
 import EuLawLean.Social.CouncilEquality
 import EuLawLean.Social.CouncilEqualityTests
+import EuLawLean.Social.FlagStateResponsibilities
+import EuLawLean.Social.FlagStateResponsibilitiesTests
 import EuLawLean.Citizenship.DisabilityCards
 import EuLawLean.Citizenship.DisabilityCardsTests
 import EuLawLean.Transport.LicenceValidity
