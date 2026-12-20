@@ -3622,3 +3622,5 @@ import EuLawLean.Food.FoodEnzymes
 import EuLawLean.Food.FoodEnzymesTests
 import EuLawLean.Trade.TextileImports
 import EuLawLean.Trade.TextileImportsTests
+import EuLawLean.Trade.CentralAmericaSafeguard
+import EuLawLean.Trade.CentralAmericaSafeguardTests
