@@ -1,0 +1,21 @@
+{
+  "31997R0467": {
+    "version": "31997R0467",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "partly": [],
+    "note": "All five articles modelled. The four Annex lists of INNs, CN codes, CAS numbers and products are not modelled, which keeps the act partial."
+  }
+}

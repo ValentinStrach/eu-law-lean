@@ -1558,6 +1558,8 @@ import EuLawLean.Customs.AircraftDutySuspension95
 import EuLawLean.Customs.AircraftDutySuspension95Tests
 import EuLawLean.Customs.IcelandFisheryQuotas
 import EuLawLean.Customs.IcelandFisheryQuotasTests
+import EuLawLean.Customs.PharmaceuticalINNs467
+import EuLawLean.Customs.PharmaceuticalINNs467Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
