@@ -3624,3 +3624,5 @@ import EuLawLean.Trade.TextileImports
 import EuLawLean.Trade.TextileImportsTests
 import EuLawLean.Trade.CentralAmericaSafeguard
 import EuLawLean.Trade.CentralAmericaSafeguardTests
+import EuLawLean.Trade.ColombiaPeruSafeguard
+import EuLawLean.Trade.ColombiaPeruSafeguardTests
