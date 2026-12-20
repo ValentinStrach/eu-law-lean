@@ -421,6 +421,8 @@ import EuLawLean.Transport.PassengerShipRegistration1998
 import EuLawLean.Transport.PassengerShipRegistration1998Tests
 import EuLawLean.Transport.BulkCarrierLoading2001
 import EuLawLean.Transport.BulkCarrierLoading2001Tests
+import EuLawLean.ExternalRelations.MaltaTrade1990
+import EuLawLean.ExternalRelations.MaltaTrade1990Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
