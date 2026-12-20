@@ -1,0 +1,24 @@
+{
+  "31997R0965": {
+    "version": "31997R0965",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [],
+    "note": "All six articles modelled. The Annex product table (a CELLAR placeholder) and the pro-rata formula are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}

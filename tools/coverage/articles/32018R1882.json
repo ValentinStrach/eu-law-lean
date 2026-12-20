@@ -1,0 +1,18 @@
+{
+  "32018R1882": {
+    "version": "02018R1882-20261101",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All three articles modelled for the categories, their properties and the application date. The Annex table of diseases, categories and species is not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "31996R1107": {
+    "version": "01996R1107-20081120",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "Both articles modelled for the regimes, the registration statuses, the two protection levels and the trademark preservation. The Annex list of registered names is not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "32003R0355": {
+    "version": "32003R0355",
+    "articles": [
+      "1",
+      "2"
+    ],
+    "covered": [
+      "1",
+      "2"
+    ],
+    "partly": [],
+    "note": "Both articles modelled. The Annex conditions are a CELLAR table placeholder, so they are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}

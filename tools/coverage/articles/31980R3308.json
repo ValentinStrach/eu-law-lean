@@ -1,0 +1,17 @@
+{
+  "31980R3308": {
+    "version": "31980R3308",
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "All three articles modelled. The amounts of the instruments concerned and the ECU definition of Regulation 3180/78 are not modelled."
+  }
+}

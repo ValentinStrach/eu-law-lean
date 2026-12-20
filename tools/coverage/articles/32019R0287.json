@@ -1,0 +1,48 @@
+{
+  "32019R0287": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "note": "All eighteen articles modelled or recorded: the 10-year transition period (Art. 2); the duty cap proved to be the lesser of the MFN and base rates (Art. 3); the one-year prior surveillance (Art. 7); the five-working-day decision deadline modelled with addWorkingDays and the 200 calendar-day provisional cap proved under a year (Art. 8); the two plus two year definitive cap proved to be four years and to fit in the transition period, with the extension no longer than the initial period (Art. 11); the three committee procedures proved distinct (Art. 17); the twentieth-day entry period recorded (Art. 18). The subject matter, monitoring, initiation, investigation, termination, definitive measures, confidentiality, report, other withdrawal mechanisms and delegated acts are recorded (Arts. 1, 4, 5, 6, 9, 10, 12 to 16). Partial: the detailed investigation procedure, the Annex list of agreements and the Annex specific provisions are not modelled.",
+    "partly": [],
+    "version": "02019R0287-20261106",
+    "annexes": "partial"
+  }
+}

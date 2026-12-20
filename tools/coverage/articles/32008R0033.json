@@ -1,0 +1,42 @@
+{
+  "32008R0033": {
+    "version": "02008R0033-20100129",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "partly": [],
+    "note": "Arts. 1 to 6 modelled (stages, deadlines, dossier, completeness check, publication). The evaluation and peer-review articles are not modelled, so the act is partial."
+  }
+}

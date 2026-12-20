@@ -1,0 +1,26 @@
+{
+  "32001L0114": {
+    "version": "02001L0114-20260614",
+    "articles": [
+      "1",
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "covered": [
+      "1",
+      "3",
+      "4",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "partly": [],
+    "note": "All seven in-force articles modelled on their operative content, with the Annex I composition rules. Annex II designations and the hygiene cross-references are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}

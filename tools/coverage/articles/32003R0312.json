@@ -1,0 +1,28 @@
+{
+  "32003R0312": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "note": "All eight articles modelled: rounding to tenths proved never to increase the rate, and the 1 % and EUR 2 full-exemption boundaries proved on both sides (Art. 1); the 2003 twelfths reduction proved monotone with the full, half and zero cases (Art. 2); the 10 % and 5 % increase order lists proved distinct and counted, with the rates ordered (Art. 3); the 09.4181 management exception (Art. 4); the committee and surveillance provisions recorded (Arts. 5 to 7); the three-month committee period modelled under Reg 1182/71 (Art. 6); entry into force on the third day following the 20 February 2003 publication, a Sunday moved to Monday 24 February (Art. 8). The Annex quota table is not modelled.",
+    "partly": [],
+    "version": "02003R0312-20130701",
+    "annexes": "partial"
+  }
+}

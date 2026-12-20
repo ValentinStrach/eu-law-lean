@@ -1,0 +1,20 @@
+{
+  "31999R1726": {
+    "articles": [
+      "1",
+      "2",
+      "2a",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "2a",
+      "3"
+    ],
+    "note": "All four in-force articles modelled: the two allowed table combinations with Table A proved always required and a sampled variable list with delivery codes (Art. 1); the technical format recorded (Art. 2); the NACE Rev. 1.1 restriction to Table A for 2008 (Art. 2a); entry into force on the twentieth day after publication, proved to be 23 August 1999 (Art. 3). Partial: the full Annex I variable list, the Annex II definitions and the Annex III format are not modelled.",
+    "partly": [],
+    "version": "01999R1726-20080101",
+    "annexes": "partial"
+  }
+}

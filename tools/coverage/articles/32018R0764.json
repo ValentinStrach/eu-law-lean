@@ -1,0 +1,36 @@
+{
+  "32018R0764": {
+    "version": "02018R0764-20241001",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "partly": [],
+    "note": "All twelve articles modelled on their operative content (Arts. 1 to 12). The Annex tables of fixed fees and the Board of Appeal procedure are not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}

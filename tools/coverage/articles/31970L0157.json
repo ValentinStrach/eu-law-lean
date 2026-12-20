@@ -1,0 +1,24 @@
+{
+  "31970L0157": {
+    "version": "01970L0157-20130701",
+    "articles": [
+      "1",
+      "2",
+      "2a",
+      "3",
+      "4",
+      "5"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "2a",
+      "3",
+      "4",
+      "5"
+    ],
+    "partly": [],
+    "note": "All six articles in force modelled. Annexes I and II (limit values and test methods) not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}

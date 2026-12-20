@@ -1,0 +1,20 @@
+{
+  "32008R0440": {
+    "version": "02008R0440-20260108",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "All four articles modelled. The Annex, which carries the test methods themselves, is not modelled, so the annexes are flagged as partly modelled.",
+    "annexes": "partial"
+  }
+}

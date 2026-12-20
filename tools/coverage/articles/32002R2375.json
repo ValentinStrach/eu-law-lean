@@ -1,0 +1,30 @@
+{
+  "32002R2375": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "note": "All nine in-force articles modelled: the quota boundary proved exact (Art. 1); the total quota proved to be the exact sum of the three subquotas, with the serial numbers proved distinct, the duty and security recorded and ordered (Art. 2, Art. 10); the four quarterly quantities proved to sum to subquota III with the last quarter the smallest (Art. 3); the one-application rule proved on both sides, the Friday lodging and Monday notification weekdays proved, and the fourth-working-day issue modelled with addWorkingDays (Art. 5); the validity calculation from issue recorded (Art. 6); the single origin per licence proved with a two-origin list refused (Art. 9); the certificate of origin recorded (Art. 11); the third-day period after the 31 December 2002 publication proved to end after the 1 January 2003 application date, so application is retroactive (Art. 12). Art. 4, 7 and 8 are not in the in-force list. The Annexes are not modelled.",
+    "partly": [],
+    "version": "02002R2375-20080101",
+    "annexes": "partial"
+  }
+}

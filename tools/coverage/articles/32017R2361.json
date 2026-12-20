@@ -1,0 +1,36 @@
+{
+  "32017R2361": {
+    "version": "02017R2361-20210326",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14a",
+      "15"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "4a",
+      "5",
+      "6",
+      "7"
+    ],
+    "partly": [],
+    "note": "Arts. 1 to 7 modelled (definitions, total, allocation, advances, calculation, data, scope changes); Arts. 8 to 14a and 15 (payment and enforcement) and the detailed fee factors of Regulation 1163/2014 are not modelled, so the act is partial."
+  }
+}

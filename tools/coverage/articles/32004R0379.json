@@ -1,0 +1,20 @@
+{
+  "32004R0379": {
+    "version": "32004R0379",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "partly": [],
+    "note": "All four articles modelled. The Annex table (a CELLAR placeholder) is not modelled (annexes flagged as partly modelled).",
+    "annexes": "partial"
+  }
+}
