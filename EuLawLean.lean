@@ -415,6 +415,8 @@ import EuLawLean.ExternalRelations.ChinaTradeSafeguards1983
 import EuLawLean.ExternalRelations.ChinaTradeSafeguards1983Tests
 import EuLawLean.Transport.FishingVessels1997
 import EuLawLean.Transport.FishingVessels1997Tests
+import EuLawLean.Aviation.AirportNoise2014
+import EuLawLean.Aviation.AirportNoise2014Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
