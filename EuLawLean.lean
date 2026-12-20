@@ -1644,6 +1644,8 @@ import EuLawLean.Customs.CerealResiduesMorocco
 import EuLawLean.Customs.CerealResiduesMoroccoTests
 import EuLawLean.Customs.LebanonOliveOil
 import EuLawLean.Customs.LebanonOliveOilTests
+import EuLawLean.Customs.AlgeriaOliveOil
+import EuLawLean.Customs.AlgeriaOliveOilTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
