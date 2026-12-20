@@ -333,6 +333,8 @@ import EuLawLean.Agriculture.LessFavouredAreas
 import EuLawLean.Agriculture.LessFavouredAreasTests
 import EuLawLean.Agriculture.LessFavouredAreasIreland
 import EuLawLean.Agriculture.LessFavouredAreasIrelandTests
+import EuLawLean.Agriculture.CerealResiduesTunisia
+import EuLawLean.Agriculture.CerealResiduesTunisiaTests
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreas
 import EuLawLean.Agriculture.LuxembourgLessFavouredAreasTests
 import EuLawLean.Agriculture.DutchLessFavouredAreas
