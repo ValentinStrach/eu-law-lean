@@ -431,6 +431,8 @@ import EuLawLean.Customs.PreShipmentInspection1994
 import EuLawLean.Customs.PreShipmentInspection1994Tests
 import EuLawLean.ExternalRelations.EstoniaEuropeAgreement1998
 import EuLawLean.ExternalRelations.EstoniaEuropeAgreement1998Tests
+import EuLawLean.Trade.MagnesiumAD2003
+import EuLawLean.Trade.MagnesiumAD2003Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
