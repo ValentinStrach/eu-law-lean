@@ -1636,6 +1636,8 @@ import EuLawLean.Customs.CnClassification2004
 import EuLawLean.Customs.CnClassification2004Tests
 import EuLawLean.Customs.CerealResiduesEgypt
 import EuLawLean.Customs.CerealResiduesEgyptTests
+import EuLawLean.Customs.CerealResiduesAlgeria
+import EuLawLean.Customs.CerealResiduesAlgeriaTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
