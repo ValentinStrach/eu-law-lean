@@ -301,6 +301,8 @@ import EuLawLean.Agriculture.MeatDomesticMarket1988
 import EuLawLean.Agriculture.MeatDomesticMarket1988Tests
 import EuLawLean.Agriculture.ControlPosts1997
 import EuLawLean.Agriculture.ControlPosts1997Tests
+import EuLawLean.Agriculture.FoodHygieneRepeal2004
+import EuLawLean.Agriculture.FoodHygieneRepeal2004Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
