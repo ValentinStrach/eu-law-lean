@@ -1,0 +1,43 @@
+{
+  "32013R1003": {
+    "version": "02013R1003-20250101",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "15a",
+      "16"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "15a",
+      "16"
+    ],
+    "partly": [],
+    "note": "All sixteen listed articles modelled. Art. 4 is absent from the in-force list (repealed by the 2024 amendment) and Art. 15a is the 2021 transitional fee. The exact first-year supervisory fee formula and the detailed turnover calculation are not modelled, which keeps the act partial."
+  }
+}
