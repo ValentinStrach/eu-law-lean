@@ -3031,6 +3031,8 @@ import EuLawLean.Statistics.GrossNationalIncome
 import EuLawLean.Statistics.GrossNationalIncomeTests
 import EuLawLean.Statistics.Tourism
 import EuLawLean.Statistics.TourismTests
+import EuLawLean.Statistics.EuropeanAccounts95
+import EuLawLean.Statistics.EuropeanAccounts95Tests
 import EuLawLean.CivilJustice.SuccessionForms
 import EuLawLean.CivilJustice.SuccessionFormsTests
 import EuLawLean.Environment.IndustrialEmissionsPortal
