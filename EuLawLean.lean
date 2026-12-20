@@ -1649,6 +1649,8 @@ import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
 import EuLawLean.Consumer.PreservedMilk
 import EuLawLean.Consumer.PreservedMilkTests
+import EuLawLean.Consumer.FruitJuices
+import EuLawLean.Consumer.FruitJuicesTests
 import EuLawLean.Competition.StateAidProcedure
 import EuLawLean.Competition.StateAidProcedureTests
 import EuLawLean.Sanctions.Ownership
