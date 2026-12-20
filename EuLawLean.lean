@@ -1564,6 +1564,8 @@ import EuLawLean.Customs.SlovakCzechFishQuotas
 import EuLawLean.Customs.SlovakCzechFishQuotasTests
 import EuLawLean.Customs.FaroeIslandFishQuotas
 import EuLawLean.Customs.FaroeIslandFishQuotasTests
+import EuLawLean.Customs.BovineQuotaReduction
+import EuLawLean.Customs.BovineQuotaReductionTests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
