@@ -295,6 +295,8 @@ import EuLawLean.Agriculture.MilkFreezingPoint1989
 import EuLawLean.Agriculture.MilkFreezingPoint1989Tests
 import EuLawLean.Agriculture.EquidaeCompetitions
 import EuLawLean.Agriculture.EquidaeCompetitionsTests
+import EuLawLean.Agriculture.MeatDerogations
+import EuLawLean.Agriculture.MeatDerogationsTests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
