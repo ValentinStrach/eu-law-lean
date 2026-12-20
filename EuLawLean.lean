@@ -3023,6 +3023,8 @@ import EuLawLean.Statistics.QualityReports
 import EuLawLean.Statistics.QualityReportsTests
 import EuLawLean.Statistics.GrossNationalIncome
 import EuLawLean.Statistics.GrossNationalIncomeTests
+import EuLawLean.Statistics.Tourism
+import EuLawLean.Statistics.TourismTests
 import EuLawLean.CivilJustice.SuccessionForms
 import EuLawLean.CivilJustice.SuccessionFormsTests
 import EuLawLean.Environment.IndustrialEmissionsPortal
