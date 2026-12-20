@@ -2473,6 +2473,8 @@ import EuLawLean.Finance.ESMATradeRepositoryFees
 import EuLawLean.Finance.ESMATradeRepositoryFeesTests
 import EuLawLean.Finance.MiFIRTransactionReporting
 import EuLawLean.Finance.MiFIRTransactionReportingTests
+import EuLawLean.Finance.EMIRClearingThresholds
+import EuLawLean.Finance.EMIRClearingThresholdsTests
 import EuLawLean.Finance.WhitePaperFormats
 import EuLawLean.Finance.WhitePaperFormatsTests
 import EuLawLean.Finance.MiFID

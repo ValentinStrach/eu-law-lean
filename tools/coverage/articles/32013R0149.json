@@ -1,0 +1,42 @@
+{
+  "32013R0149": {
+    "version": "02013R0149-20261110",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "5a",
+      "5b",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "11a",
+      "11b",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "11",
+      "11a",
+      "11b",
+      "21"
+    ],
+    "partly": [],
+    "note": "Arts. 1, 2, 11, 11a, 11b and 21 modelled (definitions, indirect clearing, clearing thresholds, review indicators, entry into force). The other articles (3 to 10, 12 to 20) on the register, confirmation, reconciliation, valuation, disputes and intragroup exemptions are not modelled, so the act is partial."
+  }
+}
