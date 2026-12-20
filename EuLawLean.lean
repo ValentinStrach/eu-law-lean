@@ -311,6 +311,8 @@ import EuLawLean.Agriculture.SwissFraudCooperation1984
 import EuLawLean.Agriculture.SwissFraudCooperation1984Tests
 import EuLawLean.Agriculture.SugarLevies2013
 import EuLawLean.Agriculture.SugarLevies2013Tests
+import EuLawLean.Transport.HgvMirrors2007
+import EuLawLean.Transport.HgvMirrors2007Tests
 import EuLawLean.Agriculture.LessFavouredAreasUK1984
 import EuLawLean.Agriculture.LessFavouredAreasUK1984Tests
 import EuLawLean.Agriculture.DenmarkLessFavouredAreas1998
