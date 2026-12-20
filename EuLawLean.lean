@@ -1652,6 +1652,8 @@ import EuLawLean.Customs.MoroccoOliveOil
 import EuLawLean.Customs.MoroccoOliveOilTests
 import EuLawLean.Customs.TurkeyOliveOil
 import EuLawLean.Customs.TurkeyOliveOilTests
+import EuLawLean.Customs.IsraelAgricultural1975
+import EuLawLean.Customs.IsraelAgricultural1975Tests
 import EuLawLean.Customs.Tests
 import EuLawLean.Consumer.UnfairTerms
 import EuLawLean.Consumer.UnfairTermsTests
