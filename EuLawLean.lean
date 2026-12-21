@@ -644,6 +644,8 @@ import EuLawLean.Health.OrphanMedicinalProducts
 import EuLawLean.Health.OrphanMedicinalProductsTests
 import EuLawLean.Health.ConditionalAuthorisation
 import EuLawLean.Health.ConditionalAuthorisationTests
+import EuLawLean.Health.FoodAdditiveReevaluation
+import EuLawLean.Health.FoodAdditiveReevaluationTests
 import EuLawLean.GDPR.EUDPR
 import EuLawLean.GDPR.EUDPRTests
 import EuLawLean.MDR.PostMarket
