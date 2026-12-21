@@ -333,6 +333,8 @@ import EuLawLean.Food.CaseinsCaseinates2015
 import EuLawLean.Food.CaseinsCaseinates2015Tests
 import EuLawLean.Food.WeightReductionFoods
 import EuLawLean.Food.WeightReductionFoodsTests
+import EuLawLean.Food.InfantFoods2006
+import EuLawLean.Food.InfantFoods2006Tests
 import EuLawLean.Energy.EnergyStar2008
 import EuLawLean.Energy.EnergyStar2008Tests
 import EuLawLean.InternalMarket.MeasuringInstruments2009
