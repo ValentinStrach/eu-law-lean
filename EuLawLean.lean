@@ -731,6 +731,8 @@ import EuLawLean.Fisheries.SaoTomeExtension2006
 import EuLawLean.Fisheries.SaoTomeExtension2006Tests
 import EuLawLean.Fisheries.SolomonAllocation2010
 import EuLawLean.Fisheries.SolomonAllocation2010Tests
+import EuLawLean.Fisheries.CoteDIvoireAllocation2018
+import EuLawLean.Fisheries.CoteDIvoireAllocation2018Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
