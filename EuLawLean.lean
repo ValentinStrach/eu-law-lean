@@ -835,6 +835,8 @@ import EuLawLean.Fisheries.CapeVerdeAllocation2019
 import EuLawLean.Fisheries.CapeVerdeAllocation2019Tests
 import EuLawLean.Fisheries.GambiaAllocation2019
 import EuLawLean.Fisheries.GambiaAllocation2019Tests
+import EuLawLean.Fisheries.MauritaniaAllocation2019
+import EuLawLean.Fisheries.MauritaniaAllocation2019Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
