@@ -88,6 +88,8 @@ import EuLawLean.Trade.BicyclePartsExtension71
 import EuLawLean.Trade.BicyclePartsExtension71Tests
 import EuLawLean.Trade.TungstenElectrodeReview151
 import EuLawLean.Trade.TungstenElectrodeReview151Tests
+import EuLawLean.Trade.AngolanRefugeesAid692
+import EuLawLean.Trade.AngolanRefugeesAid692Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
