@@ -843,6 +843,8 @@ import EuLawLean.Fisheries.SenegalAllocation2019
 import EuLawLean.Fisheries.SenegalAllocation2019Tests
 import EuLawLean.Fisheries.SaoTomeAllocation2019
 import EuLawLean.Fisheries.SaoTomeAllocation2019Tests
+import EuLawLean.Fisheries.SeychellesAllocation2020
+import EuLawLean.Fisheries.SeychellesAllocation2020Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
