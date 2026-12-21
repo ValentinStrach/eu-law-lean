@@ -218,6 +218,8 @@ import EuLawLean.Transport.FrontierControls2008
 import EuLawLean.Transport.FrontierControls2008Tests
 import EuLawLean.Transport.SecureParkingAreas
 import EuLawLean.Transport.SecureParkingAreasTests
+import EuLawLean.Transport.AviationSecurityMeasures
+import EuLawLean.Transport.AviationSecurityMeasuresTests
 import EuLawLean.Transport.SesCovidMeasures
 import EuLawLean.Transport.SesCovidMeasuresTests
 import EuLawLean.Transport.RiverInformationServices
