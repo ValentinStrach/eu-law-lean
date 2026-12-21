@@ -64,6 +64,8 @@ import EuLawLean.Trade.NewExporterReview2289
 import EuLawLean.Trade.NewExporterReview2289Tests
 import EuLawLean.Trade.TieredPricingMedicines
 import EuLawLean.Trade.TieredPricingMedicinesTests
+import EuLawLean.Trade.FittingsReview320
+import EuLawLean.Trade.FittingsReview320Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
