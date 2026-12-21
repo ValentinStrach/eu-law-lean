@@ -72,6 +72,8 @@ import EuLawLean.Trade.PetNewExporter681
 import EuLawLean.Trade.PetNewExporter681Tests
 import EuLawLean.Trade.AlbaniaEmergencySupply1991
 import EuLawLean.Trade.AlbaniaEmergencySupply1991Tests
+import EuLawLean.Trade.SpainPortugalDuties1986
+import EuLawLean.Trade.SpainPortugalDuties1986Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
