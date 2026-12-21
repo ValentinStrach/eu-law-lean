@@ -68,6 +68,8 @@ import EuLawLean.Trade.FittingsReview320
 import EuLawLean.Trade.FittingsReview320Tests
 import EuLawLean.Trade.PolyesterFibresReview554
 import EuLawLean.Trade.PolyesterFibresReview554Tests
+import EuLawLean.Trade.PetNewExporter681
+import EuLawLean.Trade.PetNewExporter681Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
