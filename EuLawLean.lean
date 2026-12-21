@@ -793,6 +793,8 @@ import EuLawLean.Fisheries.ComorosAllocation2013
 import EuLawLean.Fisheries.ComorosAllocation2013Tests
 import EuLawLean.Fisheries.SenegalAllocation2014
 import EuLawLean.Fisheries.SenegalAllocation2014Tests
+import EuLawLean.Fisheries.GuineaBissauAllocation2014
+import EuLawLean.Fisheries.GuineaBissauAllocation2014Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
