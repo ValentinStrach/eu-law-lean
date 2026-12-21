@@ -783,6 +783,8 @@ import EuLawLean.Fisheries.MadagascarAllocation2012
 import EuLawLean.Fisheries.MadagascarAllocation2012Tests
 import EuLawLean.Fisheries.MauritaniaAllocation2012
 import EuLawLean.Fisheries.MauritaniaAllocation2012Tests
+import EuLawLean.Fisheries.MoroccoAllocation2013
+import EuLawLean.Fisheries.MoroccoAllocation2013Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
