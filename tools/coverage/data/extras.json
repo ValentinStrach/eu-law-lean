@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 58,
+   "delegated": 61,
    "implementing": 79,
-   "other (mostly pre-Lisbon)": 86
+   "other (mostly pre-Lisbon)": 92
   },
-  "modelled": 223,
+  "modelled": 232,
   "modelled_by_status": {
-   "formalised": 158,
-   "partial": 65
+   "formalised": 162,
+   "partial": 70
   },
   "chapters": [
    {
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 22,
+    "modelled": 23,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -76,7 +76,7 @@
     "chapter": "07",
     "name": "Transport policy",
     "total": 157,
-    "modelled": 4,
+    "modelled": 6,
     "delegated": 31,
     "implementing": 77,
     "other (mostly pre-Lisbon)": 49
@@ -130,7 +130,7 @@
     "chapter": "13",
     "name": "Industrial policy and internal market",
     "total": 722,
-    "modelled": 11,
+    "modelled": 17,
     "delegated": 67,
     "implementing": 499,
     "other (mostly pre-Lisbon)": 156
@@ -302,6 +302,16 @@
     "title": "Commission Regulation (EC) No 2268/95 of 27 September 1995 concerning the second list of priority substances as foreseen under Council Regulation (EEC) No 793/93"
    },
    {
+    "celex": "31996L0008",
+    "act": "Dir 96/8",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "13",
+    "status": "partial",
+    "modules": "Food/WeightReductionFoods",
+    "title": "Commission Directive 96/8/EC of 26 February 1996 on foods intended for use in energy-restricted diets for weight reduction (Text with EEA relevance)"
+   },
+   {
     "celex": "31996R1107",
     "act": "Reg 1107/96",
     "by": "COM",
@@ -330,6 +340,16 @@
     "status": "formalised",
     "modules": "Customs/CountryNomenclature1999",
     "title": "Commission Regulation (EC) No 2543/1999 of 1 December 1999 on the nomenclature of countries and territories for the external trade statistics of the Community and statistics of trade between Member States (Text with EEA relevance)"
+   },
+   {
+    "celex": "32000L0039",
+    "act": "Dir 2000/39",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "partial",
+    "modules": "Social/OccupationalExposureLimits",
+    "title": "Commission Directive 2000/39/EC of 8 June 2000 establishing a first list of indicative occupational exposure limit values in implementation of Council Directive 98/24/EC on the protection of the health and safety of workers from the risks related to chemical agents at work (Text with EEA relevance)"
    },
    {
     "celex": "32000R0451",
@@ -522,6 +542,26 @@
     "title": "Commission Directive 2006/111/EC of 16 November 2006 on the transparency of financial relations between Member States and public undertakings as well as on financial transparency within certain undertakings (Codified version)   (Text with EEA relevance)"
    },
    {
+    "celex": "32006L0125",
+    "act": "Dir 2006/125",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "13",
+    "status": "partial",
+    "modules": "Food/InfantFoods2006",
+    "title": "Commission Directive 2006/125/EC of 5 December 2006 on processed cereal-based foods and baby foods for infants and young children (Codified version)   (Text with EEA relevance)"
+   },
+   {
+    "celex": "32006R0507",
+    "act": "Reg 507/2006",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "13",
+    "status": "formalised",
+    "modules": "Health/ConditionalAuthorisation",
+    "title": "Commission Regulation (EC) No 507/2006 of  29 March 2006  on the conditional marketing authorisation for medicinal products for human use falling within the scope of Regulation (EC) No 726/2004 of the European Parliament and of the Council   (Text with EEA relevance)"
+   },
+   {
     "celex": "32006R0865",
     "act": "Reg 865/2006",
     "by": "COM",
@@ -712,6 +752,16 @@
     "title": "Commission Regulation (EC, Euratom) No 1302/2008 of 17 December 2008 on the central exclusion database"
    },
    {
+    "celex": "32009R0272",
+    "act": "Reg 272/2009",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "07",
+    "status": "formalised",
+    "modules": "Transport/AviationSecurityMeasures",
+    "title": "Commission Regulation (EC) No 272/2009 of 2 April 2009 supplementing the common basic standards on civil aviation security laid down in the Annex to Regulation (EC) No 300/2008 of the European Parliament and of the Council"
+   },
+   {
     "celex": "32009R0450",
     "act": "Reg 450/2009",
     "by": "COM",
@@ -750,6 +800,16 @@
     "status": "formalised",
     "modules": "Migration/ResidencePermitStatistics",
     "title": "Commission Regulation (EU) No 216/2010 of 15 March 2010 implementing Regulation (EC) No 862/2007 of the European Parliament and of the Council on Community statistics on migration and international protection, as regards the definitions of categories of the reasons for the residence permits (Text with EEA relevance)"
+   },
+   {
+    "celex": "32010R0257",
+    "act": "Reg 257/2010",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "13",
+    "status": "formalised",
+    "modules": "Health/FoodAdditiveReevaluation",
+    "title": "Commission Regulation (EU) No 257/2010 of 25 March 2010 setting up a programme for the re-evaluation of approved food additives in accordance with Regulation (EC) No 1333/2008 of the European Parliament and of the Council on food additives (Text with EEA relevance)"
    },
    {
     "celex": "32010R0351",
@@ -950,6 +1010,16 @@
     "status": "formalised",
     "modules": "Tax/SEEDRegister",
     "title": "Commission Implementing Regulation (EU) No 612/2013 of 25 June 2013 on the operation of the register of economic operators and tax warehouses, related statistics and reporting pursuant to Council Regulation (EU) No 389/2012 on administrative cooperation in the field of excise duties"
+   },
+   {
+    "celex": "32013R0886",
+    "act": "Reg 886/2013",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "07",
+    "status": "formalised",
+    "modules": "Transport/RoadSafetyTrafficInformation",
+    "title": "Commission Delegated Regulation (EU) No 886/2013 of 15 May 2013 supplementing Directive 2010/40/EU of the European Parliament and of the Council with regard to data and procedures for the provision, where possible, of road safety-related minimum universal traffic information free of charge to users  Text with EEA relevance"
    },
    {
     "celex": "32013R0912",
@@ -1380,6 +1450,26 @@
     "status": "formalised",
     "modules": "Institutions/PoliticalPartiesRegister",
     "title": "Commission Delegated Regulation (EU, Euratom) 2015/2401 of 2 October 2015 on the content and functioning of the Register of European political parties and foundations"
+   },
+   {
+    "celex": "32016R0127",
+    "act": "Reg 2016/127",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "13",
+    "status": "partial",
+    "modules": "Food/InfantFormula2016",
+    "title": "Commission Delegated Regulation (EU) 2016/127 of 25 September 2015 supplementing Regulation (EU) No 609/2013 of the European Parliament and of the Council as regards the specific compositional and information requirements for infant formula and follow-on formula and as regards requirements on information relating to infant and young child feeding (Text with EEA relevance)"
+   },
+   {
+    "celex": "32016R0128",
+    "act": "Reg 2016/128",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "13",
+    "status": "partial",
+    "modules": "Food/MedicalFoods2016",
+    "title": "Commission Delegated Regulation (EU) 2016/128 of 25 September 2015 supplementing Regulation (EU) No 609/2013 of the European Parliament and of the Council as regards the specific compositional and information requirements for food for special medical purposes (Text with EEA relevance)"
    },
    {
     "celex": "32016R0323",
