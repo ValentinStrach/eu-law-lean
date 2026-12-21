@@ -60,6 +60,8 @@ import EuLawLean.Time.Reg1182_71
 import EuLawLean.Trade.AntiCoercion
 import EuLawLean.Trade.StainlessSteelProvisional
 import EuLawLean.Trade.StainlessSteelProvisionalTests
+import EuLawLean.Trade.CyprusAidCereals836
+import EuLawLean.Trade.CyprusAidCereals836Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
