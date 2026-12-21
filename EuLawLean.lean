@@ -90,6 +90,8 @@ import EuLawLean.Trade.TungstenElectrodeReview151
 import EuLawLean.Trade.TungstenElectrodeReview151Tests
 import EuLawLean.Trade.AngolanRefugeesAid692
 import EuLawLean.Trade.AngolanRefugeesAid692Tests
+import EuLawLean.Trade.FoodAidCereals696
+import EuLawLean.Trade.FoodAidCereals696Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
