@@ -827,6 +827,8 @@ import EuLawLean.Fisheries.MauritaniaAllocation2015
 import EuLawLean.Fisheries.MauritaniaAllocation2015Tests
 import EuLawLean.Fisheries.CookIslandsAllocation2016
 import EuLawLean.Fisheries.CookIslandsAllocation2016Tests
+import EuLawLean.Fisheries.MauritiusAllocation2018
+import EuLawLean.Fisheries.MauritiusAllocation2018Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
