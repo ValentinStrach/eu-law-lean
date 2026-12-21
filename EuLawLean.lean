@@ -646,6 +646,8 @@ import EuLawLean.Health.ConditionalAuthorisation
 import EuLawLean.Health.ConditionalAuthorisationTests
 import EuLawLean.Health.FoodAdditiveReevaluation
 import EuLawLean.Health.FoodAdditiveReevaluationTests
+import EuLawLean.Health.GmoCovidTrials
+import EuLawLean.Health.GmoCovidTrialsTests
 import EuLawLean.GDPR.EUDPR
 import EuLawLean.GDPR.EUDPRTests
 import EuLawLean.MDR.PostMarket
