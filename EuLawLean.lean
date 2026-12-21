@@ -759,6 +759,8 @@ import EuLawLean.Fisheries.SolomonAllocation2010
 import EuLawLean.Fisheries.SolomonAllocation2010Tests
 import EuLawLean.Fisheries.ComorosAllocation2010
 import EuLawLean.Fisheries.ComorosAllocation2010Tests
+import EuLawLean.Fisheries.MicronesiaAllocation2011
+import EuLawLean.Fisheries.MicronesiaAllocation2011Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
