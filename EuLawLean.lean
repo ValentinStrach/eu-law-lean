@@ -815,6 +815,8 @@ import EuLawLean.Fisheries.CapeVerdeAllocation2011
 import EuLawLean.Fisheries.CapeVerdeAllocation2011Tests
 import EuLawLean.Fisheries.GuineaBissauAllocation2011
 import EuLawLean.Fisheries.GuineaBissauAllocation2011Tests
+import EuLawLean.Fisheries.KiribatiAllocation2012
+import EuLawLean.Fisheries.KiribatiAllocation2012Tests
 import EuLawLean.Fisheries.MauritaniaProtocol2008
 import EuLawLean.Fisheries.MauritaniaProtocol2008Tests
 import EuLawLean.Fisheries.IvoryCoastAllocation2013
