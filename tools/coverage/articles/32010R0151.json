@@ -1,0 +1,17 @@
+{
+  "32010R0151": {
+    "articles": [
+      "1",
+      "2",
+      "3"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3"
+    ],
+    "partly": [],
+    "note": "The individual duty rates of the companies are not modelled, they come from Regulation 260/2007.",
+    "version": "32010R0151"
+  }
+}
