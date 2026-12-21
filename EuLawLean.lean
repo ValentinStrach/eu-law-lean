@@ -92,6 +92,8 @@ import EuLawLean.Trade.AngolanRefugeesAid692
 import EuLawLean.Trade.AngolanRefugeesAid692Tests
 import EuLawLean.Trade.FoodAidCereals696
 import EuLawLean.Trade.FoodAidCereals696Tests
+import EuLawLean.Trade.CyprusAidCereals836
+import EuLawLean.Trade.CyprusAidCereals836Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
