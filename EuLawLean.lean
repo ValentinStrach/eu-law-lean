@@ -74,6 +74,8 @@ import EuLawLean.Trade.AlbaniaEmergencySupply1991
 import EuLawLean.Trade.AlbaniaEmergencySupply1991Tests
 import EuLawLean.Trade.SpainPortugalDuties1986
 import EuLawLean.Trade.SpainPortugalDuties1986Tests
+import EuLawLean.Trade.AlbaniaFoodSupply3860
+import EuLawLean.Trade.AlbaniaFoodSupply3860Tests
 import EuLawLean.Trade.MacedoniaCooperation
 import EuLawLean.Trade.MacedoniaCooperationTests
 import EuLawLean.Trade.VesselInjuriousPricing
