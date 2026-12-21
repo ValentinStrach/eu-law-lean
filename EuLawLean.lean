@@ -1064,6 +1064,8 @@ import EuLawLean.Social.WorkInFishing2017
 import EuLawLean.Social.WorkInFishing2017Tests
 import EuLawLean.Social.OELValues1991
 import EuLawLean.Social.OELValues1991Tests
+import EuLawLean.Social.OccupationalExposureLimits
+import EuLawLean.Social.OccupationalExposureLimitsTests
 import EuLawLean.Social.NoiseAtWork
 import EuLawLean.Social.NoiseAtWorkTests
 import EuLawLean.Social.VibrationAtWork
