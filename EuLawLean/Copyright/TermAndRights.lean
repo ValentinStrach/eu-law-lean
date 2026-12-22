@@ -88,6 +88,8 @@ and Top System (C-13/20, decompilation for error correction under Art. 5(1)).
 * National periods (cure year of Art. 3(2a), three years of Art. 9 of 2001/84) are counted with
   `Date.addMonths` (Regulation 1182/71 governs only Union acts; national law governs the
   computation, and the Directives give no further rule).
+
+The namespace `Dir2009_24` completes Directive 2009/24 (Arts. 2, 3, 7 and 9 to 12).
 -/
 
 namespace EuLaw.Copyright.TermAndRights
@@ -1153,5 +1155,120 @@ def art13EntryIntoForce : EuLaw.Time.Date := ⟨2001, 10, 13⟩
 /-- Art. 14 of 32001L0084: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art14Addressees : List String := ["Member States"]
+
+/-! ## Computer Programs Directive: authorship, remedies and final provisions
+    (Arts. 2, 3, 7 and 9 to 12 of 2009/24) -/
+
+namespace Dir2009_24
+
+/-- Art. 2(1) of 2009/24: how a program was created. -/
+inductive Creation where
+  | byNaturalPersons (names : List String)
+  /-- A collective work, with the person considered by national law to have created it. -/
+  | collectiveWork (deemedCreator : String)
+  deriving DecidableEq, Repr
+
+/-- Art. 2(1) of 2009/24: the options of national law. -/
+structure AuthorshipLaw where
+  /-- The legal person designated as the rightholder may be the author. -/
+  legalPersonAuthor : Bool
+  collectiveWorksRecognised : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 2(1) of 2009/24: the authors: the natural persons who created the program, the legal
+    person designated where national law permits, or the deemed creator of a collective work
+    where such works are recognised (no author under this rule otherwise). -/
+def authors (l : AuthorshipLaw) (designatedLegalPerson : Option String) : Creation → List String
+  | .byNaturalPersons names =>
+      match designatedLegalPerson with
+      | some p => if l.legalPersonAuthor then [p] else names
+      | none => names
+  | .collectiveWork c => if l.collectiveWorksRecognised then [c] else []
+
+/-- Art. 2(1) of 2009/24: where national law has no such option, a legal person is never the
+    author of a program written by natural persons. -/
+theorem natural_persons_by_default (c : Bool) (p : Option String) (names : List String) :
+    authors ⟨false, c⟩ p (.byNaturalPersons names) = names := by
+  cases p <;> rfl
+
+/-- Art. 2(2) of 2009/24: the rights of a group are owned jointly: an exclusive right is exercised
+    with the consent of every co-author. -/
+def jointConsent (coauthors consenting : List String) : Bool := coauthors.all consenting.contains
+
+/-- Art. 2(2) of 2009/24: one co-author cannot dispose of the rights of two. -/
+theorem one_coauthor_not_enough : jointConsent ["A", "B"] ["A"] = false := by decide
+
+/-- Art. 3 of 2009/24: protection goes to every natural or legal person eligible under national
+    copyright law as applied to literary works. -/
+def beneficiary (eligibleForLiteraryWorks : Bool) : Bool := eligibleForLiteraryWorks
+
+/-- Art. 7(1) of 2009/24: the acts against which remedies are provided. -/
+inductive SpecialAct where
+  /-- Point (a): putting an infringing copy into circulation. -/
+  | circulation
+  /-- Point (b): possessing one for commercial purposes. -/
+  | commercialPossession
+  /-- Point (c): circulating, or possessing for commercial purposes, a means of circumvention. -/
+  | circumventionMeans
+  deriving DecidableEq, Repr
+
+/-- Art. 7(1) of 2009/24: the facts of an act. -/
+structure SpecialActFacts where
+  /-- Points (a) and (b): knowing, or having reason to believe, that the copy infringes. -/
+  knowledge : Bool
+  /-- Point (c): the sole intended purpose of the means is unauthorised removal or
+      circumvention. -/
+  solePurpose : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 7(1) of 2009/24: a remedy is due; point (c) turns on the purpose, not on knowledge. -/
+def remedyDue (a : SpecialAct) (f : SpecialActFacts) : Bool :=
+  match a with
+  | .circulation | .commercialPossession => f.knowledge
+  | .circumventionMeans => f.solePurpose
+
+/-- Art. 7(1)(c) of 2009/24: a means with another intended purpose is outside, unlike Art. 6(2) of
+    Directive 2001/29, for which a limited other purpose is not a defence. -/
+theorem dual_purpose_means (k : Bool) :
+    remedyDue .circumventionMeans ⟨k, false⟩ = false := by cases k <;> rfl
+
+/-- Art. 7(2) and (3) of 2009/24: seizure: always possible for an infringing copy, an option of
+    national law for the means of point (c). -/
+def seizable (infringingCopy circumventionMeans nationalOption : Bool) : Bool :=
+  infringingCopy || (circumventionMeans && nationalOption)
+
+/-- Art. 9 of 2009/24: the provisions of national law adopted in the field are communicated to the
+    Commission: those still missing. -/
+def stillToCommunicate (adopted communicated : List String) : List String :=
+  adopted.filter (fun p => !communicated.contains p)
+
+/-- Art. 10 of 2009/24: the repealed Directive and the time-limits of Annex I, Part B, which the
+    repeal leaves untouched. -/
+def transpositionLimits : List (String × Date) :=
+  [("31991L0250", ⟨1992, 12, 31⟩), ("31993L0098", ⟨1995, 6, 30⟩)]
+
+/-- Art. 10, second paragraph, of 2009/24: references to Directive 91/250 are read as references
+    to this Directive. -/
+def readReference (celex : String) : String :=
+  if celex == "31991L0250" then "32009L0024" else celex
+
+/-- Art. 11 of 2009/24: publication in OJ L 111 of 5 May 2009. -/
+def published : Date := ⟨2009, 5, 5⟩
+
+/-- Art. 11 of 2009/24: entry into force on the 20th day following publication: 25 May 2009. -/
+def entryIntoForce : Date := published.addDays 20
+
+theorem entryIntoForce_eq : entryIntoForce = ⟨2009, 5, 25⟩ := by decide
+
+/-- Arts. 10 and 11 of 2009/24: the codification sets no new time-limit: every limit of Annex I
+    had expired when it entered into force. -/
+theorem limits_expired :
+    transpositionLimits.all (fun p => decide (p.2.toDays < entryIntoForce.toDays)) = true := by
+  decide
+
+/-- Art. 12 of 2009/24: the Directive is addressed to the Member States. -/
+def addressees : List String := ["Member States"]
+
+end Dir2009_24
 
 end EuLaw.Copyright.TermAndRights

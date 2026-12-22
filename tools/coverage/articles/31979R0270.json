@@ -22,14 +22,19 @@
       "2",
       "3",
       "4",
+      "5",
       "6",
       "7",
+      "8",
+      "10",
       "11",
       "12",
       "13",
+      "14",
       "15"
     ],
     "partly": [],
-    "note": "10 of the 14 article ids covered (5, 8 and 14 are cross-referenced in the docstring but not separately modelled): the common measure (Art. 1), the outline plan and its four-year review (Art. 2), the plan's content and the three adviser kinds (Art. 3), the Commission's approval (Art. 4), the training (Arts. 6 and 7), the rates, amounts, six-year limit and 60 % share (Art. 11), the reimbursement deadline (Art. 12), the annual report (Art. 13) and entry into force (Art. 15). The Annex is not modelled."
+    "note": "All articles modelled. Outside the model: the Annex.",
+    "annexes": "partial"
   }
 }

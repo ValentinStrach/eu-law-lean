@@ -19,6 +19,8 @@
       "2",
       "3",
       "4",
+      "5",
+      "6",
       "7",
       "8",
       "9",
@@ -26,6 +28,7 @@
       "11"
     ],
     "partly": [],
-    "note": "9 of 11 covered: the five domains paired one-to-one with the five Annexes, the sources and transmission forms, confidentiality, the seven quality dimensions, the definitions, the implementing measures and the committee, and entry into force. Arts. 5 and 6 (methodology, pilot studies) are described only; the Annexes' variables are not modelled."
+    "note": "All articles modelled. Outside the model: the variables of the Annexes.",
+    "annexes": "partial"
   }
 }

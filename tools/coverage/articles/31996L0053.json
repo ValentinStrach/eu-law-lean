@@ -30,25 +30,27 @@
       "3",
       "4",
       "5",
+      "6",
+      "7",
       "8b",
       "9a",
       "10",
       "10b",
       "10c",
+      "10d",
+      "10e",
+      "10f",
       "10g",
       "10h",
+      "10i",
       "10j",
       "11",
       "12",
       "13"
     ],
-    "note": "consolidated version 01996L0053-20190814; no later amending act recorded by CELLAR; penalties (Art. 10e) and shipper's statement (Art. 10f) not modelled",
-    "partly": [
-      "6",
-      "7",
-      "10d",
-      "10i"
-    ],
-    "version": "01996L0053-20190814"
+    "note": "All articles modelled. Outside the model: the plate of Annex III, the test procedures of Annex II, the correlation table of Annex V and the delegated acts on alternative fuels.",
+    "partly": [],
+    "version": "01996L0053-20190814",
+    "annexes": "partial"
   }
 }

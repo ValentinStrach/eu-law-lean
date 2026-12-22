@@ -12,9 +12,14 @@
     ],
     "covered": [
       "1",
-      "2"
+      "2",
+      "32",
+      "33",
+      "34",
+      "3",
+      "35"
     ],
     "partly": [],
-    "note": "The Regulation's two articles are covered. The attached Decision amends the origin protocol (its new Articles 31 to 35): the nine endorsement phrases and eight duplicate words, the six-month transitional deadline, the Canary Islands/Ceuta/Melilla regime and the Spanish customs authority are modelled from those amended articles; the remaining technical amendments are not."
+    "note": "All articles modelled."
   }
 }

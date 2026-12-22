@@ -26,6 +26,8 @@
     ],
     "covered": [
       "1",
+      "2",
+      "3",
       "4",
       "5",
       "6",
@@ -46,6 +48,7 @@
       "21"
     ],
     "partly": [],
-    "note": "19 of 21 covered: the six mesh species and the mesh boundary (Arts. 4 and 5), the gunnari trigger with its strict kg and percentage boundaries, the five-mile five-day avoidance, the 92-day closure with all four boundaries, the observers and the committee (Arts. 6 to 20), and entry on the seventh day (Art. 21). Arts. 2 and 3 (definitions, permitted gear) are described only. The Annexes' tables are not modelled."
+    "note": "All articles modelled. Outside the model: the tables of the Annexes.",
+    "annexes": "partial"
   }
 }

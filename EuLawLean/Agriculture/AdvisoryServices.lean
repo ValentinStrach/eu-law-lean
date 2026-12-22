@@ -30,7 +30,11 @@ Checked figures and rules:
   year.
 * Art. 15: entry into force on the third day following publication.
 
-Assumptions: amounts in ECU, rates in whole percents. Not modelled: the Annex.
+Assumptions: amounts in ECU, rates in whole percents.
+
+The last part of the module covers the inter-regional body (Art. 5), the use of the advisers and
+its yearly notification (Art. 8), duration and cost (Art. 10) and the committee procedure
+(Art. 14), on the consolidated text. Outside the model: the Annex.
 -/
 
 namespace EuLaw.Agriculture.AdvisoryServices
@@ -130,5 +134,132 @@ def adopted : Date := ⟨1979, 2, 6⟩
 
 /-- Eight days. -/
 theorem eight_days : published.toDays - adopted.toDays = 8 := by decide
+
+/-! ## The inter-regional body, the use of the advisers, the cost and the committee
+    (Arts. 5, 8, 10 and 14) -/
+
+/-- Art. 5(1): the functions of the inter-regional body, points (a) to (d). -/
+inductive BodyFunction where
+  /-- Point (a): basic and advanced training of leaders, general and specialist advisers. -/
+  | training
+  /-- Point (b): training programmes, with research and advisory staff and universities. -/
+  | trainingProgrammes
+  /-- Point (c): periodic seminars of advisers and teaching staff. -/
+  | seminars
+  /-- Point (d): study of advisory techniques and training requirements. -/
+  | advisoryTechniques
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1): the four functions of the text; "in particular" leaves room for others. -/
+def bodyFunctions : List BodyFunction :=
+  [.training, .trainingProgrammes, .seminars, .advisoryTechniques]
+
+/-- Art. 5(1): the list is complete. -/
+theorem all_functions (f : BodyFunction) : f ∈ bodyFunctions := by cases f <;> decide
+
+/-- Art. 5(2): the teaching staff: a permanent staff qualified in the fields of Art. 7(1), and
+    temporary staff only where necessary and only for special subjects. -/
+def staffOk (permanentQualified temporaryUsed necessary specialSubject : Bool) : Bool :=
+  permanentQualified && (!temporaryUsed || (necessary && specialSubject))
+
+/-- Art. 5(2): temporary teachers never replace the permanent staff. -/
+theorem permanent_staff_needed (t n s : Bool) : staffOk false t n s = false := rfl
+
+/-- Art. 8(3): the two items of the notification Italy makes, where appropriate every year. -/
+structure AdviserNotification where
+  /-- First indent: action to keep the advisers wholly on advice, without administrative or other
+      unrelated work. -/
+  exclusiveAdviceAction : Bool
+  /-- Second indent: advisers trained that year in each area: general, specialist, managers. -/
+  distribution : List (String × Nat × Nat × Nat)
+  deriving DecidableEq, Repr
+
+/-- Art. 8(2) and (3): the advisers of a year, all areas and all three kinds together. -/
+def AdviserNotification.total (n : AdviserNotification) : Nat :=
+  (n.distribution.map (fun (_, g, s, m) => g + s + m)).sum
+
+/-- Art. 8(1) to (3): the notification is complete and its figures reach the 60 % share of the
+    Mezzogiorno. -/
+def AdviserNotification.ok (n : AdviserNotification) (inMezzogiorno : Nat) : Bool :=
+  n.exclusiveAdviceAction && !n.distribution.isEmpty &&
+    decide (60 * n.total ≤ 100 * inMezzogiorno)
+
+/-- Art. 8(3): 100 advisers notified in two areas, 60 of them in the Mezzogiorno. -/
+theorem notification_example :
+    AdviserNotification.ok ⟨true, [("Puglia", 40, 15, 5), ("Veneto", 25, 10, 5)]⟩ 60 = true ∧
+      AdviserNotification.ok ⟨true, [("Puglia", 40, 15, 5), ("Veneto", 25, 10, 5)]⟩ 59 = false := by
+  decide
+
+/-- Art. 8(4): the Commission gives its opinion on the notified action under the procedure of
+    Art. 14. -/
+def opinionProcedureArticle : Nat := 14
+
+/-- Art. 8(2): at least 60 % of the advisers trained under Art. 7(1) are used in the
+    Mezzogiorno: the smallest number that satisfies the rule. -/
+def mezzogiornoMinimum (trained : Nat) : Nat := (trained * 60 + 99) / 100
+
+/-- Art. 8(2): the minimum reaches 60 %, and one adviser fewer does not. -/
+theorem mezzogiorno_minimum (n : Nat) :
+    60 * n ≤ 100 * mezzogiornoMinimum n ∧
+      (0 < n → 100 * (mezzogiornoMinimum n - 1) < 60 * n) := by
+  unfold mezzogiornoMinimum
+  omega
+
+/-- Art. 10(1): the common measure lasts 12 years from the date on which the Regulation
+    applies. -/
+def measureEnd (application : Date) : Date := application.addMonths 144
+
+/-- Art. 10(2): the total estimated cost to the Fund, in European units of account. -/
+def estimatedCostEua : Nat := 66000000
+
+/-- Art. 10(1) and (2): 66 million over 12 years is an average of 5,5 million a year. -/
+theorem average_cost : estimatedCostEua / 12 = 5500000 := by decide
+
+/-- Art. 14(2), consolidated text: the majority of Art. 148(2) of the Treaty for decisions on a
+    proposal from the Commission: 62 of the 87 weighted votes of the fifteen Member States of
+    1995 (41 votes in the original text of 1979). The chairman does not vote. -/
+def committeeMajority : Nat := 62
+
+/-- Art. 14(2): the weighted votes from 1 January 1995. -/
+def totalVotes : Nat := 87
+
+/-- Art. 14(2): two opposite opinions can never both reach the majority. -/
+theorem no_two_majorities (f a : Nat) (h : f + a ≤ totalVotes) :
+    ¬ (committeeMajority ≤ f ∧ committeeMajority ≤ a) := by
+  simp only [totalVotes, committeeMajority] at *
+  omega
+
+/-- Art. 14(2): what the committee did within the time limit set by its chairman. -/
+inductive CommitteeOpinion where
+  | favourable
+  | unfavourable
+  | none
+  deriving DecidableEq, Repr
+
+/-- Art. 14(2): the opinion, from the votes for and against the draft. -/
+def committeeOpinion (votesFor votesAgainst : Nat) : CommitteeOpinion :=
+  if committeeMajority ≤ votesFor then .favourable
+  else if committeeMajority ≤ votesAgainst then .unfavourable
+  else .none
+
+/-- Art. 14(3): the Commission adopts its measures at once in every case; they are communicated
+    to the Council only when they are not in accordance with an opinion delivered. -/
+def communicatedToCouncil : CommitteeOpinion → Bool
+  | .unfavourable => true
+  | _ => false
+
+/-- Art. 14(3): how long the Commission may defer, and the Council may decide otherwise: one
+    month from the communication. -/
+def councilDeadline (communication : Date) : Date := communication.addMonths 1
+
+/-- Art. 14(3): the measures in force once the Council's month is over. -/
+def finalMeasure {α : Type} (commission : α) (o : CommitteeOpinion) (council : Option α) : α :=
+  if communicatedToCouncil o then council.getD commission else commission
+
+/-- Art. 14(3): management committee procedure: without an adverse opinion, or without a Council
+    decision, the measures of the Commission stand. -/
+theorem commission_measure_stands {α : Type} (c : α) (d : Option α) :
+    finalMeasure c .favourable d = c ∧ finalMeasure c .none d = c ∧
+      finalMeasure c .unfavourable none = c := ⟨rfl, rfl, rfl⟩
 
 end EuLaw.Agriculture.AdvisoryServices

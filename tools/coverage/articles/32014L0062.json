@@ -18,6 +18,7 @@
       "16"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
@@ -25,17 +26,16 @@
       "6",
       "7",
       "8",
-      "10",
-      "13",
-      "15"
-    ],
-    "note": "Consolidated version 02014L0062-20241104 read on EUR-Lex; its only amending act, Directive (EU) 2024/2808, deleted Art. 11 (statistics). Art. 3(2) offences read as subject to Art. 5(2) only; Art. 5(5) read literally (Art. 3(1)(b) only); intent, fraud, knowledge, without delay and effectiveness are Boolean inputs.",
-    "partly": [
-      "1",
       "9",
+      "10",
       "12",
-      "14"
+      "13",
+      "14",
+      "15",
+      "16"
     ],
+    "note": "All articles modelled.",
+    "partly": [],
     "version": "02014L0062-20241104"
   }
 }

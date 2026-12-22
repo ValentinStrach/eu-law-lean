@@ -102,6 +102,9 @@ Court of Justice is linked to the Directive by CELLAR; none is cited.
 * Art. 13a(6): entry into force of a delegated act is a condition (no objection within the
   period, or early clearance by both institutions), not a fixed date; the model gives the earliest
   date on which the condition can be met.
+
+The last part of the module completes Arts. 1, 10, 12, 13, 13b, 15 and 16. Outside the model: the
+technical entries of the Annex.
 -/
 
 namespace EuLaw.Security.DefenceTransfers
@@ -818,7 +821,7 @@ inductive Infringement where
   deriving DecidableEq, Repr
 
 /-- Art. 16: every infringement of the national provisions must carry effective, proportionate
-    and dissuasive penalties (the qualitative standard is not modelled). -/
+    and dissuasive penalties (the qualities of each rule: `PenaltyRule`). -/
 def penaltyRequired (_ : Infringement) : Bool := true
 
 /-! ## Dates (Arts. 17 to 19) -/
@@ -852,5 +855,117 @@ theorem timeline_order : inForce < transposition ∧ transposition < application
 /-- Art. 20 of 32009L0043: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art20Addressees : List String := ["Member States"]
+
+/-! ## Subject matter, cooperation, urgent acts, safeguards and penalties
+    (Arts. 1, 10, 12, 13, 13b, 15 and 16) -/
+
+/-- Art. 1(1) and (2): the movements of defence-related products. -/
+inductive Movement where
+  /-- Art. 1(1): between Member States. -/
+  | intraUnionTransfer
+  /-- Art. 1(2): to a third country. -/
+  | export
+  deriving DecidableEq, Repr
+
+/-- Art. 1(1) and (2): the simplified rules cover transfers; export policy stays at the discretion
+    of the Member States. -/
+def governedByDirective : Movement → Bool
+  | .intraUnionTransfer => true
+  | .export => false
+
+/-- Art. 1(3): the Treaty provisions that take precedence: Arts. 30 and 296 EC, now Arts. 36 and
+    346 TFEU. -/
+def treatyReservations : List (Nat × Nat) := [(30, 36), (296, 346)]
+
+/-- Art. 1(4): intergovernmental cooperation goes on, whilst complying with the Directive. -/
+def cooperationLawful (compliesWithDirective : Bool) : Bool := compliesWithDirective
+
+/-- Art. 10: products received without export limitations need no declaration, and missing consent
+    of the originating State makes the export application irregular. -/
+theorem export_limits (d c o : Bool) :
+    exportApplicationCompliant false d c o = true ∧
+      exportApplicationCompliant true d true false = false := by
+  cases d <;> cases c <;> cases o <;> decide
+
+/-- Art. 12: cooperation between the national authorities: direct, and in liaison with the
+    Commission. -/
+def informationExchangeOk (direct commissionLiaison : Bool) : Bool := direct && commissionLiaison
+
+/-- Arts. 13 and 13b: the two routes for a delegated act updating the Annex. -/
+inductive ActRoute where
+  | ordinary
+  | urgency
+  deriving DecidableEq, Repr
+
+/-- Art. 13, second paragraph: the urgency procedure needs imperative grounds of urgency. -/
+def routeFor (imperativeUrgency : Bool) : ActRoute :=
+  if imperativeUrgency then .urgency else .ordinary
+
+/-- Art. 13b(1): the notification of an urgent act states the reasons for the urgency. -/
+def notificationOk (r : ActRoute) (reasonsStated : Bool) : Bool :=
+  match r with
+  | .ordinary => true
+  | .urgency => reasonsStated
+
+/-- Art. 13b(1): an urgent act notified without reasons is irregular. -/
+theorem urgency_needs_reasons : notificationOk (routeFor true) false = false := rfl
+
+/-- Art. 13b(2): after an objection of either institution the Commission repeals the act. -/
+theorem objection_repeals (parliament council : Bool) :
+    urgentActApplies (parliament || council) = true ↔ parliament = false ∧ council = false := by
+  cases parliament <;> cases council <;> decide
+
+/-- Art. 15(1): the grounds on which a licensing Member State informs the other one and asks for a
+    verification. -/
+inductive SafeguardGround where
+  /-- Serious risk that the certified recipient breaks a condition of the general licence. -/
+  | recipientNonCompliance
+  | publicPolicy
+  | publicSecurity
+  | essentialSecurityInterests
+  deriving DecidableEq, Repr
+
+/-- Art. 15: the state of a safeguard measure. -/
+structure SafeguardMeasure where
+  ground : Option SafeguardGround
+  verificationRequested : Bool
+  doubtsPersist : Bool
+  /-- Art. 15(2): the other Member States and the Commission informed of the reasons. -/
+  reasonsNotified : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 15(1) and (2): the suspension is lawful. -/
+def SafeguardMeasure.lawful (m : SafeguardMeasure) : Bool :=
+  m.ground.isSome && safeguardSuspensionAllowed m.verificationRequested m.doubtsPersist &&
+    m.reasonsNotified
+
+/-- Art. 15(2): once the measure is no longer justified the Member State that adopted it may lift
+    it; no other State may. -/
+def mayLift (requestingState adoptingState : String) (stillJustified : Bool) : Bool :=
+  requestingState == adoptingState && !stillJustified
+
+/-- Art. 15(1): without one of the grounds no suspension is lawful. -/
+theorem ground_needed (v d r : Bool) : SafeguardMeasure.lawful ⟨none, v, d, r⟩ = false := by
+  simp [SafeguardMeasure.lawful]
+
+/-- Art. 16: a penalty rule of national law, with the three qualities the text requires. -/
+structure PenaltyRule where
+  infringement : Infringement
+  effective : Bool
+  proportionate : Bool
+  dissuasive : Bool
+  implemented : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 16: the penalties of a Member State cover the given infringements, each with a rule that
+    has the three qualities and is implemented. -/
+def penaltiesCover (rules : List PenaltyRule) (infringements : List Infringement) : Bool :=
+  infringements.all fun i => rules.any fun r =>
+    r.infringement == i && r.effective && r.proportionate && r.dissuasive && r.implemented
+
+/-- Art. 16: a law silent on false information under Art. 10 is incomplete. -/
+theorem art10_penalty_needed :
+    penaltiesCover [⟨.falseInfoArt8_1, true, true, true, true⟩]
+      [.falseInfoArt8_1, .falseInfoArt10] = false := by decide
 
 end EuLaw.Security.DefenceTransfers

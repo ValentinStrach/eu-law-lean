@@ -94,6 +94,9 @@ Not modelled: the annex lists of names (only the counts after the latest changes
 the content of the Common Military List and of the annexes of goods (the classes are inputs),
 penalties (national law and Directive (EU) 2024/1226), the processing of personal data, the
 designation of competent authorities.
+
+For Regulation 314/2004 (Zimbabwe) the definitions, information duties, competent authorities,
+Annex II and penalties (Arts. 1, 8 and 10 to 12) are modelled at the end of the module.
 -/
 
 namespace EuLaw.Sanctions.AfricaA
@@ -1318,5 +1321,126 @@ def art12Publication : EuLaw.Time.Date := ⟨2005, 7, 23⟩
 
 /-- Art. 12 of 32005R1183: entry into force on the day of its publication, that is 23 July 2005. -/
 def art12EntryIntoForce : EuLaw.Time.Date := ⟨2005, 7, 23⟩
+
+namespace Zimbabwe314
+
+/-- 314/2004 Art. 1: the defined terms; the freezing definitions of points (c) and (e) are idle
+    since the asset freeze was deleted in 2026. -/
+inductive Term where
+  /-- Art. 1(a). -/
+  | technicalAssistance
+  /-- Art. 1(b). -/
+  | funds
+  /-- Art. 1(c). -/
+  | freezingOfFunds
+  /-- Art. 1(d). -/
+  | economicResources
+  /-- Art. 1(e). -/
+  | freezingOfEconomicResources
+  deriving DecidableEq, Repr
+
+/-- 314/2004 Arts. 1 and 6: whether the operative Articles still use a term. -/
+def Term.stillUsed : Term → Bool
+  | .freezingOfFunds | .freezingOfEconomicResources => hasAssetFreeze
+  | _ => true
+
+/-- 314/2004 Art. 1: today the two freezing definitions have no rule to serve. -/
+theorem idle_terms :
+    Term.freezingOfFunds.stillUsed = false ∧ Term.technicalAssistance.stillUsed = true := by decide
+
+/-- 314/2004 Art. 1(a): forms of technical assistance; verbal forms are included. -/
+inductive AssistanceForm where
+  | instruction
+  | advice
+  | training
+  | knowledgeOrSkills
+  | consulting
+  deriving DecidableEq, Repr
+
+/-- 314/2004 Art. 1(a): technical support related to a technical service, in any form, verbal or
+    not. -/
+def isTechnicalAssistance (technicalService : Bool) (_f : AssistanceForm) (_verbal : Bool) : Bool :=
+  technicalService
+
+/-- 314/2004 Art. 8(1)(a): the links of a person with the Member State that receives the
+    information (nationality added by Regulation 2026/384). -/
+structure PersonLink where
+  resident : Bool
+  located : Bool
+  national : Bool
+  deriving DecidableEq, Repr
+
+/-- 314/2004 Art. 8(1)(a): the authority of a Member State is competent for the person. -/
+def PersonLink.reportsHere (l : PersonLink) : Bool := l.resident || l.located || l.national
+
+/-- 314/2004 Art. 8(1): information supplied immediately to that authority, transmitted to the
+    Commission directly or through it, and cooperation in the verification. -/
+def informationDutyMet (suppliedImmediately toCommission cooperates : Bool) : Bool :=
+  suppliedImmediately && toCommission && cooperates
+
+/-- 314/2004 Arts. 8(3) and 10b: use only for the purposes for which the information was
+    provided or received. -/
+def useAllowed (purposes : List String) (use : String) : Bool := purposes.contains use
+
+/-- 314/2004 Art. 8(2): what the Commission received directly goes to the Member State
+    concerned. -/
+def forwarded (receivedDirectly : Bool) (concerned : String) : Option String :=
+  if receivedDirectly then some concerned else none
+
+/-- 314/2004 Art. 10: the subjects of mutual information between Commission and Member States. -/
+inductive Shared where
+  /-- Art. 10(1)(a): authorisations under the derogations. -/
+  | authorisations
+  /-- Art. 10(1)(b): violation and enforcement problems, national judgments. -/
+  | violationsAndJudgments
+  /-- Art. 10(2): other information that might affect the implementation, immediately. -/
+  | otherRelevant
+  deriving DecidableEq, Repr
+
+/-- 314/2004 Art. 10: "immediately" is written in paragraph 2 only, since the 2026 amendment. -/
+def immediateRequired : Shared → Bool
+  | .otherRelevant => true
+  | _ => false
+
+/-- 314/2004 Art. 10a: a competent authority: designated and identified on the website of
+    Annex II, notified with its contact details, later changes included. -/
+def authorityRegular (designated onAnnexIIWebsite notified changesNotified : Bool) : Bool :=
+  designated && onAnnexIIWebsite && notified && changesNotified
+
+/-- 314/2004 Art. 10a(3): the contact details for communications to the Commission. -/
+def commissionAddressSource : String := "Annex II"
+
+/-- 314/2004 Art. 11: the Commission amends Annex II; its power over Annex III disappeared with
+    that Annex. -/
+def commissionMayAmend (annex : String) : Bool := annex == "II"
+
+/-- 314/2004 Art. 11: no other Annex. -/
+theorem only_annex_II : commissionMayAmend "II" = true ∧ commissionMayAmend "III" = false := by
+  decide
+
+/-- 314/2004 Art. 12: national rules on penalties. -/
+structure PenaltyRules where
+  effective : Bool
+  proportionate : Bool
+  dissuasive : Bool
+  /-- Criminal penalties are included as appropriate. -/
+  criminalAppropriate : Bool
+  criminalIncluded : Bool
+  /-- Measures for the confiscation of the proceeds of infringements. -/
+  confiscation : Bool
+  /-- Art. 12(2): notified without delay, with later amendments. -/
+  notified : Bool
+  deriving DecidableEq, Repr
+
+/-- 314/2004 Art. 12: every requirement is met. -/
+def PenaltyRules.ok (p : PenaltyRules) : Bool :=
+  p.effective && p.proportionate && p.dissuasive &&
+    (!p.criminalAppropriate || p.criminalIncluded) && p.confiscation && p.notified
+
+/-- 314/2004 Art. 12(1): rules without confiscation of the proceeds are insufficient. -/
+theorem confiscation_needed (p : PenaltyRules) (h : p.confiscation = false) : p.ok = false := by
+  simp [PenaltyRules.ok, h]
+
+end Zimbabwe314
 
 end EuLaw.Sanctions.AfricaA

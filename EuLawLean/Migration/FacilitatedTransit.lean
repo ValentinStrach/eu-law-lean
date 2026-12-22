@@ -60,12 +60,13 @@ text: the Regulation has never been amended. No pending proposal is modelled.
 * The issuing conditions of Art. 4 (valid document, entry alert, threat, valid reasons) are
   Boolean inputs.
 
-Not modelled: the uniform formats of Regulation (EC) No 694/2003 (Art. 2(3)), the documentation
-of the need for frequent travel and the forms of Annexes I and II (Art. 5(1), third sentence,
-(3), (4)), refusal procedures and appeals under national law (Art. 8(1)), the subsidiary
-application of the Schengen visa acquis (Art. 10), and the amendments to the Common Consular
-Instructions and the Common Manual (Art. 11), which are spent since those instruments were
-replaced by the Visa Code (Regulation (EC) No 810/2009) and the Schengen Borders Code.
+The last part of the module covers the uniform formats (Art. 2(3)), the motives for frequent
+travel and the two forms (Art. 5(1), (3), (4)), refusals under national law (Art. 8(1)), the
+subsidiary visa acquis (Art. 10) and the two amendments of Art. 11, spent since the Common
+Consular Instructions and the Common Manual were replaced by the Visa Code (Regulation (EC) No
+810/2009) and the Schengen Borders Code.
+
+Outside the model: the layout of the forms of Annexes I and II.
 -/
 
 namespace EuLaw.Migration.FacilitatedTransit
@@ -363,5 +364,119 @@ inductive Penalty where
 revoking the document. -/
 def penaltiesComply (ps : List Penalty) : Bool :=
   ps.contains .cancellation || ps.contains .revocation
+
+/-! ## Applications, refusals and the visa acquis (Arts. 2(3), 5, 8, 10 and 11) -/
+
+/-- Art. 2(3): FTDs and FRTDs are issued in the uniform formats of Regulation (EC) No 694/2003. -/
+def formatOk (uniformFormat : Bool) : Bool := uniformFormat
+
+/-- Art. 5(1), third sentence: the motives an applicant documents when frequent travel has to be
+    shown. -/
+inductive FrequentTravelMotive where
+  | familyLinks
+  | social
+  | economic
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1), third sentence: documents on at least one motive are produced when the authorities
+    find it appropriate. -/
+def frequentTravelShown (asked : Bool) (documented : List FrequentTravelMotive) : Bool :=
+  !asked || !documented.isEmpty
+
+/-- Art. 5(1): a request for documents left without any fails. -/
+theorem no_motive_documented : frequentTravelShown true [] = false := rfl
+
+/-- Art. 5(3) and (4): the support of the application: the standard form of Annex I for the FTD,
+    the Personal Data Sheet of Annex II for the FRTD. -/
+inductive ApplicationForm where
+  | annexIForm
+  | annexIIPersonalDataSheet
+  deriving DecidableEq, Repr
+
+/-- Art. 5(3) and (4): the form for each document. -/
+def applicationForm : Kind → ApplicationForm
+  | .ftd => .annexIForm
+  | .frtd => .annexIIPersonalDataSheet
+
+/-- Art. 5(4): where a Personal Data Sheet is filled in. -/
+inductive SheetMoment where
+  | beforeBoarding
+  | onBoard
+  deriving DecidableEq, Repr
+
+/-- Art. 5(4): the steps of an FRTD application, on a common clock in hours. -/
+structure FrtdSteps where
+  ticketRequest : Nat
+  /-- Electronic transmission of the basic personal data. -/
+  basicDataSent : Option Nat
+  sheetFilled : Nat
+  sheetMoment : SheetMoment
+  affixing : Nat
+  entry : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 5(4): on board, the sheet is filled in before the affixing and before the entry into
+    the transit State, and only if the basic data were sent when the ticket was requested. -/
+def FrtdSteps.ok (s : FrtdSteps) : Bool :=
+  decide (s.sheetFilled < s.affixing) && decide (s.sheetFilled < s.entry) &&
+    (match s.sheetMoment with
+      | .beforeBoarding => true
+      | .onBoard => s.basicDataSent == some s.ticketRequest)
+
+/-- Art. 5(4): without the electronic transmission the sheet cannot be filled in on board. -/
+theorem onboard_needs_transmission (s : FrtdSteps) (h : s.basicDataSent = none)
+    (hb : s.sheetMoment = .onBoard) : s.ok = false := by
+  simp [FrtdSteps.ok, h, hb]
+
+/-- Art. 5(4): an ordinary case: data sent with the ticket request, sheet filled in on board. -/
+theorem onboard_example :
+    FrtdSteps.ok ⟨0, some 0, 30, .onBoard, 31, 32⟩ = true := by decide
+
+/-- Art. 8(1): the refusals governed by national law: the refusal to examine and the refusal to
+    issue. -/
+inductive ConsularRefusal where
+  | toExamine
+  | toIssue
+  deriving DecidableEq, Repr
+
+/-- Arts. 8 and 10: the law that answers a question on an FTD or FRTD. -/
+inductive ApplicableLaw where
+  | thisRegulation
+  | nationalLaw
+  | schengenVisaAcquis
+  deriving DecidableEq, Repr
+
+/-- Art. 8(1): the procedures and the appeal follow the national law of the Member State whose
+    consular post refused. -/
+def refusalLaw : ConsularRefusal → ApplicableLaw
+  | .toExamine | .toIssue => .nationalLaw
+
+/-- Art. 10: the Schengen visa acquis applies where the Regulation has no specific rule. -/
+def applicableLaw (specificRule : Option ApplicableLaw) : ApplicableLaw :=
+  specificRule.getD .schengenVisaAcquis
+
+/-- Art. 10: a specific rule always comes first, and refusals have one. -/
+theorem specific_rule_first (l : ApplicableLaw) (r : ConsularRefusal) :
+    applicableLaw (some l) = l ∧ applicableLaw (some (refusalLaw r)) = .nationalLaw ∧
+      applicableLaw none = .schengenVisaAcquis := by
+  cases r <;> exact ⟨rfl, rfl, rfl⟩
+
+/-- Art. 11: an amendment of a Schengen instrument: the point added to its Part I and the annex
+    that receives the text of Regulations 693/2003 and 694/2003. -/
+structure SchengenAmendment where
+  instrument : String
+  pointAdded : String
+  annexAdded : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 11(1) and (2): the two amendments, both spent since the Visa Code and the Schengen
+    Borders Code replaced the instruments. -/
+def schengenAmendments : List SchengenAmendment :=
+  [⟨"Common Consular Instructions", "2.5", 17⟩, ⟨"Common Manual", "3.4", 15⟩]
+
+/-- Art. 11: both instruments give the FTD and the FRTD the same value as a visa. -/
+def sameValueAsVisa : Kind → Bool
+  | .ftd | .frtd => true
 
 end EuLaw.Migration.FacilitatedTransit

@@ -34,7 +34,8 @@ Checked figures and rules:
 
 Assumptions: none. Note that the phrase spellings here differ slightly from those of the
 Cyprus Decision: the same lists are reproduced with different typos in the two texts, each
-modelled from its own text. Not modelled: the Annexes.
+modelled from its own text. The last part of the module
+states the origin rules in full (new Arts. 32 to 35 of the Protocol, with its Art. 3(1) and (3)).
 -/
 
 namespace EuLaw.Trade.IsraelSpainOriginRules
@@ -151,5 +152,69 @@ def appliesFrom : Date := ⟨1992, 1, 1⟩
 
 /-- The 154-day gap, computed. -/
 theorem delayed : appliesFrom.toDays = entryDate.toDays + 154 := by decide
+
+/-! ## Origin rules in full (Protocol, new Arts. 32 to 35) -/
+
+/-- Art. 32: the Protocol applies mutatis mutandis to products of the Canary Islands, Ceuta and
+    Melilla, subject to the particular conditions of Arts. 34, 35 and 36. -/
+def specialConditionArticles : List Nat := [34, 35, 36]
+
+/-- Art. 34(2): where a product is obtained. -/
+inductive Territory where
+  | canaryCeutaMelilla
+  | israel
+  | community
+  deriving DecidableEq, Repr
+
+/-- Art. 34(2): how a product was made. -/
+structure Making where
+  whollyObtained : Bool := false
+  /-- Sufficient working or processing, Art. 3(1) of the Protocol. -/
+  sufficientWorking : Bool := false
+  /-- The other products used originate in one of the other territories. -/
+  inputsOriginateElsewhere : Option Territory := none
+  /-- The working exceeds the insufficient operations of Art. 3(3). -/
+  exceedsInsufficient : Bool := false
+  /-- Transported in conformity with Art. 5 of the Protocol. -/
+  transportOk : Bool := true
+  deriving DecidableEq, Repr
+
+/-- Art. 34(2)(a) and (b): the product originates in the Canary Islands group or in Israel. The
+    condition of Art. 3(1) of the Protocol is waived for products originating in another of the
+    three territories, provided the working exceeds that of Art. 3(3). -/
+def originatesIn (place : Territory) (m : Making) : Bool :=
+  place != .community && m.transportOk &&
+    (m.whollyObtained || m.sufficientWorking ||
+      (match m.inputsOriginateElsewhere with
+        | some t => t != place && m.exceedsInsufficient
+        | none => false))
+
+/-- Art. 34(2): the transport condition comes before every route to origin. -/
+theorem transport_needed (p : Territory) (m : Making) (h : m.transportOk = false) :
+    originatesIn p m = false := by
+  simp [originatesIn, h]
+
+/-- Art. 34(2)(b)(ii): Community products worked in Israel beyond the insufficient operations
+    become Israeli without the sufficient working of Art. 3(1). -/
+theorem community_inputs_in_israel :
+    originatesIn .israel
+        { inputsOriginateElsewhere := some .community, exceedsInsufficient := true } = true ∧
+      originatesIn .israel { inputsOriginateElsewhere := some .community } = false := by decide
+
+/-- The earlier Boolean rule is the general rule for transported products of the Canary Islands
+    group made from Israeli products (Art. 34(2)(a)(ii)). -/
+theorem agrees_with_canaryOriginating (s e : Bool) :
+    originatesIn .canaryCeutaMelilla
+        { sufficientWorking := s, inputsOriginateElsewhere := some .israel,
+          exceedsInsufficient := e } = canaryOriginating s true e := by
+  cases s <;> cases e <;> rfl
+
+/-- Art. 34(5): the products of List C are temporarily outside the Protocol, except for
+    administrative cooperation. -/
+def protocolApplies (listC cooperationProvision : Bool) : Bool := !listC || cooperationProvision
+
+/-- Art. 34(5): origin rules do not reach List C products, cooperation does. -/
+theorem listC_products :
+    protocolApplies true false = false ∧ protocolApplies true true = true := by decide
 
 end EuLaw.Trade.IsraelSpainOriginRules

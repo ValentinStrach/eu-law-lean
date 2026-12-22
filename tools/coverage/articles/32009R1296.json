@@ -25,6 +25,7 @@
     "covered": [
       "1",
       "2",
+      "3",
       "4",
       "5",
       "6",
@@ -42,9 +43,7 @@
       "18",
       "19"
     ],
-    "partly": [
-      "3"
-    ],
-    "note": "18 of 19 articles fully covered (never consolidated, plain CELEX version). Art. 3 is partly covered: its three effect dates are modelled, the correction coefficient table is not (several cells empty by construction)."
+    "partly": [],
+    "note": "All articles modelled."
   }
 }

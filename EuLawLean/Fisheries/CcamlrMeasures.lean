@@ -32,7 +32,9 @@ Checked figures and rules:
 * Art. 20: the committee procedure.
 * Art. 21: entry into force on the seventh day following publication.
 
-Assumptions: none. Not modelled: the Annexes' tables (mesh sizes and by-catch rules).
+Assumptions: Art. 3(5) is modelled by its corners and a bounding box, since two sides follow the
+Australia-France delimitation line. Outside the model: the Annexes' tables (mesh sizes and
+by-catch rules).
 -/
 
 namespace EuLaw.Fisheries.CcamlrMeasures
@@ -150,5 +152,149 @@ theorem mesh_at_min : meshAllowed 80 80 = true := by decide
 
 /-- Below, not. -/
 theorem mesh_below : meshAllowed 80 79 = false := by decide
+
+/-! ## Definitions (Art. 2) -/
+
+/-- Art. 2(b): a corner of the Antarctic convergence: latitude south, longitude in degrees east
+    (0 to 360, so 50° W is 310). -/
+structure Corner where
+  south : Nat
+  east : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 2(b): the line joining the points along parallels and meridians. -/
+def antarcticConvergence : List Corner :=
+  [⟨50, 0⟩, ⟨50, 30⟩, ⟨45, 30⟩, ⟨45, 80⟩, ⟨55, 80⟩, ⟨55, 150⟩, ⟨60, 150⟩, ⟨60, 310⟩, ⟨50, 310⟩,
+   ⟨50, 360⟩]
+
+/-- Art. 2(b): two consecutive points share a parallel or a meridian. -/
+def alongGrid : List Corner → Bool
+  | a :: b :: rest => (a.south == b.south || a.east == b.east) && alongGrid (b :: rest)
+  | _ => true
+
+/-- Art. 2(b): the line follows the grid and closes around the pole. -/
+theorem convergence_closes :
+    alongGrid antarcticConvergence = true ∧
+      antarcticConvergence.head?.map (·.south) = antarcticConvergence.getLast?.map (·.south) := by
+  decide
+
+/-- Art. 2(b): the latitude of the line at a longitude, on the sectors between meridians. -/
+def convergenceLatitude (east : Nat) : Nat :=
+  if east < 30 then 50 else if east < 80 then 45 else if east < 150 then 55
+  else if east < 310 then 60 else 50
+
+/-- Art. 2(b): the line reaches furthest north, 45° S, between 30° E and 80° E. -/
+theorem convergence_bounds (e : Nat) :
+    45 ≤ convergenceLatitude e ∧ convergenceLatitude e ≤ 60 := by
+  unfold convergenceLatitude
+  repeat' split
+  all_goals omega
+
+/-- Art. 2(c): a Community fishing vessel flies the flag of a Member State, is registered in the
+    Community and keeps on board catches from the Convention area. -/
+def communityVessel (memberStateFlag registeredInCommunity catchesOnBoard : Bool) : Bool :=
+  memberStateFlag && registeredInCommunity && catchesOnBoard
+
+/-- Art. 2(d): a fine-scale rectangle, half a degree of latitude by one degree of longitude: the
+    index of the rectangle, in half degrees and degrees from the north-west angle of the area. -/
+def fineScaleRectangle (minutesSouth minutesEast : Nat) : Nat × Nat :=
+  (minutesSouth / 30, minutesEast / 60)
+
+/-- Art. 2(d): two points 29 minutes of latitude apart may share a rectangle, two points 30
+    minutes apart never do. -/
+theorem rectangle_height (s e : Nat) :
+    fineScaleRectangle s e ≠ fineScaleRectangle (s + 30) e := by
+  simp [fineScaleRectangle]
+
+/-- Art. 2(e): what has been submitted to the CCAMLR on a fishery (species, method, sub-area). -/
+structure FisheryRecord where
+  /-- Point (i): distribution, abundance, population, potential yield and stock identity from
+      comprehensive research, surveys or exploratory fishing. -/
+  researchSubmitted : Bool
+  /-- Point (ii): catch and effort data. -/
+  catchDataSubmitted : Bool
+  /-- Point (iii): catch and effort data of the two most recent fishing seasons. -/
+  lastTwoSeasonsSubmitted : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 2(e): a new fishery lacks any one of the three kinds of data. -/
+def newFishery (r : FisheryRecord) : Bool :=
+  !r.researchSubmitted || !r.catchDataSubmitted || !r.lastTwoSeasonsSubmitted
+
+/-- Art. 2(e): only a complete record takes a fishery out of the definition. -/
+theorem not_new_iff (r : FisheryRecord) :
+    newFishery r = false ↔
+      r.researchSubmitted = true ∧ r.catchDataSubmitted = true ∧
+        r.lastTwoSeasonsSubmitted = true := by
+  simp [newFishery, and_assoc]
+
+/-- Art. 2(f): a former new fishery stays exploratory until the information allows (i) an
+    estimate of the yield, (ii) a review of the impact on related species and (iii) advice of
+    the Scientific Committee. -/
+def exploratoryFishery (formerlyNew yieldKnown impactKnown adviceKnown : Bool) : Bool :=
+  formerlyNew && !(yieldKnown && impactKnown && adviceKnown)
+
+/-- Art. 2(f): two of the three pieces of information are not enough to leave the status. -/
+theorem still_exploratory : exploratoryFishery true true true false = true := rfl
+
+/-! ## Permitted gear (Art. 3) -/
+
+/-- Art. 3: fishing gears. -/
+inductive Gear where
+  | longline
+  | pot
+  | trawl
+  | bottomTrawl
+  deriving DecidableEq, Repr
+
+/-- Art. 3: the fisheries with a list of permitted gears. -/
+inductive Fishery where
+  /-- Art. 3(1): Dissostichus eleginoides in sub-area 48.3. -/
+  | eleginoides483
+  /-- Art. 3(2): Dissostichus eleginoides in division 58.5.2. -/
+  | eleginoides5852
+  /-- Art. 3(3): Champsocephalus gunnari in sub-area 48.3. -/
+  | gunnari483
+  /-- Art. 3(4): Champsocephalus gunnari in 58.5.2. -/
+  | gunnari5852
+  /-- Art. 3(6): crab in sub-area 48.3. -/
+  | crab483
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1) to (4) and (6): the gear is permitted. Bottom trawls are trawls, banned only in the
+    directed fishery of Art. 3(3). -/
+def gearPermitted : Fishery → Gear → Bool
+  | .eleginoides483, .longline | .eleginoides483, .pot => true
+  | .eleginoides5852, .trawl | .eleginoides5852, .bottomTrawl | .eleginoides5852, .longline => true
+  | .gunnari483, .trawl => true
+  | .gunnari5852, .trawl | .gunnari5852, .bottomTrawl => true
+  | .crab483, .pot => true
+  | _, _ => false
+
+/-- Art. 3(3) and (4): bottom trawls are the difference between the two gunnari fisheries. -/
+theorem bottom_trawl_difference :
+    gearPermitted .gunnari483 .bottomTrawl = false ∧
+      gearPermitted .gunnari5852 .bottomTrawl = true := by decide
+
+/-- Art. 3(1), (3) and (6): in sub-area 48.3 no gear serves the three fisheries. -/
+theorem no_common_gear_483 (g : Gear) :
+    (gearPermitted .eleginoides483 g && gearPermitted .gunnari483 g && gearPermitted .crab483 g)
+      = false := by
+  cases g <;> rfl
+
+/-- Art. 3(5): the corners of the area open in division 58.5.2, in minutes of latitude south and
+    longitude east; the first and last sides follow the Australia-France delimitation line. -/
+def openArea5852 : List (Nat × Nat) :=
+  [(53 * 60 + 25, 72 * 60 + 15), (53 * 60 + 25, 74 * 60), (52 * 60 + 40, 76 * 60),
+   (52 * 60, 76 * 60), (51 * 60, 74 * 60 + 30)]
+
+/-- Art. 3(5): the area lies between 51° and 53° 25' S and between 72° 15' and 76° E: a
+    necessary condition for a position to be in it. -/
+def withinOpenBox (minutesSouth minutesEast : Nat) : Bool :=
+  decide (3060 ≤ minutesSouth) && decide (minutesSouth ≤ 3205) &&
+    decide (4335 ≤ minutesEast) && decide (minutesEast ≤ 4560)
+
+/-- Art. 3(5): every corner given by the text is in that box. -/
+theorem corners_in_box : openArea5852.all (fun p => withinOpenBox p.1 p.2) = true := by decide
 
 end EuLaw.Fisheries.CcamlrMeasures

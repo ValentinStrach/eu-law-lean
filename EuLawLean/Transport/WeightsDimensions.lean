@@ -97,9 +97,13 @@ the weight of the mass of a tonne, 9,8 kN), shares in basis points.
   exception to be interpreted restrictively (para. 80); restrictions with far-reaching effects
   are not limited to "certain" roads (para. 85).
 
-Not modelled: the delegated acts on the list of alternative fuels (Art. 10b, fourth paragraph),
-penalties (Art. 10e), the shipper's statement (Art. 10f), the plate of Annex III, the test
-procedures of Annex II, the correlation table (Annex V).
+The last part of the module covers the weights columns of the proof of compliance (Art. 6), local
+road limits (Art. 7), yearly checks and weighing equipment (Art. 10d), penalties (Art. 10e), the
+shipper's statement (Art. 10f) and the committee (Art. 10i).
+
+Outside the model: the delegated acts on the list of alternative fuels (Art. 10b, fourth
+paragraph), the plate of Annex III, the test procedures of Annex II, the correlation table
+(Annex V).
 
 ## Assumptions
 
@@ -1093,5 +1097,145 @@ theorem objection_extended (n : Date) (hn : n.Valid) :
     objectionEnd n false ≤ objectionEnd n true := by
   simp only [objectionEnd]
   exact Date.toDays_le_addMonths (Date.addMonths_valid hn 2) 2
+
+/-! ## Proof of compliance, roads, checks, penalties and containers
+    (Arts. 6, 7, 10d, 10e, 10f and 10i) -/
+
+/-- Art. 6(2): what happens to the proof when the vehicle no longer matches it: the State of
+    registration has the proof altered. -/
+def proofMustBeAltered (indicated actual : Nat) : Bool := indicated != actual
+
+/-- Art. 6(3): each of the three proofs of Art. 6(1) is recognised by every Member State. -/
+def proofRecognised (_p : ProofOfCompliance) (_registrationState _visitedState : String) : Bool :=
+  true
+
+/-- Art. 6(5) and (6): the weights columns of the proof of compliance, in kg. -/
+structure WeightColumns where
+  /-- Left column: maximum weights authorised by national legislation. -/
+  national : Option Nat
+  /-- Middle column: the Community weight standards, where appropriate. -/
+  community : Option Nat
+  /-- Right column: the technically permissible weights. -/
+  technical : Option Nat
+  /-- Entry "44 tonnes" in brackets. -/
+  entry44 : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 6(5) and (6): the columns are regular: "44 tonnes" in brackets exactly for the vehicles of
+    point 2.2.2(c), and the left and right columns filled when the State of registration so
+    decided. -/
+def WeightColumns.ok (w : WeightColumns) (point222c nationalOption : Bool) : Bool :=
+  w.entry44 == point222c && (!nationalOption || (w.national.isSome && w.technical.isSome))
+
+/-- Art. 6(5): a vehicle of point 2.2.2(c) without the entry is irregular. -/
+theorem entry44_needed (w : WeightColumns) (o : Bool) (h : w.entry44 = false) :
+    w.ok true o = false := by
+  simp [WeightColumns.ok, h]
+
+/-- Art. 7: a road traffic limit applies to vehicles of every State alike, whether or not they
+    comply with the Directive: the weight allowed is the smaller of the two. -/
+def weightAllowedOnRoad (directiveLimit : Nat) (roadLimit : Option Nat) : Nat :=
+  match roadLimit with
+  | some r => min directiveLimit r
+  | none => directiveLimit
+
+/-- Art. 7: a local limit can only lower the weight allowed. -/
+theorem local_limit_lowers (d : Nat) (r : Option Nat) : weightAllowedOnRoad d r ≤ d := by
+  cases r with
+  | none => exact Nat.le_refl d
+  | some r => exact Nat.min_le_left d r
+
+/-- Art. 7, second sentence: local restrictions may protect infrastructure not suitable for long
+    and heavy vehicles, such as city centres, small villages or places of natural interest. -/
+def localRestrictionExamples : List String :=
+  ["city centres", "small villages", "places of special natural interest"]
+
+/-- Art. 10d(2): the checks of a calendar year are proportionate to the vehicles inspected: the
+    share, in parts per ten thousand, against a rate the Member State considers appropriate (the
+    text gives no figure). -/
+def checksAppropriate (checks inspected rateBp : Nat) : Bool :=
+  decide (rateBp * inspected ≤ 10000 * checks) && decide (0 < checks)
+
+/-- Art. 10d(2): a year without any check never satisfies the duty. -/
+theorem no_checks_fails (n r : Nat) : checksAppropriate 0 n r = false := by
+  simp [checksAppropriate]
+
+/-- Art. 10d(3): what the competent authorities exchange, under Art. 18 of Regulation 1071/2009. -/
+def exchangedInformation : List String := ["infringements", "penalties"]
+
+/-- Art. 10d(4) and (5): on-board weighing equipment. -/
+structure WeighingEquipment where
+  accurateReliable : Bool
+  interoperable : Bool
+  /-- Art. 10d(4) and (5): compatible with all vehicle types, trailers of any type included. -/
+  compatible : Bool
+  /-- Art. 10d(5): data sent from a moving vehicle to the authorities. -/
+  dataToAuthorities : Bool
+  /-- Art. 10d(5): and to the driver. -/
+  dataToDriver : Bool
+  /-- Art. 10d(5): through the interface of the CEN DSRC standards. -/
+  dsrcInterface : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 10d(4) and (5): every requirement is met. -/
+def WeighingEquipment.ok (e : WeighingEquipment) : Bool :=
+  e.accurateReliable && e.interoperable && e.compatible && e.dataToAuthorities &&
+    e.dataToDriver && e.dsrcInterface
+
+/-- Art. 10d(5): the five standards of the interface. -/
+def dsrcStandards : List String :=
+  ["EN 12253", "EN 12795", "EN 12834", "EN 13372", "ISO 14906"]
+
+/-- Art. 10e: national penalties. -/
+structure PenaltyRules where
+  effective : Bool
+  nonDiscriminatory : Bool
+  proportionate : Bool
+  dissuasive : Bool
+  notified : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 10e: the four qualities and the notification to the Commission. -/
+def PenaltyRules.ok (p : PenaltyRules) : Bool :=
+  p.effective && p.nonDiscriminatory && p.proportionate && p.dissuasive && p.notified
+
+/-- Art. 10f(1): the weight information on a container or swap body, in kg. -/
+structure ContainerTransport where
+  /-- Point (a): weight stated by the shipper to the haulier. -/
+  statedKg : Option Nat
+  actualKg : Nat
+  /-- Point (b): the haulier gives access to the documents of the shipper. -/
+  haulierGivesAccess : Bool
+  /-- The vehicle or combination is overloaded. -/
+  overloaded : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 10f(1): both duties are met. -/
+def ContainerTransport.informationOk (c : ContainerTransport) : Bool :=
+  c.statedKg == some c.actualKg && c.haulierGivesAccess
+
+/-- Art. 10f(2): the liability of the shipper and the haulier comes into play when the
+    information is missing or incorrect and the vehicle is overloaded. -/
+def ContainerTransport.liabilityRules (c : ContainerTransport) : Bool :=
+  !c.informationOk && c.overloaded
+
+/-- Art. 10f(2): both conditions are needed: a wrong statement alone, or an overload with correct
+    information, is outside the paragraph. -/
+theorem liability_needs_both (c : ContainerTransport) :
+    (c.overloaded = false → c.liabilityRules = false) ∧
+      (c.informationOk = true → c.liabilityRules = false) := by
+  constructor <;> intro h <;> simp [ContainerTransport.liabilityRules, h]
+
+/-- Art. 10i(1): the committee: the Road Transport Committee of Art. 42 of Regulation (EU) No
+    165/2014. -/
+def committee : String := "Road Transport Committee (Art. 42 of Regulation (EU) No 165/2014)"
+
+/-- Art. 10i(2) and (3): under the examination procedure the draft is adopted only on a positive
+    opinion: neither a negative opinion nor the absence of one is enough. -/
+theorem adoption_needs_opinion (o : Option Bool) :
+    mayAdoptImplementing o = true ↔ o = some true := by
+  cases o with
+  | none => decide
+  | some b => cases b <;> decide
 
 end EuLaw.Transport.WeightsDimensions

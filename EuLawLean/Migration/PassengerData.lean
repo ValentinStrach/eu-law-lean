@@ -41,10 +41,9 @@ determined by the Commission; that date is an input here.
 * Fault, dissuasiveness, very serious infringements and later needs of the authorities are
   Boolean inputs.
 
-Not modelled: the objective (Art. 1), the other definitions (Art. 2(b) to (e)), the purpose of
-the processing, the means of transmission, the temporary file and law enforcement use
-(Art. 6(1), first, second and fifth subparagraphs), the information of passengers (Art. 6(2)),
-references and communication of national law (Art. 7(1), second subparagraph, and (2)) and the
+The last part of the module covers the objective and the purposes of the processing (Arts. 1 and
+6(1)), the definitions (Art. 2(b) to (e)), the means of transmission and the temporary file
+(Art. 6(1)), the information of passengers (Art. 6(2)), national measures (Art. 7) and the
 addressees (Art. 9).
 -/
 
@@ -218,5 +217,106 @@ theorem authority_deletes_after_a_day (h : Nat) (hh : 24 < h) :
     authorityMayHold true false h = false := by
   simp [authorityMayHold]
   omega
+
+/-! ## Objective, definitions and processing (Arts. 1, 2, 6, 7 and 9) -/
+
+/-- Arts. 1 and 6(1): what a use of the data serves. -/
+inductive Purpose where
+  /-- Art. 1: improving border controls. -/
+  | borderControl
+  /-- Art. 1: combating illegal immigration. -/
+  | illegalImmigration
+  /-- Art. 6(1), fifth subparagraph: law enforcement, if national law allows it. -/
+  | lawEnforcement
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1), first and fifth subparagraphs: the objective of the Directive always supports a
+    use; law enforcement needs national law and data protection rules; nothing else does. -/
+def purposeAllowed (p : Purpose) (nationalLaw dataProtection : Bool) : Bool :=
+  match p with
+  | .borderControl | .illegalImmigration => true
+  | .lawEnforcement => nationalLaw && dataProtection
+  | .other => false
+
+/-- Art. 6(1), fifth subparagraph: law enforcement use is an option of national law, not a right
+    drawn from the Directive. -/
+theorem law_enforcement_needs_national_law (d : Bool) :
+    purposeAllowed .lawEnforcement false d = false := rfl
+
+/-- Art. 2(b): an external border separates a Member State from a third country. -/
+def externalBorder (memberStateSide memberStateOtherSide : Bool) : Bool :=
+  memberStateSide != memberStateOtherSide
+
+/-- Art. 2(c): a border control answers exclusively to an intention to cross the border. -/
+def borderControl (atBorder intentionToCross otherReason : Bool) : Bool :=
+  atBorder && intentionToCross && !otherReason
+
+/-- Art. 2(c): a check with another reason, even at the border, is not a border control. -/
+theorem not_border_control (a i : Bool) : borderControl a i true = false := by
+  simp [borderControl]
+
+/-- Art. 2(d): a crossing point is one authorised by the competent authorities for crossing
+    external borders. -/
+def borderCrossingPoint (authorised external : Bool) : Bool := authorised && external
+
+/-- Art. 2(e): the source of the three data protection terms; references to Directive 95/46/EC
+    are now read as references to the GDPR (Art. 94(2) of Regulation (EU) 2016/679). -/
+def dataProtectionTerms : List String :=
+  ["personal data", "processing of personal data", "personal data filing system"]
+
+/-- Art. 6(1), second subparagraph: the means of transmission. -/
+inductive Channel where
+  | electronic
+  | otherAppropriate
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1), second subparagraph: other means are open only when the electronic transmission
+    fails. -/
+def channelOk (c : Channel) (electronicFailed : Bool) : Bool :=
+  match c with
+  | .electronic => true
+  | .otherAppropriate => electronicFailed
+
+/-- Art. 6(1), second subparagraph: without a failure the transmission is electronic. -/
+theorem electronic_by_default (c : Channel) (h : channelOk c false = true) :
+    c = .electronic := by
+  cases c <;> simp_all [channelOk]
+
+/-- Art. 6(1), first and second subparagraphs: the data go to the authority at the crossing point
+    of entry, which saves them in a temporary file. -/
+def recipientOk (recipientPoint entryPoint : String) (temporaryFile : Bool) : Bool :=
+  recipientPoint == entryPoint && temporaryFile
+
+/-- Art. 6(2): what the carrier tells passengers: the information of Directive 95/46/EC, with
+    the further information of its Art. 10(c) and Art. 11(1)(c). -/
+structure PassengerInformation where
+  controllerIdentity : Bool
+  purposes : Bool
+  /-- Points (c): recipients, whether replies are compulsory, rights of access and
+      rectification. -/
+  recipients : Bool
+  replyObligatory : Bool
+  accessRights : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 6(2): the information is complete. -/
+def PassengerInformation.complete (i : PassengerInformation) : Bool :=
+  i.controllerIdentity && i.purposes && i.recipients && i.replyObligatory && i.accessRights
+
+/-- Art. 7(1), second subparagraph, and (2): a national measure refers to the Directive, itself
+    or on its official publication, and its main provisions are communicated. -/
+def nationalMeasureOk (referenceInside referenceOnPublication mainProvision communicated : Bool) :
+    Bool :=
+  (referenceInside || referenceOnPublication) && (!mainProvision || communicated)
+
+/-- Art. 7(1): one form of reference is enough. -/
+theorem either_reference (m : Bool) :
+    nationalMeasureOk true false m true = true ∧ nationalMeasureOk false true m true = true := by
+  cases m <;> decide
+
+/-- Art. 9: the addressees are the Member States, not the carriers: the duties of carriers come
+    from the national measures. -/
+def isAddressee (memberState : Bool) : Bool := memberState
 
 end EuLaw.Migration.PassengerData

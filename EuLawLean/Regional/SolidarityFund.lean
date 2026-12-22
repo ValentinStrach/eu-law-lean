@@ -68,6 +68,9 @@ on 10 December 2026.
 Amounts are in whole euros (`Nat`). Percentages are exact fractions; where a result is not a
 whole number, it is rounded down to the euro (documented at each definition). Strict thresholds
 ("over", "more than", "in excess of") are strict inequalities.
+
+The last part of the module covers Arts. 1, 5 (annex, control duties, corrections), 6, 7, 9, 11
+and 12.
 -/
 
 namespace EuLaw.Regional.SolidarityFund
@@ -698,5 +701,131 @@ def art15Publication : EuLaw.Time.Date := ⟨2002, 11, 14⟩
 
 /-- Art. 15 of 32002R2012: entry into force on the day following its publication, that is 15 November 2002. -/
 def art15EntryIntoForce : EuLaw.Time.Date := ⟨2002, 11, 15⟩
+
+/-! ## Implementation, coordination, currency and controls (Arts. 1, 5 to 7, 9, 11 and 12) -/
+
+/-- Arts. 1, 2 and 5(2): the Fund is established for the States eligible under the Regulation;
+    a payment needs an implementing act and, outside the Union, a delegation agreement. -/
+def paymentAllowed (k : StateKind) (implementingAct delegationAgreement : Bool) : Bool :=
+  k.eligible && implementingAct && (!needsDelegationAgreement k || delegationAgreement)
+
+/-- Art. 5(1): the annex of the implementing act: type and location of the operations, on a
+    proposal by the eligible State. -/
+structure ImplementingAnnex where
+  proposedByState : Bool
+  typeDescribed : Bool
+  locationDescribed : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1): the annex is complete. -/
+def ImplementingAnnex.complete (a : ImplementingAnnex) : Bool :=
+  a.proposedByState && a.typeDescribed && a.locationDescribed
+
+/-- Art. 5(5): the verifications of the beneficiary State, points (a) to (d). -/
+inductive ControlDuty where
+  | managementArrangements
+  | actionsCarriedOut
+  | supportingDocuments
+  | irregularities
+  deriving DecidableEq, Repr
+
+/-- Art. 5(5): the four duties. -/
+def controlDuties : List ControlDuty :=
+  [.managementArrangements, .actionsCarriedOut, .supportingDocuments, .irregularities]
+
+/-- Art. 5(3) and (5): the State answers for the operations: all four duties are performed. -/
+def controlsOk (performed : List ControlDuty) : Bool := controlDuties.all performed.contains
+
+/-- Art. 5(6): the bodies a State designates: for a Member State those already designated under
+    Regulation 1303/2013 may serve. -/
+def designationOk (k : StateKind) (reusedFrom1303 criteriaAssessed : Bool) : Bool :=
+  if k = .memberState then reusedFrom1303 || criteriaAssessed
+  else !reusedFrom1303 && criteriaAssessed
+
+/-- Art. 5(7): a financial correction cancels all or part of the contribution: what is left
+    after an irregular amount is removed. -/
+def afterCorrection (contribution irregular : Nat) : Nat := contribution - irregular
+
+/-- Art. 5(7): a correction never raises the contribution, and full irregularity cancels it. -/
+theorem correction_bounds (c i : Nat) :
+    afterCorrection c i ≤ c ∧ afterCorrection c c = 0 := by
+  unfold afterCorrection
+  omega
+
+/-- Art. 6(2) and (3): the part of an expenditure the Fund may still reimburse: what neither
+    another Union instrument nor a scheme compensating the same damage already covers. -/
+def reimbursable (expenditure otherUnionInstruments sameDamageCompensation : Nat) : Nat :=
+  expenditure - otherUnionInstruments - sameDamageCompensation
+
+/-- Art. 6(2) and (3): no double financing: the sources together never exceed the expenditure
+    when the other sources do not already. -/
+theorem no_double_financing (e o s : Nat) (h : o + s ≤ e) :
+    reimbursable e o s + o + s = e := by
+  unfold reimbursable
+  omega
+
+/-- Art. 6(1): the State, not the Commission, coordinates the Fund with the European Structural
+    and Investment Funds, the EIB and other Union instruments. -/
+def coordinator : String := "beneficiary State"
+
+/-- Art. 7: the policies with which the operations must be compatible in particular. -/
+inductive PolicyField where
+  | financialManagement
+  | publicProcurement
+  | environmentalProtection
+  | riskPrevention
+  | climateAdaptation
+  | preAccession
+  deriving DecidableEq, Repr
+
+/-- Art. 7: an operation is compatible when it conflicts with no field. -/
+def operationCompatible (conflicts : List PolicyField) : Bool := conflicts.isEmpty
+
+/-- Art. 9, second paragraph: the exchange rate of an expenditure, in units of national currency
+    per 10 000 euros: the rate published for the day on which the implementing act was adopted,
+    failing which the average of the monthly accounting rates. -/
+def exchangeRate (published : Option Nat) (monthly : List Nat) : Option Nat :=
+  match published with
+  | some r => some r
+  | none => if monthly.isEmpty then none else some (monthly.sum / monthly.length)
+
+/-- Art. 9: an amount in national currency converted into euros, rounded down. -/
+def toEuro (national rate : Nat) : Nat := national * 10000 / rate
+
+/-- Art. 9: the published rate prevails over the monthly rates, and the same single rate serves
+    throughout the implementation. -/
+theorem published_rate_first (r : Nat) (m : List Nat) : exchangeRate (some r) m = some r := rfl
+
+/-- Art. 9: 250 000 units at 25 per euro are 10 000 euros. -/
+theorem conversion_example : toEuro 250000 250000 = 10000 := by decide
+
+/-- Art. 11(2) and (3): the bodies with powers of control over the use of the Fund. -/
+inductive Controller where
+  | commission
+  | courtOfAuditors
+  | olaf
+  deriving DecidableEq, Repr
+
+/-- Art. 11(4): the agreement, contract or decision expressly empowers the three bodies to
+    conduct audits and investigations. -/
+def controlClauseOk (empowered : List Controller) : Bool :=
+  [Controller.commission, .courtOfAuditors, .olaf].all empowered.contains
+
+/-- Art. 11(4): a clause that forgets OLAF is insufficient. -/
+theorem olaf_needed : controlClauseOk [.commission, .courtOfAuditors] = false := by decide
+
+/-- Art. 11(2): everybody who received Union funds is subject to audit: beneficiaries,
+    contractors and subcontractors. -/
+def auditable (receivedUnionFunds : Bool) : Bool := receivedUnionFunds
+
+/-- Art. 12: the report on the activity of the Fund in year `y` comes before 1 July of the next
+    year: the last day. -/
+def annualReportLastDay (y : Nat) : Date := ⟨y + 1, 6, 30⟩
+
+/-- Art. 12: the Articles on which the report contains information in particular. -/
+def annualReportArticles : List Nat := [3, 4, 8]
+
+/-- Art. 12: the report on 2025 is presented by 30 June 2026. -/
+theorem annual_report_2025 : annualReportLastDay 2025 = ⟨2026, 6, 30⟩ := rfl
 
 end EuLaw.Regional.SolidarityFund

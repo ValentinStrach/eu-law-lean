@@ -132,6 +132,8 @@ the predicate offences of Art. 5(a). The eight-hour period of Art. 14(1) reuses
   specific aggravating circumstance is needed; the criminal organisation floor is a fact input.
 * A later opt-in of Ireland under Art. 4 of Protocol No 21 was not checked.
 * Imprisonment terms are in months.
+
+The last part of the module details Arts. 13 to 18.
 -/
 
 namespace EuLaw.CriminalProcedure.NonCashFraud
@@ -1063,5 +1065,143 @@ structure Statistics where
 def Statistics.compliant (s : Statistics) : Bool :=
   s.anonymisedSystem && s.offencesRegistered && s.personsProsecuted && s.personsConvicted &&
     s.transmittedAnnually
+
+/-! ## Investigations, contact points, victims, prevention and monitoring: the remaining rules
+    (Arts. 13 to 18) -/
+
+/-- Art. 13(1): an investigative tool made available to a service in a case. -/
+structure InvestigativeTool where
+  effective : Bool
+  /-- Proportionate to the crime committed. -/
+  proportionate : Bool
+  /-- Available to the persons, units or services investigating or prosecuting. -/
+  available : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 13(1): the three qualities of the tools. -/
+def InvestigativeTool.ok (t : InvestigativeTool) : Bool :=
+  t.effective && t.proportionate && t.available
+
+/-- Art. 13(1): the duty bears on Arts. 3 to 8, hence on every offence and mode of the
+    Directive. -/
+theorem tools_scope (o : Offence) : 3 ≤ o.article ∧ o.article ≤ 8 := by
+  cases o <;> decide
+
+/-- Art. 13(2): the paragraph creates no reporting duty: it only speeds up information that
+    national law already obliges a person to submit. -/
+def submissionOwed (nationalLawObliges : Bool) : Bool := nationalLawObliges
+
+/-- Art. 14(1): the existing networks of operational contact points may serve. -/
+inductive ContactPointChoice where
+  | newPoint
+  | existingNetwork
+  deriving DecidableEq, Repr
+
+/-- Art. 14(1): either choice is lawful if the point is operational at every hour of the week. -/
+def contactPointOk (_c : ContactPointChoice) (hoursPerDay daysPerWeek : Nat) : Bool :=
+  hoursPerDay == 24 && daysPerWeek == 7
+
+/-- Art. 14(1): a point closed at week-ends fails, even one of an existing network. -/
+theorem weekend_closure (c : ContactPointChoice) : contactPointOk c 24 5 = false := by
+  cases c <;> decide
+
+/-- Art. 14(2): the notification of the contact point and what follows it. -/
+structure ContactPointNotice where
+  current : String
+  /-- What the Commission, Europol and Eurojust hold. -/
+  lastNotified : String
+  /-- What the Commission forwarded to the other Member States. -/
+  forwarded : String
+  deriving DecidableEq, Repr
+
+/-- Art. 14(2): the information is updated as necessary and forwarded. -/
+def ContactPointNotice.upToDate (n : ContactPointNotice) : Bool :=
+  n.lastNotified == n.current && n.forwarded == n.lastNotified
+
+/-- Art. 14(2): when both duties are met the other Member States know the current point. -/
+theorem others_know_current (n : ContactPointNotice) (h : n.upToDate = true) :
+    n.forwarded = n.current := by
+  simp [ContactPointNotice.upToDate] at h
+  rw [h.2, h.1]
+
+/-- Art. 15(1) and (2): channels are a duty to provide; reporting by financial institutions and
+    other legal persons is encouraged, not compulsory under the Directive. -/
+inductive Force where
+  | obligation
+  | encouragement
+  deriving DecidableEq, Repr
+
+/-- Arts. 15 and 16: the force of each measure. -/
+inductive SupportMeasure where
+  /-- Art. 15(1). -/
+  | reportingChannels
+  /-- Art. 15(2). -/
+  | reportingByInstitutions
+  /-- Art. 16(1)(a): advice on protection against the consequences, such as reputational damage. -/
+  | adviceToVictims
+  /-- Art. 16(1)(b): list of institutions on identity-related crime and victim support. -/
+  | listOfInstitutions
+  /-- Art. 16(2): single national online information tools. -/
+  | onlineTool
+  deriving DecidableEq, Repr
+
+/-- Arts. 15(1), (2) and 16(1), (2): the addressee's freedom on each measure. For Art. 15(2) the
+    Member State must encourage; the institution itself is only encouraged. -/
+def SupportMeasure.force : SupportMeasure → Force
+  | .reportingChannels | .adviceToVictims | .listOfInstitutions => .obligation
+  | .reportingByInstitutions | .onlineTool => .encouragement
+
+/-- Art. 16(1): what a Member State gives a victim of identity misuse. -/
+def victimSupportOk (advice institutionsList : Bool) (k : VictimKind)
+    (harmed misusingPersonalData : Bool) : Bool :=
+  !art16_1Owed k harmed misusingPersonalData || (advice && institutionsList)
+
+/-- Art. 16(1): the list of institutions alone is not enough. -/
+theorem list_alone_insufficient (k : VictimKind) :
+    victimSupportOk false true k true true = false := by cases k <;> decide
+
+/-- Art. 17: the preventive actions named by the text. -/
+inductive PreventiveAction where
+  | informationCampaign
+  | awarenessCampaign
+  | researchProgramme
+  | educationProgramme
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 17: some action is taken, on the internet among other means, with stakeholders where
+    appropriate; the listed actions are examples ("such as"). -/
+def preventionOk (actions : List PreventiveAction) (cooperationAppropriate cooperates : Bool) :
+    Bool :=
+  !actions.isEmpty && (!cooperationAppropriate || cooperates)
+
+/-- Art. 17: a Member State that takes no action fails. -/
+theorem no_action_fails (a c : Bool) : preventionOk [] a c = false := rfl
+
+/-- Art. 18(1): the monitoring programme of the Commission. -/
+structure MonitoringProgramme where
+  established : Date
+  /-- The means by which the data are collected. -/
+  means : Bool
+  /-- The intervals. -/
+  intervals : Bool
+  /-- The action of the Commission and of the Member States in collecting, sharing and
+      analysing. -/
+  actions : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 18(1): in time and complete. -/
+def MonitoringProgramme.ok (p : MonitoringProgramme) : Bool :=
+  decide (p.established.toDays ≤ monitoringProgrammeDue.toDays) && p.means && p.intervals &&
+    p.actions
+
+/-- Art. 18(4): the consolidated review of the Commission: published each year and submitted to
+    the competent specialised agencies and bodies of the Union. -/
+def consolidatedReviewOk (publishedYears reportingYears : List Nat) (submitted : Bool) : Bool :=
+  reportingYears.all publishedYears.contains && submitted
+
+/-- Art. 18(4): a year without a published review is a gap. -/
+theorem missing_review : consolidatedReviewOk [2022, 2024] [2022, 2023, 2024] true = false := by
+  decide
 
 end EuLaw.CriminalProcedure.NonCashFraud
