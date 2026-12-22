@@ -1,5 +1,6 @@
 import EuLawLean.Time.Calendar
 import EuLawLean.Institutions.OfficialJournal
+import EuLawLean.Institutions.DelegationClause
 
 /-!
 # Regulation (EU) 2020/493: the False and Authentic Documents Online (FADO) system
@@ -62,11 +63,9 @@ Regulation never having been amended. No pending proposal is modelled.
   `Date.addMonths`; the act may enter into force on the day after the period ends, or earlier
   if both Parliament and Council say they will not object.
 
-Not modelled: the details of the Agency's support tasks (Art. 3(1)), the transmission of the
-national designations to the Parliament (Art. 4(6), second subparagraph), the content of the
-technical measures (Art. 5(2)), the committee of Regulation (EC) No 1683/95 (Art. 7(1)), the
-consultation of experts and notification of delegated acts (Art. 8(1), (4), (5)), the
-revocation of the delegation (Art. 8(3)) and the binding clause of Art. 10.
+The last part of the module covers the Agency's support (Art. 3), designations (Art. 4(6)), data
+protection measures (Art. 5(2)), the committee of Regulation (EC) No 1683/95 (Art. 7), the
+delegation clause, with the shared `DelegationClause` (Art. 8), and the binding clause (Art. 10).
 -/
 
 namespace EuLaw.Migration.FADO
@@ -452,5 +451,106 @@ theorem old_fado_stays_without_date (d : Date) : jointActionRepealed none d = fa
 the Agency; information owned by a Member State needs that State's agreement. -/
 def mayTransfer (ownedByMemberState memberStateAgreed : Bool) : Bool :=
   !ownedByMemberState || memberStateAgreed
+
+/-! ## Remaining provisions: Agency support, designations, data protection measures (Arts. 3 to 5) -/
+
+/-- Art. 3(1): the two duties the Agency owes to the competent national authorities, and
+    Art. 3(2): the qualities of the information it enters. -/
+def informationAccepted (timely efficient uniform goodQuality : Bool) : Bool :=
+  timely && efficient && uniform && goodQuality
+
+/-- Art. 4(6): the designation of a national authority with its level of access. -/
+structure Designation where
+  authority : String
+  accessLevel : Level
+  notifiedCommission : Bool
+  notifiedAgency : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 4(6), first subparagraph: the designation is notified to the Commission and to the
+    Agency. -/
+def Designation.complete (d : Designation) : Bool := d.notifiedCommission && d.notifiedAgency
+
+/-- Art. 4(6), second subparagraph: the Commission transmits the designations to the European
+    Parliament, only on request. -/
+def transmittedToParliament (requested : Bool) (ds : List Designation) : List Designation :=
+  if requested then ds else []
+
+/-- Art. 4(6): without a request nothing is transmitted. -/
+theorem no_spontaneous_transmission (ds : List Designation) :
+    transmittedToParliament false ds = [] := rfl
+
+/-- Art. 5(2): the measures of the Agency, such as pseudonymisation: data limited to what is
+    strictly necessary, and nobody identifiable without additional data. -/
+def measuresAdequate (strictlyNecessary identifiableWithinSystem : Bool) : Bool :=
+  strictlyNecessary && !identifiableWithinSystem
+
+/-- Art. 5(2): a record of an authentic document held lawfully shows no real person's data, so it
+    does not identify anybody within the system. -/
+theorem authentic_records_do_not_identify (r : Record) (ha : r.authentic = true)
+    (h : r.dataLawful = true) : r.data ≠ .real := by
+  intro hr
+  simp [authentic_real_data_unlawful r ha hr] at h
+
+/-! ## Committee and delegation (Arts. 7 and 8) -/
+
+/-- Art. 7(1): the committee is the one set up by Art. 6 of Regulation (EC) No 1683/95 (uniform
+    format for visas); no new committee is created. -/
+def committee : String := "Art. 6 of Regulation (EC) No 1683/95"
+
+/-- Art. 7(2) and Art. 5 of Regulation (EU) No 182/2011: under the examination procedure a
+    negative opinion bars the act; without an opinion the Commission may adopt it, except in the
+    cases of Art. 5(4), second subparagraph, which the basic act does not add to. -/
+def mayAdopt (opinion : Option Bool) (art54Bar : Bool) : Bool :=
+  match opinion with
+  | some b => b
+  | none => !art54Bar
+
+/-- Art. 7(2): a negative opinion always bars the draft. -/
+theorem negative_opinion_bars (b : Bool) : mayAdopt (some false) b = false := rfl
+
+/-- Art. 8(2) and (6): the terms of the delegation: from 26 April 2020 for an indeterminate
+    period, with an objection period of two months extendable by two. -/
+def delegation : EuLaw.Institutions.DelegationClause.Terms :=
+  ⟨⟨2020, 4, 26⟩, none, 0, 0, 2, 2⟩
+
+/-- Art. 8(2): the delegation starts on the entry into force and has no end, so no report on
+    its renewal is due. -/
+theorem delegation_terms :
+    delegation.start = entryIntoForce ∧ delegation.firstEnd = none ∧
+      delegation.reportBy = none := by decide
+
+/-- Art. 8(3): a decision to revoke takes effect the day after its publication, or on the later
+    date it specifies. -/
+theorem revocation_next_day :
+    EuLaw.Institutions.DelegationClause.revocationEffect ⟨2027, 3, 31⟩ none = ⟨2027, 4, 1⟩ ∧
+      EuLaw.Institutions.DelegationClause.revocationEffect ⟨2027, 3, 31⟩ (some ⟨2027, 6, 1⟩)
+        = ⟨2027, 6, 1⟩ := by decide
+
+/-- Art. 8(6): the objection period computed by the shared clause is the one of this module. -/
+theorem objection_period_agrees (n : Date) (e : Bool) :
+    EuLaw.Institutions.DelegationClause.objectionEnd delegation n e = objectionPeriodEnd n e := by
+  cases e <;> rfl
+
+/-- Art. 8(4) and (5): the steps of a delegated act: experts of every Member State consulted
+    before adoption, simultaneous notification after it. -/
+def delegatedActRegular (statesConsulted memberStates : Nat) (toParliament toCouncil : Date) :
+    Bool :=
+  statesConsulted == memberStates &&
+    EuLaw.Institutions.DelegationClause.notificationSimultaneous toParliament toCouncil
+
+/-- Arts. 4(5) and 8(1): the delegation covers the access of the actors of Art. 4(4) only: the
+    secure access of the authorities and the public access come from the Regulation itself. -/
+def openedByDelegatedAct (u : User) : Bool := level u == .limited
+
+/-- Art. 4(5): the actors depending on a delegated act. -/
+theorem delegated_access_users :
+    openedByDelegatedAct .otherUnionBody = true ∧ openedByDelegatedAct .privateEntity = true ∧
+      openedByDelegatedAct .nationalAuthority = false ∧
+      openedByDelegatedAct .publicUser = false := by decide
+
+/-- Art. 10: the Regulation is binding and directly applicable in the Member States in
+    accordance with the Treaties. -/
+def directlyApplicable : Bool := true
 
 end EuLaw.Migration.FADO

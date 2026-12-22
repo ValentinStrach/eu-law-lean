@@ -17,15 +17,24 @@
       "14"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
       "4a",
       "5",
+      "8",
+      "10",
+      "10a",
+      "10b",
+      "11",
+      "12",
       "13",
       "14"
     ],
     "partly": [],
-    "version": "02004R0314-20260219"
+    "version": "02004R0314-20260219",
+    "note": "All articles modelled. Outside the model: the lists of goods.",
+    "annexes": "partial"
   }
 }

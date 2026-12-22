@@ -96,10 +96,9 @@ the types `Entity` (same definition of legal person, Art. 2(b) here) and `Leadin
 * "Fraudulent", "intentionally", "with a view to uttering", "with knowledge" and "peculiarly
   adapted" are Boolean inputs.
 
-Not modelled: subject matter beyond minimum harmonisation (Art. 1), the qualitative content of
-Art. 5(1) and Art. 9 beyond Boolean inputs, the deleted Art. 11, the content of the Commission
-report (Art. 12), references and communication of measures (Art. 14, second subparagraph of (1)
-and (2)), addressees (Art. 16).
+The last part of the module covers minimum harmonisation (Art. 1), tools for every service
+(Art. 9), the content of the report (Art. 12), national measures (Art. 14) and addressees
+(Art. 16). Art. 11 is deleted.
 -/
 
 namespace EuLaw.CriminalProcedure.EuroCounterfeiting
@@ -771,5 +770,92 @@ theorem late_transmission_breach (f : SampleFacts) (d x : Date) (he : f.euro = t
     change x.toDays ≤ d.toDays at h
     omega
   simp [SampleFacts.compliant, SampleFacts.latestMet, he, hd, hx, this]
+
+/-! ## Subject matter, reporting and communication (Arts. 1, 9, 12, 14 and 16) -/
+
+/-- Art. 1: minimum rules: a national law may be stricter than the Directive on any point, never
+    more lenient. Severity is compared on the length of the maximum penalty, in months. -/
+def minimumRuleMet (directiveFloor nationalMaximum : Nat) : Bool :=
+  decide (directiveFloor ≤ nationalMaximum)
+
+/-- Art. 1: raising a compliant national maximum keeps it compliant. -/
+theorem stricter_law_complies (f m k : Nat) (h : minimumRuleMet f m = true) :
+    minimumRuleMet f (m + k) = true := by
+  simp [minimumRuleMet] at *
+  omega
+
+/-- Art. 1: the subjects of the Directive. -/
+inductive Subject where
+  | offencesAndSanctions
+  | commonProvisions
+  deriving DecidableEq, Repr
+
+/-- Art. 1: the common provisions serve three aims: a stronger fight against the offences, better
+    investigation and better cooperation. The minimum rules are on offences and sanctions. -/
+def isMinimumRule : Subject → Bool
+  | .offencesAndSanctions => true
+  | .commonProvisions => false
+
+/-- Art. 9: the investigative tools must be available to every person, unit or service that
+    investigates or prosecutes the offences of Arts. 3 and 4. -/
+def toolsAvailableToAll (services : List String) (equipped : String → Bool) : Bool :=
+  services.all equipped
+
+/-- Art. 9: one service without the tools is a failure of the duty. -/
+theorem one_unequipped_service (services : List String) (equipped : String → Bool) (s : String)
+    (hs : s ∈ services) (h : equipped s = false) :
+    toolsAvailableToAll services equipped = false := by
+  cases hd : toolsAvailableToAll services equipped with
+  | false => rfl
+  | true =>
+    have := List.all_eq_true.mp hd s hs
+    simp [h] at this
+
+/-- Art. 12: the Commission's report. -/
+structure ImplementationReport where
+  sent : Date
+  assessesNationalMeasures : Bool
+  proposalNecessary : Bool
+  proposalAttached : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 12: the report is in time, assesses the measures of the Member States and carries a
+    legislative proposal if one is necessary. -/
+def ImplementationReport.ok (r : ImplementationReport) : Bool :=
+  decide (r.sent.toDays ≤ commissionReportDue.toDays) && r.assessesNationalMeasures &&
+    (!r.proposalNecessary || r.proposalAttached)
+
+/-- Art. 12: a report on the last day, without need of a proposal, is regular. -/
+theorem report_example :
+    ImplementationReport.ok ⟨⟨2019, 5, 23⟩, true, false, false⟩ = true ∧
+      ImplementationReport.ok ⟨⟨2019, 5, 24⟩, true, false, false⟩ = false := by decide
+
+/-- Art. 14: a national transposition measure. -/
+structure NationalMeasure where
+  inForce : Date
+  /-- Art. 14(1): the Commission was informed immediately. -/
+  commissionInformed : Bool
+  /-- Art. 14(1), second subparagraph: the measure contains a reference to the Directive. -/
+  referenceInside : Bool
+  /-- Art. 14(1), second subparagraph: or a reference accompanies its official publication. -/
+  referenceOnPublication : Bool
+  /-- Art. 14(2): a main measure of national law, with its text communicated. -/
+  main : Bool
+  textCommunicated : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 14(1) and (2): the measure meets every duty of the article. -/
+def NationalMeasure.ok (m : NationalMeasure) : Bool :=
+  decide (m.inForce.toDays ≤ transpositionDeadline.toDays) && m.commissionInformed &&
+    (m.referenceInside || m.referenceOnPublication) && (!m.main || m.textCommunicated)
+
+/-- Art. 14(1): a measure without any reference to the Directive fails, however early. -/
+theorem reference_needed (m : NationalMeasure) (h1 : m.referenceInside = false)
+    (h2 : m.referenceOnPublication = false) : m.ok = false := by
+  simp [NationalMeasure.ok, h1, h2]
+
+/-- Art. 16: the Directive is addressed to the Member States in accordance with the Treaties,
+    hence to those bound by it (Denmark is not, recital 34 and `State.bound`). -/
+def addressees (all : List State) : List State := all.filter State.bound
 
 end EuLaw.CriminalProcedure.EuroCounterfeiting

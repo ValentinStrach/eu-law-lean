@@ -18,21 +18,24 @@
       "15"
     ],
     "covered": [
+      "1",
       "2",
       "3",
       "4",
       "5",
       "6",
       "7",
-      "10",
-      "13",
-      "14"
-    ],
-    "note": "Art. 8 only para 3 (intermediary injunctions), Art. 12 only report dates",
-    "partly": [
       "8",
-      "12"
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
     ],
+    "note": "All articles modelled.",
+    "partly": [],
     "version": "02001L0029-20190606"
   }
 }

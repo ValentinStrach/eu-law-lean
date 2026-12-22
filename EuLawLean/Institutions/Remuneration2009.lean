@@ -17,8 +17,8 @@ Checked figures and rules:
   16 grades as data (EUR 2 604,21 to 18 025,09).
 * Art. 3: the correction coefficients of Art. 64, of Art. 17(3) of Annex VII and of
   Annex X of the Staff Regulations, from 1 July 2009, 1 January 2010 and 1 July 2009
-  respectively; the coefficient table itself is not modelled (several cells are empty by
-  construction), the three effect dates are.
+  respectively; the coefficient table is data, with empty cells as `none`, and the three effect
+  dates.
 * Art. 4: parental leave allowance EUR 894,57, EUR 1 192,76 for single parents.
 * Art. 5: household allowance EUR 167,31, dependent child EUR 365,60, education
   EUR 248,06 (Art. 3(1) of Annex VII) and EUR 89,31 (Art. 3(2)), minimum expatriation
@@ -51,8 +51,8 @@ Checked figures and rules:
   30 December 2009); most effect dates are 1 July 2009, before entry (retroactive).
 
 Assumptions: euro amounts in cents, kilometric rates in ten-thousandths of a euro per km,
-the coefficient of Art. 14 in millionths. The correction coefficient table of Art. 3 is
-not modelled (several cells empty by construction; Art. 3 partly covered).
+the coefficient of Art. 14 in millionths. Correction coefficients (Art. 3) are
+in tenths of a percentage point.
 -/
 
 namespace EuLaw.Institutions.Remuneration2009
@@ -374,5 +374,98 @@ theorem retroactive_main : entryDate.toDays = effectDate.toDays + 182 := by deci
     entry into force. -/
 theorem kilometrics_after_entry :
     entryDate.toDays < kilometricsEffectDate.toDays := by decide
+
+/-! ## Correction coefficients (Art. 3) -/
+
+/-- Art. 3: a line of the table, in tenths of a percentage point (100,0 is 1000). An empty cell
+    of the table is `none`. -/
+structure CoefficientRow where
+  place : String
+  /-- Column 2: remuneration from 1 July 2009. -/
+  remuneration : Option Nat
+  /-- Column 3: transfers from 1 January 2010. -/
+  transfer : Option Nat
+  /-- Column 4: pensions from 1 July 2009. -/
+  pension : Option Nat
+  /-- Column 5: remuneration from 16 May 2009. -/
+  remunerationMidMay : Option Nat
+  /-- Column 6: remuneration from 1 May 2009. -/
+  remunerationMay : Option Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 3: the table, 30 countries and places in the order of the text. -/
+def coefficientTable : List CoefficientRow :=
+  [⟨"Bulgaria", none, some 620, some 1000, some 692, none⟩,
+   ⟨"Czech Republic", some 883, some 804, some 1000, none, none⟩,
+   ⟨"Denmark", some 1387, some 1339, some 1339, none, none⟩,
+   ⟨"Germany", some 984, some 988, some 1000, none, none⟩,
+   ⟨"Bonn", some 986, none, none, none, none⟩,
+   ⟨"Karlsruhe", some 959, none, none, none, none⟩,
+   ⟨"Munich", some 1061, none, none, none, none⟩,
+   ⟨"Estonia", some 821, some 796, some 1000, none, none⟩,
+   ⟨"Ireland", some 1147, some 1106, some 1106, none, none⟩,
+   ⟨"Greece", some 942, some 935, some 1000, none, none⟩,
+   ⟨"Spain", some 994, some 935, some 1000, none, none⟩,
+   ⟨"France", some 1158, some 1085, some 1085, none, none⟩,
+   ⟨"Italy", some 1106, some 1065, some 1065, none, none⟩,
+   ⟨"Varese", some 971, none, none, none, none⟩,
+   ⟨"Cyprus", some 887, some 915, some 1000, none, none⟩,
+   ⟨"Latvia", some 845, some 771, some 1000, none, none⟩,
+   ⟨"Lithuania", some 765, some 710, some 1000, none, none⟩,
+   ⟨"Hungary", some 818, some 709, some 1000, none, none⟩,
+   ⟨"Malta", some 855, some 862, some 1000, none, none⟩,
+   ⟨"Netherlands", some 1093, some 1011, some 1011, none, none⟩,
+   ⟨"Austria", some 1069, some 1059, some 1059, none, none⟩,
+   ⟨"Poland", none, some 640, some 1000, some 722, none⟩,
+   ⟨"Portugal", some 878, some 872, some 1000, none, none⟩,
+   ⟨"Romania", none, some 591, some 1000, none, some 693⟩,
+   ⟨"Slovenia", some 908, some 863, some 1000, none, none⟩,
+   ⟨"Slovakia", some 843, some 790, some 1000, none, none⟩,
+   ⟨"Finland", some 1213, some 1166, some 1166, none, none⟩,
+   ⟨"Sweden", none, some 980, some 1000, some 1028, none⟩,
+   ⟨"United Kingdom", none, some 1003, some 1003, some 1203, none⟩,
+   ⟨"Culham", some 965, none, none, none, none⟩]
+
+/-- Art. 3: thirty lines, all different places. -/
+theorem coefficient_rows :
+    coefficientTable.length = 30 ∧ (coefficientTable.map (·.place)).eraseDups.length = 30 := by
+  decide +kernel
+
+/-- Art. 3: every place has exactly one remuneration coefficient, in one of the columns 2, 5
+    and 6. -/
+theorem one_remuneration_each :
+    coefficientTable.all (fun r =>
+      (r.remuneration.toList ++ r.remunerationMidMay.toList ++ r.remunerationMay.toList).length
+        == 1) = true := by decide +kernel
+
+/-- Art. 3: the remuneration coefficient of a place and the date from which it applies. -/
+def remunerationCoefficient (r : CoefficientRow) : Option (Nat × Date) :=
+  match r.remuneration, r.remunerationMidMay, r.remunerationMay with
+  | some c, _, _ => some (c, ⟨2009, 7, 1⟩)
+  | none, some c, _ => some (c, ⟨2009, 5, 16⟩)
+  | none, none, some c => some (c, ⟨2009, 5, 1⟩)
+  | none, none, none => none
+
+/-- Art. 3: the places adjusted before 1 July 2009: four from 16 May, Romania from 1 May. -/
+theorem early_adjustments :
+    (coefficientTable.filter (·.remunerationMidMay.isSome)).map (·.place) =
+        ["Bulgaria", "Poland", "Sweden", "United Kingdom"] ∧
+      (coefficientTable.filter (·.remunerationMay.isSome)).map (·.place) = ["Romania"] := by
+  decide +kernel
+
+/-- Art. 3: no pension coefficient is below 100,0: the pension column is the transfer column,
+    raised to 100,0. -/
+theorem pension_floor :
+    coefficientTable.all (fun r => r.pension == r.transfer.map (max 1000)) = true := by
+  decide +kernel
+
+/-- Art. 3: the five places without their own transfer or pension coefficient are the towns
+    distinct from their country. -/
+theorem places_without_pension :
+    (coefficientTable.filter (·.pension.isNone)).map (·.place) =
+      ["Bonn", "Karlsruhe", "Munich", "Varese", "Culham"] := by decide +kernel
+
+/-- Arts. 2 and 3: an amount in cents weighted by a coefficient, rounded down. -/
+def weighted (cents coefficient : Nat) : Nat := cents * coefficient / 1000
 
 end EuLaw.Institutions.Remuneration2009

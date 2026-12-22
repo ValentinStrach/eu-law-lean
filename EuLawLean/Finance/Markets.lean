@@ -96,6 +96,9 @@ Shares and amounts are natural numbers; percentages are basis points (1 % = 100 
 penalty rates of 2017/389 are in hundredths of a basis point. Threshold tests use exact
 cross-multiplication. Days are day numbers (`Date.toDays`); business and trading days are the
 working days of a calendar given as a list of holidays (`Reg1182_71.isWorkingDay`).
+
+The last part of the module completes Regulation 2015/81 (Arts. 1 to 6 and 9) in the namespace
+`SRF`.
 -/
 
 namespace EuLaw.Finance.Markets
@@ -1213,5 +1216,93 @@ def art21Publication : EuLaw.Time.Date := ⟨2010, 12, 15⟩
 
 /-- Art. 21 of 32010R1092: entry into force on the day following its publication, that is 16 December 2010. -/
 def art21EntryIntoForce : EuLaw.Time.Date := ⟨2010, 12, 16⟩
+
+namespace SRF
+
+/-- 2015/81 Arts. 1 and 4: who computes the contributions to the Single Resolution Fund. -/
+def calculatedBy : String := "Single Resolution Board"
+
+/-- 2015/81 Art. 2: the institutions covered are those from which contributions are raised under
+    Art. 70 of Regulation 806/2014: authorised in a participating Member State. -/
+def inScope (institution participatingMemberState : Bool) : Bool :=
+  institution && participatingMemberState
+
+/-- 2015/81 Art. 3, first sentence: the definitions of Art. 3 of Regulation 806/2014 apply, except
+    points (2) and (11). -/
+def srmrDefinitionApplies (point : Nat) : Bool := point != 2 && point != 11
+
+/-- 2015/81 Art. 3(4): the contribution period is a calendar year. -/
+def contributionPeriod (year : Nat) : Date × Date := (⟨year, 1, 1⟩, ⟨year, 12, 31⟩)
+
+/-- 2015/81 Art. 3(6): covered deposits: the temporary high balances of Art. 6(2) of Directive
+    2014/49 are excluded. -/
+def coveredDeposits (coveredUnderArt6_1 temporaryHighBalances : Nat) : Nat :=
+  coveredUnderArt6_1 - temporaryHighBalances
+
+/-- 2015/81 Art. 3(5) and (7): the authorities defined: resolution authorities outside the Single
+    Resolution Mechanism (Directive 2014/59) and competent authorities (Regulation 575/2013), the
+    ECB as appropriate. -/
+def competentAuthority (significantInstitution : Bool) (national : String) : String :=
+  if significantInstitution then "European Central Bank" else national
+
+/-- 2015/81 Arts. 3(2), 3(3) and 4: the annual contribution of an institution: its risk-weighted
+    share of the annual target level, rounded down (the weights come from Delegated Regulation
+    2015/63). -/
+def annualContribution (annualTargetLevel weight totalWeight : Nat) : Nat :=
+  annualTargetLevel * weight / totalWeight
+
+/-- 2015/81 Art. 4: the contribution never exceeds the annual target level. -/
+theorem annualContribution_le (t w n : Nat) (h : w ≤ n) : annualContribution t w n ≤ t := by
+  unfold annualContribution
+  by_cases hn : n = 0
+  · subst hn; simp
+  · exact Nat.div_le_of_le_mul (Nat.mul_comm n t ▸ Nat.mul_le_mul_left t h)
+
+/-- 2015/81 Art. 4: the procedure: consultation of the ECB or the national competent authorities,
+    close cooperation with the national resolution authorities, every contribution period. -/
+def calculationRegular (consulted cooperated : Bool) : Bool := consulted && cooperated
+
+/-- 2015/81 Art. 5: the steps of the communication, in order. -/
+inductive CommunicationStep where
+  /-- Art. 5(1): the Board to the national resolution authorities. -/
+  | boardToNational
+  /-- Art. 5(2): each national resolution authority to the institutions of its State. -/
+  | nationalToInstitution
+  deriving DecidableEq, Repr
+
+/-- 2015/81 Art. 5(2): the national authority notifies only after the Board's communication, and
+    each authority only the institutions authorised in its own Member State. -/
+def notificationRegular (boardOn nationalOn : Date) (authorityState institutionState : String) :
+    Bool :=
+  decide (boardOn.toDays ≤ nationalOn.toDays) && authorityState == institutionState
+
+/-- 2015/81 Art. 5(2): an authority never notifies an institution of another Member State. -/
+theorem no_cross_border_notification (b n : Date) :
+    notificationRegular b n "FR" "DE" = false := by
+  simp [notificationRegular]
+
+/-- 2015/81 Art. 6: a report is usable when it follows the data formats and representations set
+    out by the Board. -/
+def reportUsable (boardFormat usedFormat : String) : Bool := boardFormat == usedFormat
+
+/-- 2015/81 Art. 9: publication in OJ L 15 of 22 January 2015. -/
+def published : Date := ⟨2015, 1, 22⟩
+
+/-- 2015/81 Art. 9: entry into force on the day following publication. -/
+def entryIntoForce : Date := published.addDays 1
+
+/-- 2015/81 Art. 9: application from 1 January 2016 or from the date set by Art. 99(6) of
+    Regulation 806/2014 (enough ratifications of the Intergovernmental Agreement), whichever is
+    later. -/
+def appliesFrom (art99_6 : Date) : Date :=
+  if (⟨2016, 1, 1⟩ : Date).toDays ≤ art99_6.toDays then art99_6 else ⟨2016, 1, 1⟩
+
+/-- 2015/81 Art. 9: with the condition met in December 2015, application on 1 January 2016, the
+    first day of the first contribution period of the initial period. -/
+theorem applies_2016 :
+    entryIntoForce = ⟨2015, 1, 23⟩ ∧ appliesFrom ⟨2015, 12, 1⟩ = (contributionPeriod 2016).1 ∧
+      appliesFrom ⟨2016, 7, 1⟩ = ⟨2016, 7, 1⟩ := by decide
+
+end SRF
 
 end EuLaw.Finance.Markets

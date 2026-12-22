@@ -62,7 +62,9 @@ Assumptions:
 * The Agreement's transition period is compared in years.
 * Dates are calendar days.
 
-Not modelled: Art. 13 (confidential information) and the Annex of sensitive products.
+* Art. 13: confidential information, summaries, anonymous applicants.
+
+Outside the model: the Annex of sensitive products.
 -/
 
 namespace EuLaw.Trade.MercosurSafeguards
@@ -324,5 +326,91 @@ theorem inForce_offset : inForce.toDays = published.toDays + 20 :=
 theorem inForce_day : inForce.toDays = (⟨2026, 4, 8⟩ : Date).toDays := by
   rw [inForce_offset]
   decide
+
+/-! ## Confidentiality (Art. 13) -/
+
+/-- Art. 13(1): information received is used only for the purpose for which it was requested. -/
+def useAllowed (purposeOfRequest purposeOfUse : String) : Bool := purposeOfRequest == purposeOfUse
+
+/-- Art. 13(2) to (6): a piece of information supplied to the Commission. -/
+structure SuppliedInformation where
+  /-- Art. 13(3): confidentiality was requested, with reasons. -/
+  requested : Bool
+  reasoned : Bool := true
+  /-- Art. 13(6): disclosure would have a significantly adverse effect on the supplier or the
+      source. -/
+  adverseEffect : Bool := false
+  /-- Art. 13(5): basic technical and quality standards or uses of the product. -/
+  basicStandards : Bool := false
+  /-- Art. 13(3): a non-confidential summary was provided. -/
+  summary : Bool := false
+  /-- Art. 13(3): exceptionally, a statement of the reasons why no summary is possible. -/
+  summaryImpossibleStated : Bool := false
+  /-- Art. 13(2): the supplier expressly consents to disclosure. -/
+  consent : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 13(3), (5) and (6): the information is confidential: a reasoned request not bearing on
+    basic standards, or in any case an adverse effect. -/
+def SuppliedInformation.confidential (i : SuppliedInformation) : Bool :=
+  i.adverseEffect || (i.requested && i.reasoned && !i.basicStandards)
+
+/-- Art. 13(2): confidential information is disclosed only with the express consent of its
+    supplier. -/
+def SuppliedInformation.mayDisclose (i : SuppliedInformation) : Bool :=
+  !i.confidential || i.consent
+
+/-- Art. 13(2): without consent confidential information stays undisclosed. -/
+theorem confidential_not_disclosed (i : SuppliedInformation) (h : i.confidential = true)
+    (hc : i.consent = false) : i.mayDisclose = false := by
+  simp [SuppliedInformation.mayDisclose, h, hc]
+
+/-- Art. 13(6): an adverse effect makes the information confidential without any request. -/
+theorem adverse_effect_suffices (i : SuppliedInformation) (h : i.adverseEffect = true) :
+    i.confidential = true := by
+  simp [SuppliedInformation.confidential, h]
+
+/-- Art. 13(5): a request on basic technical standards alone is not warranted. -/
+theorem basic_standards_not_confidential (i : SuppliedInformation) (h : i.basicStandards = true)
+    (ha : i.adverseEffect = false) : i.confidential = false := by
+  simp [SuppliedInformation.confidential, h, ha]
+
+/-- Art. 13(3): the supplier gives a summary or, exceptionally, says why there is none. -/
+def SuppliedInformation.summaryDutyMet (i : SuppliedInformation) : Bool :=
+  !i.confidential || i.summary || i.summaryImpossibleStated
+
+/-- Art. 13(3), last sentence: an unjustified request whose supplier refuses both publication
+    and a summary lets the Commission disregard the information. -/
+def mayBeDisregarded (requestJustified willingToDisclose : Bool) : Bool :=
+  !requestJustified && !willingToDisclose
+
+/-- Art. 13(4): what the summary of confidential production, employment or price data shows. -/
+inductive SummaryForm where
+  | aggregated
+  /-- Indexes for each period of 12 months under investigation. -/
+  | twelveMonthIndexes
+  deriving DecidableEq, Repr
+
+/-- Art. 13(4): indexes replace aggregated data when even those would reveal a company's
+    figures. -/
+def summaryForm (aggregateEndangersConfidentiality : Bool) : SummaryForm :=
+  if aggregateEndangersConfidentiality then .twelveMonthIndexes else .aggregated
+
+/-- Art. 13(5): the identity of the applicants is kept confidential only in exceptional and
+    justified circumstances, never on mere allegations. -/
+def identityConfidential (exceptional justified : Bool) : Bool := exceptional && justified
+
+/-- Art. 13(5): when the identities are withheld, the number of producers and the share of the
+    Union production the applicants represent are disclosed (basis points). -/
+def disclosedInstead (producers applicantsOutput unionOutput : Nat) : Nat × Nat :=
+  (producers, applicantsOutput * 10000 / unionOutput)
+
+/-- Art. 13(5): applicants producing 60 of 200 units among 12 producers: "12" and 30 %. -/
+theorem disclosed_example : disclosedInstead 12 60 200 = (12, 3000) := by decide
+
+/-- Art. 13(7): general information and the reasons of decisions may always be referred to, with
+    regard for business secrets. -/
+def referenceAllowed (generalOrReasons revealsBusinessSecret : Bool) : Bool :=
+  generalOrReasons && !revealsBusinessSecret
 
 end EuLaw.Trade.MercosurSafeguards

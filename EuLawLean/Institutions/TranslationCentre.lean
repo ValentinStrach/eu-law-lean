@@ -102,6 +102,8 @@ No judgment of the Court of Justice is linked to the act by CELLAR; none is cite
 * Art. 19: the start-up period is counted in whole budgetary years from the first one; the review
   deadline is 31 December of the third year after the last of them.
 * Amounts are in cents.
+
+The last part of the module completes Arts. 1, 3, 7, 12, 15, 16 and 17.
 -/
 
 namespace EuLaw.Institutions.TranslationCentre
@@ -703,5 +705,67 @@ theorem latestReview_bound (y k : Nat) (d : Date) (h : latestReview y k = some d
 
 /-- Art. 19: a start-up period of four budgetary years is not allowed. -/
 theorem startUp_four_excluded (y : Nat) : latestReview y 4 = none := rfl
+
+/-! ## Remaining rules on the Centre (Arts. 1, 3, 7, 12, 15, 16 and 17) -/
+
+/-- Arts. 1 and 3(1): a body can bear rights and duties of its own once it is established with
+    legal personality. -/
+def canActInOwnName (isEstablished personality : Bool) : Bool := isEstablished && personality
+
+/-- Arts. 1 and 3(1): the Centre can. -/
+theorem centre_acts_in_own_name : canActInOwnName established true = true := by decide
+
+/-- Art. 3(2): the legal capacity of the Centre in a Member State: the most extensive one its law
+    accords to a legal person, among the capacities it knows (each a list of acts). -/
+def capacityIn (nationalCapacities : List (List String)) : List String :=
+  nationalCapacities.foldl (fun best c => if best.length < c.length then c else best) []
+
+/-- Art. 3(2): with a law that gives associations fewer acts than companies, the Centre has the
+    capacity of companies. -/
+theorem capacity_example :
+    capacityIn [["contract"], ["contract", "acquire property", "be a party to proceedings"]] =
+      ["contract", "acquire property", "be a party to proceedings"] := by decide
+
+/-- Art. 7: whose decision the Rules of Procedure are: the Board alone, without the agreement of
+    the Commission that Art. 17(3) requires for staff provisions. -/
+def rulesOfProcedureValid (adoptedByBoard _commissionAgrees : Bool) : Bool := adoptedByBoard
+
+/-- Arts. 7 and 17(3): the two instruments differ on the agreement of the Commission. -/
+theorem agreement_only_for_staff :
+    rulesOfProcedureValid true false = true ∧ staffProvisionsValid true false = false := by decide
+
+/-- Art. 12: the services of each kind of assistance, as listed. -/
+def assistanceServices : Assistance → List String
+  | .supportService =>
+      ["terminology", "data bases", "documentation", "machine translation", "training",
+       "records of freelance translators"]
+  | .secondment => ["secondment of officials to posts at the Centre"]
+  | .basicAdministration =>
+      ["payment of salaries", "health insurance", "pension schemes", "social services"]
+
+/-- Art. 15, as replaced by Regulation (EC) No 1645/2003: rules in line with the framework
+    Financial Regulation need only the consultation of the Commission. -/
+theorem no_departure_no_consent (r p : Bool) : financialRulesLawful true false r p = true := by
+  cases r <;> cases p <;> rfl
+
+/-- Arts. 16 and 17(1): the regimes that apply to the Centre and to its staff. -/
+def applicableRegimes : List (Nat × String) :=
+  [(16, "Protocol on the Privileges and Immunities of the European Communities"),
+   (17, "rules and regulations applying to officials and other servants")]
+
+/-- Art. 17(2): who appoints a member of staff: the Centre, for its own staff; seconded officials
+    (Art. 12(1)) stay under the appointing authority of their institution. -/
+def appointingAuthority (staffOfTheCentre : Bool) (homeInstitution : String) : String :=
+  if staffOfTheCentre then "Translation Centre" else homeInstitution
+
+/-- Art. 17(3): what the implementing provisions must ensure, inter alia: the confidentiality of
+    certain work. -/
+def staffProvisionsSufficient (adoptedByBoard commissionAgrees ensureConfidentiality : Bool) :
+    Bool :=
+  staffProvisionsValid adoptedByBoard commissionAgrees && ensureConfidentiality
+
+/-- Art. 17(3): provisions silent on confidential work are insufficient. -/
+theorem confidentiality_needed (b c : Bool) : staffProvisionsSufficient b c false = false := by
+  simp [staffProvisionsSufficient]
 
 end EuLaw.Institutions.TranslationCentre

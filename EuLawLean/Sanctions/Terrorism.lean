@@ -71,6 +71,9 @@ All texts retrieved from CELLAR on 11 December 2026; no later amendment was foun
 Not modelled: the names in the Annexes (only counts and dates of list acts), the travel ban of
 Decision (CFSP) 2026/455 Art. 3 and Decision 2016/1693 (Member State measures), penalties
 (Member State law), data protection articles.
+
+The namespace `Reg1686` covers the remaining Articles of Regulation 2016/1686 (Arts. 1, 10 and 14
+to 17), penalties included.
 -/
 
 namespace EuLaw.Sanctions.Terrorism
@@ -1099,5 +1102,133 @@ def penaltiesOk (effective proportionate dissuasive notified : Bool) : Bool :=
   effective && proportionate && dissuasive && notified
 
 end Reg753
+
+namespace Reg1686
+
+/-- 2016/1686 Art. 1(a) to (f): the defined terms. -/
+def definedTerms : List String :=
+  ["funds", "economic resources", "freezing of funds", "freezing of economic resources",
+   "competent authorities", "claim"]
+
+theorem six_terms : definedTerms.length = 6 := rfl
+
+/-- 2016/1686 Art. 1(f)(i) to (v): the claims expressly included ("in particular"). -/
+inductive ClaimKind where
+  | performance
+  | bondGuaranteeIndemnity
+  | compensation
+  | counterclaim
+  /-- Including by the procedure of exequatur. -/
+  | recognitionOrEnforcement
+  | other
+  deriving DecidableEq, Repr
+
+/-- 2016/1686 Art. 1(f): a claim: under or in connection with a contract or transaction, asserted
+    by legal proceedings or not, before or after the listing date. -/
+structure Claim where
+  kind : ClaimKind
+  connectedToContract : Bool
+  legalProceedings : Bool
+  madeOn : Date
+  deriving DecidableEq, Repr
+
+/-- 2016/1686 Art. 1(f): only the connection with a contract or transaction matters. -/
+def Claim.covered (c : Claim) : Bool := c.connectedToContract
+
+/-- 2016/1686 Art. 1(f): the date of the claim and the use of legal proceedings are
+    irrelevant. -/
+theorem date_irrelevant (k : ClaimKind) (b l₁ l₂ : Bool) (d₁ d₂ : Date) :
+    (Claim.mk k b l₁ d₁).covered = (Claim.mk k b l₂ d₂).covered := rfl
+
+/-- 2016/1686 Art. 1(a) and (b): an asset is either funds or an economic resource: economic
+    resources are the assets that are not funds and can be used to obtain some. -/
+inductive AssetClass where
+  | funds
+  | economicResources
+  | neither
+  deriving DecidableEq, Repr
+
+/-- 2016/1686 Art. 1(a) and (b): the classification. -/
+def classifyAsset (financial usableToObtainFunds : Bool) : AssetClass :=
+  if financial then .funds else if usableToObtainFunds then .economicResources else .neither
+
+/-- 2016/1686 Art. 10(1): what persons and entities owe to the competent authorities of the
+    Member State where they are resident or located, and to the Commission. -/
+structure InformationDuty where
+  /-- Point (a): supplied immediately. -/
+  immediate : Bool
+  toResidenceState : Bool
+  /-- Point (a): to the Commission, directly or through the competent authorities. -/
+  toCommission : Bool
+  /-- Point (b): cooperation in the verification. -/
+  cooperates : Bool
+  deriving DecidableEq, Repr
+
+/-- 2016/1686 Art. 10(1): every element is met. -/
+def InformationDuty.met (d : InformationDuty) : Bool :=
+  d.immediate && d.toResidenceState && d.toCommission && d.cooperates
+
+/-- 2016/1686 Art. 10(2): information is used only for the purposes for which it was provided or
+    received. -/
+def useAllowed (purposes : List String) (use : String) : Bool := purposes.contains use
+
+/-- 2016/1686 Art. 10(3): the Commission passes additional information received directly to the
+    Member States concerned. -/
+def passedOn (receivedDirectly : Bool) (concerned : List String) : List String :=
+  if receivedDirectly then concerned else []
+
+/-- 2016/1686 Art. 14: the subjects on which the Commission and the Member States inform each
+    other immediately. -/
+inductive Shared where
+  /-- Art. 14(1)(a): funds frozen under Art. 2. -/
+  | frozenFunds
+  /-- Art. 14(1)(a): authorisations granted under Arts. 5, 6 and 7. -/
+  | authorisation (article : Nat)
+  /-- Art. 14(1)(b): violations and enforcement. -/
+  | violation
+  /-- Art. 14(1)(b): judgments of national courts. -/
+  | judgment
+  /-- Art. 14(2): anything else that might affect the implementation. -/
+  | otherRelevant
+  deriving DecidableEq, Repr
+
+/-- 2016/1686 Art. 14: the information that must be shared; for authorisations, those of
+    Arts. 5, 6 and 7. -/
+def mustShare : Shared → Bool
+  | .authorisation n => n == 5 || n == 6 || n == 7
+  | _ => true
+
+/-- 2016/1686 Art. 14(2): this paragraph binds the Member States only. -/
+def commissionBoundBy : Shared → Bool
+  | .otherRelevant => false
+  | s => mustShare s
+
+/-- 2016/1686 Art. 15(1) and (2): national penalties: effective, proportionate and dissuasive,
+    implemented, notified without delay with every later amendment. -/
+def penaltiesOk (effective proportionate dissuasive implemented notified : Bool) : Bool :=
+  effective && proportionate && dissuasive && implemented && notified
+
+/-- 2016/1686 Art. 16(1) and (2): a competent authority: designated, identified on the website
+    listed in Annex II, notified with its contact details. -/
+structure Authority where
+  designated : Bool
+  onAnnexIIWebsite : Bool
+  notifiedWithContacts : Bool
+  /-- Changes of website address or contact details are notified too. -/
+  changesNotified : Bool
+  deriving DecidableEq, Repr
+
+/-- 2016/1686 Art. 16(1) and (2): the designation is regular. -/
+def Authority.regular (a : Authority) : Bool :=
+  a.designated && a.onAnnexIIWebsite && a.notifiedWithContacts && a.changesNotified
+
+/-- 2016/1686 Art. 16(3): the address for every communication to the Commission. -/
+def commissionAddressSource : String := "Annex II"
+
+/-- 2016/1686 Arts. 4(1) and 17: who amends each Annex: the Council the list of Annex I, the
+    Commission Annex II on information supplied by the Member States. -/
+def annexAmendedBy (annexII : Bool) : String := if annexII then "Commission" else "Council"
+
+end Reg1686
 
 end EuLaw.Sanctions.Terrorism

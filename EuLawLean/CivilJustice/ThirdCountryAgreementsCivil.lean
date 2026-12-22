@@ -70,11 +70,9 @@ No pending proposal is modelled.
   an input.
 * No date of submission of the Art. 13 report is assumed: expiry is computed from given dates.
 
-Not modelled: the competence clause (Art. 1(1), second subparagraph), the contents of the
-documentation (Art. 3(2), beyond the description), negotiating guidelines and the suggested
-wording of the clauses (Art. 5(1), second subparagraph, Art. 5(2), second and third
-subparagraphs), the content and legislative proposal of the report (Art. 13(2), (3)) and the
-reading of "Member State" for regional agreements (Art. 2(2)), which is applied implicitly.
+The last part of the module covers the competence clause (Art. 1(1)), regional agreements
+(Art. 2), the documentation (Art. 3(2)), guidelines and suggested clauses (Art. 5) and the
+content of the report (Art. 13(2), (3)).
 -/
 
 namespace EuLaw.CivilJustice.ThirdCountryAgreementsCivil
@@ -478,5 +476,114 @@ and no notification under Art. 8(1). -/
 theorem completed_skips_assessment :
     provisionApplies .completedNotConcluded 4 2 = false ∧
       provisionApplies .completedNotConcluded 8 1 = false := by decide
+
+/-! ## Remaining provisions of Arts. 1, 2, 3, 5 and 13 -/
+
+/-- Art. 1(1), second subparagraph: the procedure leaves the competences as they are: whatever
+    share the Community had before it has after an authorisation. -/
+inductive Competence where
+  | community
+  | memberState
+  | shared
+  deriving DecidableEq, Repr
+
+/-- Art. 1(1), second subparagraph: the competence after the procedure is the one before. -/
+def competenceAfter (before : Competence) (_authorised : Bool) : Competence := before
+
+/-- Art. 1(1): an authorisation transfers no competence. -/
+theorem no_transfer (c : Competence) : competenceAfter c true = competenceAfter c false := rfl
+
+/-- Art. 2(1)(a) and (b): the parties to an agreement. -/
+structure Parties where
+  memberStates : List String
+  thirdCountries : List String
+  deriving DecidableEq, Repr
+
+/-- Art. 2(1)(a): a bilateral agreement has one Member State and one third country. -/
+def Parties.bilateral (p : Parties) : Bool :=
+  p.memberStates.length == 1 && p.thirdCountries.length == 1
+
+/-- Art. 2(2): in the context of a regional agreement, a duty of "the Member State" falls on
+    each Member State concerned. -/
+def dutyHolders (p : Parties) : List String := p.memberStates
+
+/-- Art. 2(2): a duty is met when every Member State concerned has met it. -/
+def dutyMet (p : Parties) (done : String → Bool) : Bool := (dutyHolders p).all done
+
+/-- Art. 2(2): a single Member State that has not notified leaves the duty unmet. -/
+theorem one_missing_state (p : Parties) (done : String → Bool) (s : String)
+    (hs : s ∈ p.memberStates) (h : done s = false) : dutyMet p done = false := by
+  cases hd : dutyMet p done with
+  | false => rfl
+  | true =>
+    have := List.all_eq_true.mp hd s hs
+    simp [h] at this
+
+/-- Art. 3(2): the documents joined "as appropriate": the existing agreement for an amendment,
+    the draft agreement or proposal otherwise. -/
+def documentsExpected (amendment : Bool) : List String :=
+  if amendment then ["existing agreement", "provisions to be amended"]
+  else ["draft agreement or draft proposal", "issues to be addressed"]
+
+/-- Art. 5(1), second subparagraph: what the Commission may add to its authorisation. -/
+structure AuthorisationExtras where
+  guidelinesProposed : Bool := false
+  /-- Particular clauses whose inclusion is requested. -/
+  clausesRequested : List String := []
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1), second subparagraph: guidelines and requests are open to the Commission only if
+    necessary. -/
+def AuthorisationExtras.lawful (x : AuthorisationExtras) (necessary : Bool) : Bool :=
+  necessary || (!x.guidelinesProposed && x.clausesRequested.isEmpty)
+
+/-- Art. 5(2), second and third subparagraphs: the suggested wordings. -/
+def suggestedWording : Clause → String
+  | .denunciation =>
+      "(name(s) of the Member State(s)) shall denounce this Agreement, in part or in full, if " ++
+      "and when the European Community or the European Community and its Member States conclude " ++
+      "an Agreement with (name(s) of the third country(ies)) on the same matters of civil " ++
+      "justice as those governed by this Agreement"
+  | .directReplacement =>
+      "This Agreement or certain provisions of this Agreement shall cease to be applicable on " ++
+      "the day when an Agreement between the European Community or the European Community and " ++
+      "its Member States, on the one hand, and (name(s) of the third country(ies)), on the " ++
+      "other hand, has entered into force, in respect of the matters governed by the latter " ++
+      "Agreement"
+
+/-- Art. 5(2): the state of the Member State's agreement after a Community agreement with the
+    same third country on the same subject matter enters into force. -/
+inductive AfterCommunityAgreement where
+  /-- Point (a): the Member State still has to denounce it. -/
+  | denunciationOwed
+  /-- Point (b): the relevant provisions cease to apply by themselves. -/
+  | replaced
+  deriving DecidableEq, Repr
+
+/-- Art. 5(2): the effect of each clause. -/
+def clauseEffect : Clause → AfterCommunityAgreement
+  | .denunciation => .denunciationOwed
+  | .directReplacement => .replaced
+
+/-- Art. 5(2): only the replacement clause works without a further act. -/
+theorem clauses_differ : clauseEffect .denunciation ≠ clauseEffect .directReplacement := by decide
+
+/-- Art. 13(2): what the report concludes. -/
+inductive ReportConclusion where
+  /-- Point (a): the Regulation should expire on the date of Art. 14(1). -/
+  | confirmExpiry
+  /-- Point (b): it should be replaced from that date by a new Regulation. -/
+  | recommendReplacement
+  deriving DecidableEq, Repr
+
+/-- Art. 13(3): a legislative proposal accompanies the report exactly when it recommends a
+    replacement. -/
+def reportComplete (c : ReportConclusion) (proposalAttached : Bool) : Bool :=
+  match c with
+  | .confirmExpiry => true
+  | .recommendReplacement => proposalAttached
+
+/-- Art. 13(3): recommending a replacement without a proposal is incomplete. -/
+theorem replacement_needs_proposal : reportComplete .recommendReplacement false = false := rfl
 
 end EuLaw.CivilJustice.ThirdCountryAgreementsCivil

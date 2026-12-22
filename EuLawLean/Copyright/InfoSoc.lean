@@ -64,6 +64,10 @@ generative AI and Arts. 2, 3 and 5(3)(k).
   `Date.addMonths`; an opposition served on the last day is in time. Service rules are national.
 * Art. 12(3) of 93/83: "eight years from" 1 January 1995 is read as ending before
   1 January 2003.
+
+The last part of the module completes Directive 2001/29: preserved areas (Art. 1), remedies
+(Art. 8), other provisions (Art. 9), technical adaptations (Art. 11), contact committee (Art. 12)
+and addressees (Art. 15).
 -/
 
 namespace EuLaw.Copyright.InfoSoc
@@ -976,5 +980,144 @@ def art14Publication : EuLaw.Time.Date := ⟨2001, 6, 22⟩
 
 /-- Art. 14 of 32001L0029: entry into force on the day of its publication, that is 22 June 2001. -/
 def art14EntryIntoForce : EuLaw.Time.Date := ⟨2001, 6, 22⟩
+
+/-! ## Directive 2001/29/EC: scope, remedies, other provisions and committee
+    (Arts. 1, 8, 9, 11, 12 and 15) -/
+
+/-- Art. 1(2)(a) to (e): the areas whose Community provisions are left intact. -/
+inductive PreservedArea where
+  | computerPrograms
+  | rentalLendingRelated
+  | satelliteCable
+  | termOfProtection
+  | databases
+  deriving DecidableEq, Repr
+
+/-- Arts. 1(2) and 11: the exceptions of Art. 11: Directives 92/100 (rental and related rights)
+    and 93/98 (term), the only preserved areas the Directive amends. -/
+def amendedByArt11 : PreservedArea → Bool
+  | .rentalLendingRelated | .termOfProtection => true
+  | _ => false
+
+/-- Art. 1(2): the existing provisions of an area prevail unless Art. 11 amends them. -/
+def leftIntact (a : PreservedArea) : Bool := !amendedByArt11 a
+
+/-- Art. 1(2): the rules on computer programs, satellite and cable, and databases are wholly left
+    intact. -/
+theorem intact_areas (a : PreservedArea) :
+    leftIntact a = true ↔ a = .computerPrograms ∨ a = .satelliteCable ∨ a = .databases := by
+  cases a <;> decide
+
+/-- Art. 8(1): national sanctions. -/
+def sanctionsOk (effective proportionate dissuasive applied : Bool) : Bool :=
+  effective && proportionate && dissuasive && applied
+
+/-- Art. 8(2): the remedies of the rightholder affected by an infringement on the territory of a
+    Member State. -/
+structure Remedies where
+  damages : Bool
+  injunction : Bool
+  /-- Seizure of infringing material and of the devices of Art. 6(2). -/
+  seizure : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 8(2): "an action for damages and/or" an injunction; seizure "where appropriate". -/
+def Remedies.sufficient (r : Remedies) (seizureAppropriate : Bool) : Bool :=
+  (r.damages || r.injunction) && (!seizureAppropriate || r.seizure)
+
+/-- Art. 8(2): seizure alone is not enough. -/
+theorem seizure_alone_insufficient (a : Bool) :
+    Remedies.sufficient ⟨false, false, true⟩ a = false := by cases a <;> decide
+
+/-- Art. 9: the fields whose provisions continue to apply ("in particular"). -/
+def withoutPrejudiceTo : List String :=
+  ["patent rights", "trade marks", "design rights", "utility models",
+   "topographies of semi-conductor products", "type faces", "conditional access",
+   "access to cable of broadcasting services", "protection of national treasures",
+   "legal deposit requirements", "laws on restrictive practices and unfair competition",
+   "trade secrets", "security", "confidentiality", "data protection and privacy",
+   "access to public documents", "the law of contract"]
+
+/-- Art. 9: seventeen fields. -/
+theorem fields_count : withoutPrejudiceTo.length = 17 := by decide
+
+/-- Art. 11(1)(a): the provision of Directive 92/100/EEC deleted (the reproduction right of the
+    related rightholders, now Art. 2 of this Directive); Art. 11(1)(b) adds the three-step test
+    in its Art. 10(3), as in Art. 5(5) here. -/
+def deletedFromDir92_100 : Nat := 7
+
+/-- Art. 11(2): the last year of protection of a phonogram, with the terms counted from the end
+    of the year of the event: 50 years from lawful publication within 50 years of fixation,
+    failing which from lawful communication within the same period, failing which from fixation. -/
+def phonogramLastYear (fixation : Nat) (published communicated : Option Nat) : Nat :=
+  match published.filter (· ≤ fixation + 50), communicated.filter (· ≤ fixation + 50) with
+  | some p, _ => p + 50
+  | none, some c => c + 50
+  | none, none => fixation + 50
+
+/-- Art. 11(2): a late publication changes nothing: the phonogram stays at 50 years from
+    fixation. -/
+theorem late_publication (f p : Nat) (h : f + 50 < p) :
+    phonogramLastYear f (some p) none = f + 50 := by
+  have : ¬ p ≤ f + 50 := by omega
+  simp [phonogramLastYear, Option.filter, this]
+
+/-- Art. 11(2), second subparagraph: rights expired under the former version on 22 December 2002
+    are not revived. The former last year of protection is an input. -/
+def protectedInYear (formerLastYear newLastYear year : Nat) : Bool :=
+  decide (2002 ≤ formerLastYear) && decide (year ≤ newLastYear)
+
+/-- Art. 11(2): a right that ended in 2001 stays ended, whatever the new term. -/
+theorem no_revival (n y : Nat) : protectedInYear 2001 n y = false := by
+  simp [protectedInYear]
+
+/-- Art. 12(1): the Articles examined in particular in each report; the report carries proposals
+    for amendment where necessary. -/
+def reportFocus : List Nat := [5, 6, 8]
+
+/-- Art. 12(2): protection of related rights never affects copyright: an act needing the consent
+    of the author needs it whatever the related rightholder says. -/
+def authorConsentNeeded (authorHasRight _relatedRightholderConsents : Bool) : Bool :=
+  authorHasRight
+
+/-- Art. 12(3): the contact committee meets on the initiative of its chairman (a representative of
+    the Commission) or at the request of the delegation of one Member State. -/
+def committeeMeets (chairmanInitiative : Bool) (requestingDelegations : Nat) : Bool :=
+  chairmanInitiative || decide (0 < requestingDelegations)
+
+/-- Art. 12(3): a single delegation is enough. -/
+theorem one_delegation_enough : committeeMeets false 1 = true := by decide
+
+/-- Art. 12(4): the tasks of the contact committee; points (e) to (g) were added by Directive
+    (EU) 2019/790. -/
+inductive CommitteeTask where
+  /-- (a) impact on the internal market. -/
+  | impact
+  /-- (b) consultations. -/
+  | consultations
+  /-- (c) information on legislation, case-law and developments. -/
+  | information
+  /-- (d) forum on the digital market in works, private copying and technological measures. -/
+  | digitalMarketForum
+  /-- (e) impact of the transposition of Directive 2019/790. -/
+  | dsmTransposition
+  /-- (f) information on the implementation of Directive 2019/790. -/
+  | dsmInformation
+  /-- (g) other questions on Directive 2019/790. -/
+  | dsmOther
+  deriving DecidableEq, Repr
+
+/-- Art. 12(4): the tasks before and after Directive 2019/790. -/
+def committeeTasks (after2019_790 : Bool) : List CommitteeTask :=
+  [.impact, .consultations, .information, .digitalMarketForum] ++
+    (if after2019_790 then [.dsmTransposition, .dsmInformation, .dsmOther] else [])
+
+/-- Art. 12(4): four tasks at first, seven today. -/
+theorem task_counts :
+    (committeeTasks false).length = 4 ∧ (committeeTasks true).length = 7 := by decide
+
+/-- Art. 15 of 32001L0029: the Directive is addressed to the Member States: private parties are
+    reached through national law. -/
+def infoSocAddressees : List Country := memberStates
 
 end EuLaw.Copyright.InfoSoc

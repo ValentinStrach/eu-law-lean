@@ -19,6 +19,7 @@
     ],
     "covered": [
       "1",
+      "2",
       "3",
       "4",
       "5",
@@ -29,14 +30,12 @@
       "10",
       "11",
       "12",
+      "13",
       "14",
       "15"
     ],
-    "note": "only consolidated text, the original with the 2011 corrigendum to Art. 12(2); periods in days counted under Regulation 1182/71 with Commission holidays as a parameter; three years of Art. 14(1) as 36 months from the first day of the following month; assessment criteria are Boolean inputs; no date of the Art. 13 report assumed",
-    "partly": [
-      "2",
-      "13"
-    ],
+    "note": "All articles modelled. Only consolidated text, the original with the 2011 corrigendum to Art. 12(2); periods in days counted under Regulation 1182/71 with Commission holidays as a parameter; three years of Art. 14(1) as 36 months from the first day of the following month; assessment criteria are Boolean inputs; no date of the Art. 13 report assumed",
+    "partly": [],
     "version": "02009R0662-20090820"
   }
 }

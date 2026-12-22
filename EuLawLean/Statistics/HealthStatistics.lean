@@ -27,7 +27,7 @@ Checked figures and rules:
 * Art. 9 to Art. 10: the implementing measures and the committee with scrutiny.
 * Art. 11: entry into force on the twentieth day following publication.
 
-Assumptions: none. Not modelled: the Annexes' variables.
+Assumptions: none. Outside the model: the Annexes' variables.
 -/
 
 namespace EuLaw.Statistics.HealthStatistics
@@ -123,5 +123,92 @@ def entryRule (publication : Date) : Date := entryIntoForce publication (some .t
 /-- Art. 11: the rule is twenty days after. -/
 theorem entry_offset (d : Date) : (entryRule d).toDays = d.toDays + 20 :=
   EuLaw.Institutions.OfficialJournal.entryIntoForce_offset d .twentiethDay 20 rfl
+
+/-! ## Methodology (Art. 5) -/
+
+/-- Art. 5(1): what the methods of a data collection take into consideration. -/
+inductive MethodInput where
+  | nationalExperience
+  | nationalSpecificities
+  | nationalCapacities
+  | existingCollections
+  /-- Methodologies of projects with a statistical dimension under other programmes, such as
+      public health or research. -/
+  | programmeProjects
+  deriving DecidableEq, Repr
+
+/-- Art. 5(1): the five inputs, for preparatory activities as well. -/
+def methodInputs : List MethodInput :=
+  [.nationalExperience, .nationalSpecificities, .nationalCapacities, .existingCollections,
+   .programmeProjects]
+
+/-- Art. 5(1): a method is lawful if each input was considered. -/
+def methodologyOk (considered : List MethodInput) : Bool :=
+  methodInputs.all considered.contains
+
+/-- Art. 5(1): leaving out any one input makes the method incomplete. -/
+theorem every_input_needed (m : MethodInput) :
+    methodologyOk (methodInputs.filter (· != m)) = false := by
+  cases m <;> decide
+
+/-- Art. 5(2): coordination with international organisations is considered whenever relevant, to
+    keep statistics comparable and avoid deliveries made twice. -/
+def coordinationOk (relevant coordinated : Bool) : Bool := !relevant || coordinated
+
+/-- Art. 5(2): the data items a Member State still has to deliver once those it already gives to
+    an international organisation, and shared with Eurostat, are set aside. -/
+def remainingDeliveries (items shared : List String) : List String :=
+  items.filter (fun i => !shared.contains i)
+
+/-- Art. 5(2): nothing is delivered twice. -/
+theorem no_double_delivery (items shared : List String) (i : String)
+    (h : i ∈ remainingDeliveries items shared) : i ∉ shared := by
+  simp [remainingDeliveries] at h
+  exact h.2
+
+/-! ## Pilot studies and cost-benefit analyses (Art. 6) -/
+
+/-- Art. 6(1): a data need in one of the domains. -/
+structure DataNeed where
+  /-- Data are required beyond those already collected. -/
+  alreadyCollected : Bool
+  /-- A methodology already exists. -/
+  methodologyExists : Bool
+  /-- The data collected are of insufficient quality. -/
+  insufficientQuality : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 6(1): Eurostat institutes pilot studies for data neither collected nor covered by a
+    methodology, or for data of insufficient quality. -/
+def pilotStudyDue (n : DataNeed) : Bool :=
+  (!n.alreadyCollected && !n.methodologyExists) || n.insufficientQuality
+
+/-- Art. 6(1): poor quality calls for a pilot study even where a methodology exists. -/
+theorem quality_calls_for_pilot (n : DataNeed) (h : n.insufficientQuality = true) :
+    pilotStudyDue n = true := by
+  simp [pilotStudyDue, h]
+
+/-- Art. 6(1): Eurostat must institute the study, the Member States take part voluntarily. -/
+def participationCompulsory (_memberState : String) : Bool := false
+
+/-- Art. 6(1): what a pilot study assesses. -/
+def pilotStudyPoints : List String :=
+  ["concepts and methods", "statistical quality", "comparability", "cost effectiveness"]
+
+/-- Arts. 6(2) and 10(2): a cost-benefit analysis precedes each implementing measure adopted
+    under the regulatory procedure with scrutiny. -/
+def implementingMeasureReady (withScrutiny analysisDone : Bool) : Bool :=
+  !withScrutiny || analysisDone
+
+/-- Art. 6(2): no such measure without the analysis. -/
+theorem no_measure_without_analysis : implementingMeasureReady true false = false := rfl
+
+/-- Art. 6(3): the evaluation report covers the pilot studies and the analyses, with their
+    effects on national specificities. -/
+def evaluationReportDue (pilotStudies analyses : Nat) : Bool := decide (0 < pilotStudies + analyses)
+
+/-- Art. 6(3): one pilot study is enough to call for the report. -/
+theorem report_after_one_study (k : Nat) : evaluationReportDue (k + 1) 0 = true := by
+  simp [evaluationReportDue]
 
 end EuLaw.Statistics.HealthStatistics

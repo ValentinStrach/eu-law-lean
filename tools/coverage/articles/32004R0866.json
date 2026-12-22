@@ -22,6 +22,7 @@
       "3",
       "4",
       "4a",
+      "5",
       "5a",
       "6",
       "7",
@@ -31,8 +32,9 @@
       "11",
       "12"
     ],
-    "note": "The Annex is not modelled; goods conditions are Boolean inputs. Art. 5 is not covered",
+    "note": "All articles modelled. Outside the model: the requirements of Annex II.",
     "partly": [],
-    "version": "02004R0866-20150831"
+    "version": "02004R0866-20150831",
+    "annexes": "partial"
   }
 }

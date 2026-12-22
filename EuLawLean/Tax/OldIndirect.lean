@@ -103,6 +103,9 @@ on CELLAR (CELEX 31968L0221, 31977L0082, 31983L0648, 31986L0247, 31986L0560, 319
   Official Journal date of 83/648 (23 December 1983) as a proxy.
 * Discontinued capital duty is recorded as a rate of 0, which makes the ratchet of Arts. 7(2) and
   8(2) a running minimum.
+
+The namespace `Dir2008_7` completes Directive 2008/7 (Arts. 1 and 13 to 18); its Annexes I and
+III are outside the model.
 -/
 
 namespace EuLaw.Tax.OldIndirect
@@ -912,5 +915,136 @@ def thirteenthAddressees : List String := ["Member States"]
 /-- Art. 19 of 32008L0007: the act is addressed to the Member States, which are bound by it;
     individuals are reached through the national measures. -/
 def art19Addressees : List String := ["Member States"]
+
+namespace Dir2008_7
+
+/-- Art. 1 of 2008/7: the subjects of the Directive. -/
+inductive Subject where
+  /-- Point (a). -/
+  | contributionsOfCapital
+  /-- Point (b). -/
+  | restructuring
+  /-- Point (c). -/
+  | securitiesAndDebentures
+  deriving DecidableEq, Repr
+
+/-- Arts. 1, 5 and 7 of 2008/7: capital duty is conceivable, for the States that kept it, on
+    contributions of capital only. -/
+def capitalDutyConceivable : Subject → Bool
+  | .contributionsOfCapital => true
+  | _ => false
+
+/-- Art. 13 of 2008/7: the facts on a capital company that may be exempted. -/
+structure ExemptionFacts where
+  /-- Point (a): supplies public services (transport, ports, water, gas, electricity). -/
+  publicServices : Bool
+  /-- Point (a): share of the capital owned by the State or regional or local authorities, in
+      basis points. -/
+  publicShareBp : Nat
+  /-- Point (b): exclusively and directly cultural, social, relief or educational objectives, in
+      its regulations. -/
+  objectivesInRegulations : Bool
+  /-- Point (b): and in fact. -/
+  objectivesInFact : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 13(a) and (b) of 2008/7: the Member State may exempt the contributions. -/
+def ExemptionFacts.exemptable (f : ExemptionFacts) : Bool :=
+  (f.publicServices && decide (5000 ≤ f.publicShareBp)) ||
+    (f.objectivesInRegulations && f.objectivesInFact)
+
+/-- Art. 13(a) of 2008/7: half of the capital is enough, a little less is not. -/
+theorem half_public_capital :
+    ExemptionFacts.exemptable ⟨true, 5000, false, false⟩ = true ∧
+      ExemptionFacts.exemptable ⟨true, 4999, false, false⟩ = false := by decide
+
+/-- Art. 13(b) of 2008/7: objectives stated but not pursued give no exemption. -/
+theorem objectives_in_fact (n : Nat) :
+    ExemptionFacts.exemptable ⟨false, n, true, false⟩ = false := by
+  simp [ExemptionFacts.exemptable]
+
+/-- Art. 13, second paragraph, of 2008/7: a State that exempts contributions also exempts the
+    capital supplied to a branch (Art. 10(4)). -/
+def exemptionConsistent (contributionsExempt branchCapitalExempt : Bool) : Bool :=
+  !contributionsExempt || branchCapitalExempt
+
+/-- Art. 14 of 2008/7: the reasons for a derogation. -/
+inductive DerogationReason where
+  | fairnessInTaxation
+  | socialConsiderations
+  | specialSituations
+  deriving DecidableEq, Repr
+
+/-- Art. 14 of 2008/7: a planned exemption or rate reduction for certain contributions or
+    companies: it needs a reason and a referral to the Commission in good time. -/
+def derogationRegular (reason : Option DerogationReason) (referredInGoodTime : Bool) : Bool :=
+  reason.isSome && referredInGoodTime
+
+/-- Art. 15(1) of 2008/7: the Articles transposed by 31 December 2008: those changed in substance
+    from the earlier Directives. -/
+def transposedArticles : List Nat := [3, 4, 5, 7, 8, 12, 13, 14]
+
+/-- Art. 18 of 2008/7: the Articles that apply from 1 January 2009 without transposition. -/
+def directlyDatedArticles : List Nat := [1, 2, 6, 9, 10, 11]
+
+/-- Arts. 15(1) and 18 of 2008/7: the two lists are disjoint and together cover Arts. 1 to 14. -/
+theorem lists_partition :
+    transposedArticles.all (fun a => !directlyDatedArticles.contains a) = true ∧
+      (List.range' 1 14).all
+        (fun a => transposedArticles.contains a || directlyDatedArticles.contains a) = true := by
+  decide
+
+/-- Art. 15(1) of 2008/7: the last day for transposition. -/
+def transpositionDeadline : Date := ⟨2008, 12, 31⟩
+
+/-- Art. 15(1) and (2) of 2008/7: a national measure: the texts and a correlation table are
+    communicated, it refers to the Directive and states that references to the repealed
+    Directives are read as references to this one. -/
+structure NationalMeasure where
+  inForce : Date
+  textsCommunicated : Bool
+  correlationTable : Bool
+  referenceToDirective : Bool
+  statementOnOldReferences : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 15 of 2008/7: the measure is regular. -/
+def NationalMeasure.ok (m : NationalMeasure) : Bool :=
+  decide (m.inForce.toDays ≤ transpositionDeadline.toDays) && m.textsCommunicated &&
+    m.correlationTable && m.referenceToDirective && m.statementOnOldReferences
+
+/-- Art. 16 of 2008/7: Directive 69/335/EEC (written "69/355" in the English text) is repealed
+    with effect from 1 January 2009, the day on which the new Articles apply. -/
+def repealDate : Date := ⟨2009, 1, 1⟩
+
+/-- Arts. 15, 16 and 18 of 2008/7: no gap and no overlap: transposition ends the day before the
+    repeal, which is the day of application. -/
+theorem no_gap :
+    transpositionDeadline.addDays 1 = repealDate ∧ repealDate = appliesFrom := by decide
+
+/-- Art. 16, second paragraph, of 2008/7: references to the repealed Directive are read as
+    references to this one. -/
+def readReference (celex : String) : String :=
+  if celex == "31969L0335" then "32008L0007" else celex
+
+/-- Art. 17 of 2008/7: the Commission reports to the Council every three years: the year of the
+    `n`-th report, counted from the application of the Directive. -/
+def reportYear (n : Nat) : Nat := 2009 + 3 * n
+
+/-- Art. 17 of 2008/7: the reports are three years apart; they look to the abolition of capital
+    duty and use the revenue figures the Member States supply. -/
+theorem report_interval (n : Nat) : reportYear (n + 1) = reportYear n + 3 := by
+  unfold reportYear
+  omega
+
+/-- Art. 18 of 2008/7: publication in OJ L 46 of 21 February 2008. -/
+def published : Date := ⟨2008, 2, 21⟩
+
+/-- Art. 18 of 2008/7: entry into force on the 20th day following publication: 12 March 2008. -/
+def entryIntoForce : Date := published.addDays 20
+
+theorem entryIntoForce_eq : entryIntoForce = ⟨2008, 3, 12⟩ := by decide
+
+end Dir2008_7
 
 end EuLaw.Tax.OldIndirect
