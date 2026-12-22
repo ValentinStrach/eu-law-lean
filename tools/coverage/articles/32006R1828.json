@@ -35,7 +35,6 @@
       "32",
       "33",
       "34",
-      "35",
       "36",
       "37",
       "38",
@@ -54,7 +53,8 @@
       "51",
       "52",
       "53",
-      "54"
+      "54",
+      "55"
     ],
     "covered": [
       "2",
@@ -89,9 +89,10 @@
       "51",
       "52",
       "53",
-      "54"
+      "54",
+      "55"
     ],
-    "note": "Partial: the detailed models of the Annexes and several procedural articles (1, 5 to 8, 11, 12, 16, 17, 24, 26, 27, 32 to 35, 43 to 47) are left out; Art. 55 (entry into force) is modelled but absent from the CELLAR article list",
+    "note": "Partial: the detailed models of the Annexes and several procedural articles (1, 5 to 8, 11, 12, 16, 17, 24, 26, 27, 32 to 34, 43 to 47) are left out; Art. 35 is deleted in the consolidated version",
     "partly": [],
     "version": "02006R1828-20111201"
   }

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="726" viewBox="0 0 640 726" role="img" aria-label="1736 of 1965 EU acts started in Lean (88.3 %), 996 complete; articles: 16383 of 42833 in modelled acts covered (38.2 %), 996 acts complete (260 with annexes partly modelled)">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="726" viewBox="0 0 640 726" role="img" aria-label="1736 of 1965 EU acts started in Lean (88.3 %), 999 complete; articles: 16435 of 42932 in modelled acts covered (38.3 %), 999 acts complete (262 with annexes partly modelled)">
 <rect x="1" y="1" width="638" height="724" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 <text x="32" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#e6edf3">EU law in Lean: 1,965 acts in force</text>
 <text x="32" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">88.3%</text>
 <text x="32" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">acts started (1,736 of 1,965)</text>
-<text x="332" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">38.2%</text>
-<text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">of their articles covered (16,383 of 42,833)</text>
+<text x="332" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#e6edf3">38.3%</text>
+<text x="332" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">of their articles covered (16,435 of 42,932)</text>
 <defs><clipPath id="bar"><rect x="32" y="176" width="576" height="18" rx="9"/></clipPath><pattern id="annex" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2ea043"/><rect width="3" height="6" fill="#7ee787"/></pattern></defs>
 <rect x="32" y="176" width="576" height="18" rx="9" fill="#21262d"/>
-<g clip-path="url(#bar)"><rect x="32.00" y="176" width="215.74" height="18" fill="#2ea043"/><rect x="247.74" y="176" width="76.21" height="18" fill="url(#annex)"/><rect x="323.96" y="176" width="71.52" height="18" fill="#7ee787"/><rect x="395.48" y="176" width="145.39" height="18" fill="#d29922"/></g>
+<g clip-path="url(#bar)"><rect x="32.00" y="176" width="216.04" height="18" fill="#2ea043"/><rect x="248.04" y="176" width="76.80" height="18" fill="url(#annex)"/><rect x="324.84" y="176" width="70.64" height="18" fill="#7ee787"/><rect x="395.48" y="176" width="145.39" height="18" fill="#d29922"/></g>
 <rect x="32" y="214" width="13" height="13" rx="3" fill="#2ea043"/>
-<text x="52" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">736 complete</text>
+<text x="52" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">737 complete</text>
 <rect x="202" y="214" width="13" height="13" rx="3" fill="url(#annex)"/>
-<text x="222" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">260 complete, annexes partly modelled</text>
+<text x="222" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">262 complete, annexes partly modelled</text>
 <rect x="32" y="238" width="13" height="13" rx="3" fill="#7ee787"/>
-<text x="52" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">244 core provisions</text>
+<text x="52" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">241 core provisions</text>
 <rect x="202" y="238" width="13" height="13" rx="3" fill="#d29922"/>
 <text x="222" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3">496 partial</text>
 <rect x="332" y="238" width="13" height="13" rx="3" fill="#21262d" stroke="#30363d"/>
