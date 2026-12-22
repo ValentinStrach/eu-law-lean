@@ -28,8 +28,8 @@ Checked figures and rules:
 * Art. 9: Arts. 6 to 10 of Regulation 1180/77 deleted.
 * Art. 10: entry into force on publication, application from 1 July 1997.
 
-Assumptions: percentages in basis points, amounts in cents per tonne. Not modelled: the
-detailed implementing acts.
+Assumptions: percentages in basis points, amounts in cents per tonne. Outside the
+model: the implementing acts themselves.
 -/
 
 namespace EuLaw.Customs.TurkeyOliveOil
@@ -189,5 +189,31 @@ def appliesFrom : Date := ⟨1997, 7, 1⟩
 
 /-- The publication of 16 October 1997 comes after that date. -/
 theorem retroactive : appliesFrom.toDays < (⟨1997, 10, 16⟩ : Date).toDays := by decide
+
+/-! ## Art. 8: adjustments following the Association Agreement -/
+
+/-- Art. 8, as replaced by Regulation (EU) No 255/2014: the event that may call for an
+    adjustment of the Regulation. -/
+inductive AgreementEvent where
+  | specialArrangementsAmended
+  | newAgreementConcluded
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 8: the Commission may adopt delegated acts adjusting the Regulation once the Council
+    has decided to approve the amendment or to conclude the new agreement. -/
+def mayAdjust (e : AgreementEvent) (councilDecided : Bool) : Bool :=
+  match e with
+  | .other => false
+  | _ => councilDecided
+
+/-- Art. 8: without the Council decision there is no power to adjust. -/
+theorem no_adjustment_without_council (e : AgreementEvent) : mayAdjust e false = false := by
+  cases e <;> rfl
+
+/-- Art. 8: both agreement events open the power once the Council has decided. -/
+theorem adjustment_events :
+    mayAdjust .specialArrangementsAmended true = true ∧
+      mayAdjust .newAgreementConcluded true = true := ⟨rfl, rfl⟩
 
 end EuLaw.Customs.TurkeyOliveOil

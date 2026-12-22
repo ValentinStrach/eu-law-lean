@@ -22,11 +22,27 @@
       "19"
     ],
     "covered": [
+      "1",
+      "2",
       "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "12a",
+      "12b",
+      "14",
+      "15",
       "17",
-      "18"
+      "18",
+      "19"
     ],
-    "note": "The exposure limit and action values with the hearing-protector rule (Art. 3), transposition (Art. 17) and entry into force (Art. 18) modelled. Definitions and employer obligations (Arts. 1, 2, 4 to 12b, 14, 15) and addressees (Art. 19) are not.",
+    "note": "All articles modelled.",
     "partly": [],
     "version": "02003L0010-20190726"
   }

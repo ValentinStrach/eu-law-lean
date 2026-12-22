@@ -26,7 +26,8 @@ Checked figures and rules:
 Assumptions:
 * The ECU amount is a whole number compared on the expenditure only.
 
-Not modelled: the product list, left to be determined, and the accounting value of Art. 5.
+Outside the model: the product list, which the Regulation leaves to be determined. The
+accounting value of Art. 5 is an input, fixed by the EAGGF procedure.
 -/
 
 namespace EuLaw.Trade.CaucasusSupply1995
@@ -196,5 +197,27 @@ theorem entry_offset : entryDate.toDays = published.toDays + 1 :=
 
 /-- Art. 6: adopted eight days before publication. -/
 theorem adopted_eight_days_before : adopted.toDays + 8 = published.toDays := by decide
+
+/-! ## Art. 5: accounting value -/
+
+/-- The origin of a product disposed of. -/
+inductive ProductOrigin where
+  | interventionStock
+  | communityMarket
+  deriving DecidableEq, Repr
+
+/-- Art. 5: an accounting value is fixed, by the procedure of Article 13 of Regulation (EEC)
+    No 729/70, for the products from intervention stocks; the value itself is an input. -/
+def accountingValue (fixedByProcedure : Option Nat) : ProductOrigin → Option Nat
+  | .interventionStock => fixedByProcedure
+  | .communityMarket => none
+
+/-- Art. 5: products bought on the market have no accounting value under this Article. -/
+theorem market_products_no_accounting_value (v : Option Nat) :
+    accountingValue v .communityMarket = none := rfl
+
+/-- Art. 5: no accounting value exists before the procedure has fixed one. -/
+theorem no_value_before_procedure (o : ProductOrigin) : accountingValue none o = none := by
+  cases o <;> rfl
 
 end EuLaw.Trade.CaucasusSupply1995

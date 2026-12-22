@@ -20,10 +20,27 @@
       "14"
     ],
     "covered": [
-      "4"
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8a",
+      "9",
+      "10",
+      "10a",
+      "11",
+      "12",
+      "12a",
+      "13",
+      "14"
     ],
-    "note": "The minimum data requirements of Art. 4(3)(a) and Annex I modelled as a seven-item data list with the restriction dimensions. The RIS services of Annex II and the other articles are not.",
+    "note": "All articles modelled. Outside the model: the RIS principles of Annex II and the technical specifications of Annex III.",
     "partly": [],
-    "version": "02005L0044-20260101"
+    "version": "02005L0044-20260101",
+    "annexes": "partial"
   }
 }

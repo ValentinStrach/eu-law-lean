@@ -10,11 +10,12 @@
     "covered": [
       "1",
       "2",
+      "3",
       "4",
       "5"
     ],
     "partly": [],
-    "note": "Art. 3 (accounting value under the EAGGF procedure) is only referenced, and the amount of the delivery costs is fixed by tendering.",
+    "note": "All articles modelled. Outside the model: the amount of the delivery costs, fixed by tendering.",
     "version": "31991R2938"
   }
 }

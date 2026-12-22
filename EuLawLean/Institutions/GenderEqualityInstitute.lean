@@ -35,11 +35,8 @@ Checked figures and rules:
 * Art. 23: the Institute operational not later than 19 January 2008.
 * Art. 24: entry into force on the 20th day following publication.
 
-This is a partial contribution: the bodies and their composition, independence and
-documents, the budget dates and the evaluation, operational and entry-into-force dates are
-modelled, while the tasks and areas of activity are only described.
-
-Assumptions: the tasks and areas of activity are described, not enumerated as data.
+Assumptions: whether an activity falls within the annual programme, the budget and the Community
+priorities (Art. 4) is an input.
 -/
 
 namespace EuLaw.Institutions.GenderEqualityInstitute
@@ -145,5 +142,167 @@ def entryDate (publication : Date) : Date :=
 theorem entryDate_offset (publication : Date) :
     (entryDate publication).toDays = publication.toDays + 20 :=
   EuLaw.Institutions.OfficialJournal.entryIntoForce_offset publication .twentiethDay 20 rfl
+
+/-! ## Establishment, objectives and tasks (Arts. 1 to 5 and 8) -/
+
+/-- Arts. 1 and 5: the Institute is established with legal personality and, in each Member
+    State, the most extensive capacity of legal persons. -/
+structure Capacity where
+  legalPersonality : Bool
+  mayOwnProperty : Bool
+  mayBePartyToProceedings : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 5: the capacity of the Institute. -/
+def instituteCapacity : Capacity := ⟨true, true, true⟩
+
+/-- Art. 2: the overall objectives. -/
+inductive Objective where
+  | promoteGenderEquality
+  | fightSexDiscrimination
+  | raiseAwareness
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1): the twelve tasks, points (a) to (l). -/
+inductive Task where
+  | informationAnalysis
+  | dataComparability
+  | mainstreamingTools
+  | surveys
+  | europeanNetwork
+  | expertMeetings
+  | awarenessEvents
+  | positiveExamples
+  | dialogue
+  | documentation
+  | mainstreamingInformation
+  | accessionCountriesInformation
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1): the tasks in the order of the text. -/
+def tasks : List Task :=
+  [.informationAnalysis, .dataComparability, .mainstreamingTools, .surveys, .europeanNetwork,
+    .expertMeetings, .awarenessEvents, .positiveExamples, .dialogue, .documentation,
+    .mainstreamingInformation, .accessionCountriesInformation]
+
+/-- Art. 3(1): points (a) to (l), twelve distinct tasks. -/
+theorem tasks_twelve : tasks.length = 12 ∧ tasks.Nodup := by decide
+
+/-- Art. 3(1): the list is exhaustive. -/
+theorem every_task_listed (t : Task) : t ∈ tasks := by cases t <;> decide
+
+/-- Art. 4(1) and (2): an activity stays within Community competences, the annual programme and
+    the budget, and in line with Community priorities. -/
+def activityAllowed (withinCompetence inProgramme withinBudget inLineWithPriorities : Bool) :
+    Bool :=
+  withinCompetence && inProgramme && withinBudget && inLineWithPriorities
+
+/-- Art. 4(1): an activity outside the annual programme is excluded. -/
+theorem outside_programme (c b p : Bool) : activityAllowed c false b p = false := by
+  cases c <;> rfl
+
+/-- Art. 4(3): work already carried out elsewhere is taken into account, not repeated. -/
+def newWorkJustified (alreadyAvailable : Bool) : Bool := !alreadyAvailable
+
+/-- Art. 8(2): the form of cooperation with an international organisation or a third country. -/
+inductive CooperationForm where
+  | communityAgreement
+  | adHoc
+  deriving DecidableEq, Repr
+
+/-- Art. 8(2): agreements are entered into by the Community under Article 300 of the Treaty,
+    not by the Institute; ad hoc cooperation stays open to it. -/
+def concludedByInstitute : CooperationForm → Bool
+  | .communityAgreement => false
+  | .adHoc => true
+
+/-! ## The Director (Art. 12) and the staff (Art. 13) -/
+
+/-- Art. 12(1): the steps before the appointment of the Director by the Management Board. -/
+structure DirectorAppointment where
+  callPublishedInOJ : Bool
+  openCompetition : Bool
+  onCommissionList : Bool
+  heardByParliament : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 12(1): every step is needed. -/
+def DirectorAppointment.regular (a : DirectorAppointment) : Bool :=
+  a.callPublishedInOJ && a.openCompetition && a.onCommissionList && a.heardByParliament
+
+/-- Art. 12(1): a candidate who is not on the Commission's list cannot be appointed. -/
+theorem list_needed (p o h : Bool) : (DirectorAppointment.mk p o false h).regular = false := by
+  cases p <;> cases o <;> rfl
+
+/-- Art. 12(2): a term of five years, extended once by at most five years on a proposal from
+    the Commission and after evaluation. -/
+def directorMandateYears (extensionProposed evaluated : Bool) (extension : Nat) : Nat :=
+  5 + if extensionProposed && evaluated then min extension 5 else 0
+
+/-- Art. 12(2): a Director never serves more than ten years. -/
+theorem director_at_most_ten (p e : Bool) (x : Nat) : directorMandateYears p e x ≤ 10 := by
+  unfold directorMandateYears
+  split <;> omega
+
+/-- Art. 12(2): without an evaluation there is no extension. -/
+theorem no_evaluation_no_extension (p : Bool) (x : Nat) : directorMandateYears p false x = 5 := by
+  cases p <;> rfl
+
+/-- Art. 12(4): the Director attends the Management Board without voting. -/
+def directorVotes : Bool := false
+
+/-- Art. 13(2) and (3): implementing rules are adopted by the Board in agreement with the
+    Commission; the powers of the appointing authority lie with the Institute (exercised by the
+    Director, Art. 12(3)(e)). -/
+def implementingRulesValid (adoptedByBoard commissionAgrees : Bool) : Bool :=
+  adoptedByBoard && commissionAgrees
+
+/-! ## General provisions (Arts. 16 to 19, 21 and 22) -/
+
+/-- Art. 16(2): translation is provided, in principle, by the Translation Centre. -/
+def translationProvider (exception : Option String) : String :=
+  exception.getD "Translation Centre for the Bodies of the European Union"
+
+/-- Art. 17: the Protocol on Privileges and Immunities applies. -/
+def privilegesProtocolApplies : Bool := true
+
+/-- Art. 18: the two kinds of liability. -/
+inductive LiabilityKind where
+  | contractual
+  | nonContractual
+  deriving DecidableEq, Repr
+
+/-- Art. 18: the applicable law. -/
+def applicableLaw (contractLaw : String) : LiabilityKind → String
+  | .contractual => contractLaw
+  | .nonContractual => "general principles common to the laws of the Member States"
+
+/-- Art. 18: the Court of Justice hears non-contractual disputes always, contractual ones only
+    under an arbitration clause. -/
+def courtOfJusticeCompetent (arbitrationClause : Bool) : LiabilityKind → Bool
+  | .contractual => arbitrationClause
+  | .nonContractual => true
+
+/-- Art. 18(1): no arbitration clause, no contractual jurisdiction of the Court. -/
+theorem no_clause : courtOfJusticeCompetent false .contractual = false := rfl
+
+/-- Art. 19(1): participation of a third country with an agreement under which it has adopted
+    and applies Community law in the field. -/
+def thirdCountryMayParticipate (agreement adopted applied : Bool) : Bool :=
+  agreement && adopted && applied
+
+/-- Art. 21: the recommendations of the Board on the evaluation go to the Commission, which
+    forwards them with the report to four addressees and makes them public. -/
+def evaluationAddressees : List String :=
+  ["European Parliament", "Council", "European Economic and Social Committee",
+    "Committee of the Regions"]
+
+/-- Art. 21: a proposal follows only after examination, and only if the Commission deems it
+    necessary. -/
+def proposalMayFollow (reportExamined deemedNecessary : Bool) : Bool :=
+  reportExamined && deemedNecessary
+
+/-- Art. 22: the operations are subject to the supervision of the Ombudsman. -/
+def supervisedByOmbudsman : Bool := true
 
 end EuLaw.Institutions.GenderEqualityInstitute

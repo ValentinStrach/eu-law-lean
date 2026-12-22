@@ -20,9 +20,13 @@
       "3a",
       "4",
       "5",
-      "6"
+      "6",
+      "7",
+      "8",
+      "9"
     ],
     "partly": [],
-    "note": "Arts. 1, 1a, 3, 3a, 4, 5 and 6 modelled. Arts. 7 to 9 (cooperation, repeal and final provisions) and the Annex tables are not modelled, which keeps the act partial."
+    "note": "All articles modelled. Outside the model: the Annex tables.",
+    "annexes": "partial"
   }
 }

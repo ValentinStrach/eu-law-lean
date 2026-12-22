@@ -34,7 +34,9 @@ Checked figures and rules:
 * Art. 12: entry into force on the seventh day following publication (8 January 2000, so
   15 January 2000), application from 1 January 2000.
 
-Assumptions: none. Not modelled: the Annex quota tables, which keep the act partial.
+* Art. 7a: the Annex I quotas exclude the United Kingdom from 1 January 2021.
+
+Assumptions: none. Outside the model: the Annex quota tables.
 -/
 
 namespace EuLaw.Customs.GattTariffQuotas2000
@@ -237,5 +239,28 @@ theorem application_before_entry : appliesFrom.toDays < inForceOn.toDays := by d
 
 /-- Exactly fourteen days. -/
 theorem application_span : inForceOn.toDays - appliesFrom.toDays = 14 := by decide
+
+/-! ## Origin of the bound quotas (Art. 7a) -/
+
+/-- Art. 7a, inserted by Implementing Regulation (EU) 2021/852: the Annex I quotas (bound in
+    GATT) apply to imports originating in all third countries except the United Kingdom. -/
+def boundQuotaOrigin (thirdCountry unitedKingdom : Bool) : Bool :=
+  thirdCountry && !unitedKingdom
+
+/-- Art. 7a: the United Kingdom is excluded although it is a third country. -/
+theorem uk_excluded (t : Bool) : boundQuotaOrigin t true = false := by cases t <;> rfl
+
+/-- Art. 7a: every other third country has access. -/
+theorem other_third_country : boundQuotaOrigin true false = true := rfl
+
+/-- Art. 7a: Regulation 2021/852 applies from 1 January 2021. -/
+def art7aAppliesFrom : Date := ⟨2021, 1, 1⟩
+
+/-- Art. 7a: on the day before, the United Kingdom exclusion did not apply. -/
+def ukExclusionApplies (d : Date) : Bool := decide (art7aAppliesFrom ≤ d)
+
+theorem uk_exclusion_boundary :
+    ukExclusionApplies ⟨2020, 12, 31⟩ = false ∧ ukExclusionApplies ⟨2021, 1, 1⟩ = true := by
+  decide
 
 end EuLaw.Customs.GattTariffQuotas2000

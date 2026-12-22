@@ -27,10 +27,11 @@ Checked figures and rules:
 * Art. 4: management under Arts. 308a to 308d of Regulation 2454/93, with surveillance.
 * Art. 5: implementing powers, with five forbidden measures.
 * Art. 6: the Customs Code Committee, three months for the Council.
-* Arts. 7 to 10: cooperation, repeal, transitional and final provisions, entry into force.
+* Arts. 7 to 9: cooperation, repeal, entry into force on 20 April 2001 and application of six
+  Tunisian quotas from 1 January 2001.
 
-Assumptions: volumes in tonnes, percentages in basis points. Not modelled: the Annex
-tables, which keep the act partial.
+Assumptions: volumes in tonnes, percentages in basis points. Outside the model: the
+Annex tables.
 -/
 
 namespace EuLaw.Customs.MediterraneanQuotas2001
@@ -143,5 +144,45 @@ def councilMonths : Nat := 3
 
 /-- Three. -/
 theorem committee_three : councilMonths = 3 := rfl
+
+/-! ## Cooperation, repeals and entry into force (Arts. 7 to 9) -/
+
+/-- Art. 7: close cooperation is owed by the Member States and by the Commission. -/
+def cooperationMet (memberStates commission : Bool) : Bool := memberStates && commission
+
+/-- Art. 7: one side alone does not suffice. -/
+theorem cooperation_needs_both : cooperationMet true false = false ∧
+    cooperationMet false true = false := ⟨rfl, rfl⟩
+
+/-- Art. 8: the two repealed Regulations. -/
+def repealedActs : List String := ["(EC) No 1981/94", "(EC) No 934/95"]
+
+/-- Art. 8: a reference to a repealed Regulation is read as a reference to this one, through
+    the correlation table of Annex XIII (not reproduced). -/
+def readReference (act : String) : String :=
+  if repealedActs.contains act then "(EC) No 747/2001" else act
+
+theorem references_redirected :
+    repealedActs.map readReference = ["(EC) No 747/2001", "(EC) No 747/2001"] := by decide
+
+/-- Art. 9: published on 19 April 2001, in force on the following day. -/
+def entryDate : Date := entryIntoForce ⟨2001, 4, 19⟩ (some .dayFollowing)
+
+/-- Art. 9: 20 April 2001. -/
+theorem entry_eq : entryDate = ⟨2001, 4, 20⟩ := by decide
+
+/-- Art. 9: the Annex III (Tunisia) order numbers that apply from 1 January 2001. -/
+def retroactiveOrderNumbers : List String :=
+  ["09.1211", "09.1215", "09.1217", "09.1218", "09.1219", "09.1220"]
+
+/-- Art. 9: the date of application of a quota. -/
+def quotaAppliesFrom (orderNumber : String) : Date :=
+  if retroactiveOrderNumbers.contains orderNumber then ⟨2001, 1, 1⟩ else entryDate
+
+/-- Art. 9: 09.1211 applies retroactively, 109 days before entry into force; 09.1216, which is
+    not listed, does not. -/
+theorem retroactive_quota :
+    quotaAppliesFrom "09.1211" = ⟨2001, 1, 1⟩ ∧ quotaAppliesFrom "09.1216" = entryDate ∧
+      entryDate.toDays - (quotaAppliesFrom "09.1211").toDays = 109 := by decide
 
 end EuLaw.Customs.MediterraneanQuotas2001

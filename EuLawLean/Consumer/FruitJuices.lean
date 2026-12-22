@@ -1,4 +1,6 @@
 import EuLawLean.Time.Calendar
+import EuLawLean.Institutions.DelegationClause
+import EuLawLean.Institutions.RegulatoryProcedure1999
 
 /-!
 # Fruit juices and similar products: Council Directive 2001/112/EC
@@ -22,8 +24,10 @@ Checked figures and rules:
 * Art. 7a: delegation for five years from 28 October 2013, report nine months before the end,
   tacit extension, objection within three months before the end.
 
-Assumptions: none. Not modelled: the Annexes' composition tables, which keep the act
-partial.
+* Arts. 7(2), 7b, 7c and 9 to 12: the 2024 delegation, the committee, the origin report, the
+  repeal, the transitional rules for old stocks, the entry into force and the addressees.
+
+Assumptions: none. Outside the model: the Annexes' composition tables.
 -/
 
 namespace EuLaw.Consumer.FruitJuices
@@ -155,5 +159,76 @@ def oppositionDue : Date := ⟨2018, 7, 28⟩
 /-- After the report and before the end. -/
 theorem opposition_window : reportDue.toDays < oppositionDue.toDays ∧
     oppositionDue.toDays < delegationEnd.toDays := by decide
+
+/-! ## Second delegation, committee and origin report (Arts. 7(2), 7a, 7b and 7c) -/
+
+/-- Art. 7a(2), second subparagraph (Directive (EU) 2024/1438): the delegation of Art. 7(2)
+    runs for five years from 13 June 2024. -/
+def delegation2024 : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := ⟨2024, 6, 13⟩, periodYears := some 5, reportMonthsBefore := 9,
+    oppositionMonthsBefore := 3, objectionMonths := 2, extensionMonths := 2 }
+
+/-- Art. 7a(2): its first period ends on 13 June 2029, with a report by 13 September 2028 and
+    opposition by 13 March 2029. -/
+theorem delegation2024_dates :
+    delegation2024.firstEnd = some ⟨2029, 6, 13⟩ ∧
+      delegation2024.reportBy = some ⟨2028, 9, 13⟩ ∧
+      delegation2024.oppositionBy = some ⟨2029, 3, 13⟩ := by decide
+
+/-- Art. 7b(2): implementing acts on the methods of analysis (Art. 7(3)) follow the
+    examination procedure, and are not adopted without an opinion. -/
+def analysisMethodsAdoptable (o : EuLaw.Institutions.RegulatoryProcedure1999.Opinion) : Bool :=
+  EuLaw.Institutions.RegulatoryProcedure1999.adoptableSince2011 o
+
+/-- Art. 7b(2): no opinion, no adoption. -/
+theorem no_opinion_no_methods : analysisMethodsAdoptable .noOpinion = false := rfl
+
+/-- Art. 7c: the report on the labelling of the country of harvest is due by 14 June 2027. -/
+def originReportDue : Date := ⟨2027, 6, 14⟩
+
+/-- Art. 7c: it comes before the end of the first period of the 2024 delegation. -/
+theorem origin_report_before_end : originReportDue < ⟨2029, 6, 13⟩ := by decide
+
+/-! ## Repeal, transposition and final provisions (Arts. 9 to 12) -/
+
+/-- Art. 9: Directive 93/77/EEC is repealed with effect from 12 July 2003. -/
+def repealDate : Date := ⟨2003, 7, 12⟩
+
+/-- Art. 9: the Directive a reference is read to, from the repeal. -/
+def referenceRead (d : Date) : String := if repealDate ≤ d then "2001/112/EC" else "93/77/EEC"
+
+/-- Art. 10: products that comply are authorised from 12 July 2003. -/
+def authorisedFrom : Date := ⟨2003, 7, 12⟩
+
+/-- Art. 10: products that do not comply are prohibited from 12 July 2004. -/
+def prohibitedFrom : Date := ⟨2004, 7, 12⟩
+
+/-- Art. 10: whether a product may be marketed under the transitional rules. `labelledOn` is
+    the date of a label complying with Directive 93/77/EEC, if any: such stocks may be sold
+    until they run out. -/
+def mayMarket (complies : Bool) (labelledOn : Option Date) (d : Date) : Bool :=
+  (complies && decide (authorisedFrom ≤ d)) || decide (d < prohibitedFrom) ||
+    (match labelledOn with
+     | some l => decide (l < prohibitedFrom)
+     | none => false)
+
+/-- Art. 10: in 2005, an old stock labelled on 11 July 2004 may still be sold, one labelled on
+    12 July 2004 may not. -/
+theorem old_stock_boundary :
+    mayMarket false (some ⟨2004, 7, 11⟩) ⟨2005, 1, 1⟩ = true ∧
+      mayMarket false (some ⟨2004, 7, 12⟩) ⟨2005, 1, 1⟩ = false := by decide
+
+/-- Art. 10: a compliant product may always be marketed from 12 July 2003. -/
+theorem compliant_marketable (l : Option Date) (d : Date) (h : authorisedFrom ≤ d) :
+    mayMarket true l d = true := by simp [mayMarket, h]
+
+/-- Art. 11: in force on the day of publication, 12 January 2002. -/
+def entryDate : Date := ⟨2002, 1, 12⟩
+
+/-- Arts. 10 and 11: eighteen months from entry into force to the transposition limit. -/
+theorem transposition_eighteen_months : entryDate.addMonths 18 = authorisedFrom := by decide
+
+/-- Art. 12: the Directive is addressed to the Member States. -/
+def addressees : List String := ["Member States"]
 
 end EuLaw.Consumer.FruitJuices

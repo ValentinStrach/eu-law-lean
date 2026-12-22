@@ -23,14 +23,13 @@
       "5",
       "6",
       "7",
+      "8",
       "8a",
       "8b",
       "9",
       "10"
     ],
-    "partly": [
-      "8"
-    ],
-    "note": "Most articles modelled (reductions, specific amounts, committee, delegation, repeal, entry into force). Art. 8 is cited with the delegation it enables, the detailed implementing acts are not modelled, so the act is partial."
+    "partly": [],
+    "note": "All articles modelled. Outside the model: the implementing acts themselves."
   }
 }
