@@ -41,10 +41,11 @@ Assumptions:
   reference of all applicants.
 * The months are calendar months through `Date.addMonths`.
 
-Not modelled: the detailed contents of the applications (Arts. 4 and 7), the information duties
-(Arts. 3, 8 and 21), first come first served (Art. 12), the detailed redistribution (Art. 14),
-the forms (Art. 17(4)), data protection (Art. 24), the repeal table (Art. 26) and cooperation
-(Arts. 23 and 25).
+The second part of the module adds the opening notice, the single application, the evidence and
+the reports (Arts. 3 to 5, 7 and 8), first come first served (Art. 12), redistribution (Art. 14),
+securities (Art. 16), monthly information (Art. 21) and the final provisions (Arts. 23 to 26).
+
+Outside the model: the licence forms (Art. 17(4)) and the correlation table of Annex II.
 -/
 
 namespace EuLaw.Trade.QuotaAdministration2008
@@ -277,5 +278,165 @@ theorem entry_eq : entryDate = ⟨2008, 8, 15⟩ := by decide
 /-- Art. 27: exactly twenty days after the publication day. -/
 theorem entry_offset : entryDate.toDays = published.toDays + 20 :=
   entryIntoForce_offset published .twentiethDay 20 rfl
+
+/-! ## Opening of quotas and applications (Arts. 3 to 5, 7 and 8) -/
+
+/-- Art. 3: the notice opening a quota sets out four elements. -/
+structure OpeningNotice where
+  method : Option Method
+  conditions : Bool
+  timeLimits : Bool
+  authorities : List String
+  publishedInOJ : Bool
+  deriving Repr
+
+/-- Art. 3: a notice is complete when it is published with the method, the conditions, the
+    time limits and the list of authorities. -/
+def OpeningNotice.complete (n : OpeningNotice) : Bool :=
+  n.method.isSome && n.conditions && n.timeLimits && !n.authorities.isEmpty && n.publishedInOJ
+
+/-- Art. 3: a notice without an allocation method is incomplete. -/
+theorem no_method_incomplete (c t p : Bool) (a : List String) :
+    (OpeningNotice.mk none c t a p).complete = false := rfl
+
+/-- Art. 4(1): an applicant files a single application per quota or tranche, with one
+    authority of its choice; for a regional quota, in a Member State of the region. -/
+def applicationAdmissible (applicationsForTranche : Nat) (regionalQuota authorityInRegion : Bool) :
+    Bool :=
+  decide (applicationsForTranche = 1) && (!regionalQuota || authorityInRegion)
+
+/-- Art. 4(1): a second application for the same tranche is refused, even with another
+    authority. -/
+theorem second_application_refused (r a : Bool) : applicationAdmissible 2 r a = false := rfl
+
+/-- Art. 4(1): for a Community-wide quota the choice of the authority is free. -/
+theorem free_choice (a : Bool) : applicationAdmissible 1 false a = true := rfl
+
+/-- Art. 5: a licence is for an economically significant quantity (the threshold depends on the
+    product and is an input). -/
+def economicallySignificant (threshold quantity : Nat) : Bool := decide (threshold ≤ quantity)
+
+/-- Art. 7: the evidence of a traditional operator. -/
+inductive Evidence where
+  | certifiedDeclaration (ownName predecessor : Bool)
+  | equivalentDetermined
+  | other
+  deriving DecidableEq, Repr
+
+/-- Art. 7: a certified copy in the operator's name, or in that of the operator whose
+    activities it took over, or equivalent evidence determined by the committee procedure. -/
+def Evidence.accepted : Evidence → Bool
+  | .certifiedDeclaration own pred => own || pred
+  | .equivalentDetermined => true
+  | .other => false
+
+/-- Art. 7: a declaration in a third party's name proves nothing. -/
+theorem third_party_declaration : (Evidence.certifiedDeclaration false false).accepted = false :=
+  rfl
+
+/-- Art. 8: what a Member State reports on the applications received. -/
+structure ApplicationReport where
+  traditionalCount : Nat
+  otherCount : Nat
+  traditionalQuantity : Nat
+  otherQuantity : Nat
+  previousTrade : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 8: the aggregate amount, broken down between traditional and other applicants. -/
+def ApplicationReport.aggregate (r : ApplicationReport) : Nat :=
+  r.traditionalQuantity + r.otherQuantity
+
+/-- Art. 8: each part of the breakdown is at most the aggregate. -/
+theorem breakdown_le (r : ApplicationReport) : r.traditionalQuantity ≤ r.aggregate :=
+  Nat.le_add_right _ _
+
+/-! ## First come, first served (Art. 12) and redistribution (Art. 14) -/
+
+/-- Art. 12(1) and (2): each operator is assigned the same quantity while the balance lasts. -/
+def firstComeGrant (uniform balance : Nat) : Nat := min uniform balance
+
+/-- Art. 12(2): the balance after a grant. -/
+def balanceAfter (uniform balance : Nat) : Nat := balance - firstComeGrant uniform balance
+
+/-- Art. 12(2): a grant and the balance left add up to the balance before it. -/
+theorem first_come_conserves (u b : Nat) : firstComeGrant u b + balanceAfter u b = b := by
+  unfold balanceAfter firstComeGrant
+  omega
+
+/-- Art. 12(1): once the quota is exhausted nothing is granted. -/
+theorem exhausted (u : Nat) : firstComeGrant u 0 = 0 := by simp [firstComeGrant]
+
+/-- Art. 12(3): a new application is possible once the holder proves the use of the whole
+    licence, or of the portion determined (in per cent), while a balance remains. -/
+def mayReapply (used licensed portionPercent balance : Nat) : Bool :=
+  decide (licensed * portionPercent ≤ used * 100) && decide (0 < balance)
+
+/-- Art. 12(3): with a portion of 100 %, one unit short is not enough. -/
+theorem reapply_boundary :
+    mayReapply 100 100 100 1 = true ∧ mayReapply 99 100 100 1 = false := by decide
+
+/-- Art. 14: the way the quantities for redistribution are used. -/
+inductive Redistribution where
+  | addedToBalance
+  | committeeProcedureWithNotice
+  deriving DecidableEq, Repr
+
+/-- Art. 14(2) and (3): they are added at once to the balance under first come, first served;
+    under another method they go through the committee procedure with an additional notice. -/
+def redistribution : Method → Redistribution
+  | .firstComeFirstServed => .addedToBalance
+  | _ => .committeeProcedureWithNotice
+
+/-- Art. 14(3): both other methods need an additional notice. -/
+theorem other_methods_notice :
+    redistribution .traditionalTradeFlows = .committeeProcedureWithNotice ∧
+      redistribution .proportional = .committeeProcedureWithNotice := ⟨rfl, rfl⟩
+
+/-! ## Securities, information and final provisions (Arts. 16, 21 and 23 to 26) -/
+
+/-- Art. 16: a security is due only when the committee procedure has made the licence
+    conditional on it. -/
+def securityRequired (decidedByProcedure : Bool) : Bool := decidedByProcedure
+
+/-- Art. 21: the data on a month are sent by the end of the following month. -/
+def monthlyReportDue (year month : Nat) : Date :=
+  let next : Nat × Nat := if month = 12 then (year + 1, 1) else (year, month + 1)
+  ⟨next.1, next.2, daysInMonth next.1 next.2⟩
+
+/-- Art. 21: January 2024 is reported by 29 February, December 2024 by 31 January 2025. -/
+theorem monthly_report_examples :
+    monthlyReportDue 2024 1 = ⟨2024, 2, 29⟩ ∧ monthlyReportDue 2024 12 = ⟨2025, 1, 31⟩ := by
+  decide
+
+/-- Art. 23: matters settled by the application procedures. -/
+def applicationProcedures : List String :=
+  ["methods of allocation", "information from the competent authorities",
+    "measures ensuring compliance"]
+
+/-- Art. 24(1): information is used only for the purpose for which it was requested. -/
+def useAllowed (requestedFor usedFor : String) : Bool := requestedFor == usedFor
+
+/-- Art. 24(2) and (3): a piece of information may be disclosed when it is general, when no
+    substantiated confidentiality request covers it, or with the provider's express
+    authorisation. -/
+def disclosureAllowed (general substantiatedRequest expressAuthorisation : Bool) : Bool :=
+  general || !substantiatedRequest || expressAuthorisation
+
+/-- Art. 24(2): the only refusal is specific information under a substantiated request without
+    authorisation. -/
+theorem disclosure_refused_iff (g s e : Bool) :
+    disclosureAllowed g s e = false ↔ g = false ∧ s = true ∧ e = false := by
+  cases g <;> cases s <;> cases e <;> decide
+
+/-- Art. 25: information and cooperation are owed on both sides. -/
+def cooperationMet (memberStates commission : Bool) : Bool := memberStates && commission
+
+/-- Art. 26: references to Regulation (EC) No 520/94 are read as references to this Regulation
+    (with the correlation table of Annex II, not reproduced). -/
+def readReference (act : String) : String :=
+  if act == "(EC) No 520/94" then "(EC) No 717/2008" else act
+
+theorem repealed_reference : readReference "(EC) No 520/94" = "(EC) No 717/2008" := by decide
 
 end EuLaw.Trade.QuotaAdministration2008

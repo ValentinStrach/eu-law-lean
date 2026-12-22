@@ -1,4 +1,7 @@
 import EuLawLean.Health.Protection
+import EuLawLean.Institutions.DelegationClause
+import EuLawLean.Institutions.RegulatoryProcedure1999
+import EuLawLean.Health.OrphanMedicinalProducts
 
 /-!
 # Orphan market exclusivity
@@ -16,6 +19,11 @@ Regulation (EC) No 141/2000, Art. 8 (consolidated 02000R0141-20190726):
 * Regulation (EC) No 1901/2006, Art. 37: with the results of an agreed paediatric investigation
   plan (PIP), the ten years become twelve. Art. 36(4): orphan products do not get the six-month
   SPC extension.
+
+* The last part of the module covers the rest of Regulation 141/2000: purpose, definitions and
+  designation criteria (Arts. 1 to 3), the Committee and the designation procedure (Arts. 4 and
+  5), protocol assistance, authorisation and incentives (Arts. 6, 7, 9 and 10), the committee
+  procedure, the delegation and the entry into force (Arts. 10a, 10b and 11).
 
 ## New law (Regulation (EU) 2026/2648, from 24 December 2028)
 
@@ -190,5 +198,222 @@ theorem new_filing_earlier (o : OrphanMA) (g : Derogation) (d : Date) (hd : d.Va
   have hlt := Date.toDays_lt_of_key_lt hd (Date.addMonths_valid hd 24) hk
   have : exclusivityEnd o < d.addMonths 24 := Nat.lt_of_le_of_lt hold hlt
   simp [this]
+
+/-! ## Purpose, definitions and designation criteria (Arts. 1 to 3 of Regulation 141/2000) -/
+
+/-- Regulation 141/2000, Art. 1: the two limbs of its purpose. -/
+inductive Purpose where
+  | designationProcedure
+  | incentives
+  deriving DecidableEq, Repr
+
+/-- Regulation 141/2000, Art. 2: a product is "orphan" only by designation, on application of a
+    sponsor established in the Community, for a medicinal product for human use. -/
+def isOrphanProduct (humanUse sponsorEstablished designated : Bool) : Bool :=
+  humanUse && sponsorEstablished && designated
+
+/-- Regulation 141/2000, Art. 2(b): a rare-disease product without designation is not an orphan
+    medicinal product. -/
+theorem not_orphan_without_designation (h s : Bool) : isOrphanProduct h s false = false := by
+  cases h <;> cases s <;> rfl
+
+/-- Regulation 141/2000, Art. 3(1): the facts the sponsor has to establish. -/
+structure DesignationCase where
+  /-- Persons affected in the Community when the application is made. -/
+  affected : Nat
+  /-- Population of the Community. -/
+  population : Nat
+  lifeThreatening : Bool
+  chronicallyDebilitating : Bool
+  /-- Seriously debilitating, or serious and chronic (second route). -/
+  seriousCondition : Bool
+  /-- Without incentives, sales would not generate a sufficient return. -/
+  insufficientReturn : Bool
+  satisfactoryMethodAuthorised : Bool
+  significantBenefit : Bool
+  deriving DecidableEq, Repr
+
+/-- Art. 3(1)(a), first subparagraph: the prevalence route, reusing the count of Regulation
+    847/2000. -/
+def DesignationCase.prevalenceRoute (c : DesignationCase) : Bool :=
+  (c.lifeThreatening || c.chronicallyDebilitating) &&
+    OrphanMedicinalProducts.meetsPrevalence c.affected c.population
+
+/-- Art. 3(1)(a), second subparagraph: the return-on-investment route. -/
+def DesignationCase.returnRoute (c : DesignationCase) : Bool :=
+  (c.lifeThreatening || c.seriousCondition) && c.insufficientReturn
+
+/-- Art. 3(1)(b): no satisfactory authorised method, or a significant benefit. -/
+def DesignationCase.unmetNeed (c : DesignationCase) : Bool :=
+  !c.satisfactoryMethodAuthorised || c.significantBenefit
+
+/-- Art. 3(1): one of the routes under (a), and (b). -/
+def DesignationCase.meets (c : DesignationCase) : Bool :=
+  (c.prevalenceRoute || c.returnRoute) && c.unmetNeed
+
+/-- Art. 3(1)(b): with a satisfactory method and no significant benefit, rarity does not
+    help. -/
+theorem no_benefit_no_designation (c : DesignationCase) (hm : c.satisfactoryMethodAuthorised = true)
+    (hb : c.significantBenefit = false) : c.meets = false := by
+  simp [DesignationCase.meets, DesignationCase.unmetNeed, hm, hb]
+
+/-- Art. 3(1)(a): a frequent condition can qualify, but only through the return route. -/
+theorem frequent_condition_route :
+    (DesignationCase.mk 6 10000 true false false true false false).meets = true ∧
+      (DesignationCase.mk 6 10000 true false false false false false).meets = false := by decide
+
+/-! ## The Committee and the procedure (Arts. 4 and 5 of Regulation 141/2000) -/
+
+/-- Art. 4(3): one member per Member State, three for patients' organisations and three on a
+    recommendation from the Agency. -/
+def committeeSize (memberStates : Nat) : Nat := memberStates + 3 + 3
+
+/-- Art. 4(3): thirty-three members with 27 Member States. -/
+theorem committee_27 : committeeSize 27 = 33 := rfl
+
+/-- Art. 4(3): the term of a member, in years; it is renewable without limit. -/
+def memberTermYears : Nat := 3
+
+/-- Art. 4(4): the chair is elected for three years, renewable once. -/
+def chairMaxYears : Nat := 3 * 2
+
+/-- Art. 4(7): professional secrecy goes on after the duties have ceased. -/
+def secrecyApplies (_inOffice : Bool) : Bool := true
+
+/-- Art. 5(1): the designation is applied for before the application for marketing
+    authorisation is made. -/
+def applicationInTime (applied : Date) (maApplication : Option Date) : Bool :=
+  match maApplication with
+  | some d => decide (applied < d)
+  | none => true
+
+/-- Art. 5(1): an application on the day of the marketing authorisation application is late. -/
+theorem same_day_too_late (d : Date) : applicationInTime d (some d) = false := by
+  have h : ¬ d < d := Nat.lt_irrefl d.toDays
+  simp [applicationInTime, h]
+
+/-- Art. 5(2): the particulars (a) to (d) of the application. -/
+def applicationParticulars : List String :=
+  ["name and permanent address of the sponsor", "active ingredients",
+    "proposed therapeutic indication", "justification of the Art. 3(1) criteria"]
+
+/-- Art. 5(5): the Committee gives its opinion within 90 days of a valid application. -/
+def opinionDue (validApplication : Date) : Date := validApplication.addDays 90
+
+/-- Art. 5(6): consensus, failing which a majority of two-thirds of the members. -/
+def opinionAdopted (consensus : Bool) (members favour : Nat) : Bool :=
+  consensus || decide (2 * members ≤ 3 * favour)
+
+/-- Art. 5(6): with 33 members, 22 votes suffice and 21 do not. -/
+theorem two_thirds_of_33 :
+    opinionAdopted false 33 22 = true ∧ opinionAdopted false 33 21 = false := by decide
+
+/-- Art. 5(7): detailed grounds for appeal within 90 days of receipt of the opinion. -/
+def appealInTime (received filed : Date) : Bool := decide (filed ≤ received.addDays 90)
+
+/-- Art. 5(8), as amended by Regulation (EC) No 596/2009: the decision within 30 days of
+    receipt of the final opinion. -/
+def decisionDue (opinionReceived : Date) : Date := opinionReceived.addDays 30
+
+/-- Art. 5(5) and (8): 120 days in all when the final opinion is received on the last day. -/
+theorem designation_calendar : decisionDue (opinionDue ⟨2024, 1, 1⟩) = ⟨2024, 4, 30⟩ := by decide
+
+/-- Art. 5(9) and (12): the grounds of removal from the Community Register. -/
+inductive Removal where
+  | sponsorRequest
+  | criteriaLostBeforeAuthorisation
+  | endOfExclusivity
+  deriving DecidableEq, Repr
+
+/-- Art. 5(12): the ground of removal, if any. Criteria lost after the authorisation do not
+    lead to removal under (b). -/
+def removalGround (requested criteriaMet authorised exclusivityOver : Bool) : Option Removal :=
+  if requested then some .sponsorRequest
+  else if !criteriaMet && !authorised then some .criteriaLostBeforeAuthorisation
+  else if exclusivityOver then some .endOfExclusivity
+  else none
+
+/-- Art. 5(12)(b): once the product is authorised, the loss of the criteria alone does not
+    remove it from the Register. -/
+theorem criteria_lost_after_authorisation : removalGround false false true false = none := rfl
+
+/-- Art. 5(10): the annual reports due by a sponsor over a number of years. -/
+def annualReports (years : Nat) : Nat := years
+
+/-- Art. 5(11): a transfer needs a specific application by the holder of the designation. -/
+def transferPossible (holderApplies : Bool) : Bool := holderApplies
+
+/-! ## Assistance, authorisation and incentives (Arts. 6, 7 and 9 of Regulation 141/2000) -/
+
+/-- Art. 6(1): protocol assistance is requested before the marketing authorisation
+    application. -/
+def protocolAssistanceAvailable (requested : Date) (maApplication : Option Date) : Bool :=
+  applicationInTime requested maApplication
+
+/-- Art. 7(1): the Community authorisation is open without showing that the product falls under
+    Part B of the Annex to Regulation (EEC) No 2309/93. -/
+def communityRouteOpen (designated partB : Bool) : Bool := designated || partB
+
+/-- Art. 7(1): designation is enough. -/
+theorem designation_opens_route (b : Bool) : communityRouteOpen true b = true := rfl
+
+/-- Art. 7(2): the special contribution of the next year, after deducting the surplus carried
+    forward. -/
+def nextContribution (entitlement contribution feesWaived : Nat) : Nat :=
+  entitlement - (contribution - feesWaived)
+
+/-- Art. 7(2): without a surplus, nothing is deducted. -/
+theorem no_surplus (e c : Nat) : nextContribution e c c = e := by simp [nextContribution]
+
+/-- Art. 7(3): the orphan authorisation covers only the indications that meet Art. 3. -/
+def orphanIndications (indications : List (String × Bool)) : List String :=
+  (indications.filter (·.2)).map (·.1)
+
+/-- Art. 7(3): another indication needs a separate authorisation. -/
+theorem other_indication_excluded :
+    orphanIndications [("rare", true), ("common", false)] = ["rare"] := by decide
+
+/-- Art. 9(1): designated products are eligible for Community and national incentives. -/
+def eligibleForIncentives (designated : Bool) : Bool := designated
+
+/-- Arts. 9(2), 9(3) and 10: "before" 22 July 2000 for the national measures, 22 January 2001
+    for the inventory and 22 January 2006 for the general report. -/
+def reportingLimits : List Date := [⟨2000, 7, 22⟩, ⟨2001, 1, 22⟩, ⟨2006, 1, 22⟩]
+
+/-- Arts. 9, 10 and 11: six, twelve and seventy-two months after entry into force. -/
+theorem reporting_limits_from_entry :
+    [6, 12, 72].map (Date.addMonths ⟨2000, 1, 22⟩) = reportingLimits := by decide
+
+/-! ## Committee, delegation and entry into force (Arts. 10a, 10b and 11) -/
+
+/-- Art. 10a(2): regulatory procedure with a period of three months (Art. 10a(3) was deleted by
+    Regulation (EU) 2019/1243). -/
+theorem art10a_period : EuLaw.Institutions.RegulatoryProcedure1999.periodAllowed 3 = true := by
+  decide
+
+/-- Art. 10b: delegation to define "similar medicinal product" and "clinical superiority"
+    (Art. 8(4)), five years from 26 July 2019. -/
+def art10bDelegation : EuLaw.Institutions.DelegationClause.Terms :=
+  { start := ⟨2019, 7, 26⟩, periodYears := some 5, reportMonthsBefore := 9,
+    oppositionMonthsBefore := 3, objectionMonths := 2, extensionMonths := 2 }
+
+/-- Art. 10b(2): the first period ends on 26 July 2024, the report being due by 26 October
+    2023. -/
+theorem art10b_dates :
+    art10bDelegation.firstEnd = some ⟨2024, 7, 26⟩ ∧
+      art10bDelegation.reportBy = some ⟨2023, 10, 26⟩ := by decide
+
+/-- Art. 11: in force on the day of publication (22 January 2000), but applicable only from the
+    adoption of the implementing Regulations of Arts. 3(2) and 8(4). -/
+def applies (implementingAdopted : Option Date) (d : Date) : Bool :=
+  match implementingAdopted with
+  | some a => decide (a ≤ d)
+  | none => false
+
+/-- Art. 11: with Regulation (EC) No 847/2000 adopted on 27 April 2000, the Regulation was in
+    force but not applicable on 26 April. -/
+theorem applicability_boundary :
+    applies (some ⟨2000, 4, 27⟩) ⟨2000, 4, 26⟩ = false ∧
+      applies (some ⟨2000, 4, 27⟩) ⟨2000, 4, 27⟩ = true := by decide
 
 end EuLaw.Health.Orphan

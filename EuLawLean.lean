@@ -3720,6 +3720,7 @@ import EuLawLean.Digital.CyberSolidarityTests
 import EuLawLean.Agriculture.DogsAndCatsWelfare
 import EuLawLean.Agriculture.DogsAndCatsWelfareTests
 import EuLawLean.Institutions.DelegationClause
+import EuLawLean.Institutions.RegulatoryProcedure1999
 import EuLawLean.Agriculture.NGTPlants
 import EuLawLean.Agriculture.NGTPlantsTests
 import EuLawLean.Chemicals.ChemicalsDataPlatform

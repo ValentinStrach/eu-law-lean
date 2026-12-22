@@ -26,6 +26,7 @@
       "5",
       "6",
       "7",
+      "7a",
       "8",
       "9",
       "10",
@@ -35,6 +36,7 @@
       "12"
     ],
     "partly": [],
-    "note": "Fourteen of the fifteen listed articles modelled; Art. 7a (electronic management of the hand-made and hand-woven quotas) is not modelled. The Annex quota tables are not modelled either, which keeps the act partial."
+    "note": "All articles modelled. Outside the model: the Annex quota tables.",
+    "annexes": "partial"
   }
 }

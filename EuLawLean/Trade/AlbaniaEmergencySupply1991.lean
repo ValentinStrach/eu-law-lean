@@ -22,8 +22,8 @@ Checked figures and rules:
 Assumptions:
 * The 100 000 tonne cap is read on whole tonnes of wheat actually transferred.
 
-Not modelled: the amount of the delivery costs, which the tendering determines, and the
-accounting value of Art. 3, which depends on the EAGGF procedure.
+Outside the model: the amount of the delivery costs, which the tendering determines. The
+accounting value of Art. 3 is an input, fixed by the EAGGF procedure.
 -/
 
 namespace EuLaw.Trade.AlbaniaEmergencySupply1991
@@ -110,5 +110,21 @@ theorem entry_offset : entryDate.toDays = published.toDays :=
 
 /-- Art. 5: the adoption precedes the publication by one week. -/
 theorem adopted_one_week_before : adopted.toDays + 7 = published.toDays := by decide
+
+/-! ## Art. 3: value entered in the accounts -/
+
+/-- Art. 3: the value of the products transferred to Albania is entered in the accounts at the
+    value per tonne determined by the procedure of Article 13 of Regulation (EEC) No 729/70
+    (an input, absent until the procedure is completed). -/
+def accountsValue (valuePerTonne : Option Nat) (tonnes : Nat) : Option Nat :=
+  valuePerTonne.map (· * tonnes)
+
+/-- Art. 3: nothing can be entered before the value is determined. -/
+theorem no_entry_before_determination (t : Nat) : accountsValue none t = none := rfl
+
+/-- Art. 3 with Art. 2: within the cap, the entry never exceeds the value of 100 000 tonnes. -/
+theorem accounts_value_bounded (v t : Nat) (h : withinCap t = true) :
+    v * t ≤ v * maxTonnes :=
+  Nat.mul_le_mul_left v (of_decide_eq_true h)
 
 end EuLaw.Trade.AlbaniaEmergencySupply1991

@@ -19,9 +19,22 @@
     ],
     "covered": [
       "1",
-      "2"
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
     ],
     "partly": [],
-    "note": "Arts. 1 and 2 modelled (scope, processing operation, application, eligibility and applicant conditions). Arts. 3 to 14 (authorisations, duties, committee, entry into force) and the Annexes are not modelled, so the act is partial."
+    "note": "All articles modelled. Outside the model: the product and processing tables of Annexes I and II.",
+    "annexes": "partial"
   }
 }

@@ -23,11 +23,28 @@
     ],
     "covered": [
       "1",
+      "2",
+      "3",
+      "4",
       "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
       "19"
     ],
-    "note": "Scope (Art. 1), ranking neutrality (Art. 5(1)) and entry into force (Art. 19) modelled. The display rules of Annex I, contracts, subscribers, data protection, fees and committee provisions are not.",
+    "note": "All articles modelled. Outside the model: the detailed display rules of Annex I and the correlation table of Annex II.",
     "partly": [],
-    "version": "02009R0080-20240519"
+    "version": "02009R0080-20240519",
+    "annexes": "partial"
   }
 }

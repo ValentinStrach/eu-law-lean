@@ -25,7 +25,10 @@ Checked figures and rules:
 * Art. 8: effort limits of Annex II, which do not apply to certain Subdivisions where the
   Commission has excluded them.
 
-Assumptions: none. Not modelled: the Annex tables, which keep the act partial.
+* Arts. 9 to 11: transitional technical measures of Annex III, stock codes of Annex I, entry
+  into force on 17 December 2009.
+
+Assumptions: none. Outside the model: the Annex tables.
 -/
 
 namespace EuLaw.Fisheries.BalticSea2010
@@ -183,5 +186,40 @@ def appliesFrom : Date := ⟨2010, 1, 1⟩
 /-- The subdivisions run within the year.
     -/
 theorem year_ordered : appliesFrom.toDays < (⟨2010, 12, 31⟩ : Date).toDays := by decide
+
+/-! ## Transitional measures, data and entry into force (Arts. 9 to 11) -/
+
+/-- Art. 9: the source of the rules on a matter. -/
+inductive RuleSource where
+  | annexI
+  | annexIII
+  | articles
+  deriving DecidableEq, Repr
+
+/-- Arts. 9 and 10: the transitional technical measures are in Annex III, the stock codes in
+    Annex I. -/
+def sourceOf (transitionalTechnicalMeasure stockCode : Bool) : RuleSource :=
+  if transitionalTechnicalMeasure then .annexIII else if stockCode then .annexI else .articles
+
+/-- Art. 9: transitional technical measures are read in Annex III. -/
+theorem transitional_in_annexIII (s : Bool) : sourceOf true s = .annexIII := rfl
+
+/-- Art. 10: landing data sent under Article 15(1) of Regulation (EEC) No 2847/93 use the stock
+    codes of Annex I (the list of codes is an input). -/
+def landingDataValid (annexICodes : List String) (code : String) : Bool :=
+  annexICodes.contains code
+
+/-- Art. 10: a code absent from Annex I is refused. -/
+theorem unknown_code_refused (code : String) : landingDataValid [] code = false := rfl
+
+/-- Art. 11: published on 16 December 2009. -/
+def published : Date := ⟨2009, 12, 16⟩
+
+/-- Art. 11: entry into force on the day following publication. -/
+def entryDate : Date := published.addDays 1
+
+/-- Art. 11: 17 December 2009, fifteen days before the application of the opportunities. -/
+theorem entry_before_application :
+    entryDate = ⟨2009, 12, 17⟩ ∧ entryDate.toDays + 15 = appliesFrom.toDays := by decide
 
 end EuLaw.Fisheries.BalticSea2010

@@ -24,7 +24,9 @@ Checked figures and rules:
 * Art. 8: transitional technical measures in Annex III.
 * Art. 10: entry into force on publication, application from 1 January 2008.
 
-Assumptions: none. Not modelled: the Annex I to III tables, which keep the act partial.
+* Arts. 1, 4 and 9: subject matter, catch limits and stock codes of Annex I.
+
+Assumptions: none. Outside the model: the Annex I to III tables.
 -/
 
 namespace EuLaw.Fisheries.BalticSea2008
@@ -133,5 +135,46 @@ def yearEnd : Date := ⟨2008, 12, 31⟩
 /-- The year is ordered.
     -/
 theorem year_ordered : appliesFrom.toDays < yearEnd.toDays := by decide
+
+/-! ## Subject matter, catch limits and data (Arts. 1, 4 and 9) -/
+
+/-- Art. 1: the Regulation fixes opportunities for the year 2008 only, in the Baltic Sea. -/
+def fixesOpportunity (year : Nat) (inBalticSea : Bool) : Bool :=
+  decide (year = 2008) && inBalticSea
+
+/-- Art. 1: neither 2007 nor 2009 is covered. -/
+theorem only_2008 :
+    fixesOpportunity 2007 true = false ∧ fixesOpportunity 2008 true = true ∧
+      fixesOpportunity 2009 true = false := by decide
+
+/-- Art. 4: one Annex I entry, a catch limit with its allocation among Member States and the
+    additional conditions of Article 2 of Regulation (EC) No 847/96 (figures are inputs). -/
+structure CatchLimit where
+  stockCode : String
+  allocations : List (String × Nat)
+  communityLimit : Nat
+  deriving Repr
+
+/-- Art. 4: the sum of the national allocations. -/
+def CatchLimit.allocated (c : CatchLimit) : Nat := (c.allocations.map Prod.snd).foldr (· + ·) 0
+
+/-- Art. 4: an allocation is consistent when it does not exceed the Community limit. -/
+def CatchLimit.consistent (c : CatchLimit) : Bool := decide (c.allocated ≤ c.communityLimit)
+
+/-- Art. 4: within a consistent entry, the first Member State listed never has more than the
+    Community limit. -/
+theorem first_share_le_limit (s m : String) (q l : Nat) (r : List (String × Nat))
+    (h : (CatchLimit.mk s ((m, q) :: r) l).consistent = true) : q ≤ l := by
+  have h' := of_decide_eq_true h
+  simp [CatchLimit.allocated] at h'
+  omega
+
+/-- Art. 9: landing data sent under Article 15(1) of Regulation (EEC) No 2847/93 use the stock
+    codes of Annex I (the list of codes is an input). -/
+def landingDataValid (annexICodes : List String) (code : String) : Bool :=
+  annexICodes.contains code
+
+/-- Art. 9: a code absent from Annex I is refused. -/
+theorem unknown_code_refused (code : String) : landingDataValid [] code = false := rfl
 
 end EuLaw.Fisheries.BalticSea2008

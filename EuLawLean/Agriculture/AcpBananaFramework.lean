@@ -1,4 +1,6 @@
 import EuLawLean.Time.Calendar
+import EuLawLean.Institutions.OfficialJournal
+import EuLawLean.Institutions.RegulatoryProcedure1999
 
 /-!
 # Special assistance framework for ACP banana suppliers:
@@ -22,14 +24,15 @@ Checked figures and rules:
   observed increase in competitiveness.
 * Art. 9: reports by 31 December 2000 and every two years thereafter.
 
-Assumptions: percentages in basis points, amounts in cents. Not covered: Art. 6 (committee
-details, modelled through the committee threshold), Art. 8 (committee for the detailed
-rules), Art. 10 (entry into force). The Annex country list is recorded as data only.
+Assumptions: percentages in basis points, amounts in cents. The Annex
+country list is recorded as data. Arts. 6, 8 and 10 (committees, entry into force) are in the
+last part of the module.
 -/
 
 namespace EuLaw.Agriculture.AcpBananaFramework
 
-open EuLaw.Time
+open EuLaw.Time EuLaw.Institutions.OfficialJournal
+open EuLaw.Institutions.RegulatoryProcedure1999
 
 /-!
 ## Duration and beneficiaries (Arts. 1 and 2)
@@ -166,5 +169,38 @@ theorem report_count : reportYears.length = 5 := rfl
 /-- The last is before the end of 2008.
     -/
 theorem last_report : (reportYears.getLast?).getD 0 = 2008 := rfl
+
+/-! ## Committee procedures (Arts. 6 and 8) and entry into force (Art. 10) -/
+
+/-- Art. 6(2), as replaced by Regulation (EC) No 1882/2003: the period of Article 5(6) of
+    Decision 1999/468/EC is one month. -/
+def art6PeriodMonths : Nat := 1
+
+/-- Art. 8(2), as replaced by Regulation (EC) No 1882/2003: for the detailed rules, the period
+    is three months. -/
+def art8PeriodMonths : Nat := 3
+
+/-- Arts. 6 and 8: both periods are allowed by Decision 1999/468/EC, and the one for the
+    detailed rules is the longer. -/
+theorem committee_periods :
+    periodAllowed art6PeriodMonths = true ∧ periodAllowed art8PeriodMonths = true ∧
+      art6PeriodMonths < art8PeriodMonths := by decide
+
+/-- Arts. 6 and 8: on a referral of 1 March 2004 with a silent Council, an assistance decision
+    is adopted by the Commission on 2 April, while a detailed rule is still before the
+    Council. -/
+theorem same_referral_two_periods :
+    outcome art6PeriodMonths .noOpinion ⟨2004, 3, 1⟩ ⟨2004, 4, 2⟩ .silent = .commissionAdopts ∧
+      outcome art8PeriodMonths .noOpinion ⟨2004, 3, 1⟩ ⟨2004, 4, 2⟩ .silent = .beforeCouncil := by
+  decide
+
+/-- Art. 10: published on 27 April 1999. -/
+def published : Date := ⟨1999, 4, 27⟩
+
+/-- Art. 10: entry into force on the third day following publication. -/
+def entryDate : Date := entryIntoForce published (some (.nthDayFollowing 3))
+
+/-- Art. 10: 30 April 1999. -/
+theorem entry_eq : entryDate = ⟨1999, 4, 30⟩ := by decide
 
 end EuLaw.Agriculture.AcpBananaFramework
