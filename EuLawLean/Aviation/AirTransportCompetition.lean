@@ -38,8 +38,9 @@ text modelled here is the act in force. Text retrieved from CELLAR.
   consent and without objection, hearings, consultation of non-confidential information.
 * Art. 6: suspension: discretionary suspension for dispute settlement (12-month elimination
   trigger), mandatory suspension within 15 days (all Art. 2(4)(b) Member States opting in, no
-  Art. 2(4)(a) Member State objecting), resumption triggers of 3 months, 9 months prolongable by
-  at most 3 months in urgency cases, and 12 months.
+  Art. 2(4)(a) Member State objecting), the five resumption cases of Art. 6(3): 3 months, outcome
+  not enforced, request of all Member States concerned, 12 months, and 9 months prolongable by at
+  most 3 months in urgency cases.
 * Art. 7: cooperation of the Member State concerned: meetings notified with agenda, dispute
   settlement reported, Commission invited.
 * Art. 8: confidentiality: good cause, non-confidential summaries, purpose limitation (with the
@@ -559,6 +560,45 @@ def urgentResumeProlongationMonths : Nat := 3
 /-- Art. 6(3)(e): the longest possible urgent resumption period: nine months plus three. -/
 def urgentResumeMaxMonths : Nat := urgentResumeMonths + urgentResumeProlongationMonths
 
+/-- Art. 6(3): the facts on which the Commission may resume an investigation suspended under
+    Art. 6(2). Elapsed times are whole months since the notification of Art. 6(2)(a). -/
+structure ResumptionFacts where
+  /-- Whole months elapsed since the notification of Art. 6(2)(a). -/
+  monthsSinceNotification : Nat
+  /-- Art. 6(3)(a): the Art. 2(4)(b) Member States initiated the dispute settlement procedure. -/
+  disputeInitiated : Bool
+  /-- Art. 6(3)(b): those Member States notify that the outcome of the dispute settlement has not
+      been enforced correctly and expeditiously. -/
+  outcomeNotEnforced : Bool
+  /-- Art. 6(3)(c): all the Member States concerned ask the Commission to resume. -/
+  allMemberStatesAsk : Bool
+  /-- Art. 6(3)(d) and (e): the practice distorting competition has been eliminated. -/
+  practiceEliminated : Bool
+  /-- Art. 6(3)(e): a case of urgency under Art. 11(3). -/
+  urgent : Bool
+  /-- Art. 6(3)(e): months by which the nine-month period was prolonged, at most three. -/
+  prolongation : Nat
+  deriving DecidableEq, Repr
+
+/-- Art. 6(3)(a) to (e): any one of the five cases allows the Commission to resume. -/
+def ResumptionFacts.mayResume (f : ResumptionFacts) : Bool :=
+  (!f.disputeInitiated && decide (disputeInitiationMonths ≤ f.monthsSinceNotification)) ||
+  f.outcomeNotEnforced || f.allMemberStatesAsk ||
+  (!f.practiceEliminated && decide (notificationEliminationMonths ≤ f.monthsSinceNotification)) ||
+  (f.urgent && !f.practiceEliminated &&
+    decide (urgentResumeMonths + min f.prolongation urgentResumeProlongationMonths ≤
+      f.monthsSinceNotification))
+
+/-- Art. 6(3)(b): an outcome that is not enforced correctly allows resumption at any time. -/
+theorem outcome_not_enforced_may_resume (f : ResumptionFacts) (h : f.outcomeNotEnforced = true) :
+    f.mayResume = true := by
+  simp [ResumptionFacts.mayResume, h]
+
+/-- Art. 6(3)(c): a request of all the Member States concerned allows resumption at any time. -/
+theorem all_member_states_ask_may_resume (f : ResumptionFacts) (h : f.allMemberStatesAsk = true) :
+    f.mayResume = true := by
+  simp [ResumptionFacts.mayResume, h]
+
 theorem urgent_resume_max_is_twelve : urgentResumeMaxMonths = 12 := by
   decide
 
@@ -902,8 +942,8 @@ def reciprocalOperationalPreferred (reciprocal notAgainstUnionInterest compatibl
 /-- Art. 14(1): where the investigation determines that a practice distorting competition has
     caused injury, the Commission shall adopt redressive measures, without prejudice to
     Art. 13. -/
-def shallAdoptRedressive (injuryCaused byPractice noTerminationGround : Bool) : Bool :=
-  injuryCaused && byPractice && !noTerminationGround
+def shallAdoptRedressive (injuryCaused byPractice terminationGround : Bool) : Bool :=
+  injuryCaused && byPractice && !terminationGround
 
 /-- Art. 14(2): redressive measures adopted on a threat of injury (Art. 12(2) and (3)) do not
     enter into force before the threat of injury has developed into actual injury. -/

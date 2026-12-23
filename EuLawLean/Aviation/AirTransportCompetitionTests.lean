@@ -296,4 +296,18 @@ example : inForce = ⟨2019, 5, 30⟩ := by decide
 example : adopted < published ∧ published < inForce := by decide
 #guard bindingInEntiretyAndDirectlyApplicable
 
+-- Art. 6(3): resumption at the nine-month urgency limit, its prolongation and the other cases.
+#guard ({ monthsSinceNotification := 9, disputeInitiated := true, outcomeNotEnforced := false,
+          allMemberStatesAsk := false, practiceEliminated := false, urgent := true,
+          prolongation := 0 } : ResumptionFacts).mayResume
+#guard !({ monthsSinceNotification := 9, disputeInitiated := true, outcomeNotEnforced := false,
+           allMemberStatesAsk := false, practiceEliminated := false, urgent := true,
+           prolongation := 3 } : ResumptionFacts).mayResume
+#guard !({ monthsSinceNotification := 11, disputeInitiated := true, outcomeNotEnforced := false,
+           allMemberStatesAsk := false, practiceEliminated := false, urgent := false,
+           prolongation := 0 } : ResumptionFacts).mayResume
+#guard ({ monthsSinceNotification := 3, disputeInitiated := false, outcomeNotEnforced := false,
+          allMemberStatesAsk := false, practiceEliminated := false, urgent := false,
+          prolongation := 0 } : ResumptionFacts).mayResume
+
 end EuLaw.Aviation.AirTransportCompetition.Tests
