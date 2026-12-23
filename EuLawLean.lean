@@ -3768,3 +3768,5 @@ import EuLawLean.Aviation.AirTransportCompetition
 import EuLawLean.Aviation.AirTransportCompetitionTests
 import EuLawLean.Transport.VesselTrafficMonitoring
 import EuLawLean.Transport.VesselTrafficMonitoringTests
+import EuLawLean.IP.PharmaCompulsoryLicensing
+import EuLawLean.IP.PharmaCompulsoryLicensingTests
