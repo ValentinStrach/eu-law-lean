@@ -2645,8 +2645,8 @@
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
    "cited": 131,
    "share": "36.6 %",
-   "modelled": 106,
-   "modelled_share": "29.6 %",
+   "modelled": 107,
+   "modelled_share": "29.9 %",
    "out_of_range": [],
    "articles": {
     "1": [
@@ -2941,6 +2941,7 @@
      "EuLawLean/Consumer/GeoBlocking.lean",
      "EuLawLean/Consumer/GeoBlockingTests.lean",
      "EuLawLean/Copyright/CollectiveManagement.lean",
+     "EuLawLean/ExternalRelations/SerbiaSAA.lean",
      "EuLawLean/Fisheries/MarketOrganisation.lean",
      "EuLawLean/GDPR/Fines.lean",
      "EuLawLean/Institutions/AccessToDocuments.lean",
@@ -2956,6 +2957,7 @@
      "EuLawLean/Competition/MergerProcedure.lean",
      "EuLawLean/Competition/Reg2988_74.lean",
      "EuLawLean/Copyright/CollectiveManagement.lean",
+     "EuLawLean/ExternalRelations/SerbiaSAA.lean",
      "EuLawLean/GDPR/Fines.lean"
     ],
     "106": [
@@ -2971,6 +2973,7 @@
      "EuLawLean/Competition/StateAidDeMinimis.lean",
      "EuLawLean/Competition/StateAidProcedure.lean",
      "EuLawLean/Competition/TransparencyDirective.lean",
+     "EuLawLean/ExternalRelations/SerbiaSAA.lean",
      "EuLawLean/Fisheries/EMFAF.lean",
      "EuLawLean/InternalMarket/MEQR.lean",
      "EuLawLean/Procurement/Award.lean",
@@ -3084,6 +3087,7 @@
     ],
     "207": [
      "EuLawLean/Customs/DutyFreeImports.lean",
+     "EuLawLean/ExternalRelations/NorwaySafeguards2015.lean",
      "EuLawLean/Nuclear/FoodWater.lean",
      "EuLawLean/Trade/AntiCoercion.lean",
      "EuLawLean/Trade/ArmeniaTradeMeasures.lean",
@@ -3203,6 +3207,7 @@
      "EuLawLean/CivilJustice/RomeII.lean",
      "EuLawLean/Company/MultipleVoteShares.lean",
      "EuLawLean/Economy/ECBStatistics.lean",
+     "EuLawLean/ExternalRelations/SwitzerlandSafeguards2015.lean",
      "EuLawLean/Health/DrugPrecursors.lean",
      "EuLawLean/Institutions/OfficialJournal.lean",
      "EuLawLean/Procurement/DefenceProcurement.lean",
@@ -3268,6 +3273,7 @@
     "352": [
      "EuLawLean/Company/EEIG.lean",
      "EuLawLean/Economy/Misc.lean",
+     "EuLawLean/ExternalRelations/NorthMacedoniaSAA.lean",
      "EuLawLean/Institutions/OfficialJournal.lean",
      "EuLawLean/Programmes/Investment.lean"
     ],
@@ -3366,6 +3372,10 @@
     "EuLawLean/Environment/SulphurFuels.lean",
     "EuLawLean/Environment/UrbanWastewaterRecast.lean",
     "EuLawLean/Environment/WaterFramework.lean",
+    "EuLawLean/ExternalRelations/NorthMacedoniaSAA.lean",
+    "EuLawLean/ExternalRelations/NorwaySafeguards2015.lean",
+    "EuLawLean/ExternalRelations/SerbiaSAA.lean",
+    "EuLawLean/ExternalRelations/SwitzerlandSafeguards2015.lean",
     "EuLawLean/ExternalRelations/UKAgreementRights.lean",
     "EuLawLean/Finance/AIFMD.lean",
     "EuLawLean/Finance/EcbEsrbTasks.lean",
