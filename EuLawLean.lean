@@ -3774,3 +3774,5 @@ import EuLawLean.Transport.VehicleSoundLevel2014
 import EuLawLean.Transport.VehicleSoundLevel2014Tests
 import EuLawLean.ExternalRelations.SerbiaSAA
 import EuLawLean.ExternalRelations.SerbiaSAATests
+import EuLawLean.ExternalRelations.NorthMacedoniaSAA
+import EuLawLean.ExternalRelations.NorthMacedoniaSAATests
