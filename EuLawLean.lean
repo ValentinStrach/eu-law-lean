@@ -3778,3 +3778,5 @@ import EuLawLean.ExternalRelations.NorthMacedoniaSAA
 import EuLawLean.ExternalRelations.NorthMacedoniaSAATests
 import EuLawLean.ExternalRelations.NorwaySafeguards2015
 import EuLawLean.ExternalRelations.NorwaySafeguards2015Tests
+import EuLawLean.ExternalRelations.SwitzerlandSafeguards2015
+import EuLawLean.ExternalRelations.SwitzerlandSafeguards2015Tests
