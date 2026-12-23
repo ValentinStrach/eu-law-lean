@@ -3770,3 +3770,5 @@ import EuLawLean.Transport.VesselTrafficMonitoring
 import EuLawLean.Transport.VesselTrafficMonitoringTests
 import EuLawLean.IP.PharmaCompulsoryLicensing
 import EuLawLean.IP.PharmaCompulsoryLicensingTests
+import EuLawLean.ExternalRelations.NorwaySafeguards2015
+import EuLawLean.ExternalRelations.NorwaySafeguards2015Tests
