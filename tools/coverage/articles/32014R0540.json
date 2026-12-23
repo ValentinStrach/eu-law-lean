@@ -1,0 +1,42 @@
+{
+  "32014R0540": {
+    "annexes": "partial",
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "note": "All 15 articles in force modelled. Annex III limit values modelled in full (18 vehicle classes x 3 phases, phase dates, footnotes 1 and 2, off-road and wheelchair/armoured increases). Annexes only partly modelled: the Annex II measurement procedures, the Annex VII ASEP control range, the Annex VIII AVAS technical requirements, the Annex IX replacement-silencing-system tests and the administrative annexes (I, IV, V, VI, X, XI, XII forms and correlation table) are summarised through the articles that cite them, not modelled as procedures or forms.",
+    "partly": [],
+    "version": "02014R0540-20190527"
+  }
+}
