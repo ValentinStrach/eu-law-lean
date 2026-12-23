@@ -99,6 +99,7 @@ open EuLaw.Transport.VehicleSoundLevel2014
 -- Before the mandatory dates, voluntary AVAS must still meet Annex VIII.
 #guard voluntaryAvasOk ⟨2018, 5, 1⟩ true false == false
 #guard voluntaryAvasOk ⟨2018, 5, 1⟩ true true == true
+#guard voluntaryAvasOk ⟨2020, 5, 1⟩ true false == false
 -- Art. 8 second paragraph: Annex VIII review by 1 July 2017.
 #guard annexVIIIReviewBy == ⟨2017, 7, 1⟩
 
@@ -170,6 +171,11 @@ open EuLaw.Transport.VehicleSoundLevel2014
 #guard VehicleClass.n1Mass2500to3500.limit .phase3 == 71
 
 -- Annex III footnote (2): M3, N2 and N3 Phase 3 dates deferred to 2026 and 2027.
+-- Footnote (2) also defers Phase 2, for the N2 classes only.
+#guard VehicleClass.n2PwrLe135.phase2NewTypeFrom == ⟨2022, 7, 1⟩
+#guard VehicleClass.n2PwrGt135.phase2FirstRegistrationFrom == ⟨2023, 7, 1⟩
+#guard VehicleClass.n3PwrLe150.phase2NewTypeFrom == ⟨2020, 7, 1⟩
+#guard VehicleClass.m3PwrLe150.phase2FirstRegistrationFrom == ⟨2022, 7, 1⟩
 #guard VehicleClass.m3PwrLe150.phase3NewTypeFrom == ⟨2026, 7, 1⟩
 #guard VehicleClass.n2PwrGt135.phase3NewTypeFrom == ⟨2026, 7, 1⟩
 #guard VehicleClass.n3PwrGt250.phase3FirstRegistrationFrom == ⟨2027, 7, 1⟩

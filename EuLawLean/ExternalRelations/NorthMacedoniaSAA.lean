@@ -331,7 +331,7 @@ theorem art6_inform_mono_start (hol : List Date) {a b : Date} (h : a ≤ b) :
 forthwith; modelled as an unconditional duty. -/
 def art6OwnInitiativeInformForthwith : Bool := true
 
-/-- Art. 6(2)(b) to (d): the four simultaneous duties of the Commission when the conditions of
+/-- Art. 6(2)(b) to (d): the three simultaneous duties of the Commission when the conditions of
 Articles 37 and 38 of the SAA are fulfilled. -/
 structure Art6Duties where
   /-- Art. 6(2)(b): consult the Committee referred to in Art. 12(3). -/

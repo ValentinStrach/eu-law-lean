@@ -1,5 +1,6 @@
 {
   "32015R0941": {
+    "annexes": "partial",
     "articles": [
       "1",
       "2",
@@ -34,6 +35,7 @@
       "14",
       "15"
     ],
+    "note": "Annex II (correlation table with Regulation (EC) No 153/2002) is not modelled.",
     "partly": [],
     "version": "32015R0941"
   }

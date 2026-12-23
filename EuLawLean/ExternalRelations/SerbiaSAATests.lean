@@ -73,9 +73,10 @@ open EuLaw.ExternalRelations.SerbiaSAA
 #guard art7ImmediateMeasures true
 #guard art7Procedure == CommitteeProcedure.urgency
 #guard art7Procedure != CommitteeProcedure.examination
-#guard safeguardMeasureProcedure true true == CommitteeProcedure.urgency
-#guard safeguardMeasureProcedure true false == CommitteeProcedure.urgency
-#guard safeguardMeasureProcedure false true == CommitteeProcedure.examination
+#guard safeguardMeasureProcedure true true == SafeguardProcedure.urgency
+#guard safeguardMeasureProcedure true false == SafeguardProcedure.urgency
+#guard safeguardMeasureProcedure false true == SafeguardProcedure.asProvidedInSAA
+#guard safeguardMeasureProcedure false false == SafeguardProcedure.examination
 #guard exceptionalCriticalGrounds.length == 2
 
 -- Art. 8(2)(a): three working days from receipt. Monday 2 September 2013 gives Thursday

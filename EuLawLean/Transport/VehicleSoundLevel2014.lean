@@ -82,9 +82,9 @@ kW per 1 000 kg; engine capacity in cm3; payload in kg; speeds in rpm; dates as 
   types from 1 July 2020 and first registration from 1 July 2022; Phase 3 new types from
   1 July 2024 and first registration from 1 July 2026), footnote (1) (M1 derived from N1 with
   R point above 850 mm and laden mass above 2 500 kg takes the N1 2 500 to 3 500 kg limits),
-  footnote (2) (Phase 3 values of the M3, N2 and N3 classes deferred by two years for new
-  vehicle types, i.e. to 1 July 2026, and one year for first registration, i.e. to 1 July
-  2027), the off-road increase of 1 dB(A) (2 dB(A) for M3 and N3, and for M1 only above
+  footnote (2) (two years later for new vehicle types and one year later for first
+  registration: Phase 3 values of the M3, N2 and N3 classes, i.e. 1 July 2026 and 1 July 2027,
+  and also the Phase 2 values of the N2 classes, i.e. 1 July 2022 and 1 July 2023), the off-road increase of 1 dB(A) (2 dB(A) for M3 and N3, and for M1 only above
   2 000 kg laden mass) and the 2 dB(A) increase for wheelchair accessible and armoured vehicles.
 
 ## Assumptions
@@ -347,17 +347,20 @@ theorem avas_mandatory_boundary :
     avasMandatory ⟨2021, 6, 30⟩ .allNew = false ∧
     avasMandatory ⟨2021, 7, 1⟩ .allNew = true := by decide
 
-/-- Art. 8 first paragraph: before the mandatory dates, AVAS fitted voluntarily must still
-    comply with Annex VIII. -/
+/-- Art. 8 first paragraph: before "those dates" (1 July 2019 for new types, 1 July 2021 for all
+    new vehicles), AVAS fitted voluntarily must still comply with Annex VIII. For a vehicle of an
+    existing type, fitting stays voluntary until 1 July 2021. -/
 def voluntaryAvasOk (d : Date) (avasInstalled compliesAnnexVIII : Bool) : Bool :=
-  !(d < avasNewTypesBy && avasInstalled) || compliesAnnexVIII
+  !(d < avasAllNewBy && avasInstalled) || compliesAnnexVIII
 
-/-- Art. 8: a voluntarily fitted AVAS before 1 July 2019 must meet Annex VIII. -/
+/-- Art. 8: a voluntarily fitted AVAS must meet Annex VIII, also between 1 July 2019 and
+    1 July 2021. From 1 July 2021 fitting is no longer voluntary (`avasMandatory`). -/
 theorem voluntary_avas_cases :
     voluntaryAvasOk ⟨2019, 6, 30⟩ true false = false ∧
     voluntaryAvasOk ⟨2019, 6, 30⟩ true true = true ∧
     voluntaryAvasOk ⟨2019, 6, 30⟩ false false = true ∧
-    voluntaryAvasOk ⟨2019, 7, 1⟩ true false = true := by decide
+    voluntaryAvasOk ⟨2019, 7, 1⟩ true false = false ∧
+    voluntaryAvasOk ⟨2021, 6, 30⟩ true false = false := by decide
 
 /-- Art. 8: the review deadline precedes both mandatory AVAS dates. -/
 theorem avas_chronology :
@@ -584,6 +587,35 @@ theorem footnote2_newType_iff (c : VehicleClass) :
     for the footnoted (M3, N2, N3) classes. -/
 theorem footnote2_registration_iff (c : VehicleClass) :
     c.footnote2 = true ↔ c.phase3FirstRegistrationFrom = ⟨2027, 7, 1⟩ := by
+  cases c <;> decide
+
+/-- Annex III footnote (2): the N2 classes carry the footnote on their Phase 2 values too (75 and
+    76 dB(A)); no other class does. -/
+def VehicleClass.footnote2Phase2 : VehicleClass → Bool
+  | .n2PwrLe135 | .n2PwrGt135 => true
+  | _ => false
+
+/-- Annex III footnote (2): for the N2 classes, Phase 2 applies to new vehicle types from
+    1 July 2022 (two years after 1 July 2020); for the others from 1 July 2020. -/
+def VehicleClass.phase2NewTypeFrom (c : VehicleClass) : Date :=
+  if c.footnote2Phase2 then ⟨2022, 7, 1⟩ else Phase.phase2.newTypeFrom
+
+/-- Annex III footnote (2): for the N2 classes, Phase 2 applies to first registration from
+    1 July 2023 (one year after 1 July 2022); for the others from 1 July 2022. -/
+def VehicleClass.phase2FirstRegistrationFrom (c : VehicleClass) : Date :=
+  if c.footnote2Phase2 then ⟨2023, 7, 1⟩ else Phase.phase2.firstRegistrationFrom
+
+/-- Annex III footnote (2): Phase 2 is deferred exactly for the N2 classes. -/
+theorem footnote2_phase2_iff (c : VehicleClass) :
+    (c.footnote2Phase2 = true ↔ c.phase2NewTypeFrom = ⟨2022, 7, 1⟩) ∧
+    (c.footnote2Phase2 = true ↔ c.phase2FirstRegistrationFrom = ⟨2023, 7, 1⟩) := by
+  cases c <;> decide
+
+/-- Annex III footnote (2): with the deferrals, Phase 2 still starts before Phase 3 for every
+    class, for new types and for first registration. -/
+theorem deferred_phases_ordered (c : VehicleClass) :
+    c.phase2NewTypeFrom < c.phase3NewTypeFrom ∧
+    c.phase2FirstRegistrationFrom < c.phase3FirstRegistrationFrom := by
   cases c <;> decide
 
 /-- Annex III, M1 rows: the limit for an M1 vehicle given its power-to-mass ratio (kW per

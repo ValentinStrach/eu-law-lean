@@ -77,8 +77,9 @@ other part, OJ L 103, 5.4.2014, p. 10, ELI <http://data.europa.eu/eli/reg/2014/3
   parameter, as under Regulation 1182/71 Art. 2); the three working days of Art. 8(2)(a) run from
   the receipt of the Member State request.
 * The 30-day period referred to in Article 41(5)(a) of the SAA and the three days of Art. 8(2)(b) are
-  calendar-day periods under Regulation 1182/71; both are computed from the receipt of the Member
-  State request, so the three days start on the day of the end of the 30-day period.
+  calendar-day periods under Regulation 1182/71; the model takes the matter to be
+  referred on the day the Member State request is received (with a later referral, pass the date
+  of referral instead), and the three days start on the day of the end of the 30-day period.
 * Art. 12(1) "without undue delay" creates no fixed numerical period; its duties on finding are
   modelled as mandatory Boolean flags, and the suspension vote reuses the examination outcome of
   `Institutions/Comitology`.
@@ -306,6 +307,8 @@ procedure specified by Article 41 of the SAA itself where Art. 5 preserves that 
 inductive SafeguardProcedure where
   | examination
   | asProvidedInSAA
+  /-- Art. 7: the procedure of Art. 13(4) in exceptional and critical circumstances. -/
+  | urgency
   deriving DecidableEq, Repr
 
 /-- Article 41 of the SAA is the general safeguard clause. -/
@@ -369,17 +372,17 @@ theorem art7_not_examination : art7Procedure ≠ .examination := by decide
 
 /-- Arts. 5 and 6 are without prejudice to Art. 7: in exceptional and critical circumstances the
 measure is taken under the urgency procedure of Art. 13(4), whatever Article 41 of the SAA
-otherwise specifies. -/
-def safeguardMeasureProcedure (exceptionalCritical _otherwiseSpecifiedInArt41 : Bool) :
-    CommitteeProcedure :=
-  if exceptionalCritical then .urgency else .examination
+otherwise specifies. Otherwise the route of Art. 5 applies, with its proviso. -/
+def safeguardMeasureProcedure (exceptionalCritical otherwiseSpecifiedInArt41 : Bool) :
+    SafeguardProcedure :=
+  if exceptionalCritical then .urgency else generalSafeguardRoute otherwiseSpecifiedInArt41
 
 theorem art7_overrides_proviso (b : Bool) :
     safeguardMeasureProcedure true b = .urgency := by
   cases b <;> rfl
 
-theorem ordinary_safeguard_examination (b : Bool) :
-    safeguardMeasureProcedure false b = .examination := rfl
+theorem ordinary_safeguard_route (b : Bool) :
+    safeguardMeasureProcedure false b = generalSafeguardRoute b := rfl
 
 /-! ## Art. 8: safeguard clause for agricultural and fishery products -/
 
@@ -847,8 +850,8 @@ theorem entry_twenty_days_after_publication :
 retroactively from the entry into force of the SAA. -/
 theorem application_before_entry_into_force : applicationDate < entryIntoForce := by decide
 
-/-- Art. 15: Articles 2, 3 and 4 apply from before the adoption itself: their application date
-precedes even the signature of the SAA. -/
+/-- Art. 15: Articles 2, 3 and 4 apply from before the adoption itself: their application date is
+the entry into force of the Interim Agreement. -/
 theorem arts234_apply_before_adoption : arts234ApplicationDate < adoption := by decide
 
 theorem arts234_apply_before_publication : arts234ApplicationDate < publication := by decide
