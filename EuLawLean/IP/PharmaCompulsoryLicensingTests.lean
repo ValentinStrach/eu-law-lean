@@ -109,13 +109,15 @@ example : (!shallRefuse goodApp) = true ↔ goodApp.complete = true := by
 example : totalWithinNotified (100 + 0) 100 = quantityWithinNotified 100 100 := by
   exact total_eq_requested 100 0 100 rfl
 
--- Art. 9(1): the 30-day negotiation window, application on day 100 of the timeline.
+-- Art. 9(1): at least 30 days of unsuccessful prior negotiation, application on day 100.
 #guard negotiationEvidenceOk 100 70 true
-#guard !negotiationEvidenceOk 100 69 true
-#guard !negotiationEvidenceOk 100 100 true
-#guard !negotiationEvidenceOk 100 80 false
+#guard negotiationEvidenceOk 100 69 true
+#guard !negotiationEvidenceOk 100 71 true
+#guard !negotiationEvidenceOk 100 99 true
+#guard !negotiationEvidenceOk 100 70 false
 example : negotiationEvidenceOk 100 70 true = true := by decide
-example : negotiationEvidenceOk 100 69 true = false := by decide
+example : negotiationEvidenceOk 100 69 true = true := by decide
+example : negotiationEvidenceOk 100 71 true = false := by decide
 
 -- Art. 9(2): waiver grounds remove the requirement; without one it stands.
 #guard negotiationEvidenceRequired (some .nationalEmergency) == false
@@ -254,9 +256,11 @@ example : ∀ a o : Nat, withinAdditionalCap a o = true → 4 * a ≤ o :=
 example : unionLicenceTrigger ["DE"] = false := single_member_state_no_union_licence "DE"
 example : unionLicenceTrigger ["DE", "FR"] = true := two_member_states_trigger "DE" "FR"
 
--- Art. 18a(2), (3): a complete application with the Member States specified, Art. 10 conditions
--- fulfilled, whole-Union scope.
+-- Art. 18a(2), (3): a complete application with the Member States specified, derogating from
+-- Art. 6(2) multi-country disclosure; Art. 10 conditions fulfilled, whole-Union scope.
 #guard unionApplicationComplete goodApp true
+#guard unionApplicationComplete { goodApp with multiCountryDisclosed := false } true
+#guard !({ goodApp with multiCountryDisclosed := false } : Application).complete
 #guard !unionApplicationComplete goodApp false
 #guard unionLicenceTermsOk goodTerms true
 #guard !unionLicenceTermsOk goodTerms false

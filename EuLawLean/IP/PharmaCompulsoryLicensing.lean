@@ -28,8 +28,9 @@ published 9 June 2006, in force 29 June 2006 (Art. 20).
 * Art. 7: notification of the rights-holder without delay and the opportunity to comment before
   the grant.
 * Art. 8: verification of the importing countries' notifications and of the quantity cap.
-* Art. 9: prior negotiation within 30 days before the application, and the Art. 9(2) waiver for
-  national emergency, extreme urgency and public non-commercial use (Art. 31(b) TRIPS).
+* Art. 9: prior negotiation over at least 30 days before submitting the application, and the
+  Art. 9(2) waiver for national emergency, extreme urgency and public non-commercial use
+  (Art. 31(b) TRIPS).
 * Art. 10: the licence conditions: non-exclusive and non-assignable (Art. 10(1)), quantity cap
   (Art. 10(2)), duration (Art. 10(3)), export-only scope (Art. 10(4)), labelling (Art. 10(5)),
   website publication (Art. 10(6)), import licence in the importing country (Art. 10(7)), books
@@ -215,12 +216,18 @@ structure Application where
   quantityOk : Bool
   deriving DecidableEq, Repr
 
-/-- Art. 6(3)(a) to (f), Art. 6(2) and Art. 9: the application is complete when it sets out all
-    required elements, cites at least one importing country, passes the Art. 8(2) quantity check,
-    and either has prior-negotiation evidence or an Art. 9(2) waiver. -/
-def Application.complete (a : Application) : Bool :=
-  a.applicantDetails && a.productNames && a.specificRequest && a.multiCountryDisclosed &&
+/-- Art. 6(3)(a) to (f), Art. 8(2) and Art. 9: the core application elements independent of the
+    Art. 6(2) multi-country disclosure duty. -/
+def Application.coreComplete (a : Application) : Bool :=
+  a.applicantDetails && a.productNames && a.specificRequest &&
     a.quantityOk && !a.importingCountries.isEmpty && (a.waiver || a.priorNegotiationEvidence)
+
+/-- Art. 6(3)(a) to (f), Art. 6(2) and Art. 9: a national application is complete when it sets
+    out all required elements, fulfils the Art. 6(2) multi-country disclosure duty, cites at
+    least one importing country, passes the Art. 8(2) quantity check, and either has
+    prior-negotiation evidence or an Art. 9(2) waiver. -/
+def Application.complete (a : Application) : Bool :=
+  a.coreComplete && a.multiCountryDisclosed
 
 /-- Art. 6(4): purely formal or administrative requirements must not render the procedure more
     burdensome than the procedure for other compulsory licences under national law. -/
@@ -253,11 +260,19 @@ theorem total_eq_requested (requested otherLicences notified : Nat) (h : otherLi
 def negotiationPeriodDays : Nat := 30
 
 /-- Art. 9(1): the applicant made efforts to obtain authorisation from the rights-holder and those
-    efforts were not successful within the period of 30 days before submitting the application.
-    The window is the 30 days ending the day before the application day. -/
+    efforts were not successful over a period of at least 30 days before submitting the application
+    (implementing Art. 31(b) TRIPS). `effortDay` is the day the efforts began. -/
 def negotiationEvidenceOk (applicationDay effortDay : Nat) (unsuccessful : Bool) : Bool :=
-  (negotiationPeriodDays ≤ applicationDay && applicationDay - negotiationPeriodDays ≤ effortDay &&
-    effortDay < applicationDay) && unsuccessful
+  (effortDay + negotiationPeriodDays ≤ applicationDay) && unsuccessful
+
+/-- Art. 9(1): efforts started fewer than 30 days before submitting the application do not satisfy
+    the prior-negotiation requirement. -/
+theorem negotiation_too_short_refused (applicationDay effortDay : Nat) (unsuccessful : Bool)
+    (h : effortDay + negotiationPeriodDays > applicationDay) :
+    negotiationEvidenceOk applicationDay effortDay unsuccessful = false := by
+  simp only [negotiationEvidenceOk, Bool.and_eq_false_iff, decide_eq_false_iff_not]
+  left
+  omega
 
 /-- Art. 9(2): the waiver grounds: national emergency, other circumstances of extreme urgency, or
     public non-commercial use under Art. 31(b) of the TRIPS Agreement. -/
@@ -658,10 +673,17 @@ theorem two_member_states_trigger (a b : String) :
   simp [unionLicenceTrigger]
 
 /-- Art. 18a(2): the application to the Commission fulfils the Art. 6(3)(a) to (f) requirements and
-    specifies the Member States of manufacture and sale for export; Arts. 7, 8, 9 and 12 apply
-    mutatis mutandis. -/
+    specifies the Member States of manufacture and sale for export, derogating from Art. 6(1) and
+    (2); Arts. 7, 8, 9 and 12 apply mutatis mutandis. -/
 def unionApplicationComplete (app : Application) (memberStatesSpecified : Bool) : Bool :=
-  app.complete && memberStatesSpecified
+  app.coreComplete && memberStatesSpecified
+
+/-- Art. 18a(2): a Union application derogates from Art. 6(2), so `multiCountryDisclosed` does
+    not affect completeness. -/
+theorem unionApplication_ignores_art6_2 (app : Application) (ms : Bool) :
+    unionApplicationComplete { app with multiCountryDisclosed := false } ms =
+      unionApplicationComplete { app with multiCountryDisclosed := true } ms := by
+  simp [unionApplicationComplete, Application.coreComplete]
 
 /-- Art. 18a(3): the Union compulsory licence is subject to the Art. 10 conditions and specifies
     that it applies to the whole of the Union. -/
