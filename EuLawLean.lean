@@ -1981,6 +1981,8 @@ import EuLawLean.Customs.IsraelAgricultural1975
 import EuLawLean.Customs.IsraelAgricultural1975Tests
 import EuLawLean.Customs.AgricultureBilateral1993
 import EuLawLean.Customs.AgricultureBilateral1993Tests
+import EuLawLean.Customs.EFTASimplification1989
+import EuLawLean.Customs.EFTASimplification1989Tests
 import EuLawLean.Customs.EstoniaFreeTrade1995
 import EuLawLean.Customs.EstoniaFreeTrade1995Tests
 import EuLawLean.Customs.Tests
