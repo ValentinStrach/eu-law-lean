@@ -349,6 +349,8 @@ import EuLawLean.Agriculture.SwissFraudCooperation1984
 import EuLawLean.Agriculture.SwissFraudCooperation1984Tests
 import EuLawLean.Agriculture.SugarLevies2013
 import EuLawLean.Agriculture.SugarLevies2013Tests
+import EuLawLean.Agriculture.SugarLevies2018
+import EuLawLean.Agriculture.SugarLevies2018Tests
 import EuLawLean.Transport.HgvMirrors2007
 import EuLawLean.Transport.HgvMirrors2007Tests
 import EuLawLean.Health.MedicinalColours2009
