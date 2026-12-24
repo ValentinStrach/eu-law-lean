@@ -1498,6 +1498,8 @@ import EuLawLean.Institutions.StaffSocialSecurity
 import EuLawLean.Institutions.StaffSocialSecurityTests
 import EuLawLean.Institutions.StaffRegulations
 import EuLawLean.Institutions.StaffRegulationsTests
+import EuLawLean.Institutions.StaffSpecialAllowances
+import EuLawLean.Institutions.StaffSpecialAllowancesTests
 import EuLawLean.Institutions.StaffPensions
 import EuLawLean.Institutions.StaffPensionsTests
 import EuLawLean.Institutions.StaffTax

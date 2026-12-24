@@ -1,0 +1,30 @@
+{
+  "32004R0858": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "note": "Consolidated version 02004R0858-20040501 (Dutch only; English wording from the corrigendum OJ L 206, 9.6.2004, same figures), never amended; the point value uses the AST 1 step 1 salary of 1 July 2025, Art. 4 reads items II and III as one group for aggregation, and the payable points for simultaneous conditions are those of the best admissible combination.",
+    "partly": [
+      "7"
+    ],
+    "version": "02004R0858-20040501"
+  }
+}
