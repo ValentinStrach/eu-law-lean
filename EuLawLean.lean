@@ -2997,6 +2997,8 @@ import EuLawLean.Security.InternalSecurityFund
 import EuLawLean.Security.InternalSecurityFundTests
 import EuLawLean.Security.FirearmsDirective
 import EuLawLean.Security.FirearmsDirectiveTests
+import EuLawLean.Security.FirearmsTrade
+import EuLawLean.Security.FirearmsTradeTests
 import EuLawLean.Security.CriticalEntities
 import EuLawLean.Security.DefenceTransfers
 import EuLawLean.Security.DefenceTransfersTests
