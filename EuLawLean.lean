@@ -1271,6 +1271,8 @@ import EuLawLean.Social.WorkEquipment2009
 import EuLawLean.Social.WorkEquipment2009Tests
 import EuLawLean.Institutions.AccessionRecruitment2004
 import EuLawLean.Institutions.AccessionRecruitment2004Tests
+import EuLawLean.Institutions.RemunerationCorrectionCoefficients2004
+import EuLawLean.Institutions.RemunerationCorrectionCoefficients2004Tests
 import EuLawLean.Institutions.RemunerationAdjustment1999
 import EuLawLean.Institutions.RemunerationAdjustment1999Tests
 import EuLawLean.Institutions.RemunerationAdjustment2012

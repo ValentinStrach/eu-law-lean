@@ -2,6 +2,13 @@
   "_comment": "Reviewed corrections of CELLAR metadata, applied by fetch.py to every domain. Each entry replaces the in-force flag of one act and, where given, its successor (repealedBy) and the Court of Justice case that annulled it or declared it invalid (invalidatedBy). Every entry needs a reason and a source; add one only after checking the published texts.",
   "acts": [
     {
+      "celex": "32004R0857",
+      "inForce": false,
+      "effective": "2004-07-01",
+      "reason": "spent: Art. 1 fixed the correction coefficients for the ten new Member States from 1 May 2004; Art. 3, first paragraph, of Regulation (EC, Euratom) No 31/2005 replaced all ten with effect from 1 July 2004; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0031"
+    },
+    {
       "celex": "32003H0361",
       "inForce": true,
       "reason": "CELLAR flags the SME Recommendation not in force with no end of validity and no repealing or replacing act; EUR-Lex lists none, and acts of 2025 and 2026 still cite it",
