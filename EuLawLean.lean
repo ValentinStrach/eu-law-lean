@@ -1443,6 +1443,8 @@ import EuLawLean.InternalMarket.ProportionalityTest
 import EuLawLean.InternalMarket.ProportionalityTestTests
 import EuLawLean.InternalMarket.Pyrotechnics
 import EuLawLean.InternalMarket.PyrotechnicsTests
+import EuLawLean.InternalMarket.CivilExplosives
+import EuLawLean.InternalMarket.CivilExplosivesTests
 import EuLawLean.InternalMarket.RecreationalCraft
 import EuLawLean.InternalMarket.RecreationalCraftTests
 import EuLawLean.InternalMarket.ServicesDirective
