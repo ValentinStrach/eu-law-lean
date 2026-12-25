@@ -2810,6 +2810,8 @@ import EuLawLean.Energy.BiofuelVerificationTests
 import EuLawLean.Energy.NuclearTests
 import EuLawLean.Energy.Governance
 import EuLawLean.Energy.GovernanceTests
+import EuLawLean.Energy.RenewableFinancingMechanism
+import EuLawLean.Energy.RenewableFinancingMechanismTests
 import EuLawLean.Energy.Hydrocarbons
 import EuLawLean.Energy.HydrocarbonsTests
 import EuLawLean.Energy.REMIT
