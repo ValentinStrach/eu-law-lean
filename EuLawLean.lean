@@ -3808,6 +3808,8 @@ import EuLawLean.Trade.ISDSFinancialResponsibility
 import EuLawLean.Trade.ISDSFinancialResponsibilityTests
 import EuLawLean.Food.FoodEnzymes
 import EuLawLean.Food.FoodEnzymesTests
+import EuLawLean.Food.RiskAssessmentTransparency
+import EuLawLean.Food.RiskAssessmentTransparencyTests
 import EuLawLean.Trade.TextileImports
 import EuLawLean.Trade.TextileImportsTests
 import EuLawLean.Trade.CentralAmericaSafeguard
