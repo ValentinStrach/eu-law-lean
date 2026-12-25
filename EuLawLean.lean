@@ -1403,6 +1403,8 @@ import EuLawLean.InternalMarket.AerosolDispensers
 import EuLawLean.InternalMarket.AerosolDispensersTests
 import EuLawLean.InternalMarket.ChipsAct
 import EuLawLean.InternalMarket.ChipsActTests
+import EuLawLean.InternalMarket.ConstructionProducts2024
+import EuLawLean.InternalMarket.ConstructionProducts2024Tests
 import EuLawLean.InternalMarket.Fertilisers
 import EuLawLean.InternalMarket.FertilisersTests
 import EuLawLean.InternalMarket.IMI
