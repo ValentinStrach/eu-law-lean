@@ -2145,6 +2145,8 @@ import EuLawLean.Trade.IcelandOrigin
 import EuLawLean.Trade.IcelandOriginTests
 import EuLawLean.Trade.AntiTorture
 import EuLawLean.Trade.AntiTortureTests
+import EuLawLean.Trade.BangladeshRice2014
+import EuLawLean.Trade.BangladeshRice2014Tests
 import EuLawLean.Trade.Tests
 import EuLawLean.Procurement.Thresholds
 import EuLawLean.Procurement.Value
