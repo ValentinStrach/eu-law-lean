@@ -3766,6 +3766,8 @@ import EuLawLean.Trade.FDIScreening2026
 import EuLawLean.Trade.FDIScreening2026Tests
 import EuLawLean.IP.CompulsoryLicensing
 import EuLawLean.IP.CompulsoryLicensingTests
+import EuLawLean.IP.EUDesigns2026
+import EuLawLean.IP.EUDesigns2026Tests
 import EuLawLean.Digital.CyberSolidarity
 import EuLawLean.Digital.CyberSolidarityTests
 import EuLawLean.Agriculture.DogsAndCatsWelfare
