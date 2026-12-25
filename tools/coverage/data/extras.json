@@ -8,21 +8,21 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 61,
-   "implementing": 79,
-   "other (mostly pre-Lisbon)": 92
+   "delegated": 62,
+   "implementing": 80,
+   "other (mostly pre-Lisbon)": 94
   },
-  "modelled": 232,
+  "modelled": 236,
   "modelled_by_status": {
    "formalised": 162,
-   "partial": 70
+   "partial": 74
   },
   "chapters": [
    {
     "chapter": "01",
     "name": "General, financial and institutional matters",
     "total": 102,
-    "modelled": 12,
+    "modelled": 14,
     "delegated": 19,
     "implementing": 21,
     "other (mostly pre-Lisbon)": 62
@@ -121,7 +121,7 @@
     "chapter": "12",
     "name": "Energy",
     "total": 96,
-    "modelled": 13,
+    "modelled": 15,
     "delegated": 26,
     "implementing": 20,
     "other (mostly pre-Lisbon)": 50
@@ -1482,6 +1482,16 @@
     "title": "Commission Implementing Regulation (EU) 2016/323 of 24 February 2016 laying down detailed rules on cooperation and exchange of information between Member States regarding goods under excise duty suspension pursuant to Council Regulation (EU) No 389/2012"
    },
    {
+    "celex": "32016R0631",
+    "act": "Reg 2016/631",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/GridConnectionGenerators",
+    "title": "Commission Regulation (EU) 2016/631 of 14 April 2016 establishing a network code on requirements for grid connection of generators (Text with EEA relevance)"
+   },
+   {
     "celex": "32016R0778",
     "act": "Reg 2016/778",
     "by": "COM del",
@@ -1590,6 +1600,16 @@
     "status": "partial",
     "modules": "Energy/SystemOperation2017",
     "title": "Commission Regulation (EU) 2017/1485 of 2 August 2017 establishing a guideline on electricity transmission system operation (Text with EEA relevance. )"
+   },
+   {
+    "celex": "32017R2195",
+    "act": "Reg 2017/2195",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/ElectricityBalancing",
+    "title": "Commission Regulation (EU) 2017/2195 of 23 November 2017 establishing a guideline on electricity balancing (Text with EEA relevance. )"
    },
    {
     "celex": "32017R2361",
@@ -1750,6 +1770,16 @@
     "status": "partial",
     "modules": "Climate/IncumbentAllocation",
     "title": "Commission Delegated Regulation (EU) 2019/331 of 19 December 2018 determining transitional Union-wide rules for harmonised free allocation of emission allowances pursuant to Article 10a of Directive 2003/87/EC of the European Parliament and of the Council (Text with EEA relevance.)"
+   },
+   {
+    "celex": "32019R0715",
+    "act": "Reg 2019/715",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "01",
+    "status": "partial",
+    "modules": "Budget/FrameworkFinancialRegulation",
+    "title": "Commission Delegated Regulation (EU) 2019/715 of 18 December 2018 on the framework financial regulation for the bodies set up under the TFEU and Euratom Treaty and referred to in Article 70 of Regulation (EU, Euratom) 2018/1046 of the European Parliament and of the Council"
    },
    {
     "celex": "32019R0758",
@@ -2322,6 +2352,16 @@
     "title": "Commission Delegated Regulation (EU) 2024/204 of 18 December 2023 supplementing Regulation (EU) 2021/691 of the European Parliament and of the Council with specific provisions on the reporting of irregularities concerning the European Globalisation Adjustment Fund for Displaced Workers (EGF)"
    },
    {
+    "celex": "32024R0482",
+    "act": "Reg 2024/482",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "01",
+    "status": "partial",
+    "modules": "Digital/EUCC",
+    "title": "Commission Implementing Regulation (EU) 2024/482 of 31 January 2024 laying down rules for the application of Regulation (EU) 2019/881 of the European Parliament and of the Council as regards the adoption of the European Common Criteria-based cybersecurity certification scheme (EUCC)"
+   },
+   {
     "celex": "32024R1673",
     "act": "Reg 2024/1673",
     "by": "COM impl",
@@ -2643,8 +2683,8 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 132,
-   "share": "36.9 %",
+   "cited": 133,
+   "share": "37.2 %",
    "modelled": 108,
    "modelled_share": "30.2 %",
    "out_of_range": [],
@@ -3191,6 +3231,9 @@
     "270": [
      "EuLawLean/Institutions/CivilServiceTribunal.lean"
     ],
+    "278": [
+     "EuLawLean/Food/RiskAssessmentTransparency.lean"
+    ],
     "288": [
      "EuLawLean/IP/PlantVarietyOffice.lean",
      "EuLawLean/Social/FixedTermWork.lean",
@@ -3393,6 +3436,7 @@
     "EuLawLean/Fisheries/MarketOrganisation.lean",
     "EuLawLean/Fisheries/TechnicalMeasures.lean",
     "EuLawLean/Food/Chocolate.lean",
+    "EuLawLean/Food/RiskAssessmentTransparency.lean",
     "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/GDPR/Fines.lean",
     "EuLawLean/Health/CrossBorderHealthcareRights.lean",

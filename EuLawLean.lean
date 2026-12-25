@@ -2844,6 +2844,8 @@ import EuLawLean.Energy.CapacityAllocation2017
 import EuLawLean.Energy.CapacityAllocation2017Tests
 import EuLawLean.Energy.SystemOperation2017
 import EuLawLean.Energy.SystemOperation2017Tests
+import EuLawLean.Energy.GridConnectionGenerators
+import EuLawLean.Energy.GridConnectionGeneratorsTests
 import EuLawLean.Energy.Products
 import EuLawLean.Energy.WashingMachineLabel
 import EuLawLean.Energy.WashingMachineLabelTests
@@ -2878,6 +2880,8 @@ import EuLawLean.Energy.ACER
 import EuLawLean.Energy.ACERTests
 import EuLawLean.Energy.CACM
 import EuLawLean.Energy.CACMTests
+import EuLawLean.Energy.ElectricityBalancing
+import EuLawLean.Energy.ElectricityBalancingTests
 import EuLawLean.Economy.FiscalRules
 import EuLawLean.Economy.FiscalRulesTests
 import EuLawLean.Economy.MinimumReserves
@@ -3296,6 +3300,8 @@ import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
 import EuLawLean.Budget.FinancialRegulation
 import EuLawLean.Budget.FinancialRegulationTests
+import EuLawLean.Budget.FrameworkFinancialRegulation
+import EuLawLean.Budget.FrameworkFinancialRegulationTests
 import EuLawLean.Budget.MFF
 import EuLawLean.Budget.MFFTests
 import EuLawLean.Budget.OLAF
@@ -3780,6 +3786,8 @@ import EuLawLean.IP.EUDesigns2026
 import EuLawLean.IP.EUDesigns2026Tests
 import EuLawLean.Digital.CyberSolidarity
 import EuLawLean.Digital.CyberSolidarityTests
+import EuLawLean.Digital.EUCC
+import EuLawLean.Digital.EUCCTests
 import EuLawLean.Agriculture.DogsAndCatsWelfare
 import EuLawLean.Agriculture.DogsAndCatsWelfareTests
 import EuLawLean.Agriculture.ForestReproductiveMaterial
@@ -3804,6 +3812,8 @@ import EuLawLean.Trade.ISDSFinancialResponsibility
 import EuLawLean.Trade.ISDSFinancialResponsibilityTests
 import EuLawLean.Food.FoodEnzymes
 import EuLawLean.Food.FoodEnzymesTests
+import EuLawLean.Food.RiskAssessmentTransparency
+import EuLawLean.Food.RiskAssessmentTransparencyTests
 import EuLawLean.Trade.TextileImports
 import EuLawLean.Trade.TextileImportsTests
 import EuLawLean.Trade.CentralAmericaSafeguard
