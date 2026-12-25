@@ -54,10 +54,10 @@ Art. 2 of 2021/1873).
   of the application and grant, prescription; C-176/18 Club de Variedades Vegetales Protegidas
   on fruit harvested from plants propagated during the period of provisional protection.
 
-Not modelled: the Office, its organisation and procedure (Arts. 30 to 48, 53 to 62, 70 to 91),
-property aspects (Arts. 22 to 28), compulsory licences (Art. 29, an input of Art. 15(e)), use of
-denominations (Arts. 17, 18), jurisdiction (Arts. 101 to 107), the transitional derogations of
-Art. 116, and the implementing rules on farm saving (Commission Regulation (EC) No 1768/95).
+The other articles are in `PlantVarietySubstance.lean` (denomination, property, compulsory licences,
+jurisdiction, transition), `PlantVarietyOffice.lean` (the Office and its budget) and
+`PlantVarietyProcedure.lean` (procedure before the Office). Not modelled: the implementing rules
+(Commission Regulations (EC) No 1768/95 and No 874/2009).
 
 ## Assumptions
 

@@ -273,7 +273,7 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 | Treaty | Articles modelled | Articles cited | Numbered articles | Modelled share | Files |
 |---|---:|---:|---:|---:|---:|
 | TEU | 12 | 15 | 55 | 21.8 % | 38 |
-| TFEU | 108 | 132 | 358 | 30.2 % | 219 |
+| TFEU | 108 | 132 | 358 | 30.2 % | 220 |
 | Charter | 11 | 23 | 54 | 20.4 % | 31 |
 | Euratom | 5 | 8 | 136 | 3.7 % | 5 |
 | Protocols (counted per protocol) | 7 | 10 | 37 | 18.9 % | 49 |
@@ -281,7 +281,7 @@ Articles named in `EuLawLean/**/*.lean` (comments, docstrings and strings; the g
 Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55; TFEU: Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358; Charter: Charter of Fundamental Rights of the European Union (OJ C 202, 7.6.2016): Arts. 1 to 54; Euratom: Euratom Treaty, consolidated version (OJ C 203, 7.6.2016): 231 numbered articles (1 to 225, 106a, 160a to 160c, 173a, 183a), of which 95 are marked repealed, leaving 136; Protocols: Protocols annexed to the TEU and the TFEU, consolidated version (OJ C 202, 7.6.2016): Protocols No 1 to No 37; counted per protocol.
 
 - **TEU** (article: number of files): 2 (2), 3 (1), 4 (3), 6 (5), 7 (1), 13 (3), 16 (18), 21 (1), 28 (1), 31 (1), 42 (2), 43 (1), 44 (1), 48 (1), 50 (4).
-- **TFEU** (article: number of files): 1 (1), 3 (1), 4 (1), 7 (1), 10 (1), 12 (1), 13 (1), 14 (1), 15 (2), 19 (1), 20 (7), 21 (4), 22 (2), 23 (1), 28 (2), 29 (1), 30 (2), 31 (1), 32 (1), 33 (1), 34 (4), 35 (3), 36 (7), 37 (1), 39 (1), 40 (1), 42 (2), 43 (4), 45 (7), 46 (1), 48 (2), 49 (5), 50 (1), 51 (3), 52 (3), 53 (1), 54 (3), 55 (1), 56 (10), 57 (1), 59 (1), 62 (1), 63 (2), 64 (2), 65 (2), 66 (2), 67 (2), 68 (1), 69 (1), 70 (1), 71 (1), 72 (1), 73 (1), 74 (1), 75 (1), 76 (1), 77 (2), 78 (1), 79 (4), 80 (1), 81 (1), 82 (1), 83 (1), 84 (1), 85 (1), 86 (2), 87 (1), 88 (1), 89 (1), 91 (1), 93 (2), 101 (21), 102 (11), 106 (2), 107 (14), 108 (11), 109 (6), 110 (1), 114 (4), 115 (1), 118 (1), 121 (1), 122 (3), 123 (1), 124 (1), 125 (1), 126 (5), 127 (1), 136 (1), 137 (1), 139 (1), 140 (2), 143 (1), 144 (1), 157 (3), 164 (1), 173 (1), 189 (1), 191 (1), 192 (1), 193 (1), 207 (10), 215 (11), 218 (6), 223 (1), 228 (3), 230 (1), 232 (1), 238 (14), 239 (1), 257 (1), 258 (7), 261 (2), 263 (9), 264 (1), 267 (2), 270 (1), 288 (2), 290 (2), 291 (2), 293 (1), 297 (14), 311 (1), 325 (2), 331 (4), 332 (3), 342 (1), 346 (8), 349 (21), 352 (5), 354 (2), 355 (2).
+- **TFEU** (article: number of files): 1 (1), 3 (1), 4 (1), 7 (1), 10 (1), 12 (1), 13 (1), 14 (1), 15 (2), 19 (1), 20 (7), 21 (4), 22 (2), 23 (1), 28 (2), 29 (1), 30 (2), 31 (1), 32 (1), 33 (1), 34 (4), 35 (3), 36 (7), 37 (1), 39 (1), 40 (1), 42 (2), 43 (4), 45 (7), 46 (1), 48 (2), 49 (5), 50 (1), 51 (3), 52 (3), 53 (1), 54 (3), 55 (1), 56 (10), 57 (1), 59 (1), 62 (1), 63 (2), 64 (2), 65 (2), 66 (2), 67 (2), 68 (1), 69 (1), 70 (1), 71 (1), 72 (1), 73 (1), 74 (1), 75 (1), 76 (1), 77 (2), 78 (1), 79 (4), 80 (1), 81 (1), 82 (1), 83 (1), 84 (1), 85 (1), 86 (2), 87 (1), 88 (1), 89 (1), 91 (1), 93 (2), 101 (21), 102 (11), 106 (2), 107 (14), 108 (11), 109 (6), 110 (1), 114 (4), 115 (1), 118 (1), 121 (1), 122 (3), 123 (1), 124 (1), 125 (1), 126 (5), 127 (1), 136 (1), 137 (1), 139 (1), 140 (2), 143 (1), 144 (1), 157 (3), 164 (1), 173 (1), 189 (1), 191 (1), 192 (1), 193 (1), 207 (10), 215 (11), 218 (6), 223 (1), 228 (3), 230 (1), 232 (1), 238 (14), 239 (1), 257 (1), 258 (7), 261 (2), 263 (9), 264 (1), 267 (2), 270 (1), 288 (3), 290 (2), 291 (2), 293 (1), 297 (14), 311 (1), 325 (2), 331 (4), 332 (3), 342 (1), 346 (8), 349 (21), 352 (5), 354 (2), 355 (2).
 - **Charter** (article: number of files): 1 (1), 6 (1), 7 (7), 8 (3), 10 (1), 11 (3), 16 (2), 17 (1), 19 (1), 20 (1), 21 (4), 23 (1), 24 (2), 27 (1), 28 (1), 39 (1), 42 (1), 45 (1), 46 (1), 47 (9), 49 (2), 50 (1), 52 (5).
 - **Euratom** (article: number of files): 7 (1), 18 (1), 30 (1), 41 (1), 42 (2), 43 (1), 96 (1), 197 (1).
 - **Protocols** (article: number of files): No 1 (2), No 1, Art. 3 (1), No 2 (2), No 3 (2), No 4 (2), No 7 (3), No 9 (1), No 12 (4), No 12, Art. 1 (1), No 21 (25), No 21, Art. 3 (3), No 21, Art. 4 (3), No 21, Art. 4a (2), No 21, Art. 5 (1), No 22 (27), No 22, Art. 4 (1), No 36 (2), No 36, Art. 3 (1).
@@ -420,7 +420,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 - TFEU 264: `Social/MinimumWages.lean`
 - TFEU 267: `Banking/EBA.lean`, `Customs/IPEnforcement.lean`
 - TFEU 270: `Institutions/CivilServiceTribunal.lean`
-- TFEU 288: `Social/FixedTermWork.lean`, `Social/PartTimeWork.lean`
+- TFEU 288: `IP/PlantVarietyOffice.lean`, `Social/FixedTermWork.lean`, `Social/PartTimeWork.lean`
 - TFEU 290: `Banking/EBA.lean`, `Institutions/DelegationClause.lean`
 - TFEU 291: `Banking/EBA.lean`, `Institutions/Comitology.lean`
 - TFEU 293: `Institutions/FundamentalRightsAgency.lean`
@@ -489,7 +489,7 @@ Denominators: TEU: Treaty on European Union, consolidated version (OJ C 202, 7.6
 
 ### Case law cited in the Lean code
 
-**1277 distinct cases** (1234 Court of Justice, 37 General Court, 6 Civil Service Tribunal) are cited in 685 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 77 distinct ECLI identifiers also appear. Cited is not the same as modelled.
+**1277 distinct cases** (1234 Court of Justice, 37 General Court, 6 Civil Service Tribunal) are cited in 686 files, by case number (C-123/45, T-150/26, appeals "P" counted with their number, joined cases and ranges counted one by one, old style "Case 120/73"). 77 distinct ECLI identifiers also appear. Cited is not the same as modelled.
 
 Cases cited in more than one file (603):
 
@@ -1031,7 +1031,7 @@ Cases cited in more than one file (603):
 | C-663/22 | `Digital/PlatformToBusiness.lean`, `Digital/PlatformToBusinessTests.lean` |
 | C-706/22 | `Company/SEEmployeeInvolvement.lean`, `Company/SocietasEuropaea.lean`, `Company/SocietasEuropaeaTests.lean` |
 | C-14/23 | `Migration/StudentsResearchers.lean`, `Migration/StudentsResearchersTests.lean` |
-| C-19/23 | `Social/MinimumWages.lean`, `Social/MinimumWagesTests.lean` |
+| C-19/23 | `Social/MinimumWages.lean`, `Social/MinimumWagesDuties.lean`, `Social/MinimumWagesTests.lean` |
 | C-92/23 | `Competition/CommunicationsMarkets.lean`, `Competition/CommunicationsMarketsTests.lean` |
 | C-126/23 | `CriminalProcedure/VictimCompensation.lean`, `CriminalProcedure/VictimCompensationTests.lean` |
 | C-133/23 | `Statistics/NACE.lean`, `Statistics/NACETests.lean` |
@@ -1099,7 +1099,7 @@ Cases cited in more than one file (603):
 | T-671/24 | `Institutions/StaffSocialSecurity.lean`, `Institutions/StaffSocialSecurityTests.lean` |
 | T-180/25 | `Climate/IncumbentAllocation.lean`, `Climate/IncumbentAllocationTests.lean`, `Climate/NeutralityPlans.lean` |
 
-<details><summary>Cases per file (685 files)</summary>
+<details><summary>Cases per file (686 files)</summary>
 
 | File | Cases |
 |---|---:|
@@ -1734,6 +1734,7 @@ Cases cited in more than one file (603):
 | `Social/InlandWaterwaysWorkingTime.lean` | 1 |
 | `Social/InsolvencyTests.lean` | 1 |
 | `Social/MinimumWages.lean` | 1 |
+| `Social/MinimumWagesDuties.lean` | 1 |
 | `Social/MinimumWagesTests.lean` | 1 |
 | `Social/OldImplementingFinalProvisionsTests.lean` | 1 |
 | `Social/OldPensionCoordinationTests.lean` | 1 |
