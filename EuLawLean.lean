@@ -1463,6 +1463,8 @@ import EuLawLean.InternalMarket.TechnicalRegulations
 import EuLawLean.InternalMarket.TechnicalRegulationsTests
 import EuLawLean.InternalMarket.ToySafety
 import EuLawLean.InternalMarket.ToySafetyTests
+import EuLawLean.InternalMarket.ToySafetyRegulation
+import EuLawLean.InternalMarket.ToySafetyRegulationTests
 import EuLawLean.InternalMarket.NominalQuantities
 import EuLawLean.InternalMarket.NominalQuantitiesTests
 import EuLawLean.InternalMarket.VehicleTypeApproval
