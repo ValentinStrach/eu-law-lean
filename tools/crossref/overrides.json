@@ -305,6 +305,13 @@
       "effective": "2025-08-18",
       "reason": "repealed by Art. 95 of Regulation (EU) 2023/1542 on batteries and waste batteries with effect from 18 August 2025 (the Regulation applying from 18 February 2024, Art. 96(2)), Art. 11 continuing until 18 February 2027, Art. 12(4) and (5) until 31 December 2025 (data transmission to the Commission until 30 June 2027) and Art. 21(2) until 18 August 2026; the successor Regulation is not yet modelled here; CELLAR still flags the Directive in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542"
+    },
+    {
+      "celex": "32004R0856",
+      "inForce": false,
+      "effective": "2005-01-01",
+      "reason": "spent: its only operative content is two tables of coefficients applying from 1 May 2004 (Art. 1); Art. 3 of Regulation (EC, Euratom) No 31/2005 fixed new Annex XIII Art. 20(2) pension coefficients from 1 July 2004 and new Annex VII Art. 17(3) transfer coefficients from 1 January 2005, and Annex XIII Art. 20(2) itself ran only until 1 May 2009 and was deleted by Regulation 1023/2013; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0031"
     }
   ]
 }
