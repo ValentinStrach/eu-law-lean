@@ -3192,6 +3192,7 @@
      "EuLawLean/Institutions/CivilServiceTribunal.lean"
     ],
     "288": [
+     "EuLawLean/IP/PlantVarietyOffice.lean",
      "EuLawLean/Social/FixedTermWork.lean",
      "EuLawLean/Social/PartTimeWork.lean"
     ],
@@ -3400,6 +3401,7 @@
     "EuLawLean/Health/HTA.lean",
     "EuLawLean/IP/CompulsoryLicensing.lean",
     "EuLawLean/IP/PlantVariety.lean",
+    "EuLawLean/IP/PlantVarietyOffice.lean",
     "EuLawLean/Institutions/Aarhus.lean",
     "EuLawLean/Institutions/AccessToDocuments.lean",
     "EuLawLean/Institutions/CivilServiceTribunal.lean",
@@ -3887,7 +3889,7 @@
    "General Court": 37,
    "Civil Service Tribunal": 6
   },
-  "files": 685,
+  "files": 686,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -7954,6 +7956,7 @@
    ],
    "C-19/23": [
     "EuLawLean/Social/MinimumWages.lean",
+    "EuLawLean/Social/MinimumWagesDuties.lean",
     "EuLawLean/Social/MinimumWagesTests.lean"
    ],
    "C-26/23": [
@@ -11669,6 +11672,9 @@
    "EuLawLean/Social/MinimumWages.lean": [
     "C-19/23"
    ],
+   "EuLawLean/Social/MinimumWagesDuties.lean": [
+    "C-19/23"
+   ],
    "EuLawLean/Social/MinimumWagesTests.lean": [
     "C-19/23"
    ],
@@ -14104,6 +14110,7 @@
    ],
    "C-19/23": [
     "EuLawLean/Social/MinimumWages.lean",
+    "EuLawLean/Social/MinimumWagesDuties.lean",
     "EuLawLean/Social/MinimumWagesTests.lean"
    ],
    "C-92/23": [

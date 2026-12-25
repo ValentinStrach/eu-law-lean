@@ -3830,3 +3830,12 @@ import EuLawLean.ExternalRelations.NorwaySafeguards2015
 import EuLawLean.ExternalRelations.NorwaySafeguards2015Tests
 import EuLawLean.ExternalRelations.SwitzerlandSafeguards2015
 import EuLawLean.ExternalRelations.SwitzerlandSafeguards2015Tests
+import EuLawLean.Social.MinimumWagesDuties
+import EuLawLean.Digital.WebAccessibilityDuties
+import EuLawLean.Economy.SUREOperations
+import EuLawLean.Economy.UkraineMFAPlusConditions
+import EuLawLean.Environment.MaritimeSpatialPlanningDuties
+import EuLawLean.IP.PlantVarietySubstance
+import EuLawLean.IP.PlantVarietyOffice
+import EuLawLean.IP.PlantVarietyProcedure
+import EuLawLean.IP.PlantVarietyOfficeTests
