@@ -2844,6 +2844,8 @@ import EuLawLean.Energy.CapacityAllocation2017
 import EuLawLean.Energy.CapacityAllocation2017Tests
 import EuLawLean.Energy.SystemOperation2017
 import EuLawLean.Energy.SystemOperation2017Tests
+import EuLawLean.Energy.HVDCConnection
+import EuLawLean.Energy.HVDCConnectionTests
 import EuLawLean.Energy.GridConnectionGenerators
 import EuLawLean.Energy.GridConnectionGeneratorsTests
 import EuLawLean.Energy.Products
