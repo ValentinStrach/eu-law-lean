@@ -2882,6 +2882,8 @@ import EuLawLean.Energy.CACM
 import EuLawLean.Energy.CACMTests
 import EuLawLean.Energy.ElectricityBalancing
 import EuLawLean.Energy.ElectricityBalancingTests
+import EuLawLean.Energy.EmergencyRestoration
+import EuLawLean.Energy.EmergencyRestorationTests
 import EuLawLean.Economy.FiscalRules
 import EuLawLean.Economy.FiscalRulesTests
 import EuLawLean.Economy.MinimumReserves
