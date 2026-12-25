@@ -311,6 +311,8 @@ import EuLawLean.Transport.InfrastructureSupport1986
 import EuLawLean.Transport.InfrastructureSupport1986Tests
 import EuLawLean.Transport.InfrastructureSupport1987
 import EuLawLean.Transport.InfrastructureSupport1987Tests
+import EuLawLean.Transport.InfrastructureSupport1988
+import EuLawLean.Transport.InfrastructureSupport1988Tests
 import EuLawLean.Transport.InfrastructureSupport1984
 import EuLawLean.Transport.InfrastructureSupport1984Tests
 import EuLawLean.Transport.InfrastructureSupport1889
