@@ -3552,6 +3552,8 @@ import EuLawLean.Competition.TechnologyTransfer
 import EuLawLean.Competition.TechnologyTransferTests
 import EuLawLean.Environment.PackagingMinimisation
 import EuLawLean.Environment.PackagingMinimisationTests
+import EuLawLean.Environment.PackagingRegulation2025
+import EuLawLean.Environment.PackagingRegulation2025Tests
 import EuLawLean.Banking.FundSpreading
 import EuLawLean.Banking.FundSpreadingTests
 import EuLawLean.Banking.FundDeferral
