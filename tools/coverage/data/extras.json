@@ -2643,10 +2643,10 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 131,
-   "share": "36.6 %",
-   "modelled": 107,
-   "modelled_share": "29.9 %",
+   "cited": 132,
+   "share": "36.9 %",
+   "modelled": 108,
+   "modelled_share": "30.2 %",
    "out_of_range": [],
    "articles": {
     "1": [
@@ -2822,6 +2822,9 @@
     ],
     "57": [
      "EuLawLean/Digital/AudiovisualMedia.lean"
+    ],
+    "59": [
+     "EuLawLean/Transport/SingleEuropeanSky.lean"
     ],
     "62": [
      "EuLawLean/Procurement/DefenceProcurement.lean"
@@ -3159,7 +3162,8 @@
      "EuLawLean/Migration/AMIF.lean",
      "EuLawLean/Procurement/Concessions.lean",
      "EuLawLean/Programmes/BMVI.lean",
-     "EuLawLean/Programmes/ISF.lean"
+     "EuLawLean/Programmes/ISF.lean",
+     "EuLawLean/Transport/SingleEuropeanSky.lean"
     ],
     "261": [
      "EuLawLean/Economy/ECBSanctions.lean",
@@ -3214,7 +3218,8 @@
      "EuLawLean/Programmes/NDICI.lean",
      "EuLawLean/Trade/ISDSFinancialResponsibility.lean",
      "EuLawLean/Trade/IsraelAgreement.lean",
-     "EuLawLean/Trade/PakistanCooperationAgreement.lean"
+     "EuLawLean/Trade/PakistanCooperationAgreement.lean",
+     "EuLawLean/Transport/SingleEuropeanSky.lean"
     ],
     "311": [
      "EuLawLean/Economy/Enforcement.lean"
@@ -3503,7 +3508,8 @@
     "EuLawLean/Transport/InlandCompetition.lean",
     "EuLawLean/Transport/PortServices.lean",
     "EuLawLean/Transport/PublicServiceContracts.lean",
-    "EuLawLean/Transport/Roadworthiness.lean"
+    "EuLawLean/Transport/Roadworthiness.lean",
+    "EuLawLean/Transport/SingleEuropeanSky.lean"
    ]
   },
   "Charter": {
@@ -3873,13 +3879,13 @@
   }
  },
  "case_law": {
-  "distinct": 1276,
+  "distinct": 1277,
   "by_court": {
-   "Court of Justice": 1233,
+   "Court of Justice": 1234,
    "General Court": 37,
    "Civil Service Tribunal": 6
   },
-  "files": 683,
+  "files": 684,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -6416,6 +6422,9 @@
    "C-584/15": [
     "EuLawLean/Budget/FinancialInterests.lean",
     "EuLawLean/Budget/FinancialInterestsTests.lean"
+   ],
+   "C-585/15": [
+    "EuLawLean/Agriculture/SugarLevies2018.lean"
    ],
    "C-610/15": [
     "EuLawLean/Copyright/InfoSoc.lean",
@@ -10951,6 +10960,9 @@
    "EuLawLean/Agriculture/OrnamentalPlantsTests.lean": [
     "C-135/01"
    ],
+   "EuLawLean/Agriculture/SugarLevies2018.lean": [
+    "C-585/15"
+   ],
    "EuLawLean/Agriculture/VegetableSeed.lean": [
     "C-59/11"
    ],
@@ -14343,7 +14355,7 @@
     "EuLawLean/Climate/NeutralityPlans.lean"
    ]
   },
-  "ecli_distinct": 76,
+  "ecli_distinct": 77,
   "ecli": {
    "ECLI:EU:C:1979:14": [
     "EuLawLean/Institutions/OfficialJournal.lean"
@@ -14480,6 +14492,9 @@
    ],
    "ECLI:EU:C:2016:985": [
     "EuLawLean/Procurement/InHouse.lean"
+   ],
+   "ECLI:EU:C:2017:105": [
+    "EuLawLean/Agriculture/SugarLevies2018.lean"
    ],
    "ECLI:EU:C:2017:114": [
     "EuLawLean/Copyright/Marrakesh.lean"
