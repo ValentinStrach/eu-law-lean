@@ -2,6 +2,13 @@
   "_comment": "Reviewed corrections of CELLAR metadata, applied by fetch.py to every domain. Each entry replaces the in-force flag of one act and, where given, its successor (repealedBy) and the Court of Justice case that annulled it or declared it invalid (invalidatedBy). Every entry needs a reason and a source; add one only after checking the published texts.",
   "acts": [
     {
+      "celex": "32004R0857",
+      "inForce": false,
+      "effective": "2004-07-01",
+      "reason": "spent: Art. 1 fixed the correction coefficients for the ten new Member States from 1 May 2004; Art. 3, first paragraph, of Regulation (EC, Euratom) No 31/2005 replaced all ten with effect from 1 July 2004; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0031"
+    },
+    {
       "celex": "32003H0361",
       "inForce": true,
       "reason": "CELLAR flags the SME Recommendation not in force with no end of validity and no repealing or replacing act; EUR-Lex lists none, and acts of 2025 and 2026 still cite it",
@@ -305,6 +312,13 @@
       "effective": "2025-08-18",
       "reason": "repealed by Art. 95 of Regulation (EU) 2023/1542 on batteries and waste batteries with effect from 18 August 2025 (the Regulation applying from 18 February 2024, Art. 96(2)), Art. 11 continuing until 18 February 2027, Art. 12(4) and (5) until 31 December 2025 (data transmission to the Commission until 30 June 2027) and Art. 21(2) until 18 August 2026; the successor Regulation is not yet modelled here; CELLAR still flags the Directive in force",
       "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542"
+    },
+    {
+      "celex": "32004R0856",
+      "inForce": false,
+      "effective": "2005-01-01",
+      "reason": "spent: its only operative content is two tables of coefficients applying from 1 May 2004 (Art. 1); Art. 3 of Regulation (EC, Euratom) No 31/2005 fixed new Annex XIII Art. 20(2) pension coefficients from 1 July 2004 and new Annex VII Art. 17(3) transfer coefficients from 1 January 2005, and Annex XIII Art. 20(2) itself ran only until 1 May 2009 and was deleted by Regulation 1023/2013; no repealing act; CELLAR still flags it in force",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32005R0031"
     }
   ]
 }
