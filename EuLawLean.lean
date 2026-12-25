@@ -3682,6 +3682,8 @@ import EuLawLean.InternalMarket.GoodsRecognition
 import EuLawLean.InternalMarket.GoodsRecognitionTests
 import EuLawLean.InternalMarket.ICSMSNotifications
 import EuLawLean.InternalMarket.ICSMSNotificationsTests
+import EuLawLean.InternalMarket.IMERA
+import EuLawLean.InternalMarket.IMERATests
 import EuLawLean.Social.GlobalisationFund
 import EuLawLean.Social.GlobalisationFundTests
 import EuLawLean.Food.CeramicArticles
