@@ -3718,6 +3718,8 @@ import EuLawLean.Transport.LicenceValidity
 import EuLawLean.Transport.LicenceValidityTests
 import EuLawLean.Transport.AccompaniedDriving
 import EuLawLean.Transport.AccompaniedDrivingTests
+import EuLawLean.Transport.RailCapacity2026
+import EuLawLean.Transport.RailCapacity2026Tests
 import EuLawLean.Transport.UkrainianDriverDocuments
 import EuLawLean.Transport.UkrainianDriverDocumentsTests
 import EuLawLean.Transport.VehicleSoundLevel
