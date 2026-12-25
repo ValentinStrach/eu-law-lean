@@ -1425,6 +1425,8 @@ import EuLawLean.InternalMarket.NetZeroIndustry
 import EuLawLean.InternalMarket.NetZeroIndustryTests
 import EuLawLean.InternalMarket.PPERegulation
 import EuLawLean.InternalMarket.PPERegulationTests
+import EuLawLean.InternalMarket.GasAppliances
+import EuLawLean.InternalMarket.GasAppliancesTests
 import EuLawLean.InternalMarket.MarketSurveillance
 import EuLawLean.InternalMarket.MarketSurveillanceTests
 import EuLawLean.InternalMarket.SwissInsurance
