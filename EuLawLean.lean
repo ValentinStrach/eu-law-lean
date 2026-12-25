@@ -3780,6 +3780,8 @@ import EuLawLean.IP.EUDesigns2026
 import EuLawLean.IP.EUDesigns2026Tests
 import EuLawLean.Digital.CyberSolidarity
 import EuLawLean.Digital.CyberSolidarityTests
+import EuLawLean.Digital.EUCC
+import EuLawLean.Digital.EUCCTests
 import EuLawLean.Agriculture.DogsAndCatsWelfare
 import EuLawLean.Agriculture.DogsAndCatsWelfareTests
 import EuLawLean.Agriculture.ForestReproductiveMaterial
