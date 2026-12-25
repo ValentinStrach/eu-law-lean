@@ -3084,6 +3084,8 @@ import EuLawLean.Environment.EmissionCeilings
 import EuLawLean.Environment.EmissionCeilingsTests
 import EuLawLean.Environment.EndOfLifeVehicles
 import EuLawLean.Environment.EndOfLifeVehiclesTests
+import EuLawLean.Environment.VehicleCircularity2026
+import EuLawLean.Environment.VehicleCircularity2026Tests
 import EuLawLean.Environment.EnvironmentalInformation
 import EuLawLean.Environment.EnvironmentalInformationTests
 import EuLawLean.Environment.EnvironmentalLiability
