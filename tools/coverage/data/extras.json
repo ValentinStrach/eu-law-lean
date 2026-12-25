@@ -3094,6 +3094,7 @@
      "EuLawLean/Nuclear/FoodWater.lean",
      "EuLawLean/Trade/AntiCoercion.lean",
      "EuLawLean/Trade/ArmeniaTradeMeasures.lean",
+     "EuLawLean/Trade/BangladeshRice2014.lean",
      "EuLawLean/Trade/Enforcement.lean",
      "EuLawLean/Trade/ImportRules.lean",
      "EuLawLean/Trade/TradeBarriers.lean",
@@ -3491,6 +3492,7 @@
     "EuLawLean/Tax/EnergyTax.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Trade/ArmeniaTradeMeasures.lean",
+    "EuLawLean/Trade/BangladeshRice2014.lean",
     "EuLawLean/Trade/CentralAmericaSafeguard.lean",
     "EuLawLean/Trade/ColombiaPeruSafeguard.lean",
     "EuLawLean/Trade/Enforcement.lean",
@@ -3885,7 +3887,7 @@
    "General Court": 37,
    "Civil Service Tribunal": 6
   },
-  "files": 684,
+  "files": 685,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -5914,7 +5916,8 @@
     "EuLawLean/Postal/PostalServicesTests.lean"
    ],
    "C-345/13": [
-    "EuLawLean/IP/Designs.lean"
+    "EuLawLean/IP/Designs.lean",
+    "EuLawLean/IP/EUDesigns2026.lean"
    ],
    "C-351/13": [
     "EuLawLean/Agriculture/LayingHens.lean",
@@ -6579,7 +6582,8 @@
     "EuLawLean/CivilJustice/RomeIIITests.lean"
    ],
    "C-395/16": [
-    "EuLawLean/IP/Designs.lean"
+    "EuLawLean/IP/Designs.lean",
+    "EuLawLean/IP/EUDesigns2026.lean"
    ],
    "C-403/16": [
     "EuLawLean/Migration/VisaCode.lean",
@@ -6830,7 +6834,8 @@
    ],
    "C-683/17": [
     "EuLawLean/IP/Designs.lean",
-    "EuLawLean/IP/DesignsTests.lean"
+    "EuLawLean/IP/DesignsTests.lean",
+    "EuLawLean/IP/EUDesigns2026.lean"
    ],
    "C-688/17": [
     "EuLawLean/IP/Enforcement.lean",
@@ -10146,6 +10151,11 @@
     "C-395/16",
     "C-683/17"
    ],
+   "EuLawLean/IP/EUDesigns2026.lean": [
+    "C-345/13",
+    "C-395/16",
+    "C-683/17"
+   ],
    "EuLawLean/Institutions/Aarhus.lean": [
     "C-57/16",
     "C-673/13",
@@ -12817,6 +12827,10 @@
     "EuLawLean/Postal/PostalServices.lean",
     "EuLawLean/Postal/PostalServicesTests.lean"
    ],
+   "C-345/13": [
+    "EuLawLean/IP/Designs.lean",
+    "EuLawLean/IP/EUDesigns2026.lean"
+   ],
    "C-351/13": [
     "EuLawLean/Agriculture/LayingHens.lean",
     "EuLawLean/Agriculture/LayingHensTests.lean"
@@ -13203,6 +13217,10 @@
     "EuLawLean/CivilJustice/RomeIII.lean",
     "EuLawLean/CivilJustice/RomeIIITests.lean"
    ],
+   "C-395/16": [
+    "EuLawLean/IP/Designs.lean",
+    "EuLawLean/IP/EUDesigns2026.lean"
+   ],
    "C-403/16": [
     "EuLawLean/Migration/VisaCode.lean",
     "EuLawLean/Migration/VisaCodeTests.lean"
@@ -13362,7 +13380,8 @@
    ],
    "C-683/17": [
     "EuLawLean/IP/Designs.lean",
-    "EuLawLean/IP/DesignsTests.lean"
+    "EuLawLean/IP/DesignsTests.lean",
+    "EuLawLean/IP/EUDesigns2026.lean"
    ],
    "C-688/17": [
     "EuLawLean/IP/Enforcement.lean",
