@@ -3794,6 +3794,8 @@ import EuLawLean.Trade.CentralAmericaSafeguard
 import EuLawLean.Trade.CentralAmericaSafeguardTests
 import EuLawLean.Trade.ColombiaPeruSafeguard
 import EuLawLean.Trade.ColombiaPeruSafeguardTests
+import EuLawLean.Trade.GSP2026
+import EuLawLean.Trade.GSP2026Tests
 import EuLawLean.ExternalRelations.MontenegroSAA
 import EuLawLean.ExternalRelations.MontenegroSAATests
 import EuLawLean.Aviation.AirTransportCompetition
