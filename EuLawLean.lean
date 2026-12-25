@@ -3296,6 +3296,8 @@ import EuLawLean.Budget.FinancialInterests
 import EuLawLean.Budget.FinancialInterestsTests
 import EuLawLean.Budget.FinancialRegulation
 import EuLawLean.Budget.FinancialRegulationTests
+import EuLawLean.Budget.FrameworkFinancialRegulation
+import EuLawLean.Budget.FrameworkFinancialRegulationTests
 import EuLawLean.Budget.MFF
 import EuLawLean.Budget.MFFTests
 import EuLawLean.Budget.OLAF
