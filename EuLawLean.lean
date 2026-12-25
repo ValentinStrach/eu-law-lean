@@ -1467,6 +1467,8 @@ import EuLawLean.InternalMarket.NominalQuantities
 import EuLawLean.InternalMarket.NominalQuantitiesTests
 import EuLawLean.InternalMarket.VehicleTypeApproval
 import EuLawLean.InternalMarket.VehicleTypeApprovalTests
+import EuLawLean.InternalMarket.NonRoadMachineryRoads
+import EuLawLean.InternalMarket.NonRoadMachineryRoadsTests
 import EuLawLean.InternalMarket.WeighingInstruments
 import EuLawLean.InternalMarket.WeighingInstrumentsTests
 import EuLawLean.InternalMarket.MeasuringContainerBottles
