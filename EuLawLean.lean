@@ -2966,6 +2966,8 @@ import EuLawLean.Finance.Markets
 import EuLawLean.Finance.MarketsTests
 import EuLawLean.Finance.AccountingEquivalence
 import EuLawLean.Finance.AccountingEquivalenceTests
+import EuLawLean.Finance.CCPRecoveryResolution
+import EuLawLean.Finance.CCPRecoveryResolutionTests
 import EuLawLean.Finance.EcbEsrbTasks
 import EuLawLean.Finance.EcbEsrbTasksTests
 import EuLawLean.Economy.Euro
