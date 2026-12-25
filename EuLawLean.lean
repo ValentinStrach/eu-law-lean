@@ -2853,6 +2853,8 @@ import EuLawLean.Energy.DishwasherLabel
 import EuLawLean.Energy.DishwasherLabelTests
 import EuLawLean.Energy.GasBalancing
 import EuLawLean.Energy.GasBalancingTests
+import EuLawLean.Energy.GasInteroperability
+import EuLawLean.Energy.GasInteroperabilityTests
 import EuLawLean.Energy.ForwardCapacity
 import EuLawLean.Energy.ForwardCapacityTests
 import EuLawLean.Energy.ProductsTests
