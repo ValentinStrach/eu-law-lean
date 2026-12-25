@@ -459,6 +459,8 @@ import EuLawLean.ExternalRelations.USSurveillance1986
 import EuLawLean.ExternalRelations.USSurveillance1986Tests
 import EuLawLean.ExternalRelations.ChinaTradeSafeguards1983
 import EuLawLean.ExternalRelations.ChinaTradeSafeguards1983Tests
+import EuLawLean.ExternalRelations.CyprusOriginHarmonizedSystem
+import EuLawLean.ExternalRelations.CyprusOriginHarmonizedSystemTests
 import EuLawLean.Transport.FishingVessels1997
 import EuLawLean.Transport.FishingVessels1997Tests
 import EuLawLean.Aviation.AirportNoise2014
