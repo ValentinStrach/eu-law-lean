@@ -2886,6 +2886,8 @@ import EuLawLean.Energy.ACER
 import EuLawLean.Energy.ACERTests
 import EuLawLean.Energy.CACM
 import EuLawLean.Energy.CACMTests
+import EuLawLean.Energy.ElectricityCybersecurity
+import EuLawLean.Energy.ElectricityCybersecurityTests
 import EuLawLean.Energy.ElectricityBalancing
 import EuLawLean.Energy.ElectricityBalancingTests
 import EuLawLean.Energy.EmergencyRestoration
