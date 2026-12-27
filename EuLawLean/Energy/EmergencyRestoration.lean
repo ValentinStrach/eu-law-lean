@@ -14,8 +14,8 @@ CELEX 32017R2196.
 
 Consolidated version 02017R2196-20171128 (ELI
 <http://data.europa.eu/eli/reg/2017/2196/2017-11-28>), the only consolidated version, read on
-EUR-Lex on 25 December 2026, status "In force". It integrates the 2019 corrigendum, which added
-Art. 36(8). 55 articles, none deleted, and one annex.
+EUR-Lex on 25 December 2026, status "In force". It integrates the 2019 corrigendum, which
+corrected the date in Art. 36(8) from 18 June 2019 to 18 June 2020. 55 articles, none deleted, and one annex.
 
 ## Checked figures and rules
 
@@ -141,7 +141,7 @@ def thirdCountryDeadline : Date := ⟨2019, 6, 18⟩
     and the test plan, 18 December 2019. -/
 def implementationDeadline : Date := ⟨2019, 12, 18⟩
 
-/-- Art. 36(8), added by the corrigendum: each TSO submits its data to ENTSO for Electricity by
+/-- Art. 36(8), date as corrected in 2019: each TSO submits its data to ENTSO for Electricity by
     18 June 2020. -/
 def harmonisationDataDeadline : Date := ⟨2020, 6, 18⟩
 

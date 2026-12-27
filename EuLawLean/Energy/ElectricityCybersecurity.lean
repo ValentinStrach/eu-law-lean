@@ -373,7 +373,8 @@ structure Entity where
   /-- Art. 2(3), 24(2): delivers services to entities in the Union (for entities not established
       in the Union). -/
   servesUnion : Bool := true
-  /-- Arts. 24(1), 26(4)(c)(i): the ECII of each of its business processes. -/
+  /-- Arts. 24(1), 26(4)(c)(i): the ECII of each of its business processes. For an entity
+      identified under Art. 24(3), the ECII aggregated over the group (Art. 24(4)). -/
   processEcii : List Nat
   /-- Art. 24(1), (2), (6): identified and notified by a competent authority. -/
   identified : Bool
