@@ -1,0 +1,45 @@
+{
+  "32026R0256": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "covered": [
+      "3",
+      "4",
+      "5",
+      "10",
+      "15",
+      "16",
+      "17"
+    ],
+    "note": "Original text 02026R0256-20260409 (only consolidated version, in force); 'until' in Art. 16(2) read as exclusive, unlisted provisions applying from entry into force, final customer supply reportable only for REMIT wholesale energy products, the first exposure report taken as the one for the third quarter of 2027, Agency holidays as a parameter.",
+    "partly": [
+      "2",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "version": "02026R0256-20260409"
+  }
+}

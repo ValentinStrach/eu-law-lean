@@ -2818,6 +2818,8 @@ import EuLawLean.Energy.Hydrocarbons
 import EuLawLean.Energy.HydrocarbonsTests
 import EuLawLean.Energy.REMIT
 import EuLawLean.Energy.REMITTests
+import EuLawLean.Energy.REMITReporting
+import EuLawLean.Energy.REMITReportingTests
 import EuLawLean.Energy.Renewables
 import EuLawLean.Energy.RenewablesTests
 import EuLawLean.Energy.Efficiency
