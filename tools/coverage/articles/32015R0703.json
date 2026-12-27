@@ -1,0 +1,63 @@
+{
+  "32015R0703": {
+    "articles": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "covered": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "16",
+      "19",
+      "20",
+      "22",
+      "23",
+      "25",
+      "26"
+    ],
+    "note": "Original text 32015R0703 (EUR-Lex lists no consolidated version, in force on 25 December 2026); quantities in kWh, minutes from the start of the nomination cycle, references to repealed acts (715/2009, 2009/73, 984/2013, 994/2010, 44/2001) read as to their successors, and the operational balancing account sign convention and the proportional allocation rounding are assumptions.",
+    "partly": [
+      "4",
+      "6",
+      "7",
+      "15",
+      "17",
+      "18",
+      "21"
+    ],
+    "version": "32015R0703"
+  }
+}
