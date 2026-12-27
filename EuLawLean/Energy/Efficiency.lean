@@ -28,7 +28,10 @@ national contribution formula, factor caps, 2,5 % tolerance, Commission correcti
 obligation rates by period, cumulative savings, Cyprus and Malta, options caps, shortfall and
 carry-over), Art. 9(11)(b) (banking and borrowing of savings), Art. 11 (energy management
 systems above 85 TJ, energy audits above 10 TJ, deadlines, exemptions), Art. 12 (data centres
-of at least 500 kW), Arts. 36, 38, 39 (dates).
+of at least 500 kW), Art. 2(40), (44), (45) and Annex III, points (a) and (b) (high-efficiency
+cogeneration: primary energy savings formula, 10 % threshold, small-scale and micro units, the
+270 g CO2 criterion and its 2034 derogation, read with the reference values of Delegated
+Regulation (EU) 2015/2402 in `CogenerationReferenceValues`), Arts. 36, 38, 39 (dates).
 
 EPBD: Art. 7 (zero-emission new buildings, life-cycle GWP), Art. 9 (MEPS for non-residential
 buildings, residential trajectory, exemptions), Art. 10(3) (solar obligations), Art. 11(3)
@@ -427,6 +430,202 @@ def applicationArts13to20 : Date := ⟨2025, 10, 12⟩
 /-- The repeal of Directive 2012/27/EU takes effect the day after the transposition deadline. -/
 theorem repeal_day_after_transposition : transpositionDeadline.addDays 1 = repeal2012_27 := by
   decide
+
+/-! ## Art. 2(40), (44), (45) and Annex III: high-efficiency cogeneration
+
+Efficiencies are natural numbers on any fixed scale (for instance per mille of efficiency). In
+the primary energy savings (PES) formula of Annex III, point (b), the heat pair (CHP Hη, Ref Hη)
+and the electricity pair (CHP Eη, Ref Eη) must each share a scale, but the two pairs need not
+share the same one, because only the ratios CHP Hη / Ref Hη and CHP Eη / Ref Eη enter the
+formula. The harmonised reference values themselves are laid down in Commission Delegated
+Regulation (EU) 2015/2402 (Art. 33(1)), see `EuLaw.Energy.CogenerationReferenceValues`. -/
+
+/-- Art. 2(44): a small-scale cogeneration unit has an installed capacity below 1 MWe
+    (`kwe` in kWe). -/
+def isSmallScaleCogen (kwe : Nat) : Bool := kwe < 1000
+
+/-- Art. 2(45): a micro-cogeneration unit has a maximum capacity below 50 kWe. -/
+def isMicroCogen (kwe : Nat) : Bool := kwe < 50
+
+/-- Art. 2(44), (45): every micro-cogeneration unit is a small-scale cogeneration unit. -/
+theorem micro_is_small {kwe : Nat} (h : isMicroCogen kwe = true) :
+    isSmallScaleCogen kwe = true := by
+  simp [isMicroCogen, isSmallScaleCogen] at *; omega
+
+/-- Annex III, point (b): the denominator CHP Hη / Ref Hη + CHP Eη / Ref Eη of the PES formula,
+    multiplied by Ref Hη x Ref Eη so that it is a natural number. -/
+def pesSum (h refH e refE : Nat) : Nat := h * refE + e * refH
+
+/-- Annex III, point (b): PES = (1 - 1 / (CHP Hη / Ref Hη + CHP Eη / Ref Eη)) x 100 %, in basis
+    points of primary energy, rounded down (so `1 - x` uses the ceiling of `x`). Negative savings
+    are possible. `none` when a reference value is zero or there is no output at all, where the
+    formula is undefined. -/
+def pesBp (h refH e refE : Nat) : Option Int :=
+  if refH * refE = 0 ∨ pesSum h refH e refE = 0 then none
+  else some ((10000 : Int) -
+    (((10000 * (refH * refE) + pesSum h refH e refE - 1) / pesSum h refH e refE : Nat) : Int))
+
+/-- Annex III, point (b), without rounding: PES is at least `t` basis points (`t ≤ 10000`),
+    i.e. 1 / (CHP Hη / Ref Hη + CHP Eη / Ref Eη) ≤ (10000 - t) / 10000, cross-multiplied. -/
+def pesAtLeast (t h refH e refE : Nat) : Bool :=
+  decide (10000 * (refH * refE) ≤ (10000 - t) * pesSum h refH e refE)
+
+/-- Annex III, point (b), without rounding: PES is strictly positive. -/
+def pesPositive (h refH e refE : Nat) : Bool := decide (refH * refE < pesSum h refH e refE)
+
+/-- Annex III, point (a), first indent: the 10 % primary energy savings criterion. -/
+def pesTenPercent (h refH e refE : Nat) : Bool := pesAtLeast 1000 h refH e refE
+
+/-- Annex III, point (b): the exact criterion `pesAtLeast` and the rounded figure `pesBp` agree:
+    PES is at least `t` basis points exactly when the rounded-down PES is. -/
+theorem pesAtLeast_iff_pesBp {t h refH e refE : Nat} (ht : t ≤ 10000)
+    (hr : refH * refE ≠ 0) (hs : pesSum h refH e refE ≠ 0) :
+    pesAtLeast t h refH e refE = true ↔
+      pesBp h refH e refE = some (10000 - ((10000 - t : Nat) : Int)) ∨
+      ∃ v : Int, pesBp h refH e refE = some v ∧ (t : Int) ≤ v := by
+  simp only [pesAtLeast, pesBp, hr, hs, false_or, ↓reduceIte, decide_eq_true_eq,
+    Option.some.injEq, exists_eq_left']
+  generalize pesSum h refH e refE = s at *
+  generalize refH * refE = r at *
+  have hs1 : 1 ≤ s := Nat.pos_of_ne_zero hs
+  have key : (10000 * r + s - 1) / s ≤ 10000 - t ↔ 10000 * r ≤ (10000 - t) * s := by
+    rw [Nat.le_iff_lt_add_one, Nat.div_lt_iff_lt_mul hs1, Nat.add_mul, Nat.one_mul]
+    omega
+  constructor
+  · intro h; right; have := key.mpr h; omega
+  · intro h
+    rcases h with h | h
+    · have : (10000 * r + s - 1) / s = 10000 - t := by omega
+      exact key.mp (by omega)
+    · exact key.mp (by omega)
+
+/-- Annex III, point (a): 10 % savings imply positive savings. -/
+theorem pesTenPercent_positive {h refH e refE : Nat} (hr : 0 < refH * refE)
+    (h10 : pesTenPercent h refH e refE = true) : pesPositive h refH e refE = true := by
+  simp only [pesTenPercent, pesAtLeast, pesPositive, decide_eq_true_eq] at *
+  generalize pesSum h refH e refE = s at *
+  generalize refH * refE = r at *
+  omega
+
+/-- Annex III, point (b): lowering the electricity reference value never reduces the primary
+    energy savings (a less efficient separate production is easier to beat). -/
+theorem pesAtLeast_antitone_refE {t h refH e refE refE' : Nat} (hle : refE' ≤ refE)
+    (hp : pesAtLeast t h refH e refE = true) : pesAtLeast t h refH e refE' = true := by
+  simp only [pesAtLeast, decide_eq_true_eq] at *
+  simp only [pesSum] at *
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hle
+  have e1 : 10000 * (refH * (refE' + d)) = 10000 * refH * refE' + 10000 * refH * d := by
+    simp only [Nat.mul_add, Nat.mul_assoc]
+  have e2 : (10000 - t) * (h * (refE' + d) + e * refH)
+      = (10000 - t) * h * refE' + (10000 - t) * h * d + (10000 - t) * (e * refH) := by
+    simp only [Nat.mul_add, Nat.mul_assoc]
+  have e3 : 10000 * (refH * refE') = 10000 * refH * refE' := by simp only [Nat.mul_assoc]
+  have e4 : (10000 - t) * (h * refE' + e * refH)
+      = (10000 - t) * h * refE' + (10000 - t) * (e * refH) := by
+    simp only [Nat.mul_add, Nat.mul_assoc]
+  rw [e1, e2] at hp
+  rw [e3, e4]
+  rcases Nat.le_total ((10000 - t) * h) (10000 * refH) with hc | hc
+  · have := Nat.mul_le_mul_right d hc
+    omega
+  · have := Nat.mul_le_mul_right refE' hc
+    omega
+
+/-- Annex III, point (b): the PES formula is symmetric in heat and electricity, so lowering the
+    heat reference value never reduces the savings either. -/
+theorem pesAtLeast_antitone_refH {t h refH refH' e refE : Nat} (hle : refH' ≤ refH)
+    (hp : pesAtLeast t h refH e refE = true) : pesAtLeast t h refH' e refE = true := by
+  have sw : ∀ a b c d, pesAtLeast t a b c d = pesAtLeast t c d a b := by
+    intro a b c d
+    unfold pesAtLeast pesSum
+    rw [Nat.mul_comm b d, Nat.add_comm (a * d)]
+  rw [sw] at hp ⊢
+  exact pesAtLeast_antitone_refE hle hp
+
+/-- Annex III, point (b): scaling one efficiency pair (CHP Eη and Ref Eη) by the same factor
+    `k > 0` does not change the result, so each pair may use its own unit. -/
+theorem pesAtLeast_scale_elec (t h refH e refE k : Nat) (hk : 0 < k) :
+    pesAtLeast t h refH (e * k) (refE * k) = true ↔ pesAtLeast t h refH e refE = true := by
+  simp only [pesAtLeast, decide_eq_true_eq]
+  simp only [pesSum]
+  have l : 10000 * (refH * (refE * k)) = 10000 * (refH * refE) * k := by
+    simp only [Nat.mul_assoc]
+  have r : (10000 - t) * (h * (refE * k) + e * k * refH)
+      = (10000 - t) * (h * refE + e * refH) * k := by
+    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm k refH]
+  rw [l, r]
+  exact Nat.mul_le_mul_right_iff hk
+
+/-- Annex III, point (a), third indent: direct CO2 emissions limit for fossil-fuelled
+    cogeneration production, in g CO2 per kWh of combined energy output (less than 270). -/
+def co2LimitGPerKWh : Nat := 270
+
+/-- Annex III, point (a), fourth indent: end of the derogation for units in operation before
+    10 October 2023. -/
+def co2DerogationEnd : Date := ⟨2034, 1, 1⟩
+
+/-- Annex III, point (a), fourth indent: units in operation before this date may derogate. -/
+def co2DerogationCutoff : Date := ⟨2023, 10, 10⟩
+
+/-- Annex III, point (a): the facts about a cogeneration unit relevant to high efficiency. -/
+structure CogenFacts where
+  /-- Art. 2(44), (45): electrical capacity in kWe. -/
+  kwe : Nat
+  /-- Annex III, point (a), third indent: the production is fuelled with fossil fuels. -/
+  fossil : Bool
+  /-- Annex III, point (a), third indent: date on which the unit was built or last
+      substantially refurbished. -/
+  builtOrRefurbished : Date
+  /-- Annex III, point (a), fourth indent: date on which the unit first operated. -/
+  firstOperation : Date
+  /-- Annex III, point (a), third indent: direct CO2 emissions in g per kWh of output. -/
+  co2GPerKWh : Nat
+  /-- Annex III, point (a), fourth indent: an emission reduction plan reaching the threshold by
+      1 January 2034 has been notified to the relevant operators and competent authorities. -/
+  planNotified : Bool
+  deriving Repr, DecidableEq
+
+/-- Annex III, point (a), third and fourth indents, on date `d`. Assumption: "after the
+    transposition of this Annex" means after the general transposition deadline of Art. 36(1)
+    (11 October 2025). The derogation applies until (not including) 1 January 2034. -/
+def co2CriterionMet (u : CogenFacts) (d : Date) : Bool :=
+  !u.fossil || !decide (transpositionDeadline < u.builtOrRefurbished) ||
+    decide (u.co2GPerKWh < co2LimitGPerKWh) ||
+    (decide (u.firstOperation < co2DerogationCutoff) && u.planNotified &&
+      decide (d < co2DerogationEnd))
+
+/-- Annex III, point (a): high-efficiency cogeneration on date `d`, given the efficiencies and
+    reference values. Units of at least 1 MWe need savings of at least 10 %; for small-scale and
+    micro-cogeneration units any positive savings suffice (reading "may qualify" as an
+    entitlement). The CO2 criterion applies in all cases. -/
+def isHighEfficiency (u : CogenFacts) (d : Date) (h refH e refE : Nat) : Bool :=
+  (if isSmallScaleCogen u.kwe then pesPositive h refH e refE
+    else pesTenPercent h refH e refE) && co2CriterionMet u d
+
+/-- Annex III, point (a): a unit meeting the 10 % criterion and the CO2 criterion is highly
+    efficient whatever its size. -/
+theorem highEfficiency_of_tenPercent {u : CogenFacts} {d : Date} {h refH e refE : Nat}
+    (hr : 0 < refH * refE) (h10 : pesTenPercent h refH e refE = true)
+    (hc : co2CriterionMet u d = true) : isHighEfficiency u d h refH e refE = true := by
+  simp only [isHighEfficiency, hc, Bool.and_true]
+  split
+  · exact pesTenPercent_positive hr h10
+  · exact h10
+
+/-- Annex III, point (a), third indent: a non-fossil unit always meets the CO2 criterion. -/
+theorem co2_nonfossil (u : CogenFacts) (d : Date) (h : u.fossil = false) :
+    co2CriterionMet u d = true := by
+  simp [co2CriterionMet, h]
+
+/-- Annex III, point (a), fourth indent: from 1 January 2034 the derogation no longer helps a
+    fossil unit built or refurbished after transposition that emits 270 g or more. -/
+theorem co2_after_derogation (u : CogenFacts) (d : Date) (hf : u.fossil = true)
+    (hb : transpositionDeadline < u.builtOrRefurbished) (he : co2LimitGPerKWh ≤ u.co2GPerKWh)
+    (hd : co2DerogationEnd ≤ d) : co2CriterionMet u d = false := by
+  have h1 : ¬ u.co2GPerKWh < co2LimitGPerKWh := by omega
+  have h2 : ¬ d < co2DerogationEnd := fun h => absurd hd (by
+    show ¬ co2DerogationEnd.toDays ≤ d.toDays; exact Nat.not_le.mpr h)
+  simp [co2CriterionMet, hf, hb, h1, h2]
 
 end EuLaw.Energy.Efficiency
 

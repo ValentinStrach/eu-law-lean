@@ -8,14 +8,14 @@
    "other (mostly pre-Lisbon)": 1749
   },
   "modelled_by_kind": {
-   "delegated": 62,
-   "implementing": 80,
-   "other (mostly pre-Lisbon)": 94
+   "delegated": 64,
+   "implementing": 83,
+   "other (mostly pre-Lisbon)": 99
   },
-  "modelled": 236,
+  "modelled": 246,
   "modelled_by_status": {
-   "formalised": 162,
-   "partial": 74
+   "formalised": 165,
+   "partial": 81
   },
   "chapters": [
    {
@@ -121,7 +121,7 @@
     "chapter": "12",
     "name": "Energy",
     "total": 96,
-    "modelled": 15,
+    "modelled": 25,
     "delegated": 26,
     "implementing": 20,
     "other (mostly pre-Lisbon)": 50
@@ -832,6 +832,16 @@
     "title": "Commission Regulation (EU) No 461/2010 of 27 May 2010 on the application of Article 101(3) of the Treaty on the Functioning of the European Union to categories of vertical agreements and concerted practices in the motor vehicle sector  (Text with EEA relevance)"
    },
    {
+    "celex": "32010R0838",
+    "act": "Reg 838/2010",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "formalised",
+    "modules": "Energy/InterTSOCompensation",
+    "title": "Commission Regulation (EU) No 838/2010 of 23 September 2010 on laying down guidelines relating to the inter-transmission system operator compensation mechanism and a common regulatory approach to transmission charging  Text with EEA relevance"
+   },
+   {
     "celex": "32011R0010",
     "act": "Reg 10/2011",
     "by": "COM",
@@ -1342,6 +1352,16 @@
     "title": "Commission Implementing Regulation (EU) 2015/378 of 2 March 2015 laying down rules for the application of Regulation (EU) No 514/2014 of the European Parliament and of the Council with regard to the implementation of the annual clearance of accounts procedure and the implementation of the conformity clearance"
    },
    {
+    "celex": "32015R0703",
+    "act": "Reg 2015/703",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "formalised",
+    "modules": "Energy/GasInteroperability",
+    "title": "Commission Regulation (EU) 2015/703 of 30 April 2015 establishing a network code on interoperability and data exchange rules (Text with EEA relevance)"
+   },
+   {
     "celex": "32015R0840",
     "act": "Reg 2015/840",
     "by": "COM impl",
@@ -1452,6 +1472,16 @@
     "title": "Commission Delegated Regulation (EU, Euratom) 2015/2401 of 2 October 2015 on the content and functioning of the Register of European political parties and foundations"
    },
    {
+    "celex": "32015R2402",
+    "act": "Reg 2015/2402",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "12",
+    "status": "formalised",
+    "modules": "Energy/CogenerationReferenceValues",
+    "title": "Commission Delegated Regulation (EU) 2015/2402 of 12 October 2015 reviewing harmonised efficiency reference values for separate production of electricity and heat in application of Directive 2012/27/EU of the European Parliament and of the Council and repealing Commission Implementing Decision 2011/877/EU"
+   },
+   {
     "celex": "32016R0127",
     "act": "Reg 2016/127",
     "by": "COM del",
@@ -1500,6 +1530,26 @@
     "status": "formalised",
     "modules": "Banking/DeferralExPostContributions",
     "title": "Commission Delegated Regulation (EU) 2016/778 of 2 February 2016 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to the circumstances and conditions under which the payment of extraordinary ex post contributions may be partially or entirely deferred, and on the criteria for the determination of the activities, services and operations with regard to critical functions, and for the determination of the business lines and associated services with regard to core business lines (Text with EEA relevance)"
+   },
+   {
+    "celex": "32016R1388",
+    "act": "Reg 2016/1388",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/DemandConnection",
+    "title": "Commission Regulation (EU) 2016/1388 of 17 August 2016 establishing a Network Code on Demand Connection (Text with EEA relevance)"
+   },
+   {
+    "celex": "32016R1447",
+    "act": "Reg 2016/1447",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/HVDCConnection",
+    "title": "Commission Regulation (EU) 2016/1447 of 26 August 2016 establishing a network code on requirements for grid connection of high voltage direct current systems and direct current-connected power park modules (Text with EEA relevance)"
    },
    {
     "celex": "32016R1675",
@@ -1610,6 +1660,16 @@
     "status": "partial",
     "modules": "Energy/ElectricityBalancing",
     "title": "Commission Regulation (EU) 2017/2195 of 23 November 2017 establishing a guideline on electricity balancing (Text with EEA relevance. )"
+   },
+   {
+    "celex": "32017R2196",
+    "act": "Reg 2017/2196",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/EmergencyRestoration",
+    "title": "Commission Regulation (EU) 2017/2196 of 24 November 2017 establishing a network code on electricity emergency and restoration (Text with EEA relevance. )"
    },
    {
     "celex": "32017R2361",
@@ -1930,6 +1990,16 @@
     "status": "partial",
     "modules": "Agriculture/TariffQuotaLicences",
     "title": "Commission Delegated Regulation (EU) 2020/760 of 17 December 2019 supplementing Regulation (EU) No 1308/2013 of the European Parliament and of the Council as regards the rules for the administration of import and export tariff quotas subject to licences and supplementing Regulation (EU) No 1306/2013 of the European Parliament and of the Council as regards the lodging of securities in the administration of tariff quotas"
+   },
+   {
+    "celex": "32020R1294",
+    "act": "Reg 2020/1294",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/RenewableFinancingMechanism",
+    "title": "Commission Implementing Regulation (EU) 2020/1294 of 15 September 2020 on the Union renewable energy financing mechanism (Text with EEA relevance)"
    },
    {
     "celex": "32020R1336",
@@ -2272,6 +2342,16 @@
     "title": "Commission Delegated Regulation (EU) 2023/1127 of 2 March 2023 supplementing Regulation (EU) 2022/2065 of the European Parliament and of the Council with the detailed methodologies and procedures regarding the supervisory fees charged by the Commission on providers of very large online platforms and very large online search engines (Text with EEA relevance)"
    },
    {
+    "celex": "32023R1162",
+    "act": "Reg 2023/1162",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/MeteringDataAccess",
+    "title": "Commission Implementing Regulation (EU) 2023/1162 of 6 June 2023 on interoperability requirements and non-discriminatory and transparent procedures for access to metering and consumption data (Text with EEA relevance)"
+   },
+   {
     "celex": "32023R1441",
     "act": "Reg 2023/1441",
     "by": "COM impl",
@@ -2360,6 +2440,16 @@
     "status": "partial",
     "modules": "Digital/EUCC",
     "title": "Commission Implementing Regulation (EU) 2024/482 of 31 January 2024 laying down rules for the application of Regulation (EU) 2019/881 of the European Parliament and of the Council as regards the adoption of the European Common Criteria-based cybersecurity certification scheme (EUCC)"
+   },
+   {
+    "celex": "32024R1366",
+    "act": "Reg 2024/1366",
+    "by": "COM del",
+    "kind": "delegated",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/ElectricityCybersecurity",
+    "title": "Commission Delegated Regulation (EU) 2024/1366 of 11 March 2024 supplementing Regulation (EU) 2019/943 of the European Parliament and of the Council by establishing a network code on sector-specific rules for cybersecurity aspects of cross-border electricity flows"
    },
    {
     "celex": "32024R1673",
@@ -2480,6 +2570,16 @@
     "status": "formalised",
     "modules": "Tax/FasterMarketCap",
     "title": "Commission Delegated Regulation (EU) 2026/110 of 16 January 2026 supplementing Council Directive (EU) 2025/50 with regard to regulatory technical standards specifying the methodology for the calculation of market capitalisation and the market capitalisation ratio"
+   },
+   {
+    "celex": "32026R0256",
+    "act": "Reg 2026/256",
+    "by": "COM impl",
+    "kind": "implementing",
+    "chapter": "12",
+    "status": "partial",
+    "modules": "Energy/REMITReporting",
+    "title": "Commission Implementing Regulation (EU) 2026/256 of 30 January 2026 on data reporting implementing Article 7c(2), Article 8(1a), Article 8(2) and Article 8(6) of Regulation (EU) No 1227/2011 of the European Parliament and of the Council on wholesale energy market integrity and transparency and repealing Commission Implementing Regulation (EU) No 1348/2014"
    },
    {
     "celex": "32026R0285",
@@ -3256,6 +3356,7 @@
      "EuLawLean/CivilJustice/RomeII.lean",
      "EuLawLean/Company/MultipleVoteShares.lean",
      "EuLawLean/Economy/ECBStatistics.lean",
+     "EuLawLean/Energy/ElectricityCybersecurity.lean",
      "EuLawLean/ExternalRelations/SwitzerlandSafeguards2015.lean",
      "EuLawLean/Health/DrugPrecursors.lean",
      "EuLawLean/Institutions/OfficialJournal.lean",
@@ -3415,6 +3516,7 @@
     "EuLawLean/Economy/MFF2014.lean",
     "EuLawLean/Economy/Misc.lean",
     "EuLawLean/Energy/ACER.lean",
+    "EuLawLean/Energy/ElectricityCybersecurity.lean",
     "EuLawLean/Environment/EEA.lean",
     "EuLawLean/Environment/Landfill.lean",
     "EuLawLean/Environment/Nagoya.lean",
