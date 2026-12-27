@@ -2834,6 +2834,8 @@ import EuLawLean.Environment.Batteries
 import EuLawLean.Environment.BatteriesTests
 import EuLawLean.Energy.Electricity
 import EuLawLean.Energy.ElectricityTests
+import EuLawLean.Energy.InterTSOCompensation
+import EuLawLean.Energy.InterTSOCompensationTests
 import EuLawLean.Energy.FuelQuality
 import EuLawLean.Energy.FuelQualityTests
 import EuLawLean.Energy.OldRegs
